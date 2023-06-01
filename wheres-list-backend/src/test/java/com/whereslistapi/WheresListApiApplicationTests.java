@@ -1,4 +1,4 @@
-package com.whereslist.whereslistapi;
+package com.whereslistapi;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

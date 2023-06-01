@@ -1,0 +1,25 @@
+package com.whereslist.api.exception;
+
+/**
+ * Thrown when trying to pass a null argument.
+ * 
+ * @since 1.0
+ * @author Pedro Lucas
+ *
+ */
+public class ArgumentNullException extends IllegalArgumentException {
+
+	/**
+	 * The serialVersionUID.
+	 */
+	private static final long serialVersionUID = 5746354610273768148L;
+
+	/**
+	 * Constructs an ArgumentNullException with the specified argument.
+	 * 
+	 * @param argumentName The name of the argument.
+	 */
+	public ArgumentNullException(String argumentName) {
+		super(argumentName + " cannot be null.");
+	}
+}
