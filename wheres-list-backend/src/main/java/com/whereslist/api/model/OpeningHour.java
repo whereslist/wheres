@@ -7,8 +7,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -35,15 +33,14 @@ public class OpeningHour {
 	@JoinColumn(name = "establishment_id")
 	@JsonIgnore
 	private Establishment establishment;
-	
-	@Column(length = 20)
-	@Enumerated(EnumType.STRING)
-	private Week dayOfWeek;
-	
+
+	@Column(name = "day_of_week")
+	private int dayOfWeek;
+
 	@Column(length = 5)
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm")
 	private LocalTime openingTime;
-	
+
 	@Column(length = 5)
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm")
 	private LocalTime closingTime;
@@ -51,8 +48,8 @@ public class OpeningHour {
 	/** Constructs an OpeningHour without arguments. */
 	public OpeningHour() {
 	}
-	
-	public OpeningHour(Long id, Establishment establishment, Week dayOfWeek, LocalTime openingTime,
+
+	public OpeningHour(Long id, Establishment establishment, int dayOfWeek, LocalTime openingTime,
 			LocalTime closingTime) {
 		this.id = id;
 		this.establishment = establishment;
@@ -77,11 +74,11 @@ public class OpeningHour {
 		this.establishment = establishment;
 	}
 
-	public Week getDayOfWeek() {
+	public int getDayOfWeek() {
 		return dayOfWeek;
 	}
 
-	public void setDayOfWeek(Week dayOfWeek) {
+	public void setDayOfWeek(int dayOfWeek) {
 		this.dayOfWeek = dayOfWeek;
 	}
 

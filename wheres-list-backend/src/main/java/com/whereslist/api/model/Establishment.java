@@ -2,13 +2,13 @@ package com.whereslist.api.model;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeMap;
 
 import org.hibernate.validator.constraints.Length;
 
@@ -33,9 +33,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.MapKeyEnumerated;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
@@ -72,10 +70,10 @@ public class Establishment {
 	@Valid
 	private Address address;
 
-	/** The call number of the establishment. Can be null. */
+	/** The phone number of the establishment. Can be null. */
 	@Embedded
 	@Valid
-	private CallNumber callNumber;
+	private PhoneNumber phoneNumber;
 
 	/** The category of the establishment. */
 	@JoinColumn(name = "category_id")
@@ -85,12 +83,9 @@ public class Establishment {
 	private Category category;
 
 	/** The opening hours of the establishment. Can be null. */
-	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
-	@JoinTable(name = "establishment_opening_hours", joinColumns = {
-			@JoinColumn(name = "establishment_id", referencedColumnName = "id") }, inverseJoinColumns = {
-					@JoinColumn(name = "opening_hour_id", referencedColumnName = "id") })
-	@MapKeyEnumerated(EnumType.STRING)
-	private Map<Week, OpeningHour> openingHours = new TreeMap<>();
+	@Column(name = "opening_hour")
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "establishment", orphanRemoval = true)
+	private List<OpeningHour> openingHours = new ArrayList<>();
 
 	/** The evaluations of the establishment given by the users. Can be null. */
 	@JsonIgnore
@@ -104,14 +99,14 @@ public class Establishment {
 	private String priceRange;
 
 	/** The characteristics of the establishment. Can be null. */
-	@CollectionTable(name = "establishment_characteristics", joinColumns = @JoinColumn(name = "establishment_id"))
-	@Column(length = 40)
+	@CollectionTable(name = "characteristic", joinColumns = @JoinColumn(name = "establishment_id"))
+	@Column(length = 40, name = "characteristic")
 	@ElementCollection
 	@Enumerated(EnumType.STRING)
 	private Set<Characteristic> characteristics = new HashSet<>();
 
 	/** The services offered by an establishment. Can be null. */
-	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "establishment", orphanRemoval = true)
 	private Set<Service> services;
 
 	@Column(length = 20)
@@ -131,14 +126,14 @@ public class Establishment {
 	public Establishment() {
 	}
 
-	public Establishment(Long id, String name, Address address, CallNumber callNumber, Category category,
-			Map<Week, OpeningHour> openingHours, List<Evaluation> evaluations, int score, String priceRange,
+	public Establishment(Long id, String name, Address address, PhoneNumber phoneNumber, Category category,
+			List<OpeningHour> openingHours, List<Evaluation> evaluations, int score, String priceRange,
 			Set<Characteristic> characteristics, Set<Service> services, Status status, boolean isCommercial,
 			boolean isMobile) {
 		this.id = id;
 		this.name = name;
 		this.address = address;
-		this.callNumber = callNumber;
+		this.phoneNumber = phoneNumber;
 		this.category = category;
 		this.openingHours = openingHours;
 		this.evaluations = evaluations;
@@ -175,12 +170,12 @@ public class Establishment {
 		this.address = address;
 	}
 
-	public CallNumber getCallNumber() {
-		return callNumber;
+	public PhoneNumber getPhoneNumber() {
+		return phoneNumber;
 	}
 
-	public void setCallNumber(CallNumber callNumber) {
-		this.callNumber = callNumber;
+	public void setCallNumber(PhoneNumber phoneNumber) {
+		this.phoneNumber = phoneNumber;
 	}
 
 	public Category getCategory() {
@@ -191,12 +186,16 @@ public class Establishment {
 		this.category = category;
 	}
 
-	public Map<Week, OpeningHour> getOpeningHours() {
+	public List<OpeningHour> getOpeningHours() {
 		return openingHours;
 	}
 
-	public void setOpeningHours(Map<Week, OpeningHour> openingHours) {
+	public void setOpeningHours(List<OpeningHour> openingHours) {
 		this.openingHours = openingHours;
+	}
+
+	public void setPhoneNumber(PhoneNumber phoneNumber) {
+		this.phoneNumber = phoneNumber;
 	}
 
 	public List<Evaluation> getEvaluations() {
@@ -270,20 +269,13 @@ public class Establishment {
 	 * 
 	 * @param dayOfWeek   the day of the week for the opening hours.
 	 * @param openingHour the opening and closing time for the day of the week.
-	 * @throws ArgumentNullException          if the day of the week or opening hour
-	 *                                        is null.
-	 * @throws CollectionNullException        if the opening hours collection is
-	 *                                        null.
-	 * @throws ElementAlreadyPresentException if the opening hours for the specified
-	 *                                        day of the week already exists.
-	 * @throws MaxElementsExceededException   if the maximum number of opening hours
-	 *                                        is reached.
-	 * @throws ArgumentNullException          if the opening or closing time is
-	 *                                        null.
-	 * @throws IllegalArgumentException       if the closing time is earlier than
-	 *                                        the opening time or if the closing
-	 *                                        time is earlier than the opening time
-	 *                                        of the previous opening hours.
+	 * @throws ArgumentNullException    if the day of the week or opening hour is
+	 *                                  null.
+	 * @throws ArgumentNullException    if the opening or closing time is null.
+	 * @throws IllegalArgumentException if the closing time is earlier than the
+	 *                                  opening time or if the closing time is
+	 *                                  earlier than the opening time of the
+	 *                                  previous opening hours.
 	 */
 	public void addOpeningHours(Week dayOfWeek, OpeningHour openingHour) {
 		if (dayOfWeek == null) {
@@ -293,54 +285,77 @@ public class Establishment {
 			throw new ArgumentNullException("openingHour");
 		}
 		if (this.openingHours == null) {
-			this.openingHours = new TreeMap<>();
+			this.openingHours = new ArrayList<>();
 		}
-		if (this.openingHours.containsKey(dayOfWeek)) {
-			throw new ElementAlreadyPresentException(dayOfWeek.getDescription());
-		}
-		if (this.openingHours.size() == 7) {
-			throw new MaxElementsExceededException(7, "opening hours");
-		}
-		if (openingHour.getOpeningTime() == null) {
+		LocalTime newOpeningTime = openingHour.getOpeningTime();
+		LocalTime newClosingTime = openingHour.getClosingTime();
+		if (newOpeningTime == null) {
 			throw new ArgumentNullException("openingTime");
 		}
-		if (openingHour.getClosingTime() == null) {
+		if (newClosingTime == null) {
 			throw new ArgumentNullException("closingTime");
 		}
-		if (openingHour.getOpeningTime().isAfter(openingHour.getClosingTime())) {
-			throw new IllegalArgumentException("Closing time cannot be earlier than opening time.");
+		if (newOpeningTime.equals(newClosingTime)) {
+			throw new IllegalArgumentException("The entered opening time cannot be equal to the entered closing time.");
 		}
-		if (this.openingHours.get(dayOfWeek).getOpeningTime().isAfter(openingHour.getClosingTime())) {
-			throw new IllegalArgumentException("Closing time cannot be earlier than opening time.");
+		if (newOpeningTime.isAfter(newClosingTime)) {
+			throw new IllegalArgumentException("Opening time cannot be later than closing hours.");
+		}
+		for (OpeningHour currentOpeningHour : this.openingHours) {
+			if (currentOpeningHour.getDayOfWeek() == dayOfWeek.getValue()) {
+
+				LocalTime openingTime = currentOpeningHour.getOpeningTime();
+				LocalTime closingTime = currentOpeningHour.getClosingTime();
+				/**
+				 * E.g. Opening time = 08:00 < Opening time added = 10:00 < Closing time =
+				 * 12:00.
+				 */
+				if (newOpeningTime.isAfter(openingTime) && newOpeningTime.isBefore(closingTime)) {
+					throw new IllegalArgumentException(
+							"The opening time entered cannot be between the existing opening and closing times.");
+				}
+				/**
+				 * E.g. Opening time = 8:00 < Closing time added = 10:00 < Closing time = 12:00
+				 */
+				if (newClosingTime.isAfter(openingTime) && newClosingTime.isBefore(closingTime)) {
+					throw new IllegalArgumentException(
+							"The closing time entered cannot be between the existing opening and closing times.");
+				}
+				/**
+				 * E.g. Opening time added = 6:00 < Opening Time = 08:00 < Closing time = 12:00
+				 * < Closing time added = 13:00
+				 */
+				if (newClosingTime.isAfter(closingTime) && newOpeningTime.isBefore(openingTime)) {
+					throw new IllegalArgumentException(
+							"Opening and closing time must be before existing opening time or after existing closing time.");
+				}
+			}
 		}
 
-		this.openingHours.put(dayOfWeek, openingHour);
+		this.openingHours.add(openingHour);
 	}
 
 	/**
 	 * Removes the opening hours for a specific day of the week.
 	 * 
 	 * @param dayOfWeek the day of the week for the opening hours to remove.
-	 * @throws ArgumentNullException    if the day of the week is null.
-	 * @throws CollectionNullException  if the opening hours collection is null.
-	 * @throws CollectionEmptyException if the opening hours collection is empty.
-	 * @throws ElementNotFoundException if the opening hours for the specified day
-	 *                                  of the week does not exist.
+	 * @throws ArgumentNullException if the day of the week is null or if opening
+	 *                               hour is null.
 	 */
-	public void removeOpeningHours(Week dayOfWeek) {
+	public void removeOpeningHours(Week dayOfWeek, OpeningHour openingHour) {
 		if (dayOfWeek == null) {
 			throw new ArgumentNullException("dayOfWeek");
 		}
+		if (openingHour == null) {
+			throw new ArgumentNullException("openingHour");
+		}
 		if (this.openingHours == null) {
-			throw new CollectionNullException("openingHours");
+			return;
 		}
-		if (this.openingHours.isEmpty()) {
-			throw new CollectionEmptyException("openingHours");
-		}
-		if (!this.openingHours.containsKey(dayOfWeek)) {
-			throw new ElementNotFoundException(dayOfWeek.getDescription());
-		}
-		this.openingHours.remove(dayOfWeek);
+
+		this.openingHours.removeIf(currentOpeningHour -> currentOpeningHour.getDayOfWeek() == dayOfWeek.getValue()
+				&& currentOpeningHour.getOpeningTime().equals(openingHour.getOpeningTime())
+				&& currentOpeningHour.getClosingTime().equals(openingHour.getClosingTime()));
 	}
 
 	// Just to test

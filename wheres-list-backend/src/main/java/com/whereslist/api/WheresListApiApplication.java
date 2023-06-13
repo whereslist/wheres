@@ -3,7 +3,7 @@ package com.whereslist.api;
 import java.math.BigDecimal;
 import java.time.LocalTime;
 import java.util.Arrays;
-import java.util.Map;
+import java.util.List;
 import java.util.Set;
 
 import org.springframework.boot.CommandLineRunner;
@@ -13,19 +13,22 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.i18n.LocaleContextHolder;
 
 import com.whereslist.api.model.Address;
-import com.whereslist.api.model.CallNumber;
 import com.whereslist.api.model.Category;
 import com.whereslist.api.model.Characteristic;
-import com.whereslist.api.model.ClassCategory;
-import com.whereslist.api.model.DivisionCategory;
+import com.whereslist.api.model.City;
+import com.whereslist.api.model.Classe;
+import com.whereslist.api.model.Country;
+import com.whereslist.api.model.Division;
 import com.whereslist.api.model.Establishment;
 import com.whereslist.api.model.Evaluation;
-import com.whereslist.api.model.GroupCategory;
+import com.whereslist.api.model.Grupo;
 import com.whereslist.api.model.OpeningHour;
+import com.whereslist.api.model.PhoneNumber;
 import com.whereslist.api.model.Price;
 import com.whereslist.api.model.PriceRange;
-import com.whereslist.api.model.SectionCategory;
+import com.whereslist.api.model.Section;
 import com.whereslist.api.model.Service;
+import com.whereslist.api.model.State;
 import com.whereslist.api.model.Status;
 import com.whereslist.api.model.Week;
 import com.whereslist.api.repository.EstablishmentRepository;
@@ -42,8 +45,22 @@ public class WheresListApiApplication {
 		return args -> {
 			establishmentRepository.deleteAll();
 
+			// Country
+			Country cou = new Country();
+			cou.setCountry("United States");
+
+			// Sate
+			State sta = new State();
+			sta.setCountry(cou);
+			sta.setState("California");
+
+			// City
+			City cit = new City();
+			cit.setState(sta);
+			cit.setCity("Coolsville");
+
 			// CallNumber
-			CallNumber c = new CallNumber();
+			PhoneNumber c = new PhoneNumber();
 			c.setCountryCode("1");
 			c.setPhoneNumber("123456");
 
@@ -60,82 +77,78 @@ public class WheresListApiApplication {
 			// Address
 			Address a = new Address();
 			a.setEstablishment(mysteryInc); // Owner
-			a.setCity("Coolsvile");
+			a.setCity(cit);
 			a.setAddressType("Street");
 			a.setAddressName("Parker");
 			a.setNumber(123);
 			a.setComplements(Set.of("Next to gas station", "The mystery machine"));
 			a.setPostalCode("7654");
-			a.setState("California");
-			a.setCountry("United States");
 			mysteryInc.setAddress(a);
 
-			// Class
-			ClassCategory classe = new ClassCategory();
-			classe.setName("Class name");
+			// Section
+			Section sec = new Section();
+			sec.setName("Section name");
+
+			// Division
+			Division div = new Division();
+			div.setName("Division name");
+			div.setSection(sec);
 
 			// Group
-			GroupCategory gro = new GroupCategory();
+			Grupo gro = new Grupo();
 			gro.setName("Group name");
-			gro.setClasse(classe);
-					
-			// Division
-			DivisionCategory div = new DivisionCategory();
-			div.setName("Division name");
-			div.setGroup(gro);
-			
-			// Section
-			SectionCategory sec = new SectionCategory();
-			sec.setName("Section name");
-			sec.setDivision(div);
+			gro.setDivision(div);
+
+			// Class
+			Classe classe = new Classe();
+			classe.setName("Class name");
+			classe.setGroup(gro);
 
 			// Category
 			Category ca = new Category();
 			ca.setEstablishments(Arrays.asList(mysteryInc));
-			ca.setSection(sec);
-			
+			ca.setClasse(classe);
+
 			mysteryInc.setCategory(ca); // Owner [special]
 
 			// OpeningHours
 			OpeningHour sunday = new OpeningHour();
 			sunday.setEstablishment(mysteryInc); // Owner
-			sunday.setDayOfWeek(Week.SUNDAY);
-			sunday.setOpeningTime(LocalTime.of(9, 0));
+			sunday.setDayOfWeek(Week.SUNDAY.getValue());
+			sunday.setOpeningTime((LocalTime.of(9, 0)));
 			sunday.setClosingTime(LocalTime.of(23, 30));
 
 			OpeningHour monday = new OpeningHour();
 			monday.setEstablishment(mysteryInc);
-			monday.setDayOfWeek(Week.MONDAY);
+			monday.setDayOfWeek(Week.MONDAY.getValue());
 			monday.setOpeningTime(LocalTime.of(9, 0));
-			monday.setClosingTime(LocalTime.of(23, 30));
+			monday.setClosingTime(LocalTime.of(23, 0));
 
 			OpeningHour tuesday = new OpeningHour();
 			tuesday.setEstablishment(mysteryInc);
-			tuesday.setDayOfWeek(Week.TUESDAY);
+			tuesday.setDayOfWeek(Week.TUESDAY.getValue());
 			tuesday.setOpeningTime(LocalTime.of(9, 0));
 			tuesday.setClosingTime(LocalTime.of(23, 30));
 
 			OpeningHour wednesday = new OpeningHour();
 			wednesday.setEstablishment(mysteryInc);
-			wednesday.setDayOfWeek(Week.WEDNESDAY);
+			wednesday.setDayOfWeek(Week.WEDNESDAY.getValue());
 			wednesday.setOpeningTime(LocalTime.of(9, 0));
 			wednesday.setClosingTime(LocalTime.of(23, 30));
 
 			OpeningHour thursday = new OpeningHour();
 			thursday.setEstablishment(mysteryInc);
-			thursday.setDayOfWeek(Week.THURSDAY);
+			thursday.setDayOfWeek(Week.THURSDAY.getValue());
 			thursday.setOpeningTime(LocalTime.of(9, 0));
 			thursday.setClosingTime(LocalTime.of(23, 30));
 
 			OpeningHour friday = new OpeningHour();
 			friday.setEstablishment(mysteryInc);
-			friday.setDayOfWeek(Week.FRIDAY);
+			friday.setDayOfWeek(Week.FRIDAY.getValue());
 			friday.setOpeningTime(LocalTime.of(8, 0));
 			friday.setClosingTime(LocalTime.of(17, 00));
 
-			mysteryInc.setOpeningHours(Map.of(Week.SUNDAY, sunday, Week.MONDAY, monday, Week.TUESDAY, tuesday,
-					Week.WEDNESDAY, wednesday, Week.THURSDAY, thursday, Week.FRIDAY, friday));
-			
+			mysteryInc.setOpeningHours(List.of(sunday, monday, tuesday, wednesday, thursday, friday));
 			// Evaluation [Just to test]
 			Evaluation e = new Evaluation();
 			e.setEstablishment(mysteryInc);
@@ -158,17 +171,16 @@ public class WheresListApiApplication {
 
 			// Teste
 			/*
-			System.out.println(s2.getPrice().getCurrency());
-			*/
-			
+			 * System.out.println(s2.getPrice().getCurrency());
+			 */
+
 			// Serialize the object to JSON
 			/*
-			ObjectMapper mapper = new ObjectMapper();
-			mapper.registerModule(new JavaTimeModule());
-			mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-			String json = mapper.writeValueAsString(mysteryInc);
-			System.out.println(json);
-			*/
+			 * ObjectMapper mapper = new ObjectMapper(); mapper.registerModule(new
+			 * JavaTimeModule());
+			 * mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS); String json =
+			 * mapper.writeValueAsString(mysteryInc); System.out.println(json);
+			 */
 			establishmentRepository.save(mysteryInc);
 		};
 	}

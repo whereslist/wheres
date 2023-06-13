@@ -9,14 +9,24 @@ import java.util.ResourceBundle;
  * @author Pedro Lucas
  */
 public enum Week {
-	SUNDAY("sunday"), MONDAY("monday"), TUESDAY("tuesday"), WEDNESDAY("wednesday"), THURSDAY("thursday"),
-	FRIDAY("friday"), SATURDAY("saturday");
+	ETERNITY(""),
+	SUNDAY("sunday"),
+	MONDAY("monday"),
+	TUESDAY("tuesday"),
+	WEDNESDAY("wednesday"),
+	THURSDAY("thursday"),
+	FRIDAY("friday"),
+	SATURDAY("saturday");
 
 	private String key;
 	private static ResourceBundle bundle = ResourceBundle.getBundle("days");
-
+	
 	private Week(String key) {
 		this.key = key;
+	}
+	
+	public int getValue() {
+	    return ordinal() + 1;
 	}
 
 	public String getDescription() {

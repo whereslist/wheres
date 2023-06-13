@@ -34,17 +34,17 @@ public final class Category {
 	private List<Establishment> establishments;
 
 	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
-	@JoinColumn(name = "section_id")
-	private SectionCategory section;
+	@JoinColumn(name = "classe_id")
+	private Classe classe;
 
 	public Category() {
 
 	}
 
-	public Category(Long id, List<Establishment> establishments, SectionCategory section) {
+	public Category(Long id, List<Establishment> establishments, Classe classe) {
 		this.id = id;
 		this.establishments = establishments;
-		this.section = section;
+		this.classe = classe;
 	}
 
 	public Long getId() {
@@ -63,12 +63,12 @@ public final class Category {
 		this.establishments = establishments;
 	}
 
-	public SectionCategory getSection() {
-		return section;
+	public Classe getClasse() {
+		return classe;
 	}
 
-	public void setSection(SectionCategory section) {
-		this.section = section;
+	public void setClasse(Classe classe) {
+		this.classe = classe;
 	}
 
 }

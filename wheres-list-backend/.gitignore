@@ -4,8 +4,6 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
- ../wheres-list-doc/
-
 ### STS ###
 .apt_generated
 .classpath
@@ -14,6 +12,11 @@ target/
 .settings
 .springBeans
 .sts4-cache
+
+### Eclipse ###
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
 
 ### IntelliJ IDEA ###
 .idea
@@ -33,3 +36,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Wheres List ###
+ ../wheres-list-doc/

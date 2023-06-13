@@ -12,6 +12,7 @@ import com.whereslist.api.exception.ElementAlreadyPresentException;
 import com.whereslist.api.exception.ElementNotFoundException;
 import com.whereslist.api.exception.MaxElementsExceededException;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
@@ -21,6 +22,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotEmpty;
@@ -46,12 +48,6 @@ public class Address {
 	@JsonIgnore
 	private Establishment establishment;
 
-	/** The city where the establishment is located. */
-	@Column(length = 60, nullable = false)
-	@Length(min = 1, max = 60)
-	@NotEmpty(message = "The city cannot be empty")
-	private String city;
-
 	/** The type of the address, e.g., street, avenue. */
 	@Column(length = 20, nullable = false)
 	@Length(min = 1, max = 20)
@@ -70,7 +66,7 @@ public class Address {
 	private Integer number;
 
 	/** The complements of the address, with maximum 2 values. Can be null. */
-	@CollectionTable(name = "address_complements", joinColumns = @JoinColumn(name = "address_id"))
+	@CollectionTable(name = "address_complement", joinColumns = @JoinColumn(name = "address_id"))
 	@Column(name = "complement", length = 20)
 	@ElementCollection(fetch = FetchType.LAZY, targetClass = String.class)
 	@Size(max = 2, message = "The address can have at most 2 complements")
@@ -81,18 +77,10 @@ public class Address {
 	@Length(min = 1, max = 20)
 	@NotEmpty(message = "The postal code cannot be empty")
 	private String postalCode;
-
-	/** The state where the establishment where located. */
-	@Column(length = 30, nullable = false)
-	@Length(min = 1, max = 30)
-	@NotEmpty(message = "The state cannot be empty")
-	private String state;
-
-	/** The country where the establishment where located. */
-	@Column(length = 30, nullable = false)
-	@Length(min = 1, max = 30)
-	@NotEmpty(message = "The country cannot be empty")
-	private String country;
+	
+	/** The city of the address. */
+	@ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, optional = false)
+	private City city;
 
 	/** The constructor of the object Address without arguments. */
 	public Address() {
@@ -103,27 +91,21 @@ public class Address {
 	 * 
 	 * @param id            The id of the address.
 	 * @param establishment The establishment associated with the address.
-	 * @param city          The city of the address.
 	 * @param addressType   The type of the address (e.g. street, avenue, etc.).
 	 * @param addressName   The name of the address.
 	 * @param number        The number of the address.
 	 * @param complements   The complement(s) of the address (optional).
 	 * @param postalCode    The postal code of the address.
-	 * @param state         The state of the address.
-	 * @param country       The country of the address.
 	 */
-	public Address(Long id, Establishment establishment, String city, String addressType, String addressName,
-			Integer number, Set<String> complements, String postalCode, String state, String country) {
+	public Address(Long id, Establishment establishment, String addressType, String addressName, Integer number,
+			Set<String> complements, String postalCode) {
 		this.id = id;
 		this.establishment = establishment;
-		this.city = city;
 		this.addressType = addressType;
 		this.addressName = addressName;
 		this.number = number;
 		this.complements = complements;
 		this.postalCode = postalCode;
-		this.state = state;
-		this.country = country;
 	}
 
 	public Long getId() {
@@ -140,14 +122,6 @@ public class Address {
 
 	public void setEstablishment(Establishment establishment) {
 		this.establishment = establishment;
-	}
-
-	public String getCity() {
-		return city;
-	}
-
-	public void setCity(String city) {
-		this.city = city;
 	}
 
 	public String getAddressType() {
@@ -199,21 +173,13 @@ public class Address {
 	public void setPostalCode(String postalCode) {
 		this.postalCode = postalCode;
 	}
-
-	public String getState() {
-		return state;
+	
+	public City getCity() {
+		return city;
 	}
 
-	public void setState(String state) {
-		this.state = state;
-	}
-
-	public String getCountry() {
-		return country;
-	}
-
-	public void setCountry(String country) {
-		this.country = country;
+	public void setCity(City city) {
+		this.city = city;
 	}
 
 	/**
