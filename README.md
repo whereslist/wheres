@@ -1,7 +1,10 @@
+
 <h1 align="center">
+
+![WheresInc](WHERESlogo.png)
+
 Wheres List
 </h1>
-
 
 ### Project status
 In progress.
@@ -31,10 +34,10 @@ In progress.
 
 
 ### How to run
-In your IDE run the class WheresListApiApplication or in the terminal run: 
+In your IDE run the class WheresListApiApplication, or in the terminal run: 
 
-`$ ./mvnw clean spring-boot:run` 
+`$ ./mvnw clean spring-boot:run` (Windows OS)
 
-or 
-
-`$ mvn clean spring-boot:run`.
+ or 
+ 
+ `$ mvn clean spring-boot:run` (Linux OS).
