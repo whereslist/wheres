@@ -67,7 +67,7 @@ public class WheresListApiApplication {
 			// Establishment
 			Establishment mysteryInc = new Establishment();
 			mysteryInc.setName("Mystery, Inc");
-			mysteryInc.setCallNumber(c);
+			mysteryInc.setPhoneNumber(c);
 			mysteryInc.setCharacteristics(
 					Set.of(Characteristic.GEOGRAPHIC_AMPLITUDE_COUNTRYWIDE, Characteristic.AT_HOME_SERVICE));
 			mysteryInc.setStatus(Status.OPEN);

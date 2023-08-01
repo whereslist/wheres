@@ -26,7 +26,7 @@ public enum Week {
 	}
 	
 	public int getValue() {
-	    return ordinal() + 1;
+	    return ordinal();
 	}
 
 	public String getDescription() {

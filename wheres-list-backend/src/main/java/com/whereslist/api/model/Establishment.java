@@ -174,7 +174,7 @@ public class Establishment {
 		return phoneNumber;
 	}
 
-	public void setCallNumber(PhoneNumber phoneNumber) {
+	public void setPhoneNumber(PhoneNumber phoneNumber) {
 		this.phoneNumber = phoneNumber;
 	}
 
@@ -192,10 +192,6 @@ public class Establishment {
 
 	public void setOpeningHours(List<OpeningHour> openingHours) {
 		this.openingHours = openingHours;
-	}
-
-	public void setPhoneNumber(PhoneNumber phoneNumber) {
-		this.phoneNumber = phoneNumber;
 	}
 
 	public List<Evaluation> getEvaluations() {
