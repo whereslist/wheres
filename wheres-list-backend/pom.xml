@@ -13,7 +13,7 @@
 	<artifactId>wheres-list-api</artifactId>
 	<version>1.0</version>
 	<name>wheres-list-backend</name>
-	<description>The friendly neighborhood</description>
+	<description>Finding List</description>
 	<properties>
 		<java.version>18</java.version>
 	</properties>

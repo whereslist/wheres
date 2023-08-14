@@ -32,4 +32,24 @@ public class EstablishmentService {
 		return establishmentRepository.findById(id);
 	}
 
+	public Establishment create(Establishment establishment) {
+		return establishmentRepository.save(establishment);
+	}
+
+	public Optional<Establishment> update(Long id, Establishment establishment) {
+		if (establishmentRepository.existsById(id)) {
+			establishment.setId(id);
+			return Optional.of(establishmentRepository.save(establishment));
+		}
+		return Optional.empty();
+	}
+
+	public boolean delete(Long id) {
+		if (establishmentRepository.existsById(id)) {
+			establishmentRepository.deleteById(id);
+			return true;
+		}
+		return false;
+	}
+
 }

@@ -77,9 +77,9 @@ public class Address {
 	@Length(min = 1, max = 20)
 	@NotEmpty(message = "The postal code cannot be empty")
 	private String postalCode;
-	
+
 	/** The city of the address. */
-	@ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, optional = false)
+	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false)
 	private City city;
 
 	/** The constructor of the object Address without arguments. */

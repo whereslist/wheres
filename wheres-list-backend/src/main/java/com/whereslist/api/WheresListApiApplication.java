@@ -12,6 +12,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.i18n.LocaleContextHolder;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.whereslist.api.model.Address;
 import com.whereslist.api.model.Category;
 import com.whereslist.api.model.Characteristic;
@@ -176,10 +179,11 @@ public class WheresListApiApplication {
 
 			// Serialize the object to JSON
 			/*
-			 * ObjectMapper mapper = new ObjectMapper(); mapper.registerModule(new
-			 * JavaTimeModule());
-			 * mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS); String json =
-			 * mapper.writeValueAsString(mysteryInc); System.out.println(json);
+			 * ObjectMapper mapper = new ObjectMapper(); 
+			 * mapper.registerModule(new JavaTimeModule());
+			 * mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS); 
+			 * String json = mapper.writeValueAsString(mysteryInc); 
+			 * System.out.println(json);
 			 */
 			establishmentRepository.save(mysteryInc);
 		};
