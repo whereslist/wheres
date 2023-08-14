@@ -8,6 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Address;
 import com.whereslist.api.model.City;
 import com.whereslist.api.repository.AddressRepository;
@@ -43,28 +44,23 @@ public class AddressService {
 		return addressRepository.save(address);
 	}
 
-	public Optional<Address> update(Long id, Address updatedAddress, Long cityId) {
+	public Optional<Address> update(Long id, Address address, Long cityId) {
 		return addressRepository.findById(id).map(existingAddress -> {
 			City city = cityRepository.findById(cityId)
 					.orElseThrow(() -> new EntityNotFoundException("City not found with ID: " + cityId));
 
 			existingAddress.setCity(city);
-
-			existingAddress.setAddressType(updatedAddress.getAddressType());
-			existingAddress.setAddressName(updatedAddress.getAddressName());
-			existingAddress.setNumber(updatedAddress.getNumber());
-			existingAddress.setComplements(updatedAddress.getComplements());
-			existingAddress.setPostalCode(updatedAddress.getPostalCode());
+			existingAddress.setAddressType(address.getAddressType());
+			existingAddress.setAddressName(address.getAddressName());
+			existingAddress.setNumber(address.getNumber());
+			existingAddress.setComplements(address.getComplements());
+			existingAddress.setPostalCode(address.getPostalCode());
 
 			return addressRepository.save(existingAddress);
 		});
 	}
 
-	public boolean delete(Long id) {
-		if (addressRepository.existsById(id)) {
-			addressRepository.deleteById(id);
-			return true;
-		}
-		return false;
+	public void delete(Long id) {
+		addressRepository.delete(addressRepository.findById(id).orElseThrow(() -> new RecordNotFoundException(id)));
 	}
 }

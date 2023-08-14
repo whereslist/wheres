@@ -23,11 +23,12 @@ import com.whereslist.api.service.CityService;
 
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 @RestController
-@RequestMapping("/addresses")
+@RequestMapping("/api/addresses")
 public class AddressController {
-
 	private final AddressService addressService;
 	private final CityService cityService;
 
@@ -42,7 +43,7 @@ public class AddressController {
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<Address> findById(@PathVariable Long id) {
+	public ResponseEntity<Address> findById(@PathVariable @NotNull @Positive Long id) {
 		Address address = addressService.findById(id)
 				.orElseThrow(() -> new EntityNotFoundException("Address not found with ID: " + id));
 
@@ -50,7 +51,7 @@ public class AddressController {
 	}
 
 	@PostMapping
-	public ResponseEntity<Address> create(@RequestBody @Valid Address address, @RequestParam Long cityId) {
+	public ResponseEntity<Address> create(@RequestBody @Valid Address address, @RequestParam @NotNull @Positive Long cityId) {
 		City city = cityService.findById(cityId)
 				.orElseThrow(() -> new EntityNotFoundException("City not found with ID: " + cityId));
 		address.setCity(city);
@@ -59,17 +60,15 @@ public class AddressController {
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<Address> update(@PathVariable Long id, @RequestBody @Valid Address address, @RequestParam Long cityId) {
+	public ResponseEntity<Address> update(@PathVariable @NotNull @Positive Long id, @RequestBody @Valid Address address,
+			@RequestParam Long cityId) {
 		Optional<Address> updatedAddress = addressService.update(id, address, cityId);
 		return updatedAddress.map(recordUpdated -> ResponseEntity.ok().body(recordUpdated))
 				.orElse(ResponseEntity.notFound().build());
 	}
 
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> delete(@PathVariable Long id) {
-		if (addressService.delete(id)) {
-			return ResponseEntity.noContent().build();
-		}
-		return ResponseEntity.notFound().build();
+	public void delete(@PathVariable @NotNull @Positive Long id) {
+		addressService.delete(id);
 	}
 }

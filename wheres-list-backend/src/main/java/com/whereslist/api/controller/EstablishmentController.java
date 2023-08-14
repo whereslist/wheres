@@ -19,9 +19,11 @@ import com.whereslist.api.model.Establishment;
 import com.whereslist.api.service.EstablishmentService;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 @RestController
-@RequestMapping("/establishments")
+@RequestMapping("/api/establishments")
 public class EstablishmentController {
 	private final EstablishmentService establishmentService;
 
@@ -35,7 +37,7 @@ public class EstablishmentController {
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<Establishment> findById(@PathVariable Long id) {
+	public ResponseEntity<Establishment> findById(@PathVariable @NotNull @Positive Long id) {
 		return establishmentService.findById(id).map(recordFound -> ResponseEntity.ok().body(recordFound))
 				.orElse(ResponseEntity.notFound().build());
 	}
@@ -47,7 +49,7 @@ public class EstablishmentController {
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<Establishment> update(@PathVariable Long id,
+	public ResponseEntity<Establishment> update(@PathVariable @NotNull @Positive Long id,
 			@RequestBody @Valid Establishment establishment) {
 		Optional<Establishment> updatedEstablishment = establishmentService.update(id, establishment);
 		return updatedEstablishment.map(recordUpdated -> ResponseEntity.ok().body(recordUpdated))
@@ -55,7 +57,7 @@ public class EstablishmentController {
 	}
 
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> delete(@PathVariable Long id) {
+	public ResponseEntity<Void> delete(@PathVariable @NotNull @Positive Long id) {
 		if (establishmentService.delete(id)) {
 			return ResponseEntity.noContent().build();
 		}
