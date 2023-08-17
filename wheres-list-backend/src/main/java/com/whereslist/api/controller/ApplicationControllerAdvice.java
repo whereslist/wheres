@@ -5,19 +5,15 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.whereslist.api.exception.ArgumentNullException;
+import com.whereslist.api.exception.ElementAlreadyPresentException;
 import com.whereslist.api.exception.ElementNotFoundException;
-import com.whereslist.api.exception.RecordNotFoundException;
+import com.whereslist.api.exception.MaxElementsExceededException;
 
 import jakarta.persistence.EntityNotFoundException;
 
 @RestControllerAdvice
 public class ApplicationControllerAdvice {
-
-	@ExceptionHandler(RecordNotFoundException.class)
-	@ResponseStatus(HttpStatus.NOT_FOUND)
-	public String handleRecordNotFoundException(RecordNotFoundException recordNotFoundException) {
-		return recordNotFoundException.getMessage();
-	}
 
 	@ExceptionHandler(ElementNotFoundException.class)
 	@ResponseStatus(HttpStatus.NOT_FOUND)
@@ -29,5 +25,29 @@ public class ApplicationControllerAdvice {
 	@ResponseStatus(HttpStatus.NOT_FOUND)
 	public String handleEntityNotFoundException(EntityNotFoundException entityNotFoundException) {
 		return entityNotFoundException.getMessage();
+	}
+	
+	@ExceptionHandler(IllegalArgumentException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public String handleIllegalArgumentException(IllegalArgumentException illegalArgumentException) {
+		return illegalArgumentException.getMessage();
+	}
+	
+	@ExceptionHandler(ArgumentNullException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public String handleIllegalArgumentException(ArgumentNullException argumentNullException) {
+		return argumentNullException.getMessage();
+	}
+	
+	@ExceptionHandler(ElementAlreadyPresentException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public String handleElementAlreadyPresentException(ElementAlreadyPresentException elementAlreadyPresentException) {
+		return elementAlreadyPresentException.getMessage();
+	}
+	
+	@ExceptionHandler(MaxElementsExceededException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public String handleMaxElementsExceededException(MaxElementsExceededException maxElementsExceededException) {
+		return maxElementsExceededException.getMessage();
 	}
 }

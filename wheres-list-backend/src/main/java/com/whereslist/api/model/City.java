@@ -27,7 +27,7 @@ public class City {
 	@NotEmpty(message = "The city cannot be empty")
 	private String city;
 	
-	@ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, optional = false)
+	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false)
 	private State state;
 
 	public Long getId() {

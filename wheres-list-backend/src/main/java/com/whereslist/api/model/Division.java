@@ -27,7 +27,7 @@ public final class Division {
 	@Column(nullable = false)
 	private String name;
 
-	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
+	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
 	@JoinColumn(name = "section_id")
 	private Section section;
 

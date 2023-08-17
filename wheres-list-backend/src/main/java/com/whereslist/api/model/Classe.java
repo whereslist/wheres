@@ -27,7 +27,7 @@ public final class Classe {
 	@Column(nullable = false)
 	private String name;
 
-	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
+	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
 	@JoinColumn(name = "group_id")
 	private Grupo group;
 

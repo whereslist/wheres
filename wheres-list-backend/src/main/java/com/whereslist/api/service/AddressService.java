@@ -8,7 +8,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Address;
 import com.whereslist.api.model.City;
 import com.whereslist.api.repository.AddressRepository;
@@ -32,8 +31,10 @@ public class AddressService {
 		return addressRepository.findAll(pageable);
 	}
 
-	public List<Address> list() {
-		return addressRepository.findAll();
+	public List<Address> listForCity(Long cityId) {
+		City city = cityRepository.findById(cityId)
+				.orElseThrow(() -> new EntityNotFoundException("City not found with ID: " + cityId));
+		return addressRepository.findByCity(city);
 	}
 
 	public Optional<Address> findById(Long id) {
@@ -61,6 +62,7 @@ public class AddressService {
 	}
 
 	public void delete(Long id) {
-		addressRepository.delete(addressRepository.findById(id).orElseThrow(() -> new RecordNotFoundException(id)));
+		addressRepository.delete(addressRepository.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Address not found with ID: " + id)));
 	}
 }

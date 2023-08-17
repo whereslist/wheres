@@ -9,15 +9,21 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.model.City;
+import com.whereslist.api.model.State;
 import com.whereslist.api.repository.CityRepository;
+import com.whereslist.api.repository.StateRepository;
+
+import jakarta.persistence.EntityNotFoundException;
 
 @Validated
 @Service
 public class CityService {
 	private final CityRepository cityRepository;
+	private final StateRepository stateRepository;
 
-	public CityService(CityRepository cityRepository) {
+	public CityService(CityRepository cityRepository, StateRepository stateRepository) {
 		this.cityRepository = cityRepository;
+		this.stateRepository = stateRepository;
 	}
 
 	public Page<City> listPageable(Pageable pageable) {
@@ -26,6 +32,12 @@ public class CityService {
 
 	public List<City> list() {
 		return cityRepository.findAll();
+	}
+
+	public List<City> listForState(Long stateId) {
+		State state = stateRepository.findById(stateId)
+				.orElseThrow(() -> new EntityNotFoundException("State not found with ID: " + stateId));
+		return cityRepository.findByState(state);
 	}
 
 	public Optional<City> findById(Long id) {

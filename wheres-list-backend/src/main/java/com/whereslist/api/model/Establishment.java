@@ -77,14 +77,14 @@ public class Establishment {
 
 	/** The category of the establishment. */
 	@JoinColumn(name = "category_id")
-	@ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, optional = false)
+	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false)
 	@NotNull(message = "The category cannot be null")
 	@Valid
 	private Category category;
 
 	/** The opening hours of the establishment. Can be null. */
-	@Column(name = "opening_hour")
-	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "establishment", orphanRemoval = true)
+	// @Column(name = "opening_hour")
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
 	private List<OpeningHour> openingHours = new ArrayList<>();
 
 	/** The evaluations of the establishment given by the users. Can be null. */
@@ -268,14 +268,18 @@ public class Establishment {
 	 * @throws ArgumentNullException    if the day of the week or opening hour is
 	 *                                  null.
 	 * @throws ArgumentNullException    if the opening or closing time is null.
-	 * @throws IllegalArgumentException if the closing time is earlier than the
+	 * @throws IllegalArgumentException if the day of the week is less o equals 0 or
+	 *                                  if the closing time is earlier than the
 	 *                                  opening time or if the closing time is
 	 *                                  earlier than the opening time of the
-	 *                                  previous opening hours.
+	 *                                  previous opening hours or if the opening
+	 *                                  time is equals the opening time added and/or
+	 *                                  the closing time is equals the closing time
+	 *                                  added.
 	 */
-	public void addOpeningHours(Week dayOfWeek, OpeningHour openingHour) {
-		if (dayOfWeek == null) {
-			throw new ArgumentNullException("dayOfWeek");
+	public void addOpeningHours(int dayOfWeek, OpeningHour openingHour) {
+		if (dayOfWeek <= 0) {
+			throw new IllegalArgumentException("The day of the week cannot be less or equals 0.");
 		}
 		if (openingHour == null) {
 			throw new ArgumentNullException("openingHour");
@@ -298,10 +302,20 @@ public class Establishment {
 			throw new IllegalArgumentException("Opening time cannot be later than closing hours.");
 		}
 		for (OpeningHour currentOpeningHour : this.openingHours) {
-			if (currentOpeningHour.getDayOfWeek() == dayOfWeek.getValue()) {
+
+			if (currentOpeningHour.getDayOfWeek() == dayOfWeek) {
 
 				LocalTime openingTime = currentOpeningHour.getOpeningTime();
 				LocalTime closingTime = currentOpeningHour.getClosingTime();
+
+				/**
+				 * E.g. Opening time = 08:00 == Opening time added = 08:00 and/or Closing time =
+				 * 12:00 == Closing time add == 12:00.
+				 */
+				if ((newOpeningTime == openingTime) || (newClosingTime == closingTime)) {
+					throw new IllegalArgumentException(
+							"The opening time or closing time entered cannot be equals the existing opening or closing times.");
+				}
 				/**
 				 * E.g. Opening time = 08:00 < Opening time added = 10:00 < Closing time =
 				 * 12:00.
@@ -335,12 +349,13 @@ public class Establishment {
 	 * Removes the opening hours for a specific day of the week.
 	 * 
 	 * @param dayOfWeek the day of the week for the opening hours to remove.
-	 * @throws ArgumentNullException if the day of the week is null or if opening
-	 *                               hour is null.
+	 * @throws IllegalArgumentException if the day of the week is less or equals 0.
+	 * @throws ArgumentNullException    if the day of the week is null or if opening
+	 *                                  hour is null.
 	 */
-	public void removeOpeningHours(Week dayOfWeek, OpeningHour openingHour) {
-		if (dayOfWeek == null) {
-			throw new ArgumentNullException("dayOfWeek");
+	public void removeOpeningHours(int dayOfWeek, OpeningHour openingHour) {
+		if (dayOfWeek <= 0) {
+			throw new IllegalArgumentException("The day of the week cannot be less or equals 0.");
 		}
 		if (openingHour == null) {
 			throw new ArgumentNullException("openingHour");
@@ -349,7 +364,7 @@ public class Establishment {
 			return;
 		}
 
-		this.openingHours.removeIf(currentOpeningHour -> currentOpeningHour.getDayOfWeek() == dayOfWeek.getValue()
+		this.openingHours.removeIf(currentOpeningHour -> currentOpeningHour.getDayOfWeek() == dayOfWeek
 				&& currentOpeningHour.getOpeningTime().equals(openingHour.getOpeningTime())
 				&& currentOpeningHour.getClosingTime().equals(openingHour.getClosingTime()));
 	}
@@ -415,8 +430,10 @@ public class Establishment {
 				maxCount = entry.getValue();
 			}
 		}
+		if (mostFrequentPriceRange != null) {
+			this.priceRange = mostFrequentPriceRange.toString();
+		}
 
-		this.priceRange = mostFrequentPriceRange.toString();
 	}
 
 	/**
@@ -444,12 +461,10 @@ public class Establishment {
 		if (this.characteristics.size() == 4) {
 			throw new MaxElementsExceededException(4, "characteristics");
 		}
-		if (characteristic == Characteristic.STUDY_WORK_SPACE) {
-			if (this.characteristics.contains(Characteristic.KARAOKE)
-					|| this.characteristics.contains(Characteristic.LIVE_MUSIC)) {
-				throw new IllegalArgumentException(
-						"Cannot add space to study or work because karaoke or live music is present.");
-			}
+		if (characteristic == Characteristic.STUDY_WORK_SPACE && (this.characteristics.contains(Characteristic.KARAOKE)
+				|| this.characteristics.contains(Characteristic.LIVE_MUSIC))) {
+			throw new IllegalArgumentException(
+					"Cannot add space to study or work because karaoke or live music is present.");
 		}
 		characteristics.add(characteristic);
 	}

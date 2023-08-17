@@ -67,7 +67,7 @@ public class Address {
 
 	/** The complements of the address, with maximum 2 values. Can be null. */
 	@CollectionTable(name = "address_complement", joinColumns = @JoinColumn(name = "address_id"))
-	@Column(name = "complement", length = 20)
+	@Column(name = "complement", length = 42)
 	@ElementCollection(fetch = FetchType.LAZY, targetClass = String.class)
 	@Size(max = 2, message = "The address can have at most 2 complements")
 	private Set<String> complements;

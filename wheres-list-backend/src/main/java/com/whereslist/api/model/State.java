@@ -20,19 +20,19 @@ import jakarta.validation.constraints.NotEmpty;
  */
 @Entity
 public class State {
-	
+
 	/** The unique identifier of the state. */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	/** The state where the establishment is located. */
 	@Column(length = 30, nullable = false)
 	@Length(min = 1, max = 30)
 	@NotEmpty(message = "The state cannot be empty")
 	private String state;
-	
-	@ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, optional = false)
+
+	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false)
 	private Country country;
 
 	public Long getId() {

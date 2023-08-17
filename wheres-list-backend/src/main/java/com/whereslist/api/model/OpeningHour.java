@@ -3,18 +3,15 @@ package com.whereslist.api.model;
 import java.time.LocalTime;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 
 /**
- * The opening and closing time of an establishment on a day of the week. Can be
+ * The opening and closing time on a day of the week. Can be
  * null.
  * 
  * @since 1.0
@@ -27,12 +24,6 @@ public class OpeningHour {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-
-	/** The establishment that has an opening hour. */
-	@ManyToOne
-	@JoinColumn(name = "establishment_id")
-	@JsonIgnore
-	private Establishment establishment;
 
 	@Column(name = "day_of_week")
 	private int dayOfWeek;
@@ -49,10 +40,8 @@ public class OpeningHour {
 	public OpeningHour() {
 	}
 
-	public OpeningHour(Long id, Establishment establishment, int dayOfWeek, LocalTime openingTime,
-			LocalTime closingTime) {
+	public OpeningHour(Long id, int dayOfWeek, LocalTime openingTime, LocalTime closingTime) {
 		this.id = id;
-		this.establishment = establishment;
 		this.dayOfWeek = dayOfWeek;
 		this.openingTime = openingTime;
 		this.closingTime = closingTime;
@@ -64,14 +53,6 @@ public class OpeningHour {
 
 	public void setId(Long id) {
 		this.id = id;
-	}
-
-	public Establishment getEstablishment() {
-		return establishment;
-	}
-
-	public void setEstablishment(Establishment establishment) {
-		this.establishment = establishment;
 	}
 
 	public int getDayOfWeek() {

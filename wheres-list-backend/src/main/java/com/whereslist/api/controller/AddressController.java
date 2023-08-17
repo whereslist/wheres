@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -27,7 +26,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 @RestController
-@RequestMapping("/api/addresses")
+@RequestMapping("/api")
 public class AddressController {
 	private final AddressService addressService;
 	private final CityService cityService;
@@ -37,21 +36,25 @@ public class AddressController {
 		this.cityService = cityService;
 	}
 
-	@GetMapping
-	public @ResponseBody List<Address> list() {
-		return addressService.list();
+	@GetMapping("/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses")
+	public @ResponseBody List<Address> listAddressesForCity(@PathVariable @NotNull @Positive Long countryId,
+			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId) {
+		return addressService.listForCity(cityId);
 	}
 
-	@GetMapping("/{id}")
-	public ResponseEntity<Address> findById(@PathVariable @NotNull @Positive Long id) {
-		Address address = addressService.findById(id)
-				.orElseThrow(() -> new EntityNotFoundException("Address not found with ID: " + id));
-
+	@GetMapping("/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
+	public ResponseEntity<Address> findById(@PathVariable @NotNull @Positive Long countryId,
+			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId,
+			@PathVariable @NotNull @Positive Long addressId) {
+		Address address = addressService.findById(addressId)
+				.orElseThrow(() -> new EntityNotFoundException("Address not found with ID: " + addressId));
 		return ResponseEntity.ok(address);
 	}
 
-	@PostMapping
-	public ResponseEntity<Address> create(@RequestBody @Valid Address address, @RequestParam @NotNull @Positive Long cityId) {
+	@PostMapping("/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses")
+	public ResponseEntity<Address> create(@PathVariable @NotNull @Positive Long countryId,
+			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId,
+			@RequestBody @Valid Address address) {
 		City city = cityService.findById(cityId)
 				.orElseThrow(() -> new EntityNotFoundException("City not found with ID: " + cityId));
 		address.setCity(city);
@@ -59,16 +62,18 @@ public class AddressController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdAddress);
 	}
 
-	@PutMapping("/{id}")
-	public ResponseEntity<Address> update(@PathVariable @NotNull @Positive Long id, @RequestBody @Valid Address address,
-			@RequestParam Long cityId) {
-		Optional<Address> updatedAddress = addressService.update(id, address, cityId);
+	@PutMapping("/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
+	public ResponseEntity<Address> update(@PathVariable @NotNull @Positive Long countryId,
+			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId,
+			@PathVariable @NotNull @Positive Long addressId, @RequestBody @Valid Address address) {
+		Optional<Address> updatedAddress = addressService.update(addressId, address, cityId);
 		return updatedAddress.map(recordUpdated -> ResponseEntity.ok().body(recordUpdated))
 				.orElse(ResponseEntity.notFound().build());
 	}
 
-	@DeleteMapping("/{id}")
-	public void delete(@PathVariable @NotNull @Positive Long id) {
-		addressService.delete(id);
+	@DeleteMapping("/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
+	public void delete(@PathVariable @NotNull @Positive Long countryId, @PathVariable @NotNull @Positive Long stateId,
+			@PathVariable @NotNull @Positive Long cityId, @PathVariable @NotNull @Positive Long addressId) {
+		addressService.delete(addressId);
 	}
 }

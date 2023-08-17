@@ -113,37 +113,37 @@ public class WheresListApiApplication {
 
 			// OpeningHours
 			OpeningHour sunday = new OpeningHour();
-			sunday.setEstablishment(mysteryInc); // Owner
+			//sunday.setEstablishment(mysteryInc); // Owner
 			sunday.setDayOfWeek(Week.SUNDAY.getValue());
 			sunday.setOpeningTime((LocalTime.of(9, 0)));
 			sunday.setClosingTime(LocalTime.of(23, 30));
 
 			OpeningHour monday = new OpeningHour();
-			monday.setEstablishment(mysteryInc);
+			//monday.setEstablishment(mysteryInc);
 			monday.setDayOfWeek(Week.MONDAY.getValue());
 			monday.setOpeningTime(LocalTime.of(9, 0));
 			monday.setClosingTime(LocalTime.of(23, 0));
 
 			OpeningHour tuesday = new OpeningHour();
-			tuesday.setEstablishment(mysteryInc);
+			//tuesday.setEstablishment(mysteryInc);
 			tuesday.setDayOfWeek(Week.TUESDAY.getValue());
 			tuesday.setOpeningTime(LocalTime.of(9, 0));
 			tuesday.setClosingTime(LocalTime.of(23, 30));
 
 			OpeningHour wednesday = new OpeningHour();
-			wednesday.setEstablishment(mysteryInc);
+			//wednesday.setEstablishment(mysteryInc);
 			wednesday.setDayOfWeek(Week.WEDNESDAY.getValue());
 			wednesday.setOpeningTime(LocalTime.of(9, 0));
 			wednesday.setClosingTime(LocalTime.of(23, 30));
 
 			OpeningHour thursday = new OpeningHour();
-			thursday.setEstablishment(mysteryInc);
+			//thursday.setEstablishment(mysteryInc);
 			thursday.setDayOfWeek(Week.THURSDAY.getValue());
 			thursday.setOpeningTime(LocalTime.of(9, 0));
 			thursday.setClosingTime(LocalTime.of(23, 30));
 
 			OpeningHour friday = new OpeningHour();
-			friday.setEstablishment(mysteryInc);
+			//friday.setEstablishment(mysteryInc);
 			friday.setDayOfWeek(Week.FRIDAY.getValue());
 			friday.setOpeningTime(LocalTime.of(8, 0));
 			friday.setClosingTime(LocalTime.of(17, 00));

@@ -33,7 +33,7 @@ public final class Category {
 	@JsonIgnore
 	private List<Establishment> establishments;
 
-	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
+	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
 	@JoinColumn(name = "classe_id")
 	private Classe classe;
 

@@ -15,7 +15,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.whereslist.api.model.Address;
 import com.whereslist.api.model.Establishment;
+import com.whereslist.api.service.AddressService;
 import com.whereslist.api.service.EstablishmentService;
 
 import jakarta.validation.Valid;
@@ -26,9 +28,11 @@ import jakarta.validation.constraints.Positive;
 @RequestMapping("/api/establishments")
 public class EstablishmentController {
 	private final EstablishmentService establishmentService;
+	private final AddressService addressService;
 
-	public EstablishmentController(EstablishmentService establishmentService) {
+	public EstablishmentController(EstablishmentService establishmentService, AddressService addressService) {
 		this.establishmentService = establishmentService;
+		this.addressService = addressService;
 	}
 
 	@GetMapping
@@ -44,6 +48,8 @@ public class EstablishmentController {
 
 	@PostMapping
 	public ResponseEntity<Establishment> create(@RequestBody @Valid Establishment establishment) {
+		Address savedAddress = addressService.create(establishment.getAddress());
+        establishment.setAddress(savedAddress);
 		Establishment createdEstablishment = establishmentService.create(establishment);
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdEstablishment);
 	}
