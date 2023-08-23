@@ -1,10 +1,15 @@
 package com.whereslist.api.model;
 
-import jakarta.persistence.Column;
+import org.springframework.context.i18n.LocaleContextHolder;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 
 /**
  * The section of an category.
@@ -20,15 +25,19 @@ public final class Section {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@Column(nullable = false)
 	private String name;
+
+	@JoinColumn(name = "text_id")
+	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+	private Text text;
 
 	public Section() {
 	}
 
-	public Section(Long id, String name) {
+	public Section(Long id, Text text, String name) {
 		this.id = id;
 		this.name = name;
+		this.text = text;
 	}
 
 	public Long getId() {
@@ -40,11 +49,28 @@ public final class Section {
 	}
 
 	public String getName() {
+		String lang = LocaleContextHolder.getLocale().getLanguage();
+		if (lang.equals("en")) {
+			return name;
+		}
+		String translation = this.text.getTextTranslated(lang);
+
+		if (translation != null) {
+			return translation;
+		}
 		return name;
 	}
 
 	public void setName(String name) {
 		this.name = name;
+	}
+
+	public Text getText() {
+		return text;
+	}
+
+	public void setText(Text text) {
+		this.text = text;
 	}
 
 }

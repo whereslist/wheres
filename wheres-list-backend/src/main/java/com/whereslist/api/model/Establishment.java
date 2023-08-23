@@ -83,7 +83,7 @@ public class Establishment {
 	private Category category;
 
 	/** The opening hours of the establishment. Can be null. */
-	// @Column(name = "opening_hour")
+	//@Column(name = "opening_hour")
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
 	private List<OpeningHour> openingHours = new ArrayList<>();
 

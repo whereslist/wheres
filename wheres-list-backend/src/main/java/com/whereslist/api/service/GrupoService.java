@@ -28,6 +28,10 @@ public class GrupoService {
 		return grupoRepository.findAll();
 	}
 
+	public List<Grupo> listByLanguage(String languageCode) {
+	    return grupoRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
+	}
+	
 	public Optional<Grupo> findById(Long id) {
 		return grupoRepository.findById(id);
 	}

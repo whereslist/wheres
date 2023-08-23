@@ -1,7 +1,10 @@
 package com.whereslist.api.controller;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -9,6 +12,8 @@ import com.whereslist.api.exception.ArgumentNullException;
 import com.whereslist.api.exception.ElementAlreadyPresentException;
 import com.whereslist.api.exception.ElementNotFoundException;
 import com.whereslist.api.exception.MaxElementsExceededException;
+import com.whereslist.api.exception.ValidationDetail;
+import com.whereslist.api.exception.ValidationErrorResponse;
 
 import jakarta.persistence.EntityNotFoundException;
 
@@ -20,34 +25,47 @@ public class ApplicationControllerAdvice {
 	public String handleElementNotFoundException(ElementNotFoundException elementNotFoundException) {
 		return elementNotFoundException.getMessage();
 	}
-	
+
 	@ExceptionHandler(EntityNotFoundException.class)
 	@ResponseStatus(HttpStatus.NOT_FOUND)
 	public String handleEntityNotFoundException(EntityNotFoundException entityNotFoundException) {
 		return entityNotFoundException.getMessage();
 	}
-	
+
 	@ExceptionHandler(IllegalArgumentException.class)
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public String handleIllegalArgumentException(IllegalArgumentException illegalArgumentException) {
 		return illegalArgumentException.getMessage();
 	}
-	
+
 	@ExceptionHandler(ArgumentNullException.class)
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public String handleIllegalArgumentException(ArgumentNullException argumentNullException) {
 		return argumentNullException.getMessage();
 	}
-	
+
 	@ExceptionHandler(ElementAlreadyPresentException.class)
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public String handleElementAlreadyPresentException(ElementAlreadyPresentException elementAlreadyPresentException) {
 		return elementAlreadyPresentException.getMessage();
 	}
-	
+
 	@ExceptionHandler(MaxElementsExceededException.class)
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public String handleMaxElementsExceededException(MaxElementsExceededException maxElementsExceededException) {
 		return maxElementsExceededException.getMessage();
 	}
+
+	@ExceptionHandler(MethodArgumentNotValidException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	@ResponseBody
+	ValidationErrorResponse handleMethodArgumentNotValidException(
+			MethodArgumentNotValidException methodArgumentNotValidException) {
+		ValidationErrorResponse error = new ValidationErrorResponse();
+		for (FieldError fieldError : methodArgumentNotValidException.getBindingResult().getFieldErrors()) {
+			error.getDetails().add(new ValidationDetail(fieldError.getField(), fieldError.getDefaultMessage()));
+		}
+		return error;
+	}
+
 }

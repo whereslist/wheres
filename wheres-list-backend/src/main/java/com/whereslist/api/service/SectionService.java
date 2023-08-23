@@ -28,6 +28,10 @@ public class SectionService {
 		return sectionRepository.findAll();
 	}
 
+	public List<Section> listByLanguage(String languageCode) {
+		return sectionRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
+	}
+
 	public Optional<Section> findById(Long id) {
 		return sectionRepository.findById(id);
 	}

@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -33,10 +34,19 @@ public class CityController {
 		return cityService.list().stream().map(cityMapper::toDTO).toList();
 	}
 
+	@GetMapping("/cities/lang/{languageCode}")
+	public @ResponseBody List<CityDTO> listByLanguage(@PathVariable @NotNull String languageCode,
+			@RequestParam(value = "lang", required = false) String langParam) {
+		if (langParam != null) {
+			throw new IllegalArgumentException("Request was not well informed.");
+		}
+		return cityService.listByLanguage(languageCode).stream().map(cityMapper::toDTO).toList();
+	}
+
 	@GetMapping("/countries/{countryId}/states/{stateId}/cities")
 	public @ResponseBody List<CityDTO> listCitiesForState(@PathVariable @NotNull @Positive Long countryId,
 			@PathVariable @NotNull @Positive Long stateId) {
-		return cityService.listForState(stateId).stream().map(cityMapper::toDTO).toList();
+		return cityService.listByState(stateId).stream().map(cityMapper::toDTO).toList();
 	}
 
 	@GetMapping("/countries/{countryId}/states/{stateId}/cities/{citieId}")

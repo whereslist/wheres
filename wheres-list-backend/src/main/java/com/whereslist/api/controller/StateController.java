@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -33,9 +34,28 @@ public class StateController {
 		return stateService.list().stream().map(stateMapper::toDTO).toList();
 	}
 
+	@GetMapping("/states/lang/{languageCode}")
+	public @ResponseBody List<StateDTO> listByLanguage(@PathVariable @NotNull String languageCode,
+			@RequestParam(value = "lang", required = false) String langParam) {
+		if (langParam != null) {
+			throw new IllegalArgumentException("Request was not well informed.");
+		}
+		return stateService.listByLanguage(languageCode).stream().map(stateMapper::toDTO).toList();
+	}
+
 	@GetMapping("/countries/{countryId}/states")
-	public @ResponseBody List<StateDTO> listStatesForCountry(@PathVariable @NotNull @Positive Long countryId) {
-		return stateService.listForCountry(countryId).stream().map(stateMapper::toDTO).toList();
+	public @ResponseBody List<StateDTO> listByCountry(@PathVariable @NotNull @Positive Long countryId) {
+		return stateService.listByCountry(countryId).stream().map(stateMapper::toDTO).toList();
+	}
+
+	@GetMapping("/countries/{countryId}/states/lang/{languageCode}")
+	public @ResponseBody List<StateDTO> listByCountryAndLanguage(@PathVariable @NotNull @Positive Long countryId,
+			@PathVariable @NotNull String languageCode,
+			@RequestParam(value = "lang", required = false) String langParam) {
+		if (langParam != null) {
+			throw new IllegalArgumentException("Request was not well informed.");
+		}
+		return stateService.listByCountryAndLanguage(countryId, languageCode).stream().map(stateMapper::toDTO).toList();
 	}
 
 	@GetMapping("/countries/{countryId}/states/{stateId}")

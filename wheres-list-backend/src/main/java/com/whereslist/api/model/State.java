@@ -1,6 +1,7 @@
 package com.whereslist.api.model;
 
 import org.hibernate.validator.constraints.Length;
+import org.springframework.context.i18n.LocaleContextHolder;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -9,7 +10,9 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotEmpty;
 
 /**
@@ -30,7 +33,11 @@ public class State {
 	@Column(length = 30, nullable = false)
 	@Length(min = 1, max = 30)
 	@NotEmpty(message = "The state cannot be empty")
-	private String state;
+	private String name;
+
+	@JoinColumn(name = "text_id")
+	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+	private Text text;
 
 	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false)
 	private Country country;
@@ -43,12 +50,29 @@ public class State {
 		this.id = id;
 	}
 
-	public String getState() {
-		return state;
+	public String getName() {
+		String lang = LocaleContextHolder.getLocale().getLanguage();
+		if (lang.equals("en")) {
+			return name;
+		}
+		String translation = this.text.getTextTranslated(lang);
+
+		if (translation != null) {
+			return translation;
+		}
+		return name;
 	}
 
-	public void setState(String state) {
-		this.state = state;
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public Text getText() {
+		return text;
+	}
+
+	public void setText(Text text) {
+		this.text = text;
 	}
 
 	public Country getCountry() {

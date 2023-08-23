@@ -2,6 +2,8 @@ package com.whereslist.api.model;
 
 import java.util.List;
 
+import org.springframework.context.i18n.LocaleContextHolder;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.CascadeType;
@@ -29,20 +31,31 @@ public final class Category {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "category", orphanRemoval = true)
+	private String name;
+
+	/** The text of the category. */
+	@JoinColumn(name = "text_id")
+	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+	private Text text;
+
+	/** The establishments of the category. */
 	@JsonIgnore
+	@OneToMany(cascade = CascadeType.ALL, mappedBy = "category", fetch = FetchType.LAZY, orphanRemoval = true)
 	private List<Establishment> establishments;
 
-	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
+	/** The class of the category. */
 	@JoinColumn(name = "classe_id")
+	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
 	private Classe classe;
 
 	public Category() {
 
 	}
 
-	public Category(Long id, List<Establishment> establishments, Classe classe) {
+	public Category(Long id, String name, Text text, List<Establishment> establishments, Classe classe) {
 		this.id = id;
+		this.name = name;
+		this.text = text;
 		this.establishments = establishments;
 		this.classe = classe;
 	}
@@ -53,6 +66,31 @@ public final class Category {
 
 	public void setId(Long id) {
 		this.id = id;
+	}
+
+	public String getName() {
+		String lang = LocaleContextHolder.getLocale().getLanguage();
+		if (lang.equals("en")) {
+			return name;
+		}
+		String translation = this.text.getTextTranslated(lang);
+
+		if (translation != null) {
+			return translation;
+		}
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public Text getText() {
+		return text;
+	}
+
+	public void setText(Text text) {
+		this.text = text;
 	}
 
 	public List<Establishment> getEstablishments() {

@@ -28,6 +28,10 @@ public class CountryService {
 		return countryRepository.findAll();
 	}
 
+	public List<Country> listByLanguage(String languageCode) {
+		return countryRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
+	}
+
 	public Optional<Country> findById(Long id) {
 		return countryRepository.findById(id);
 	}

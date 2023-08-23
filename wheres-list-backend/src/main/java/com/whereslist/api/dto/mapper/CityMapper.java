@@ -14,7 +14,7 @@ public class CityMapper {
 			return null;
 		}
 
-		return new CityDTO(city.getId(), city.getCity());
+		return new CityDTO(city.getId(), city.getName());
 	}
 
 	public City toCity(CityDTO cityDTO) {
@@ -25,8 +25,8 @@ public class CityMapper {
 		if (cityDTO.id() != null) {
 			city.setId(cityDTO.id());
 		}
-		if (cityDTO.city() != null) {
-			city.setCity(cityDTO.city());
+		if (cityDTO.name() != null) {
+			city.setName(cityDTO.name());
 		}
 		return city;
 	}

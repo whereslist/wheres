@@ -33,11 +33,21 @@ public class StateService {
 	public List<State> list() {
 		return stateRepository.findAll();
 	}
+	
+	public List<State> listByLanguage(String languageCode) {
+		return stateRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
+	}
 
-	public List<State> listForCountry(Long countryId) {
+	public List<State> listByCountry(Long countryId) {
 		Country country = countryRepository.findById(countryId)
 				.orElseThrow(() -> new EntityNotFoundException("Country not found with ID: " + countryId));
 		return stateRepository.findByCountry(country);
+	}
+
+	public List<State> listByCountryAndLanguage(Long countryId, String languageCode) {
+		Country country = countryRepository.findById(countryId)
+				.orElseThrow(() -> new EntityNotFoundException("Country not found with ID: " + countryId));
+		return stateRepository.findByCountryAndTextTranslationsLanguageLanguageCode(country, languageCode);
 	}
 
 	public Optional<State> findById(Long id) {

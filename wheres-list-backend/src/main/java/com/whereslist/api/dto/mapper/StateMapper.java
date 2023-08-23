@@ -14,7 +14,7 @@ public class StateMapper {
 			return null;
 		}
 
-		return new StateDTO(state.getId(), state.getState());
+		return new StateDTO(state.getId(), state.getName());
 	}
 
 	public State toState(StateDTO stateDTO) {
@@ -25,8 +25,8 @@ public class StateMapper {
 		if (stateDTO.id() != null) {
 			state.setId(stateDTO.id());
 		}
-		if (stateDTO.state() != null) {
-			state.setState(stateDTO.state());
+		if (stateDTO.name() != null) {
+			state.setName(stateDTO.name());
 		}
 		return state;
 	}

@@ -6,10 +6,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.whereslist.api.model.Section;
+import com.whereslist.api.dto.SectionDTO;
+import com.whereslist.api.dto.mapper.SectionMapper;
 import com.whereslist.api.service.SectionService;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -20,20 +22,31 @@ import jakarta.validation.constraints.Positive;
 @RequestMapping("/api/sections")
 public class SectionController {
 	private final SectionService sectionService;
+	private final SectionMapper sectionMapper;
 
-	public SectionController(SectionService sectionService) {
+	public SectionController(SectionService sectionService, SectionMapper sectionMapper) {
 		this.sectionService = sectionService;
+		this.sectionMapper = sectionMapper;
 	}
 
 	@GetMapping
-	public @ResponseBody List<Section> list() {
-		return sectionService.list();
+	public @ResponseBody List<SectionDTO> list() {
+		return sectionService.list().stream().map(sectionMapper::toDTO).toList();
+	}
+
+	@GetMapping("/lang/{languageCode}")
+	public @ResponseBody List<SectionDTO> listByLanguage(@PathVariable @NotNull String languageCode,
+			@RequestParam(value = "lang", required = false) String langParam) {
+		if (langParam != null) {
+			throw new IllegalArgumentException("Request was not well informed.");
+		}
+		return sectionService.listByLanguage(languageCode).stream().map(sectionMapper::toDTO).toList();
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<Section> findById(@PathVariable @NotNull @Positive Long id) {
-		Section section = sectionService.findById(id)
+	public ResponseEntity<SectionDTO> findById(@PathVariable @NotNull @Positive Long id) {
+		SectionDTO sectionDTO = sectionService.findById(id).map(sectionMapper::toDTO)
 				.orElseThrow(() -> new EntityNotFoundException("Section not found with ID: " + id));
-		return ResponseEntity.ok(section);
+		return ResponseEntity.ok(sectionDTO);
 	}
 }

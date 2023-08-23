@@ -27,6 +27,10 @@ public class ClasseService {
 	public List<Classe> list() {
 		return classeRepository.findAll();
 	}
+	
+	public List<Classe> listByLanguage(String languageCode) {
+	    return classeRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
+	}
 
 	public Optional<Classe> findById(Long id) {
 		return classeRepository.findById(id);

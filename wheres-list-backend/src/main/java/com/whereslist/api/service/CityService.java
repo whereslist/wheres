@@ -34,10 +34,20 @@ public class CityService {
 		return cityRepository.findAll();
 	}
 
-	public List<City> listForState(Long stateId) {
+	public List<City> listByLanguage(String languageCode) {
+		return cityRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
+	}
+
+	public List<City> listByState(Long stateId) {
 		State state = stateRepository.findById(stateId)
 				.orElseThrow(() -> new EntityNotFoundException("State not found with ID: " + stateId));
 		return cityRepository.findByState(state);
+	}
+
+	public List<City> listByStateAndLanguage(Long stateId, String languageCode) {
+		State state = stateRepository.findById(stateId)
+				.orElseThrow(() -> new EntityNotFoundException("State not found with ID: " + stateId));
+		return cityRepository.findByStateAndTextTranslationsLanguageLanguageCode(state, languageCode);
 	}
 
 	public Optional<City> findById(Long id) {

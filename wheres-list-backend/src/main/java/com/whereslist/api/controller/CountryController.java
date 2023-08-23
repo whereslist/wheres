@@ -6,9 +6,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.whereslist.api.dto.CountryDTO;
+import com.whereslist.api.dto.mapper.CountryMapper;
 import com.whereslist.api.model.Country;
 import com.whereslist.api.service.CountryService;
 
@@ -20,14 +23,25 @@ import jakarta.validation.constraints.Positive;
 @RequestMapping("/api/countries")
 public class CountryController {
 	private final CountryService countryService;
+	private final CountryMapper countryMapper;
 
-	public CountryController(CountryService countryService) {
+	public CountryController(CountryService countryService, CountryMapper countryMapper) {
 		this.countryService = countryService;
+		this.countryMapper = countryMapper;
 	}
 
 	@GetMapping
-	public @ResponseBody List<Country> list() {
-		return countryService.list();
+	public @ResponseBody List<CountryDTO> list() {
+		return countryService.list().stream().map(countryMapper::toDTO).toList();
+	}
+
+	@GetMapping("/lang/{languageCode}")
+	public @ResponseBody List<CountryDTO> listByLanguage(@PathVariable @NotNull String languageCode,
+			@RequestParam(value = "lang", required = false) String langParam) {
+		if (langParam != null) {
+			throw new IllegalArgumentException("Request was not well informed.");
+		}
+		return countryService.listByLanguage(languageCode).stream().map(countryMapper::toDTO).toList();
 	}
 
 	@GetMapping("/{id}")

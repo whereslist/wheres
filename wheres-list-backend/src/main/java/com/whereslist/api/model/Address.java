@@ -44,7 +44,7 @@ public class Address {
 	private Long id;
 
 	/** The establishment located at address. */
-	@OneToOne(mappedBy = "address")
+	@OneToOne(fetch = FetchType.LAZY, mappedBy = "address")
 	@JsonIgnore
 	private Establishment establishment;
 

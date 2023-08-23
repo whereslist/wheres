@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import org.springframework.boot.CommandLineRunner;
@@ -22,6 +23,7 @@ import com.whereslist.api.model.Division;
 import com.whereslist.api.model.Establishment;
 import com.whereslist.api.model.Evaluation;
 import com.whereslist.api.model.Grupo;
+import com.whereslist.api.model.Language;
 import com.whereslist.api.model.OpeningHour;
 import com.whereslist.api.model.PhoneNumber;
 import com.whereslist.api.model.Price;
@@ -30,6 +32,8 @@ import com.whereslist.api.model.Section;
 import com.whereslist.api.model.Service;
 import com.whereslist.api.model.State;
 import com.whereslist.api.model.Status;
+import com.whereslist.api.model.Text;
+import com.whereslist.api.model.Translation;
 import com.whereslist.api.model.Week;
 import com.whereslist.api.repository.EstablishmentRepository;
 
@@ -45,19 +49,60 @@ public class WheresListApiApplication {
 		return args -> {
 			establishmentRepository.deleteAll();
 
+			// Language
+			Language pt = new Language("pt", "portuguese");
+			Language en = new Language("en", "english");
+
 			// Country
 			Country cou = new Country();
-			cou.setCountry("United States");
+			cou.setName("United States");
+
+			// Country Text
+			Text countryText = new Text();
+			countryText.setLanguage(en);
+
+			// Country Translation
+
+			Translation countryPortuguese = new Translation();
+			countryPortuguese.setName("Estados Unidos");
+			countryPortuguese.setLanguage(pt);
+
+			countryText.setTranslations(Arrays.asList(countryPortuguese));
+			countryPortuguese.setText(countryText);
+
+			cou.setText(countryText);
 
 			// Sate
 			State sta = new State();
+			sta.setName("California");
 			sta.setCountry(cou);
-			sta.setState("California");
+
+			// State Text
+			Text stateText = new Text();
+			stateText.setLanguage(en);
+
+			// Country Translation
+
+			Translation statePortuguese = new Translation();
+			statePortuguese.setName("Califórnia");
+			statePortuguese.setLanguage(pt);
+			
+			stateText.setTranslations(Arrays.asList(statePortuguese));
+			statePortuguese.setText(stateText);
+
+			sta.setText(stateText);
 
 			// City
 			City cit = new City();
+			cit.setName("Coolsville");
 			cit.setState(sta);
-			cit.setCity("Coolsville");
+
+			// City Text
+			Text cityText = new Text();
+			cityText.setLanguage(en);
+			cityText.setTranslations(null);
+
+			cit.setText(cityText);
 
 			// CallNumber
 			PhoneNumber c = new PhoneNumber();
@@ -86,64 +131,118 @@ public class WheresListApiApplication {
 			mysteryInc.setAddress(a);
 
 			// Section
+
 			Section sec = new Section();
-			sec.setName("Section name");
+			sec.setName("Section");
+
+			// Section Text
+
+			Text sectionText = new Text();
+			sectionText.setLanguage(en);
+
+			// Section Translation
+
+			Translation sectionPortuguese = new Translation();
+			sectionPortuguese.setName("Seção");
+			sectionPortuguese.setLanguage(pt);
+
+			sectionText.setTranslations(Arrays.asList(sectionPortuguese));
+
+			sectionPortuguese.setText(sectionText);
+
+			sec.setText(sectionText);
 
 			// Division
+
 			Division div = new Division();
-			div.setName("Division name");
+			div.setName("Division");
 			div.setSection(sec);
 
+			// Division Text
+
+			Text divisionText = new Text();
+			divisionText.setLanguage(en);
+			divisionText.setTranslations(null);
+
+			div.setText(divisionText);
+
 			// Group
+
 			Grupo gro = new Grupo();
-			gro.setName("Group name");
+			gro.setName("Group");
 			gro.setDivision(div);
 
+			// Group Text
+
+			Text groupText = new Text();
+			groupText.setLanguage(en);
+			groupText.setTranslations(null);
+
+			gro.setText(groupText);
+
 			// Class
+
 			Classe classe = new Classe();
-			classe.setName("Class name");
+			classe.setName("Class");
 			classe.setGroup(gro);
+
+			// Class Text
+
+			Text className = new Text();
+			className.setLanguage(en);
+			className.setTranslations(null);
+
+			classe.setText(className);
 
 			// Category
 			Category ca = new Category();
+			ca.setName("Category");
 			ca.setEstablishments(Arrays.asList(mysteryInc));
 			ca.setClasse(classe);
+
+			// Category Text
+			Text categoryText = new Text();
+			categoryText.setLanguage(en);
+
+			// Category Translation
+			Translation categoryPortuguese = new Translation();
+			categoryPortuguese.setName("Categoria");
+			categoryPortuguese.setLanguage(pt);
+
+			categoryText.setTranslations(Arrays.asList(categoryPortuguese));
+			categoryPortuguese.setText(categoryText);
+
+			ca.setText(categoryText);
 
 			mysteryInc.setCategory(ca); // Owner [special]
 
 			// OpeningHours
 			OpeningHour sunday = new OpeningHour();
-			//sunday.setEstablishment(mysteryInc); // Owner
 			sunday.setDayOfWeek(Week.SUNDAY.getValue());
 			sunday.setOpeningTime((LocalTime.of(9, 0)));
 			sunday.setClosingTime(LocalTime.of(23, 30));
 
 			OpeningHour monday = new OpeningHour();
-			//monday.setEstablishment(mysteryInc);
 			monday.setDayOfWeek(Week.MONDAY.getValue());
 			monday.setOpeningTime(LocalTime.of(9, 0));
 			monday.setClosingTime(LocalTime.of(23, 0));
 
 			OpeningHour tuesday = new OpeningHour();
-			//tuesday.setEstablishment(mysteryInc);
 			tuesday.setDayOfWeek(Week.TUESDAY.getValue());
 			tuesday.setOpeningTime(LocalTime.of(9, 0));
 			tuesday.setClosingTime(LocalTime.of(23, 30));
 
 			OpeningHour wednesday = new OpeningHour();
-			//wednesday.setEstablishment(mysteryInc);
 			wednesday.setDayOfWeek(Week.WEDNESDAY.getValue());
 			wednesday.setOpeningTime(LocalTime.of(9, 0));
 			wednesday.setClosingTime(LocalTime.of(23, 30));
 
 			OpeningHour thursday = new OpeningHour();
-			//thursday.setEstablishment(mysteryInc);
 			thursday.setDayOfWeek(Week.THURSDAY.getValue());
 			thursday.setOpeningTime(LocalTime.of(9, 0));
 			thursday.setClosingTime(LocalTime.of(23, 30));
 
 			OpeningHour friday = new OpeningHour();
-			//friday.setEstablishment(mysteryInc);
 			friday.setDayOfWeek(Week.FRIDAY.getValue());
 			friday.setOpeningTime(LocalTime.of(8, 0));
 			friday.setClosingTime(LocalTime.of(17, 00));
@@ -169,6 +268,9 @@ public class WheresListApiApplication {
 
 			mysteryInc.setServices(Set.of(s, s2));
 
+			Locale locale = LocaleContextHolder.getLocale();
+			System.out.println("Locale atual " + locale.getLanguage());
+
 			// Teste
 			/*
 			 * System.out.println(s2.getPrice().getCurrency());
@@ -176,12 +278,12 @@ public class WheresListApiApplication {
 
 			// Serialize the object to JSON
 			/*
-			 * ObjectMapper mapper = new ObjectMapper(); 
-			 * mapper.registerModule(new JavaTimeModule());
-			 * mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS); 
-			 * String json = mapper.writeValueAsString(mysteryInc); 
-			 * System.out.println(json);
+			 * ObjectMapper mapper = new ObjectMapper(); mapper.registerModule(new
+			 * JavaTimeModule());
+			 * mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS); String json =
+			 * mapper.writeValueAsString(mysteryInc); System.out.println(json);
 			 */
+
 			establishmentRepository.save(mysteryInc);
 		};
 	}

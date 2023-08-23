@@ -19,13 +19,17 @@ public class DivisionService {
 	public DivisionService(DivisionRepository divisionRepository) {
 		this.divisionRepository = divisionRepository;
 	}
-	
+
 	public Page<Division> listPageable(Pageable pageable) {
 		return divisionRepository.findAll(pageable);
 	}
 
 	public List<Division> list() {
 		return divisionRepository.findAll();
+	}
+
+	public List<Division> listByLanguage(String languageCode) {
+	    return divisionRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
 	}
 
 	public Optional<Division> findById(Long id) {
