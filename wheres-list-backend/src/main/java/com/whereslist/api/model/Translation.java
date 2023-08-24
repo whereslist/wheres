@@ -52,14 +52,7 @@ public class Translation {
 	public void setName(String name) {
 		this.name = name;
 	}
-/*
-	public String getNameTranslation(String languageCode) {
-		if (this.language.getLanguageCode().equals(languageCode)) {
-			return this.name;
-		}
-		return null;
-	}
-*/
+
 	public Text getText() {
 		return text;
 	}

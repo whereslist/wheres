@@ -19,7 +19,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 @RestController
-@RequestMapping("/api/classes")
+@RequestMapping("/api")
 public class ClasseController {
 	private final ClasseService classeService;
 	private final ClasseMapper classeMapper;
@@ -29,12 +29,19 @@ public class ClasseController {
 		this.classeMapper = classeMapper;
 	}
 
-	@GetMapping
+	@GetMapping("/classes")
 	public @ResponseBody List<ClasseDTO> list() {
 		return classeService.list().stream().map(classeMapper::toDTO).toList();
 	}
 
-	@GetMapping("/lang/{languageCode}")
+	@GetMapping("/classes/{classeId}")
+	public ResponseEntity<ClasseDTO> findById(@PathVariable @NotNull @Positive Long classeId) {
+		ClasseDTO classeDTO = classeService.findById(classeId).map(classeMapper::toDTO)
+				.orElseThrow(() -> new EntityNotFoundException("Class not found with ID: " + classeId));
+		return ResponseEntity.ok(classeDTO);
+	}
+
+	@GetMapping("/classes/lang/{languageCode}")
 	public @ResponseBody List<ClasseDTO> listByLanguage(@PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
 		if (langParam != null) {
@@ -43,10 +50,26 @@ public class ClasseController {
 		return classeService.listByLanguage(languageCode).stream().map(classeMapper::toDTO).toList();
 	}
 
-	@GetMapping("/{id}")
-	public ResponseEntity<ClasseDTO> findById(@PathVariable @NotNull @Positive Long id) {
-		ClasseDTO classeDTO = classeService.findById(id).map(classeMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Class not found with ID: " + id));
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/{groupId}/classes")
+	public @ResponseBody List<ClasseDTO> listByGrupo(@PathVariable @NotNull @Positive Long sectionId,
+			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive Long groupId) {
+		return classeService.listByGrupo(groupId).stream().map(classeMapper::toDTO).toList();
+	}
+
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/{groupId}/classes/lang/{languageCode}")
+	public @ResponseBody List<ClasseDTO> listByGrupoAndLanguage(@PathVariable @NotNull @Positive Long sectionId,
+			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive Long groupId,
+			@PathVariable @NotNull String languageCode,
+			@RequestParam(value = "lang", required = false) String langParam) {
+		return classeService.listByGrupoAndLanguage(groupId, languageCode).stream().map(classeMapper::toDTO).toList();
+	}
+
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/{groupId}/classes/{classeId}")
+	public ResponseEntity<ClasseDTO> findById(@PathVariable @NotNull @Positive Long sectionId,
+			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive Long groupId,
+			@PathVariable @NotNull @Positive Long classeId) {
+		ClasseDTO classeDTO = classeService.findById(classeId).map(classeMapper::toDTO)
+				.orElseThrow(() -> new EntityNotFoundException("Class not found with ID: " + classeId));
 		return ResponseEntity.ok(classeDTO);
 	}
 

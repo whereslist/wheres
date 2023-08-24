@@ -33,6 +33,13 @@ public class StateController {
 	public @ResponseBody List<StateDTO> list() {
 		return stateService.list().stream().map(stateMapper::toDTO).toList();
 	}
+	
+	@GetMapping("/states/{stateId}")
+	public ResponseEntity<StateDTO> findById(@PathVariable @NotNull @Positive Long stateId) {
+		StateDTO state = stateService.findById(stateId).map(stateMapper::toDTO)
+				.orElseThrow(() -> new EntityNotFoundException("State not found with ID: " + stateId));
+		return ResponseEntity.ok(state);
+	}
 
 	@GetMapping("/states/lang/{languageCode}")
 	public @ResponseBody List<StateDTO> listByLanguage(@PathVariable @NotNull String languageCode,
@@ -48,6 +55,14 @@ public class StateController {
 		return stateService.listByCountry(countryId).stream().map(stateMapper::toDTO).toList();
 	}
 
+	@GetMapping("/countries/{countryId}/states/{stateId}")
+	public ResponseEntity<StateDTO> findByCountryAndId(@PathVariable @NotNull @Positive Long countryId,
+			@PathVariable @NotNull @Positive Long stateId) {
+		StateDTO state = stateService.findById(stateId).map(stateMapper::toDTO)
+				.orElseThrow(() -> new EntityNotFoundException("State not found with ID: " + stateId));
+		return ResponseEntity.ok(state);
+	}
+
 	@GetMapping("/countries/{countryId}/states/lang/{languageCode}")
 	public @ResponseBody List<StateDTO> listByCountryAndLanguage(@PathVariable @NotNull @Positive Long countryId,
 			@PathVariable @NotNull String languageCode,
@@ -58,11 +73,4 @@ public class StateController {
 		return stateService.listByCountryAndLanguage(countryId, languageCode).stream().map(stateMapper::toDTO).toList();
 	}
 
-	@GetMapping("/countries/{countryId}/states/{stateId}")
-	public ResponseEntity<StateDTO> findById(@PathVariable @NotNull @Positive Long countryId,
-			@PathVariable @NotNull @Positive Long stateId) {
-		StateDTO state = stateService.findById(stateId).map(stateMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("State not found with ID: " + stateId));
-		return ResponseEntity.ok(state);
-	}
 }

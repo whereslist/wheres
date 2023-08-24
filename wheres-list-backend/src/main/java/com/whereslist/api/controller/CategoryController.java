@@ -19,7 +19,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 @RestController
-@RequestMapping("/api/categories")
+@RequestMapping("/api")
 public class CategoryController {
 	private final CategoryService categoryService;
 	private final CategoryMapper categoryMapper;
@@ -29,12 +29,19 @@ public class CategoryController {
 		this.categoryMapper = categoryMapper;
 	}
 
-	@GetMapping
+	@GetMapping("/categories")
 	public @ResponseBody List<CategoryDTO> list() {
 		return categoryService.list().stream().map(categoryMapper::toDTO).toList();
 	}
 
-	@GetMapping("/lang/{languageCode}")
+	@GetMapping("/categories/{categoryId}")
+	public ResponseEntity<CategoryDTO> findById(@PathVariable @NotNull @Positive Long categoryId) {
+		CategoryDTO category = categoryService.findById(categoryId).map(categoryMapper::toDTO)
+				.orElseThrow(() -> new EntityNotFoundException("Category not found with ID: " + categoryId));
+		return ResponseEntity.ok(category);
+	}
+
+	@GetMapping("/categories/lang/{languageCode}")
 	public @ResponseBody List<CategoryDTO> listByLanguage(@PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
 		if (langParam != null) {
@@ -43,11 +50,27 @@ public class CategoryController {
 		return categoryService.listByLanguage(languageCode).stream().map(categoryMapper::toDTO).toList();
 	}
 
-	@GetMapping("/{id}")
-	public ResponseEntity<CategoryDTO> findById(@PathVariable @NotNull @Positive Long id) {
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/{groupId}/classes/{classeId}/categories")
+	public @ResponseBody List<CategoryDTO> listByClasse(@PathVariable @NotNull @Positive Long sectionId,
+			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive Long groupId,
+			@PathVariable @NotNull @Positive Long classeId) {
+		return categoryService.listByClasse(classeId).stream().map(categoryMapper::toDTO).toList();
+	}
+
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/{groupId}/classes/{classeId}/categories/{id}")
+	public ResponseEntity<CategoryDTO> findByClasseAndId(@PathVariable @NotNull @Positive Long id) {
 		CategoryDTO category = categoryService.findById(id).map(categoryMapper::toDTO)
 				.orElseThrow(() -> new EntityNotFoundException("Category not found with ID: " + id));
 		return ResponseEntity.ok(category);
+	}
+
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/{groupId}/classes/{classeId}/categories/lang/{languageCode}")
+	public @ResponseBody List<CategoryDTO> listByClasseAndLanguage(@PathVariable @NotNull @Positive Long sectionId,
+			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive Long groupId,
+			@PathVariable @NotNull String languageCode,
+			@RequestParam(value = "lang", required = false) String langParam) {
+		return categoryService.listByClasseAndLanguage(groupId, languageCode).stream().map(categoryMapper::toDTO)
+				.toList();
 	}
 
 }

@@ -19,7 +19,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 @RestController
-@RequestMapping("/api/sections")
+@RequestMapping("/api")
 public class SectionController {
 	private final SectionService sectionService;
 	private final SectionMapper sectionMapper;
@@ -29,12 +29,19 @@ public class SectionController {
 		this.sectionMapper = sectionMapper;
 	}
 
-	@GetMapping
+	@GetMapping("/sections")
 	public @ResponseBody List<SectionDTO> list() {
 		return sectionService.list().stream().map(sectionMapper::toDTO).toList();
 	}
+	
+	@GetMapping("/sections/{sectionId}")
+	public ResponseEntity<SectionDTO> findById(@PathVariable @NotNull @Positive Long sectionId) {
+		SectionDTO sectionDTO = sectionService.findById(sectionId).map(sectionMapper::toDTO)
+				.orElseThrow(() -> new EntityNotFoundException("Section not found with ID: " + sectionId));
+		return ResponseEntity.ok(sectionDTO);
+	}
 
-	@GetMapping("/lang/{languageCode}")
+	@GetMapping("/sections/lang/{languageCode}")
 	public @ResponseBody List<SectionDTO> listByLanguage(@PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
 		if (langParam != null) {
@@ -43,10 +50,4 @@ public class SectionController {
 		return sectionService.listByLanguage(languageCode).stream().map(sectionMapper::toDTO).toList();
 	}
 
-	@GetMapping("/{id}")
-	public ResponseEntity<SectionDTO> findById(@PathVariable @NotNull @Positive Long id) {
-		SectionDTO sectionDTO = sectionService.findById(id).map(sectionMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Section not found with ID: " + id));
-		return ResponseEntity.ok(sectionDTO);
-	}
 }

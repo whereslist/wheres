@@ -8,16 +8,21 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.model.Division;
 import com.whereslist.api.model.Grupo;
 import com.whereslist.api.repository.GrupoRepository;
+
+import jakarta.persistence.EntityNotFoundException;
 
 @Validated
 @Service
 public class GrupoService {
 	private final GrupoRepository grupoRepository;
-	
-	public GrupoService(GrupoRepository grupoRepository) {
+	private final DivisionService divisionService;
+
+	public GrupoService(GrupoRepository grupoRepository, DivisionService divisionService) {
 		this.grupoRepository = grupoRepository;
+		this.divisionService = divisionService;
 	}
 
 	public Page<Grupo> listPageable(Pageable pageable) {
@@ -29,9 +34,21 @@ public class GrupoService {
 	}
 
 	public List<Grupo> listByLanguage(String languageCode) {
-	    return grupoRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
+		return grupoRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
 	}
-	
+
+	public List<Grupo> listByDivision(Long divisionId) {
+		Division division = divisionService.findById(divisionId)
+				.orElseThrow(() -> new EntityNotFoundException("Division not found with ID: " + divisionId));
+		return grupoRepository.findByDivision(division);
+	}
+
+	public List<Grupo> listByDivisionAndLanguage(Long divisionId, String languageCode) {
+		Division division = divisionService.findById(divisionId)
+				.orElseThrow(() -> new EntityNotFoundException("Section not found with ID: " + divisionId));
+		return grupoRepository.findByDivisionAndTextTranslationsLanguageLanguageCode(division, languageCode);
+	}
+
 	public Optional<Grupo> findById(Long id) {
 		return grupoRepository.findById(id);
 	}

@@ -35,6 +35,13 @@ public class CountryController {
 		return countryService.list().stream().map(countryMapper::toDTO).toList();
 	}
 
+	@GetMapping("/{countryId}")
+	public ResponseEntity<Country> findById(@PathVariable @NotNull @Positive Long countryId) {
+		Country country = countryService.findById(countryId)
+				.orElseThrow(() -> new EntityNotFoundException("Country not found with ID: " + countryId));
+		return ResponseEntity.ok(country);
+	}
+
 	@GetMapping("/lang/{languageCode}")
 	public @ResponseBody List<CountryDTO> listByLanguage(@PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
@@ -44,10 +51,4 @@ public class CountryController {
 		return countryService.listByLanguage(languageCode).stream().map(countryMapper::toDTO).toList();
 	}
 
-	@GetMapping("/{id}")
-	public ResponseEntity<Country> findById(@PathVariable @NotNull @Positive Long id) {
-		Country country = countryService.findById(id)
-				.orElseThrow(() -> new EntityNotFoundException("Country not found with ID: " + id));
-		return ResponseEntity.ok(country);
-	}
 }

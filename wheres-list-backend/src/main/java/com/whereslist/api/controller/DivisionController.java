@@ -19,7 +19,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 @RestController
-@RequestMapping("/api/divisions")
+@RequestMapping("/api")
 public class DivisionController {
 	private final DivisionService divisionService;
 	private final DivisionMapper divisionMapper;
@@ -29,12 +29,19 @@ public class DivisionController {
 		this.divisionMapper = divisionMapper;
 	}
 
-	@GetMapping
+	@GetMapping("/divisions")
 	public @ResponseBody List<DivisionDTO> list() {
 		return divisionService.list().stream().map(divisionMapper::toDTO).toList();
 	}
+	
+	@GetMapping("/divisions/{divisionId}")
+	public ResponseEntity<DivisionDTO> findById(@PathVariable @NotNull @Positive Long divisionId) {
+		DivisionDTO divisionDTO = divisionService.findById(divisionId).map(divisionMapper::toDTO)
+				.orElseThrow(() -> new EntityNotFoundException("Division not found with ID: " + divisionId));
+		return ResponseEntity.ok(divisionDTO);
+	}
 
-	@GetMapping("/lang/{languageCode}")
+	@GetMapping("/divisions/lang/{languageCode}")
 	public @ResponseBody List<DivisionDTO> listByLanguage(@PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
 		if (langParam != null) {
@@ -43,10 +50,21 @@ public class DivisionController {
 		return divisionService.listByLanguage(languageCode).stream().map(divisionMapper::toDTO).toList();
 	}
 
-	@GetMapping("/{id}")
-	public ResponseEntity<DivisionDTO> findById(@PathVariable @NotNull @Positive Long id) {
-		DivisionDTO divisionDTO = divisionService.findById(id).map(divisionMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Division not found with ID: " + id));
+	@GetMapping("/sections/{sectionId}/divisions")
+	public @ResponseBody List<DivisionDTO> listBySection(@PathVariable @NotNull @Positive Long sectionId) {
+		return divisionService.listBySection(sectionId).stream().map(divisionMapper::toDTO).toList();
+	}
+
+	@GetMapping("/sections/{sectionId}/divisions/lang/{languageCode}")
+	public @ResponseBody List<DivisionDTO> listBySectionAndLanguage(@PathVariable @NotNull @Positive Long sectionId, @PathVariable @NotNull String languageCode,
+			@RequestParam(value = "lang", required = false) String langParam) {
+		return divisionService.listBySectionAndLanguage(sectionId, languageCode).stream().map(divisionMapper::toDTO).toList();
+	}
+
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}")
+	public ResponseEntity<DivisionDTO> findBySectionAndId(@PathVariable @NotNull @Positive Long sectionId, @PathVariable @NotNull @Positive Long divisionId) {
+		DivisionDTO divisionDTO = divisionService.findById(divisionId).map(divisionMapper::toDTO)
+				.orElseThrow(() -> new EntityNotFoundException("Division not found with ID: " + divisionId));
 		return ResponseEntity.ok(divisionDTO);
 	}
 }

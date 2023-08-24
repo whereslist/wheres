@@ -19,7 +19,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 @RestController
-@RequestMapping("/api/groups")
+@RequestMapping("/api")
 public class GrupoController {
 	private final GrupoService grupoService;
 	private final GrupoMapper grupoMapper;
@@ -29,12 +29,19 @@ public class GrupoController {
 		this.grupoMapper = grupoMapper;
 	}
 
-	@GetMapping
+	@GetMapping("/groups")
 	public @ResponseBody List<GrupoDTO> list() {
 		return grupoService.list().stream().map(grupoMapper::toDTO).toList();
 	}
 
-	@GetMapping("/lang/{languageCode}")
+	@GetMapping("/groups/{groupId}")
+	public ResponseEntity<GrupoDTO> findById(@PathVariable @NotNull @Positive Long groupId) {
+		GrupoDTO grupoDTO = grupoService.findById(groupId).map(grupoMapper::toDTO)
+				.orElseThrow(() -> new EntityNotFoundException("Group not found with ID: " + groupId));
+		return ResponseEntity.ok(grupoDTO);
+	}
+
+	@GetMapping("/groups/lang/{languageCode}")
 	public @ResponseBody List<GrupoDTO> listByLanguage(@PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
 		if (langParam != null) {
@@ -43,10 +50,25 @@ public class GrupoController {
 		return grupoService.listByLanguage(languageCode).stream().map(grupoMapper::toDTO).toList();
 	}
 
-	@GetMapping("/{id}")
-	public ResponseEntity<GrupoDTO> findById(@PathVariable @NotNull @Positive Long id) {
-		GrupoDTO grupoDTO = grupoService.findById(id).map(grupoMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Group not found with ID: " + id));
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups")
+	public @ResponseBody List<GrupoDTO> listByDivision(@PathVariable @NotNull @Positive Long sectionId,
+			@PathVariable @NotNull @Positive Long divisionId) {
+		return grupoService.listByDivision(divisionId).stream().map(grupoMapper::toDTO).toList();
+	}
+
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/lang/{languageCode}")
+	public @ResponseBody List<GrupoDTO> listByDivisionAndLanguage(@PathVariable @NotNull @Positive Long sectionId,
+			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull String languageCode,
+			@RequestParam(value = "lang", required = false) String langParam) {
+		return grupoService.listByDivisionAndLanguage(divisionId, languageCode).stream().map(grupoMapper::toDTO)
+				.toList();
+	}
+
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/{groupId}")
+	public ResponseEntity<GrupoDTO> findByDivisionAndId(@PathVariable @NotNull @Positive Long sectionId,
+			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive Long groupId) {
+		GrupoDTO grupoDTO = grupoService.findById(groupId).map(grupoMapper::toDTO)
+				.orElseThrow(() -> new EntityNotFoundException("Group not found with ID: " + groupId));
 		return ResponseEntity.ok(grupoDTO);
 	}
 }
