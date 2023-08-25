@@ -12,6 +12,7 @@ import com.whereslist.api.exception.ArgumentNullException;
 import com.whereslist.api.exception.ElementAlreadyPresentException;
 import com.whereslist.api.exception.ElementNotFoundException;
 import com.whereslist.api.exception.MaxElementsExceededException;
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.exception.ValidationDetail;
 import com.whereslist.api.exception.ValidationErrorResponse;
 
@@ -30,6 +31,12 @@ public class ApplicationControllerAdvice {
 	@ResponseStatus(HttpStatus.NOT_FOUND)
 	public String handleEntityNotFoundException(EntityNotFoundException entityNotFoundException) {
 		return entityNotFoundException.getMessage();
+	}
+
+	@ExceptionHandler(RecordNotFoundException.class)
+	@ResponseStatus(HttpStatus.NOT_FOUND)
+	public String handleRecordNotFoundException(RecordNotFoundException recordNotFoundException) {
+		return recordNotFoundException.getMessage();
 	}
 
 	@ExceptionHandler(IllegalArgumentException.class)

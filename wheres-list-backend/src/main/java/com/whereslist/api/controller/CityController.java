@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.whereslist.api.dto.CityDTO;
 import com.whereslist.api.dto.mapper.CityMapper;
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.service.CityService;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -37,7 +37,7 @@ public class CityController {
 	@GetMapping("/cities/{citieId}")
 	public ResponseEntity<CityDTO> findById(@PathVariable @NotNull @Positive Long citieId) {
 		CityDTO city = cityService.findById(citieId).map(cityMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("City not found with ID: " + citieId));
+				.orElseThrow(() -> new RecordNotFoundException(citieId));
 		return ResponseEntity.ok(city);
 	}
 
@@ -60,7 +60,7 @@ public class CityController {
 	public ResponseEntity<CityDTO> findByStateAndId(@PathVariable @NotNull @Positive Long countryId,
 			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long citieId) {
 		CityDTO city = cityService.findById(citieId).map(cityMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("City not found with ID: " + citieId));
+				.orElseThrow(() -> new RecordNotFoundException(citieId));
 		return ResponseEntity.ok(city);
 	}
 

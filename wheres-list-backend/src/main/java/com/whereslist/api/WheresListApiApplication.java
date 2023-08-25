@@ -51,58 +51,72 @@ public class WheresListApiApplication {
 
 			// Language
 			Language pt = new Language("pt", "portuguese");
-			Language en = new Language("en", "english");
+			//Language en = new Language("en", "english");
 
 			// Country
-			Country cou = new Country();
-			cou.setName("United States");
+			Country unitedStates = new Country();
+			unitedStates.setName("United States");
 
 			// Country Text
-			Text countryText = new Text();
-			countryText.setLanguage(en);
+			Text unitedStatesText = new Text();
 
 			// Country Translation
+			Translation unitedStatesPortuguese = new Translation();
+			unitedStatesPortuguese.setName("Estados Unidos");
+			unitedStatesPortuguese.setLanguage(pt);
 
-			Translation countryPortuguese = new Translation();
-			countryPortuguese.setName("Estados Unidos");
-			countryPortuguese.setLanguage(pt);
+			unitedStatesText.setTranslations(Arrays.asList(unitedStatesPortuguese));
+			unitedStatesPortuguese.setText(unitedStatesText);
 
-			countryText.setTranslations(Arrays.asList(countryPortuguese));
-			countryPortuguese.setText(countryText);
-
-			cou.setText(countryText);
+			unitedStates.setText(unitedStatesText);
 
 			// Sate
-			State sta = new State();
-			sta.setName("California");
-			sta.setCountry(cou);
+			State california = new State();
+			california.setName("California");
+			california.setCountry(unitedStates);
 
 			// State Text
-			Text stateText = new Text();
-			stateText.setLanguage(en);
+			Text californiaText = new Text();
 
-			// Country Translation
-
-			Translation statePortuguese = new Translation();
-			statePortuguese.setName("Califórnia");
-			statePortuguese.setLanguage(pt);
+			// State Translation
+			Translation californiaPortuguese = new Translation();
+			californiaPortuguese.setName("Califórnia");
+			californiaPortuguese.setLanguage(pt);
+			californiaText.setTranslations(Arrays.asList(californiaPortuguese));
+			californiaPortuguese.setText(californiaText);
+			california.setText(californiaText);
 			
-			stateText.setTranslations(Arrays.asList(statePortuguese));
-			statePortuguese.setText(stateText);
-
-			sta.setText(stateText);
+			// Sate
+			State arizona = new State();
+			arizona.setName("Arizona");
+			arizona.setCountry(unitedStates);
+			
+			// State Text
+			Text arizonaText = new Text();
+			arizonaText.setTranslations(null);
+			arizona.setText(arizonaText);
 
 			// City
-			City cit = new City();
-			cit.setName("Coolsville");
-			cit.setState(sta);
-
+			City coolsVille = new City();
+			coolsVille.setName("Coolsville");
+			coolsVille.setState(california);
+			
 			// City Text
-			Text cityText = new Text();
-			cityText.setLanguage(en);
-			cityText.setTranslations(null);
+			Text coolsVilleText = new Text();
+			coolsVilleText.setTranslations(null);
+			
+			coolsVille.setText(coolsVilleText);
 
-			cit.setText(cityText);
+			// City
+			City radiatorSprings = new City();
+			radiatorSprings.setName("Radiator Springs");
+			radiatorSprings.setState(arizona);
+			
+			// City Text
+			Text radiatorSpringsText = new Text();
+			radiatorSpringsText.setTranslations(null);
+			
+			radiatorSprings.setText(radiatorSpringsText);
 
 			// CallNumber
 			PhoneNumber c = new PhoneNumber();
@@ -122,7 +136,7 @@ public class WheresListApiApplication {
 			// Address
 			Address a = new Address();
 			a.setEstablishment(mysteryInc); // Owner
-			a.setCity(cit);
+			a.setCity(coolsVille);
 			a.setAddressType("Street");
 			a.setAddressName("Parker");
 			a.setNumber(123);
@@ -131,17 +145,13 @@ public class WheresListApiApplication {
 			mysteryInc.setAddress(a);
 
 			// Section
-
 			Section sec = new Section();
 			sec.setName("Section");
 
 			// Section Text
-
 			Text sectionText = new Text();
-			sectionText.setLanguage(en);
 
 			// Section Translation
-
 			Translation sectionPortuguese = new Translation();
 			sectionPortuguese.setName("Seção");
 			sectionPortuguese.setLanguage(pt);
@@ -153,43 +163,34 @@ public class WheresListApiApplication {
 			sec.setText(sectionText);
 
 			// Division
-
 			Division div = new Division();
 			div.setName("Division");
 			div.setSection(sec);
 
 			// Division Text
-
 			Text divisionText = new Text();
-			divisionText.setLanguage(en);
 			divisionText.setTranslations(null);
 
 			div.setText(divisionText);
 
 			// Group
-
 			Grupo gro = new Grupo();
 			gro.setName("Group");
 			gro.setDivision(div);
 
 			// Group Text
-
 			Text groupText = new Text();
-			groupText.setLanguage(en);
 			groupText.setTranslations(null);
 
 			gro.setText(groupText);
 
 			// Class
-
 			Classe classe = new Classe();
 			classe.setName("Class");
 			classe.setGroup(gro);
 
 			// Class Text
-
 			Text className = new Text();
-			className.setLanguage(en);
 			className.setTranslations(null);
 
 			classe.setText(className);
@@ -202,7 +203,6 @@ public class WheresListApiApplication {
 
 			// Category Text
 			Text categoryText = new Text();
-			categoryText.setLanguage(en);
 
 			// Category Translation
 			Translation categoryPortuguese = new Translation();

@@ -39,7 +39,8 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 /**
@@ -60,7 +61,7 @@ public class Establishment {
 	/** The name of the establishment. */
 	@Column(length = 60, nullable = false)
 	@Length(min = 1, max = 60)
-	@NotEmpty(message = "The name of the establishment cannot be empty")
+	@NotBlank(message = "The name of the establishment cannot be blank")
 	private String name;
 
 	/** The address of the establishment. */
@@ -93,9 +94,11 @@ public class Establishment {
 	private List<Evaluation> evaluations = new ArrayList<>();
 
 	/** The average of the evaluations of the establishment. Can be null. */
+	@Max(value = 10, message = "The score must be at most 10")
 	private int score;
 
 	/** The average of the price ranges of the establishment. Can be null. */
+	@Column(length = 20)
 	private String priceRange;
 
 	/** The characteristics of the establishment. Can be null. */

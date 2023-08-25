@@ -15,6 +15,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
+import jakarta.validation.Valid;
 
 /**
  * The category of the establishment, with section, division, group and a
@@ -36,6 +37,7 @@ public final class Category {
 	/** The text of the category. */
 	@JoinColumn(name = "text_id")
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+	@Valid
 	private Text text;
 
 	/** The establishments of the category. */
@@ -46,6 +48,7 @@ public final class Category {
 	/** The class of the category. */
 	@JoinColumn(name = "classe_id")
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
+	@Valid
 	private Classe classe;
 
 	public Category() {

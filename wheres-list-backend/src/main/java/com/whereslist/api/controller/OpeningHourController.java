@@ -14,10 +14,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.OpeningHour;
 import com.whereslist.api.service.OpeningHourService;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -48,7 +48,7 @@ public class OpeningHourController {
 			@PathVariable @NotNull @Positive Long establishmentId,
 			@PathVariable @NotNull @Positive Long openingHourId) {
 		OpeningHour openingHour = openingHourService.findById(openingHourId)
-				.orElseThrow(() -> new EntityNotFoundException("OpeningHour not found with ID: " + openingHourId));
+				.orElseThrow(() -> new RecordNotFoundException(openingHourId));
 		return ResponseEntity.ok(openingHour);
 	}
 

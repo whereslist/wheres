@@ -8,12 +8,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.City;
 import com.whereslist.api.model.State;
 import com.whereslist.api.repository.CityRepository;
 import com.whereslist.api.repository.StateRepository;
-
-import jakarta.persistence.EntityNotFoundException;
 
 @Validated
 @Service
@@ -40,13 +39,13 @@ public class CityService {
 
 	public List<City> listByState(Long stateId) {
 		State state = stateRepository.findById(stateId)
-				.orElseThrow(() -> new EntityNotFoundException("State not found with ID: " + stateId));
+				.orElseThrow(() -> new RecordNotFoundException(stateId));
 		return cityRepository.findByState(state);
 	}
 
 	public List<City> listByStateAndLanguage(Long stateId, String languageCode) {
 		State state = stateRepository.findById(stateId)
-				.orElseThrow(() -> new EntityNotFoundException("State not found with ID: " + stateId));
+				.orElseThrow(() -> new RecordNotFoundException(stateId));
 		return cityRepository.findByStateAndTextTranslationsLanguageLanguageCode(state, languageCode);
 	}
 

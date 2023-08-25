@@ -8,6 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Address;
 import com.whereslist.api.model.City;
 import com.whereslist.api.repository.AddressRepository;
@@ -18,7 +19,6 @@ import jakarta.persistence.EntityNotFoundException;
 @Validated
 @Service
 public class AddressService {
-
 	private final AddressRepository addressRepository;
 	private final CityRepository cityRepository;
 
@@ -32,8 +32,7 @@ public class AddressService {
 	}
 
 	public List<Address> listForCity(Long cityId) {
-		City city = cityRepository.findById(cityId)
-				.orElseThrow(() -> new EntityNotFoundException("City not found with ID: " + cityId));
+		City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
 		return addressRepository.findByCity(city);
 	}
 
@@ -42,13 +41,15 @@ public class AddressService {
 	}
 
 	public Address create(Address address) {
+		Long cityId = address.getCity().getId();
+		City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
+		address.setCity(city);
 		return addressRepository.save(address);
 	}
 
 	public Optional<Address> update(Long id, Address address, Long cityId) {
 		return addressRepository.findById(id).map(existingAddress -> {
-			City city = cityRepository.findById(cityId)
-					.orElseThrow(() -> new EntityNotFoundException("City not found with ID: " + cityId));
+			City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
 
 			existingAddress.setCity(city);
 			existingAddress.setAddressType(address.getAddressType());

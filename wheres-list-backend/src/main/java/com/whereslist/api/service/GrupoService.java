@@ -8,11 +8,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Division;
 import com.whereslist.api.model.Grupo;
 import com.whereslist.api.repository.GrupoRepository;
-
-import jakarta.persistence.EntityNotFoundException;
 
 @Validated
 @Service
@@ -39,13 +38,13 @@ public class GrupoService {
 
 	public List<Grupo> listByDivision(Long divisionId) {
 		Division division = divisionService.findById(divisionId)
-				.orElseThrow(() -> new EntityNotFoundException("Division not found with ID: " + divisionId));
+				.orElseThrow(() -> new RecordNotFoundException(divisionId));
 		return grupoRepository.findByDivision(division);
 	}
 
 	public List<Grupo> listByDivisionAndLanguage(Long divisionId, String languageCode) {
 		Division division = divisionService.findById(divisionId)
-				.orElseThrow(() -> new EntityNotFoundException("Section not found with ID: " + divisionId));
+				.orElseThrow(() -> new RecordNotFoundException(divisionId));
 		return grupoRepository.findByDivisionAndTextTranslationsLanguageLanguageCode(division, languageCode);
 	}
 

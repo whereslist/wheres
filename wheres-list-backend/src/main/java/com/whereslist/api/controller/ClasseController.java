@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.whereslist.api.dto.ClasseDTO;
 import com.whereslist.api.dto.mapper.ClasseMapper;
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.service.ClasseService;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -37,7 +37,7 @@ public class ClasseController {
 	@GetMapping("/classes/{classeId}")
 	public ResponseEntity<ClasseDTO> findById(@PathVariable @NotNull @Positive Long classeId) {
 		ClasseDTO classeDTO = classeService.findById(classeId).map(classeMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Class not found with ID: " + classeId));
+				.orElseThrow(() -> new RecordNotFoundException(classeId));
 		return ResponseEntity.ok(classeDTO);
 	}
 
@@ -69,7 +69,7 @@ public class ClasseController {
 			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive Long groupId,
 			@PathVariable @NotNull @Positive Long classeId) {
 		ClasseDTO classeDTO = classeService.findById(classeId).map(classeMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Class not found with ID: " + classeId));
+				.orElseThrow(() -> new RecordNotFoundException(classeId));
 		return ResponseEntity.ok(classeDTO);
 	}
 

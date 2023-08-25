@@ -8,12 +8,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Establishment;
 import com.whereslist.api.model.OpeningHour;
 import com.whereslist.api.repository.EstablishmentRepository;
 import com.whereslist.api.repository.OpeningHourRepository;
-
-import jakarta.persistence.EntityNotFoundException;
 
 @Validated
 @Service
@@ -37,7 +36,7 @@ public class OpeningHourService {
 
 	public List<OpeningHour> listForEstablishment(Long establishmentId) {
 		Establishment establishment = establishmentRepository.findById(establishmentId)
-				.orElseThrow(() -> new EntityNotFoundException("Establishment not found with ID: " + establishmentId));
+				.orElseThrow(() -> new RecordNotFoundException(establishmentId));
 
 		return establishment.getOpeningHours();
 	}
@@ -48,7 +47,7 @@ public class OpeningHourService {
 
 	public OpeningHour createForEstablishment(Long establishmentId, OpeningHour openingHour) {
 		Establishment establishment = establishmentRepository.findById(establishmentId)
-				.orElseThrow(() -> new EntityNotFoundException("Establishment not found with ID: " + establishmentId));
+				.orElseThrow(() -> new RecordNotFoundException(establishmentId));
 		establishment.addOpeningHours(openingHour.getDayOfWeek(), openingHour);
 
 		return openingHourRepository.save(openingHour);
@@ -56,7 +55,7 @@ public class OpeningHourService {
 
 	public OpeningHour update(Long openingHourId, OpeningHour updatedOpeningHour) {
 		OpeningHour openingHour = openingHourRepository.findById(openingHourId)
-				.orElseThrow(() -> new EntityNotFoundException("OpeningHour not found with ID: " + openingHourId));
+				.orElseThrow(() -> new RecordNotFoundException(openingHourId));
 
 		openingHour.setDayOfWeek(updatedOpeningHour.getDayOfWeek());
 		openingHour.setOpeningTime(updatedOpeningHour.getOpeningTime());
@@ -67,10 +66,10 @@ public class OpeningHourService {
 
 	public void deleteForEstablishment(Long openingHourId, Long establishmentId) {
 		Establishment establishment = establishmentRepository.findById(establishmentId)
-				.orElseThrow(() -> new EntityNotFoundException("Establishment not found with ID: " + establishmentId));
+				.orElseThrow(() -> new RecordNotFoundException(establishmentId));
 
 		OpeningHour openingHour = openingHourRepository.findById(openingHourId)
-				.orElseThrow(() -> new EntityNotFoundException("OpeningHour not found with ID: " + openingHourId));
+				.orElseThrow(() -> new RecordNotFoundException(openingHourId));
 
 		establishment.removeOpeningHours(openingHour.getDayOfWeek(), openingHour);
 

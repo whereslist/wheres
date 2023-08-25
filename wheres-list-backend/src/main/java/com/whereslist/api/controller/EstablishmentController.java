@@ -16,8 +16,10 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.whereslist.api.model.Address;
+import com.whereslist.api.model.Category;
 import com.whereslist.api.model.Establishment;
 import com.whereslist.api.service.AddressService;
+import com.whereslist.api.service.CategoryService;
 import com.whereslist.api.service.EstablishmentService;
 
 import jakarta.validation.Valid;
@@ -29,10 +31,12 @@ import jakarta.validation.constraints.Positive;
 public class EstablishmentController {
 	private final EstablishmentService establishmentService;
 	private final AddressService addressService;
+	private final CategoryService categoryService;
 
-	public EstablishmentController(EstablishmentService establishmentService, AddressService addressService) {
+	public EstablishmentController(EstablishmentService establishmentService, AddressService addressService, CategoryService categoryService) {
 		this.establishmentService = establishmentService;
 		this.addressService = addressService;
+		this.categoryService = categoryService;
 	}
 
 	@GetMapping
@@ -50,6 +54,8 @@ public class EstablishmentController {
 	public ResponseEntity<Establishment> create(@RequestBody @Valid Establishment establishment) {
 		Address savedAddress = addressService.create(establishment.getAddress());
         establishment.setAddress(savedAddress);
+        Category category = categoryService.findById(establishment.getCategory().getId()).orElseThrow();
+        establishment.setCategory(category);
 		Establishment createdEstablishment = establishmentService.create(establishment);
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdEstablishment);
 	}

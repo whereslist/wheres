@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.whereslist.api.dto.CategoryDTO;
 import com.whereslist.api.dto.mapper.CategoryMapper;
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.service.CategoryService;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -37,7 +37,7 @@ public class CategoryController {
 	@GetMapping("/categories/{categoryId}")
 	public ResponseEntity<CategoryDTO> findById(@PathVariable @NotNull @Positive Long categoryId) {
 		CategoryDTO category = categoryService.findById(categoryId).map(categoryMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Category not found with ID: " + categoryId));
+				.orElseThrow(() -> new RecordNotFoundException(categoryId));
 		return ResponseEntity.ok(category);
 	}
 
@@ -57,10 +57,10 @@ public class CategoryController {
 		return categoryService.listByClasse(classeId).stream().map(categoryMapper::toDTO).toList();
 	}
 
-	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/{groupId}/classes/{classeId}/categories/{id}")
-	public ResponseEntity<CategoryDTO> findByClasseAndId(@PathVariable @NotNull @Positive Long id) {
-		CategoryDTO category = categoryService.findById(id).map(categoryMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Category not found with ID: " + id));
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/{groupId}/classes/{classeId}/categories/{categoryId}")
+	public ResponseEntity<CategoryDTO> findByClasseAndId(@PathVariable @NotNull @Positive Long categoryId) {
+		CategoryDTO category = categoryService.findById(categoryId).map(categoryMapper::toDTO)
+				.orElseThrow(() -> new RecordNotFoundException(categoryId));
 		return ResponseEntity.ok(category);
 	}
 

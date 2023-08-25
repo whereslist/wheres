@@ -37,6 +37,12 @@ public class Translation {
 		this.language = language;
 	}
 
+	public Translation(Text text, String name, Language language) {
+		this.text = text;
+		this.name = name;
+		this.language = language;
+	}
+
 	public Long getId() {
 		return id;
 	}

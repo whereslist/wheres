@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.whereslist.api.dto.SectionDTO;
 import com.whereslist.api.dto.mapper.SectionMapper;
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.service.SectionService;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -37,7 +37,7 @@ public class SectionController {
 	@GetMapping("/sections/{sectionId}")
 	public ResponseEntity<SectionDTO> findById(@PathVariable @NotNull @Positive Long sectionId) {
 		SectionDTO sectionDTO = sectionService.findById(sectionId).map(sectionMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Section not found with ID: " + sectionId));
+				.orElseThrow(() -> new RecordNotFoundException(sectionId));
 		return ResponseEntity.ok(sectionDTO);
 	}
 

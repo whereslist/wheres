@@ -9,6 +9,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 
 /**
  * The opening and closing time on a day of the week. Can be
@@ -26,6 +28,8 @@ public class OpeningHour {
 	private Long id;
 
 	@Column(name = "day_of_week")
+	@Min(value = 1, message = "The day must be at least 1")
+	@Max(value = 7, message = "The score must be at most 7")
 	private int dayOfWeek;
 
 	@Column(length = 5)

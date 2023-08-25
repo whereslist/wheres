@@ -8,12 +8,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Category;
 import com.whereslist.api.model.Classe;
 import com.whereslist.api.repository.CategoryRepository;
 import com.whereslist.api.repository.ClasseRepository;
-
-import jakarta.persistence.EntityNotFoundException;
 
 @Validated
 @Service
@@ -33,20 +32,18 @@ public class CategoryService {
 	public List<Category> list() {
 		return categoryRepository.findAll();
 	}
-	
+
 	public List<Category> listByLanguage(String languageCode) {
-	    return categoryRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
+		return categoryRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
 	}
 
 	public List<Category> listByClasse(Long classeId) {
-		Classe classe = classeRepository.findById(classeId)
-				.orElseThrow(() -> new EntityNotFoundException("Classe not found with ID: " + classeId));
+		Classe classe = classeRepository.findById(classeId).orElseThrow(() -> new RecordNotFoundException(classeId));
 		return categoryRepository.findByClasse(classe);
 	}
 
 	public List<Category> listByClasseAndLanguage(Long classeId, String languageCode) {
-		Classe classe = classeRepository.findById(classeId)
-				.orElseThrow(() -> new EntityNotFoundException("Grupo not found with ID: " + classeId));
+		Classe classe = classeRepository.findById(classeId).orElseThrow(() -> new RecordNotFoundException(classeId));
 		return categoryRepository.findByClasseAndTextTranslationsLanguageLanguageCode(classe, languageCode);
 	}
 

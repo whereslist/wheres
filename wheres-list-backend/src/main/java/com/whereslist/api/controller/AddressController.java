@@ -15,12 +15,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Address;
-import com.whereslist.api.model.City;
 import com.whereslist.api.service.AddressService;
-import com.whereslist.api.service.CityService;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -29,15 +27,13 @@ import jakarta.validation.constraints.Positive;
 @RequestMapping("/api")
 public class AddressController {
 	private final AddressService addressService;
-	private final CityService cityService;
 
-	public AddressController(AddressService addressService, CityService cityService) {
+	public AddressController(AddressService addressService) {
 		this.addressService = addressService;
-		this.cityService = cityService;
 	}
 
 	@GetMapping("/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses")
-	public @ResponseBody List<Address> listAddressesForCity(@PathVariable @NotNull @Positive Long countryId,
+	public @ResponseBody List<Address> listByCity(@PathVariable @NotNull @Positive Long countryId,
 			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId) {
 		return addressService.listForCity(cityId);
 	}
@@ -46,8 +42,7 @@ public class AddressController {
 	public ResponseEntity<Address> findById(@PathVariable @NotNull @Positive Long countryId,
 			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId,
 			@PathVariable @NotNull @Positive Long addressId) {
-		Address address = addressService.findById(addressId)
-				.orElseThrow(() -> new EntityNotFoundException("Address not found with ID: " + addressId));
+		Address address = addressService.findById(addressId).orElseThrow(() -> new RecordNotFoundException(addressId));
 		return ResponseEntity.ok(address);
 	}
 
@@ -55,9 +50,6 @@ public class AddressController {
 	public ResponseEntity<Address> create(@PathVariable @NotNull @Positive Long countryId,
 			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId,
 			@RequestBody @Valid Address address) {
-		City city = cityService.findById(cityId)
-				.orElseThrow(() -> new EntityNotFoundException("City not found with ID: " + cityId));
-		address.setCity(city);
 		Address createdAddress = addressService.create(address);
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdAddress);
 	}

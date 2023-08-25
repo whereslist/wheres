@@ -29,7 +29,7 @@ public class CountryService {
 	}
 
 	public List<Country> listByLanguage(String languageCode) {
-		return countryRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
+		return countryRepository.findByLanguageCodeForTextTranslations(languageCode);
 	}
 
 	public Optional<Country> findById(Long id) {

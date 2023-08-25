@@ -11,20 +11,13 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 
 @Entity
 public class Text {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-
-	@JoinColumn(name = "language_id")
-	@JsonIgnore
-	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
-	private Language language;
 
 	/** The translations of the text. */
 	@JsonIgnore
@@ -36,7 +29,6 @@ public class Text {
 
 	public Text(Long id, Language language, List<Translation> translations) {
 		this.id = id;
-		this.language = language;
 		this.translations = translations;
 	}
 
@@ -55,14 +47,6 @@ public class Text {
 			}
 		}
 		return null;
-	}
-
-	public Language getLanguage() {
-		return language;
-	}
-
-	public void setLanguage(Language language) {
-		this.language = language;
 	}
 
 	public List<Translation> getTranslations() {

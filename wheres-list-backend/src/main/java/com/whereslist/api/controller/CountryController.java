@@ -12,10 +12,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.whereslist.api.dto.CountryDTO;
 import com.whereslist.api.dto.mapper.CountryMapper;
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Country;
 import com.whereslist.api.service.CountryService;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -38,7 +38,7 @@ public class CountryController {
 	@GetMapping("/{countryId}")
 	public ResponseEntity<Country> findById(@PathVariable @NotNull @Positive Long countryId) {
 		Country country = countryService.findById(countryId)
-				.orElseThrow(() -> new EntityNotFoundException("Country not found with ID: " + countryId));
+				.orElseThrow(() -> new RecordNotFoundException(countryId));
 		return ResponseEntity.ok(country);
 	}
 

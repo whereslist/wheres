@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.whereslist.api.dto.StateDTO;
 import com.whereslist.api.dto.mapper.StateMapper;
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.service.StateService;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -33,11 +33,11 @@ public class StateController {
 	public @ResponseBody List<StateDTO> list() {
 		return stateService.list().stream().map(stateMapper::toDTO).toList();
 	}
-	
+
 	@GetMapping("/states/{stateId}")
 	public ResponseEntity<StateDTO> findById(@PathVariable @NotNull @Positive Long stateId) {
 		StateDTO state = stateService.findById(stateId).map(stateMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("State not found with ID: " + stateId));
+				.orElseThrow(() -> new RecordNotFoundException(stateId));
 		return ResponseEntity.ok(state);
 	}
 
@@ -59,7 +59,7 @@ public class StateController {
 	public ResponseEntity<StateDTO> findByCountryAndId(@PathVariable @NotNull @Positive Long countryId,
 			@PathVariable @NotNull @Positive Long stateId) {
 		StateDTO state = stateService.findById(stateId).map(stateMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("State not found with ID: " + stateId));
+				.orElseThrow(() -> new RecordNotFoundException(stateId));
 		return ResponseEntity.ok(state);
 	}
 

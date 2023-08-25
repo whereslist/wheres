@@ -8,12 +8,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Division;
 import com.whereslist.api.model.Section;
 import com.whereslist.api.repository.DivisionRepository;
 import com.whereslist.api.repository.SectionRepository;
-
-import jakarta.persistence.EntityNotFoundException;
 
 @Validated
 @Service
@@ -40,13 +39,13 @@ public class DivisionService {
 
 	public List<Division> listBySection(Long sectionId) {
 		Section section = sectionRepository.findById(sectionId)
-				.orElseThrow(() -> new EntityNotFoundException("Section not found with ID: " + sectionId));
+				.orElseThrow(() -> new RecordNotFoundException(sectionId));
 		return divisionRepository.findBySection(section);
 	}
 
 	public List<Division> listBySectionAndLanguage(Long sectionId, String languageCode) {
 		Section section = sectionRepository.findById(sectionId)
-				.orElseThrow(() -> new EntityNotFoundException("Section not found with ID: " + sectionId));
+				.orElseThrow(() -> new RecordNotFoundException(sectionId));
 		return divisionRepository.findBySectionAndTextTranslationsLanguageLanguageCode(section, languageCode);
 	}
 

@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.whereslist.api.dto.DivisionDTO;
 import com.whereslist.api.dto.mapper.DivisionMapper;
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.service.DivisionService;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -37,7 +37,7 @@ public class DivisionController {
 	@GetMapping("/divisions/{divisionId}")
 	public ResponseEntity<DivisionDTO> findById(@PathVariable @NotNull @Positive Long divisionId) {
 		DivisionDTO divisionDTO = divisionService.findById(divisionId).map(divisionMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Division not found with ID: " + divisionId));
+				.orElseThrow(() -> new RecordNotFoundException(divisionId));
 		return ResponseEntity.ok(divisionDTO);
 	}
 
@@ -64,7 +64,7 @@ public class DivisionController {
 	@GetMapping("/sections/{sectionId}/divisions/{divisionId}")
 	public ResponseEntity<DivisionDTO> findBySectionAndId(@PathVariable @NotNull @Positive Long sectionId, @PathVariable @NotNull @Positive Long divisionId) {
 		DivisionDTO divisionDTO = divisionService.findById(divisionId).map(divisionMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Division not found with ID: " + divisionId));
+				.orElseThrow(() -> new RecordNotFoundException(divisionId));
 		return ResponseEntity.ok(divisionDTO);
 	}
 }

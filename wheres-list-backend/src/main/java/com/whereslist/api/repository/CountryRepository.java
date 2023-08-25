@@ -11,5 +11,5 @@ import com.whereslist.api.model.Country;
 public interface CountryRepository extends JpaRepository<Country, Long> {
 	@Query("SELECT c FROM Country c " + "JOIN c.text t " + "JOIN t.translations tr "
 			+ "WHERE tr.language.languageCode = :languageCode")
-	List<Country> findByTextTranslationsLanguageLanguageCode(@Param("languageCode") String languageCode);
+	List<Country> findByLanguageCodeForTextTranslations(@Param("languageCode") String languageCode);
 }

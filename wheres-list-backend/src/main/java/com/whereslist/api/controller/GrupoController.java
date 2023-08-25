@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.whereslist.api.dto.GrupoDTO;
 import com.whereslist.api.dto.mapper.GrupoMapper;
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.service.GrupoService;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -37,7 +37,7 @@ public class GrupoController {
 	@GetMapping("/groups/{groupId}")
 	public ResponseEntity<GrupoDTO> findById(@PathVariable @NotNull @Positive Long groupId) {
 		GrupoDTO grupoDTO = grupoService.findById(groupId).map(grupoMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Group not found with ID: " + groupId));
+				.orElseThrow(() -> new RecordNotFoundException(groupId));
 		return ResponseEntity.ok(grupoDTO);
 	}
 
@@ -68,7 +68,7 @@ public class GrupoController {
 	public ResponseEntity<GrupoDTO> findByDivisionAndId(@PathVariable @NotNull @Positive Long sectionId,
 			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive Long groupId) {
 		GrupoDTO grupoDTO = grupoService.findById(groupId).map(grupoMapper::toDTO)
-				.orElseThrow(() -> new EntityNotFoundException("Group not found with ID: " + groupId));
+				.orElseThrow(() -> new RecordNotFoundException(groupId));
 		return ResponseEntity.ok(grupoDTO);
 	}
 }

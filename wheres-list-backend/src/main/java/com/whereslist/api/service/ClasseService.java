@@ -8,12 +8,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Classe;
 import com.whereslist.api.model.Grupo;
 import com.whereslist.api.repository.ClasseRepository;
 import com.whereslist.api.repository.GrupoRepository;
-
-import jakarta.persistence.EntityNotFoundException;
 
 @Validated
 @Service
@@ -40,13 +39,13 @@ public class ClasseService {
 
 	public List<Classe> listByGrupo(Long groupId) {
 		Grupo grupo = grupoRepository.findById(groupId)
-				.orElseThrow(() -> new EntityNotFoundException("Grupo not found with ID: " + groupId));
+				.orElseThrow(() -> new RecordNotFoundException(groupId));
 		return classeRepository.findByGrupo(grupo);
 	}
 
 	public List<Classe> listByGrupoAndLanguage(Long grupoId, String languageCode) {
 		Grupo grupo = grupoRepository.findById(grupoId)
-				.orElseThrow(() -> new EntityNotFoundException("Grupo not found with ID: " + grupoId));
+				.orElseThrow(() -> new RecordNotFoundException(grupoId));
 		return classeRepository.findByGrupoAndTextTranslationsLanguageLanguageCode(grupo, languageCode);
 	}
 

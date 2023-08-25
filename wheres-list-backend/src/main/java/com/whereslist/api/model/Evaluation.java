@@ -11,6 +11,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 
 /**
  * An evaluation about an establishment given by a user. Can be null.
@@ -28,14 +31,17 @@ public class Evaluation {
 
 	@ManyToOne
 	@JoinColumn(name = "establishment_id")
-	@JsonIgnore
+	@JsonIgnore 
+	@Valid 
 	private Establishment establishment;
 
 	/** The rating between 1 and 10 given by a user. */
+	@Min(value = 1, message = "The score must be at least 1")
+	@Max(value = 10, message = "The score must be at most 10")
 	private Integer rating;
-	
+
 	/** The price range given by a user. */
-	@Column(length = 20)
+	@Column(length = 20, nullable = false)
 	@Enumerated(EnumType.STRING)
 	private PriceRange priceRange;
 

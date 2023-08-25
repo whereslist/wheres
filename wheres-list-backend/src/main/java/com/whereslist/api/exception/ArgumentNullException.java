@@ -17,7 +17,7 @@ public class ArgumentNullException extends IllegalArgumentException {
 	/**
 	 * Constructs an ArgumentNullException with the specified argument.
 	 * 
-	 * @param argumentName The name of the argument.
+	 * @param argumentName the name of the argument.
 	 */
 	public ArgumentNullException(String argumentName) {
 		super(argumentName + " cannot be null.");
