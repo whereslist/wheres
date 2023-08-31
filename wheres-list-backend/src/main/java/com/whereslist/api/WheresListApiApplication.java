@@ -20,22 +20,26 @@ import com.whereslist.api.model.City;
 import com.whereslist.api.model.Classe;
 import com.whereslist.api.model.Country;
 import com.whereslist.api.model.Division;
-import com.whereslist.api.model.Establishment;
 import com.whereslist.api.model.Evaluation;
+import com.whereslist.api.model.Filter;
 import com.whereslist.api.model.Grupo;
+import com.whereslist.api.model.Information;
 import com.whereslist.api.model.Language;
 import com.whereslist.api.model.OpeningHour;
+import com.whereslist.api.model.OperationalStatus;
 import com.whereslist.api.model.PhoneNumber;
+import com.whereslist.api.model.Place;
 import com.whereslist.api.model.Price;
 import com.whereslist.api.model.PriceRange;
+import com.whereslist.api.model.Review;
+import com.whereslist.api.model.Schedule;
 import com.whereslist.api.model.Section;
 import com.whereslist.api.model.Service;
 import com.whereslist.api.model.State;
-import com.whereslist.api.model.Status;
 import com.whereslist.api.model.Text;
 import com.whereslist.api.model.Translation;
 import com.whereslist.api.model.Week;
-import com.whereslist.api.repository.EstablishmentRepository;
+import com.whereslist.api.repository.PlaceRepository;
 
 @SpringBootApplication
 public class WheresListApiApplication {
@@ -45,13 +49,12 @@ public class WheresListApiApplication {
 	}
 
 	@Bean
-	CommandLineRunner initDatabase(EstablishmentRepository establishmentRepository) {
+	CommandLineRunner initDatabase(PlaceRepository placeRepository) {
 		return args -> {
-			establishmentRepository.deleteAll();
+			placeRepository.deleteAll();
 
 			// Language
 			Language pt = new Language("pt", "portuguese");
-			//Language en = new Language("en", "english");
 
 			// Country
 			Country unitedStates = new Country();
@@ -85,12 +88,12 @@ public class WheresListApiApplication {
 			californiaText.setTranslations(Arrays.asList(californiaPortuguese));
 			californiaPortuguese.setText(californiaText);
 			california.setText(californiaText);
-			
+
 			// Sate
 			State arizona = new State();
 			arizona.setName("Arizona");
 			arizona.setCountry(unitedStates);
-			
+
 			// State Text
 			Text arizonaText = new Text();
 			arizonaText.setTranslations(null);
@@ -100,47 +103,47 @@ public class WheresListApiApplication {
 			City coolsVille = new City();
 			coolsVille.setName("Coolsville");
 			coolsVille.setState(california);
-			
+
 			// City Text
 			Text coolsVilleText = new Text();
 			coolsVilleText.setTranslations(null);
-			
+
 			coolsVille.setText(coolsVilleText);
 
 			// City
 			City radiatorSprings = new City();
 			radiatorSprings.setName("Radiator Springs");
 			radiatorSprings.setState(arizona);
-			
+
 			// City Text
 			Text radiatorSpringsText = new Text();
 			radiatorSpringsText.setTranslations(null);
-			
+
 			radiatorSprings.setText(radiatorSpringsText);
 
 			// CallNumber
 			PhoneNumber c = new PhoneNumber();
 			c.setCountryCode("1");
-			c.setPhoneNumber("123456");
+			c.setNumber("123456");
 
-			// Establishment
-			Establishment mysteryInc = new Establishment();
+			// Filter
+			Filter filter = new Filter(OperationalStatus.OPEN, true, true, false, false, false,
+					Set.of(Characteristic.GEOGRAPHIC_AMPLITUDE_COUNTRYWIDE, Characteristic.AT_HOME_SERVICE));
+
+			// Place
+			Place mysteryInc = new Place();
 			mysteryInc.setName("Mystery, Inc");
 			mysteryInc.setPhoneNumber(c);
-			mysteryInc.setCharacteristics(
-					Set.of(Characteristic.GEOGRAPHIC_AMPLITUDE_COUNTRYWIDE, Characteristic.AT_HOME_SERVICE));
-			mysteryInc.setStatus(Status.OPEN);
-			mysteryInc.setCommercial(true);
-			mysteryInc.setMobile(true);
+			mysteryInc.setFilter(filter);
 
 			// Address
 			Address a = new Address();
-			a.setEstablishment(mysteryInc); // Owner
 			a.setCity(coolsVille);
 			a.setAddressType("Street");
 			a.setAddressName("Parker");
 			a.setNumber(123);
-			a.setComplements(Set.of("Next to gas station", "The mystery machine"));
+			a.setComplementOne("Next to gas station");
+			a.setComplementTwo("The mystery machine");
 			a.setPostalCode("7654");
 			mysteryInc.setAddress(a);
 
@@ -198,7 +201,7 @@ public class WheresListApiApplication {
 			// Category
 			Category ca = new Category();
 			ca.setName("Category");
-			ca.setEstablishments(Arrays.asList(mysteryInc));
+			ca.setPlaces(Arrays.asList(mysteryInc));
 			ca.setClasse(classe);
 
 			// Category Text
@@ -247,22 +250,27 @@ public class WheresListApiApplication {
 			friday.setOpeningTime(LocalTime.of(8, 0));
 			friday.setClosingTime(LocalTime.of(17, 00));
 
-			mysteryInc.setOpeningHours(List.of(sunday, monday, tuesday, wednesday, thursday, friday));
-			// Evaluation [Just to test]
 			Evaluation e = new Evaluation();
-			e.setEstablishment(mysteryInc);
 			e.setRating(10);
 			e.setPriceRange(PriceRange.FAIR);
-			mysteryInc.addEvaluation(e);
+
+			// Information
+			Information information = new Information();
+			Schedule schedule = new Schedule();
+			Review review = new Review();
+
+			schedule.setOpeningHours(List.of(sunday, monday, tuesday, wednesday, thursday, friday));
+			review.addEvaluation(e);
+			information.setReview(review);
+			information.setSchedule(schedule);
+			mysteryInc.setInformation(information);
 
 			// Service
 			Service s = new Service();
-			s.setEstablishment(mysteryInc);
 			s.setName("Mystery investigation");
 			s.setPrice(new Price(new BigDecimal(15), LocaleContextHolder.getLocale()));
 
 			Service s2 = new Service();
-			s2.setEstablishment(mysteryInc);
 			s2.setName("Detective");
 			s2.setPrice(new Price(new BigDecimal(40), LocaleContextHolder.getLocale()));
 
@@ -284,7 +292,7 @@ public class WheresListApiApplication {
 			 * mapper.writeValueAsString(mysteryInc); System.out.println(json);
 			 */
 
-			establishmentRepository.save(mysteryInc);
+			placeRepository.save(mysteryInc);
 		};
 	}
 

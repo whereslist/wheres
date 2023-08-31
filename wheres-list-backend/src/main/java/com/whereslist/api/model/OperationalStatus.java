@@ -3,12 +3,12 @@ package com.whereslist.api.model;
 import java.util.ResourceBundle;
 
 /**
- * Represents the status of open or closed of an establishment. Can be null.
+ * Represents the status of open or closed of a resource.
  * 
  * @since 1.0
  * @author Pedro Lucas
  */
-public enum Status {
+public enum OperationalStatus {
 	/*
 	 * Represents the "open" status.
 	 */
@@ -31,9 +31,9 @@ public enum Status {
 	TEMPORARILY_CLOSED("temporarily_closed");
 
 	private final String key;
-	private static ResourceBundle bundle = ResourceBundle.getBundle("status");
+	private static ResourceBundle bundle = ResourceBundle.getBundle("operational_status");
 
-	private Status(String key) {
+	private OperationalStatus(String key) {
 		this.key = key;
 	}
 

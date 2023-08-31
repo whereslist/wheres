@@ -15,7 +15,7 @@ import jakarta.persistence.Embeddable;
  *
  */
 @Embeddable
-public class Price {
+public final class Price {
 
 	/* The price of the service. */
 	private BigDecimal price;

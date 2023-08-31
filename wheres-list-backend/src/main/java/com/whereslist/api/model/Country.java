@@ -14,9 +14,14 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotEmpty;
 
-/** The country where the establishment is located. */
+/**
+ * The country where a resource is located
+ * 
+ * @since 1.0
+ * @author Pedro Lucas
+ */
 @Entity
-public class Country {
+public final class Country {
 
 	/** The unique identifier of the country. */
 	@Id

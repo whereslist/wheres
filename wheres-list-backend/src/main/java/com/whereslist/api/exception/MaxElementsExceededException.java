@@ -1,8 +1,7 @@
 package com.whereslist.api.exception;
 
 /**
- * Thrown when attempting to add more elements than the maximum number.
- * allowed.
+ * Thrown when attempting to add more elements than the maximum number. allowed.
  * 
  * @since 1.0
  * @author Pedro Lucas
@@ -17,13 +16,12 @@ public class MaxElementsExceededException extends RuntimeException {
 
 	/**
 	 * Constructs a MaxElementsExceededException with the maximum number of
-	 * elements and the name of the elements.
+	 * elements.
 	 * 
-	 * @param max          The integer that represents the maximum number of
-	 *                     elements allowed.
-	 * @param elementsName The name of the elements.
+	 * @param max the integer that represents the maximum number of elements
+	 *            allowed.
 	 */
-	public MaxElementsExceededException(int max, String elementsName) {
-		super("Cannot add more than " + max + " " + elementsName + ".");
+	public MaxElementsExceededException(int max) {
+		super("Cannot add more than " + max + " elements.");
 	}
 }

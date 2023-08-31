@@ -22,7 +22,7 @@ import com.whereslist.api.repository.CountryRepository;
 import com.whereslist.api.util.CountryCreator;
 
 @ExtendWith(SpringExtension.class)
-public class CountryServiceTest {
+class CountryServiceTest {
 
 	@InjectMocks
 	private CountryService countryService;

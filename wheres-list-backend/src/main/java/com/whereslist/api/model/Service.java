@@ -1,14 +1,11 @@
 package com.whereslist.api.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
 
 /**
  * The services offered and their respective prices. Can be null.
@@ -17,17 +14,12 @@ import jakarta.persistence.ManyToOne;
  * @author Pedro Lucas
  */
 @Entity
-public class Service {
+public final class Service {
 
 	/** The unique identifier of the service. */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-
-	/** The establishment that provides the service. */
-	@ManyToOne
-	@JsonIgnore
-	private Establishment establishment;
 
 	/** The name of the service. */
 	@Column(length = 30, nullable = false, unique = true)
@@ -45,13 +37,11 @@ public class Service {
 	 * Constructs a Service with the given id, establishment, name, and price.
 	 * 
 	 * @param id            The id of the service
-	 * @param establishment The establishment where the service is provided
 	 * @param name          The name of the service
 	 * @param price         The price of the service
 	 */
-	public Service(Long id, Establishment establishment, String name, Price price) {
+	public Service(Long id, String name, Price price) {
 		this.id = id;
-		this.establishment = establishment;
 		this.name = name;
 		this.price = price;
 	}
@@ -62,14 +52,6 @@ public class Service {
 
 	public void setId(Long id) {
 		this.id = id;
-	}
-
-	public Establishment getEstablishment() {
-		return establishment;
-	}
-
-	public void setEstablishment(Establishment establishment) {
-		this.establishment = establishment;
 	}
 
 	public String getName() {

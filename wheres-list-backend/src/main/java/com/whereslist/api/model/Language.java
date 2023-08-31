@@ -15,7 +15,7 @@ import jakarta.validation.constraints.NotEmpty;
  * @author Pedro Lucas
  */
 @Entity
-public class Language {
+public final class Language {
 
 	/** The language code in accordance with ISO 639-1, e.g. "en" is English. */
 	@Column(length = 2, name = "language_id", nullable = false)

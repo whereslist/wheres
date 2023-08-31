@@ -13,30 +13,29 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 
 /**
- * The opening and closing time on a day of the week. Can be
- * null.
+ * The opening and closing time on a day of the week. Can be null.
  * 
  * @since 1.0
  * @author Pedro Lucas
  */
 @Entity
-public class OpeningHour {
+public final class OpeningHour {
 
 	/** The unique identifier of the opening hour. */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@Column(name = "day_of_week")
+	@Column(name = "day_of_week", nullable = false)
 	@Min(value = 1, message = "The day must be at least 1")
 	@Max(value = 7, message = "The score must be at most 7")
 	private int dayOfWeek;
 
-	@Column(length = 5)
+	@Column(length = 5, nullable = false)
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm")
 	private LocalTime openingTime;
 
-	@Column(length = 5)
+	@Column(length = 5, nullable = false)
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm")
 	private LocalTime closingTime;
 

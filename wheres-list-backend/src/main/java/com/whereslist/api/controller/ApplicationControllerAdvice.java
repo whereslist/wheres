@@ -17,6 +17,7 @@ import com.whereslist.api.exception.ValidationDetail;
 import com.whereslist.api.exception.ValidationErrorResponse;
 
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.ConstraintViolationException;
 
 @RestControllerAdvice
 public class ApplicationControllerAdvice {
@@ -61,6 +62,13 @@ public class ApplicationControllerAdvice {
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public String handleMaxElementsExceededException(MaxElementsExceededException maxElementsExceededException) {
 		return maxElementsExceededException.getMessage();
+	}
+
+	@ExceptionHandler(ConstraintViolationException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	@ResponseBody
+	public String handleConstraintViolationException(ConstraintViolationException constraintViolationException) {
+		return constraintViolationException.getMessage();
 	}
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)

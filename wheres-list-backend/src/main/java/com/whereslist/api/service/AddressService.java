@@ -14,8 +14,6 @@ import com.whereslist.api.model.City;
 import com.whereslist.api.repository.AddressRepository;
 import com.whereslist.api.repository.CityRepository;
 
-import jakarta.persistence.EntityNotFoundException;
-
 @Validated
 @Service
 public class AddressService {
@@ -36,8 +34,8 @@ public class AddressService {
 		return addressRepository.findByCity(city);
 	}
 
-	public Optional<Address> findById(Long id) {
-		return addressRepository.findById(id);
+	public Optional<Address> findById(Long addressId) {
+		return addressRepository.findById(addressId);
 	}
 
 	public Address create(Address address) {
@@ -47,8 +45,8 @@ public class AddressService {
 		return addressRepository.save(address);
 	}
 
-	public Optional<Address> update(Long id, Address address, Long cityId) {
-		return addressRepository.findById(id).map(existingAddress -> {
+	public Optional<Address> update(Long addressId, Address address, Long cityId) {
+		return addressRepository.findById(addressId).map(existingAddress -> {
 			City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
 
 			existingAddress.setCity(city);
@@ -62,8 +60,9 @@ public class AddressService {
 		});
 	}
 
-	public void delete(Long id) {
-		addressRepository.delete(addressRepository.findById(id)
-				.orElseThrow(() -> new EntityNotFoundException("Address not found with ID: " + id)));
+	public void delete(Long addressId) {
+		Address address = addressRepository.findById(addressId)
+				.orElseThrow(() -> new RecordNotFoundException(addressId));
+		addressRepository.delete(address);
 	}
 }

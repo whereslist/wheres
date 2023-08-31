@@ -13,8 +13,16 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 
+/**
+*
+* 
+* @since 1.0
+* @author Pedro Lucas
+*/
 @Entity
-public class Text {
+public final class Text {
+
+	/** The unique identifier of the text. */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -27,7 +35,7 @@ public class Text {
 	public Text() {
 	}
 
-	public Text(Long id, Language language, List<Translation> translations) {
+	public Text(Long id, List<Translation> translations) {
 		this.id = id;
 		this.translations = translations;
 	}

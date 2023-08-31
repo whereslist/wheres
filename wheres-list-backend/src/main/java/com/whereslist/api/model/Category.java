@@ -18,7 +18,7 @@ import jakarta.persistence.OneToOne;
 import jakarta.validation.Valid;
 
 /**
- * The category of the establishment, with section, division, group and a
+ * The category of the resource, with section, division, group and a
  * specific class.
  * 
  * @since 1.0
@@ -31,7 +31,8 @@ public final class Category {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-
+	
+	/** The name of the category. */
 	private String name;
 
 	/** The text of the category. */
@@ -43,7 +44,7 @@ public final class Category {
 	/** The establishments of the category. */
 	@JsonIgnore
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "category", fetch = FetchType.LAZY, orphanRemoval = true)
-	private List<Establishment> establishments;
+	private List<Place> places;
 
 	/** The class of the category. */
 	@JoinColumn(name = "classe_id")
@@ -52,14 +53,13 @@ public final class Category {
 	private Classe classe;
 
 	public Category() {
-
 	}
 
-	public Category(Long id, String name, Text text, List<Establishment> establishments, Classe classe) {
+	public Category(Long id, String name, Text text, List<Place> places, Classe classe) {
 		this.id = id;
 		this.name = name;
 		this.text = text;
-		this.establishments = establishments;
+		this.places = places;
 		this.classe = classe;
 	}
 
@@ -96,12 +96,12 @@ public final class Category {
 		this.text = text;
 	}
 
-	public List<Establishment> getEstablishments() {
-		return establishments;
+	public List<Place> getPlaces() {
+		return places;
 	}
 
-	public void setEstablishments(List<Establishment> establishments) {
-		this.establishments = establishments;
+	public void setPlaces(List<Place> places) {
+		this.places = places;
 	}
 
 	public Classe getClasse() {

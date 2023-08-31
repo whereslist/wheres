@@ -21,12 +21,15 @@ import jakarta.persistence.OneToOne;
 @Entity
 public final class Grupo {
 
+	/** The unique identifier of the group. */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
+	/** The name of the group. */
 	private String name;
 
+	/** The text of the group. */
 	@JoinColumn(name = "text_id")
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	private Text text;

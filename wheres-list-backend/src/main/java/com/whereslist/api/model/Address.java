@@ -5,13 +5,13 @@ import java.util.Set;
 
 import org.hibernate.validator.constraints.Length;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.exception.ArgumentNullException;
 import com.whereslist.api.exception.CollectionEmptyException;
 import com.whereslist.api.exception.ElementAlreadyPresentException;
 import com.whereslist.api.exception.ElementNotFoundException;
 import com.whereslist.api.exception.MaxElementsExceededException;
 
+import jakarta.annotation.Nullable;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
@@ -23,30 +23,31 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 
 /**
- * The address of an establishment.
+ * The address of a resource.
  * 
  * @since 1.0
  * @author Pedro Lucas
  */
 @Entity
+@Table(name = "address", uniqueConstraints = {
+		@UniqueConstraint(columnNames = { "addressType", "addressName", "complement_one", "postalCode", "city_id" }) })
 public class Address {
 
 	/** The unique identifier of the address. */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-
-	/** The establishment located at address. */
-	@OneToOne(fetch = FetchType.LAZY, mappedBy = "address")
-	@JsonIgnore
-	private Establishment establishment;
 
 	/** The type of the address, e.g., street, avenue. */
 	@Column(length = 20, nullable = false)
@@ -57,19 +58,32 @@ public class Address {
 	/** The name of the address, e.g., 4th, de mayo. */
 	@Column(length = 40, nullable = false)
 	@Length(min = 1, max = 40)
-	@NotEmpty(message = "The name of the address cannot be empty")
+	@NotBlank(message = "The name of the address cannot be blank")
 	private String addressName;
 
-	/** The number of the address. Can be null. */
+	/** (Optional) The number of the address. */
 	@Max(value = 30000, message = "The number of the address must be less than or equal to 30000")
 	@PositiveOrZero(message = "The number of the address must be positive")
 	private Integer number;
 
-	/** The complements of the address, with maximum 2 values. Can be null. */
-	@CollectionTable(name = "address_complement", joinColumns = @JoinColumn(name = "address_id"))
-	@Column(name = "complement", length = 42)
+	/** The first complement of the address */
+	@Column(name = "complement_one", length = 42)
+	@Length(min = 1, max = 42)
+	private String complementOne;
+
+	/** (Optional) The second complement of the address. */
+	@Column(name = "complement_two", length = 42)
+	@Length(min = 1, max = 42)
+	private String complementTwo;
+
+	/**
+	 * (Optional) The additional complements of the address, with maximum 2 values.
+	 */
+	@CollectionTable(name = "address_additional_complements", joinColumns = @JoinColumn(name = "address_id"))
+	@Column(name = "additional_complement", length = 42)
 	@ElementCollection(fetch = FetchType.LAZY, targetClass = String.class)
-	@Size(max = 2, message = "The address can have at most 2 complements")
+	@Nullable
+	@Size(max = 2, message = "The address can have at most 2 additional complements")
 	private Set<String> complements;
 
 	/** The postal code of the address. */
@@ -79,7 +93,9 @@ public class Address {
 	private String postalCode;
 
 	/** The city of the address. */
-	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false)
+	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false) /* remover cascade */
+	@NotNull(message = "The city cannot be null")
+	@Valid
 	private City city;
 
 	/** The constructor of the object Address without arguments. */
@@ -89,21 +105,21 @@ public class Address {
 	/**
 	 * Constructs an Address object with the given parameters.
 	 * 
-	 * @param id            The id of the address.
-	 * @param establishment The establishment associated with the address.
 	 * @param addressType   The type of the address (e.g. street, avenue, etc.).
 	 * @param addressName   The name of the address.
-	 * @param number        The number of the address.
-	 * @param complements   The complement(s) of the address (optional).
+	 * @param number        (Optional) The number of the address.
+	 * @param complementOne The first complement of the address.
+	 * @param complementTwo (Optional)The second complement of the address.
+	 * @param complements   (Optional) The complement(s) of the address.
 	 * @param postalCode    The postal code of the address.
 	 */
-	public Address(Long id, Establishment establishment, String addressType, String addressName, Integer number,
+	public Address(String addressType, String addressName, Integer number, String complementOne, String complementTwo,
 			Set<String> complements, String postalCode) {
-		this.id = id;
-		this.establishment = establishment;
 		this.addressType = addressType;
 		this.addressName = addressName;
 		this.number = number;
+		this.complementOne = complementOne;
+		this.complementTwo = complementTwo;
 		this.complements = complements;
 		this.postalCode = postalCode;
 	}
@@ -114,14 +130,6 @@ public class Address {
 
 	public void setId(Long id) {
 		this.id = id;
-	}
-
-	public Establishment getEstablishment() {
-		return establishment;
-	}
-
-	public void setEstablishment(Establishment establishment) {
-		this.establishment = establishment;
 	}
 
 	public String getAddressType() {
@@ -148,6 +156,22 @@ public class Address {
 		this.number = number;
 	}
 
+	public String getComplementOne() {
+		return complementOne;
+	}
+
+	public void setComplementOne(String complementOne) {
+		this.complementOne = complementOne;
+	}
+
+	public String getComplementTwo() {
+		return complementTwo;
+	}
+
+	public void setComplementTwo(String complementTwo) {
+		this.complementTwo = complementTwo;
+	}
+
 	public Set<String> getComplements() {
 		return complements;
 	}
@@ -156,11 +180,11 @@ public class Address {
 	 * Sets the complements of the address.
 	 * 
 	 * @param complements the complements to be set
-	 * @throws MaxElementsExceededException If the number of complements exceeds 2
+	 * @throws MaxElementsExceededException if the number of complements exceeds 2
 	 */
 	public void setComplements(Set<String> complements) {
 		if (complements.size() > 2) {
-			throw new MaxElementsExceededException(2, "complements");
+			throw new MaxElementsExceededException(2);
 		}
 		this.complements = complements;
 
@@ -173,7 +197,7 @@ public class Address {
 	public void setPostalCode(String postalCode) {
 		this.postalCode = postalCode;
 	}
-	
+
 	public City getCity() {
 		return city;
 	}
@@ -203,7 +227,7 @@ public class Address {
 			throw new ElementAlreadyPresentException("complement");
 		}
 		if (this.complements.size() == 2) {
-			throw new MaxElementsExceededException(2, "complements");
+			throw new MaxElementsExceededException(2);
 		}
 		this.complements.add(complement);
 	}

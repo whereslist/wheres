@@ -15,9 +15,14 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotEmpty;
 
-/** The city where the establishment is located. */
+/**
+ * The city where a resource is located.
+ * 
+ * @since 1.0
+ * @author Pedro Lucas
+ */
 @Entity
-public class City {
+public final class City {
 
 	/** The unique identifier of the state. */
 	@Id
@@ -34,7 +39,7 @@ public class City {
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	private Text text;
 
-	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false)
+	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false) /* remover cascade */
 	private State state;
 
 	public Long getId() {
@@ -77,7 +82,5 @@ public class City {
 	public void setState(State state) {
 		this.state = state;
 	}
-
-	
 
 }

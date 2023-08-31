@@ -3,7 +3,7 @@ package com.whereslist.api.model;
 import java.util.ResourceBundle;
 
 /**
- * The characteristics of an establishment.
+ * The characteristics of the resource.
  * 
  * @since 1.0
  * @author Pedro Lucas

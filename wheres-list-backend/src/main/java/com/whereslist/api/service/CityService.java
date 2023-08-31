@@ -38,18 +38,16 @@ public class CityService {
 	}
 
 	public List<City> listByState(Long stateId) {
-		State state = stateRepository.findById(stateId)
-				.orElseThrow(() -> new RecordNotFoundException(stateId));
+		State state = stateRepository.findById(stateId).orElseThrow(() -> new RecordNotFoundException(stateId));
 		return cityRepository.findByState(state);
 	}
 
 	public List<City> listByStateAndLanguage(Long stateId, String languageCode) {
-		State state = stateRepository.findById(stateId)
-				.orElseThrow(() -> new RecordNotFoundException(stateId));
+		State state = stateRepository.findById(stateId).orElseThrow(() -> new RecordNotFoundException(stateId));
 		return cityRepository.findByStateAndTextTranslationsLanguageLanguageCode(state, languageCode);
 	}
 
-	public Optional<City> findById(Long id) {
-		return cityRepository.findById(id);
+	public Optional<City> findById(Long cityId) {
+		return cityRepository.findById(cityId);
 	}
 }

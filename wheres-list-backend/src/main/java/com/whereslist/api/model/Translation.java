@@ -10,19 +10,29 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 
+/**
+*
+* 
+* @since 1.0
+* @author Pedro Lucas
+*/
 @Entity
-public class Translation {
+public final class Translation {
 
+	/** The unique identifier of the translation. */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	/** The text to be translated. */
 	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	@JoinColumn(name = "text_id")
 	private Text text;
 
+	/** The translation of a text. */
 	private String name;
 
+	/** The language of the translation. */
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	@JoinColumn(name = "language_id")
 	private Language language;

@@ -21,12 +21,15 @@ import jakarta.persistence.OneToOne;
 @Entity
 public final class Classe {
 
+	/** The unique identifier of the class. */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	/** The name of the class. */
 	private String name;
 
+	/** The text of the class. */
 	@JoinColumn(name = "text_id")
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	private Text text;

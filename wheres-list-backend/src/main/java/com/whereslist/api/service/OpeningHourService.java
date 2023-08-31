@@ -6,24 +6,24 @@ import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.exception.RecordNotFoundException;
-import com.whereslist.api.model.Establishment;
 import com.whereslist.api.model.OpeningHour;
-import com.whereslist.api.repository.EstablishmentRepository;
+import com.whereslist.api.model.Place;
 import com.whereslist.api.repository.OpeningHourRepository;
+import com.whereslist.api.repository.PlaceRepository;
 
 @Validated
 @Service
 public class OpeningHourService {
 	private final OpeningHourRepository openingHourRepository;
-	private final EstablishmentRepository establishmentRepository;
+	private final PlaceRepository placeRepository;
 
-	public OpeningHourService(OpeningHourRepository openingHourRepository,
-			EstablishmentRepository establishmentRepository) {
+	public OpeningHourService(OpeningHourRepository openingHourRepository, PlaceRepository placeRepository) {
 		this.openingHourRepository = openingHourRepository;
-		this.establishmentRepository = establishmentRepository;
+		this.placeRepository = placeRepository;
 	}
 
 	public Page<OpeningHour> listPageable(Pageable pageable) {
@@ -34,21 +34,20 @@ public class OpeningHourService {
 		return openingHourRepository.findAll();
 	}
 
-	public List<OpeningHour> listForEstablishment(Long establishmentId) {
-		Establishment establishment = establishmentRepository.findById(establishmentId)
-				.orElseThrow(() -> new RecordNotFoundException(establishmentId));
+	public List<OpeningHour> listForPlace(Long placeId) {
+		Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
 
-		return establishment.getOpeningHours();
+		return place.getInformation().getSchedule().getOpeningHours();
 	}
 
 	public Optional<OpeningHour> findById(Long id) {
 		return openingHourRepository.findById(id);
 	}
 
-	public OpeningHour createForEstablishment(Long establishmentId, OpeningHour openingHour) {
-		Establishment establishment = establishmentRepository.findById(establishmentId)
-				.orElseThrow(() -> new RecordNotFoundException(establishmentId));
-		establishment.addOpeningHours(openingHour.getDayOfWeek(), openingHour);
+	@Transactional
+	public OpeningHour createForPlace(Long placeId, OpeningHour openingHour) {
+		Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
+		place.getInformation().getSchedule().addOpeningHours(openingHour.getDayOfWeek(), openingHour);
 
 		return openingHourRepository.save(openingHour);
 	}
@@ -64,14 +63,13 @@ public class OpeningHourService {
 		return openingHourRepository.save(openingHour);
 	}
 
-	public void deleteForEstablishment(Long openingHourId, Long establishmentId) {
-		Establishment establishment = establishmentRepository.findById(establishmentId)
-				.orElseThrow(() -> new RecordNotFoundException(establishmentId));
+	public void deleteForPlace(Long openingHourId, Long placeId) {
+		Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
 
 		OpeningHour openingHour = openingHourRepository.findById(openingHourId)
 				.orElseThrow(() -> new RecordNotFoundException(openingHourId));
 
-		establishment.removeOpeningHours(openingHour.getDayOfWeek(), openingHour);
+		place.getInformation().getSchedule().removeOpeningHours(openingHour.getDayOfWeek(), openingHour);
 
 		openingHourRepository.delete(openingHour);
 	}
