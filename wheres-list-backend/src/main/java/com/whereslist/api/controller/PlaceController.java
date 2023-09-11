@@ -1,8 +1,9 @@
 package com.whereslist.api.controller;
 
-import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -23,7 +24,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 @RestController
-@RequestMapping("/api/places")
+@RequestMapping("/api")
 public class PlaceController {
 	private final PlaceService placeService;
 
@@ -31,31 +32,32 @@ public class PlaceController {
 		this.placeService = placeService;
 	}
 
-	@GetMapping
-	public @ResponseBody List<Place> list() {
-		return placeService.list();
+	@GetMapping("/public/places")
+	public @ResponseBody Page<Place> list(Pageable pageable) {
+		return placeService.listPageable(pageable);
 	}
 
-	@GetMapping("/{placeId}")
+	@GetMapping("/public/places/{placeId}")
 	public ResponseEntity<Place> findById(@PathVariable @NotNull @Positive Long placeId) {
 		return placeService.findById(placeId).map(recordFound -> ResponseEntity.ok().body(recordFound))
 				.orElse(ResponseEntity.notFound().build());
 	}
 
-	@PostMapping
+	@PostMapping("/auth/places")
 	public ResponseEntity<Place> create(@RequestBody @Valid Place place) {
 		Place createdPlace = placeService.create(place);
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdPlace);
 	}
 
-	@PutMapping("/{placeId}")
-	public ResponseEntity<Place> update(@PathVariable @NotNull @Positive Long placeId, @RequestBody @Valid Place place) {
+	@PutMapping("/auth/places/{placeId}")
+	public ResponseEntity<Place> update(@PathVariable @NotNull @Positive Long placeId,
+			@RequestBody @Valid Place place) {
 		Optional<Place> updatedPlace = placeService.update(placeId, place);
 		return updatedPlace.map(recordUpdated -> ResponseEntity.ok().body(recordUpdated))
 				.orElse(ResponseEntity.notFound().build());
 	}
 
-	@DeleteMapping("/{placeId}")
+	@DeleteMapping("/private/places/{placeId}")
 	public ResponseEntity<Void> delete(@PathVariable @NotNull @Positive Long placeId) {
 		if (placeService.delete(placeId)) {
 			return ResponseEntity.noContent().build();

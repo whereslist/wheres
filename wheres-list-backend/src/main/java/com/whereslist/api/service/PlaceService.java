@@ -5,8 +5,8 @@ import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.exception.RecordNotFoundException;
@@ -16,16 +16,18 @@ import com.whereslist.api.model.Place;
 import com.whereslist.api.repository.CityRepository;
 import com.whereslist.api.repository.PlaceRepository;
 
+import jakarta.transaction.Transactional;
+
 @Validated
 @Service
 public class PlaceService {
 	private final PlaceRepository placeRepository;
+	private final CityRepository cityRepository;
 	private final AddressService addressService;
 	private final CategoryService categoryService;
-	private final CityRepository cityRepository;
 
-	public PlaceService(PlaceRepository placeRepository, CategoryService categoryService, AddressService addressService,
-			CityRepository cityRepository) {
+	public PlaceService(PlaceRepository placeRepository, CityRepository cityRepository, CategoryService categoryService,
+			AddressService addressService) {
 		this.placeRepository = placeRepository;
 		this.categoryService = categoryService;
 		this.addressService = addressService;
@@ -46,6 +48,10 @@ public class PlaceService {
 
 	@Transactional
 	public Place create(Place place) {
+
+		boolean isAdmin = SecurityContextHolder.getContext().getAuthentication().getAuthorities().stream()
+				.anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
+
 		Long cityId = place.getAddress().getCity().getId();
 		Long categoryId = place.getCategory().getId();
 
@@ -55,28 +61,39 @@ public class PlaceService {
 
 		place.getAddress().setCity(city);
 		place.setCategory(category);
+		if (isAdmin) {
+			place.getFilter().setRequested(true);
+
+		}
 		return placeRepository.save(place);
 	}
 
 	public Optional<Place> update(Long placeId, Place place) {
-		return placeRepository.findById(placeId).map(existingPlace -> {
-			Long addressId = place.getAddress().getId();
-			Long cityId = place.getAddress().getCity().getId();
-			Long categoryId = place.getCategory().getId();
+		boolean isAdmin = SecurityContextHolder.getContext().getAuthentication().getAuthorities().stream()
+				.anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
 
-			Category category = categoryService.findById(categoryId)
-					.orElseThrow(() -> new RecordNotFoundException(categoryId));
+		if (place.getFilter().isRequested() && !isAdmin) {
+			throw new IllegalArgumentException("Forbidden"); // edit it!!!
+		} else {
+			return placeRepository.findById(placeId).map(existingPlace -> {
+				Long addressId = place.getAddress().getId();
+				Long cityId = place.getAddress().getCity().getId();
+				Long categoryId = place.getCategory().getId();
 
-			existingPlace.setName(place.getName());
-			existingPlace.setAddress(addressService.update(addressId, place.getAddress(), cityId)
-					.orElseThrow(() -> new RecordNotFoundException(cityId)));
-			existingPlace.setPhoneNumber(place.getPhoneNumber());
-			existingPlace.setCategory(category);
-			existingPlace.setInformation(place.getInformation());
-			existingPlace.setFilter(place.getFilter());		
+				Category category = categoryService.findById(categoryId)
+						.orElseThrow(() -> new RecordNotFoundException(categoryId));
 
-			return placeRepository.save(existingPlace);
-		});
+				existingPlace.setName(place.getName());
+				existingPlace.setAddress(addressService.update(addressId, place.getAddress(), cityId)
+						.orElseThrow(() -> new RecordNotFoundException(cityId)));
+				existingPlace.setPhoneNumber(place.getPhoneNumber());
+				existingPlace.setCategory(category);
+				existingPlace.setInformation(place.getInformation());
+				existingPlace.setFilter(place.getFilter());
+
+				return placeRepository.save(existingPlace);
+			});
+		}
 
 	}
 

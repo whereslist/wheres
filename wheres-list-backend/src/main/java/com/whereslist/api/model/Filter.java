@@ -51,6 +51,13 @@ public final class Filter {
 	@Column(columnDefinition = "boolean default false", nullable = false)
 	private boolean isPublicSpace;
 
+	/**
+	 * Indicates whether it is place requested by the owner or not. False by
+	 * default.
+	 */
+	@Column(columnDefinition = "boolean default false")
+	private boolean isRequested;
+
 	/** (Optional) The characteristics of a place. */
 	@CollectionTable(indexes = @Index(name = "idx_characteristic", columnList = "characteristic"))
 	@Column(length = 40, name = "characteristic")
@@ -62,13 +69,14 @@ public final class Filter {
 	}
 
 	public Filter(OperationalStatus status, boolean isCommercial, boolean isMobile, boolean isNature,
-			boolean isResidence, boolean isPublicSpace, Set<Characteristic> characteristics) {
+			boolean isResidence, boolean isPublicSpace, boolean isRequested, Set<Characteristic> characteristics) {
 		this.status = status;
 		this.isCommercial = isCommercial;
 		this.isMobile = isMobile;
 		this.isNature = isNature;
 		this.isResidence = isResidence;
 		this.isPublicSpace = isPublicSpace;
+		this.isRequested = isRequested;
 		this.characteristics = characteristics;
 	}
 
@@ -122,6 +130,14 @@ public final class Filter {
 
 	public void setPublicSpace(boolean isPublicSpace) {
 		this.isPublicSpace = isPublicSpace;
+	}
+
+	public boolean isRequested() {
+		return isRequested;
+	}
+
+	public void setRequested(boolean isRequested) {
+		this.isRequested = isRequested;
 	}
 
 	public Set<Characteristic> getCharacteristics() {
