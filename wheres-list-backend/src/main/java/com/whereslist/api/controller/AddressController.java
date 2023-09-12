@@ -32,13 +32,13 @@ public class AddressController {
 		this.addressService = addressService;
 	}
 
-	@GetMapping("/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses")
+	@GetMapping("/public/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses")
 	public @ResponseBody List<Address> listByCity(@PathVariable @NotNull @Positive Long countryId,
 			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId) {
 		return addressService.listForCity(cityId);
 	}
 
-	@GetMapping("/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
+	@GetMapping("/public/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
 	public ResponseEntity<Address> findById(@PathVariable @NotNull @Positive Long countryId,
 			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId,
 			@PathVariable @NotNull @Positive Long addressId) {
@@ -46,7 +46,7 @@ public class AddressController {
 		return ResponseEntity.ok(address);
 	}
 
-	@PostMapping("/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses")
+	@PostMapping("/auth/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses")
 	public ResponseEntity<Address> create(@PathVariable @NotNull @Positive Long countryId,
 			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId,
 			@RequestBody @Valid Address address) {
@@ -54,7 +54,7 @@ public class AddressController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdAddress);
 	}
 
-	@PutMapping("/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
+	@PutMapping("/auth/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
 	public ResponseEntity<Address> update(@PathVariable @NotNull @Positive Long countryId,
 			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId,
 			@PathVariable @NotNull @Positive Long addressId, @RequestBody @Valid Address address) {
@@ -63,7 +63,7 @@ public class AddressController {
 				.orElse(ResponseEntity.notFound().build());
 	}
 
-	@DeleteMapping("/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
+	@DeleteMapping("/private/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
 	public void delete(@PathVariable @NotNull @Positive Long countryId, @PathVariable @NotNull @Positive Long stateId,
 			@PathVariable @NotNull @Positive Long cityId, @PathVariable @NotNull @Positive Long addressId) {
 		addressService.delete(addressId);

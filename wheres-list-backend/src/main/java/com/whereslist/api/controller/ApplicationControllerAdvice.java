@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.whereslist.api.exception.AccessForbiddenException;
 import com.whereslist.api.exception.ArgumentNullException;
 import com.whereslist.api.exception.ElementAlreadyPresentException;
 import com.whereslist.api.exception.ElementNotFoundException;
@@ -22,6 +23,17 @@ import jakarta.validation.ConstraintViolationException;
 @RestControllerAdvice
 public class ApplicationControllerAdvice {
 
+	@ExceptionHandler(AccessForbiddenException.class)
+	@ResponseStatus(HttpStatus.FORBIDDEN)
+	public String handleAccessForbiddenException(AccessForbiddenException accessForbiddenException) {
+		return accessForbiddenException.getMessage();
+	}
+/*
+	@ExceptionHandler(AccessDeniedException.class)
+	public ResponseEntity<Object> handleAccessDeniedException(Exception ex, WebRequest request) {
+		return new ResponseEntity<Object>("Access denied.", new HttpHeaders(), HttpStatus.FORBIDDEN);
+	}
+*/
 	@ExceptionHandler(ElementNotFoundException.class)
 	@ResponseStatus(HttpStatus.NOT_FOUND)
 	public String handleElementNotFoundException(ElementNotFoundException elementNotFoundException) {

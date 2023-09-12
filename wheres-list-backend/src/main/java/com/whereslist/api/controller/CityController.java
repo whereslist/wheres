@@ -19,7 +19,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/public")
 public class CityController {
 	private final CityService cityService;
 	private final CityMapper cityMapper;

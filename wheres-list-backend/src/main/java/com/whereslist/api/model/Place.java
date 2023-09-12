@@ -67,7 +67,7 @@ public final class Place {
 
 	/** The category of the place. */
 	@JoinColumn(name = "category_id")
-	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false)
+	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false)
 	@NotNull(message = "The category cannot be null")
 	@Valid
 	private Category category;

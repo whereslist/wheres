@@ -20,7 +20,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 @RestController
-@RequestMapping("/api/countries")
+@RequestMapping("/api/public/countries")
 public class CountryController {
 	private final CountryService countryService;
 	private final CountryMapper countryMapper;

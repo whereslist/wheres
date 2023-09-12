@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -44,15 +45,15 @@ public class PlaceController {
 	}
 
 	@PostMapping("/auth/places")
-	public ResponseEntity<Place> create(@RequestBody @Valid Place place) {
-		Place createdPlace = placeService.create(place);
+	public ResponseEntity<Place> create(@RequestBody @Valid Place place, Authentication authentication) {
+		Place createdPlace = placeService.create(place, authentication);
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdPlace);
 	}
 
 	@PutMapping("/auth/places/{placeId}")
 	public ResponseEntity<Place> update(@PathVariable @NotNull @Positive Long placeId,
-			@RequestBody @Valid Place place) {
-		Optional<Place> updatedPlace = placeService.update(placeId, place);
+			@RequestBody @Valid Place place, Authentication authentication) {
+		Optional<Place> updatedPlace = placeService.update(placeId, place, authentication);
 		return updatedPlace.map(recordUpdated -> ResponseEntity.ok().body(recordUpdated))
 				.orElse(ResponseEntity.notFound().build());
 	}
