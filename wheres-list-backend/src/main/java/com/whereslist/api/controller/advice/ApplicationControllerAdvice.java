@@ -1,4 +1,4 @@
-package com.whereslist.api.controller;
+package com.whereslist.api.controller.advice;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.FieldError;
@@ -28,12 +28,13 @@ public class ApplicationControllerAdvice {
 	public String handleAccessForbiddenException(AccessForbiddenException accessForbiddenException) {
 		return accessForbiddenException.getMessage();
 	}
-/*
-	@ExceptionHandler(AccessDeniedException.class)
-	public ResponseEntity<Object> handleAccessDeniedException(Exception ex, WebRequest request) {
-		return new ResponseEntity<Object>("Access denied.", new HttpHeaders(), HttpStatus.FORBIDDEN);
-	}
-*/
+
+	/*
+	 * @ExceptionHandler(AccessDeniedException.class) public ResponseEntity<Object>
+	 * handleAccessDeniedException(Exception ex, WebRequest request) { return new
+	 * ResponseEntity<Object>("Access denied.", new HttpHeaders(),
+	 * HttpStatus.FORBIDDEN); }
+	 */
 	@ExceptionHandler(ElementNotFoundException.class)
 	@ResponseStatus(HttpStatus.NOT_FOUND)
 	public String handleElementNotFoundException(ElementNotFoundException elementNotFoundException) {
@@ -78,7 +79,6 @@ public class ApplicationControllerAdvice {
 
 	@ExceptionHandler(ConstraintViolationException.class)
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
-	@ResponseBody
 	public String handleConstraintViolationException(ConstraintViolationException constraintViolationException) {
 		return constraintViolationException.getMessage();
 	}

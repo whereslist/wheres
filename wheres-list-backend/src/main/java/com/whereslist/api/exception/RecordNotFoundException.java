@@ -20,7 +20,7 @@ public class RecordNotFoundException extends IllegalArgumentException {
 	 * @param message the detail message.
 	 */
 	public RecordNotFoundException(String message) {
-		super(message);
+		super(message + " not found.");
 	}
 
 	/**

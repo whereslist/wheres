@@ -5,19 +5,15 @@ import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import com.whereslist.api.exception.AccessForbiddenException;
 import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Category;
 import com.whereslist.api.model.City;
 import com.whereslist.api.model.Place;
 import com.whereslist.api.repository.CityRepository;
 import com.whereslist.api.repository.PlaceRepository;
-
-import jakarta.transaction.Transactional;
 
 @Validated
 @Service
@@ -47,15 +43,15 @@ public class PlaceService {
 		return placeRepository.findById(placeId);
 	}
 
-	@Transactional
-	public Place create(Place place, Authentication authentication) {
+	public Place create(Place place) {
 
-		boolean isAdmin = authentication.getAuthorities().stream()
-				.anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
+		// boolean isAdmin =
+		// authentication.getAuthorities().stream().anyMatch(grantedAuthority ->
+		// grantedAuthority.getAuthority().equals("ADMIN"));
 
-		if (place.getFilter().isRequested() && !isAdmin) {
-			throw new AccessForbiddenException();
-		}
+		// if (place.getFilter().isRequested() && !isAdmin) {
+		// throw new AccessForbiddenException();
+		// }
 
 		Long cityId = place.getAddress().getCity().getId();
 		Long categoryId = place.getCategory().getId();
@@ -66,22 +62,12 @@ public class PlaceService {
 
 		place.getAddress().setCity(city);
 		place.setCategory(category);
-		if (isAdmin) {
-			place.getFilter().setRequested(true);
 
-		}
 		return placeRepository.save(place);
 
 	}
 
-	public Optional<Place> update(Long placeId, Place place, Authentication authentication) {
-
-		boolean isAdmin = authentication.getAuthorities().stream()
-				.anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
-
-		if (place.getFilter().isRequested() && !isAdmin) {
-			throw new AccessForbiddenException();
-		}
+	public Optional<Place> update(Long placeId, Place place) {
 
 		return placeRepository.findById(placeId).map(existingPlace -> {
 			Long addressId = place.getAddress().getId();

@@ -5,12 +5,10 @@ import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
-import com.whereslist.api.exception.AccessForbiddenException;
 import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.OpeningHour;
 import com.whereslist.api.model.Place;
@@ -47,33 +45,16 @@ public class OpeningHourService {
 	}
 
 	@Transactional
-	public OpeningHour createForPlace(Long placeId, OpeningHour openingHour, Authentication authentication) {
-
-		boolean isAdmin = authentication.getAuthorities().stream()
-				.anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
+	public OpeningHour createForPlace(Long placeId, OpeningHour openingHour) {
 
 		Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
-
-		if (place.getFilter().isRequested() && !isAdmin) {
-			throw new AccessForbiddenException();
-		}
 
 		place.getInformation().getSchedule().addOpeningHours(openingHour.getDayOfWeek(), openingHour);
 
 		return openingHourRepository.save(openingHour);
 	}
 
-	public OpeningHour update(Long openingHourId, Long placeId, OpeningHour updatedOpeningHour,
-			Authentication authentication) {
-
-		boolean isAdmin = authentication.getAuthorities().stream()
-				.anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
-
-		Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
-
-		if (place.getFilter().isRequested() && !isAdmin) {
-			throw new AccessForbiddenException();
-		}
+	public OpeningHour update(Long openingHourId, Long placeId, OpeningHour updatedOpeningHour) {
 
 		OpeningHour openingHour = openingHourRepository.findById(openingHourId)
 				.orElseThrow(() -> new RecordNotFoundException(openingHourId));
@@ -85,16 +66,9 @@ public class OpeningHourService {
 		return openingHourRepository.save(openingHour);
 	}
 
-	public void deleteForPlace(Long openingHourId, Long placeId, Authentication authentication) {
-
-		boolean isAdmin = authentication.getAuthorities().stream()
-				.anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
+	public void deleteForPlace(Long openingHourId, Long placeId) {
 
 		Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
-
-		if (place.getFilter().isRequested() && !isAdmin) {
-			throw new AccessForbiddenException();
-		}
 
 		OpeningHour openingHour = openingHourRepository.findById(openingHourId)
 				.orElseThrow(() -> new RecordNotFoundException(openingHourId));
