@@ -35,35 +35,10 @@ Whenever you have questions about a part of the documentation or want to modify 
 - The code or functionality you produce must be presented and approved during the Sprint review before being uploaded to the repository.
 - Run all existing tests before pushing your code to ensure that no part of Wheres List stopped working.
   
-### Technology and versions
-- Java 17+;
-- Spring Boot 3.0.3+;
-- NPM;
-- Maven 3.5+;
-- Angular 15+;
-- Node.JS 18+;
-- HTML5;
-- CSS3;
-- Docker;
-- MySQL 8+;
-- H2 database;
-- JPA 3+;
-- Jakarta Bean Validation 3+;
-- Hibernate;
-- Jackson;
-- AWS;
-- JUnit;
-- Eclipse IDE;
-- VSCode;
-- Git;
-- GitHub;
 
+### How to run the backend (Linux OS)
+1. In your IDE run the class WheresListApiApplication, or in the terminal run: `mvn clean spring-boot:run`
 
-### How to run
-In your IDE run the class WheresListApiApplication, or in the terminal run: 
+2. And in another terminal, run:
+`redis-server`
 
-`$ ./mvnw clean spring-boot:run` (Windows OS)
-
- or 
- 
- `$ mvn clean spring-boot:run` (Linux OS).
