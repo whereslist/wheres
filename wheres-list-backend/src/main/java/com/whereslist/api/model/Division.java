@@ -34,6 +34,7 @@ public final class Division {
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	private Text text;
 
+	/** The section of the division. */
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
 	@JoinColumn(name = "section_id")
 	private Section section;

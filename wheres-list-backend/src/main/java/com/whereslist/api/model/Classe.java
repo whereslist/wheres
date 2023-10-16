@@ -34,6 +34,7 @@ public final class Classe {
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	private Text text;
 
+	/** The group of the classe. */
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
 	@JoinColumn(name = "group_id")
 	private Grupo group;

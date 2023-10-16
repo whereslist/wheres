@@ -34,11 +34,13 @@ public class AccountController {
 	}
 
 	@PostMapping("/public/account/register")
-	public <T> ResponseEntity<T> register(@RequestBody @Valid Account account) {
-
-		accountService.register(accountRegisterRequestMapper.toDTO(account));
-
-		return ResponseEntity.ok().build();
+	public ResponseEntity<String> register(@RequestBody @Valid Account account) {
+		try {
+			accountService.register(accountRegisterRequestMapper.toDTO(account));
+		} catch (Exception exception) {
+			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Access forbidden.");
+		}
+		return ResponseEntity.ok("Access authorized.");
 	}
 
 	@PostMapping("/public/account/login")

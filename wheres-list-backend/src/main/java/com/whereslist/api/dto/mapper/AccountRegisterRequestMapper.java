@@ -14,8 +14,8 @@ public class AccountRegisterRequestMapper {
 			return null;
 		}
 
-		return new AccountRegisterRequestDTO(account.getUsername(), account.getPassword(),
-				account.getEmail(), account.getRole());
+		return new AccountRegisterRequestDTO(account.getUsername(), account.getPassword(), account.getName(),
+				account.getSurname(), account.getEmail(), account.getDateOfBirth(), account.getRole());
 	}
 
 }
