@@ -49,7 +49,7 @@ public final class Account implements UserDetails {
 	/** The username for authentication. Must contain only letters and numbers. */
 	@Column(length = 23, nullable = false, unique = true)
 	@Length(min = 1, max = 23)
-	@NotBlank(message = "The nickname cannot be blank")
+	@NotBlank(message = "The username cannot be blank")
 	@Pattern(regexp = "^[a-zA-Z0-9]+$", message = "The username must contain only letters and numbers")
 	private String username;
 

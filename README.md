@@ -9,36 +9,19 @@ Wheres List
 ### Project status
 In progress.
 
-### This repository
-In this repository, you will find the current version of Wheres List in the code and a portion of the documentation in the form of issues.
+### Este repositório (Português-BR)
+Neste repositório, você encontrará a versão atual da Wheres List (Lista de Ondes) no código e a documentação das histórias de usuário na forma de issues.
 
-The meanings of the labels for the issues are:
+### Como subir o backend (Linux OS) (Português-BR)
 
-- bug - Something isn't working;
-- documentation - Improvements or additions to documentation;
-- duplicate - This issue or pull request already exists;
-- enhancement - New feature or request;
-- good first issue - Good for newcomers;
-- help wanted - Extra attention is needed;
-- invalid - This doesn't seem right;
-- question - Further information is requested;
-- story - User story;
-- task - Tasks to do;
-- wontfix - This will not be worked on;
+Leia atentamente:
 
-Whenever you have questions about a part of the documentation or want to modify an issue, please insert a comment in the corresponding issue and use the available label.
+1. Vá para a pasta wheres-list-backend e rode o comando: `docker-compose up --build`. Isto irá gerar uma imagem do Redis.
+   
+Observação: Após gerar a imagem do Redis, sempre que você precisar iniciar (caso tenha fechado) o projeto, só precisa usar `docker-compose up`;
 
-### Development Rules
-- All code you write in the created classes and methods must be accompanied by Javadoc comments in English.
-- Do not modify code you did not write unless there is an issue created for that task and it is assigned to you.
-- Write unit tests for your code before pushing it to the repository.
-- The code or functionality you produce must be presented and approved during the Sprint review before being uploaded to the repository.
-- Run all existing tests before pushing your code to ensure that no part of Wheres List stopped working.
-  
+2. Abra outra janela do terminal e rode: `mvn clean install`. Isso irá instalar todas as dependências do projeto pela primeira vez.
 
-### How to run the backend (Linux OS)
-1. In your IDE run the class WheresListApiApplication, or in the terminal run: `mvn clean spring-boot:run`
+3. Na mesma janela, caso a aplicação não esteja rodando, digite o comando: `mvn clean spring-boot:run`. Isso vai iniciar o backend.
 
-2. And in another terminal, run:
-`redis-server`
-
+Pronto, o servidor já está rodando.
