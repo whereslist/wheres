@@ -32,8 +32,37 @@ public class OwnerAccount {
 	/** X */
 	@JoinColumn(name = "account_id", unique = true)
 	@NotNull(message = "The user account cannot be null")
-	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
+	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, orphanRemoval = true)
 	@Valid
 	private Account account;
+
+	public OwnerAccount(Place place, Account account) {
+		this.place = place;
+		this.account = account;
+	}
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public Place getPlace() {
+		return place;
+	}
+
+	public void setPlace(Place place) {
+		this.place = place;
+	}
+
+	public Account getAccount() {
+		return account;
+	}
+
+	public void setAccount(Account account) {
+		this.account = account;
+	}
 
 }

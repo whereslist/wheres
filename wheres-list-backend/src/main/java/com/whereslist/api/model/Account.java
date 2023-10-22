@@ -21,8 +21,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Pattern;
 
 /**
@@ -46,7 +48,7 @@ public final class Account implements UserDetails {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	/** The username for authentication. Must contain only letters and numbers. */
+	/** The user name for authentication. Must contain only letters and numbers. */
 	@Column(length = 23, nullable = false, unique = true)
 	@Length(min = 1, max = 23)
 	@NotBlank(message = "The username cannot be blank")
@@ -56,22 +58,25 @@ public final class Account implements UserDetails {
 	/** The password for authentication. */
 	@Column(name = "password", nullable = false)
 	@Length(min = 6)
+	@NotBlank(message = "The password cannot be blank")
 	private String password;
 
 	/** The first name of the account holder. */
 	@Column(length = 20, nullable = false)
 	@Length(min = 1, max = 20)
+	@NotBlank(message = "The name cannot be blank")
 	private String name;
 
 	/** (Optional) The last name or surname of the account holder. */
 	@Column(length = 20)
-	@Length(min = 1, max = 20)
+	@Length(max = 20)
 	private String surname;
 
 	/** The email address associated with the account. */
 	@Column(nullable = false, unique = true)
 	@Email(message = "The email should be valid")
 	@Length(min = 7)
+	@NotBlank(message = "The email cannot be blank")
 	private String email;
 
 	/** The date of birth of the account holder. Must be in the past. */
@@ -80,15 +85,44 @@ public final class Account implements UserDetails {
 	@Past(message = "The date of birth must be in the past.")
 	private LocalDate dateOfBirth;
 
+	@Column(length = 30, nullable = false)
+	@Length(min = 1, max = 30)
+	@NotBlank(message = "The country of origin cannot be blank")
+	private String countryOfOrigin;
+
+	/** The creation date of the account holder. Must be in the past or future. */
+	@Column(columnDefinition = "DATE", length = 10, nullable = false)
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+	@PastOrPresent(message = "The creation date must be in the past or present.")
+	private final LocalDate creationDate;
+
+	/**
+	 * The expiration date of the account holder. The date is defined as six years
+	 * after the creation date. Must be in the present or future.
+	 */
+	@Column(columnDefinition = "DATE", length = 10, nullable = false)
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+	@FutureOrPresent(message = "The expiration date must be in the future or present.")
+	private LocalDate expirationDate;
+
+	private boolean isAccountNonExpired;
+
+	private boolean isAccountNonLocked;
+
+	private boolean isEnabled;
+
 	/** The role of the account in the system. */
 	@Column(name = "role", nullable = false)
 	@Enumerated(EnumType.STRING)
 	private Role role;
 
 	public Account() {
+		this.creationDate = LocalDate.now();
+		this.expirationDate = LocalDate.now().plusYears(6);
 	}
 
 	public Account(String username, String password, String name, String surname, String email, LocalDate dateOfBirth,
+			String countryOfOrigin, boolean isAccountNonExpired, boolean isAccountNonLocked, boolean isEnabled,
 			Role role) {
 		this.username = username;
 		this.password = password;
@@ -96,6 +130,12 @@ public final class Account implements UserDetails {
 		this.surname = surname;
 		this.email = email;
 		this.dateOfBirth = dateOfBirth;
+		this.countryOfOrigin = countryOfOrigin;
+		this.creationDate = LocalDate.now();
+		this.expirationDate = LocalDate.now().plusYears(6);
+		this.isAccountNonExpired = isAccountNonExpired;
+		this.isAccountNonLocked = isAccountNonLocked;
+		this.isEnabled = isEnabled;
 		this.role = role;
 	}
 
@@ -157,6 +197,33 @@ public final class Account implements UserDetails {
 		this.dateOfBirth = dateOfBirth;
 	}
 
+	public String getCountryOfOrigin() {
+		return countryOfOrigin;
+	}
+
+	public void setCountryOfOrigin(String countryOfOrigin) {
+		this.countryOfOrigin = countryOfOrigin;
+	}
+
+	public LocalDate getCreationDate() {
+		return creationDate;
+	}
+
+	public LocalDate getExpirationDate() {
+		return expirationDate;
+	}
+
+	public void setExpirationDate(LocalDate expirationDate) {
+		this.expirationDate = expirationDate;
+	}
+
+	public void renewExpirationDate() {
+		LocalDate currentDate = LocalDate.now();
+		if (currentDate.isEqual(expirationDate)) {
+			expirationDate = currentDate.plusYears(6);
+		}
+	}
+
 	public Role getRole() {
 		return role;
 	}
@@ -176,12 +243,20 @@ public final class Account implements UserDetails {
 
 	@Override
 	public boolean isAccountNonExpired() {
-		return true;
+		return isAccountNonExpired;
+	}
+
+	public void setAccountNonExpired(boolean isAccountNonExpired) {
+		this.isAccountNonExpired = isAccountNonExpired;
 	}
 
 	@Override
 	public boolean isAccountNonLocked() {
-		return true;
+		return isAccountNonLocked;
+	}
+
+	public void setAccountNonLocked(boolean isAccountNonLocked) {
+		this.isAccountNonLocked = isAccountNonLocked;
 	}
 
 	@Override
@@ -191,7 +266,11 @@ public final class Account implements UserDetails {
 
 	@Override
 	public boolean isEnabled() {
-		return true;
+		return isEnabled;
+	}
+
+	public void setEnabled(boolean isEnabled) {
+		this.isEnabled = isEnabled;
 	}
 
 }

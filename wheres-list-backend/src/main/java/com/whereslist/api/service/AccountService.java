@@ -45,6 +45,10 @@ public class AccountService implements UserDetailsService {
 		account.setSurname(accountRegisterRequestDTO.surname());
 		account.setEmail(accountRegisterRequestDTO.email());
 		account.setDateOfBirth(accountRegisterRequestDTO.dateOfBirth());
+		account.setCountryOfOrigin(accountRegisterRequestDTO.countryOfOrigin());
+		account.setAccountNonExpired(true);
+		account.setAccountNonLocked(true);
+		account.setEnabled(false);
 		account.setRole(accountRegisterRequestDTO.role());
 		accountRepository.save(account);
 	}

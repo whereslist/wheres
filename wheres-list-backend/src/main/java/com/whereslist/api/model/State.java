@@ -35,10 +35,12 @@ public final class State {
 	@NotEmpty(message = "The state cannot be empty")
 	private String name;
 
+	/** */
 	@JoinColumn(name = "text_id")
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	private Text text;
 
+	/** */
 	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false) /* remover cascade */
 	private Country country;
 
