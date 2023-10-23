@@ -35,7 +35,7 @@ import jakarta.validation.constraints.Pattern;
  * @author Pedro Lucas
  */
 @Entity
-@Table(name = "account", uniqueConstraints = { @UniqueConstraint(columnNames = { "username", "password", "email" }) })
+@Table(name = "account", uniqueConstraints = { @UniqueConstraint(columnNames = { "username"}) })
 public final class Account implements UserDetails {
 
 	/**
@@ -50,15 +50,19 @@ public final class Account implements UserDetails {
 
 	/** The user name for authentication. Must contain only letters and numbers. */
 	@Column(length = 23, nullable = false, unique = true)
-	@Length(min = 1, max = 23)
+	@Length(min = 6, max = 23)
 	@NotBlank(message = "The username cannot be blank")
-	@Pattern(regexp = "^[a-zA-Z0-9]+$", message = "The username must contain only letters and numbers")
+	@Pattern(regexp = "^(?=.*[a-zA-Z])(?=.*\\d)[a-zA-Z\\d]+$", message = "The username must contain only letters (at least one letter) and numbers (at least one number)")
 	private String username;
 
-	/** The password for authentication. */
+	/**
+	 * The password for authentication. Must contain at least one letter and one
+	 * number.
+	 */
 	@Column(name = "password", nullable = false)
 	@Length(min = 6)
 	@NotBlank(message = "The password cannot be blank")
+	@Pattern(regexp = "^(?=.*[a-zA-Z])(?=.*\\d).{6,}$", message = "The password must contain at least one letter and one number")
 	private String password;
 
 	/** The first name of the account holder. */
@@ -73,7 +77,7 @@ public final class Account implements UserDetails {
 	private String surname;
 
 	/** The email address associated with the account. */
-	@Column(nullable = false, unique = true)
+	@Column(nullable = false)
 	@Email(message = "The email should be valid")
 	@Length(min = 7)
 	@NotBlank(message = "The email cannot be blank")
@@ -85,6 +89,7 @@ public final class Account implements UserDetails {
 	@Past(message = "The date of birth must be in the past.")
 	private LocalDate dateOfBirth;
 
+	/** The country of origin of the account holder. */
 	@Column(length = 30, nullable = false)
 	@Length(min = 1, max = 30)
 	@NotBlank(message = "The country of origin cannot be blank")
@@ -94,7 +99,7 @@ public final class Account implements UserDetails {
 	@Column(columnDefinition = "DATE", length = 10, nullable = false)
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
 	@PastOrPresent(message = "The creation date must be in the past or present.")
-	private final LocalDate creationDate;
+	private LocalDate creationDate;
 
 	/**
 	 * The expiration date of the account holder. The date is defined as six years
@@ -105,10 +110,13 @@ public final class Account implements UserDetails {
 	@FutureOrPresent(message = "The expiration date must be in the future or present.")
 	private LocalDate expirationDate;
 
+	/** Indicates whether it is account non expired. False by default. */
 	private boolean isAccountNonExpired;
 
+	/** Indicates whether it is account non locked. False by default. */
 	private boolean isAccountNonLocked;
 
+	/** Indicates whether it is enabled. False by default. */
 	private boolean isEnabled;
 
 	/** The role of the account in the system. */
@@ -207,6 +215,10 @@ public final class Account implements UserDetails {
 
 	public LocalDate getCreationDate() {
 		return creationDate;
+	}
+
+	public LocalDate setCreationDate(LocalDate creationDate) {
+		return this.creationDate = creationDate;
 	}
 
 	public LocalDate getExpirationDate() {

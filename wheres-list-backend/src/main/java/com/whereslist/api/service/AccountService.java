@@ -1,5 +1,7 @@
 package com.whereslist.api.service;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -65,6 +67,13 @@ public class AccountService implements UserDetailsService {
 				.orElseThrow(() -> new RecordNotFoundException(username));
 		return new User(account.getUsername(), account.getPassword(), account.getAuthorities());
 	}
+
+	public Optional<Account> findByUsername() {
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		String username = ((UserDetails) authentication.getPrincipal()).getUsername();
+			return accountRepository.findByUsername(username);
+	}
+
 	/*
 	 * public Collection<? extends Session> listSessionsForAccount(Principal
 	 * principal) { return

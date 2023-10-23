@@ -5,13 +5,17 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.whereslist.api.dto.AccountAuthenticatedResponseDTO;
+import com.whereslist.api.dto.mapper.AccountAuthenticatedResponseMapper;
 import com.whereslist.api.dto.mapper.AccountLoginRequestMapper;
 import com.whereslist.api.dto.mapper.AccountRegisterRequestMapper;
+import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Account;
 import com.whereslist.api.service.AccountService;
 
@@ -23,14 +27,17 @@ public class AccountController {
 	private final AccountService accountService;
 	private final AccountRegisterRequestMapper accountRegisterRequestMapper;
 	private final AccountLoginRequestMapper accountLoginRequestMapper;
+	private final AccountAuthenticatedResponseMapper accountAuthenticatedResponseMapper;
 	@Autowired
 	private AuthenticationManager authenticationManager;
 
 	public AccountController(AccountService accountService, AccountRegisterRequestMapper accountRegisterRequestMapper,
-			AccountLoginRequestMapper accountLoginRequestMapper) {
+			AccountLoginRequestMapper accountLoginRequestMapper,
+			AccountAuthenticatedResponseMapper accountAuthenticatedResponseMapper) {
 		this.accountService = accountService;
 		this.accountRegisterRequestMapper = accountRegisterRequestMapper;
 		this.accountLoginRequestMapper = accountLoginRequestMapper;
+		this.accountAuthenticatedResponseMapper = accountAuthenticatedResponseMapper;
 	}
 
 	@PostMapping("/public/account/register")
@@ -51,6 +58,12 @@ public class AccountController {
 			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Access forbidden.");
 		}
 		return ResponseEntity.ok("Access authorized.");
+	}
+
+	@GetMapping("/auth/account/user")
+	public AccountAuthenticatedResponseDTO findAuthenticatedUser() {
+		return accountService.findByUsername().map(accountAuthenticatedResponseMapper::toDTO)
+				.orElseThrow(() -> new RecordNotFoundException("User"));
 	}
 
 	/*

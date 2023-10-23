@@ -35,9 +35,9 @@ public class CityController {
 	}
 
 	@GetMapping("/cities/{citieId}")
-	public ResponseEntity<CityDTO> findById(@PathVariable @NotNull @Positive Long citieId) {
-		CityDTO city = cityService.findById(citieId).map(cityMapper::toDTO)
-				.orElseThrow(() -> new RecordNotFoundException(citieId));
+	public ResponseEntity<CityDTO> findById(@PathVariable @NotNull @Positive Long cityId) {
+		CityDTO city = cityService.findById(cityId).map(cityMapper::toDTO)
+				.orElseThrow(() -> new RecordNotFoundException(cityId));
 		return ResponseEntity.ok(city);
 	}
 
@@ -58,9 +58,9 @@ public class CityController {
 
 	@GetMapping("/countries/{countryId}/states/{stateId}/cities/{citieId}")
 	public ResponseEntity<CityDTO> findByStateAndId(@PathVariable @NotNull @Positive Long countryId,
-			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long citieId) {
-		CityDTO city = cityService.findById(citieId).map(cityMapper::toDTO)
-				.orElseThrow(() -> new RecordNotFoundException(citieId));
+			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId) {
+		CityDTO city = cityService.findById(cityId).map(cityMapper::toDTO)
+				.orElseThrow(() -> new RecordNotFoundException(cityId));
 		return ResponseEntity.ok(city);
 	}
 
