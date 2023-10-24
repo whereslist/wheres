@@ -1,6 +1,7 @@
 package com.whereslist.api.controller.advice;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.transaction.TransactionSystemException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -82,7 +83,8 @@ public class ApplicationControllerAdvice {
 	public String handleConstraintViolationException(ConstraintViolationException constraintViolationException) {
 		return constraintViolationException.getMessage();
 	}
-
+ 
+	// a ser melhorado
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	@ResponseBody
@@ -93,6 +95,17 @@ public class ApplicationControllerAdvice {
 			error.getDetails().add(new ValidationDetail(fieldError.getField(), fieldError.getDefaultMessage()));
 		}
 		return error;
+	}
+
+	// a ser melhorado
+	@ExceptionHandler(TransactionSystemException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public String handleTransactionSystemException(TransactionSystemException transactionSystemException) {
+		Throwable throwable = transactionSystemException.getCause();
+		if (throwable instanceof ConstraintViolationException ex) {
+			return ex.getMessage();
+		}
+		return null;
 	}
 
 }

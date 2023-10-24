@@ -1,5 +1,7 @@
 package com.whereslist.api.service;
 
+import java.time.LocalDate;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +21,7 @@ import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.dto.AccountLoginRequestDTO;
 import com.whereslist.api.dto.AccountRegisterRequestDTO;
+import com.whereslist.api.exception.ElementNotFoundException;
 import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Account;
 import com.whereslist.api.repository.AccountRepository;
@@ -37,6 +40,24 @@ public class AccountService implements UserDetailsService {
 	public AccountService(AccountRepository accountRepository, PasswordEncoder passwordEncoder) {
 		this.accountRepository = accountRepository;
 		this.passwordEncoder = passwordEncoder;
+	}
+
+	@Override
+	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+		Account account = accountRepository.findByUsername(username)
+				.orElseThrow(() -> new RecordNotFoundException(username));
+		return new User(account.getUsername(), account.getPassword(), account.getAuthorities());
+	}
+
+	public Optional<Account> findByUsername() {
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		String username = ((UserDetails) authentication.getPrincipal()).getUsername();
+		return accountRepository.findByUsername(username);
+	}
+
+	public Long findAccountIdByUsername() {
+		Account account = findByUsername().orElseThrow(() -> new RecordNotFoundException("User"));
+		return account.getId();
 	}
 
 	public void register(AccountRegisterRequestDTO accountRegisterRequestDTO) {
@@ -60,18 +81,65 @@ public class AccountService implements UserDetailsService {
 				accountLoginRequestDTO.username(), accountLoginRequestDTO.password()));
 		SecurityContextHolder.getContext().setAuthentication(authentication);
 	}
+	/*
+	 * public Optional<Account> updateUsername(String username) { Long accountId =
+	 * findAccountIdByUsername();
+	 * 
+	 * return accountRepository.findById(accountId).map(existingAccount -> { Account
+	 * updatedAccount = new Account(); updatedAccount.setId(accountId);
+	 * existingAccount.setUsername(username); return
+	 * accountRepository.save(existingAccount); }); }
+	 * 
+	 * public Optional<Account> updatePassword(String password) { Long accountId =
+	 * findAccountIdByUsername();
+	 * 
+	 * return accountRepository.findById(accountId).map(existingAccount -> {
+	 * existingAccount.setPassword(passwordEncoder.encode(password)); return
+	 * accountRepository.save(existingAccount); }); }
+	 */
+	
+	@Transactional
+	public Account updateAccount(Map<String, Object> updates) {
+		Long accountId = findAccountIdByUsername();
 
-	@Override
-	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-		Account account = accountRepository.findByUsername(username)
-				.orElseThrow(() -> new RecordNotFoundException(username));
-		return new User(account.getUsername(), account.getPassword(), account.getAuthorities());
+		Account account = accountRepository.findById(accountId)
+				.orElseThrow(() -> new RecordNotFoundException(accountId));
+
+		updates.forEach((key, value) -> {
+			switch (key) {
+			case "username":
+				account.setUsername((String) value);
+				break;
+			case "password":
+				account.setPassword(passwordEncoder.encode((String) value));
+				break;
+			case "name":
+				account.setName((String) value);
+				break;
+			case "surname":
+				account.setSurname((String) value);
+				break;
+			case "email":
+				account.setEmail((String) value);
+				break;
+			case "dateOfBirth":
+				account.setDateOfBirth((LocalDate) value);
+				break;
+			case "countryOfOrigin":
+				account.setCountryOfOrigin((String) value);
+				break;
+			default:
+				throw new ElementNotFoundException(key);
+			}
+		});
+
+		return accountRepository.save(account);
 	}
 
-	public Optional<Account> findByUsername() {
-		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-		String username = ((UserDetails) authentication.getPrincipal()).getUsername();
-			return accountRepository.findByUsername(username);
+	@Transactional
+	public void delete() {
+		Account account = findByUsername().orElseThrow(() -> new RecordNotFoundException("User"));
+		accountRepository.delete(account);
 	}
 
 	/*

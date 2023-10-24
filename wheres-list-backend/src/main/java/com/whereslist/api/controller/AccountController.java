@@ -1,11 +1,15 @@
 package com.whereslist.api.controller;
 
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -40,8 +44,14 @@ public class AccountController {
 		this.accountAuthenticatedResponseMapper = accountAuthenticatedResponseMapper;
 	}
 
+	@GetMapping("/auth/account/user")
+	public AccountAuthenticatedResponseDTO getAuthenticatedUserByUsername() {
+		return accountService.findByUsername().map(accountAuthenticatedResponseMapper::toDTO)
+				.orElseThrow(() -> new RecordNotFoundException("User"));
+	}
+
 	@PostMapping("/public/account/register")
-	public ResponseEntity<String> register(@RequestBody @Valid Account account) {
+	public ResponseEntity<String> create(@RequestBody @Valid Account account) {
 		try {
 			accountService.register(accountRegisterRequestMapper.toDTO(account));
 		} catch (Exception exception) {
@@ -60,10 +70,39 @@ public class AccountController {
 		return ResponseEntity.ok("Access authorized.");
 	}
 
-	@GetMapping("/auth/account/user")
-	public AccountAuthenticatedResponseDTO findAuthenticatedUser() {
-		return accountService.findByUsername().map(accountAuthenticatedResponseMapper::toDTO)
-				.orElseThrow(() -> new RecordNotFoundException("User"));
+	@PatchMapping("/auth/account/user/edit")
+	public ResponseEntity<Account> patch(@RequestBody Map<String, Object> updates) {
+		Account updatedAccount = accountService.updateAccount(updates);
+		if (updatedAccount != null) {
+			return ResponseEntity.ok(updatedAccount);
+		} else {
+			return ResponseEntity.notFound().build();
+		}
+	}
+
+	/*
+	 * @PatchMapping("/auth/account/user/edit/username") public
+	 * ResponseEntity<Account> updateUsername(@RequestBody @Valid Account account) {
+	 * return accountService.updateUsername(account.getUsername())
+	 * .map(recordUpdated -> ResponseEntity.ok().body(recordUpdated))
+	 * .orElse(ResponseEntity.notFound().build()); }
+	 * 
+	 * @PatchMapping("/auth/account/user/edit/password") public
+	 * ResponseEntity<Account> updatePassword(@RequestBody @Valid Account account) {
+	 * return accountService.updatePassword(account.getPassword())
+	 * .map(recordUpdated -> ResponseEntity.ok().body(recordUpdated))
+	 * .orElse(ResponseEntity.notFound().build()); }
+	 * 
+	 * @PatchMapping("/auth/account/user/edit") public ResponseEntity<Account>
+	 * updateAccount(@RequestBody @Valid Account account) { return
+	 * accountService.updateAccount(account).map(recordUpdated ->
+	 * ResponseEntity.ok().body(recordUpdated))
+	 * .orElse(ResponseEntity.notFound().build()); }
+	 */
+	@DeleteMapping("/auth/account/user/delete")
+	public ResponseEntity<Void> delete() {
+		accountService.delete();
+		return ResponseEntity.noContent().build();
 	}
 
 	/*
@@ -77,5 +116,4 @@ public class AccountController {
 	 * SecurityContextLogoutHandler().logout(request, response, authentication);
 	 * return "redirect:/login?logout"; }
 	 */
-
 }
