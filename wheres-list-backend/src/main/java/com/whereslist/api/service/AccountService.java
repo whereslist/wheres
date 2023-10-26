@@ -1,6 +1,7 @@
 package com.whereslist.api.service;
 
 import java.time.LocalDate;
+import java.util.Collection;
 import java.util.Map;
 import java.util.Optional;
 
@@ -14,8 +15,11 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.session.FindByIndexNameSessionRepository;
 import org.springframework.session.Session;
+import org.springframework.session.data.redis.RedisIndexedSessionRepository;
+import org.springframework.session.security.SpringSessionBackedSessionRegistry;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
@@ -26,6 +30,8 @@ import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Account;
 import com.whereslist.api.repository.AccountRepository;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.transaction.Transactional;
 
 @Validated
@@ -35,7 +41,9 @@ public class AccountService implements UserDetailsService {
 	private final AccountRepository accountRepository;
 	private final PasswordEncoder passwordEncoder;
 	@Autowired
-	public FindByIndexNameSessionRepository<? extends Session> findByIndexNameSessionRepository;
+	public FindByIndexNameSessionRepository<? extends Session> sessionRepository;
+	@Autowired
+	private RedisIndexedSessionRepository redisIndexedSessionRepository;
 
 	public AccountService(AccountRepository accountRepository, PasswordEncoder passwordEncoder) {
 		this.accountRepository = accountRepository;
@@ -53,6 +61,11 @@ public class AccountService implements UserDetailsService {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		String username = ((UserDetails) authentication.getPrincipal()).getUsername();
 		return accountRepository.findByUsername(username);
+	}
+
+	public String findUsernameOfAuthenticatedAccount() {
+		Account account = findByUsername().orElseThrow(() -> new RecordNotFoundException("User"));
+		return account.getUsername();
 	}
 
 	public Long findAccountIdByUsername() {
@@ -81,23 +94,35 @@ public class AccountService implements UserDetailsService {
 				accountLoginRequestDTO.username(), accountLoginRequestDTO.password()));
 		SecurityContextHolder.getContext().setAuthentication(authentication);
 	}
-	/*
-	 * public Optional<Account> updateUsername(String username) { Long accountId =
-	 * findAccountIdByUsername();
-	 * 
-	 * return accountRepository.findById(accountId).map(existingAccount -> { Account
-	 * updatedAccount = new Account(); updatedAccount.setId(accountId);
-	 * existingAccount.setUsername(username); return
-	 * accountRepository.save(existingAccount); }); }
-	 * 
-	 * public Optional<Account> updatePassword(String password) { Long accountId =
-	 * findAccountIdByUsername();
-	 * 
-	 * return accountRepository.findById(accountId).map(existingAccount -> {
-	 * existingAccount.setPassword(passwordEncoder.encode(password)); return
-	 * accountRepository.save(existingAccount); }); }
-	 */
-	
+
+	public void logout(HttpServletRequest request, HttpServletResponse response, Authentication authentication) {
+		new SecurityContextLogoutHandler().logout(request, response, authentication);
+	}
+
+	public Collection<? extends Session> listAllSessionsForAccount() {
+		String username = findUsernameOfAuthenticatedAccount();
+		return sessionRepository.findByPrincipalName(username).values();
+	}
+
+	public void removeAllSessionsForAccountBySessionId(HttpServletRequest request, HttpServletResponse response,
+			Authentication authentication) {
+		/*
+		 * String username = findUsernameOfAuthenticatedAccount();
+		 */
+		SpringSessionBackedSessionRegistry<? extends Session> sessionRegistry = new SpringSessionBackedSessionRegistry<>(
+				sessionRepository);
+
+		listAllSessionsForAccount().forEach((session) -> {
+			sessionRegistry.getSessionInformation(session.getId()).expireNow();
+		});
+
+		/*
+		 * this.redisIndexedSessionRepository.findByPrincipalName(username).keySet()
+		 * .forEach(redisIndexedSessionRepository::deleteById);
+		 */
+		logout(request, response, authentication);
+	}
+
 	@Transactional
 	public Account updateAccount(Map<String, Object> updates) {
 		Long accountId = findAccountIdByUsername();
@@ -137,19 +162,10 @@ public class AccountService implements UserDetailsService {
 	}
 
 	@Transactional
-	public void delete() {
+	public void delete(HttpServletRequest request, HttpServletResponse response, Authentication authentication) {
 		Account account = findByUsername().orElseThrow(() -> new RecordNotFoundException("User"));
 		accountRepository.delete(account);
+		removeAllSessionsForAccountBySessionId(request, response, authentication);
 	}
 
-	/*
-	 * public Collection<? extends Session> listSessionsForAccount(Principal
-	 * principal) { return
-	 * sessions.findByPrincipalName(principal.getName()).values(); }
-	 * 
-	 * public void removeSessionForAccountBySessionId(Principal principal, String
-	 * sessionId) { Set<String> usersSessionIds =
-	 * sessions.findByPrincipalName(principal.getName()).keySet(); if
-	 * (usersSessionIds.contains(sessionId)) { sessions.deleteById(sessionId); } }
-	 */
 }
