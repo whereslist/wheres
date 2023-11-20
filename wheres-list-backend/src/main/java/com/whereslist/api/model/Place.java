@@ -39,13 +39,18 @@ import jakarta.validation.constraints.NotNull;
  */
 @Entity
 @Table(indexes = @Index(name = "idx_name", columnList = "name"), name = "place", uniqueConstraints = {
-		@UniqueConstraint(columnNames = { "name", "address_id" }) })
+		@UniqueConstraint(columnNames = { "name", "address_id", "account_id" }) })
 public final class Place {
 
 	/** The unique identifier of the place. */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+
+	/* The account id that refers to the owner of the place. */
+	@Column(name = "account_id")
+	//@NotNull(message = "The account id cannot be null")
+	private Long accountId;
 
 	/** The name of the place. */
 	@Column(length = 60, nullable = false)
@@ -67,12 +72,12 @@ public final class Place {
 
 	/** The category of the place. */
 	@JoinColumn(name = "category_id")
-	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false)  /* remover cascade */
+	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false) /* remover cascade */
 	@NotNull(message = "The category cannot be null")
 	@Valid
 	private Category category;
 
-	/** The information of the place, such as opening hours. */
+	/** The information of opening hours and evaluation. */
 	@Embedded
 	@Valid
 	private Information information;
@@ -90,8 +95,10 @@ public final class Place {
 	public Place() {
 	}
 
-	public Place(String name, Address address, PhoneNumber phoneNumber, Category category, Information information,
+	public Place(Long accountId, String name, Address address, PhoneNumber phoneNumber, Category category,
+			Information information,
 			Filter filter, Set<Service> services) {
+		this.accountId = accountId;
 		this.name = name;
 		this.address = address;
 		this.phoneNumber = phoneNumber;
@@ -107,6 +114,14 @@ public final class Place {
 
 	public void setId(Long id) {
 		this.id = id;
+	}
+
+	public Long getAccountId() {
+		return accountId;
+	}
+
+	public void setAccountId(Long accountId) {
+		this.accountId = accountId;
 	}
 
 	public String getName() {

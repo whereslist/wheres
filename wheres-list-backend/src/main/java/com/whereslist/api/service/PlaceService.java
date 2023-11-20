@@ -8,10 +8,13 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.exception.AccessForbiddenException;
 import com.whereslist.api.exception.RecordNotFoundException;
+import com.whereslist.api.model.Account;
 import com.whereslist.api.model.Category;
 import com.whereslist.api.model.City;
 import com.whereslist.api.model.Place;
+import com.whereslist.api.model.Role;
 import com.whereslist.api.repository.CityRepository;
 import com.whereslist.api.repository.PlaceRepository;
 
@@ -22,13 +25,15 @@ public class PlaceService {
 	private final CityRepository cityRepository;
 	private final AddressService addressService;
 	private final CategoryService categoryService;
+	private final AccountService accountService;
 
 	public PlaceService(PlaceRepository placeRepository, CityRepository cityRepository, AddressService addressService,
-			CategoryService categoryService) {
+			CategoryService categoryService, AccountService accountService) {
 		this.placeRepository = placeRepository;
 		this.cityRepository = cityRepository;
 		this.addressService = addressService;
 		this.categoryService = categoryService;
+		this.accountService = accountService;
 	}
 
 	public Page<Place> listPageable(Pageable pageable) {
@@ -45,13 +50,18 @@ public class PlaceService {
 
 	public Place create(Place place) {
 
-		// boolean isAdmin =
-		// authentication.getAuthorities().stream().anyMatch(grantedAuthority ->
-		// grantedAuthority.getAuthority().equals("ADMIN"));
+		Account authenticatedAccount = accountService.findByUsername()
+				.orElseThrow(() -> new RecordNotFoundException("Account"));
 
-		// if (place.getFilter().isRequested() && !isAdmin) {
-		// throw new AccessForbiddenException();
-		// }
+		place.setAccountId(authenticatedAccount.getId());
+	
+		// no sense
+		boolean isAdmin = authenticatedAccount.getRole().equals(Role.ROLE_ADMIN);
+
+		// no sense
+		if (place.getFilter().isRequested() && !isAdmin) {
+			throw new AccessForbiddenException();
+		}
 
 		Long cityId = place.getAddress().getCity().getId();
 		Long categoryId = place.getCategory().getId();

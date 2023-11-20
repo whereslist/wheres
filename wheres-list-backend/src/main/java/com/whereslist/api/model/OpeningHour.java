@@ -26,15 +26,18 @@ public final class OpeningHour {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	/* The day of the week. */
 	@Column(name = "day_of_week", nullable = false)
 	@Min(value = 1, message = "The day must be at least 1")
-	@Max(value = 7, message = "The score must be at most 7")
+	@Max(value = 7, message = "The day must be at most 7")
 	private int dayOfWeek;
 
+	/* The opening time in a period of the day. */
 	@Column(length = 5, nullable = false)
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm")
 	private LocalTime openingTime;
 
+	/* The closing time in a period of the day. */
 	@Column(length = 5, nullable = false)
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm")
 	private LocalTime closingTime;
@@ -43,8 +46,7 @@ public final class OpeningHour {
 	public OpeningHour() {
 	}
 
-	public OpeningHour(Long id, int dayOfWeek, LocalTime openingTime, LocalTime closingTime) {
-		this.id = id;
+	public OpeningHour(int dayOfWeek, LocalTime openingTime, LocalTime closingTime) {
 		this.dayOfWeek = dayOfWeek;
 		this.openingTime = openingTime;
 		this.closingTime = closingTime;

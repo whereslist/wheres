@@ -19,7 +19,6 @@ import org.springframework.security.web.authentication.logout.SecurityContextLog
 import org.springframework.session.FindByIndexNameSessionRepository;
 import org.springframework.session.Session;
 import org.springframework.session.data.redis.RedisIndexedSessionRepository;
-import org.springframework.session.security.SpringSessionBackedSessionRegistry;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
@@ -106,20 +105,20 @@ public class AccountService implements UserDetailsService {
 
 	public void removeAllSessionsForAccountBySessionId(HttpServletRequest request, HttpServletResponse response,
 			Authentication authentication) {
-		/*
-		 * String username = findUsernameOfAuthenticatedAccount();
-		 */
-		SpringSessionBackedSessionRegistry<? extends Session> sessionRegistry = new SpringSessionBackedSessionRegistry<>(
-				sessionRepository);
 
-		listAllSessionsForAccount().forEach((session) -> {
-			sessionRegistry.getSessionInformation(session.getId()).expireNow();
-		});
+		String username = findUsernameOfAuthenticatedAccount();
+
+		this.redisIndexedSessionRepository.findByPrincipalName(username).keySet()
+				.forEach(redisIndexedSessionRepository::deleteById);
 
 		/*
-		 * this.redisIndexedSessionRepository.findByPrincipalName(username).keySet()
-		 * .forEach(redisIndexedSessionRepository::deleteById);
+		 * SpringSessionBackedSessionRegistry<? extends Session> sessionRegistry = new
+		 * SpringSessionBackedSessionRegistry<>( sessionRepository);
+		 * 
+		 * listAllSessionsForAccount() .forEach(session ->
+		 * sessionRegistry.getSessionInformation(session.getId()).expireNow());
 		 */
+	
 		logout(request, response, authentication);
 	}
 

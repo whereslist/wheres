@@ -84,7 +84,7 @@ public class Address {
 	@ElementCollection(fetch = FetchType.LAZY, targetClass = String.class)
 	@Nullable
 	@Size(max = 2, message = "The address can have at most 2 additional complements")
-	private Set<String> complements;
+	private Set<String> additionalComplements;
 
 	/** The postal code of the address. */
 	@Column(length = 20, nullable = false)
@@ -105,22 +105,24 @@ public class Address {
 	/**
 	 * Constructs an Address object with the given parameters.
 	 * 
-	 * @param addressType   The type of the address (e.g. street, avenue, etc.).
-	 * @param addressName   The name of the address.
-	 * @param number        (Optional) The number of the address.
-	 * @param complementOne The first complement of the address.
-	 * @param complementTwo (Optional)The second complement of the address.
-	 * @param complements   (Optional) The complement(s) of the address.
-	 * @param postalCode    The postal code of the address.
+	 * @param addressType           The type of the address (e.g. street, avenue,
+	 *                              etc.).
+	 * @param addressName           The name of the address.
+	 * @param number                (Optional) The number of the address.
+	 * @param complementOne         The first complement of the address.
+	 * @param complementTwo         (Optional)The second complement of the address.
+	 * @param additionalComplements (Optional) The additional complement(s) of the
+	 *                              address.
+	 * @param postalCode            The postal code of the address.
 	 */
 	public Address(String addressType, String addressName, Integer number, String complementOne, String complementTwo,
-			Set<String> complements, String postalCode) {
+			Set<String> additionalComplements, String postalCode) {
 		this.addressType = addressType;
 		this.addressName = addressName;
 		this.number = number;
 		this.complementOne = complementOne;
 		this.complementTwo = complementTwo;
-		this.complements = complements;
+		this.additionalComplements = additionalComplements;
 		this.postalCode = postalCode;
 	}
 
@@ -172,22 +174,21 @@ public class Address {
 		this.complementTwo = complementTwo;
 	}
 
-	public Set<String> getComplements() {
-		return complements;
+	public Set<String> getAdditionalComplements() {
+		return additionalComplements;
 	}
 
 	/**
 	 * Sets the complements of the address.
 	 * 
-	 * @param complements the complements to be set
+	 * @param additionalComplements the complements to be set
 	 * @throws MaxElementsExceededException if the number of complements exceeds 2
 	 */
-	public void setComplements(Set<String> complements) {
-		if (complements.size() > 2) {
+	public void setAdditionalComplements(Set<String> additionalComplements) {
+		if (additionalComplements.size() > 2) {
 			throw new MaxElementsExceededException(2);
 		}
-		this.complements = complements;
-
+		this.additionalComplements = additionalComplements;
 	}
 
 	public String getPostalCode() {
@@ -216,20 +217,20 @@ public class Address {
 	 * @throws MaxElementsExceededException   if the maximum number of complements
 	 *                                        (2) has already been reached.
 	 */
-	public void addComplement(String complement) {
+	public void addAdditionalComplement(String complement) {
 		if (complement == null) {
 			throw new ArgumentNullException("complement");
 		}
-		if (this.complements == null) {
-			this.complements = new LinkedHashSet<>();
+		if (this.additionalComplements == null) {
+			this.additionalComplements = new LinkedHashSet<>();
 		}
-		if (this.complements.contains(complement)) {
+		if (this.additionalComplements.contains(complement)) {
 			throw new ElementAlreadyPresentException("complement");
 		}
-		if (this.complements.size() == 2) {
+		if (this.additionalComplements.size() == 2) {
 			throw new MaxElementsExceededException(2);
 		}
-		this.complements.add(complement);
+		this.additionalComplements.add(complement);
 	}
 
 	/**
@@ -241,20 +242,20 @@ public class Address {
 	 * @throws ElementNotFoundException if the complement is not present in the
 	 *                                  collection.
 	 */
-	public void removeComplement(String complement) {
+	public void removeAdditionalComplement(String complement) {
 		if (complement == null) {
 			throw new ArgumentNullException("complement");
 		}
-		if (this.complements == null) {
-			this.complements = new LinkedHashSet<>();
+		if (this.additionalComplements == null) {
+			this.additionalComplements = new LinkedHashSet<>();
 		}
-		if (this.complements.isEmpty()) {
+		if (this.additionalComplements.isEmpty()) {
 			throw new CollectionEmptyException("complements");
 		}
-		if (!this.complements.contains(complement)) {
+		if (!this.additionalComplements.contains(complement)) {
 			throw new ElementNotFoundException("complement");
 		}
-		complements.remove(complement);
+		additionalComplements.remove(complement);
 	}
 
 }

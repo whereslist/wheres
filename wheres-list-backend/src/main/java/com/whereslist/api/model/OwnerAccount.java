@@ -1,6 +1,9 @@
 package com.whereslist.api.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -14,7 +17,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name = "owner_account", uniqueConstraints = { @UniqueConstraint(columnNames = { "place_id", "account_id" }) })
+@Table(name = "owner_account", uniqueConstraints = {
+		@UniqueConstraint(columnNames = { "account_id", "place_id" }) })
 public class OwnerAccount {
 
 	/** The unique identifier for the owner. */
@@ -22,23 +26,26 @@ public class OwnerAccount {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	/** X */
-	@JoinColumn(name = "place_id", unique = true)
-	@NotNull(message = "The place cannot be null")
-	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
-	@Valid
-	private Place place;
-
-	/** X */
+	/** The user account of the owner. */
 	@JoinColumn(name = "account_id", unique = true)
+	@JsonIgnore
 	@NotNull(message = "The user account cannot be null")
-	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, orphanRemoval = true)
+	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	@Valid
 	private Account account;
 
-	public OwnerAccount(Place place, Account account) {
-		this.place = place;
+	/** The place id that refers to the place of the owner. */
+	@Column(name = "place_id")
+	@JsonIgnore
+	@NotNull(message = "The place id cannot be null")
+	private Long placeId;
+
+	public OwnerAccount() {
+	}
+
+	public OwnerAccount(Account account, Long placeId) {
 		this.account = account;
+		this.placeId = placeId;
 	}
 
 	public Long getId() {
@@ -49,12 +56,12 @@ public class OwnerAccount {
 		this.id = id;
 	}
 
-	public Place getPlace() {
-		return place;
+	public Long getPlaceId() {
+		return placeId;
 	}
 
-	public void setPlace(Place place) {
-		this.place = place;
+	public void setPlaceId(Long placeId) {
+		this.placeId = placeId;
 	}
 
 	public Account getAccount() {

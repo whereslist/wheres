@@ -54,7 +54,7 @@ public class AddressService {
 			existingAddress.setAddressType(address.getAddressType());
 			existingAddress.setAddressName(address.getAddressName());
 			existingAddress.setNumber(address.getNumber());
-			existingAddress.setComplements(address.getComplements());
+			existingAddress.setAdditionalComplements(address.getAdditionalComplements());
 			existingAddress.setPostalCode(address.getPostalCode());
 
 			return addressRepository.save(existingAddress);

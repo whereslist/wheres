@@ -35,7 +35,7 @@ import jakarta.validation.constraints.Pattern;
  * @author Pedro Lucas
  */
 @Entity
-@Table(name = "account", uniqueConstraints = { @UniqueConstraint(columnNames = { "username"}) })
+@Table(name = "user_account", uniqueConstraints = { @UniqueConstraint(columnNames = { "username" }) })
 public final class Account implements UserDetails {
 
 	/**
