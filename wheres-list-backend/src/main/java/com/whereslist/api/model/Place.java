@@ -38,7 +38,7 @@ import jakarta.validation.constraints.NotNull;
  * @author Pedro Lucas
  */
 @Entity
-@Table(indexes = @Index(name = "idx_name", columnList = "name"), name = "place", uniqueConstraints = {
+@Table(indexes = @Index(name = "idx_name", columnList = "name"), name = "places", uniqueConstraints = {
 		@UniqueConstraint(columnNames = { "name", "address_id", "account_id" }) })
 public final class Place {
 
@@ -49,7 +49,7 @@ public final class Place {
 
 	/* The account id that refers to the owner of the place. */
 	@Column(name = "account_id")
-	//@NotNull(message = "The account id cannot be null")
+	@NotNull(message = "The account id cannot be null")
 	private Long accountId;
 
 	/** The name of the place. */
@@ -96,8 +96,7 @@ public final class Place {
 	}
 
 	public Place(Long accountId, String name, Address address, PhoneNumber phoneNumber, Category category,
-			Information information,
-			Filter filter, Set<Service> services) {
+			Information information, Filter filter, Set<Service> services) {
 		this.accountId = accountId;
 		this.name = name;
 		this.address = address;

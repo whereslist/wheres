@@ -50,11 +50,11 @@ public class PlaceService {
 
 	public Place create(Place place) {
 
-		Account authenticatedAccount = accountService.findByUsername()
+		Account authenticatedAccount = accountService.findAuthenticatedAccount()
 				.orElseThrow(() -> new RecordNotFoundException("Account"));
 
 		place.setAccountId(authenticatedAccount.getId());
-	
+
 		// no sense
 		boolean isAdmin = authenticatedAccount.getRole().equals(Role.ROLE_ADMIN);
 
@@ -106,6 +106,15 @@ public class PlaceService {
 			return true;
 		}
 		return false;
+	}
+
+	public void verifyAccountAuthorizationForPlace(Account authenticatedAccount, Long placeId) {
+
+		Place existingPlace = findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
+
+		if (!authenticatedAccount.getId().equals(existingPlace.getAccountId())) {
+			throw new AccessForbiddenException();
+		}
 	}
 
 }

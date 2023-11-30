@@ -15,23 +15,25 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 import jakarta.validation.Valid;
 
 /**
- * The category of the resource, with section, division, group and a
- * specific class.
+ * The category of the resource, with section, division, group and a specific
+ * class.
  * 
  * @since 1.0
  * @author Pedro Lucas
  */
 @Entity
+@Table(name = "categories")
 public final class Category {
 
 	/** The unique identifier of the category. */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	/** The name of the category. */
 	private String name;
 
@@ -55,8 +57,7 @@ public final class Category {
 	public Category() {
 	}
 
-	public Category(Long id, String name, Text text, List<Place> places, Classe classe) {
-		this.id = id;
+	public Category(String name, Text text, List<Place> places, Classe classe) {
 		this.name = name;
 		this.text = text;
 		this.places = places;

@@ -10,6 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 
 /**
  * The division of an category.
@@ -19,13 +20,14 @@ import jakarta.persistence.OneToOne;
  *
  */
 @Entity
+@Table(name = "divisions")
 public final class Division {
 
 	/** The unique identifier of the division. */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	/** The name of the division. */
 	private String name;
 

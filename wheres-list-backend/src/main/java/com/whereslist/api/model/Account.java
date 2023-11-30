@@ -10,6 +10,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,10 +21,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
-import jakarta.validation.constraints.Email;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Pattern;
 
@@ -35,12 +35,10 @@ import jakarta.validation.constraints.Pattern;
  * @author Pedro Lucas
  */
 @Entity
-@Table(name = "user_account", uniqueConstraints = { @UniqueConstraint(columnNames = { "username" }) })
+@Table(name = "accounts", uniqueConstraints = { @UniqueConstraint(columnNames = { "username" }) })
 public final class Account implements UserDetails {
 
-	/**
-	 * The serialVersionUID.
-	 */
+	/** The serialVersionUID. */
 	private static final long serialVersionUID = 221625420706334299L;
 
 	/** The unique identifier for the account. */
@@ -60,63 +58,41 @@ public final class Account implements UserDetails {
 	 * number.
 	 */
 	@Column(name = "password", nullable = false)
+	@JsonIgnore
 	@Length(min = 6)
 	@NotBlank(message = "The password cannot be blank")
 	@Pattern(regexp = "^(?=.*[a-zA-Z])(?=.*\\d).{6,}$", message = "The password must contain at least one letter and one number")
 	private String password;
 
-	/** The first name of the account holder. */
-	@Column(length = 20, nullable = false)
-	@Length(min = 1, max = 20)
-	@NotBlank(message = "The name cannot be blank")
-	private String name;
+	/** The information of the account holder. */
+	@Valid
+	private AccountHolderInformation holderInformation;
 
-	/** (Optional) The last name or surname of the account holder. */
-	@Column(length = 20)
-	@Length(max = 20)
-	private String surname;
-
-	/** The email address associated with the account. */
-	@Column(nullable = false)
-	@Email(message = "The email should be valid")
-	@Length(min = 7)
-	@NotBlank(message = "The email cannot be blank")
-	private String email;
-
-	/** The date of birth of the account holder. Must be in the past. */
-	@Column(columnDefinition = "DATE", length = 10, nullable = false)
-	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-	@Past(message = "The date of birth must be in the past.")
-	private LocalDate dateOfBirth;
-
-	/** The country of origin of the account holder. */
-	@Column(length = 30, nullable = false)
-	@Length(min = 1, max = 30)
-	@NotBlank(message = "The country of origin cannot be blank")
-	private String countryOfOrigin;
-
-	/** The creation date of the account holder. Must be in the past or future. */
+	/** The creation date of the account. Must be in the past or future. */
 	@Column(columnDefinition = "DATE", length = 10, nullable = false)
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
 	@PastOrPresent(message = "The creation date must be in the past or present.")
-	private LocalDate creationDate;
+	private final LocalDate createdAt;
 
 	/**
-	 * The expiration date of the account holder. The date is defined as six years
-	 * after the creation date. Must be in the present or future.
+	 * The expiration date of the account. The date is defined as six years after
+	 * the creation date. Must be in the present or future.
 	 */
 	@Column(columnDefinition = "DATE", length = 10, nullable = false)
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
 	@FutureOrPresent(message = "The expiration date must be in the future or present.")
-	private LocalDate expirationDate;
+	private LocalDate expiresAt;
 
 	/** Indicates whether it is account non expired. False by default. */
+	@Column(columnDefinition = "boolean default false", nullable = false)
 	private boolean isAccountNonExpired;
 
 	/** Indicates whether it is account non locked. False by default. */
+	@Column(columnDefinition = "boolean default false", nullable = false)
 	private boolean isAccountNonLocked;
 
 	/** Indicates whether it is enabled. False by default. */
+	@Column(columnDefinition = "boolean default false", nullable = false)
 	private boolean isEnabled;
 
 	/** The role of the account in the system. */
@@ -125,26 +101,13 @@ public final class Account implements UserDetails {
 	private Role role;
 
 	public Account() {
-		this.creationDate = LocalDate.now();
-		this.expirationDate = LocalDate.now().plusYears(6);
+		this.createdAt = LocalDate.now();
+		this.expiresAt = LocalDate.now().plusYears(6);
 	}
 
-	public Account(String username, String password, String name, String surname, String email, LocalDate dateOfBirth,
-			String countryOfOrigin, boolean isAccountNonExpired, boolean isAccountNonLocked, boolean isEnabled,
-			Role role) {
-		this.username = username;
-		this.password = password;
-		this.name = name;
-		this.surname = surname;
-		this.email = email;
-		this.dateOfBirth = dateOfBirth;
-		this.countryOfOrigin = countryOfOrigin;
-		this.creationDate = LocalDate.now();
-		this.expirationDate = LocalDate.now().plusYears(6);
-		this.isAccountNonExpired = isAccountNonExpired;
-		this.isAccountNonLocked = isAccountNonLocked;
-		this.isEnabled = isEnabled;
-		this.role = role;
+	public Account(LocalDate createdAt, LocalDate expiresAt) {
+		this.createdAt = createdAt;
+		this.expiresAt = expiresAt;
 	}
 
 	public Long getId() {
@@ -173,66 +136,30 @@ public final class Account implements UserDetails {
 		this.password = password;
 	}
 
-	public String getName() {
-		return name;
+	public AccountHolderInformation getHolderInformation() {
+		return holderInformation;
 	}
 
-	public void setName(String name) {
-		this.name = name;
+	public void setHolderInformation(AccountHolderInformation holderInformation) {
+		this.holderInformation = holderInformation;
 	}
 
-	public String getSurname() {
-		return surname;
+	public LocalDate getCreatedAt() {
+		return createdAt;
 	}
 
-	public void setSurname(String surname) {
-		this.surname = surname;
+	public LocalDate getExpiresAt() {
+		return expiresAt;
 	}
 
-	public String getEmail() {
-		return email;
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
-	}
-
-	public LocalDate getDateOfBirth() {
-		return dateOfBirth;
-	}
-
-	public void setDateOfBirth(LocalDate dateOfBirth) {
-		this.dateOfBirth = dateOfBirth;
-	}
-
-	public String getCountryOfOrigin() {
-		return countryOfOrigin;
-	}
-
-	public void setCountryOfOrigin(String countryOfOrigin) {
-		this.countryOfOrigin = countryOfOrigin;
-	}
-
-	public LocalDate getCreationDate() {
-		return creationDate;
-	}
-
-	public LocalDate setCreationDate(LocalDate creationDate) {
-		return this.creationDate = creationDate;
-	}
-
-	public LocalDate getExpirationDate() {
-		return expirationDate;
-	}
-
-	public void setExpirationDate(LocalDate expirationDate) {
-		this.expirationDate = expirationDate;
+	public void setExpiresAt(LocalDate expiresAt) {
+		this.expiresAt = expiresAt;
 	}
 
 	public void renewExpirationDate() {
 		LocalDate currentDate = LocalDate.now();
-		if (currentDate.isEqual(expirationDate)) {
-			expirationDate = currentDate.plusYears(6);
+		if (currentDate.isEqual(expiresAt) || currentDate.isAfter(currentDate)) {
+			expiresAt = currentDate.plusYears(6);
 		}
 	}
 

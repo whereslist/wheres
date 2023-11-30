@@ -40,7 +40,7 @@ import jakarta.validation.constraints.Size;
  * @author Pedro Lucas
  */
 @Entity
-@Table(name = "address", uniqueConstraints = {
+@Table(name = "addresses", uniqueConstraints = {
 		@UniqueConstraint(columnNames = { "addressType", "addressName", "complement_one", "postalCode", "city_id" }) })
 public class Address {
 
@@ -79,7 +79,7 @@ public class Address {
 	/**
 	 * (Optional) The additional complements of the address, with maximum 2 values.
 	 */
-	@CollectionTable(name = "address_additional_complements", joinColumns = @JoinColumn(name = "address_id"))
+	@CollectionTable(joinColumns = @JoinColumn(name = "address_id"), name = "addresses_additional_complements")
 	@Column(name = "additional_complement", length = 42)
 	@ElementCollection(fetch = FetchType.LAZY, targetClass = String.class)
 	@Nullable

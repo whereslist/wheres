@@ -17,11 +17,11 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name = "owner_account", uniqueConstraints = {
+@Table(name = "accounts_place_owners", uniqueConstraints = {
 		@UniqueConstraint(columnNames = { "account_id", "place_id" }) })
-public class OwnerAccount {
+public class AccountPlaceOwner {
 
-	/** The unique identifier for the owner. */
+	/** The unique identifier for the place owner. */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -34,16 +34,16 @@ public class OwnerAccount {
 	@Valid
 	private Account account;
 
-	/** The place id that refers to the place of the owner. */
+	/** The place id that refers to the place of the place owner. */
 	@Column(name = "place_id")
 	@JsonIgnore
 	@NotNull(message = "The place id cannot be null")
 	private Long placeId;
 
-	public OwnerAccount() {
+	public AccountPlaceOwner() {
 	}
 
-	public OwnerAccount(Account account, Long placeId) {
+	public AccountPlaceOwner(Account account, Long placeId) {
 		this.account = account;
 		this.placeId = placeId;
 	}

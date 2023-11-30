@@ -22,8 +22,10 @@ import org.springframework.session.data.redis.RedisIndexedSessionRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.dto.AccountAnswerSphinxRequestDTO;
+import com.whereslist.api.dto.AccountCreateRequestDTO;
+import com.whereslist.api.dto.AccountHolderSecurityInformationResponseDTO;
 import com.whereslist.api.dto.AccountLoginRequestDTO;
-import com.whereslist.api.dto.AccountRegisterRequestDTO;
 import com.whereslist.api.exception.ElementNotFoundException;
 import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Account;
@@ -56,36 +58,85 @@ public class AccountService implements UserDetailsService {
 		return new User(account.getUsername(), account.getPassword(), account.getAuthorities());
 	}
 
-	public Optional<Account> findByUsername() {
+	public Optional<Account> findAccountByUsername(String username) {
+		return accountRepository.findByUsername(username);
+	}
+
+	public Optional<Account> findAuthenticatedAccount() {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		String username = ((UserDetails) authentication.getPrincipal()).getUsername();
 		return accountRepository.findByUsername(username);
 	}
 
 	public String findUsernameOfAuthenticatedAccount() {
-		Account account = findByUsername().orElseThrow(() -> new RecordNotFoundException("User"));
+		Account account = findAuthenticatedAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 		return account.getUsername();
 	}
 
-	public Long findAccountIdByUsername() {
-		Account account = findByUsername().orElseThrow(() -> new RecordNotFoundException("User"));
+	public Long findAccountIdOfAuthenticatedAccount() {
+		Account account = findAuthenticatedAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 		return account.getId();
 	}
 
-	public void register(AccountRegisterRequestDTO accountRegisterRequestDTO) {
+	public void create(AccountCreateRequestDTO accountCreateRequestDTO) {
 		Account account = new Account();
-		account.setUsername(accountRegisterRequestDTO.username());
-		account.setPassword(passwordEncoder.encode(accountRegisterRequestDTO.password()));
-		account.setName(accountRegisterRequestDTO.name());
-		account.setSurname(accountRegisterRequestDTO.surname());
-		account.setEmail(accountRegisterRequestDTO.email());
-		account.setDateOfBirth(accountRegisterRequestDTO.dateOfBirth());
-		account.setCountryOfOrigin(accountRegisterRequestDTO.countryOfOrigin());
+		account.setUsername(accountCreateRequestDTO.username());
+		account.setPassword(passwordEncoder.encode(accountCreateRequestDTO.password()));
+		account.getHolderInformation().setName(accountCreateRequestDTO.name());
+		account.getHolderInformation().setSurname(accountCreateRequestDTO.surname());
+		account.getHolderInformation().setEmail(accountCreateRequestDTO.email());
+		account.getHolderInformation().setNationality(accountCreateRequestDTO.nationality());
+		account.getHolderInformation().getSecurityInformation().setDateOfBirth(accountCreateRequestDTO.dateOfBirth());
+		account.getHolderInformation().getSecurityInformation().setFiliation(accountCreateRequestDTO.filiation());
+		account.getHolderInformation().getSecurityInformation().setPlaceOfBirth(accountCreateRequestDTO.placeOfBirth());
+		account.getHolderInformation().getSecurityInformation()
+				.setSecurityQuestionOne(accountCreateRequestDTO.securityQuestionOne());
+		account.getHolderInformation().getSecurityInformation()
+				.setSecurityQuestionTwo(accountCreateRequestDTO.securityQuestionTwo());
 		account.setAccountNonExpired(true);
 		account.setAccountNonLocked(true);
 		account.setEnabled(false);
-		account.setRole(accountRegisterRequestDTO.role());
+		account.setRole(accountCreateRequestDTO.role());
 		accountRepository.save(account);
+	}
+
+	public void updatePassword(String username, String newPassword) {
+		Account account = findAccountByUsername(username).orElseThrow(() -> new RecordNotFoundException(username));
+		account.setPassword(passwordEncoder.encode(newPassword));
+	}
+
+	public boolean sphinixRiddle(String option,
+			AccountHolderSecurityInformationResponseDTO securityInformationResponseDTO,
+			AccountAnswerSphinxRequestDTO accountAnswerSphinxRequestDTO) {
+
+		if (!passwordEncoder.matches(securityInformationResponseDTO.answerOne(),
+				passwordEncoder.encode(accountAnswerSphinxRequestDTO.answerOne()))) {
+			return false;
+		}
+		if (option.equals("two") && !passwordEncoder.matches(securityInformationResponseDTO.answerTwo(),
+				passwordEncoder.encode(accountAnswerSphinxRequestDTO.answerTwo()))) {
+			return false;
+		}
+		return true;
+
+	}
+
+	public boolean sphinixDateOfBirth(LocalDate dateOfBirth,
+			AccountHolderSecurityInformationResponseDTO securityInformationResponseDTO) {
+
+		return dateOfBirth.isEqual(securityInformationResponseDTO.dateOfBirth());
+	}
+
+	public boolean sphinixFiliation(String filiation,
+			AccountHolderSecurityInformationResponseDTO securityInformationResponseDTO) {
+
+		return filiation.equals(securityInformationResponseDTO.filiation());
+	}
+
+	public boolean sphinixPlaceOfBirth(String placeOfBirth,
+			AccountHolderSecurityInformationResponseDTO securityInformationResponseDTO) {
+
+		return placeOfBirth.equals(securityInformationResponseDTO.placeOfBirth());
 	}
 
 	public void login(AccountLoginRequestDTO accountLoginRequestDTO, AuthenticationManager authenticationManager) {
@@ -103,7 +154,7 @@ public class AccountService implements UserDetailsService {
 		return sessionRepository.findByPrincipalName(username).values();
 	}
 
-	public void removeAllSessionsForAccountBySessionId(HttpServletRequest request, HttpServletResponse response,
+	public void removeAllSessionsForAccount(HttpServletRequest request, HttpServletResponse response,
 			Authentication authentication) {
 
 		String username = findUsernameOfAuthenticatedAccount();
@@ -118,13 +169,13 @@ public class AccountService implements UserDetailsService {
 		 * listAllSessionsForAccount() .forEach(session ->
 		 * sessionRegistry.getSessionInformation(session.getId()).expireNow());
 		 */
-	
+
 		logout(request, response, authentication);
 	}
 
 	@Transactional
 	public Account updateAccount(Map<String, Object> updates) {
-		Long accountId = findAccountIdByUsername();
+		Long accountId = findAccountIdOfAuthenticatedAccount();
 
 		Account account = accountRepository.findById(accountId)
 				.orElseThrow(() -> new RecordNotFoundException(accountId));
@@ -138,19 +189,25 @@ public class AccountService implements UserDetailsService {
 				account.setPassword(passwordEncoder.encode((String) value));
 				break;
 			case "name":
-				account.setName((String) value);
+				account.getHolderInformation().setName((String) value);
 				break;
 			case "surname":
-				account.setSurname((String) value);
+				account.getHolderInformation().setSurname((String) value);
 				break;
 			case "email":
-				account.setEmail((String) value);
+				account.getHolderInformation().setEmail((String) value);
+				break;
+			case "nationality":
+				account.getHolderInformation().setNationality((String) value);
 				break;
 			case "dateOfBirth":
-				account.setDateOfBirth((LocalDate) value);
+				account.getHolderInformation().getSecurityInformation().setDateOfBirth((LocalDate) value);
 				break;
-			case "countryOfOrigin":
-				account.setCountryOfOrigin((String) value);
+			case "filiation":
+				account.getHolderInformation().getSecurityInformation().setFiliation((String) value);
+				break;
+			case "placeOfBirth":
+				account.getHolderInformation().getSecurityInformation().setPlaceOfBirth((String) value);
 				break;
 			default:
 				throw new ElementNotFoundException(key);
@@ -162,9 +219,9 @@ public class AccountService implements UserDetailsService {
 
 	@Transactional
 	public void delete(HttpServletRequest request, HttpServletResponse response, Authentication authentication) {
-		Account account = findByUsername().orElseThrow(() -> new RecordNotFoundException("User"));
+		Account account = findAuthenticatedAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 		accountRepository.delete(account);
-		removeAllSessionsForAccountBySessionId(request, response, authentication);
+		removeAllSessionsForAccount(request, response, authentication);
 	}
 
 }

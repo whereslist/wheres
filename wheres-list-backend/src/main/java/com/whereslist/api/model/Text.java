@@ -12,14 +12,16 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 /**
-*
-* 
-* @since 1.0
-* @author Pedro Lucas
-*/
+ *
+ * 
+ * @since 1.0
+ * @author Pedro Lucas
+ */
 @Entity
+@Table(name = "texts")
 public final class Text {
 
 	/** The unique identifier of the text. */

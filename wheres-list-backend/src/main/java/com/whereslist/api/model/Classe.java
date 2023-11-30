@@ -10,6 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 
 /**
  * The class of an category.
@@ -19,6 +20,7 @@ import jakarta.persistence.OneToOne;
  *
  */
 @Entity
+@Table(name = "classes")
 public final class Classe {
 
 	/** The unique identifier of the class. */
@@ -34,7 +36,7 @@ public final class Classe {
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	private Text text;
 
-	/** The group of the classe. */
+	/** The group of the class. */
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
 	@JoinColumn(name = "group_id")
 	private Grupo group;
@@ -42,8 +44,7 @@ public final class Classe {
 	public Classe() {
 	}
 
-	public Classe(Long id, String name, Text text, Grupo group) {
-		this.id = id;
+	public Classe(String name, Text text, Grupo group) {
 		this.name = name;
 		this.text = text;
 		this.group = group;

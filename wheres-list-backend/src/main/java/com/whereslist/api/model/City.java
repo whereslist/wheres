@@ -13,6 +13,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotEmpty;
 
 /**
@@ -22,6 +23,7 @@ import jakarta.validation.constraints.NotEmpty;
  * @author Pedro Lucas
  */
 @Entity
+@Table(name = "cities")
 public final class City {
 
 	/** The unique identifier of the state. */

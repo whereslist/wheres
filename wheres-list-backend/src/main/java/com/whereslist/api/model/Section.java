@@ -10,6 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 
 /**
  * The section of an category.
@@ -19,6 +20,7 @@ import jakarta.persistence.OneToOne;
  *
  */
 @Entity
+@Table(name = "sections")
 public final class Section {
 
 	/** The unique identifier of the section. */

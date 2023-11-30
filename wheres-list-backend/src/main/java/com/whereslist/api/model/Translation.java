@@ -9,14 +9,16 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 
 /**
-*
-* 
-* @since 1.0
-* @author Pedro Lucas
-*/
+ *
+ * 
+ * @since 1.0
+ * @author Pedro Lucas
+ */
 @Entity
+@Table(name = "translations")
 public final class Translation {
 
 	/** The unique identifier of the translation. */
@@ -38,13 +40,6 @@ public final class Translation {
 	private Language language;
 
 	public Translation() {
-	}
-
-	public Translation(Long id, Text text, String name, Language language) {
-		this.id = id;
-		this.text = text;
-		this.name = name;
-		this.language = language;
 	}
 
 	public Translation(Text text, String name, Language language) {

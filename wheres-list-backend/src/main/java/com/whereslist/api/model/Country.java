@@ -12,6 +12,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotEmpty;
 
 /**
@@ -21,6 +22,7 @@ import jakarta.validation.constraints.NotEmpty;
  * @author Pedro Lucas
  */
 @Entity
+@Table(name = "countries")
 public final class Country {
 
 	/** The unique identifier of the country. */

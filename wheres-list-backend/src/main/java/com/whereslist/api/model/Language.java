@@ -5,6 +5,7 @@ import org.hibernate.validator.constraints.Length;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotEmpty;
 
 /**
@@ -15,6 +16,7 @@ import jakarta.validation.constraints.NotEmpty;
  * @author Pedro Lucas
  */
 @Entity
+@Table(name = "languages")
 public final class Language {
 
 	/** The language code in accordance with ISO 639-1, e.g. "en" is English. */

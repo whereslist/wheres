@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 /**
  * The services offered and their respective prices. Can be null.
@@ -14,6 +15,7 @@ import jakarta.persistence.Id;
  * @author Pedro Lucas
  */
 @Entity
+@Table(name = "services")
 public final class Service {
 
 	/** The unique identifier of the service. */
@@ -36,9 +38,9 @@ public final class Service {
 	/**
 	 * Constructs a Service with the given id, establishment, name, and price.
 	 * 
-	 * @param id            The id of the service
-	 * @param name          The name of the service
-	 * @param price         The price of the service
+	 * @param id    The id of the service
+	 * @param name  The name of the service
+	 * @param price The price of the service
 	 */
 	public Service(Long id, String name, Price price) {
 		this.id = id;

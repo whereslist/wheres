@@ -32,8 +32,8 @@ public class SecurityConfig {
 		httpSecurity.csrf(csrf -> csrf.disable())
 				.authorizeHttpRequests(authorize -> authorize
 						.requestMatchers("/api/public/**").permitAll()
-						.requestMatchers("/api/public/account/user/login?logout").permitAll()
-						.requestMatchers("/api/auth/account/user/logout").permitAll()
+						.requestMatchers("/api/public/accounts/login?logout").permitAll()
+						.requestMatchers("/api/auth/accounts/logout").permitAll()
 						.requestMatchers("/api/auth/**").hasAnyRole("ADMIN", "USER")
 						.requestMatchers("/api/private/**").hasRole("ADMIN")
 						.anyRequest().authenticated())
@@ -49,8 +49,8 @@ public class SecurityConfig {
 						.deleteCookies("SESSION")
 						.invalidateHttpSession(true)
 						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.OK))
-						.logoutUrl("/api/auth/account/user/logout")
-						.logoutSuccessUrl("/api/public/account/user/login?logout"))
+						.logoutUrl("/api/auth/accounts/logout")
+						.logoutSuccessUrl("/api/public/accounts/login?logout"))
 				.httpBasic(Customizer.withDefaults());
 		
 		return httpSecurity.build();

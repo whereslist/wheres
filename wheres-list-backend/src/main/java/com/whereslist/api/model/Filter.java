@@ -59,7 +59,7 @@ public final class Filter {
 	private boolean isRequested;
 
 	/** (Optional) The characteristics of a place. */
-	@CollectionTable(indexes = @Index(name = "idx_characteristic", columnList = "characteristic"))
+	@CollectionTable(indexes = @Index(name = "idx_characteristic", columnList = "characteristic"), name="places_characteristics")
 	@Column(length = 40, name = "characteristic")
 	@ElementCollection
 	@Enumerated(EnumType.STRING)
