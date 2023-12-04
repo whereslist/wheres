@@ -2,3 +2,23 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+@font-face {
+  font-family: 'Bell-Centennial-Std-Address';
+  src: url('src/assets/fonts/Bell-Centennial-Std-Address.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Bell-Centennial-Std-Sub-Caption';
+  src: url('src/assets/fonts/Bell-Centennial-Std-Sub-Caption.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Bell-Centennial-Std-Name-Number';
+  src: url('src/assets/fonts/Bell-Centennial-Std-Name-Number.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Bell-Centennial-Std-Bold-Listing';
+  src: url('src/assets/fonts/Bell-Centennial-Std-Bold-Listing.ttf') format('truetype');
+}
