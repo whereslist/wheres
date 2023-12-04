@@ -44,7 +44,7 @@ public class AccountPlaceOwnerService {
 	@Transactional
 	public AccountPlaceOwner create(AccountPlaceOwnerRequestDTO accountPlaceOwnerRequestDTO) {
 		AccountPlaceOwner accountPlaceOwner = accountPlaceOwnerRequestMapper
-				.toPlaceOwnerAccount(accountPlaceOwnerRequestDTO);
+				.toAccountPlaceOwner(accountPlaceOwnerRequestDTO);
 
 		Account authenticatedAccount = accountService.findAuthenticatedAccount()
 				.orElseThrow(() -> new RecordNotFoundException(ACCOUNT));
@@ -71,7 +71,7 @@ public class AccountPlaceOwnerService {
 		return accountPlaceOwnerRepository.findById(ownerId)
 				.filter(existingOwner -> authenticatedAccount.getId().equals(ownerId)).map(existingOwner -> {
 					AccountPlaceOwner accountPlaceOwner = accountPlaceOwnerRequestMapper
-							.toPlaceOwnerAccount(accountPlaceOwnerRequestDTO);
+							.toAccountPlaceOwner(accountPlaceOwnerRequestDTO);
 					Long placeId = accountPlaceOwner.getPlaceId();
 					placeService.verifyAccountAuthorizationForPlace(authenticatedAccount, placeId);
 					existingOwner.setPlaceId(placeId);

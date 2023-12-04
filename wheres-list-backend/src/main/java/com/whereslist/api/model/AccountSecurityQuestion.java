@@ -5,7 +5,9 @@ import java.text.Normalizer;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -28,10 +30,10 @@ public final class AccountSecurityQuestion implements Serializable {
 
 	@JoinColumn(name = "account_id", nullable = false)
 	@JsonIgnore
-	@ManyToOne(optional = false)
+	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false) /* remover cascade */
 	private Account account;
 
-	@ManyToOne(optional = false)
+	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false) /* remover cascade */
 	@JoinColumn(name = "security_question_id", nullable = false)
 	private SecurityQuestion securityQuestion;
 

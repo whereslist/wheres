@@ -37,7 +37,6 @@ import jakarta.transaction.Transactional;
 
 @Validated
 @Service
-@Transactional
 public class AccountService implements UserDetailsService {
 	private final AccountRepository accountRepository;
 	private final PasswordEncoder passwordEncoder;
@@ -78,6 +77,7 @@ public class AccountService implements UserDetailsService {
 		return account.getId();
 	}
 
+	@Transactional
 	public void create(AccountCreateRequestDTO accountCreateRequestDTO) {
 		Account account = new Account();
 		account.setUsername(accountCreateRequestDTO.username());

@@ -31,13 +31,13 @@ public class AccountPlaceOwnerController {
 
 	}
 
-	@GetMapping("/private/account/placeowners/{ownerId}")
+	@GetMapping("/private/accounts/place-owners/{ownerId}")
 	public ResponseEntity<AccountPlaceOwner> findById(@PathVariable @NotNull @Positive Long ownerId) {
 		return accountPlaceOwnerService.findById(ownerId).map(recordFound -> ResponseEntity.ok().body(recordFound))
 				.orElse(ResponseEntity.notFound().build());
 	}
 
-	@PostMapping("/auth/account/placeowners")
+	@PostMapping("/auth/accounts/place-owners")
 	public ResponseEntity<AccountPlaceOwner> create(
 			@RequestBody @Valid AccountPlaceOwnerRequestDTO accountPlaceOwnerRequestDTO) {
 
@@ -45,7 +45,7 @@ public class AccountPlaceOwnerController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdOwner);
 	}
 
-	@PutMapping("/private/account/placeowners/{ownerId}")
+	@PutMapping("/private/accounts/place-owners/{ownerId}")
 	public ResponseEntity<AccountPlaceOwner> update(@PathVariable @NotNull @Positive Long ownerId,
 			@RequestBody @Valid AccountPlaceOwnerRequestDTO accountPlaceOwnerRequestDTO) {
 		Optional<AccountPlaceOwner> updatedOwnerAccount = accountPlaceOwnerService.update(ownerId,
@@ -54,7 +54,7 @@ public class AccountPlaceOwnerController {
 				.orElse(ResponseEntity.notFound().build());
 	}
 
-	@DeleteMapping("/private/account/placeowners/{ownerId}")
+	@DeleteMapping("/private/accounts/place-owners/{ownerId}")
 	public ResponseEntity<Void> delete(@PathVariable @NotNull @Positive Long ownerId) {
 		if (accountPlaceOwnerService.delete(ownerId)) {
 			return ResponseEntity.noContent().build();

@@ -23,7 +23,7 @@ public class WheresListApiApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(WheresListApiApplication.class, args);
 	}
-
+/*
 	@Bean
 	CommandLineRunner initCity(CityRepository cityRepository) {
 		return args -> {
@@ -127,5 +127,6 @@ public class WheresListApiApplication {
 
 		};
 	}
+	*/
 
 }

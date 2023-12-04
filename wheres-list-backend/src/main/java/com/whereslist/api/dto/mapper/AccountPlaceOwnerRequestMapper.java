@@ -18,7 +18,7 @@ public class AccountPlaceOwnerRequestMapper {
 
 	}
 
-	public AccountPlaceOwner toPlaceOwnerAccount(AccountPlaceOwnerRequestDTO accountPlaceOwnerRequestDTO) {
+	public AccountPlaceOwner toAccountPlaceOwner(AccountPlaceOwnerRequestDTO accountPlaceOwnerRequestDTO) {
 
 		if (accountPlaceOwnerRequestDTO == null) {
 			return null;

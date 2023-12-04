@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -65,6 +66,7 @@ public final class Account implements UserDetails {
 	private String password;
 
 	/** The information of the account holder. */
+	@Embedded
 	@Valid
 	private AccountHolderInformation holderInformation;
 

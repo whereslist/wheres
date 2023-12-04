@@ -6,6 +6,7 @@ import org.hibernate.validator.constraints.Length;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import jakarta.persistence.Embedded;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -46,7 +47,8 @@ public final class AccountHolderInformation implements Serializable {
 	@NotBlank(message = "The nationality cannot be blank")
 	private String nationality;
 
-	/** The security information of the account holder. */
+	/** The security information of the account holder. */	
+	@Embedded
 	@Valid
 	private AccountHolderSecurityInformation securityInformation;
 
