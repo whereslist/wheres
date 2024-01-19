@@ -15,8 +15,9 @@ public class AccountResponseMapper {
 		}
 
 		return new AccountResponseDTO(account.getUsername(), account.getName(), account.getSurname(),
-				account.getEmail(), account.getSecurityInfo().getNationality(), account.getCreatedAt(),
-				account.getExpiresAt(), account.isEnabled());
+				account.getEmail(), account.getSecurityInfo().getDateOfBirth(),
+				account.getSecurityInfo().getNationality(), account.getCreatedAt(), account.getExpiresAt(),
+				account.isEnabled());
 	}
 
 	public Account toAccount(AccountResponseDTO accountResponseDTO) {
@@ -36,6 +37,9 @@ public class AccountResponseMapper {
 		}
 		if (accountResponseDTO.email() != null) {
 			account.setEmail(accountResponseDTO.email());
+		}
+		if (accountResponseDTO.dateOfBirth() != null) {
+			account.getSecurityInfo().setDateOfBirth(accountResponseDTO.dateOfBirth());
 		}
 		if (accountResponseDTO.nationality() != null) {
 			account.getSecurityInfo().setNationality(accountResponseDTO.nationality());

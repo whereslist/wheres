@@ -50,26 +50,25 @@ public class CategoryController {
 		return categoryService.listByLanguage(languageCode).stream().map(categoryMapper::toDTO).toList();
 	}
 
-	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/{groupId}/classes/{classeId}/categories")
-	public @ResponseBody List<CategoryDTO> listByClasse(@PathVariable @NotNull @Positive Long sectionId,
-			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive Long groupId,
-			@PathVariable @NotNull @Positive Long classeId) {
-		return categoryService.listByClasse(classeId).stream().map(categoryMapper::toDTO).toList();
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/categories")
+	public @ResponseBody List<CategoryDTO> listByDivision(@PathVariable @NotNull @Positive Long sectionId,
+			@PathVariable @NotNull @Positive Long divisionId) {
+		return categoryService.listByDivision(divisionId).stream().map(categoryMapper::toDTO).toList();
 	}
 
-	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/{groupId}/classes/{classeId}/categories/{categoryId}")
-	public ResponseEntity<CategoryDTO> findByClasseAndId(@PathVariable @NotNull @Positive Long categoryId) {
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/categories/{categoryId}")
+	public ResponseEntity<CategoryDTO> findByDivisionAndId(@PathVariable @NotNull @Positive Long sectionId,
+			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive Long categoryId) {
 		CategoryDTO category = categoryService.findById(categoryId).map(categoryMapper::toDTO)
 				.orElseThrow(() -> new RecordNotFoundException(categoryId));
 		return ResponseEntity.ok(category);
 	}
 
-	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/groups/{groupId}/classes/{classeId}/categories/lang/{languageCode}")
-	public @ResponseBody List<CategoryDTO> listByClasseAndLanguage(@PathVariable @NotNull @Positive Long sectionId,
-			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive Long groupId,
-			@PathVariable @NotNull String languageCode,
+	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/categories/lang/{languageCode}")
+	public @ResponseBody List<CategoryDTO> listByDivisionAndLanguage(@PathVariable @NotNull @Positive Long sectionId,
+			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
-		return categoryService.listByClasseAndLanguage(groupId, languageCode).stream().map(categoryMapper::toDTO)
+		return categoryService.listByDivisionAndLanguage(divisionId, languageCode).stream().map(categoryMapper::toDTO)
 				.toList();
 	}
 

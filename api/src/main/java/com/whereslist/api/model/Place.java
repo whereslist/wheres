@@ -68,7 +68,7 @@ public final class Place {
 	/** (Optional) The phone number of the place. */
 	@Embedded
 	@Valid
-	private PhoneNumber phoneNumber;
+	private PhoneNumber phoneNumber = new PhoneNumber();
 
 	/** The category of the place. */
 	@JoinColumn(name = "category_id")
@@ -80,12 +80,12 @@ public final class Place {
 	/** The information of opening hours and evaluation. */
 	@Embedded
 	@Valid
-	private Information information;
+	private Information information = new Information();
 
 	/** The filter of the place, such as status of functioning. */
 	@Embedded
 	@Valid
-	private Filter filter;
+	private Filter filter = new Filter();
 
 	/** (Optional) The services offered by an place. */
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)

@@ -82,28 +82,7 @@ public class AccountService implements UserDetailsService {
 
 	@Transactional
 	public void create(AccountCreateRequestDTO accountCreateRequestDTO) {
-
-		Account account = accountCreateRequestMapper.toAccount(accountCreateRequestDTO);
-
-		// account.setUsername(accountCreateRequestDTO.username());
-		account.setPassword(passwordEncoder.encode(accountCreateRequestDTO.password()));
-		// account.setName(accountCreateRequestDTO.name());
-		// account.setSurname(accountCreateRequestDTO.surname());
-		// account.setEmail(accountCreateRequestDTO.email());
-		// account.getSecurityInfo().setDateOfBirth(accountCreateRequestDTO.dateOfBirth());
-		// account.getSecurityInfo().setNationality(accountCreateRequestDTO.nationality());
-		account.getSecurityInfo().setCountryIDNumber(passwordEncoder.encode(accountCreateRequestDTO.countryIDNumber()));
-		account.getSecurityInfo().setFiliation(passwordEncoder.encode(accountCreateRequestDTO.filiation()));
-		account.getSecurityInfo().setPlaceOfBirth(passwordEncoder.encode(accountCreateRequestDTO.placeOfBirth()));
-
-		// account.getSecurityInfo().setSecurityQuestionOneId(accountCreateRequestDTO.securityQuestionOneId());
-		account.getSecurityInfo().setAnswerOne(passwordEncoder.encode(accountCreateRequestDTO.answerOne()));
-		// account.getSecurityInfo().setSecurityQuestionTwoId(accountCreateRequestDTO.securityQuestionTwoId());
-
-		// account.setAccountNonExpired(true);
-		// account.setAccountNonLocked(true);
-		// account.setEnabled(false);
-		// account.setRole(Role.ROLE_USER);
+		Account account = accountCreateRequestMapper.toAccount(accountCreateRequestDTO, passwordEncoder);
 		accountRepository.save(account);
 	}
 
@@ -193,13 +172,13 @@ public class AccountService implements UserDetailsService {
 				account.getSecurityInfo().setNationality((String) value);
 				break;
 			case "countryIDNumber":
-				account.getSecurityInfo().setCountryIDNumber((String) value);
+				account.getSecurityInfo().setCountryIDNumber(passwordEncoder.encode((String) value));
 				break;
 			case "filiation":
-				account.getSecurityInfo().setFiliation((String) value);
+				account.getSecurityInfo().setFiliation(passwordEncoder.encode((String) value));
 				break;
 			case "placeOfBirth":
-				account.getSecurityInfo().setPlaceOfBirth((String) value);
+				account.getSecurityInfo().setPlaceOfBirth(passwordEncoder.encode((String) value));
 				break;
 			default:
 				throw new ElementNotFoundException(key);

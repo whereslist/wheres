@@ -7,10 +7,8 @@ import org.springframework.context.annotation.Bean;
 
 import com.whereslist.api.model.Category;
 import com.whereslist.api.model.City;
-import com.whereslist.api.model.Classe;
 import com.whereslist.api.model.Country;
 import com.whereslist.api.model.Division;
-import com.whereslist.api.model.Grupo;
 import com.whereslist.api.model.Section;
 import com.whereslist.api.model.SecurityQuestion;
 import com.whereslist.api.model.State;
@@ -91,33 +89,11 @@ public class WheresListApiApplication {
 
 			div.setText(divisionText);
 
-			// Group
-			Grupo gro = new Grupo();
-			gro.setName("Group");
-			gro.setDivision(div);
-
-			// Group Text
-			Text groupText = new Text();
-			groupText.setTranslations(null);
-
-			gro.setText(groupText);
-
-			// Class
-			Classe classe = new Classe();
-			classe.setName("Class");
-			classe.setGroup(gro);
-
-			// Class Text
-			Text className = new Text();
-			className.setTranslations(null);
-
-			classe.setText(className);
-
 			// Category
 			Category ca = new Category();
 			ca.setName("Category");
 			ca.setPlaces(null);
-			ca.setClasse(classe);
+			ca.setDivision(div);
 
 			// Category Text
 			Text categoryText = new Text();

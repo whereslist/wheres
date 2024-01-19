@@ -1,5 +1,6 @@
 package com.whereslist.api.dto.mapper;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import com.whereslist.api.dto.AccountCreateRequestDTO;
@@ -22,7 +23,7 @@ public final class AccountCreateRequestMapper {
 				account.getSecurityInfo().getSecurityQuestionOneId(), account.getSecurityInfo().getAnswerOne());
 	}
 
-	public Account toAccount(AccountCreateRequestDTO accountCreateRequestDTO) {
+	public Account toAccount(AccountCreateRequestDTO accountCreateRequestDTO, PasswordEncoder passwordEncoder) {
 		if (accountCreateRequestDTO == null) {
 			return null;
 		}
@@ -33,7 +34,7 @@ public final class AccountCreateRequestMapper {
 			account.setUsername(accountCreateRequestDTO.username());
 		}
 		if (accountCreateRequestDTO.password() != null) {
-			account.setPassword(accountCreateRequestDTO.password());
+			account.setPassword(passwordEncoder.encode(accountCreateRequestDTO.password()));
 		}
 		if (accountCreateRequestDTO.name() != null) {
 			account.setName(accountCreateRequestDTO.name());
@@ -51,19 +52,19 @@ public final class AccountCreateRequestMapper {
 			account.getSecurityInfo().setNationality(accountCreateRequestDTO.nationality());
 		}
 		if (accountCreateRequestDTO.countryIDNumber() != null) {
-			account.getSecurityInfo().setCountryIDNumber(accountCreateRequestDTO.countryIDNumber());
+			account.getSecurityInfo().setCountryIDNumber(passwordEncoder.encode(accountCreateRequestDTO.countryIDNumber()));
 		}
 		if (accountCreateRequestDTO.filiation() != null) {
-			account.getSecurityInfo().setFiliation(accountCreateRequestDTO.filiation());
+			account.getSecurityInfo().setFiliation(passwordEncoder.encode(accountCreateRequestDTO.filiation()));
 		}
 		if (accountCreateRequestDTO.placeOfBirth() != null) {
-			account.getSecurityInfo().setPlaceOfBirth(accountCreateRequestDTO.placeOfBirth());
+			account.getSecurityInfo().setPlaceOfBirth(passwordEncoder.encode(accountCreateRequestDTO.placeOfBirth()));
 		}
 		if (accountCreateRequestDTO.securityQuestionOneId() != null) {
 			account.getSecurityInfo().setSecurityQuestionOneId(accountCreateRequestDTO.securityQuestionOneId());
 		}
 		if (accountCreateRequestDTO.answerOne() != null) {
-			account.getSecurityInfo().setAnswerOne(accountCreateRequestDTO.answerOne());
+			account.getSecurityInfo().setAnswerOne(passwordEncoder.encode(accountCreateRequestDTO.answerOne()));
 		}
 		account.setAccountNonExpired(true);
 		account.setAccountNonLocked(true);

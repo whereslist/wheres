@@ -10,19 +10,18 @@ import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Category;
-import com.whereslist.api.model.Classe;
+import com.whereslist.api.model.Division;
 import com.whereslist.api.repository.CategoryRepository;
-import com.whereslist.api.repository.ClasseRepository;
 
 @Validated
 @Service
 public class CategoryService {
 	private final CategoryRepository categoryRepository;
-	private final ClasseRepository classeRepository;
+	private final DivisionService divisionService;
 
-	public CategoryService(CategoryRepository categoryRepository, ClasseRepository classeRepository) {
+	public CategoryService(CategoryRepository categoryRepository, DivisionService divisionService) {
 		this.categoryRepository = categoryRepository;
-		this.classeRepository = classeRepository;
+		this.divisionService = divisionService;
 	}
 
 	public Page<Category> listPageable(Pageable pageable) {
@@ -37,14 +36,16 @@ public class CategoryService {
 		return categoryRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
 	}
 
-	public List<Category> listByClasse(Long classeId) {
-		Classe classe = classeRepository.findById(classeId).orElseThrow(() -> new RecordNotFoundException(classeId));
-		return categoryRepository.findByClasse(classe);
+	public List<Category> listByDivision(Long divisionId) {
+		Division division = divisionService.findById(divisionId)
+				.orElseThrow(() -> new RecordNotFoundException(divisionId));
+		return categoryRepository.findByDivision(division);
 	}
 
-	public List<Category> listByClasseAndLanguage(Long classeId, String languageCode) {
-		Classe classe = classeRepository.findById(classeId).orElseThrow(() -> new RecordNotFoundException(classeId));
-		return categoryRepository.findByClasseAndTextTranslationsLanguageLanguageCode(classe, languageCode);
+	public List<Category> listByDivisionAndLanguage(Long divisionId, String languageCode) {
+		Division division = divisionService.findById(divisionId)
+				.orElseThrow(() -> new RecordNotFoundException(divisionId));
+		return categoryRepository.findByDivisionAndTextTranslationsLanguageLanguageCode(division, languageCode);
 	}
 
 	public Optional<Category> findById(Long id) {

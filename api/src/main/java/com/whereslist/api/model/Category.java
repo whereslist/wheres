@@ -48,20 +48,20 @@ public final class Category {
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "category", fetch = FetchType.LAZY, orphanRemoval = true)
 	private List<Place> places;
 
-	/** The class of the category. */
-	@JoinColumn(name = "classe_id")
+	/** The division of the category. */
+	@JoinColumn(name = "division_id")
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
 	@Valid
-	private Classe classe;
+	private Division division;
 
 	public Category() {
 	}
 
-	public Category(String name, Text text, List<Place> places, Classe classe) {
+	public Category(String name, Text text, List<Place> places, Division division) {
 		this.name = name;
 		this.text = text;
 		this.places = places;
-		this.classe = classe;
+		this.division = division;
 	}
 
 	public Long getId() {
@@ -105,12 +105,12 @@ public final class Category {
 		this.places = places;
 	}
 
-	public Classe getClasse() {
-		return classe;
+	public Division getDivision() {
+		return division;
 	}
 
-	public void setClasse(Classe classe) {
-		this.classe = classe;
+	public void setDivision(Division division) {
+		this.division = division;
 	}
 
 }
