@@ -1,0 +1,27 @@
+.home{
+	display: flex;
+	justify-content: center;
+	flex-direction: column;
+	margin-top: 2%;
+}
+
+.logo{
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 1%;
+}
+
+.button{
+	display: flex;
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 4%;
+	font-size: medium;
+	border-radius: 10px;
+	border: 1px solid rgb(123, 123, 123);
+	padding: 10px;
+}
+
+.button:hover{
+	border-color: rgb(1, 173, 239);
+}

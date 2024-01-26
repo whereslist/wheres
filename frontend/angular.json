@@ -59,12 +59,16 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "buildTarget": "wheres-list-frontend:build",
+            "proxyConfig": "proxy.conf.json"
+          },
           "configurations": {
             "production": {
-              "browserTarget": "wheres-list-frontend:build:production"
+              "buildTarget": "wheres-list-frontend:build:production"
             },
             "development": {
-              "browserTarget": "wheres-list-frontend:build:development"
+              "buildTarget": "wheres-list-frontend:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -72,7 +76,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "wheres-list-frontend:build"
+            "buildTarget": "wheres-list-frontend:build"
           }
         },
         "test": {

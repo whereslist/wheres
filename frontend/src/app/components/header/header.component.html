@@ -1,0 +1,8 @@
+<mat-toolbar color="primary">
+  <span class="title" [ngClass]="{'left': showSearchInput, 'center': !showSearchInput}">WHERES</span>
+
+  <ng-container *ngIf="showSearchInput">
+    <search-input></search-input>
+  </ng-container>
+
+</mat-toolbar>

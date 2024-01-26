@@ -1,0 +1,38 @@
+.search {
+  display: flex;
+}
+
+input[type="text"]{
+	text-align: center;
+	width: 600px;
+  border: 1px solid rgb(123, 123, 123);
+	border-right: none;
+  border-top-left-radius: 10px;
+	border-bottom-left-radius: 10px;
+	padding: 7px;
+	outline: none;
+}
+
+button{
+	background-color: white;
+	border: 1px solid rgb(123, 123, 123);
+	border-left: none;
+	border-top-right-radius: 10px;
+	border-bottom-right-radius: 10px;
+	padding-right: 7px;
+	cursor: pointer;
+	outline: none;
+}
+
+input:hover {
+  border-color: rgb(1, 173, 239);
+}
+
+input:hover ~ button {
+  border-color: rgb(1, 173, 239);
+}
+
+.icon{
+	height: 20px;
+	width: 20px;
+}

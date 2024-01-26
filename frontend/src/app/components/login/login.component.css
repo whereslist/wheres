@@ -1,0 +1,30 @@
+.card{
+	display: flex;
+	justify-content: center;
+	text-align: center;
+	margin-top: 4%;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.card-content {
+  height: 400px;
+  width: 400px;
+}
+
+.text{
+	text-align: start;
+	margin-left: 16%;
+	margin-top: 10px;
+  margin-bottom: 7px;
+}
+
+.input{
+	display: flex;
+	align-items: center;
+  flex-direction: column;
+}
+
+.field {
+  width: 70%;
+}
