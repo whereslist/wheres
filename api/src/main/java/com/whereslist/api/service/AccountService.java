@@ -24,9 +24,9 @@ import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.dto.AccountCreateRequestDTO;
 import com.whereslist.api.dto.LoginRequestDTO;
-import com.whereslist.api.dto.SecurityInfoResponseDTO;
 import com.whereslist.api.dto.PasswordRequestDTO;
 import com.whereslist.api.dto.SecurityInfoRequestDTO;
+import com.whereslist.api.dto.SecurityInfoResponseDTO;
 import com.whereslist.api.dto.mapper.AccountCreateRequestMapper;
 import com.whereslist.api.exception.ElementNotFoundException;
 import com.whereslist.api.exception.RecordNotFoundException;
@@ -35,6 +35,7 @@ import com.whereslist.api.repository.AccountRepository;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 
 @Validated
@@ -52,6 +53,7 @@ public class AccountService implements UserDetailsService {
 			PasswordEncoder passwordEncoder) {
 		this.accountRepository = accountRepository;
 		this.accountCreateRequestMapper = accountCreateRequestMapper;
+
 		this.passwordEncoder = passwordEncoder;
 	}
 
@@ -66,6 +68,23 @@ public class AccountService implements UserDetailsService {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		String username = ((UserDetails) authentication.getPrincipal()).getUsername();
 		return accountRepository.findByUsername(username);
+	}
+
+	public boolean isAuthenticated(HttpServletRequest request) {
+
+		HttpSession httpSession = request.getSession(false);
+
+		if (httpSession == null) {
+			return false;
+		}
+
+		Session session = sessionRepository.findById(httpSession.getId());
+
+		if (session == null) {
+			return false;
+		}
+
+		return true;
 	}
 
 	public String getUsername() {

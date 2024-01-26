@@ -57,6 +57,11 @@ public class AccountController {
 				.orElseThrow(() -> new RecordNotFoundException("User"));
 	}
 
+	@PostMapping("/public/accounts/check-session")
+	public boolean isAuthenticated(HttpServletRequest request) {
+		return accountService.isAuthenticated(request);
+	}
+
 	@PostMapping("/public/accounts")
 	public ResponseEntity<Void> create(@RequestBody AccountCreateRequestDTO accountCreateRequestDTO) {
 		try {
