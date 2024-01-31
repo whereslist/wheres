@@ -1,0 +1,45 @@
+.search-container {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 1%;
+	width: 49%;
+	min-width: 12%;
+	border: 1px solid rgb(123, 123, 123);
+	border-radius: 10px;
+	padding: 0.4%;
+}
+
+.search-container:hover,
+.search-container:focus-within {
+	border-color: rgb(1, 173, 239);
+	box-shadow: 0px 3px 5px 2px lightblue;
+}
+
+#child-border {
+	border: none;
+	border-radius: inherit;
+	outline: none;
+}
+
+.search-input {
+	text-align: center;
+	width: 100%;
+}
+
+.search-button {
+	background-color: white;
+	cursor: pointer;
+}
+
+.search-icon {
+	height: 20px;
+	width: 20px;
+}
+
+@media screen and (max-width: 768px) {
+	.search-container {
+		width: 90%;
+		min-width: unset;
+	}
+}

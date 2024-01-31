@@ -1,2 +1,8 @@
 <header [showSearchInput]="showSearchInput"></header>
+<navbar></navbar>
+@if(mustShowRightSidebar()){
+<left-sidebar></left-sidebar>
+<right-sidebar></right-sidebar>
+}
+
 <router-outlet></router-outlet>

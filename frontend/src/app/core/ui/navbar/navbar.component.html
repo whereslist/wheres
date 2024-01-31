@@ -1,0 +1,13 @@
+<div class="navbar-container">
+	<div class="right-container">
+		@if(mustShowRegisterLink()){
+		<a routerLink="/register">Cadastrar</a>
+		}
+		@if(mustShowLoginLink()){
+		<a routerLink="/login">Entrar</a>
+		}
+		@if(mustShowGoBackLink()){
+		<a (click)="goBack()">Voltar</a>
+		}
+	</div>
+</div>

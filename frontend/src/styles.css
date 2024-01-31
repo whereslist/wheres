@@ -1,6 +1,22 @@
 /* You can add global styles to this file, and also import other style files */
-html, body { height: 100%; }
-body { margin: 0; font-family: Bell-Centennial-Std-Address, Bell-Centennial-Std-Sub-Caption, Bell-Centennial-Std-Name-Number; }
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Bell-Centennial-Std-Address, Bell-Centennial-Std-Sub-Caption, Bell-Centennial-Std-Name-Number;
+}
+
+a {
+  color: #333;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
 
 @font-face {
   font-family: 'Bell-Centennial-Std-Address';

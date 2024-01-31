@@ -1,15 +1,35 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './components/header/header.component';
+import { Router, RouterOutlet } from '@angular/router';
+import { HeaderComponent } from './core/ui/header/header.component';
+import { NavbarComponent } from './core/ui/navbar/navbar.component';
+import { RightSidebarComponent } from './core/ui/right-sidebar/right-sidebar.component';
+import { CategoryComponent } from './core/ui/category/category.component';
+import { LeftSidebarComponent } from './core/ui/left-sidebar/left-sidebar.component';
 
 @Component({
-    selector: 'app-root',
-    templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css'],
-    standalone: true,
-    imports: [HeaderComponent, RouterOutlet]
+  selector: 'app-root',
+  standalone: true,
+  imports: [
+    HeaderComponent,
+    NavbarComponent,
+    RightSidebarComponent,
+    LeftSidebarComponent,
+    CategoryComponent,
+    RouterOutlet
+  ],
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
   showSearchInput: boolean = true;
   title = 'wheres-list-frontend';
+
+  constructor(private router: Router){
+  }
+
+  mustShowRightSidebar(): boolean {
+    const currentRoute = this.router.url;
+    const prohibitedRoutes = ['/login', '/register', '/categories'];
+    return !prohibitedRoutes.some(route => currentRoute.startsWith(route));
+  }
 }

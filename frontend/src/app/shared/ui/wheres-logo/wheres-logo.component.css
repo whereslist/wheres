@@ -1,0 +1,25 @@
+.logo-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.logo-text {
+	color: rgb(249, 156, 87);
+	font-family: Bell-Centennial-Std-Name-Number;
+	font-weight: bold;
+	max-width: 100%;
+}
+
+.letter {
+	position: relative;
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.letter:nth-child(1) { top: 0; }
+.letter:nth-child(2) { top: 4px; }
+.letter:nth-child(3) { top: 0px; }
+.letter:nth-child(4) { top: 0px; }
+.letter:nth-child(5) { top: 4px; }
+.letter:nth-child(6) { top: 0px; }

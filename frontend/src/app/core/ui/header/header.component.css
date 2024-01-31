@@ -1,0 +1,14 @@
+.title {
+	color: black;
+	font-family: Bell-Centennial-Std-Name-Number;
+	font-size: large;
+}
+
+.center {
+	margin: 0 auto;
+}
+
+.left {
+	margin-left: 1%;
+	margin-right: 3%;
+}

@@ -6,13 +6,15 @@ import { AppComponent } from './app/app.component';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { AppRoutingModule } from './app/app-routing.module';
 import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
-import { credentialsInterceptor } from './app/interceptors/credentials.interceptor';
+
 import { provideHttpClient, withFetch, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
+import { credentialInterceptor } from './app/core/data-access/credential.interceptor';
+
 
 bootstrapApplication(AppComponent, {
     providers: [
         importProvidersFrom(BrowserModule, AppRoutingModule),
-        provideHttpClient(withFetch(), withInterceptors([credentialsInterceptor])),
+        provideHttpClient(withFetch(), withInterceptors([credentialInterceptor])),
         provideAnimations(),
         provideHttpClient(withInterceptorsFromDi())
     ]
