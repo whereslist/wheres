@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './core/ui/header/header.component';
 import { NavbarComponent } from './core/ui/navbar/navbar.component';
 import { RightSidebarComponent } from './core/ui/right-sidebar/right-sidebar.component';
-import { CategoryComponent } from './core/ui/category/category.component';
+import { CategoryComponent } from './core/feature/category/category.component';
 import { LeftSidebarComponent } from './core/ui/left-sidebar/left-sidebar.component';
 
 @Component({
@@ -24,7 +24,7 @@ export class AppComponent {
   showSearchInput: boolean = true;
   title = 'wheres-list-frontend';
 
-  constructor(private router: Router){
+  constructor(private router: Router) {
   }
 
   mustShowRightSidebar(): boolean {

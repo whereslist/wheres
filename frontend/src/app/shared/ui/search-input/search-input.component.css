@@ -1,19 +1,19 @@
 .search-container {
 	display: inline-flex;
-	align-items: center;
 	justify-content: center;
+	align-items: center;
 	margin-top: 1%;
 	width: 49%;
 	min-width: 12%;
-	border: 1px solid rgb(123, 123, 123);
-	border-radius: 10px;
+	border: 1px solid rgb(177, 177, 177);
+	border-radius: 14px;
 	padding: 0.4%;
 }
 
 .search-container:hover,
 .search-container:focus-within {
 	border-color: rgb(1, 173, 239);
-	box-shadow: 0px 3px 5px 2px lightblue;
+	box-shadow: 0px 0px 5px 2px lightblue;
 }
 
 #child-border {

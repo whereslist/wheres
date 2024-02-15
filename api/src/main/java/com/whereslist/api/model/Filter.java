@@ -8,6 +8,8 @@ import com.whereslist.api.exception.CollectionEmptyException;
 import com.whereslist.api.exception.ElementAlreadyPresentException;
 import com.whereslist.api.exception.ElementNotFoundException;
 import com.whereslist.api.exception.MaxElementsExceededException;
+import com.whereslist.api.model.enumerator.Characteristic;
+import com.whereslist.api.model.enumerator.OperationalStatus;
 
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;

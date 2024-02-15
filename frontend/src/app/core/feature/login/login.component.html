@@ -1,33 +1,36 @@
-<div class="card-container">
+<div class="center-container">
 	<!--card-->
-	<mat-card class="card-content">
+	<mat-card class="card">
 		<!--logo-->
 		<wheres-logo [fontSize]="'x-large'"></wheres-logo>
 		Entrar
 		<!--form-->
 		<form [formGroup]="formLogin" (ngSubmit)="onLogin()">
 			<!--username-->
-			<div class="text">Nome de usuário:</div>
-			<div class="input">
-				<mat-form-field class="field">
-					<mat-label>Exemplo: wheres123</mat-label>
-					<input matInput [type]="'text'" formControlName="username">
-				</mat-form-field>
+			<div class="label">
+				Nome de usuário:
 			</div>
+			<mat-form-field class="input-field">
+				<mat-label>Exemplo: wheres123</mat-label>
+				<input matInput [type]="'text'" formControlName="username">
+			</mat-form-field>
 			<!--password-->
-			<div class="text">Senha:</div>
-			<div class="input">
-				<mat-form-field class="field">
-					<mat-label>Digite sua senha</mat-label>
-					<input matInput [type]="hide ? 'password' : 'text'" formControlName="password">
-					<!--hide/show icon-->
-					<button mat-icon-button matSuffix (click)="hide = !hide">
-						<mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
-					</button>
-				</mat-form-field>
-				<!--submit button-->
+			<div class="label">
+				Senha:
+			</div>
+			<mat-form-field class="input-field">
+				<mat-label>Digite sua senha</mat-label>
+				<input matInput [type]="hide ? 'password' : 'text'" formControlName="password">
+				<!--hide/show icon-->
+				<button mat-icon-button matSuffix (click)="hide = !hide">
+					<mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+				</button>
+			</mat-form-field>
+			<!--submit button-->
+			<div class="button">
 				<button [type]="'submit'" mat-raised-button color="warn">Entrar</button>
 			</div>
 		</form>
+		<a class="link" routerLink="/find-account">Esqueceu suas informações?</a>
 	</mat-card>
 </div>

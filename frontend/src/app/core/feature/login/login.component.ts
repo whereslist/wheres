@@ -1,31 +1,28 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { WheresLogoComponent } from '../../../shared/ui/wheres-logo/wheres-logo.component';
 import { MatButtonModule } from '@angular/material/button';
+import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
-import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-
-import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../data-access/auth.service';
-
+import { Login } from '../../data-access/login';
 
 @Component({
   selector: 'login',
   standalone: true,
   imports: [
-    CommonModule,
     MatButtonModule,
     MatIconModule,
     MatInputModule,
     MatCardModule,
-    FormsModule,
     ReactiveFormsModule,
     MatFormFieldModule,
-    WheresLogoComponent
+    WheresLogoComponent,
+    RouterLink
   ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
@@ -42,14 +39,12 @@ export class LoginComponent {
   }
 
   onLogin(): void {
-    const loginData = this.formLogin.value;
-    this.authService.login(loginData).subscribe(
+    this.authService.login(this.formLogin.value as Login).subscribe(
       {
         next: () => {
-          this.router.navigate(['/']);
-          console.log("Deu certo");
+          window.location.href = '/';
         },
-        error: (error) => { console.log(error); }
+        error: (error) => { console.log(error) }
       });
   }
 }

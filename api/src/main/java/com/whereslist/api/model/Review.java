@@ -12,6 +12,7 @@ import com.whereslist.api.exception.ArgumentNullException;
 import com.whereslist.api.exception.CollectionEmptyException;
 import com.whereslist.api.exception.CollectionNullException;
 import com.whereslist.api.exception.ElementNotFoundException;
+import com.whereslist.api.model.enumerator.PriceRange;
 
 import jakarta.annotation.Nullable;
 import jakarta.persistence.CascadeType;

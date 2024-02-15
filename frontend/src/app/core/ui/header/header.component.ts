@@ -31,6 +31,6 @@ export class HeaderComponent implements OnInit {
   }
 
   private updateShowSearchInput(): void {
-    this.showSearchInput = this.router.url !== '/login' && this.router.url !=='/';
+    this.showSearchInput = this.router.url !== '/login' && this.router.url !== '/register' && this.router.url !=='/';
   }
 }

@@ -28,32 +28,49 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import com.whereslist.api.service.UserDetailService;
+
 @Configuration
 @EnableMethodSecurity()
 @EnableWebSecurity
-public class SecurityConfig {
+public class SecurityConfig<S extends Session> {
+	private FindByIndexNameSessionRepository<S> sessionRepository;
+	private final UserDetailService userDetailService;
+
+	public SecurityConfig(FindByIndexNameSessionRepository<S> sessionRepository, UserDetailService userDetailService) {
+		this.sessionRepository = sessionRepository;
+		this.userDetailService = userDetailService;
+	}
 
 	@Bean
-	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity,
-			FindByIndexNameSessionRepository<? extends Session> sessionRepository) throws Exception {
+	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
+
 		HeaderWriterLogoutHandler clearSiteData = new HeaderWriterLogoutHandler(
 				new ClearSiteDataHeaderWriter(Directive.ALL));
-
+		
 		httpSecurity.cors(Customizer.withDefaults()).csrf(csrf -> csrf.disable())
-				.authorizeHttpRequests(authorize -> authorize.requestMatchers("/api/public/**").permitAll()
-						.requestMatchers("/api/public/accounts/login?logout").permitAll()
-						.requestMatchers("/api/auth/accounts/logout").permitAll().requestMatchers("/api/auth/**")
-						.hasAnyRole("ADMIN", "USER").requestMatchers("/api/private/**").hasRole("ADMIN").anyRequest()
-						.authenticated())
-				.sessionManagement(session -> session.sessionFixation().migrateSession()
-						.sessionCreationPolicy(SessionCreationPolicy.ALWAYS).maximumSessions(2)
-						.maxSessionsPreventsLogin(true)
-						.sessionRegistry(sessionRegistry(sessionRepository)))
-				.logout(logout -> logout.addLogoutHandler(clearSiteData).deleteCookies("SESSION")
+				.authorizeHttpRequests(authorize -> authorize
+						.requestMatchers("/api/public/**").permitAll()
+						.requestMatchers("/api/auth/**").hasAnyRole("ADMIN", "USER")
+						.requestMatchers("/api/private/**").hasRole("ADMIN")
+						.anyRequest().authenticated())
+				.userDetailsService(userDetailService)
+				.sessionManagement(session -> session
+						.sessionFixation()
+						.migrateSession()
+						.invalidSessionUrl("/api/public/authentication/login?invalid")
+						.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
+						.maximumSessions(2)
+						.maxSessionsPreventsLogin(false)
+						.expiredUrl("/api/public/authentication/login?expired")
+						.sessionRegistry(sessionRegistry()))
+				.logout(logout -> logout
+						.addLogoutHandler(clearSiteData)
+						.deleteCookies("SESSION")
 						.invalidateHttpSession(true)
-						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.OK))
-						.logoutUrl("/api/auth/accounts/logout")
-						.logoutSuccessUrl("/api/public/accounts/login?logout"))
+						.logoutUrl("/api/auth/authentication/logout")
+						.logoutSuccessUrl("/api/public/authentication/login?logout")
+						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.OK)))
 				.httpBasic(Customizer.withDefaults());
 
 		return httpSecurity.build();
@@ -63,9 +80,11 @@ public class SecurityConfig {
 	CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration configuration = new CorsConfiguration();
 		configuration.setAllowedOrigins(Arrays.asList("http://localhost:4200"));
-		configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD", "TRACE", "CONNECT"));
-		configuration.setAllowedHeaders(List.of("Accept", "Cookie", "Set-Cookie", "Origin", "Content-Type", "Depth", "User-Agent", "If-Modified-Since",
-	            "Cache-Control", "Authorization", "X-Req", "X-File-Size", "X-Requested-With", "X-File-Name"));
+		configuration.setAllowedMethods(
+				Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD", "TRACE", "CONNECT"));
+		configuration.setAllowedHeaders(List.of("Accept", "Cookie", "Set-Cookie", "Origin", "Content-Type", "Depth",
+				"User-Agent", "If-Modified-Since", "Cache-Control", "Authorization", "X-Req", "X-File-Size",
+				"X-Requested-With", "X-File-Name"));
 		configuration.setExposedHeaders(List.of("Cookie", "Set-Cookie", "Authorization"));
 		configuration.setAllowCredentials(true);
 		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
@@ -74,9 +93,8 @@ public class SecurityConfig {
 	}
 
 	@Bean
-	public SpringSessionBackedSessionRegistry<? extends Session> sessionRegistry(
-			FindByIndexNameSessionRepository<?> sessionRepository) {
-		return new SpringSessionBackedSessionRegistry<>(sessionRepository);
+	public SpringSessionBackedSessionRegistry<S> sessionRegistry() {
+		return new SpringSessionBackedSessionRegistry<>(this.sessionRepository);
 	}
 
 	@Bean

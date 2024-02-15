@@ -1,5 +1,7 @@
 package com.whereslist.api.model;
 
+import com.whereslist.api.model.enumerator.PriceRange;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

@@ -10,12 +10,10 @@ import com.whereslist.api.model.City;
 import com.whereslist.api.model.Country;
 import com.whereslist.api.model.Division;
 import com.whereslist.api.model.Section;
-import com.whereslist.api.model.SecurityQuestion;
 import com.whereslist.api.model.State;
 import com.whereslist.api.model.Text;
 import com.whereslist.api.repository.CategoryRepository;
 import com.whereslist.api.repository.CityRepository;
-import com.whereslist.api.repository.SecurityQuestionRepository;
 
 @SpringBootApplication
 public class WheresListApiApplication {
@@ -103,22 +101,6 @@ public class WheresListApiApplication {
 
 			categoryRepository.save(ca);
 
-		};
-	}
-
-	@Bean
-	CommandLineRunner initSecurityQuestions(SecurityQuestionRepository securityQuestionRepository) {
-		return args -> {
-			securityQuestionRepository.deleteAll();
-
-			SecurityQuestion securityQuestionOne = new SecurityQuestion();
-			securityQuestionOne.setQuestion("What is your favorite color?");
-
-			SecurityQuestion securityQuestionTwo = new SecurityQuestion();
-			securityQuestionTwo.setQuestion("What is the name of your first pet?");
-
-			securityQuestionRepository.save(securityQuestionOne);
-			securityQuestionRepository.save(securityQuestionTwo);
 		};
 	}
 

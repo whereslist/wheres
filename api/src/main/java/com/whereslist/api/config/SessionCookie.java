@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 @Component
 public class SessionCookie {
 
-	public String extractSessionToken(HttpServletRequest request) {
+	public String extractSessionCookie(HttpServletRequest request) {
 		Cookie[] cookies = request.getCookies();
 
 		if (cookies != null) {

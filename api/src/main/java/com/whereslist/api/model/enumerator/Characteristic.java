@@ -1,4 +1,5 @@
-package com.whereslist.api.model;
+
+package com.whereslist.api.model.enumerator;
 
 import java.util.ResourceBundle;
 
@@ -29,14 +30,18 @@ public enum Characteristic {
 	GEOGRAPHIC_AMPLITUDE_INTERNATIONAL("geographic_amplitude.international"), 
 	STUDY_WORK_SPACE("study_work_space");
 
-	private final String key;
+	private final String value;
 	private static ResourceBundle bundle = ResourceBundle.getBundle("characteristcs");
 
-	private Characteristic(String key) {
-		this.key = key;
+	private Characteristic(String value) {
+		this.value = value;
 	}
 
+	public String getValue() {
+		return value;
+	}
+	
 	public String getDescription() {
-		return bundle.getString(key);
+		return bundle.getString(value);
 	}
 }

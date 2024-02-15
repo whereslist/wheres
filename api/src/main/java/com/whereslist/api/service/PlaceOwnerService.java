@@ -10,7 +10,7 @@ import com.whereslist.api.dto.mapper.PlaceOwnerRequestMapper;
 import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Account;
 import com.whereslist.api.model.PlaceOwner;
-import com.whereslist.api.model.Role;
+import com.whereslist.api.model.enumerator.Role;
 import com.whereslist.api.repository.PlaceOwnerRepository;
 
 import jakarta.transaction.Transactional;
@@ -33,7 +33,7 @@ public class PlaceOwnerService {
 	}
 
 	public Optional<PlaceOwner> findById(Long ownerId) {
-		Account authenticatedAccount = accountService.getAuthenticatedAccount()
+		Account authenticatedAccount = accountService.getAccount()
 				.orElseThrow(() -> new RecordNotFoundException(ACCOUNT));
 
 		return placeOwnerRepository.findById(ownerId)
@@ -44,7 +44,7 @@ public class PlaceOwnerService {
 	public PlaceOwner create(PlaceOwnerRequestDTO placeOwnerRequestDTO) {
 		PlaceOwner placeOwner = placeOwnerRequestMapper.toPlaceOwner(placeOwnerRequestDTO);
 
-		Account authenticatedAccount = accountService.getAuthenticatedAccount()
+		Account authenticatedAccount = accountService.getAccount()
 				.orElseThrow(() -> new RecordNotFoundException(ACCOUNT));
 
 		Long placeId = placeOwner.getPlaceId();
@@ -63,7 +63,7 @@ public class PlaceOwnerService {
 
 	@Transactional
 	public Optional<PlaceOwner> update(Long ownerId, PlaceOwnerRequestDTO placeOwnerRequestDTO) {
-		Account authenticatedAccount = accountService.getAuthenticatedAccount()
+		Account authenticatedAccount = accountService.getAccount()
 				.orElseThrow(() -> new RecordNotFoundException(ACCOUNT));
 
 		return placeOwnerRepository.findById(ownerId)
@@ -78,7 +78,7 @@ public class PlaceOwnerService {
 
 	@Transactional
 	public boolean delete(Long ownerId) {
-		Account authenticatedAccount = accountService.getAuthenticatedAccount()
+		Account authenticatedAccount = accountService.getAccount()
 				.orElseThrow(() -> new RecordNotFoundException(ACCOUNT));
 
 		if (authenticatedAccount.getId().equals(ownerId)) {

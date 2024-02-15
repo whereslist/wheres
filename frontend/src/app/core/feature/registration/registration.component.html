@@ -1,1 +1,126 @@
-<p>registration works!</p>
+<div class="center-container">
+	<div class="card">
+		<mat-card>
+			<mat-card-content>
+				<mat-card-header>
+					<div class="text">
+						<mat-card-title>
+							<!--logo-->
+							<wheres-logo [fontSize]="'x-large'"></wheres-logo>
+						</mat-card-title>
+						<mat-card-subtitle>
+							Cadastrar
+						</mat-card-subtitle>
+					</div>
+				</mat-card-header>
+
+				<form [formGroup]="formRegistration">
+					<div class="grid-content">
+
+						<!--name-->
+						<div class="input-group">
+							<mat-label>Nome de usuário:</mat-label>
+							<mat-form-field class="input">
+								<mat-label>Exemplo: wheres123</mat-label>
+								<input matInput [type]="'text'" formControlName="username">
+							</mat-form-field>
+						</div>
+
+						<!--password-->
+						<div class="input-group">
+							<mat-label>Senha:</mat-label>
+							<mat-form-field class="input">
+								<mat-label>Digite uma senha</mat-label>
+								<input matInput [type]="'text'" formControlName="password">
+							</mat-form-field>
+						</div>
+
+						<!--name-->
+						<div class="input-group">
+							<mat-label>Nome:</mat-label>
+							<mat-form-field class="input">
+								<mat-label>Digite seu nome</mat-label>
+								<input matInput [type]="'text'" formControlName="name">
+							</mat-form-field>
+						</div>
+
+						<!--surname-->
+						<div class="input-group">
+							<mat-label>Sobrenome:</mat-label>
+							<mat-form-field class="input">
+								<mat-label>Digite seu sobrenome</mat-label>
+								<input matInput [type]="'text'" formControlName="surname">
+							</mat-form-field>
+						</div>
+
+						<!--option gender-->
+						<div class="input-group">
+							<mat-label class="label">Gênero:</mat-label>
+							<mat-radio-group formControlName="gender" aria-label="Select an option">
+								<mat-radio-button value="F">Feminino</mat-radio-button>
+								<mat-radio-button value="M">Masculino</mat-radio-button>
+							</mat-radio-group>
+						</div>
+
+						<!--date of birth-->
+						<div class="input-group">
+							<mat-label>Data de nascimento:</mat-label>
+							<mat-form-field class="input">
+								<mat-label>Digite a data</mat-label>
+								<input matInput [type]="'date'" formControlName="dateOfBirth">
+							</mat-form-field>
+						</div>
+
+						<!--select nationality-->
+						<div class="input-group">
+							<mat-label>Nacionalidade:</mat-label>
+							<mat-form-field>
+								<mat-label>Selecione sua nacionalidade</mat-label>
+								<select matNativeControl required formControlName="nationality">
+									<option value="" disabled selected>Selecione</option>
+									@for (nationality of nationalities; track nationality) {
+									<option [value]="nationality.value">{{nationality.viewValue}}</option>
+									}
+								</select>
+							</mat-form-field>
+						</div>
+
+						<!--Country ID number-->
+						<div class="input-group">
+							<mat-label>Número de identificação no País:</mat-label>
+							<mat-form-field>
+								<mat-label>Digite o seu número</mat-label>
+								<input matInput formControlName="countryIDNumber" #input>
+								<mat-hint>Para dar segurança a você</mat-hint>
+							</mat-form-field>
+						</div>
+
+						<!--PIN code-->
+						<div class="input-group">
+							<mat-label>Código de 4 dígitos:</mat-label>
+							<mat-form-field hintLabel="4 dígitos">
+								<mat-label>Digite seu código</mat-label>
+								<input matInput #input formControlName="pinCode" minlength="4" maxlength="4"
+									placeholder="Memorize os 4 dígitos">
+								<mat-hint align="end">{{input.value.length}}/4</mat-hint>
+							</mat-form-field>
+						</div>
+
+						<!--terms-->
+						<div class="input-group">
+							<mat-checkbox formControlName="agrees">Concordo com os termos de uso</mat-checkbox>
+						</div>
+					</div>
+				</form>
+				<mat-card-footer>
+					<mat-card-actions>
+						<!--submit button-->
+						<div class="button">
+							<button type="submit" mat-raised-button color="warn" (click)="onSubmit()">Cadastrar</button>
+						</div>
+					</mat-card-actions>
+				</mat-card-footer>
+			</mat-card-content>
+		</mat-card>
+	</div>
+</div>

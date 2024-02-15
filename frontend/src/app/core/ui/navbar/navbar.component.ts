@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-
+import { AuthService } from '../../data-access/auth.service';
 
 @Component({
   selector: 'navbar',
@@ -10,8 +10,12 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
   styleUrl: './navbar.component.css'
 })
 export class NavbarComponent {
+  isLoggedIn: boolean = false;
 
-  constructor(private router: Router, private activatedRoute: ActivatedRoute) {
+  constructor(private router: Router, private activatedRoute: ActivatedRoute, private authService: AuthService) {
+    this.authService.isAuth().subscribe(isAuth => {
+      this.isLoggedIn = isAuth;
+    });
   }
 
   private getCurrentRoute(): string {

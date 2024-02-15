@@ -1,31 +1,34 @@
-.card-container {
+.center-container {
 	display: flex;
 	justify-content: center;
 	text-align: center;
-	margin: 0 auto;
-	--background-color: red;
 }
 
-.card-content {
-	width: 400px;
-	height: 400px;
+.card {
+	padding: 0.7%;
+	min-width: 400px;
+	min-height: 400px;
 	--background-color: blue;
 }
 
-.text {
+.label {
 	text-align: start;
 	margin-left: 16%;
-	margin-top: 2%;
-	margin-bottom: 1%;
+	margin-top: 3%;
+	margin-bottom: 2%;
 	--background-color: green;
 }
 
-.input {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
+.input-field {
+	width: 70%;
 }
 
-.field {
-	width: 70%;
+.button {
+	margin: 0 auto;
+}
+
+.link {
+	margin-top: 2%;
+	font-size: 90%;
+	color: rgb(1, 173, 239);
 }

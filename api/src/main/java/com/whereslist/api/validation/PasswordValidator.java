@@ -1,5 +1,7 @@
 package com.whereslist.api.validation;
 
+import com.whereslist.api.validation.annotation.ValidPassword;
+
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 

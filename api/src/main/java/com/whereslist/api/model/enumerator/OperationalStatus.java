@@ -1,4 +1,4 @@
-package com.whereslist.api.model;
+package com.whereslist.api.model.enumerator;
 
 import java.util.ResourceBundle;
 
@@ -30,14 +30,19 @@ public enum OperationalStatus {
 	 */
 	TEMPORARILY_CLOSED("temporarily_closed");
 
-	private final String key;
+	private final String value;
 	private static ResourceBundle bundle = ResourceBundle.getBundle("operational_status");
 
-	private OperationalStatus(String key) {
-		this.key = key;
+	private OperationalStatus(String value) {
+		this.value = value;
+	}
+
+	public String getValue() {
+		return value;
 	}
 
 	public String getDescription() {
-		return bundle.getString(key);
+		return bundle.getString(value);
 	}
+
 }

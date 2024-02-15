@@ -1,4 +1,4 @@
-package com.whereslist.api.model;
+package com.whereslist.api.model.enumerator;
 
 import java.util.ResourceBundle;
 
@@ -35,15 +35,19 @@ public enum PriceRange {
 	 * Represents the "high standard" price range.
 	 */
 	HIGH_STANDARD("high_standard");
-	
-	private final String key;
+
+	private final String value;
 	private static ResourceBundle bundle = ResourceBundle.getBundle("price_range");
 
-	private PriceRange(String key) {
-		this.key = key;
+	private PriceRange(String value) {
+		this.value = value;
+	}
+
+	public String getValue() {
+		return value;
 	}
 
 	public String getDescription() {
-		return bundle.getString(key);
+		return bundle.getString(value);
 	}
 }

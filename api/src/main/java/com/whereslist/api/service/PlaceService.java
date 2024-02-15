@@ -14,7 +14,7 @@ import com.whereslist.api.model.Account;
 import com.whereslist.api.model.Category;
 import com.whereslist.api.model.City;
 import com.whereslist.api.model.Place;
-import com.whereslist.api.model.Role;
+import com.whereslist.api.model.enumerator.Role;
 import com.whereslist.api.repository.CityRepository;
 import com.whereslist.api.repository.PlaceRepository;
 
@@ -50,7 +50,7 @@ public class PlaceService {
 
 	public Place create(Place place) {
 
-		Account authenticatedAccount = accountService.getAuthenticatedAccount()
+		Account authenticatedAccount = accountService.getAccount()
 				.orElseThrow(() -> new RecordNotFoundException("Account"));
 
 		place.setAccountId(authenticatedAccount.getId());

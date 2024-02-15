@@ -20,5 +20,5 @@ public class ValidationErrorResponse {
 	public void setDetails(List<ValidationDetail> details) {
 		this.details = details;
 	}
-	
+
 }

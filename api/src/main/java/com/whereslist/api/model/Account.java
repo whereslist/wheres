@@ -1,30 +1,28 @@
 package com.whereslist.api.model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.Collection;
-import java.util.List;
 
 import org.hibernate.validator.constraints.Length;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.whereslist.api.validation.ValidPassword;
+import com.whereslist.api.model.enumerator.Gender;
+import com.whereslist.api.model.enumerator.Role;
+import com.whereslist.api.validation.annotation.ValidPassword;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
-import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PastOrPresent;
@@ -39,7 +37,7 @@ import jakarta.validation.constraints.Pattern;
  */
 @Entity
 @Table(name = "accounts", uniqueConstraints = { @UniqueConstraint(columnNames = { "username" }) })
-public final class Account implements UserDetails {
+public final class Account implements Serializable {
 
 	/** The serialVersionUID. */
 	private static final long serialVersionUID = 221625420706334299L;
@@ -77,17 +75,14 @@ public final class Account implements UserDetails {
 	@Length(max = 20)
 	private String surname;
 
-	/** The email address associated with the account. */
-	@Column(nullable = false)
-	@Email(message = "The email should be valid")
-	@Length(min = 7)
-	@NotBlank(message = "The email cannot be blank")
-	private String email;
+	/* The gender of the account holder */
+	@Column(name = "gender", nullable = false)
+	@Enumerated(EnumType.ORDINAL)
+	private Gender gender;
 
-	/** The security information of the account holder. */
-	@Embedded
-	@Valid
-	private SecurityInfo securityInfo = new SecurityInfo();
+	/** The security information of the account. */
+	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, mappedBy = "account", optional = false, orphanRemoval = true)
+	private AccountSecurityDetail accountSecurityDetail;
 
 	/** The creation date of the account. Must be in the past or future. */
 	@Column(columnDefinition = "DATE", length = 10, nullable = false)
@@ -111,6 +106,13 @@ public final class Account implements UserDetails {
 	/** Indicates whether it is account non locked. False by default. */
 	@Column(columnDefinition = "boolean default false", nullable = false)
 	private boolean isAccountNonLocked;
+
+	/**
+	 * Indicates whether it is account with credentials non expired. False by
+	 * default.
+	 */
+	@Column(columnDefinition = "boolean default false", nullable = false)
+	private boolean isCredentialsNonExpired;
 
 	/** Indicates whether it is enabled. False by default. */
 	@Column(columnDefinition = "boolean default false", nullable = false)
@@ -139,7 +141,6 @@ public final class Account implements UserDetails {
 		this.id = id;
 	}
 
-	@Override
 	public String getUsername() {
 		return username;
 	}
@@ -148,7 +149,6 @@ public final class Account implements UserDetails {
 		this.username = username;
 	}
 
-	@Override
 	public String getPassword() {
 		return password;
 	}
@@ -173,20 +173,20 @@ public final class Account implements UserDetails {
 		this.surname = surname;
 	}
 
-	public String getEmail() {
-		return email;
+	public Gender getGender() {
+		return gender;
 	}
 
-	public void setEmail(String email) {
-		this.email = email;
+	public void setGender(Gender gender) {
+		this.gender = gender;
 	}
 
-	public SecurityInfo getSecurityInfo() {
-		return securityInfo;
+	public AccountSecurityDetail getSecurityDetail() {
+		return accountSecurityDetail;
 	}
 
-	public void setSecurityInformation(SecurityInfo securityInfo) {
-		this.securityInfo = securityInfo;
+	public void setSecurityDetail(AccountSecurityDetail accountSecurityDetail) {
+		this.accountSecurityDetail = accountSecurityDetail;
 	}
 
 	public LocalDate getCreatedAt() {
@@ -216,16 +216,6 @@ public final class Account implements UserDetails {
 		this.role = role;
 	}
 
-	@Override
-	public Collection<? extends GrantedAuthority> getAuthorities() {
-		if (this.role == Role.ROLE_ADMIN) {
-			return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"), new SimpleGrantedAuthority("ROLE_USER"));
-		} else {
-			return List.of(new SimpleGrantedAuthority("ROLE_USER"));
-		}
-	}
-
-	@Override
 	public boolean isAccountNonExpired() {
 		return isAccountNonExpired;
 	}
@@ -234,7 +224,6 @@ public final class Account implements UserDetails {
 		this.isAccountNonExpired = isAccountNonExpired;
 	}
 
-	@Override
 	public boolean isAccountNonLocked() {
 		return isAccountNonLocked;
 	}
@@ -243,12 +232,14 @@ public final class Account implements UserDetails {
 		this.isAccountNonLocked = isAccountNonLocked;
 	}
 
-	@Override
 	public boolean isCredentialsNonExpired() {
-		return true;
+		return isCredentialsNonExpired;
 	}
 
-	@Override
+	public void setCredentialsNonExpired(boolean isCredentialsNonExpired) {
+		this.isCredentialsNonExpired = isCredentialsNonExpired;
+	}
+
 	public boolean isEnabled() {
 		return isEnabled;
 	}
