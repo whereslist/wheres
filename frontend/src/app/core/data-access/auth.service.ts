@@ -25,4 +25,8 @@ export class AuthService {
     return this.httpClient.post<Login>(`${this.url}/public/authentication/login`, record);
   }
 
+  logout(): Observable<any> {
+    return this.httpClient.post(`${this.url}/auth/authentication/logout`, {});
+  }
+
 }

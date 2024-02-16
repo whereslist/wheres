@@ -8,6 +8,12 @@
 				<a routerLink="/login">Entrar</a>
 			}
 		}
+		@else if(isLoggedIn) {
+			<a (click)="logout()">Sair</a>
+			@if(mustShowMyAccountLink()){
+				<a routerLink="/my-account">Minha conta</a>
+			}	
+		}
 		@if(mustShowGoBackLink()){
 		<a (click)="goBack()">Voltar</a>
 		}

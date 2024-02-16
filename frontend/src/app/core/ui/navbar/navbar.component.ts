@@ -27,21 +27,25 @@ export class NavbarComponent {
   }
 
   mustShowGoBackLink(): boolean {
-    const isHomePage = this.getCurrentRoute() === '/';
-
-    return !isHomePage;
+    return this.getCurrentRoute() !== '/';
   }
 
   mustShowLoginLink(): boolean {
-    const isLoginPage = this.getCurrentRoute() === '/login';
-
-    return !isLoginPage;
+    return this.getCurrentRoute() !== '/login';
   }
 
   mustShowRegisterLink(): boolean {
-    const isRegisterPage = this.getCurrentRoute() === '/register';
+    return this.getCurrentRoute() !== '/register';;
+  }
 
-    return !isRegisterPage;
+  mustShowMyAccountLink(): boolean {
+    return this.getCurrentRoute() !== '/my-account';;
+  }
+
+  logout(): void {
+    this.authService.logout().subscribe(() => {
+      window.location.href = '/login';
+    });
   }
 
 }
