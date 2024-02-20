@@ -12,7 +12,10 @@
 			<a (click)="logout()">Sair</a>
 			@if(mustShowMyAccountLink()){
 				<a routerLink="/my-account">Minha conta</a>
-			}	
+			}
+			@if(mustShowProfileLink()){
+				<a routerLink="/profile">Perfil</a>
+			}
 		}
 		@if(mustShowGoBackLink()){
 		<a (click)="goBack()">Voltar</a>

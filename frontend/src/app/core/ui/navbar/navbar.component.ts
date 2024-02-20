@@ -42,6 +42,10 @@ export class NavbarComponent {
     return this.getCurrentRoute() !== '/my-account';;
   }
 
+  mustShowProfileLink(): boolean {
+    return this.getCurrentRoute() !== '/profile';;
+  }
+
   logout(): void {
     this.authService.logout().subscribe(() => {
       window.location.href = '/login';

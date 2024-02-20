@@ -3,8 +3,9 @@ import { Router, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './core/ui/header/header.component';
 import { NavbarComponent } from './core/ui/navbar/navbar.component';
 import { RightSidebarComponent } from './core/ui/right-sidebar/right-sidebar.component';
-import { CategoryComponent } from './core/feature/category/category.component';
 import { LeftSidebarComponent } from './core/ui/left-sidebar/left-sidebar.component';
+import { CategoryComponent } from './categories/category.component';
+import { FooterComponent } from './core/ui/footer/footer.component';
 
 @Component({
   selector: 'app-root',
@@ -15,6 +16,7 @@ import { LeftSidebarComponent } from './core/ui/left-sidebar/left-sidebar.compon
     RightSidebarComponent,
     LeftSidebarComponent,
     CategoryComponent,
+    FooterComponent,
     RouterOutlet
   ],
   templateUrl: './app.component.html',
@@ -31,5 +33,11 @@ export class AppComponent {
     const currentRoute = this.router.url;
     const prohibitedRoutes = ['/login', '/register', '/categories'];
     return !prohibitedRoutes.some(route => currentRoute.startsWith(route));
+  }
+
+  mustShowFooter(): boolean {
+    const currentRoute = this.router.url;
+    const permittedRoutes = ['/login', '/register'];
+    return currentRoute === '/' || permittedRoutes.some(route => currentRoute.includes(route));
   }
 }

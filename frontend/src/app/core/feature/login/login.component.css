@@ -2,11 +2,11 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	height: 77%;
 }
 
 .card {
 	width: 400px;
-	--background-color: blue;
 }
 
 .text {
@@ -24,7 +24,6 @@
 	min-width: 60%;
 	max-width: 70%;
 	margin: 0 auto;
-	--background-color: rebeccapurple;
 }
 
 .input {

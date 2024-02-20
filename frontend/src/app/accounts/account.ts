@@ -1,4 +1,5 @@
 export interface Account{
+	id: number,
 	agrees: boolean;
 	username: string;
 	password: string;

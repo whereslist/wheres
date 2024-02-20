@@ -1,7 +1,7 @@
 .central-container {
 	display: block;
 	text-align: center;
-	--background-color: forestgreen;
+	height: 77%;
 }
 
 .button{

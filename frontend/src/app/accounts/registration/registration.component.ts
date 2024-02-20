@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { FormControl, FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -9,9 +9,9 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { Router, RouterLink } from '@angular/router';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
-import { Account } from '../../data-access/account';
+import { Account } from '../account';
 
-import { AccountService } from '../../data-access/account.service';
+import { AccountService } from '../account.service';
 
 interface Nationality {
   value: string;
@@ -31,7 +31,7 @@ interface Nationality {
     MatRadioModule,
     MatCheckboxModule,
     WheresLogoComponent,
-    RouterLink,
+    RouterLink
   ],
   templateUrl: './registration.component.html',
   styleUrl: './registration.component.css'
@@ -43,6 +43,7 @@ export class RegistrationComponent {
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
     this.formRegistration = this.formBuilder.group({
+      id: [''],
       agrees: [false, [Validators.requiredTrue]],
       username: ['', [Validators.required]],
       password: ['', [Validators.required]],
@@ -62,14 +63,14 @@ export class RegistrationComponent {
     { value: 'US', viewValue: 'Estados Unidos' }
   ];
 
-  onSubmit(): void{
+  onSubmit(): void {
     this.accountService.create(this.formRegistration.value as Account).subscribe(
       {
         next: () => {
           this.router.navigate(['/login']);
         },
         error: (error) => {
-          console.log(error) 
+          console.log(error)
         }
       }
     );

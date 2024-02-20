@@ -6,14 +6,12 @@
 
 .card {
 	min-width: 700px;
-	--background-color: green;
 }
 
 .grid-content {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 	gap: 0px;
-	--background-color: darkblue;
 	justify-items: center;
 }
 
@@ -31,7 +29,6 @@
 .input-group {
 	min-width: 60%;
 	max-width: 70%;
-	--background-color: rebeccapurple;
 }
 
 mat-hint{
@@ -40,7 +37,6 @@ mat-hint{
 
 .input {
 	width: 100%;
-	--background-color: blueviolet;
 }
 
 .button {

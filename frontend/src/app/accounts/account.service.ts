@@ -1,5 +1,4 @@
 import { HttpClient } from "@angular/common/http";
-import { Router } from "@angular/router";
 import { Account } from "./account";
 import { Observable } from "rxjs";
 import { environment } from "src/environments/environment";
@@ -9,9 +8,13 @@ import { Injectable } from "@angular/core";
 export class AccountService {
   private url = environment.BASE_URL;
 
-  constructor(private router: Router, private httpClient: HttpClient) { }
+  constructor(private httpClient: HttpClient) { }
+
+  getAccount(): Observable<any> {
+    return this.httpClient.get<any>(`${this.url}/auth/accounts/current`);
+  }
 
   create(record: Account): Observable<Account> {
-    return this.httpClient.post<Account>(`${this.url}/public/accounts`, record)
+    return this.httpClient.post<Account>(`${this.url}/public/accounts`, record);
   }
 }
