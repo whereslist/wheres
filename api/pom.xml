@@ -15,7 +15,7 @@
 	<name>wheres-list-api</name>
 	<description>Finding List</description>
 	<properties>
-		<java.version>18</java.version>
+		<java.version>21</java.version>
 	</properties>
 	<dependencies>
 		<dependency>
