@@ -11,6 +11,7 @@ export const authGuard: CanActivateFn = () => {
   return authService.isAuth().pipe(
     map(isAuth => {
       if (isAuth) {
+        window.location.href = '/';
         return false;
       }
       return true;

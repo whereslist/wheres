@@ -23,7 +23,7 @@ export class NavbarComponent {
   }
 
   goBack(): void {
-    this.router.navigate(['../'], { relativeTo: this.activatedRoute })
+    this.router.navigate(['../'], { relativeTo: this.activatedRoute });
   }
 
   mustShowGoBackLink(): boolean {
@@ -35,15 +35,15 @@ export class NavbarComponent {
   }
 
   mustShowRegisterLink(): boolean {
-    return this.getCurrentRoute() !== '/register';;
+    return this.getCurrentRoute() !== '/register';
   }
 
   mustShowMyAccountLink(): boolean {
-    return this.getCurrentRoute() !== '/my-account';;
+    return this.getCurrentRoute() !== '/my-account';
   }
 
   mustShowProfileLink(): boolean {
-    return this.getCurrentRoute() !== '/profile';;
+    return this.getCurrentRoute() !== '/profile';
   }
 
   logout(): void {

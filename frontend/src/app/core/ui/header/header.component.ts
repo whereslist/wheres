@@ -9,8 +9,8 @@ import { SearchInputComponent } from 'src/app/shared/ui/search-input/search-inpu
   selector: 'header',
   standalone: true,
   imports: [
-    CommonModule, 
-    MatToolbarModule, 
+    CommonModule,
+    MatToolbarModule,
     SearchInputComponent,
     RouterLink
   ],
@@ -18,19 +18,21 @@ import { SearchInputComponent } from 'src/app/shared/ui/search-input/search-inpu
   styleUrl: './header.component.css'
 })
 export class HeaderComponent implements OnInit {
-  @Input() showSearchInput: boolean = true;
 
   constructor(private router: Router) { }
 
   ngOnInit(): void {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
-        this.updateShowSearchInput();
+        this.mustShowSearchInput();
       }
     })
   }
 
-  private updateShowSearchInput(): void {
-    this.showSearchInput = this.router.url !== '/login' && this.router.url !== '/register' && this.router.url !=='/';
+  mustShowSearchInput(): boolean {
+    const currentRoute = this.router.url;
+    const prohibitedRoutes = ['/login', '/register', '/find-account'];
+
+    return currentRoute !== '/' && !prohibitedRoutes.some(route => currentRoute.startsWith(route));
   }
 }

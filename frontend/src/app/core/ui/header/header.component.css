@@ -8,5 +8,5 @@
 	font-family: Bell-Centennial-Std-Name-Number;
 	font-size: large;
 	margin-right: 1%;
-	margin-left: 3%;
+	--margin-left: 3%;
 }

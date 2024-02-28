@@ -13,12 +13,12 @@ export class AuthService {
 
   constructor(private router: Router, private httpClient: HttpClient) { }
 
-  isAuth(): Observable<boolean>{
+  isAuth(): Observable<boolean> {
     return this.httpClient.get<boolean>(`${this.url}/public/authentication/is-auth`);
   }
 
-  checkSession(): Observable<boolean> {
-    return this.httpClient.post<boolean>(`${this.url}/public/authentication/check-session`, null);
+  isValidSession(): Observable<boolean> {
+    return this.httpClient.post<boolean>(`${this.url}/public/authentication/is-valid-session`, null);
   }
 
   login(record: Login): Observable<Login> {

@@ -1,16 +1,22 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './core/feature/login/login.component';
-import { authGuard } from './core/data-access/auth.guard';
-import { RegistrationComponent } from './accounts/registration/registration.component';
+
 import { CategoryComponent } from './categories/category.component';
+import { authGuard } from './core/data-access/auth.guard';
+import { loggedInGuard } from './core/data-access/logged-in.guard';
 import { HomeComponent } from './core/feature/home/home.component';
+import { LoginComponent } from './core/feature/login/login.component';
 import { PageNotFoundComponent } from './core/ui/page-not-found/page-not-found.component';
+import { FindAccountComponent } from './accounts/find-account/find-account.component';
+import { RegistrationComponent } from './core/feature/registration/registration.component';
+import { AccountDetailComponent } from './accounts/account-detail/account-detail.component';
 
 export const APP_ROUTES: Routes = [
 	{ path: 'login', title: 'Login', component: LoginComponent, canActivate: [authGuard], data: { showSearchInput: false } },
 	{ path: 'register', title: 'Registration', component: RegistrationComponent, canActivate: [authGuard] },
 	{ path: 'categories', title: 'Categories', component: CategoryComponent },
-	{ path: 'my-account', loadChildren: () => import('./accounts/accounts.routes').then(r => r.ACCOUNT_ROUTES) },
+	{ path: 'find-account', title: 'Find account', component: FindAccountComponent, canActivate: [authGuard] },
+	{ path: 'account-details', title: 'Account details', component: AccountDetailComponent, canActivate: [authGuard] },
+	{ path: 'my-account', loadChildren: () => import('./accounts/accounts.routes').then(r => r.ACCOUNT_ROUTES), canActivate: [loggedInGuard] },
 	{ path: '', title: 'Wheres', component: HomeComponent },
 	{ path: '**', title: 'Page not found', component: PageNotFoundComponent }
 ];

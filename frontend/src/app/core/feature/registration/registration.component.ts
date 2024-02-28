@@ -9,9 +9,8 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { Router, RouterLink } from '@angular/router';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
-import { Account } from '../account';
-
-import { AccountService } from '../account.service';
+import { AccountService } from 'src/app/accounts/account.service';
+import { Account } from 'src/app/accounts/account';
 
 interface Nationality {
   value: string;
@@ -74,7 +73,18 @@ export class RegistrationComponent {
         }
       }
     );
-
   }
+
+  checkUsernameAvailability() {
+    this.accountService.isUsernameExists(this.formRegistration.value.username)
+      .subscribe(exists => {
+        if (exists) {
+          console.log('Nome de usuário indisponível');
+        } else {
+          console.log('Nome de usuário disponível');
+        }
+      });
+  }
+
 
 }

@@ -23,13 +23,12 @@ import { FooterComponent } from './core/ui/footer/footer.component';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  showSearchInput: boolean = true;
   title = 'wheres-list-frontend';
 
   constructor(private router: Router) {
   }
 
-  mustShowRightSidebar(): boolean {
+  mustShowSidebar(): boolean {
     const currentRoute = this.router.url;
     const prohibitedRoutes = ['/login', '/register', '/categories'];
     return !prohibitedRoutes.some(route => currentRoute.startsWith(route));
