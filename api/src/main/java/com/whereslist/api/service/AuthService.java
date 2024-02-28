@@ -62,7 +62,7 @@ public class AuthService {
 		return roles.contains("ROLE_USER");
 	}
 
-	public boolean checkSession(HttpSession httpSession) {
+	public boolean isValidSession(HttpSession httpSession) {
 
 		if (httpSession == null) {
 			return false;

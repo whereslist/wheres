@@ -10,8 +10,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.dto.AccountCreateRequestDTO;
-import com.whereslist.api.dto.AccountSecurityDetailRequestDTO;
-import com.whereslist.api.dto.AccountSecurityDetailResponseDTO;
 import com.whereslist.api.dto.PasswordRequestDTO;
 import com.whereslist.api.dto.mapper.AccountCreateRequestMapper;
 import com.whereslist.api.exception.ElementNotFoundException;
@@ -44,7 +42,7 @@ public class AccountService {
 		return accountRepository.findByUsername(username);
 	}
 
-	public Optional<Account> getAccount() { /* see */
+	public Optional<Account> getAccount() {
 		String username = authService.getUsername();
 		return accountRepository.findByUsername(username);
 	}
@@ -101,21 +99,6 @@ public class AccountService {
 		});
 
 		return accountRepository.save(account);
-	}
-
-	public boolean questionsValidation(AccountSecurityDetailRequestDTO request,
-			AccountSecurityDetailResponseDTO response) {
-
-		if (!request.dateOfBirth().isEqual(response.dateOfBirth())) {
-			return false;
-		}
-		if (!request.nationality().equals(response.nationality())) {
-			return false;
-		}
-		if (!passwordEncoder.matches(request.pinCode(), response.pinCode())) {
-			return false;
-		}
-		return true;
 	}
 
 	@Transactional

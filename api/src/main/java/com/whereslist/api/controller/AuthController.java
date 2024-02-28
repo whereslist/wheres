@@ -41,9 +41,9 @@ public class AuthController {
 		return ResponseEntity.ok().build();
 	}
 
-	@PostMapping("/public/authentication/check-session")
-	public boolean checkSession(HttpSession httpSession) {
-		return authService.checkSession(httpSession);
+	@PostMapping("/public/authentication/is-valid-session")
+	public boolean isValidSession(HttpSession httpSession) {
+		return authService.isValidSession(httpSession);
 	}
 
 	@GetMapping("/auth/authentication/logout-sessions")
