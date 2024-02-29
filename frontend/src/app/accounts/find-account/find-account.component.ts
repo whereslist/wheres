@@ -6,7 +6,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from 'src/app/core/data-access/auth.service';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
 import { AccountService } from '../account.service';
 
@@ -28,7 +27,6 @@ import { AccountService } from '../account.service';
 })
 export class FindAccountComponent {
   formFindAccount!: FormGroup;
-  hide = true;
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService) {
     this.formFindAccount = this.formBuilder.group({
@@ -41,7 +39,7 @@ export class FindAccountComponent {
     this.accountService.findSecurityDetailsByUsername(username).subscribe(
       {
         next: () => {
-          this.router.navigate(['/account-details']);
+          this.router.navigate(['/questions-validation']);
         },
         error: (error) => { console.log(error) }
       }

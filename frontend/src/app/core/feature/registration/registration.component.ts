@@ -37,11 +37,11 @@ interface Nationality {
 })
 export class RegistrationComponent {
   hide = true;
-  formRegistration!: FormGroup;
+  form!: FormGroup;
   private accountService = inject(AccountService);
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
-    this.formRegistration = this.formBuilder.group({
+    this.form = this.formBuilder.group({
       id: [''],
       agrees: [false, [Validators.requiredTrue]],
       username: ['', [Validators.required]],
@@ -57,13 +57,14 @@ export class RegistrationComponent {
   }
 
   nationalities: Nationality[] = [
-    { value: 'BR', viewValue: 'Brasil' },
     { value: 'AR', viewValue: 'Argentina' },
-    { value: 'US', viewValue: 'Estados Unidos' }
+    { value: 'BR', viewValue: 'Brasil' },
+    { value: 'US', viewValue: 'Estados Unidos' },
+    { value: 'IS', viewValue: 'Israel' }
   ];
 
   onSubmit(): void {
-    this.accountService.create(this.formRegistration.value as Account).subscribe(
+    this.accountService.create(this.form.value as Account).subscribe(
       {
         next: () => {
           this.router.navigate(['/login']);
@@ -76,7 +77,7 @@ export class RegistrationComponent {
   }
 
   checkUsernameAvailability() {
-    this.accountService.isUsernameExists(this.formRegistration.value.username)
+    this.accountService.isUsernameExists(this.form.value.username)
       .subscribe(exists => {
         if (exists) {
           console.log('Nome de usuário indisponível');
@@ -85,6 +86,5 @@ export class RegistrationComponent {
         }
       });
   }
-
 
 }

@@ -17,6 +17,10 @@ export class AuthService {
     return this.httpClient.get<boolean>(`${this.url}/public/authentication/is-auth`);
   }
 
+  isAccountSecurityDetail(): Observable<boolean> {
+    return this.httpClient.get<boolean>(`${this.url}/public/authentication/is-account-security-detail`);
+  }
+
   isValidSession(): Observable<boolean> {
     return this.httpClient.post<boolean>(`${this.url}/public/authentication/is-valid-session`, null);
   }

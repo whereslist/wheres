@@ -31,7 +31,7 @@ export class HeaderComponent implements OnInit {
 
   mustShowSearchInput(): boolean {
     const currentRoute = this.router.url;
-    const prohibitedRoutes = ['/login', '/register', '/find-account'];
+    const prohibitedRoutes = ['/login', '/register', '/find-account', '/questions-validation', '/change-password'];
 
     return currentRoute !== '/' && !prohibitedRoutes.some(route => currentRoute.startsWith(route));
   }
