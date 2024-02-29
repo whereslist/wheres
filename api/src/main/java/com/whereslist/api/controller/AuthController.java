@@ -30,6 +30,11 @@ public class AuthController {
 	public boolean isAuthenticated() {
 		return authService.isAuthenticated();
 	}
+	
+	@GetMapping("/public/authentication/is-account-security-detail")
+	public boolean isAccountSecurityDetail(HttpSession httpSession) {
+		return authService.isAccountSecurityDetail(httpSession);
+	}
 
 	@PostMapping("/public/authentication/login")
 	public ResponseEntity<Void> login(HttpServletRequest request, @RequestBody LoginRequestDTO loginRequestDTO) {

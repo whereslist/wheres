@@ -16,6 +16,7 @@ import org.springframework.session.Session;
 import org.springframework.session.data.redis.RedisIndexedSessionRepository;
 import org.springframework.stereotype.Service;
 
+import com.whereslist.api.dto.AccountSecurityDetailResponseDTO;
 import com.whereslist.api.dto.LoginRequestDTO;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -60,6 +61,20 @@ public class AuthService {
 		List<String> roles = authorities.stream().map(GrantedAuthority::getAuthority).toList();
 
 		return roles.contains("ROLE_USER");
+	}
+
+	public boolean isAccountSecurityDetail(HttpSession httpSession) {
+		
+		if (httpSession == null) {
+			return false;
+		}
+
+		AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = (AccountSecurityDetailResponseDTO) httpSession
+				.getAttribute("accountSecurityDetailResponseDTO");
+		if (accountSecurityDetailResponseDTO == null) {
+			return false;
+		}
+		return true;
 	}
 
 	public boolean isValidSession(HttpSession httpSession) {

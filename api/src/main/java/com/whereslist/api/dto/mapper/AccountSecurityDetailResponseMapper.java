@@ -14,8 +14,9 @@ public final class AccountSecurityDetailResponseMapper {
 			return null;
 		}
 
-		return new AccountSecurityDetailResponseDTO(account.getUsername(), account.getSecurityDetail().getDateOfBirth(),
-				account.getSecurityDetail().getNationality(), account.getSecurityDetail().getPinCode());
+		return new AccountSecurityDetailResponseDTO(account.getUsername(),
+				account.getSecurityDetail().getCountryIDNumber(), account.getSecurityDetail().getDateOfBirth(),
+				account.getSecurityDetail().getPinCode());
 	}
 
 }
