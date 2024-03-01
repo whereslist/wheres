@@ -9,8 +9,8 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { Router, RouterLink } from '@angular/router';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
-import { AccountService } from 'src/app/accounts/account.service';
-import { Account } from 'src/app/accounts/account';
+import { AccountService } from 'src/app/accounts/data-access/account.service';
+import { Account } from 'src/app/accounts/data-access/account';
 
 interface Nationality {
   value: string;

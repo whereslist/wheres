@@ -22,7 +22,7 @@ export class AuthService {
   }
 
   isValidSession(): Observable<boolean> {
-    return this.httpClient.post<boolean>(`${this.url}/public/authentication/is-valid-session`, null);
+    return this.httpClient.get<boolean>(`${this.url}/public/authentication/is-valid-session`);
   }
 
   login(record: Login): Observable<Login> {

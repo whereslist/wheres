@@ -1,16 +1,14 @@
-
 import { Component } from '@angular/core';
-import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from 'src/app/core/data-access/auth.service';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
-import { AccountService } from '../account.service';
-import { AccountSecurityDetail } from '../account-security-detail';
+import { AccountSecurityDetailService } from '../../data-access/account-security-detail.service';
+import { AccountSecurityDetail } from '../../data-access/account-security-detail';
 
 @Component({
   selector: 'questions-validation',
@@ -26,28 +24,28 @@ import { AccountSecurityDetail } from '../account-security-detail';
     RouterLink
   ],
   templateUrl: './questions-validation.component.html',
-  styleUrl: './questions-validation.component.css'
+  styleUrl: '../../../shared/ui/shared-card.css'
 })
 export class QuestionsValidationComponent {
   form!: FormGroup;
 
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService) {
+  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountSecurityDetailService: AccountSecurityDetailService) {
     this.form = this.formBuilder.group({
-      countryIDNumber: [''],
-      dateOfBirth: [''],
-      pinCode: ['']
+      countryIDNumber: ['', Validators.required],
+      dateOfBirth: ['', Validators.required],
+      pinCode: ['', Validators.required]
     });
   }
 
   onClick(): void {
-    this.accountService.questionsValidation(this.form.value as AccountSecurityDetail).subscribe(
+    this.accountSecurityDetailService.questionsValidation(this.form.value as AccountSecurityDetail).subscribe(
       {
         next: () => {
           this.router.navigate(['/change-password']);
-          console.log("Deu certo");
         },
         error: (error) => {
           console.log(error);
+          this.router.navigate(['/find-account']);
         }
       }
     );

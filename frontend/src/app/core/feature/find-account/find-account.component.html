@@ -9,26 +9,25 @@
                             <wheres-logo [fontSize]="'x-large'"></wheres-logo>
                         </mat-card-title>
                         <mat-card-subtitle>
-                            Nova senha
+                            Encontrar usuário
                         </mat-card-subtitle>
                     </div>
                 </mat-card-header>
 
-                <form [formGroup]="form">
-
+                <form [formGroup]="formFindAccount">
                     <!--username-->
                     <div class="input-group">
-                        <mat-label class="label">Digite a nova senha:</mat-label>
+                        <mat-label class="label">Digite o seu nome de usuário:</mat-label>
                         <mat-form-field class="input">
-                            <mat-label>Digite a nova senha</mat-label>
-                            <input matInput [type]="'text'" formControlName="password">
+                            <mat-label>Exemplo: wheres123</mat-label>
+                            <input matInput [type]="'text'" formControlName="username">
                         </mat-form-field>
                     </div>
                 </form>
-                <!--submit button-->
                 <mat-card-footer>
                     <mat-card-actions class="button">
-                        <button type="submit" mat-raised-button color="warn" (click)="onClick()">Mudar</button>
+                        <!--submit button-->
+                        <button type="submit" mat-raised-button color="warn" (click)="onClick()">Procurar</button>
                     </mat-card-actions>
                 </mat-card-footer>
             </mat-card-content>
