@@ -36,6 +36,11 @@ public class AuthController {
 		return authService.isAccountSecurityDetail(httpSession);
 	}
 
+	@GetMapping("/public/authentication/is-valid-session")
+	public boolean isValidSession(HttpSession httpSession) {
+		return authService.isValidSession(httpSession);
+	}
+
 	@PostMapping("/public/authentication/login")
 	public ResponseEntity<Void> login(HttpServletRequest request, @RequestBody LoginRequestDTO loginRequestDTO) {
 		try {
@@ -44,11 +49,6 @@ public class AuthController {
 			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
 		}
 		return ResponseEntity.ok().build();
-	}
-
-	@PostMapping("/public/authentication/is-valid-session")
-	public boolean isValidSession(HttpSession httpSession) {
-		return authService.isValidSession(httpSession);
 	}
 
 	@GetMapping("/auth/authentication/logout-sessions")

@@ -18,6 +18,7 @@ import com.whereslist.api.service.AccountSecurityDetailService;
 import com.whereslist.api.service.AccountService;
 
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 
 @RestController
@@ -60,6 +61,7 @@ public class AccountSecurityDetailController {
 
 		if (!accountSecurityDetailService.questionsValidation(accountSecurityDetailRequestDTO,
 				accountSecurityDetailResponseDTO)) {
+			session.removeAttribute(SECURITY_DETAIL);
 			throw new AccessForbiddenException();
 		}
 
@@ -68,7 +70,7 @@ public class AccountSecurityDetailController {
 	}
 
 	@PostMapping("/public/account-security-details/change-password")
-	public ResponseEntity<Void> changePassword(@RequestBody PasswordRequestDTO password, HttpSession session) {
+	public ResponseEntity<Void> changePassword(@RequestBody @Valid PasswordRequestDTO password, HttpSession session) {
 
 		AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = (AccountSecurityDetailResponseDTO) session
 				.getAttribute(SECURITY_DETAIL);
