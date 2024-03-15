@@ -35,4 +35,9 @@ export class HeaderComponent implements OnInit {
 
     return currentRoute !== '/' && !prohibitedRoutes.some(route => currentRoute.startsWith(route));
   }
+
+  goToHome(): void {
+    window.location.href = '/';
+  }
+
 }

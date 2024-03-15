@@ -1,0 +1,42 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { Router } from '@angular/router';
+import { AccountService } from '../../data-access/account.service';
+
+@Component({
+  selector: 'update-pin-code',
+  standalone: true,
+  imports: [MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule],
+  templateUrl: './update-pin-code.component.html',
+  styleUrls: ['../../ui/account-detail.component.css', '../../ui/account-form.component.css']
+})
+export class UpdatePinCodeComponent {
+
+  form!: FormGroup;
+
+  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService) {
+    this.form = this.formBuilder.group({
+      pinCode: ['', Validators.required]
+    });
+  }
+
+  onSave(): void {
+    this.accountService.patchPinCode(this.form.value).subscribe(
+      {
+        next: () => {
+          console.log("OK");
+        },
+        error: (error) => { console.log(error) }
+      });
+  }
+
+  goBack(): void {
+    this.router.navigate(['my-account/security-info']);
+  }
+
+}

@@ -64,7 +64,7 @@ public class AuthService {
 	}
 
 	public boolean isAccountSecurityDetail(HttpSession httpSession) {
-		
+
 		if (httpSession == null) {
 			return false;
 		}

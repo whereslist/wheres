@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../data-access/auth.service';
 
@@ -27,8 +27,10 @@ export class NavbarComponent {
   }
 
   mustShowGoBackLink(): boolean {
-    return this.getCurrentRoute() !== '/';
+    const currentRoute = this.getCurrentRoute();
+    return currentRoute !== '/' && !currentRoute.startsWith('/my-account/update');
   }
+
 
   mustShowLoginLink(): boolean {
     return this.getCurrentRoute() !== '/login';
@@ -48,7 +50,9 @@ export class NavbarComponent {
 
   logout(): void {
     this.authService.logout().subscribe(() => {
+      localStorage.clear();
       window.location.href = '/login';
+      localStorage.clear();
     });
   }
 

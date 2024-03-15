@@ -40,6 +40,7 @@ public final class AccountSecurityDetail implements Serializable {
 	/** The account. */
 	@OneToOne
 	@JoinColumn(name = "account_id")
+	@JsonIgnore
 	private Account account;
 
 	/** The country ID of the account holder. */

@@ -1,0 +1,14 @@
+<div class="detail-container">
+    <h1><mat-icon>account_circle</mat-icon> Minha conta</h1>
+    <p>Controle suas informações privadas e públicas.</p>
+    <mat-tab-group animationDuration="0ms" [selectedIndex]="indexSelected" (selectedTabChange)="onTabChanged($event)">
+        <mat-tab label="Minha conta">
+            <account-form></account-form>
+        </mat-tab>
+        <mat-tab label="Informações pessoais">
+            <account-personal-info-form></account-personal-info-form>
+        </mat-tab>
+        <mat-tab label="Meus perfis">Content 4</mat-tab>
+        <mat-tab label=" Configurações">Content 5</mat-tab>
+    </mat-tab-group>
+</div>

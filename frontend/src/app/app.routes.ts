@@ -20,7 +20,7 @@ export const APP_ROUTES: Routes = [
 	{ path: 'find-account', title: 'Find account', component: FindAccountComponent, canActivate: [authGuard] },
 	{ path: 'questions-validation', title: 'Questions validation', component: QuestionsValidationComponent, canActivate: [authGuard, securityDetailGuard] },
 	{ path: 'change-password', title: 'Change password', component: ChangePasswordComponent, canActivate: [authGuard, securityDetailGuard] },
-	{ path: 'my-account', loadChildren: () => import('./accounts/accounts.routes').then(r => r.ACCOUNT_ROUTES), canActivate: [loggedInGuard] },
+	{ path: 'my-account', loadChildren: () => import('./accounts/accounts.routes').then(r => r.ACCOUNT_ROUTES), canActivateChild: [loggedInGuard] },
 	{ path: '', title: 'Wheres', component: HomeComponent },
 	{ path: '**', title: 'Page not found', component: PageNotFoundComponent }
 ];

@@ -79,7 +79,7 @@ public class AccountSecurityDetailController {
 			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
 		}
 
-		accountService.updatePassword(accountSecurityDetailResponseDTO.username(), password);
+		accountService.changePassword(accountSecurityDetailResponseDTO.username(), password);
 		return ResponseEntity.noContent().build();
 	}
 

@@ -1,0 +1,27 @@
+<div class="detail-container">
+    <h2>
+        <button (click)="goBack()" mat-icon-button aria-label="Voltar">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        Atualizar nome de usuário
+    </h2>
+    <p>Nome de usuário é a informação secreta usada para entrar no Wheres.</p>
+    <div class="form-container">
+        @if(accountUsername){
+        <form [formGroup]="form">
+            <!--username-->
+            <div class="input-group">
+                <mat-form-field appearance="outline" class="input">
+                    <mat-label>Nome de usuário</mat-label>
+                    <input matInput [type]="'text'" formControlName="username">
+                    <mat-icon matSuffix>edit</mat-icon>
+                </mat-form-field>
+            </div>
+        </form>
+        <h5>Ao salvar, você precisará entrar de novo usando o seu novo nome de usuário.</h5>
+        }
+        <div class="button">
+            <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
+        </div>
+    </div>
+</div>

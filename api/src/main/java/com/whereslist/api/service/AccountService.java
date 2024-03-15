@@ -11,7 +11,9 @@ import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.dto.AccountCreateRequestDTO;
 import com.whereslist.api.dto.PasswordRequestDTO;
+import com.whereslist.api.dto.UsernameRequestDTO;
 import com.whereslist.api.dto.mapper.AccountCreateRequestMapper;
+import com.whereslist.api.exception.ElementAlreadyPresentException;
 import com.whereslist.api.exception.ElementNotFoundException;
 import com.whereslist.api.exception.RecordNotFoundException;
 import com.whereslist.api.model.Account;
@@ -58,20 +60,46 @@ public class AccountService {
 	}
 
 	@Transactional
-	public Account updateAccount(Map<String, Object> updates) {
-		Long accountId = getId();
+	public void updateUsername(HttpServletRequest request, HttpServletResponse response, Authentication authentication,
+			UsernameRequestDTO usernameRequestDTO) {
 
-		Account account = accountRepository.findById(accountId)
-				.orElseThrow(() -> new RecordNotFoundException(accountId));
+		Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+
+		if (findAccountByUsername(usernameRequestDTO.username()).isPresent()) {
+			throw new ElementAlreadyPresentException(usernameRequestDTO.username());
+		}
+
+		account.setUsername(usernameRequestDTO.username());
+
+		accountRepository.save(account);
+		authService.logoutSessions(request, response, authentication);
+	}
+
+	@Transactional
+	public void changePassword(String username, PasswordRequestDTO password) {
+		Account account = findAccountByUsername(username).orElseThrow(() -> new RecordNotFoundException(username));
+		account.setPassword(passwordEncoder.encode(password.password()));
+		accountRepository.save(account);
+	}
+
+	@Transactional
+	public void updatePassword(HttpServletRequest request, HttpServletResponse response, Authentication authentication,
+			String password) {
+
+		Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+
+		account.setPassword(passwordEncoder.encode(password));
+		accountRepository.save(account);
+		authService.logoutSessions(request, response, authentication);
+	}
+
+	@Transactional
+	public void updateBasicInfo(Map<String, Object> updates) {
+
+		Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 
 		updates.forEach((key, value) -> {
 			switch (key) {
-			case "username":
-				account.setUsername((String) value);
-				break;
-			case "password":
-				account.setPassword(passwordEncoder.encode((String) value));
-				break;
 			case "name":
 				account.setName((String) value);
 				break;
@@ -79,33 +107,44 @@ public class AccountService {
 				account.setSurname((String) value);
 				break;
 			case "gender":
-				account.setGender((Gender) value);
-				break;
-			case "countryIDNumber":
-				account.getSecurityDetail().setCountryIDNumber((String) value);
-				break;
-			case "dateOfBirth":
-				account.getSecurityDetail().setDateOfBirth((LocalDate) value);
-				break;
-			case "nationality":
-				account.getSecurityDetail().setNationality((String) value);
-				break;
-			case "pinCode":
-				account.getSecurityDetail().setPinCode(passwordEncoder.encode((String) value));
+				account.setGender(Gender.convertValue((String) value));
 				break;
 			default:
 				throw new ElementNotFoundException(key);
 			}
 		});
 
+		accountRepository.save(account);
+	}
+
+	@Transactional
+	public Account updateCountryIDNumber(String countryIDNumber) {
+
+		Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+
+		account.getSecurityDetail().setCountryIDNumber(countryIDNumber);
+
 		return accountRepository.save(account);
 	}
 
 	@Transactional
-	public void updatePassword(String username, PasswordRequestDTO password) {
-		Account account = findAccountByUsername(username).orElseThrow(() -> new RecordNotFoundException(username));
-		account.setPassword(passwordEncoder.encode(password.password()));
-		accountRepository.save(account);
+	public Account updateDateOfBirth(LocalDate dateOfBirth) {
+
+		Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+
+		account.getSecurityDetail().setDateOfBirth(dateOfBirth);
+
+		return accountRepository.save(account);
+	}
+
+	@Transactional
+	public Account updatePinCode(String pinCode) {
+
+		Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+
+		account.getSecurityDetail().setPinCode(passwordEncoder.encode(pinCode));
+
+		return accountRepository.save(account);
 	}
 
 	@Transactional

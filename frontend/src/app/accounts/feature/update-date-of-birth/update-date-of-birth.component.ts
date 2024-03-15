@@ -1,0 +1,50 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { Router } from '@angular/router';
+import { AccountService } from '../../data-access/account.service';
+
+@Component({
+  selector: 'app-update-date-of-birth',
+  standalone: true,
+  imports: [MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule],
+  templateUrl: './update-date-of-birth.component.html',
+  styleUrls: ['../../ui/account-detail.component.css', '../../ui/account-form.component.css']
+})
+export class UpdateDateOfBirthComponent implements OnInit {
+  dateOfBirth!: string;
+  form!: FormGroup;
+
+  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService) {
+    this.form = this.formBuilder.group({
+      dateOfBirth: ['', Validators.required]
+    });
+  }
+
+  ngOnInit(): void {
+    this.accountService.getAccount().subscribe(data => {
+      this.dateOfBirth = data.dateOfBirth;
+      this.form.patchValue({
+        dateOfBirth: data.dateOfBirth
+      });
+    });
+  }
+
+  onSave(): void {
+    this.accountService.patchDateOfBirth(this.form.value).subscribe(
+      {
+        next: () => {
+          console.log("OK");
+        },
+        error: (error) => { console.log(error) }
+      });
+  }
+
+  goBack(): void {
+    this.router.navigate(['my-account/security-info']);
+  }
+}

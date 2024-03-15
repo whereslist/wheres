@@ -88,7 +88,7 @@ public final class Account implements Serializable {
 	@Column(columnDefinition = "DATE", length = 10, nullable = false)
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
 	@PastOrPresent(message = "The creation date must be in the past or present.")
-	private final LocalDate createdAt;
+	private LocalDate createdAt;
 
 	/**
 	 * The expiration date of the account. The date is defined as six years after
@@ -191,6 +191,10 @@ public final class Account implements Serializable {
 
 	public LocalDate getCreatedAt() {
 		return createdAt;
+	}
+
+	public void setCreatedAt(LocalDate createdAt) {
+		this.createdAt = createdAt;
 	}
 
 	public LocalDate getExpiresAt() {

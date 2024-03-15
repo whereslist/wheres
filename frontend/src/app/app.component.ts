@@ -4,8 +4,8 @@ import { HeaderComponent } from './core/ui/header/header.component';
 import { NavbarComponent } from './core/ui/navbar/navbar.component';
 import { RightSidebarComponent } from './core/ui/right-sidebar/right-sidebar.component';
 import { LeftSidebarComponent } from './core/ui/left-sidebar/left-sidebar.component';
-import { CategoryComponent } from './categories/category.component';
 import { FooterComponent } from './core/ui/footer/footer.component';
+import { CategoryComponent } from './categories/category.component';
 
 @Component({
   selector: 'app-root',

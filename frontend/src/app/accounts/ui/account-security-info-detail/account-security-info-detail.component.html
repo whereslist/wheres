@@ -1,0 +1,42 @@
+<div class="detail-container">
+    <h1>
+        <button (click)="goBack()" mat-icon-button aria-label="Voltar">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        Informações de segurança
+    </h1>
+    <p>Controle as informações de segurança da sua conta.</p>
+    @if(accountSecurityDetail){
+    <div class="form-container">
+        <!--countryIDNumber-->
+        <h4>Número de identificação do País</h4>
+        <p>
+            {{accountSecurityDetail.countryIDNumber}}
+            <a routerLink="/my-account/update-country-id-number">
+                Atualizar número de identificação do País
+            </a>
+        </p>
+        <!--nationality-->
+        <h4>Nacionalidade</h4>
+        <p>
+            Brasileiro
+            <a routerLink="/my-account/update-nationality">
+                Atualizar nacionalidade
+            </a>
+        </p>
+        <!--dateOfBirth-->
+        <h4>Data de nascimento</h4>
+        <p>
+            {{ accountSecurityDetail.dateOfBirth | date: 'dd/MM/yyyy' }}
+            <a routerLink="/my-account/update-date-of-birth">
+                Atualizar data de nascimento
+            </a>
+        </p>
+        <!--pinCode-->
+        <h4>Pin code</h4>
+        <a routerLink="/my-account/update-pin-code">
+            Atualizar código de quatro dígitos (pin code)
+        </a>
+    </div>
+    }
+</div>

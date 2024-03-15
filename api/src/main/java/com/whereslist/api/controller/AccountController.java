@@ -16,13 +16,20 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.whereslist.api.dto.AccountCreateRequestDTO;
 import com.whereslist.api.dto.AccountResponseDTO;
+import com.whereslist.api.dto.CountryIDNumberDTO;
+import com.whereslist.api.dto.DateOfBirthRequestDTO;
+import com.whereslist.api.dto.PasswordRequestDTO;
+import com.whereslist.api.dto.PinCodeRequestDTO;
+import com.whereslist.api.dto.UsernameRequestDTO;
 import com.whereslist.api.dto.mapper.AccountResponseMapper;
+import com.whereslist.api.exception.ElementAlreadyPresentException;
+import com.whereslist.api.exception.ElementNotFoundException;
 import com.whereslist.api.exception.RecordNotFoundException;
-import com.whereslist.api.model.Account;
 import com.whereslist.api.service.AccountService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 
 @RestController
@@ -45,7 +52,7 @@ public class AccountController {
 
 	@GetMapping("/public/accounts/{username}")
 	public boolean isUsernameExists(@PathVariable @NotBlank String username) {
-	    return accountService.findAccountByUsername(username).isPresent();
+		return accountService.findAccountByUsername(username).isPresent();
 	}
 
 	@PostMapping("/public/accounts")
@@ -59,12 +66,68 @@ public class AccountController {
 		return ResponseEntity.ok().build();
 	}
 
-	@PatchMapping("/auth/accounts/current")
-	public ResponseEntity<Account> patch(@RequestBody Map<String, Object> updates) {
-		Account updatedAccount = accountService.updateAccount(updates);
-		if (updatedAccount != null) {
-			return ResponseEntity.ok(updatedAccount);
-		} else {
+	@PatchMapping("/auth/accounts/current/patch-username")
+	public ResponseEntity<Void> patchUsername(HttpServletRequest request, HttpServletResponse response,
+			Authentication authentication, @RequestBody @Valid UsernameRequestDTO usernameRequestDTO) {
+		try {
+			accountService.updateUsername(request, response, authentication, usernameRequestDTO);
+			return ResponseEntity.ok().build();
+		} catch (RecordNotFoundException e) {
+			return ResponseEntity.notFound().build();
+		} catch (ElementAlreadyPresentException e) {
+			return ResponseEntity.status(HttpStatus.CONFLICT).build();
+		}
+	}
+
+	@PatchMapping("/auth/accounts/current/patch-password")
+	public ResponseEntity<Void> patchPassword(HttpServletRequest request, HttpServletResponse response,
+			Authentication authentication, @RequestBody PasswordRequestDTO passwordRequestDTO) {
+		try {
+			accountService.updatePassword(request, response, authentication, passwordRequestDTO.password());
+			return ResponseEntity.ok().build();
+		} catch (RecordNotFoundException e) {
+			return ResponseEntity.notFound().build();
+		}
+	}
+
+	@PatchMapping("/auth/accounts/current/patch-basic-information")
+	public ResponseEntity<Void> patchBasicInformation(@RequestBody Map<String, Object> updates) {
+		try {
+			accountService.updateBasicInfo(updates);
+			return ResponseEntity.ok().build();
+		} catch (RecordNotFoundException e) {
+			return ResponseEntity.notFound().build();
+		} catch (ElementNotFoundException e) {
+			return ResponseEntity.badRequest().build();
+		}
+	}
+
+	@PatchMapping("/auth/accounts/current/security-information/patch-country-id-number")
+	public ResponseEntity<Void> patchCountryIDNumber(@RequestBody CountryIDNumberDTO countryIDnumberDTO) {
+		try {
+			accountService.updateCountryIDNumber(countryIDnumberDTO.countryIDNumber());
+			return ResponseEntity.ok().build();
+		} catch (RecordNotFoundException e) {
+			return ResponseEntity.notFound().build();
+		}
+	}
+
+	@PatchMapping("/auth/accounts/current/security-information/patch-date-of-birth")
+	public ResponseEntity<Void> patchDateOfBirth(@RequestBody DateOfBirthRequestDTO dateOfBirthRequestDTO) {
+		try {
+			accountService.updateDateOfBirth(dateOfBirthRequestDTO.dateOfBirth());
+			return ResponseEntity.ok().build();
+		} catch (RecordNotFoundException e) {
+			return ResponseEntity.notFound().build();
+		}
+	}
+
+	@PatchMapping("/auth/accounts/current/security-information/patch-pin-code")
+	public ResponseEntity<Void> patchPinCode(@RequestBody PinCodeRequestDTO pinCodeRequestDTO) {
+		try {
+			accountService.updatePinCode(pinCodeRequestDTO.pinCode());
+			return ResponseEntity.ok().build();
+		} catch (RecordNotFoundException e) {
 			return ResponseEntity.notFound().build();
 		}
 	}

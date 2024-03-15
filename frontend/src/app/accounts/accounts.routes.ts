@@ -1,5 +1,19 @@
 import { Routes } from "@angular/router";
 
-export const ACCOUNT_ROUTES: Routes = [
+import { UpdateUsernameComponent } from "./feature/update-username/update-username.component";
+import { UpdatePasswordComponent } from "./feature/update-password/update-password.component";
+import { AccountSecurityInfoDetailComponent } from "./ui/account-security-info-detail/account-security-info-detail.component";
+import { AccountDetailComponent } from "./ui/account-detail/account-detail.component";
+import { UpdatePinCodeComponent } from "./feature/update-pin-code/update-pin-code.component";
+import { UpdateDateOfBirthComponent } from "./feature/update-date-of-birth/update-date-of-birth.component";
+import { UpdateCountryIdNumberComponent } from "./feature/update-country-id-number/update-country-id-number.component";
 
+export const ACCOUNT_ROUTES: Routes = [
+    { path: '', title: 'My account', component: AccountDetailComponent },
+    { path: 'security-info', title: 'Security information', component: AccountSecurityInfoDetailComponent },
+    { path: 'update-username', title: 'Update username', component: UpdateUsernameComponent },
+    { path: 'update-password', title: 'Update password', component: UpdatePasswordComponent },
+    { path: 'update-pin-code', title: 'Update pin code', component: UpdatePinCodeComponent },
+    { path: 'update-date-of-birth', title: 'Update date of birth', component: UpdateDateOfBirthComponent },
+    { path: 'update-country-id-number', title: 'Update country id number', component: UpdateCountryIdNumberComponent }
 ]

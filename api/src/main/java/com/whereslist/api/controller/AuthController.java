@@ -4,6 +4,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -26,11 +28,16 @@ public class AuthController {
 		this.authService = authService;
 	}
 
+	@GetMapping("/auth/authentication/current-username")
+	public String getUsername(@AuthenticationPrincipal UserDetails userDetails) {
+		return userDetails.getUsername();
+	}
+
 	@GetMapping("/public/authentication/is-auth")
 	public boolean isAuthenticated() {
 		return authService.isAuthenticated();
 	}
-	
+
 	@GetMapping("/public/authentication/is-account-security-detail")
 	public boolean isAccountSecurityDetail(HttpSession httpSession) {
 		return authService.isAccountSecurityDetail(httpSession);

@@ -10,4 +10,7 @@ export interface Account {
 	dateOfBirth: string;
 	nationality: string;
 	pinCode: string;
+	createdAt: string;
+	expiresAt: string;
+	isEnabled: boolean;
 }
