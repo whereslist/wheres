@@ -76,6 +76,15 @@
 					</image>
 				</configuration>
 			</plugin>
+			<plugin>
+				<groupId>org.flywaydb</groupId>
+				<artifactId>flyway-maven-plugin</artifactId>
+				<configuration>
+					<user>root</user>
+					<password>root</password>
+					<url></url>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 

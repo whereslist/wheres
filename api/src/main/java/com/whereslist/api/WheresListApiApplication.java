@@ -5,15 +5,15 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
-import com.whereslist.api.model.Category;
-import com.whereslist.api.model.City;
-import com.whereslist.api.model.Country;
-import com.whereslist.api.model.Division;
-import com.whereslist.api.model.Section;
-import com.whereslist.api.model.State;
-import com.whereslist.api.model.Text;
-import com.whereslist.api.repository.CategoryRepository;
-import com.whereslist.api.repository.CityRepository;
+import com.whereslist.api.category.Category;
+import com.whereslist.api.category.CategoryRepository;
+import com.whereslist.api.category.Division;
+import com.whereslist.api.category.Section;
+import com.whereslist.api.city.City;
+import com.whereslist.api.city.CityRepository;
+import com.whereslist.api.country.Country;
+import com.whereslist.api.state.State;
+import com.whereslist.api.text.Text;
 
 @SpringBootApplication
 public class WheresListApiApplication {
