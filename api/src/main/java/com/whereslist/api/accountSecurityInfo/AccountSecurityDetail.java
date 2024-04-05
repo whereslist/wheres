@@ -1,4 +1,4 @@
-package com.whereslist.api.account;
+package com.whereslist.api.accountSecurityInfo;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -7,6 +7,7 @@ import org.hibernate.validator.constraints.Length;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.whereslist.api.account.Account;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -63,6 +64,7 @@ public final class AccountSecurityDetail implements Serializable {
 
 	/** The pin code to confirm the account. */
 	@Column(name = "pin_code", nullable = false)
+	@JsonIgnore
 	private String pinCode;
 
 	public Long getId() {

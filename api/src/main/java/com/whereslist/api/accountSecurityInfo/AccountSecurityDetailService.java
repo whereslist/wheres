@@ -1,4 +1,4 @@
-package com.whereslist.api.account;
+package com.whereslist.api.accountSecurityInfo;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

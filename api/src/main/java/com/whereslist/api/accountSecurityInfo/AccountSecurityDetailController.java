@@ -1,4 +1,4 @@
-package com.whereslist.api.account;
+package com.whereslist.api.accountSecurityInfo;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.whereslist.api.account.AccountService;
+import com.whereslist.api.account.PasswordRequestDTO;
 import com.whereslist.api.shared.exception.AccessForbiddenException;
 import com.whereslist.api.shared.exception.ArgumentNullException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;

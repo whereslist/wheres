@@ -47,7 +47,7 @@ import jakarta.validation.constraints.NotNull;
  */
 @Entity
 @Table(indexes = @Index(name = "idx_name", columnList = "name"), name = "places", uniqueConstraints = {
-		@UniqueConstraint(columnNames = { "alias", "name", "address_id", "account_id" }) })
+		@UniqueConstraint(columnNames = { "name" }) })
 public final class Place {
 
 	/** The unique identifier of the place. */
@@ -55,14 +55,10 @@ public final class Place {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	/** The alias of the place. */
 	@Embedded
 	@Valid
 	private Alias alias;
-
-	/* The account id that refers to the owner of the place. */
-	@Column(name = "account_id")
-	@NotNull(message = "The account id cannot be null")
-	private Long accountId;
 
 	/** The name of the place. */
 	@Column(length = 60, nullable = false)
@@ -70,31 +66,31 @@ public final class Place {
 	@NotBlank(message = "The name cannot be blank")
 	private String name;
 
-	/** The photo of the place. */
+	/** (Optional) The photo of the place. */
 	@Lob
 	@Column(name = "photo")
 	private byte[] photo;
 
 	/** The address of the place. */
-	@JoinColumn(name = "address_id", unique = true)
+	@JoinColumn(name = "address_id")
 	@NotNull(message = "The address cannot be null")
-	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, optional = false, orphanRemoval = true)
+	@OneToOne(cascade = CascadeType.ALL, optional = false, orphanRemoval = true)
 	@Valid
 	private Address address;
 
 	/** (Optional) The phone number of the place. */
 	@Embedded
-	@Valid
+	// @Valid
 	private PhoneNumber phoneNumber = new PhoneNumber();
 
 	/** The category of the place. */
 	@JoinColumn(name = "category_id")
-	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false) /* remover cascade */
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@NotNull(message = "The category cannot be null")
 	@Valid
 	private Category category;
 
-	/** The information of opening hours and evaluation. */
+	/** The information of the place. */
 	@Embedded
 	@Valid
 	private Information information = new Information();
@@ -102,7 +98,7 @@ public final class Place {
 	/** The filter of the place, such as status of functioning. */
 	@Embedded
 	@Valid
-	private Filter filter = new Filter();
+	private Filter filter;
 
 	/** (Optional) The services offered by an place. */
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
@@ -112,9 +108,9 @@ public final class Place {
 	public Place() {
 	}
 
-	public Place(Long accountId, String name, byte[] photo, Address address, PhoneNumber phoneNumber, Category category,
+	public Place(Alias alias, String name, byte[] photo, Address address, PhoneNumber phoneNumber, Category category,
 			Information information, Filter filter, Set<Service> services) {
-		this.accountId = accountId;
+		this.alias = alias;
 		this.name = name;
 		this.photo = photo;
 		this.address = address;
@@ -133,12 +129,12 @@ public final class Place {
 		this.id = id;
 	}
 
-	public Long getAccountId() {
-		return accountId;
+	public Alias getAlias() {
+		return alias;
 	}
 
-	public void setAccountId(Long accountId) {
-		this.accountId = accountId;
+	public void setAlias(Alias alias) {
+		this.alias = alias;
 	}
 
 	public String getName() {

@@ -7,90 +7,39 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.account.Account;
-import com.whereslist.api.account.AccountService;
-import com.whereslist.api.place.PlaceService;
+import com.whereslist.api.place.Place;
 import com.whereslist.api.shared.enumerator.Role;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
-
-import jakarta.transaction.Transactional;
 
 @Validated
 @Service
 public class PlaceOwnerService {
-	private static final String ACCOUNT = "Account";
 	private final PlaceOwnerRepository placeOwnerRepository;
-	private final AccountService accountService;
-	private final PlaceService placeService;
-	private final PlaceOwnerRequestMapper placeOwnerRequestMapper;
 
-	public PlaceOwnerService(PlaceOwnerRepository placeOwnerRepository, AccountService accountService,
-			PlaceService placeService, PlaceOwnerRequestMapper placeOwnerRequestMapper) {
+	public PlaceOwnerService(PlaceOwnerRepository placeOwnerRepository) {
 		this.placeOwnerRepository = placeOwnerRepository;
-		this.accountService = accountService;
-		this.placeService = placeService;
-		this.placeOwnerRequestMapper = placeOwnerRequestMapper;
 	}
 
-	public Optional<PlaceOwner> findById(@NonNull Long ownerId) {
-		Account authenticatedAccount = accountService.getAccount()
-				.orElseThrow(() -> new RecordNotFoundException(ACCOUNT));
-
-		return placeOwnerRepository.findById(ownerId)
-				.filter(ownerAccount -> authenticatedAccount.getId().equals(ownerId));
+	public PlaceOwner findById(@NonNull Long ownerId) {
+		return placeOwnerRepository.findById(ownerId).orElseThrow(() -> new RecordNotFoundException(ownerId));
 	}
 
-	@Transactional
-	public PlaceOwner create(PlaceOwnerRequestDTO placeOwnerRequestDTO) {
-		PlaceOwner placeOwner = placeOwnerRequestMapper.toPlaceOwner(placeOwnerRequestDTO);
+	public Optional<PlaceOwner> findPlaceOwnerByAccount(Account account) {
+		return placeOwnerRepository.findByAccount(account);
+	}
 
-		Account authenticatedAccount = accountService.getAccount()
-				.orElseThrow(() -> new RecordNotFoundException(ACCOUNT));
+	public PlaceOwner create(PlaceOwner placeOwner) {
 
-		Long placeId = placeOwner.getPlaceId();
-		placeService.verifyAccountAuthorizationForPlace(authenticatedAccount, placeId);
-
-		placeService.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId)).getFilter()
-				.setRequested(true);
-
-		if (authenticatedAccount.getRole().equals(Role.ROLE_USER)) {
-			authenticatedAccount.setRole(Role.ROLE_ADMIN);
+		if (placeOwner.getAccount().getRole().equals(Role.ROLE_USER)) {
+			placeOwner.getAccount().setRole(Role.ROLE_ADMIN);
 		}
 
-		placeOwner.setAccount(authenticatedAccount);
 		return placeOwnerRepository.save(placeOwner);
 	}
-
-	@Transactional
-	public Optional<PlaceOwner> update(@NonNull Long ownerId, PlaceOwnerRequestDTO placeOwnerRequestDTO) {
-		Account authenticatedAccount = accountService.getAccount()
-				.orElseThrow(() -> new RecordNotFoundException(ACCOUNT));
-
-		return placeOwnerRepository.findById(ownerId)
-				.filter(existingOwner -> authenticatedAccount.getId().equals(ownerId)).map(existingOwner -> {
-					PlaceOwner placeOwner = placeOwnerRequestMapper.toPlaceOwner(placeOwnerRequestDTO);
-					Long placeId = placeOwner.getPlaceId();
-					placeService.verifyAccountAuthorizationForPlace(authenticatedAccount, placeId);
-					existingOwner.setPlaceId(placeId);
-					return placeOwnerRepository.save(existingOwner);
-				});
-	}
-
-	@Transactional
-	public boolean delete(@NonNull Long ownerId) {
-		Account authenticatedAccount = accountService.getAccount()
-				.orElseThrow(() -> new RecordNotFoundException(ACCOUNT));
-
-		if (authenticatedAccount.getId().equals(ownerId)) {
-
-			PlaceOwner placeOwner = placeOwnerRepository.findById(ownerId)
-					.orElseThrow(() -> new RecordNotFoundException(ownerId));
-
-			placeService.delete(placeOwner.getPlaceId());
-
-			placeOwnerRepository.deleteById(ownerId);
-			return true;
-		}
-		return false;
+	
+	public PlaceOwner addPlace(PlaceOwner placeOwner, Place place) {
+		placeOwner.getPlaces().add(place);
+		return placeOwnerRepository.save(placeOwner);
 	}
 
 }

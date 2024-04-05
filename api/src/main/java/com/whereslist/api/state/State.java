@@ -39,7 +39,7 @@ public final class State {
 	/** The state where the establishment is located. */
 	@Column(length = 30, nullable = false)
 	@Length(min = 1, max = 30)
-	@NotEmpty(message = "The state cannot be empty")
+	//@NotEmpty(message = "The state cannot be empty")
 	private String name;
 
 	/** */
@@ -49,7 +49,7 @@ public final class State {
 
 	/** */
 	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false) /* remover cascade */
-	@NotNull(message = "The country cannot be null")
+	//@NotNull(message = "The country cannot be null")
 	@Valid
 	private Country country;
 

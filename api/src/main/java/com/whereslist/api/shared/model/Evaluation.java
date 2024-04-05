@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.whereslist.api.review.Review;
 import com.whereslist.api.shared.enumerator.PriceRange;
 import com.whereslist.api.shared.exception.ArgumentNullException;
@@ -15,7 +16,6 @@ import com.whereslist.api.shared.exception.CollectionEmptyException;
 import com.whereslist.api.shared.exception.CollectionNullException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 
-import jakarta.annotation.Nullable;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
@@ -43,8 +43,7 @@ public final class Evaluation {
 
 	/** (Optional) The average of the ratings from the reviews. */
 	@Max(value = 10, message = "The score must be at most 10")
-	@Nullable
-	private int score;
+	private Integer score;
 
 	/** (Optional) The average of the price ranges from the reviews. */
 	@Column(length = 20)

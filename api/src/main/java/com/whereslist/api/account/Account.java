@@ -7,6 +7,7 @@ import org.hibernate.validator.constraints.Length;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.whereslist.api.accountSecurityInfo.AccountSecurityDetail;
 import com.whereslist.api.shared.enumerator.Gender;
 import com.whereslist.api.shared.enumerator.Role;
 import com.whereslist.api.shared.validation.annotation.ValidPassword;

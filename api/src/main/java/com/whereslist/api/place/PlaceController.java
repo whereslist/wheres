@@ -42,12 +42,12 @@ public class PlaceController {
 	}
 
 	@PostMapping("/auth/places")
-	public ResponseEntity<Place> create(@RequestBody @Valid Place place) {
-		Place createdPlace = placeService.create(place);
+	public ResponseEntity<Place> create(@RequestBody @Valid PlaceRequestDTO placeRequestDTO) {
+		Place createdPlace = placeService.create(placeRequestDTO);
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdPlace);
 	}
 
-	@PutMapping("/auth/places/{placeId}")
+	@PutMapping("/private/places/{placeId}")
 	public ResponseEntity<Place> update(@PathVariable @NotNull @Positive @NonNull Long placeId,
 			@RequestBody @Valid Place place) {
 		Optional<Place> updatedPlace = placeService.update(placeId, place);

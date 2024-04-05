@@ -21,7 +21,7 @@ public final class Alias {
 	private static final String AMPERSAND = "&";
 
 	/** The alias name of an account. */
-	@Column(length = 23, nullable = false, unique = true)
+	@Column(length = 23)
 	@Length(min = 1, max = 23)
 	@NotBlank(message = "The alias name cannot be blank")
 	@Pattern(regexp = "^[\\p{L}\\p{N}]+$", message = "The alias name must contain only letters and numbers")

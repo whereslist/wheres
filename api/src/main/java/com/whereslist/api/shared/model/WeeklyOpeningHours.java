@@ -55,16 +55,16 @@ public final class WeeklyOpeningHours {
 	 * @param dayOfWeek   the day of the week for the opening hours.
 	 * @param openingHour the opening and closing time for the day of the week.
 	 * @throws ArgumentNullException    if the day of the week or opening hour is
+	 *                                  null. If the opening or closing time is
 	 *                                  null.
-	 * @throws ArgumentNullException    if the opening or closing time is null.
 	 * @throws IllegalArgumentException if the day of the week is less or equals 0.
-	 * @throws IllegalArgumentException if the closing time is earlier than the
+	 *                                  If the closing time is earlier than the
 	 *                                  opening time or if the closing time is
 	 *                                  earlier than the opening time of the
-	 *                                  previous opening hours
-	 * @throws IllegalArgumentException if the opening time is equals the opening
-	 *                                  time added and/or the closing time is equals
-	 *                                  the closing time added.
+	 *                                  previous opening hours. If the opening time
+	 *                                  is equals the opening time added and/or the
+	 *                                  closing time is equals the closing time
+	 *                                  added.
 	 */
 	public void addOpeningHours(int dayOfWeek, OpeningHour openingHour) {
 		if (dayOfWeek <= 0) {

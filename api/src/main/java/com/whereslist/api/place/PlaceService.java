@@ -16,7 +16,8 @@ import com.whereslist.api.category.Category;
 import com.whereslist.api.category.CategoryService;
 import com.whereslist.api.city.City;
 import com.whereslist.api.city.CityRepository;
-import com.whereslist.api.shared.exception.AccessForbiddenException;
+import com.whereslist.api.placeOwner.PlaceOwner;
+import com.whereslist.api.placeOwner.PlaceOwnerService;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 
 @Validated
@@ -27,14 +28,19 @@ public class PlaceService {
 	private final AddressService addressService;
 	private final CategoryService categoryService;
 	private final AccountService accountService;
+	private final PlaceOwnerService placeOwnerService;
+	private final PlaceRequestMapper placeRequestMapper;
 
 	public PlaceService(PlaceRepository placeRepository, CityRepository cityRepository, AddressService addressService,
-			CategoryService categoryService, AccountService accountService) {
+			CategoryService categoryService, AccountService accountService, PlaceOwnerService placeOwnerService,
+			PlaceRequestMapper placeRequestMapper) {
 		this.placeRepository = placeRepository;
 		this.cityRepository = cityRepository;
 		this.addressService = addressService;
 		this.categoryService = categoryService;
 		this.accountService = accountService;
+		this.placeOwnerService = placeOwnerService;
+		this.placeRequestMapper = placeRequestMapper;
 	}
 
 	public Page<Place> listPageable(@NonNull Pageable pageable) {
@@ -49,31 +55,34 @@ public class PlaceService {
 		return placeRepository.findById(placeId);
 	}
 
-	public Place create(Place place) {
+	public Place create(PlaceRequestDTO placeRequestDTO) {
+		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Account"));
 
-		Account authenticatedAccount = accountService.getAccount()
-				.orElseThrow(() -> new RecordNotFoundException("Account"));
+		Place place = placeRequestMapper.toPlace(placeRequestDTO);
 
-		place.setAccountId(authenticatedAccount.getId());
-/*
-		boolean isAdmin = authenticatedAccount.getRole().equals(Role.ROLE_ADMIN);
+		Optional<PlaceOwner> placeOwner = placeOwnerService.findPlaceOwnerByAccount(account);
 
-		if (place.getFilter().isRequested() && !isAdmin) {
-			throw new AccessForbiddenException();
-		}
-*/
 		Long cityId = place.getAddress().getCity().getId();
-		Long categoryId = place.getCategory().getId();
-
 		City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
+		place.getAddress().setCity(city);
+
+		Long categoryId = place.getCategory().getId();
 		Category category = categoryService.findById(categoryId)
 				.orElseThrow(() -> new RecordNotFoundException(categoryId));
-
-		place.getAddress().setCity(city);
 		place.setCategory(category);
 
-		return placeRepository.save(place);
+		placeRepository.save(place);
 
+		if (placeOwner.isEmpty()) {
+			PlaceOwner newPlaceOwner = new PlaceOwner();
+			newPlaceOwner.setAccount(account);
+			newPlaceOwner.setPlaces(List.of(place));
+			placeOwnerService.create(newPlaceOwner);
+		} else {
+			placeOwnerService.addPlace(placeOwner.get(), place);
+		}
+
+		return place;
 	}
 
 	public Optional<Place> update(@NonNull Long placeId, Place place) {
@@ -85,7 +94,7 @@ public class PlaceService {
 
 			Category category = categoryService.findById(categoryId)
 					.orElseThrow(() -> new RecordNotFoundException(categoryId));
-
+			existingPlace.setAlias(place.getAlias());
 			existingPlace.setName(place.getName());
 			existingPlace.setAddress(addressService.update(addressId, place.getAddress(), cityId)
 					.orElseThrow(() -> new RecordNotFoundException(cityId)));
@@ -106,14 +115,14 @@ public class PlaceService {
 		}
 		return false;
 	}
-
-	public void verifyAccountAuthorizationForPlace(Account authenticatedAccount, @NonNull Long placeId) {
-
-		Place existingPlace = findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
-
-		if (!authenticatedAccount.getId().equals(existingPlace.getAccountId())) {
-			throw new AccessForbiddenException();
-		}
-	}
-
+	/*
+	 * public void verifyAccountAuthorizationForPlace(@NonNull Long
+	 * accountId, @NonNull Long placeId) {
+	 * 
+	 * Place existingPlace = findById(placeId).orElseThrow(() -> new
+	 * RecordNotFoundException(placeId));
+	 * 
+	 * if (!accountId.equals(existingPlace.getAccountId())) { throw new
+	 * AccessForbiddenException(); } }
+	 */
 }

@@ -47,7 +47,7 @@ public final class City {
 	private Text text;
 
 	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false) /* remover cascade */
-	@NotNull(message = "The state cannot be null")
+	//@NotNull(message = "The state cannot be null")
 	@Valid
 	private State state;
 

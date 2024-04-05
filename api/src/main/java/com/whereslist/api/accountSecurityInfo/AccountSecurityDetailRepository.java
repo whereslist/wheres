@@ -1,4 +1,4 @@
-package com.whereslist.api.account;
+package com.whereslist.api.accountSecurityInfo;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

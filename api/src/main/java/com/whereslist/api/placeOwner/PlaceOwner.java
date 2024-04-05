@@ -1,25 +1,22 @@
 package com.whereslist.api.placeOwner;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.util.List;
+
 import com.whereslist.api.account.Account;
+import com.whereslist.api.place.Place;
 
 import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name = "place_owners", uniqueConstraints = {
-		@UniqueConstraint(columnNames = { "account_id", "place_id" }) })
+@Table(name = "place_owners")
 public class PlaceOwner {
 
 	/** The unique identifier for the place owner. */
@@ -27,26 +24,15 @@ public class PlaceOwner {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	/** The user account of the owner. */
-	@JoinColumn(name = "account_id", unique = true)
-	@JsonIgnore
-	@NotNull(message = "The user account cannot be null")
-	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
-	@Valid
+	/** The account of the place owner. */
+	@OneToOne(cascade = CascadeType.MERGE, optional = false)
 	private Account account;
 
-	/** The place id that refers to the place of the place owner. */
-	@Column(name = "place_id")
-	@JsonIgnore
-	@NotNull(message = "The place id cannot be null")
-	private Long placeId;
+	/** The places of the owner. */
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+	private List<Place> places;
 
 	public PlaceOwner() {
-	}
-
-	public PlaceOwner(Account account, Long placeId) {
-		this.account = account;
-		this.placeId = placeId;
 	}
 
 	public Long getId() {
@@ -57,20 +43,20 @@ public class PlaceOwner {
 		this.id = id;
 	}
 
-	public Long getPlaceId() {
-		return placeId;
-	}
-
-	public void setPlaceId(Long placeId) {
-		this.placeId = placeId;
-	}
-
 	public Account getAccount() {
 		return account;
 	}
 
 	public void setAccount(Account account) {
 		this.account = account;
+	}
+
+	public List<Place> getPlaces() {
+		return places;
+	}
+
+	public void setPlaces(List<Place> places) {
+		this.places = places;
 	}
 
 }

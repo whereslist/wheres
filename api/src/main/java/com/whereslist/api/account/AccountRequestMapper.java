@@ -3,6 +3,7 @@ package com.whereslist.api.account;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import com.whereslist.api.accountSecurityInfo.AccountSecurityDetail;
 import com.whereslist.api.shared.enumerator.Gender;
 import com.whereslist.api.shared.enumerator.Role;
 

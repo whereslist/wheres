@@ -35,7 +35,7 @@ public final class Country {
 	/** The country where the establishment is located. */
 	@Column(length = 30, nullable = false)
 	@Length(min = 1, max = 30)
-	@NotEmpty(message = "The country cannot be empty")
+	//@NotEmpty(message = "The country cannot be empty")
 	private String name;
 
 	@JoinColumn(name = "text_id")

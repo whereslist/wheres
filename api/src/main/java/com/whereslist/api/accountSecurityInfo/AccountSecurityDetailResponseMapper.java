@@ -1,6 +1,8 @@
-package com.whereslist.api.account;
+package com.whereslist.api.accountSecurityInfo;
 
 import org.springframework.stereotype.Component;
+
+import com.whereslist.api.account.Account;
 
 @Component
 public final class AccountSecurityDetailResponseMapper {

@@ -25,7 +25,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotBlank;
@@ -41,8 +40,7 @@ import jakarta.validation.constraints.Size;
  * @author Pedro Lucas
  */
 @Entity
-@Table(name = "addresses", uniqueConstraints = {
-		@UniqueConstraint(columnNames = { "addressType", "addressName", "complement_one", "postalCode", "city_id" }) })
+@Table(name = "addresses")
 public class Address {
 
 	/** The unique identifier of the address. */
