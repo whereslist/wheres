@@ -60,8 +60,6 @@ public class PlaceService {
 
 		Place place = placeRequestMapper.toPlace(placeRequestDTO);
 
-		Optional<PlaceOwner> placeOwner = placeOwnerService.findPlaceOwnerByAccount(account);
-
 		Long cityId = place.getAddress().getCity().getId();
 		City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
 		place.getAddress().setCity(city);
@@ -71,16 +69,18 @@ public class PlaceService {
 				.orElseThrow(() -> new RecordNotFoundException(categoryId));
 		place.setCategory(category);
 
-		placeRepository.save(place);
-
-		if (placeOwner.isEmpty()) {
+		Optional<PlaceOwner> placeOwner = placeOwnerService.findPlaceOwnerByAccount(account);
+		if (placeOwner.isPresent()) {
+			placeOwnerService.addPlace(placeOwner.get(), place);
+			place.setPlaceOwner(placeOwner.get());
+		} else {
 			PlaceOwner newPlaceOwner = new PlaceOwner();
 			newPlaceOwner.setAccount(account);
 			newPlaceOwner.setPlaces(List.of(place));
-			placeOwnerService.create(newPlaceOwner);
-		} else {
-			placeOwnerService.addPlace(placeOwner.get(), place);
+			place.setPlaceOwner(newPlaceOwner);
 		}
+		
+		placeRepository.save(place);
 
 		return place;
 	}

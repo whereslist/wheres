@@ -7,6 +7,7 @@ import org.hibernate.validator.constraints.Length;
 
 import com.whereslist.api.address.Address;
 import com.whereslist.api.category.Category;
+import com.whereslist.api.placeOwner.PlaceOwner;
 import com.whereslist.api.service.Service;
 import com.whereslist.api.shared.exception.ArgumentNullException;
 import com.whereslist.api.shared.exception.CollectionEmptyException;
@@ -54,6 +55,9 @@ public final class Place {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+	
+	@ManyToOne(cascade = CascadeType.PERSIST)
+	private PlaceOwner placeOwner;
 
 	/** The alias of the place. */
 	@Embedded
@@ -127,6 +131,14 @@ public final class Place {
 
 	public void setId(Long id) {
 		this.id = id;
+	}
+
+	public PlaceOwner getPlaceOwner() {
+		return placeOwner;
+	}
+
+	public void setPlaceOwner(PlaceOwner placeOwner) {
+		this.placeOwner = placeOwner;
 	}
 
 	public Alias getAlias() {

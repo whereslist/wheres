@@ -2,6 +2,7 @@ package com.whereslist.api.placeOwner;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.Account;
 import com.whereslist.api.place.Place;
 
@@ -25,10 +26,12 @@ public class PlaceOwner {
 	private Long id;
 
 	/** The account of the place owner. */
+	@JsonIgnore
 	@OneToOne(cascade = CascadeType.MERGE, optional = false)
 	private Account account;
 
 	/** The places of the owner. */
+	@JsonIgnore
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
 	private List<Place> places;
 
