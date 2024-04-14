@@ -39,8 +39,8 @@
 						<div class="input-group">
 							<mat-label>Nome:</mat-label>
 							<mat-form-field class="input">
-								<mat-label>Digite seu nome</mat-label>
-								<input matInput [type]="'text'" formControlName="name">
+								<mat-label>Digite seu primeiro nome</mat-label>
+								<input matInput [type]="'text'" formControlName="firstName">
 							</mat-form-field>
 						</div>
 
@@ -49,7 +49,7 @@
 							<mat-label>Sobrenome:</mat-label>
 							<mat-form-field class="input">
 								<mat-label>Digite seu sobrenome</mat-label>
-								<input matInput [type]="'text'" formControlName="surname">
+								<input matInput [type]="'text'" formControlName="lastName">
 							</mat-form-field>
 						</div>
 
@@ -76,10 +76,10 @@
 							<mat-label>Nacionalidade:</mat-label>
 							<mat-form-field>
 								<mat-label>Selecione sua nacionalidade</mat-label>
-								<select matNativeControl required formControlName="nationality">
+								<select matNativeControl required formControlName="nationalityId">
 									<option value="" disabled selected>Selecione</option>
 									@for (nationality of nationalities; track nationality) {
-									<option [value]="nationality.value">{{nationality.viewValue}}</option>
+									<option [value]="nationality.id">{{nationality.name}}</option>
 									}
 								</select>
 							</mat-form-field>

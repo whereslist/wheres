@@ -3,12 +3,12 @@ export interface Account {
 	agrees: boolean;
 	username: string;
 	password: string;
-	name: string;
-	surname: string;
+	firstName: string;
+	lastName: string;
 	gender: string;
 	countryIDNumber: string;
 	dateOfBirth: string;
-	nationality: string;
+	nationalityId: string;
 	pinCode: string;
 	createdAt: string;
 	expiresAt: string;

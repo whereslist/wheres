@@ -1,5 +1,5 @@
 export interface AccountBasicInfo {
-    name: string;
-    surname: string;
+    firstName: string;
+    lastName: string;
     gender: string;
 }

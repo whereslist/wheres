@@ -25,8 +25,8 @@ export class AccountFormComponent implements OnInit {
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService) {
     this.form = this.formBuilder.group({
-      name: ['', Validators.required],
-      surname: ['', Validators.required],
+      firstName: ['', Validators.required],
+      lastName: ['', Validators.required],
       gender: ['', Validators.required]
     });
   }
@@ -35,8 +35,8 @@ export class AccountFormComponent implements OnInit {
     this.accountService.getAccount().subscribe(data => {
       this.account = data;
       this.form.patchValue({
-        name: data.name,
-        surname: data.surname,
+        firstName: data.firstName,
+        lastName: data.lastName,
         gender: data.gender
       });
     });

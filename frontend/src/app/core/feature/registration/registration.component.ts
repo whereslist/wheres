@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -11,11 +11,8 @@ import { Router, RouterLink } from '@angular/router';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
 import { AccountService } from 'src/app/accounts/data-access/account.service';
 import { Account } from 'src/app/accounts/data-access/account';
-
-interface Nationality {
-  value: string;
-  viewValue: string;
-}
+import { NationalityService } from '../../data-access/nationality.service';
+import { Nationality } from '../../data-access/nationality';
 
 @Component({
   selector: 'registration',
@@ -35,10 +32,12 @@ interface Nationality {
   templateUrl: './registration.component.html',
   styleUrl: './registration.component.css'
 })
-export class RegistrationComponent {
+export class RegistrationComponent implements OnInit {
   hide = true;
+  nationalities: Nationality[] = [];
   form!: FormGroup;
   private accountService = inject(AccountService);
+  private nationalityService = inject(NationalityService);
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
@@ -46,22 +45,21 @@ export class RegistrationComponent {
       agrees: [false, [Validators.requiredTrue]],
       username: ['', [Validators.required]],
       password: ['', [Validators.required]],
-      name: ['', [Validators.required]],
-      surname: ['', [Validators.required]],
+      firstName: ['', [Validators.required]],
+      lastName: ['', [Validators.required]],
       gender: ['', [Validators.required]],
       countryIDNumber: ['', [Validators.required]],
       dateOfBirth: ['', [Validators.required]],
-      nationality: ['', [Validators.required]],
+      nationalityId: ['', [Validators.required]],
       pinCode: ['', [Validators.required]]
     });
   }
 
-  nationalities: Nationality[] = [
-    { value: 'AR', viewValue: 'Argentina' },
-    { value: 'BR', viewValue: 'Brasil' },
-    { value: 'US', viewValue: 'Estados Unidos' },
-    { value: 'IS', viewValue: 'Israel' }
-  ];
+  ngOnInit(): void {
+    this.nationalityService.list().subscribe(data => {
+      this.nationalities = data;
+    });
+  }
 
   onSubmit(): void {
     this.accountService.create(this.form.value as Account).subscribe(
