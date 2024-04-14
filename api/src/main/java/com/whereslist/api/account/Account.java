@@ -17,7 +17,6 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -66,23 +65,23 @@ public final class Account implements Serializable {
 	private String password;
 
 	/** The first name of the account holder. */
-	@Column(length = 20, nullable = false)
-	@Length(min = 1, max = 20)
+	@Column(length = 30, nullable = false)
+	@Length(min = 1, max = 30)
 	@NotBlank(message = "The name cannot be blank")
-	private String name;
+	private String firstName;
 
 	/** (Optional) The last name or surname of the account holder. */
-	@Column(length = 20)
-	@Length(max = 20)
-	private String surname;
+	@Column(length = 30)
+	@Length(max = 30)
+	private String lastName;
 
-	/* The gender of the account holder */
+	/** The gender of the account holder */
 	@Column(name = "gender", nullable = false)
 	@Enumerated(EnumType.ORDINAL)
 	private Gender gender;
 
 	/** The security information of the account. */
-	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, mappedBy = "account", optional = false, orphanRemoval = true)
+	@OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true)
 	private AccountSecurityDetail accountSecurityDetail;
 
 	/** The creation date of the account. Must be in the past or future. */
@@ -158,20 +157,20 @@ public final class Account implements Serializable {
 		this.password = password;
 	}
 
-	public String getName() {
-		return name;
+	public String getFirstName() {
+		return firstName;
 	}
 
-	public void setName(String name) {
-		this.name = name;
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
 	}
 
-	public String getSurname() {
-		return surname;
+	public String getLastName() {
+		return lastName;
 	}
 
-	public void setSurname(String surname) {
-		this.surname = surname;
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
 	}
 
 	public Gender getGender() {

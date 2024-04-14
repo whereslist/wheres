@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.auth.AuthService;
+import com.whereslist.api.nationality.Nationality;
+import com.whereslist.api.nationality.NationalityRepository;
 import com.whereslist.api.shared.enumerator.Gender;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
@@ -23,13 +25,15 @@ import jakarta.transaction.Transactional;
 @Service
 public class AccountService {
 	private final AccountRepository accountRepository;
+	private final NationalityRepository nationalityRepository;
 	private final AccountRequestMapper accountCreateRequestMapper;
 	private final PasswordEncoder passwordEncoder;
 	private final AuthService authService;
 
-	public AccountService(AccountRepository accountRepository, AccountRequestMapper accountCreateRequestMapper,
-			PasswordEncoder passwordEncoder, AuthService authService) {
+	public AccountService(AccountRepository accountRepository, NationalityRepository nationalityRepository,
+			AccountRequestMapper accountCreateRequestMapper, PasswordEncoder passwordEncoder, AuthService authService) {
 		this.accountRepository = accountRepository;
+		this.nationalityRepository = nationalityRepository;
 		this.accountCreateRequestMapper = accountCreateRequestMapper;
 		this.passwordEncoder = passwordEncoder;
 		this.authService = authService;
@@ -49,8 +53,12 @@ public class AccountService {
 	}
 
 	@Transactional
-	public void create(AccountRequestDTO accountCreateRequestDTO) {
-		Account account = accountCreateRequestMapper.toAccount(accountCreateRequestDTO, passwordEncoder);
+	public void create(AccountRequestDTO accountRequestDTO) {
+
+		Nationality nationality = nationalityRepository.findById(accountRequestDTO.nationalityId())
+				.orElseThrow(() -> new IllegalArgumentException("Nationality not found"));
+
+		Account account = accountCreateRequestMapper.toAccount(accountRequestDTO, nationality, passwordEncoder);
 		accountRepository.save(account);
 	}
 
@@ -96,10 +104,10 @@ public class AccountService {
 		updates.forEach((key, value) -> {
 			switch (key) {
 			case "name":
-				account.setName((String) value);
+				account.setFirstName((String) value);
 				break;
 			case "surname":
-				account.setSurname((String) value);
+				account.setLastName((String) value);
 				break;
 			case "gender":
 				account.setGender(Gender.convertValue((String) value));

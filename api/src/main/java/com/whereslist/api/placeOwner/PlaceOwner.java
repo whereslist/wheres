@@ -32,7 +32,7 @@ public class PlaceOwner {
 
 	/** The places of the owner. */
 	@JsonIgnore
-	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy="placeOwner", orphanRemoval = true)
 	private List<Place> places;
 
 	public PlaceOwner() {

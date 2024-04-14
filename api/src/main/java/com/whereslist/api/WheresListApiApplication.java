@@ -12,6 +12,8 @@ import com.whereslist.api.category.Section;
 import com.whereslist.api.city.City;
 import com.whereslist.api.city.CityRepository;
 import com.whereslist.api.country.Country;
+import com.whereslist.api.nationality.Nationality;
+import com.whereslist.api.nationality.NationalityRepository;
 import com.whereslist.api.state.State;
 import com.whereslist.api.text.Text;
 
@@ -21,6 +23,27 @@ public class WheresListApiApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(WheresListApiApplication.class, args);
 	}
+
+	@Bean
+	CommandLineRunner initNationality(NationalityRepository nationalityRepository) {
+		return args -> {
+			nationalityRepository.deleteAll();
+
+			// Nationaltiy
+			Nationality nationality = new Nationality();
+			nationality.setName("United States");
+
+			// Nationaltiy Text
+			Text nationalityText = new Text();
+			nationalityText.setTranslations(null);
+
+			nationality.setText(nationalityText);
+
+			nationalityRepository.save(nationality);
+
+		};
+	}
+
 	@Bean
 	CommandLineRunner initCity(CityRepository cityRepository) {
 		return args -> {

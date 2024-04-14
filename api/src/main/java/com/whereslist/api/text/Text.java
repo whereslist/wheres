@@ -1,5 +1,6 @@
 package com.whereslist.api.text;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,7 +24,9 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "texts")
-public final class Text {
+public final class Text implements Serializable {
+
+	private static final long serialVersionUID = 701250980332247154L;
 
 	/** The unique identifier of the text. */
 	@Id

@@ -3,12 +3,12 @@ package com.whereslist.api.accountSecurityInfo;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-import org.hibernate.validator.constraints.Length;
-
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.Account;
+import com.whereslist.api.nationality.Nationality;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -57,10 +57,8 @@ public final class AccountSecurityDetail implements Serializable {
 	private LocalDate dateOfBirth;
 
 	/** The nationality of the account holder. */
-	@Column(length = 30, nullable = false)
-	@Length(min = 1, max = 30)
-	@NotBlank(message = "The nationality cannot be blank")
-	private String nationality;
+	@OneToOne(cascade = CascadeType.PERSIST, optional = false, orphanRemoval = true)
+	private Nationality nationality;
 
 	/** The pin code to confirm the account. */
 	@Column(name = "pin_code", nullable = false)
@@ -99,11 +97,11 @@ public final class AccountSecurityDetail implements Serializable {
 		this.dateOfBirth = dateOfBirth;
 	}
 
-	public String getNationality() {
+	public Nationality getNationality() {
 		return nationality;
 	}
 
-	public void setNationality(String nationality) {
+	public void setNationality(Nationality nationality) {
 		this.nationality = nationality;
 	}
 

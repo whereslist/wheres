@@ -2,8 +2,6 @@ package com.whereslist.api.account;
 
 import org.springframework.stereotype.Component;
 
-import com.whereslist.api.shared.enumerator.Gender;
-
 @Component
 public class AccountResponseMapper {
 
@@ -13,49 +11,10 @@ public class AccountResponseMapper {
 			return null;
 		}
 
-		return new AccountResponseDTO(account.getUsername(), account.getName(), account.getSurname(),
+		return new AccountResponseDTO(account.getUsername(), account.getFirstName(), account.getLastName(),
 				account.getGender().getValue(), account.getSecurityDetail().getCountryIDNumber(),
-				account.getSecurityDetail().getDateOfBirth(), account.getSecurityDetail().getNationality(),
+				account.getSecurityDetail().getDateOfBirth(), account.getSecurityDetail().getNationality().getName(),
 				account.getCreatedAt(), account.getExpiresAt(), account.isEnabled());
-	}
-
-	public Account toAccount(AccountResponseDTO accountResponseDTO) {
-		if (accountResponseDTO == null) {
-			return null;
-		}
-
-		Account account = new Account(accountResponseDTO.createdAt(), accountResponseDTO.expiresAt()); /* corrigir */
-		if (accountResponseDTO.username() != null) {
-			account.setUsername(accountResponseDTO.username());
-		}
-		if (accountResponseDTO.name() != null) {
-			account.setName(accountResponseDTO.name());
-		}
-		if (accountResponseDTO.surname() != null) {
-			account.setSurname(accountResponseDTO.surname());
-		}
-		if (accountResponseDTO.gender() != null) {
-			account.setGender(Gender.convertValue(accountResponseDTO.gender()));
-		}
-		if (accountResponseDTO.countryIDNumber() != null) {
-			account.getSecurityDetail().setCountryIDNumber(accountResponseDTO.countryIDNumber());
-		}
-		if (accountResponseDTO.dateOfBirth() != null) {
-			account.getSecurityDetail().setDateOfBirth(accountResponseDTO.dateOfBirth());
-		}
-		if (accountResponseDTO.nationality() != null) {
-			account.getSecurityDetail().setNationality(accountResponseDTO.nationality());
-		}
-		if (accountResponseDTO.createdAt() != null) {
-			account.setCreatedAt(accountResponseDTO.createdAt());
-		}
-		if (accountResponseDTO.expiresAt() != null) {
-			account.setExpiresAt(accountResponseDTO.createdAt());
-		}
-		if (accountResponseDTO.isEnabled()) {
-			account.setEnabled(accountResponseDTO.isEnabled());
-		}
-		return account;
 	}
 
 }

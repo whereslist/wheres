@@ -32,10 +32,10 @@ public final class Country {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	/** The country where the establishment is located. */
+	/** The country. */
 	@Column(length = 30, nullable = false)
 	@Length(min = 1, max = 30)
-	//@NotEmpty(message = "The country cannot be empty")
+	@NotEmpty(message = "The country name cannot be empty")
 	private String name;
 
 	@JoinColumn(name = "text_id")

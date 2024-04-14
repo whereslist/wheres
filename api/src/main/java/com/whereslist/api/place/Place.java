@@ -55,8 +55,9 @@ public final class Place {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
-	@ManyToOne(cascade = CascadeType.PERSIST)
+
+	@JoinColumn(name = "place_owner_id")
+	@ManyToOne(cascade = CascadeType.PERSIST, optional = false)
 	private PlaceOwner placeOwner;
 
 	/** The alias of the place. */
