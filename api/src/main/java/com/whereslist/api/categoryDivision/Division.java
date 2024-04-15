@@ -1,7 +1,8 @@
-package com.whereslist.api.category;
+package com.whereslist.api.categoryDivision;
 
 import org.springframework.context.i18n.LocaleContextHolder;
 
+import com.whereslist.api.CategorySection.Section;
 import com.whereslist.api.text.Text;
 
 import jakarta.persistence.CascadeType;

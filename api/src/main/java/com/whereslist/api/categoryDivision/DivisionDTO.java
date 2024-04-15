@@ -1,4 +1,4 @@
-package com.whereslist.api.category;
+package com.whereslist.api.categoryDivision;
 
 public record DivisionDTO(Long id, String name) {
 

@@ -3,6 +3,7 @@ package com.whereslist.api.category;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,7 +33,7 @@ public class CategoryController {
 	}
 
 	@GetMapping("/categories/{categoryId}")
-	public ResponseEntity<CategoryDTO> findById(@PathVariable @NotNull @Positive Long categoryId) {
+	public ResponseEntity<CategoryDTO> findById(@PathVariable @NotNull @Positive @NonNull Long categoryId) {
 		CategoryDTO category = categoryService.findById(categoryId).map(categoryMapper::toDTO)
 				.orElseThrow(() -> new RecordNotFoundException(categoryId));
 		return ResponseEntity.ok(category);
@@ -49,13 +50,13 @@ public class CategoryController {
 
 	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/categories")
 	public @ResponseBody List<CategoryDTO> listByDivision(@PathVariable @NotNull @Positive Long sectionId,
-			@PathVariable @NotNull @Positive Long divisionId) {
+			@PathVariable @NotNull @Positive @NonNull Long divisionId) {
 		return categoryService.listByDivision(divisionId).stream().map(categoryMapper::toDTO).toList();
 	}
 
 	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/categories/{categoryId}")
 	public ResponseEntity<CategoryDTO> findByDivisionAndId(@PathVariable @NotNull @Positive Long sectionId,
-			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive Long categoryId) {
+			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive @NonNull Long categoryId) {
 		CategoryDTO category = categoryService.findById(categoryId).map(categoryMapper::toDTO)
 				.orElseThrow(() -> new RecordNotFoundException(categoryId));
 		return ResponseEntity.ok(category);
@@ -63,7 +64,7 @@ public class CategoryController {
 
 	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/categories/lang/{languageCode}")
 	public @ResponseBody List<CategoryDTO> listByDivisionAndLanguage(@PathVariable @NotNull @Positive Long sectionId,
-			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull String languageCode,
+			@PathVariable @NotNull @Positive @NonNull Long divisionId, @PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
 		return categoryService.listByDivisionAndLanguage(divisionId, languageCode).stream().map(categoryMapper::toDTO)
 				.toList();

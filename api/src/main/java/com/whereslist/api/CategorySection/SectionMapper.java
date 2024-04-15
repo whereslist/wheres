@@ -1,4 +1,4 @@
-package com.whereslist.api.category;
+package com.whereslist.api.CategorySection;
 
 import org.springframework.stereotype.Component;
 

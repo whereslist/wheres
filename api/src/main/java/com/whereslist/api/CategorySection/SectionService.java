@@ -1,10 +1,11 @@
-package com.whereslist.api.category;
+package com.whereslist.api.CategorySection;
 
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
@@ -17,7 +18,7 @@ public class SectionService {
 		this.sectionRepository = sectionRepository;
 	}
 
-	public Page<Section> listPageable(Pageable pageable) {
+	public Page<Section> listPageable(@NonNull Pageable pageable) {
 		return sectionRepository.findAll(pageable);
 	}
 
@@ -29,7 +30,7 @@ public class SectionService {
 		return sectionRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
 	}
 
-	public Optional<Section> findById(Long id) {
+	public Optional<Section> findById(@NonNull Long id) {
 		return sectionRepository.findById(id);
 	}
 }

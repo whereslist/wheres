@@ -5,9 +5,12 @@ import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.categoryDivision.Division;
+import com.whereslist.api.categoryDivision.DivisionService;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 
 @Validated
@@ -21,7 +24,7 @@ public class CategoryService {
 		this.divisionService = divisionService;
 	}
 
-	public Page<Category> listPageable(Pageable pageable) {
+	public Page<Category> listPageable(@NonNull Pageable pageable) {
 		return categoryRepository.findAll(pageable);
 	}
 
@@ -33,19 +36,19 @@ public class CategoryService {
 		return categoryRepository.findByTextTranslationsLanguageLanguageCode(languageCode);
 	}
 
-	public List<Category> listByDivision(Long divisionId) {
+	public List<Category> listByDivision(@NonNull Long divisionId) {
 		Division division = divisionService.findById(divisionId)
 				.orElseThrow(() -> new RecordNotFoundException(divisionId));
 		return categoryRepository.findByDivision(division);
 	}
 
-	public List<Category> listByDivisionAndLanguage(Long divisionId, String languageCode) {
+	public List<Category> listByDivisionAndLanguage(@NonNull Long divisionId, String languageCode) {
 		Division division = divisionService.findById(divisionId)
 				.orElseThrow(() -> new RecordNotFoundException(divisionId));
 		return categoryRepository.findByDivisionAndTextTranslationsLanguageLanguageCode(division, languageCode);
 	}
 
-	public Optional<Category> findById(Long id) {
+	public Optional<Category> findById(@NonNull Long id) {
 		return categoryRepository.findById(id);
 	}
 }

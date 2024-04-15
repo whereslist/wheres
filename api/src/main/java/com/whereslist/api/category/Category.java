@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.context.i18n.LocaleContextHolder;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.whereslist.api.categoryDivision.Division;
 import com.whereslist.api.place.Place;
 import com.whereslist.api.text.Text;
 

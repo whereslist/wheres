@@ -1,8 +1,9 @@
-package com.whereslist.api.category;
+package com.whereslist.api.CategorySection;
 
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,7 +33,7 @@ public class SectionController {
 	}
 	
 	@GetMapping("/sections/{sectionId}")
-	public ResponseEntity<SectionDTO> findById(@PathVariable @NotNull @Positive Long sectionId) {
+	public ResponseEntity<SectionDTO> findById(@PathVariable @NotNull @Positive @NonNull Long sectionId) {
 		SectionDTO sectionDTO = sectionService.findById(sectionId).map(sectionMapper::toDTO)
 				.orElseThrow(() -> new RecordNotFoundException(sectionId));
 		return ResponseEntity.ok(sectionDTO);
