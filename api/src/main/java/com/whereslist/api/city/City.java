@@ -9,7 +9,6 @@ import com.whereslist.api.text.Text;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -18,7 +17,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * The city where a resource is located.
@@ -35,18 +34,20 @@ public final class City {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	/** The city where the establishment is located. */
+	/** The name of the city. */
 	@Column(length = 60, nullable = false)
 	@Length(min = 1, max = 60)
-	@NotEmpty(message = "The city cannot be empty")
+	@NotBlank(message = "The city cannot be empty")
 	private String name;
 
+	/** */
 	@JoinColumn(name = "text_id")
-	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+	@OneToOne(cascade = CascadeType.PERSIST)
 	private Text text;
 
-	@ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER, optional = false) /* remover cascade */
-	//@NotNull(message = "The state cannot be null")
+	/** The state of the city. */
+	@ManyToOne(cascade = CascadeType.PERSIST, optional = false)
+	// @NotNull(message = "The state cannot be null")
 	@Valid
 	private State state;
 

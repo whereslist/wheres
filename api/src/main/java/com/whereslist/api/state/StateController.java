@@ -27,11 +27,6 @@ public class StateController {
 		this.stateMapper = stateMapper;
 	}
 
-	@GetMapping("/states")
-	public @ResponseBody List<StateDTO> list() {
-		return stateService.list().stream().map(stateMapper::toDTO).toList();
-	}
-
 	@GetMapping("/states/{stateId}")
 	public ResponseEntity<StateDTO> findById(@PathVariable @NotNull @Positive @NonNull Long stateId) {
 		StateDTO state = stateService.findById(stateId).map(stateMapper::toDTO)
@@ -39,36 +34,27 @@ public class StateController {
 		return ResponseEntity.ok(state);
 	}
 
-	@GetMapping("/states/lang/{languageCode}")
-	public @ResponseBody List<StateDTO> listByLanguage(@PathVariable @NotNull String languageCode,
-			@RequestParam(value = "lang", required = false) String langParam) {
-		if (langParam != null) {
-			throw new IllegalArgumentException("Request was not well informed.");
-		}
-		return stateService.listByLanguage(languageCode).stream().map(stateMapper::toDTO).toList();
-	}
-
-	@GetMapping("/countries/{countryId}/states")
+	@GetMapping("/states/by-country/{countryId}")
 	public @ResponseBody List<StateDTO> listByCountry(@PathVariable @NotNull @Positive @NonNull Long countryId) {
 		return stateService.listByCountry(countryId).stream().map(stateMapper::toDTO).toList();
 	}
 
-	@GetMapping("/countries/{countryId}/states/{stateId}")
-	public ResponseEntity<StateDTO> findByCountryAndId(@PathVariable @NotNull @Positive Long countryId,
-			@PathVariable @NotNull @Positive @NonNull Long stateId) {
-		StateDTO state = stateService.findById(stateId).map(stateMapper::toDTO)
-				.orElseThrow(() -> new RecordNotFoundException(stateId));
-		return ResponseEntity.ok(state);
-	}
-
-	@GetMapping("/countries/{countryId}/states/lang/{languageCode}")
-	public @ResponseBody List<StateDTO> listByCountryAndLanguage(@PathVariable @NotNull @Positive @NonNull Long countryId,
-			@PathVariable @NotNull String languageCode,
+	@GetMapping("/states/by-country/{countryId}/lang/{languageCode}")
+	public @ResponseBody List<StateDTO> listByCountryAndLanguage(
+			@PathVariable @NotNull @Positive @NonNull Long countryId, @PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
 		if (langParam != null) {
 			throw new IllegalArgumentException("Request was not well informed.");
 		}
 		return stateService.listByCountryAndLanguage(countryId, languageCode).stream().map(stateMapper::toDTO).toList();
+	}
+
+	@GetMapping("/states/{stateId}/countries/{countryId}") // ?
+	public ResponseEntity<StateDTO> findByStateIdAndCountry(@PathVariable @NotNull @Positive @NonNull Long stateId,
+			@PathVariable @NotNull @Positive Long countryId) {
+		StateDTO stateDTO = stateService.findById(stateId).map(stateMapper::toDTO)
+				.orElseThrow(() -> new RecordNotFoundException(stateId));
+		return ResponseEntity.ok(stateDTO);
 	}
 
 }

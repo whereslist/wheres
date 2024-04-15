@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,40 +31,35 @@ public class AddressController {
 		this.addressService = addressService;
 	}
 
-	@GetMapping("/public/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses")
-	public @ResponseBody List<Address> listByCity(@PathVariable @NotNull @Positive Long countryId,
-			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId) {
-		return addressService.listForCity(cityId);
-	}
-
-	@GetMapping("/public/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
-	public ResponseEntity<Address> findById(@PathVariable @NotNull @Positive Long countryId,
-			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId,
-			@PathVariable @NotNull @Positive Long addressId) {
+	@GetMapping("/public/addresses/{addressId}")
+	public ResponseEntity<Address> findById(@PathVariable @NotNull @Positive @NonNull Long addressId) {
 		Address address = addressService.findById(addressId).orElseThrow(() -> new RecordNotFoundException(addressId));
 		return ResponseEntity.ok(address);
 	}
 
-	@PostMapping("/auth/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses")
-	public ResponseEntity<Address> create(@PathVariable @NotNull @Positive Long countryId,
-			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId,
-			@RequestBody @Valid Address address) {
+	@GetMapping("/public/addresses/by-city/{cityId}")
+	public @ResponseBody List<Address> listByCity(@PathVariable @NotNull @Positive @NonNull Long cityId) {
+		return addressService.listByCity(cityId);
+	}
+
+	@PostMapping("/auth/addresses")
+	public ResponseEntity<Address> create(@RequestBody @Valid Address address) {
 		Address createdAddress = addressService.create(address);
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdAddress);
 	}
 
 	@PutMapping("/auth/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
 	public ResponseEntity<Address> update(@PathVariable @NotNull @Positive Long countryId,
-			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive Long cityId,
-			@PathVariable @NotNull @Positive Long addressId, @RequestBody @Valid Address address) {
+			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive @NonNull Long cityId,
+			@PathVariable @NotNull @Positive @NonNull Long addressId, @RequestBody @Valid Address address) {
 		Optional<Address> updatedAddress = addressService.update(addressId, address, cityId);
 		return updatedAddress.map(recordUpdated -> ResponseEntity.ok().body(recordUpdated))
 				.orElse(ResponseEntity.notFound().build());
 	}
 
-	@DeleteMapping("/private/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
-	public void delete(@PathVariable @NotNull @Positive Long countryId, @PathVariable @NotNull @Positive Long stateId,
-			@PathVariable @NotNull @Positive Long cityId, @PathVariable @NotNull @Positive Long addressId) {
+	@DeleteMapping("/private/addresses/{addressId}")
+	public void delete(@PathVariable @NotNull @Positive @NonNull Long addressId) {
 		addressService.delete(addressId);
 	}
+
 }

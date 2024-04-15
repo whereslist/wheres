@@ -8,17 +8,15 @@ import com.whereslist.api.text.Text;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
 
 /**
- * The country where a resource is located
+ * The country where a resource is located.
  * 
  * @since 1.0
  * @author Pedro Lucas
@@ -32,14 +30,13 @@ public final class Country {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	/** The country. */
+	/** The name of the country. */
 	@Column(length = 30, nullable = false)
 	@Length(min = 1, max = 30)
-	@NotEmpty(message = "The country name cannot be empty")
+	@NotBlank(message = "The country name cannot be empty")
 	private String name;
 
-	@JoinColumn(name = "text_id")
-	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+	@OneToOne(cascade = CascadeType.PERSIST)
 	private Text text;
 
 	public Country() {

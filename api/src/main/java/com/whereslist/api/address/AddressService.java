@@ -28,7 +28,7 @@ public class AddressService {
 		return addressRepository.findAll(pageable);
 	}
 
-	public List<Address> listForCity(@NonNull Long cityId) {
+	public List<Address> listByCity(@NonNull Long cityId) {
 		City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
 		return addressRepository.findByCity(city);
 	}
@@ -50,10 +50,6 @@ public class AddressService {
 			City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
 
 			existingAddress.setCity(city);
-			existingAddress.setAddressType(address.getAddressType());
-			existingAddress.setAddressName(address.getAddressName());
-			existingAddress.setNumber(address.getNumber());
-			existingAddress.setAdditionalComplements(address.getAdditionalComplements());
 			existingAddress.setPostalCode(address.getPostalCode());
 
 			return addressRepository.save(existingAddress);

@@ -27,44 +27,21 @@ public class CityController {
 		this.cityMapper = cityMapper;
 	}
 
-	@GetMapping("/cities")
-	public @ResponseBody List<CityDTO> list() {
-		return cityService.list().stream().map(cityMapper::toDTO).toList();
-	}
-
-	@GetMapping("/cities/{citieId}")
+	@GetMapping("/cities/{cityId}")
 	public ResponseEntity<CityDTO> findById(@PathVariable @NotNull @Positive @NonNull Long cityId) {
 		CityDTO city = cityService.findById(cityId).map(cityMapper::toDTO)
 				.orElseThrow(() -> new RecordNotFoundException(cityId));
 		return ResponseEntity.ok(city);
 	}
 
-	@GetMapping("/cities/lang/{languageCode}")
-	public @ResponseBody List<CityDTO> listByLanguage(@PathVariable @NotNull String languageCode,
-			@RequestParam(value = "lang", required = false) String langParam) {
-		if (langParam != null) {
-			throw new IllegalArgumentException("Request was not well informed.");
-		}
-		return cityService.listByLanguage(languageCode).stream().map(cityMapper::toDTO).toList();
-	}
-
-	@GetMapping("/countries/{countryId}/states/{stateId}/cities")
-	public @ResponseBody List<CityDTO> listByState(@PathVariable @NotNull @Positive Long countryId,
-			@PathVariable @NotNull @Positive @NonNull Long stateId) {
+	@GetMapping("/cities/by-state/{stateId}")
+	public @ResponseBody List<CityDTO> listByState(@PathVariable @NotNull @Positive @NonNull Long stateId) {
 		return cityService.listByState(stateId).stream().map(cityMapper::toDTO).toList();
 	}
 
-	@GetMapping("/countries/{countryId}/states/{stateId}/cities/{citieId}")
-	public ResponseEntity<CityDTO> findByStateAndId(@PathVariable @NotNull @Positive Long countryId,
-			@PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive @NonNull Long cityId) {
-		CityDTO city = cityService.findById(cityId).map(cityMapper::toDTO)
-				.orElseThrow(() -> new RecordNotFoundException(cityId));
-		return ResponseEntity.ok(city);
-	}
-
-	@GetMapping("/countries/{countryId}/states/{stateId}/cities/lang/{languageCode}")
-	public @ResponseBody List<CityDTO> listByStateAndLanguage(@PathVariable @NotNull @Positive Long countryId,
-			@PathVariable @NotNull @Positive @NonNull Long stateId, @PathVariable @NotNull String languageCode,
+	@GetMapping("/cities/by-state/{stateId}/lang/{languageCode}")
+	public @ResponseBody List<CityDTO> listByStateAndLanguage(@PathVariable @NotNull @Positive @NonNull Long stateId,
+			@PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
 		if (langParam != null) {
 			throw new IllegalArgumentException("Request was not well informed.");
@@ -72,5 +49,12 @@ public class CityController {
 		return cityService.listByStateAndLanguage(stateId, languageCode).stream().map(cityMapper::toDTO).toList();
 	}
 
+	@GetMapping("/cities/{cityId}/states/{stateId}") // ?
+	public ResponseEntity<CityDTO> findByCityIdAndState(@PathVariable @NotNull @Positive @NonNull Long cityId,
+			@PathVariable @NotNull @Positive Long stateId) {
+		CityDTO city = cityService.findById(cityId).map(cityMapper::toDTO)
+				.orElseThrow(() -> new RecordNotFoundException(cityId));
+		return ResponseEntity.ok(city);
+	}
 
 }
