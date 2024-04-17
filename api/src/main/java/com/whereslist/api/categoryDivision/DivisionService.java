@@ -9,8 +9,8 @@ import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import com.whereslist.api.CategorySection.Section;
-import com.whereslist.api.CategorySection.SectionRepository;
+import com.whereslist.api.categorySection.Section;
+import com.whereslist.api.categorySection.SectionRepository;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 
 @Validated

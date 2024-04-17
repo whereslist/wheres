@@ -1,8 +1,8 @@
 package com.whereslist.api.city;
 
 import org.hibernate.validator.constraints.Length;
-import org.springframework.context.i18n.LocaleContextHolder;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.state.State;
 import com.whereslist.api.text.Text;
 
@@ -12,12 +12,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * The city where a resource is located.
@@ -41,13 +41,13 @@ public final class City {
 	private String name;
 
 	/** */
-	@JoinColumn(name = "text_id")
+	@JsonIgnore
 	@OneToOne(cascade = CascadeType.PERSIST)
 	private Text text;
 
 	/** The state of the city. */
 	@ManyToOne(cascade = CascadeType.PERSIST, optional = false)
-	// @NotNull(message = "The state cannot be null")
+	@NotNull(message = "The state cannot be null")
 	@Valid
 	private State state;
 
@@ -60,16 +60,7 @@ public final class City {
 	}
 
 	public String getName() {
-		String lang = LocaleContextHolder.getLocale().getLanguage();
-		if (lang.equals("en")) {
-			return name;
-		}
-		String translation = this.text.getTextTranslated(lang);
-
-		if (translation != null) {
-			return translation;
-		}
-		return name;
+		return this.text.getTextTranslated(name);
 	}
 
 	public void setName(String name) {

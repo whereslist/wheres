@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.whereslist.api.CategorySection.Section;
+import com.whereslist.api.categorySection.Section;
 
 public interface DivisionRepository extends JpaRepository<Division, Long> {
 	@Query("SELECT d FROM Division d WHERE d.section = :section")

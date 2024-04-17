@@ -31,14 +31,14 @@ public class CategoryController {
 	public @ResponseBody List<CategoryDTO> list() {
 		return categoryService.list().stream().map(categoryMapper::toDTO).toList();
 	}
-
+/*
 	@GetMapping("/categories/{categoryId}")
 	public ResponseEntity<CategoryDTO> findById(@PathVariable @NotNull @Positive @NonNull Long categoryId) {
 		CategoryDTO category = categoryService.findById(categoryId).map(categoryMapper::toDTO)
 				.orElseThrow(() -> new RecordNotFoundException(categoryId));
 		return ResponseEntity.ok(category);
 	}
-
+*/
 	@GetMapping("/categories/lang/{languageCode}")
 	public @ResponseBody List<CategoryDTO> listByLanguage(@PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
@@ -53,7 +53,7 @@ public class CategoryController {
 			@PathVariable @NotNull @Positive @NonNull Long divisionId) {
 		return categoryService.listByDivision(divisionId).stream().map(categoryMapper::toDTO).toList();
 	}
-
+/*
 	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/categories/{categoryId}")
 	public ResponseEntity<CategoryDTO> findByDivisionAndId(@PathVariable @NotNull @Positive Long sectionId,
 			@PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive @NonNull Long categoryId) {
@@ -61,7 +61,7 @@ public class CategoryController {
 				.orElseThrow(() -> new RecordNotFoundException(categoryId));
 		return ResponseEntity.ok(category);
 	}
-
+*/
 	@GetMapping("/sections/{sectionId}/divisions/{divisionId}/categories/lang/{languageCode}")
 	public @ResponseBody List<CategoryDTO> listByDivisionAndLanguage(@PathVariable @NotNull @Positive Long sectionId,
 			@PathVariable @NotNull @Positive @NonNull Long divisionId, @PathVariable @NotNull String languageCode,

@@ -20,27 +20,27 @@ import jakarta.validation.constraints.Positive;
 @RequestMapping("/api/public")
 public class CityController {
 	private final CityService cityService;
-	private final CityMapper cityMapper;
+	private final CityResponseMapper cityMapper;
 
-	public CityController(CityService cityService, CityMapper cityMapper) {
+	public CityController(CityService cityService, CityResponseMapper cityMapper) {
 		this.cityService = cityService;
 		this.cityMapper = cityMapper;
 	}
 
 	@GetMapping("/cities/{cityId}")
-	public ResponseEntity<CityDTO> findById(@PathVariable @NotNull @Positive @NonNull Long cityId) {
-		CityDTO city = cityService.findById(cityId).map(cityMapper::toDTO)
+	public ResponseEntity<CityResponseDTO> findById(@PathVariable @NotNull @Positive @NonNull Long cityId) {
+		CityResponseDTO city = cityService.findById(cityId).map(cityMapper::toDTO)
 				.orElseThrow(() -> new RecordNotFoundException(cityId));
 		return ResponseEntity.ok(city);
 	}
 
 	@GetMapping("/cities/by-state/{stateId}")
-	public @ResponseBody List<CityDTO> listByState(@PathVariable @NotNull @Positive @NonNull Long stateId) {
+	public @ResponseBody List<CityResponseDTO> listByState(@PathVariable @NotNull @Positive @NonNull Long stateId) {
 		return cityService.listByState(stateId).stream().map(cityMapper::toDTO).toList();
 	}
 
 	@GetMapping("/cities/by-state/{stateId}/lang/{languageCode}")
-	public @ResponseBody List<CityDTO> listByStateAndLanguage(@PathVariable @NotNull @Positive @NonNull Long stateId,
+	public @ResponseBody List<CityResponseDTO> listByStateAndLanguage(@PathVariable @NotNull @Positive @NonNull Long stateId,
 			@PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
 		if (langParam != null) {
@@ -50,9 +50,9 @@ public class CityController {
 	}
 
 	@GetMapping("/cities/{cityId}/states/{stateId}") // ?
-	public ResponseEntity<CityDTO> findByCityIdAndState(@PathVariable @NotNull @Positive @NonNull Long cityId,
+	public ResponseEntity<CityResponseDTO> findByCityIdAndState(@PathVariable @NotNull @Positive @NonNull Long cityId,
 			@PathVariable @NotNull @Positive Long stateId) {
-		CityDTO city = cityService.findById(cityId).map(cityMapper::toDTO)
+		CityResponseDTO city = cityService.findById(cityId).map(cityMapper::toDTO)
 				.orElseThrow(() -> new RecordNotFoundException(cityId));
 		return ResponseEntity.ok(city);
 	}

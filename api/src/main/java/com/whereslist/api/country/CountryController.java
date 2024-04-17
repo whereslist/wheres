@@ -20,15 +20,15 @@ import jakarta.validation.constraints.Positive;
 @RequestMapping("/api/public/countries")
 public class CountryController {
 	private final CountryService countryService;
-	private final CountryMapper countryMapper;
+	private final CountryResponseMapper countryMapper;
 
-	public CountryController(CountryService countryService, CountryMapper countryMapper) {
+	public CountryController(CountryService countryService, CountryResponseMapper countryMapper) {
 		this.countryService = countryService;
 		this.countryMapper = countryMapper;
 	}
 
 	@GetMapping
-	public @ResponseBody List<CountryDTO> list() {
+	public @ResponseBody List<CountryResponseDTO> list() {
 		return countryService.list().stream().map(countryMapper::toDTO).toList();
 	}
 
@@ -40,7 +40,7 @@ public class CountryController {
 	}
 
 	@GetMapping("/lang/{languageCode}")
-	public @ResponseBody List<CountryDTO> listByLanguage(@PathVariable @NotNull String languageCode,
+	public @ResponseBody List<CountryResponseDTO> listByLanguage(@PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
 		if (langParam != null) {
 			throw new IllegalArgumentException("Request was not well informed.");

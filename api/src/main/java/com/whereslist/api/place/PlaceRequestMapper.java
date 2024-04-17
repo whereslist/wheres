@@ -2,23 +2,14 @@ package com.whereslist.api.place;
 
 import org.springframework.stereotype.Component;
 
+import com.whereslist.api.address.Address;
+import com.whereslist.api.category.Category;
 import com.whereslist.api.shared.model.Alias;
 
 @Component
 public class PlaceRequestMapper {
 
-	public PlaceRequestDTO toDTO(Place place) {
-
-		if (place == null) {
-			return null;
-		}
-
-		return new PlaceRequestDTO(place.getAlias().getAliasName(), place.getName(), place.getPhoto(),
-				place.getAddress(), place.getPhoneNumber(), place.getCategory(), place.getFilter());
-
-	}
-
-	public Place toPlace(PlaceRequestDTO placeRequestDTO) {
+	public Place toPlace(PlaceRequestDTO placeRequestDTO, Address address, Category category) {
 		if (placeRequestDTO == null) {
 			return null;
 		}
@@ -34,14 +25,14 @@ public class PlaceRequestMapper {
 		if (placeRequestDTO.photo() != null) {
 			place.setPhoto(placeRequestDTO.photo());
 		}
-		if (placeRequestDTO.address() != null) {
-			place.setAddress(placeRequestDTO.address());
+		if (placeRequestDTO.addressRequestDTO() != null) {
+			place.setAddress(address);
 		}
 		if (placeRequestDTO.phoneNumber() != null) {
 			place.setPhoneNumber(placeRequestDTO.phoneNumber());
 		}
-		if (placeRequestDTO.category() != null) {
-			place.setCategory(placeRequestDTO.category());
+		if (placeRequestDTO.categoryId() != null) {
+			place.setCategory(category);
 		}
 		if (placeRequestDTO.filter() != null) {
 			place.setFilter(placeRequestDTO.filter());

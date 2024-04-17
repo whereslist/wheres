@@ -37,14 +37,14 @@ public class AddressController {
 		return ResponseEntity.ok(address);
 	}
 
-	@GetMapping("/public/addresses/by-city/{cityId}")
-	public @ResponseBody List<Address> listByCity(@PathVariable @NotNull @Positive @NonNull Long cityId) {
-		return addressService.listByCity(cityId);
+	@GetMapping("/public/addresses/by-district/{districtId}")
+	public @ResponseBody List<Address> listByDistrict(@PathVariable @NotNull @Positive @NonNull Long districtId) {
+		return addressService.listByDistrict(districtId);
 	}
 
 	@PostMapping("/auth/addresses")
-	public ResponseEntity<Address> create(@RequestBody @Valid Address address) {
-		Address createdAddress = addressService.create(address);
+	public ResponseEntity<Address> create(@RequestBody @Valid AddressRequestDTO addressRequestDTO) {
+		Address createdAddress = addressService.create(addressRequestDTO);
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdAddress);
 	}
 

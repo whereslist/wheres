@@ -38,7 +38,7 @@ public final class Person {
 	@Valid
 	private Alias alias;
 
-	/** The user account of the person. */
+	/** The account of the person. */
 	@JoinColumn(name = "account_id", unique = true)
 	@JsonIgnore
 	@NotNull(message = "The user account cannot be null")

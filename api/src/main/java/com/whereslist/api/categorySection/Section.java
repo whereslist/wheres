@@ -1,16 +1,13 @@
-package com.whereslist.api.CategorySection;
+package com.whereslist.api.categorySection;
 
-import org.springframework.context.i18n.LocaleContextHolder;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.text.Text;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
@@ -34,8 +31,8 @@ public final class Section {
 	private String name;
 
 	/** The text of the section. */
-	@JoinColumn(name = "text_id")
-	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+	@JsonIgnore
+	@OneToOne(cascade = CascadeType.PERSIST)
 	private Text text;
 
 	public Section() {
@@ -56,16 +53,7 @@ public final class Section {
 	}
 
 	public String getName() {
-		String lang = LocaleContextHolder.getLocale().getLanguage();
-		if (lang.equals("en")) {
-			return name;
-		}
-		String translation = this.text.getTextTranslated(lang);
-
-		if (translation != null) {
-			return translation;
-		}
-		return name;
+		return this.text.getTextTranslated(name);
 	}
 
 	public void setName(String name) {

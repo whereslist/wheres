@@ -1,7 +1,6 @@
 package com.whereslist.api.shared.config;
 
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.lang.NonNull;
 import org.springframework.web.servlet.LocaleResolver;
@@ -11,7 +10,6 @@ import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 import org.springframework.web.servlet.i18n.SessionLocaleResolver;
 
 @Configuration
-@ComponentScan(basePackages = "com.whereslist.whereslistapi.config")
 public class MvcConfig implements WebMvcConfigurer {
 
     @Bean

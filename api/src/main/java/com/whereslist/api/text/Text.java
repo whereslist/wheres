@@ -3,6 +3,9 @@ package com.whereslist.api.text;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+
+import org.springframework.context.i18n.LocaleContextHolder;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.translation.Translation;
@@ -54,9 +57,20 @@ public final class Text implements Serializable {
 		this.id = id;
 	}
 
-	public String getTextTranslated(String languageCode) {
+	public String getTextTranslated(String name) {
+		return Optional.ofNullable(getTranslation()).map(translation -> translation).orElse(name);
+	}
+
+	public String getTranslation() {
+
+		String lang = LocaleContextHolder.getLocale().getLanguage();
+
+		if (lang.equals("en")) {
+			return null;
+		}
+
 		for (Translation translation : this.translations) {
-			if (translation.getLanguage().getLanguageCode().equals(languageCode)) {
+			if (translation.getLanguage().getLanguageCode().equals(lang)) {
 				return translation.getName();
 			}
 		}

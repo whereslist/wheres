@@ -2,8 +2,6 @@ package com.whereslist.api.category;
 
 import java.util.List;
 
-import org.springframework.context.i18n.LocaleContextHolder;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.categoryDivision.Division;
 import com.whereslist.api.place.Place;
@@ -41,7 +39,7 @@ public final class Category {
 	private String name;
 
 	/** The text of the category. */
-	@JoinColumn(name = "text_id")
+	@JsonIgnore
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	@Valid
 	private Text text;
@@ -76,16 +74,7 @@ public final class Category {
 	}
 
 	public String getName() {
-		String lang = LocaleContextHolder.getLocale().getLanguage();
-		if (lang.equals("en")) {
-			return name;
-		}
-		String translation = this.text.getTextTranslated(lang);
-
-		if (translation != null) {
-			return translation;
-		}
-		return name;
+		return this.text.getTextTranslated(name);
 	}
 
 	public void setName(String name) {

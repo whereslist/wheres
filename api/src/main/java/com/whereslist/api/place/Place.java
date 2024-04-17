@@ -56,7 +56,6 @@ public final class Place {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@JoinColumn(name = "place_owner_id")
 	@ManyToOne(cascade = CascadeType.PERSIST, optional = false)
 	private PlaceOwner placeOwner;
 

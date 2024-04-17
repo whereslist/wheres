@@ -1,8 +1,7 @@
 package com.whereslist.api.categoryDivision;
 
-import org.springframework.context.i18n.LocaleContextHolder;
-
-import com.whereslist.api.CategorySection.Section;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.whereslist.api.categorySection.Section;
 import com.whereslist.api.text.Text;
 
 import jakarta.persistence.CascadeType;
@@ -35,7 +34,7 @@ public final class Division {
 	private String name;
 
 	/** The text of the division. */
-	@JoinColumn(name = "text_id")
+	@JsonIgnore
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	private Text text;
 
@@ -63,16 +62,7 @@ public final class Division {
 	}
 
 	public String getName() {
-		String lang = LocaleContextHolder.getLocale().getLanguage();
-		if (lang.equals("en")) {
-			return name;
-		}
-		String translation = this.text.getTextTranslated(lang);
-
-		if (translation != null) {
-			return translation;
-		}
-		return name;
+		return this.text.getTextTranslated(name);
 	}
 
 	public void setName(String name) {

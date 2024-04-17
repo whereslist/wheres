@@ -1,7 +1,6 @@
 package com.whereslist.api.category;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -48,7 +47,7 @@ public class CategoryService {
 		return categoryRepository.findByDivisionAndTextTranslationsLanguageLanguageCode(division, languageCode);
 	}
 
-	public Optional<Category> findById(@NonNull Long id) {
-		return categoryRepository.findById(id);
+	public Category findById(@NonNull Long id) {
+		return categoryRepository.findById(id).orElseThrow(() -> new RecordNotFoundException(id));
 	}
 }

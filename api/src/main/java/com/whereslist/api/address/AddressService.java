@@ -9,48 +9,61 @@ import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import com.whereslist.api.city.City;
-import com.whereslist.api.city.CityRepository;
+import com.whereslist.api.district.District;
+import com.whereslist.api.district.DistrictRepository;
+import com.whereslist.api.postalCode.PostalCode;
+import com.whereslist.api.postalCode.PostalCodeService;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 
 @Validated
 @Service
 public class AddressService {
 	private final AddressRepository addressRepository;
-	private final CityRepository cityRepository;
+	private final DistrictRepository districtRepository;
+	private final PostalCodeService postalCodeService;
+	private final AddressRequestMapper addressRequestMapper;
 
-	public AddressService(AddressRepository addressRepository, CityRepository cityRepository) {
+	public AddressService(AddressRepository addressRepository, DistrictRepository districtRepository,
+			PostalCodeService postalCodeService, AddressRequestMapper addressRequestMapper) {
 		this.addressRepository = addressRepository;
-		this.cityRepository = cityRepository;
+		this.districtRepository = districtRepository;
+		this.postalCodeService = postalCodeService;
+		this.addressRequestMapper = addressRequestMapper;
 	}
 
 	public Page<Address> listPageable(@NonNull Pageable pageable) {
 		return addressRepository.findAll(pageable);
 	}
 
-	public List<Address> listByCity(@NonNull Long cityId) {
-		City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
-		return addressRepository.findByCity(city);
+	public List<Address> listByDistrict(@NonNull Long districtId) {
+		District district = districtRepository.findById(districtId)
+				.orElseThrow(() -> new RecordNotFoundException(districtId));
+		return addressRepository.findByDistrict(district);
 	}
 
 	public Optional<Address> findById(@NonNull Long addressId) {
 		return addressRepository.findById(addressId);
 	}
 
-	public Address create(Address address) {
-		Long cityId = address.getCity().getId();
-		City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
-		address.setCity(city);
+	public Address create(AddressRequestDTO addressRequestDTO) {
+		Long districtId = addressRequestDTO.districtId();
+
+		District district = districtRepository.findById(districtId)
+				.orElseThrow(() -> new RecordNotFoundException(districtId));
+
+		PostalCode postalCode = postalCodeService.findByIdOrCreate(addressRequestDTO.postalCodeRequestDTO());
+
+		Address address = addressRequestMapper.toAddress(addressRequestDTO, district, postalCode);
 		return addressRepository.save(address);
 	}
 
-	public Optional<Address> update(@NonNull Long addressId, Address address, @NonNull Long cityId) {
+	public Optional<Address> update(@NonNull Long addressId, Address address, @NonNull Long districtId) {
 
 		return addressRepository.findById(addressId).map(existingAddress -> {
-			City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
+			District district = districtRepository.findById(districtId)
+					.orElseThrow(() -> new RecordNotFoundException(districtId));
 
-			existingAddress.setCity(city);
-			existingAddress.setPostalCode(address.getPostalCode());
+			existingAddress.setDistrict(district);
 
 			return addressRepository.save(existingAddress);
 		});

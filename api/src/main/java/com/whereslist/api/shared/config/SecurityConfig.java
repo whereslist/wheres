@@ -31,7 +31,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import com.whereslist.api.account.UserDetailService;
 
 @Configuration
-@EnableMethodSecurity()
+@EnableMethodSecurity
 @EnableWebSecurity
 public class SecurityConfig<S extends Session> {
 	private FindByIndexNameSessionRepository<S> sessionRepository;
@@ -49,17 +49,23 @@ public class SecurityConfig<S extends Session> {
 				new ClearSiteDataHeaderWriter(Directive.ALL));
 
 		httpSecurity.cors(Customizer.withDefaults()).csrf(csrf -> csrf.disable())
-				.authorizeHttpRequests(authorize -> authorize.requestMatchers("/api/public/**").permitAll()
-						.requestMatchers("/api/auth/**").hasAnyRole("ADMIN", "USER").requestMatchers("/api/private/**")
-						.hasRole("ADMIN").anyRequest().authenticated())
+				.authorizeHttpRequests(authorize -> authorize
+						.requestMatchers("/api/public/**").permitAll()
+						.requestMatchers("/api/auth/**").hasAnyRole("ADMIN", "USER")
+						.requestMatchers("/api/private/**").hasRole("ADMIN")
+						.anyRequest().authenticated())
 				.userDetailsService(userDetailService)
-				.sessionManagement(session -> session.sessionFixation().migrateSession()
+				.sessionManagement(session -> session
+						.sessionFixation().migrateSession()
 						.invalidSessionUrl("/api/public/authentication/login?invalid")
 						.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED).maximumSessions(2)
 						.maxSessionsPreventsLogin(false).expiredUrl("/api/public/authentication/login?expired")
 						.sessionRegistry(sessionRegistry()))
-				.logout(logout -> logout.addLogoutHandler(clearSiteData).deleteCookies("SESSION")
-						.invalidateHttpSession(true).logoutUrl("/api/auth/authentication/logout")
+				.logout(logout -> logout
+						.addLogoutHandler(clearSiteData)
+						.deleteCookies("SESSION")
+						.invalidateHttpSession(true)
+						.logoutUrl("/api/auth/authentication/logout")
 						.logoutSuccessUrl("/api/public/authentication/login?logout")
 						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.OK)))
 				.httpBasic(Customizer.withDefaults());

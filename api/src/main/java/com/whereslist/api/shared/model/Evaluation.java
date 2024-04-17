@@ -6,9 +6,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.whereslist.api.review.Review;
 import com.whereslist.api.shared.enumerator.PriceRange;
 import com.whereslist.api.shared.exception.ArgumentNullException;
@@ -88,8 +88,8 @@ public final class Evaluation {
 
 		PriceRange mostFrequentPriceRange = null;
 		int maxCount = 0;
-
-		for (Map.Entry<PriceRange, Integer> entry : priceRangeCount.entrySet()) {
+		
+		for (Entry<PriceRange, Integer> entry : priceRangeCount.entrySet()) {
 			if (entry.getValue() > maxCount) {
 				mostFrequentPriceRange = entry.getKey();
 				maxCount = entry.getValue();

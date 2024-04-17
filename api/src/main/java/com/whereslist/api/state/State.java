@@ -1,8 +1,8 @@
 package com.whereslist.api.state;
 
 import org.hibernate.validator.constraints.Length;
-import org.springframework.context.i18n.LocaleContextHolder;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.country.Country;
 import com.whereslist.api.text.Text;
 
@@ -12,11 +12,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * The state where a resource is located.
@@ -36,17 +37,23 @@ public final class State {
 	/** The name of the state. */
 	@Column(length = 30, nullable = false)
 	@Length(min = 1, max = 30)
-	// @NotEmpty(message = "The state cannot be empty")
+	@NotBlank(message = "The state cannot be blank")
 	private String name;
 
+	@JsonIgnore
+	private int initialPostalCodeRange;
+
+	@JsonIgnore
+	private int finalPostalCodeRange;
+
 	/** */
-	@JoinColumn(name = "text_id")
+	@JsonIgnore
 	@OneToOne(cascade = CascadeType.PERSIST)
 	private Text text;
 
 	/** The country of the state. */
 	@ManyToOne(cascade = CascadeType.PERSIST, optional = false)
-	// @NotNull(message = "The country cannot be null")
+	@NotNull(message = "The country cannot be null")
 	@Valid
 	private Country country;
 
@@ -59,20 +66,27 @@ public final class State {
 	}
 
 	public String getName() {
-		String lang = LocaleContextHolder.getLocale().getLanguage();
-		if (lang.equals("en")) {
-			return name;
-		}
-		String translation = this.text.getTextTranslated(lang);
-
-		if (translation != null) {
-			return translation;
-		}
-		return name;
+		return this.text.getTextTranslated(name);
 	}
 
 	public void setName(String name) {
 		this.name = name;
+	}
+
+	public int getInitialPostalCodeRange() {
+		return initialPostalCodeRange;
+	}
+
+	public void setInitialPostalCodeRange(int initialPostalCodeRange) {
+		this.initialPostalCodeRange = initialPostalCodeRange;
+	}
+
+	public int getFinalPostalCodeRange() {
+		return finalPostalCodeRange;
+	}
+
+	public void setFinalPostalCodeRange(int finalPostalCodeRange) {
+		this.finalPostalCodeRange = finalPostalCodeRange;
 	}
 
 	public Text getText() {

@@ -1,4 +1,4 @@
-package com.whereslist.api.CategorySection;
+package com.whereslist.api.categorySection;
 
 import java.util.List;
 

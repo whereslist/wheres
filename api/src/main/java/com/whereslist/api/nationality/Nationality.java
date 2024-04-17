@@ -3,7 +3,6 @@ package com.whereslist.api.nationality;
 import java.io.Serializable;
 
 import org.hibernate.validator.constraints.Length;
-import org.springframework.context.i18n.LocaleContextHolder;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.text.Text;
@@ -55,16 +54,7 @@ public final class Nationality implements Serializable {
 	}
 
 	public String getName() {
-		String lang = LocaleContextHolder.getLocale().getLanguage();
-		if (lang.equals("en")) {
-			return name;
-		}
-		String translation = this.text.getTextTranslated(lang);
-
-		if (translation != null) {
-			return translation;
-		}
-		return name;
+		return this.text.getTextTranslated(name);
 	}
 
 	public void setName(String name) {

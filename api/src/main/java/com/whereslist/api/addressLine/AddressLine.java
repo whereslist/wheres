@@ -2,14 +2,11 @@ package com.whereslist.api.addressLine;
 
 import org.hibernate.validator.constraints.Length;
 
-import com.whereslist.api.addressType.AddressType;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
@@ -27,10 +24,6 @@ public class AddressLine {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-
-	/** The type of the address, e.g., street, avenue. */
-	@OneToOne()
-	private AddressType addressType;
 
 	/** The name of the address, e.g., 4th, de mayo. */
 	@Column(length = 60, nullable = false)

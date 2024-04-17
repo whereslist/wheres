@@ -12,7 +12,6 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 @Service
 public class NationalityService {
-	
 	private final NationalityRepository nationalityRepository;
 
 	public NationalityService(NationalityRepository nationalityRepository) {

@@ -7,11 +7,12 @@ import org.springframework.context.annotation.Bean;
 
 import com.whereslist.api.category.Category;
 import com.whereslist.api.category.CategoryRepository;
-import com.whereslist.api.category.Division;
-import com.whereslist.api.category.Section;
+import com.whereslist.api.categoryDivision.Division;
+import com.whereslist.api.categorySection.Section;
 import com.whereslist.api.city.City;
-import com.whereslist.api.city.CityRepository;
 import com.whereslist.api.country.Country;
+import com.whereslist.api.district.District;
+import com.whereslist.api.district.DistrictRepository;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.nationality.NationalityRepository;
 import com.whereslist.api.state.State;
@@ -45,9 +46,9 @@ public class WheresListApiApplication {
 	}
 
 	@Bean
-	CommandLineRunner initCity(CityRepository cityRepository) {
+	CommandLineRunner initDistrict(DistrictRepository districtRepository) {
 		return args -> {
-			cityRepository.deleteAll();
+			districtRepository.deleteAll();
 
 			// Country
 			Country unitedStates = new Country();
@@ -76,10 +77,19 @@ public class WheresListApiApplication {
 			// City Text
 			Text coolsVilleText = new Text();
 			coolsVilleText.setTranslations(null);
-
 			coolsVille.setText(coolsVilleText);
 
-			cityRepository.save(coolsVille);
+			// District
+			District coolDistrict = new District();
+			coolDistrict.setName("Coool");
+			coolDistrict.setCity(coolsVille);
+
+			// District Text
+			Text coolsDistrictText = new Text();
+			coolsDistrictText.setTranslations(null);
+			coolDistrict.setText(coolsDistrictText);
+
+			districtRepository.save(coolDistrict);
 		};
 	}
 

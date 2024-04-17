@@ -20,27 +20,27 @@ import jakarta.validation.constraints.Positive;
 @RequestMapping("/api/public")
 public class StateController {
 	private final StateService stateService;
-	private final StateMapper stateMapper;
+	private final StateResponseMapper stateMapper;
 
-	public StateController(StateService stateService, StateMapper stateMapper) {
+	public StateController(StateService stateService, StateResponseMapper stateMapper) {
 		this.stateService = stateService;
 		this.stateMapper = stateMapper;
 	}
 
 	@GetMapping("/states/{stateId}")
-	public ResponseEntity<StateDTO> findById(@PathVariable @NotNull @Positive @NonNull Long stateId) {
-		StateDTO state = stateService.findById(stateId).map(stateMapper::toDTO)
+	public ResponseEntity<StateResponseDTO> findById(@PathVariable @NotNull @Positive @NonNull Long stateId) {
+		StateResponseDTO state = stateService.findById(stateId).map(stateMapper::toDTO)
 				.orElseThrow(() -> new RecordNotFoundException(stateId));
 		return ResponseEntity.ok(state);
 	}
 
 	@GetMapping("/states/by-country/{countryId}")
-	public @ResponseBody List<StateDTO> listByCountry(@PathVariable @NotNull @Positive @NonNull Long countryId) {
+	public @ResponseBody List<StateResponseDTO> listByCountry(@PathVariable @NotNull @Positive @NonNull Long countryId) {
 		return stateService.listByCountry(countryId).stream().map(stateMapper::toDTO).toList();
 	}
 
 	@GetMapping("/states/by-country/{countryId}/lang/{languageCode}")
-	public @ResponseBody List<StateDTO> listByCountryAndLanguage(
+	public @ResponseBody List<StateResponseDTO> listByCountryAndLanguage(
 			@PathVariable @NotNull @Positive @NonNull Long countryId, @PathVariable @NotNull String languageCode,
 			@RequestParam(value = "lang", required = false) String langParam) {
 		if (langParam != null) {
@@ -50,9 +50,9 @@ public class StateController {
 	}
 
 	@GetMapping("/states/{stateId}/countries/{countryId}") // ?
-	public ResponseEntity<StateDTO> findByStateIdAndCountry(@PathVariable @NotNull @Positive @NonNull Long stateId,
+	public ResponseEntity<StateResponseDTO> findByStateIdAndCountry(@PathVariable @NotNull @Positive @NonNull Long stateId,
 			@PathVariable @NotNull @Positive Long countryId) {
-		StateDTO stateDTO = stateService.findById(stateId).map(stateMapper::toDTO)
+		StateResponseDTO stateDTO = stateService.findById(stateId).map(stateMapper::toDTO)
 				.orElseThrow(() -> new RecordNotFoundException(stateId));
 		return ResponseEntity.ok(stateDTO);
 	}

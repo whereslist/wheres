@@ -1,8 +1,8 @@
 package com.whereslist.api.country;
 
 import org.hibernate.validator.constraints.Length;
-import org.springframework.context.i18n.LocaleContextHolder;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.text.Text;
 
 import jakarta.persistence.CascadeType;
@@ -36,6 +36,7 @@ public final class Country {
 	@NotBlank(message = "The country name cannot be empty")
 	private String name;
 
+	@JsonIgnore
 	@OneToOne(cascade = CascadeType.PERSIST)
 	private Text text;
 
@@ -57,16 +58,7 @@ public final class Country {
 	}
 
 	public String getName() {
-		String lang = LocaleContextHolder.getLocale().getLanguage();
-		if (lang.equals("en")) {
-			return name;
-		}
-		String translation = this.text.getTextTranslated(lang);
-
-		if (translation != null) {
-			return translation;
-		}
-		return name;
+		return this.text.getTextTranslated(name);
 	}
 
 	public void setName(String name) {
