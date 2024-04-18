@@ -7,8 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
-import { Password } from '../../data-access/password';
-import { AccountSecurityDetailService } from '../../data-access/account-security-detail.service';
+import { Password } from '../../data-access/model/password';
+import { AccountService } from 'src/app/accounts/data-access/account.service';
 
 @Component({
   selector: 'change-password',
@@ -29,14 +29,14 @@ import { AccountSecurityDetailService } from '../../data-access/account-security
 export class ChangePasswordComponent {
   form!: FormGroup;
 
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountSecurityDetailService: AccountSecurityDetailService) {
+  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService) {
     this.form = this.formBuilder.group({
       password: ['', Validators.required]
     });
   }
 
   onClick(): void {
-    this.accountSecurityDetailService.changePassword(this.form.value as Password).subscribe(
+    this.accountService.changePassword(this.form.value as Password).subscribe(
       {
         next: () => {
           this.router.navigate(['/login']);

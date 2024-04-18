@@ -6,8 +6,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
+import { AccountService } from 'src/app/accounts/data-access/account.service';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
-import { AccountSecurityDetailService } from '../../data-access/account-security-detail.service';
 
 @Component({
   selector: 'app-find-account',
@@ -28,7 +28,7 @@ import { AccountSecurityDetailService } from '../../data-access/account-security
 export class FindAccountComponent {
   formFindAccount!: FormGroup;
 
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountSecurityDetailService: AccountSecurityDetailService) {
+  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService) {
     this.formFindAccount = this.formBuilder.group({
       username: ['', Validators.required]
     });
@@ -36,7 +36,7 @@ export class FindAccountComponent {
 
   onClick(): void {
     const username = this.formFindAccount.get('username')?.value;
-    this.accountSecurityDetailService.findSecurityDetailsByUsername(username).subscribe(
+    this.accountService.findAccountSecurityDetailsByUsername(username).subscribe(
       {
         next: () => {
           this.router.navigate(['/questions-validation']);

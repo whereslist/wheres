@@ -10,12 +10,12 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { Router, RouterLink } from '@angular/router';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
 import { AccountService } from 'src/app/accounts/data-access/account.service';
-import { Account } from 'src/app/accounts/data-access/account';
-import { NationalityService } from '../../data-access/nationality.service';
-import { Nationality } from '../../data-access/nationality';
+import { NationalityService } from '../../../accounts/data-access/nationality.service';
+import { Nationality } from '../../data-access/model/nationality';
+import { Account } from 'src/app/accounts/data-access/model/account';
 
 @Component({
-  selector: 'registration',
+  selector: 'register',
   standalone: true,
   imports: [
     MatButtonModule,
@@ -29,10 +29,10 @@ import { Nationality } from '../../data-access/nationality';
     WheresLogoComponent,
     RouterLink
   ],
-  templateUrl: './registration.component.html',
-  styleUrl: './registration.component.css'
+  templateUrl: './register.component.html',
+  styleUrl: './register.component.css'
 })
-export class RegistrationComponent implements OnInit {
+export class RegisterComponent implements OnInit {
   hide = true;
   nationalities: Nationality[] = [];
   form!: FormGroup;

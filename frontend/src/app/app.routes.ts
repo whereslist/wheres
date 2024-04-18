@@ -7,15 +7,15 @@ import { HomeComponent } from './core/feature/home/home.component';
 import { LoginComponent } from './core/feature/login/login.component';
 import { PageNotFoundComponent } from './core/ui/page-not-found/page-not-found.component';
 import { FindAccountComponent } from './core/feature/find-account/find-account.component';
-import { RegistrationComponent } from './core/feature/registration/registration.component';
+import { RegisterComponent } from './core/feature/register/register.component';
 
-import { securityDetailGuard } from './core/data-access/account-security-detail.guard';
+import { securityDetailGuard } from './core/data-access/security-detail.guard';
 import { QuestionsValidationComponent } from './core/feature/questions-validation/questions-validation.component';
 import { ChangePasswordComponent } from './core/feature/change-password/change-password.component';
 
 export const APP_ROUTES: Routes = [
 	{ path: 'login', title: 'Login', component: LoginComponent, canActivate: [authGuard] },
-	{ path: 'register', title: 'Registration', component: RegistrationComponent, canActivate: [authGuard] },
+	{ path: 'register', title: 'Register', component: RegisterComponent, canActivate: [authGuard] },
 	{ path: 'categories', title: 'Categories', component: CategoryComponent },
 	{ path: 'find-account', title: 'Find account', component: FindAccountComponent, canActivate: [authGuard] },
 	{ path: 'questions-validation', title: 'Questions validation', component: QuestionsValidationComponent, canActivate: [authGuard, securityDetailGuard] },

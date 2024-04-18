@@ -9,7 +9,7 @@ import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } fr
 
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../data-access/auth.service';
-import { Login } from '../../data-access/login';
+import { Login } from '../../data-access/model/login';
 
 @Component({
   selector: 'login',

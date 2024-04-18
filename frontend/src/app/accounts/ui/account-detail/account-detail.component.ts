@@ -1,14 +1,14 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { MatTabChangeEvent, MatTabGroup, MatTabsModule } from '@angular/material/tabs';
+import { Component } from '@angular/core';
+import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 
 import { MatIconModule } from '@angular/material/icon';
-import { AccountFormComponent } from '../../feature/account-form/account-form.component';
-import { AccountPersonalInfoFormComponent } from '../account-personal-info-form/account-personal-info-form.component';
+import { AccountBasicInformationFormComponent } from '../../feature/account-basic-information-form/account-basic-information-form.component';
+import { AccountPersonalInformationFormComponent } from '../../feature/account-personal-information-form/account-personal-information-form.component';
 
 @Component({
   selector: 'account-detail',
   standalone: true,
-  imports: [MatTabsModule, AccountFormComponent, AccountPersonalInfoFormComponent, MatIconModule],
+  imports: [MatTabsModule, AccountBasicInformationFormComponent, AccountPersonalInformationFormComponent, MatIconModule],
   templateUrl: './account-detail.component.html',
   styleUrl: '../account-detail.component.css'
 })

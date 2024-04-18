@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from 'src/app/core/data-access/auth.service';
 import { AccountService } from '../../data-access/account.service';
@@ -8,17 +8,17 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
-import { AccountSecurityDetail } from 'src/app/core/data-access/account-security-detail';
 import { DatePipe } from '@angular/common';
+import { AccountSecurityDetail } from '../../data-access/model/account-security-detail';
 
 @Component({
-  selector: 'update-security-info',
+  selector: 'account-security-detail',
   standalone: true,
   imports: [RouterLink, MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule, DatePipe],
-  templateUrl: './account-security-info-detail.component.html',
-  styleUrls: ['../account-detail.component.css', '../account-form.component.css']
+  templateUrl: './account-security-detail.component.html',
+  styleUrls: ['../../ui/account-detail.component.css', '../../ui/account-form.component.css']
 })
-export class AccountSecurityInfoDetailComponent implements OnInit {
+export class AccountSecurityDetailComponent implements OnInit {
   accountSecurityDetail!: AccountSecurityDetail;
 
   constructor(private router: Router, private authService: AuthService, private accountService: AccountService) {

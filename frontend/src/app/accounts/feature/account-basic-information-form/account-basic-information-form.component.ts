@@ -4,22 +4,22 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
 import { AccountService } from '../../data-access/account.service';
-import { Account } from '../../data-access/account';
+import { Account } from '../../data-access/model/account';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatIconModule } from '@angular/material/icon';
 import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
-import { AccountBasicInformation } from '../../data-access/account-basic-information';
+import { AccountBasicInformation } from '../../data-access/model/account-basic-information';
 import { AccountSecurityDetailService } from '../../data-access/account-secury-detail.service';
 
 @Component({
-  selector: 'account-form',
+  selector: 'account-basic-information-form',
   standalone: true,
   imports: [RouterLink, MatButtonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, FormsModule, MatRadioModule, MatIconModule, DatePipe],
-  templateUrl: './account-form.component.html',
+  templateUrl: './account-basic-information-form.component.html',
   styleUrl: '../../ui/account-form.component.css'
 })
-export class AccountFormComponent implements OnInit {
+export class AccountBasicInformationFormComponent implements OnInit {
   account!: Account;
   isEditModeName = false;
   formName!: FormGroup;

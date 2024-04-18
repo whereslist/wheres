@@ -1,6 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
+import { AccountSecurityDetail } from "src/app/accounts/data-access/model/account-security-detail";
 import { environment } from "src/environments/environment";
 
 @Injectable({ providedIn: 'root' })
@@ -9,26 +10,28 @@ export class AccountSecurityDetailService {
 
     constructor(private httpClient: HttpClient) { }
 
-    patchCountryIDNumber(countryIDNumber: string): Observable<void> {
-        return this.httpClient.patch<void>(`${this.url}/auth/account-security-details/patch-country-id-number`, countryIDNumber);
+    questionsValidation(data: AccountSecurityDetail): Observable<any> {
+        return this.httpClient.post(`${this.url}/public/account-security-details/questions-validation`, data, { responseType: 'text' });
     }
 
-    patchDateOfBirth(dateOfBirth: string): Observable<void> {
-        return this.httpClient.patch<void>(`${this.url}/auth/account-security-details/patch-date-of-birth`, dateOfBirth);
+    patchCountryIDNumber(data: string): Observable<void> {
+        return this.httpClient.patch<void>(`${this.url}/auth/account-security-details/patch-country-id-number`, data);
     }
 
-    patchGender(gender: string): Observable<void> {
-        return this.httpClient.patch<void>(`${this.url}/auth/account-security-details/patch-gender`, gender);
+    patchDateOfBirth(data: string): Observable<void> {
+        return this.httpClient.patch<void>(`${this.url}/auth/account-security-details/patch-date-of-birth`, data);
     }
 
-    patchNationality(nationalityId: string): Observable<void> {
-        return this.httpClient.patch<void>(`${this.url}/auth/account-security-details/patch-nationality`, nationalityId);
+    patchGender(data: string): Observable<void> {
+        return this.httpClient.patch<void>(`${this.url}/auth/account-security-details/patch-gender`, data);
     }
 
-    patchPinCode(pinCode: string): Observable<void> {
-        return this.httpClient.patch<void>(`${this.url}/auth/account-security-details/patch-pin-code`, pinCode);
+    patchNationality(data: string): Observable<void> {
+        return this.httpClient.patch<void>(`${this.url}/auth/account-security-details/patch-nationality`, data);
     }
 
-
+    patchPinCode(data: string): Observable<void> {
+        return this.httpClient.patch<void>(`${this.url}/auth/account-security-details/patch-pin-code`, data);
+    }
 
 }

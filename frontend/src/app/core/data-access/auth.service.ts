@@ -4,9 +4,9 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { Router } from '@angular/router';
-import { Login } from './login';
+import { Login } from './model/login';
 import { environment } from 'src/environments/environment';
-import { Username } from './username';
+import { Username } from './model/username';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
