@@ -1,5 +1,7 @@
 package com.whereslist.api.shared.model;
 
+import java.io.Serializable;
+
 import org.hibernate.validator.constraints.Length;
 
 import jakarta.persistence.Column;
@@ -15,7 +17,10 @@ import jakarta.validation.constraints.Pattern;
  * @author Pedro Lucas
  */
 @Embeddable
-public final class Alias {
+public final class Alias implements Serializable {
+	
+	/** The serialVersionUID. */
+	private static final long serialVersionUID = -5274739887916532731L;
 
 	/** The ampersand symbol of an account. */
 	private static final String AMPERSAND = "&";

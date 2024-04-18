@@ -25,6 +25,7 @@ import jakarta.servlet.http.HttpSession;
 
 @Service
 public class AuthService {
+	private static final String SECURITY_DETAIL = "AccountSecurityDetail";
 	private final AuthenticationManager authenticationManager;
 	private RedisIndexedSessionRepository redisIndexedSessionRepository;
 
@@ -70,7 +71,7 @@ public class AuthService {
 		}
 
 		AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = (AccountSecurityDetailResponseDTO) httpSession
-				.getAttribute("accountSecurityDetailResponseDTO");
+				.getAttribute(SECURITY_DETAIL);
 		if (accountSecurityDetailResponseDTO == null) {
 			return false;
 		}

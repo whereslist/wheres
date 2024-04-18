@@ -1,5 +1,7 @@
 package com.whereslist.api.person;
 
+import java.io.Serializable;
+
 import org.hibernate.validator.constraints.Length;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -19,7 +21,10 @@ import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "persons")
-public final class Person {
+public final class Person implements Serializable{
+
+	/** The serialVersionUID. */
+	private static final long serialVersionUID = -7743987892433662397L;
 
 	/** The unique identifier of the person account. */
 	@Id
