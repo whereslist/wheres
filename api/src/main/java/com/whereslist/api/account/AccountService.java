@@ -1,9 +1,9 @@
 package com.whereslist.api.account;
 
-import java.time.LocalDate;
 import java.util.Map;
 import java.util.Optional;
 
+import org.hibernate.Hibernate;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -11,8 +11,7 @@ import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.auth.AuthService;
 import com.whereslist.api.nationality.Nationality;
-import com.whereslist.api.nationality.NationalityRepository;
-import com.whereslist.api.shared.enumerator.Gender;
+import com.whereslist.api.nationality.NationalityService;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
@@ -25,15 +24,15 @@ import jakarta.transaction.Transactional;
 @Service
 public class AccountService {
 	private final AccountRepository accountRepository;
-	private final NationalityRepository nationalityRepository;
+	private final NationalityService nationalityService;
 	private final AccountRequestMapper accountCreateRequestMapper;
 	private final PasswordEncoder passwordEncoder;
 	private final AuthService authService;
 
-	public AccountService(AccountRepository accountRepository, NationalityRepository nationalityRepository,
+	public AccountService(AccountRepository accountRepository, NationalityService nationalityService,
 			AccountRequestMapper accountCreateRequestMapper, PasswordEncoder passwordEncoder, AuthService authService) {
 		this.accountRepository = accountRepository;
-		this.nationalityRepository = nationalityRepository;
+		this.nationalityService = nationalityService;
 		this.accountCreateRequestMapper = accountCreateRequestMapper;
 		this.passwordEncoder = passwordEncoder;
 		this.authService = authService;
@@ -44,8 +43,7 @@ public class AccountService {
 	}
 
 	public Optional<Account> getAccount() {
-		String username = authService.getUsername();
-		return accountRepository.findByUsername(username);
+		return accountRepository.findByUsername(authService.getUsername());
 	}
 
 	public Long getId() {
@@ -55,8 +53,7 @@ public class AccountService {
 	@Transactional
 	public void create(AccountRequestDTO accountRequestDTO) {
 
-		Nationality nationality = nationalityRepository.findById(accountRequestDTO.nationalityId())
-				.orElseThrow(() -> new IllegalArgumentException("Nationality not found"));
+		Nationality nationality = nationalityService.findById(accountRequestDTO.nationalityId());
 
 		Account account = accountCreateRequestMapper.toAccount(accountRequestDTO, nationality, passwordEncoder);
 		accountRepository.save(account);
@@ -97,20 +94,17 @@ public class AccountService {
 	}
 
 	@Transactional
-	public void updateBasicInfo(Map<String, Object> updates) {
+	public void updateBasicInformation(Map<String, Object> updates) {
 
 		Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 
 		updates.forEach((key, value) -> {
 			switch (key) {
-			case "name":
+			case "firstName":
 				account.setFirstName((String) value);
 				break;
-			case "surname":
+			case "lastName":
 				account.setLastName((String) value);
-				break;
-			case "gender":
-				account.setGender(Gender.convertValue((String) value));
 				break;
 			default:
 				throw new ElementNotFoundException(key);
@@ -118,36 +112,6 @@ public class AccountService {
 		});
 
 		accountRepository.save(account);
-	}
-
-	@Transactional
-	public Account updateCountryIDNumber(String countryIDNumber) {
-
-		Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-
-		account.getSecurityDetail().setCountryIDNumber(countryIDNumber);
-
-		return accountRepository.save(account);
-	}
-
-	@Transactional
-	public Account updateDateOfBirth(LocalDate dateOfBirth) {
-
-		Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-
-		account.getSecurityDetail().setDateOfBirth(dateOfBirth);
-
-		return accountRepository.save(account);
-	}
-
-	@Transactional
-	public Account updatePinCode(String pinCode) {
-
-		Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-
-		account.getSecurityDetail().setPinCode(passwordEncoder.encode(pinCode));
-
-		return accountRepository.save(account);
 	}
 
 	@Transactional

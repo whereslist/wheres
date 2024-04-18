@@ -1,4 +1,4 @@
-package com.whereslist.api.accountSecurityInfo;
+package com.whereslist.api.accountSecurityDetail;
 
 public record PinCodeRequestDTO(String pinCode) {
 

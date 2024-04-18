@@ -17,7 +17,7 @@ import org.springframework.session.data.redis.RedisIndexedSessionRepository;
 import org.springframework.stereotype.Service;
 
 import com.whereslist.api.account.LoginRequestDTO;
-import com.whereslist.api.accountSecurityInfo.AccountSecurityDetailResponseDTO;
+import com.whereslist.api.accountSecurityDetail.AccountSecurityDetailResponseDTO;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

@@ -1,4 +1,4 @@
-package com.whereslist.api.accountSecurityInfo;
+package com.whereslist.api.accountSecurityDetail;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -7,14 +7,16 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.Account;
 import com.whereslist.api.nationality.Nationality;
+import com.whereslist.api.shared.enumerator.Gender;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
@@ -39,9 +41,8 @@ public final class AccountSecurityDetail implements Serializable {
 	private Long id;
 
 	/** The account. */
-	@OneToOne
-	@JoinColumn(name = "account_id")
 	@JsonIgnore
+	@OneToOne
 	private Account account;
 
 	/** The country ID of the account holder. */
@@ -55,6 +56,11 @@ public final class AccountSecurityDetail implements Serializable {
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
 	@Past(message = "The date of birth must be in the past.")
 	private LocalDate dateOfBirth;
+	
+	/** The gender of the account holder */
+	@Column(name = "gender", nullable = false)
+	@Enumerated(EnumType.ORDINAL)
+	private Gender gender;
 
 	/** The nationality of the account holder. */
 	@OneToOne(cascade = CascadeType.PERSIST, optional = false, orphanRemoval = true)
@@ -97,6 +103,14 @@ public final class AccountSecurityDetail implements Serializable {
 		this.dateOfBirth = dateOfBirth;
 	}
 
+	public Gender getGender() {
+		return gender;
+	}
+
+	public void setGender(Gender gender) {
+		this.gender = gender;
+	}
+	
 	public Nationality getNationality() {
 		return nationality;
 	}

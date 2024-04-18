@@ -3,7 +3,7 @@ package com.whereslist.api.account;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import com.whereslist.api.accountSecurityInfo.AccountSecurityDetail;
+import com.whereslist.api.accountSecurityDetail.AccountSecurityDetail;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.shared.enumerator.Gender;
 import com.whereslist.api.shared.enumerator.Role;
@@ -18,9 +18,9 @@ public final class AccountRequestMapper {
 		}
 
 		return new AccountRequestDTO(true, account.getUsername(), account.getPassword(), account.getFirstName(),
-				account.getLastName(), account.getGender().getValue(), account.getSecurityDetail().getCountryIDNumber(),
-				account.getSecurityDetail().getDateOfBirth(), account.getSecurityDetail().getNationality().getId(),
-				account.getSecurityDetail().getPinCode());
+				account.getLastName(), account.getSecurityDetail().getCountryIDNumber(),
+				account.getSecurityDetail().getDateOfBirth(), account.getSecurityDetail().getGender().getValue(),
+				account.getSecurityDetail().getNationality().getId(), account.getSecurityDetail().getPinCode());
 	}
 
 	public Account toAccount(AccountRequestDTO accountRequestDTO, Nationality nationality,
@@ -51,14 +51,14 @@ public final class AccountRequestMapper {
 		if (accountRequestDTO.lastName() != null) {
 			account.setLastName(accountRequestDTO.lastName());
 		}
-		if (accountRequestDTO.gender() != null) {
-			account.setGender(Gender.convertValue(accountRequestDTO.gender()));
-		}
 		if (accountRequestDTO.countryIDNumber() != null) {
 			account.getSecurityDetail().setCountryIDNumber(accountRequestDTO.countryIDNumber());
 		}
 		if (accountRequestDTO.dateOfBirth() != null) {
 			account.getSecurityDetail().setDateOfBirth(accountRequestDTO.dateOfBirth());
+		}
+		if (accountRequestDTO.gender() != null) {
+			account.getSecurityDetail().setGender(Gender.convertValue(accountRequestDTO.gender()));
 		}
 		if (accountRequestDTO.nationalityId() != null) {
 			account.getSecurityDetail().setNationality(nationality);

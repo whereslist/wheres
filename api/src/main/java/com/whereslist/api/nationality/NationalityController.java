@@ -11,8 +11,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.whereslist.api.shared.exception.RecordNotFoundException;
-
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -22,7 +20,8 @@ public class NationalityController {
 	private final NationalityService nationalityService;
 	private final NationalityResponseMapper nationalityResponseMapper;
 
-	public NationalityController(NationalityService nationalityService, NationalityResponseMapper nationalityResponseMapper) {
+	public NationalityController(NationalityService nationalityService,
+			NationalityResponseMapper nationalityResponseMapper) {
 		this.nationalityService = nationalityService;
 		this.nationalityResponseMapper = nationalityResponseMapper;
 	}
@@ -34,8 +33,7 @@ public class NationalityController {
 
 	@GetMapping("/{nationalityId}")
 	public ResponseEntity<Nationality> findById(@PathVariable @NotNull @Positive @NonNull Long nationalityId) {
-		Nationality nationality = nationalityService.findById(nationalityId)
-				.orElseThrow(() -> new RecordNotFoundException(nationalityId));
+		Nationality nationality = nationalityService.findById(nationalityId);
 		return ResponseEntity.ok(nationality);
 	}
 

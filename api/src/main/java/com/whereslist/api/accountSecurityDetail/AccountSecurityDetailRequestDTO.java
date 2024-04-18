@@ -1,4 +1,4 @@
-package com.whereslist.api.accountSecurityInfo;
+package com.whereslist.api.accountSecurityDetail;
 
 import java.io.Serializable;
 import java.time.LocalDate;

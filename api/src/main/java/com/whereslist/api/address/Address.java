@@ -56,6 +56,7 @@ public class Address {
 	@Valid
 	private District district;
 
+	/** The postal code. */
 	@OneToOne
 	private PostalCode postalCode;
 

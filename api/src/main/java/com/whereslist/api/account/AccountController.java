@@ -14,28 +14,31 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.whereslist.api.accountSecurityInfo.CountryIDNumberDTO;
-import com.whereslist.api.accountSecurityInfo.DateOfBirthRequestDTO;
-import com.whereslist.api.accountSecurityInfo.PinCodeRequestDTO;
+import com.whereslist.api.accountSecurityDetail.AccountSecurityDetailResponseDTO;
+import com.whereslist.api.accountSecurityDetail.AccountSecurityDetailResponseMapper;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 
 @RestController
 @RequestMapping("/api")
 public class AccountController {
-	private static final String LOCATION = "Location";
+	private static final String SECURITY_DETAIL = "AccountSecurityDetail";
 	private final AccountService accountService;
 	private final AccountResponseMapper accountResponseMapper;
+	private final AccountSecurityDetailResponseMapper accountSecurityDetailResponseMapper;
 
-	public AccountController(AccountService accountService, AccountResponseMapper accountResponseMapper) {
+	public AccountController(AccountService accountService, AccountResponseMapper accountResponseMapper,
+			AccountSecurityDetailResponseMapper accountSecurityDetailResponseMapper) {
 		this.accountService = accountService;
 		this.accountResponseMapper = accountResponseMapper;
+		this.accountSecurityDetailResponseMapper = accountSecurityDetailResponseMapper;
 	}
 
 	@GetMapping("/auth/accounts/current")
@@ -58,6 +61,31 @@ public class AccountController {
 			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
 		}
 		return ResponseEntity.ok().build();
+	}
+
+	@PostMapping("/public/accounts/find-security-detail")
+	public String findSecurityDetailsByUsername(@RequestBody @NotBlank String username, HttpSession session) {
+
+		AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = accountSecurityDetailResponseMapper
+				.toDTO(accountService.findAccountByUsername(username)
+						.orElseThrow(() -> new RecordNotFoundException(username)));
+
+		session.setAttribute(SECURITY_DETAIL, accountSecurityDetailResponseDTO);
+		return "redirect:/api/public/account-security-details/questions-validation";
+	}
+
+	@PostMapping("/public/accounts/change-password")
+	public ResponseEntity<Void> changePassword(@RequestBody @Valid PasswordRequestDTO password, HttpSession session) {
+
+		AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = (AccountSecurityDetailResponseDTO) session
+				.getAttribute(SECURITY_DETAIL);
+
+		if (accountSecurityDetailResponseDTO == null) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+		}
+
+		accountService.changePassword(accountSecurityDetailResponseDTO.username(), password);
+		return ResponseEntity.noContent().build();
 	}
 
 	@PatchMapping("/auth/accounts/current/patch-username")
@@ -87,7 +115,7 @@ public class AccountController {
 	@PatchMapping("/auth/accounts/current/patch-basic-information")
 	public ResponseEntity<Void> patchBasicInformation(@RequestBody Map<String, Object> updates) {
 		try {
-			accountService.updateBasicInfo(updates);
+			accountService.updateBasicInformation(updates);
 			return ResponseEntity.ok().build();
 		} catch (RecordNotFoundException e) {
 			return ResponseEntity.notFound().build();
@@ -96,42 +124,12 @@ public class AccountController {
 		}
 	}
 
-	@PatchMapping("/auth/accounts/current/security-information/patch-country-id-number")
-	public ResponseEntity<Void> patchCountryIDNumber(@RequestBody CountryIDNumberDTO countryIDnumberDTO) {
-		try {
-			accountService.updateCountryIDNumber(countryIDnumberDTO.countryIDNumber());
-			return ResponseEntity.ok().build();
-		} catch (RecordNotFoundException e) {
-			return ResponseEntity.notFound().build();
-		}
-	}
-
-	@PatchMapping("/auth/accounts/current/security-information/patch-date-of-birth")
-	public ResponseEntity<Void> patchDateOfBirth(@RequestBody DateOfBirthRequestDTO dateOfBirthRequestDTO) {
-		try {
-			accountService.updateDateOfBirth(dateOfBirthRequestDTO.dateOfBirth());
-			return ResponseEntity.ok().build();
-		} catch (RecordNotFoundException e) {
-			return ResponseEntity.notFound().build();
-		}
-	}
-
-	@PatchMapping("/auth/accounts/current/security-information/patch-pin-code")
-	public ResponseEntity<Void> patchPinCode(@RequestBody PinCodeRequestDTO pinCodeRequestDTO) {
-		try {
-			accountService.updatePinCode(pinCodeRequestDTO.pinCode());
-			return ResponseEntity.ok().build();
-		} catch (RecordNotFoundException e) {
-			return ResponseEntity.notFound().build();
-		}
-	}
-
 	@DeleteMapping("/auth/accounts/current")
 	public ResponseEntity<Void> delete(HttpServletRequest request, HttpServletResponse response,
 			Authentication authentication) {
 		accountService.delete(request, response, authentication);
 		response.setStatus(HttpServletResponse.SC_FOUND);
-		response.setHeader(LOCATION, "/api/auth/accounts/logout");
+		response.setHeader("Location", "/api/auth/accounts/logout");
 		return ResponseEntity.noContent().build();
 	}
 

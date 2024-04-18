@@ -7,8 +7,7 @@ import org.hibernate.validator.constraints.Length;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.whereslist.api.accountSecurityInfo.AccountSecurityDetail;
-import com.whereslist.api.shared.enumerator.Gender;
+import com.whereslist.api.accountSecurityDetail.AccountSecurityDetail;
 import com.whereslist.api.shared.enumerator.Role;
 import com.whereslist.api.shared.validation.annotation.ValidPassword;
 
@@ -74,11 +73,6 @@ public final class Account implements Serializable {
 	@Column(length = 30)
 	@Length(max = 30)
 	private String lastName;
-
-	/** The gender of the account holder */
-	@Column(name = "gender", nullable = false)
-	@Enumerated(EnumType.ORDINAL)
-	private Gender gender;
 
 	/** The security information of the account. */
 	@OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true)
@@ -171,14 +165,6 @@ public final class Account implements Serializable {
 
 	public void setLastName(String lastName) {
 		this.lastName = lastName;
-	}
-
-	public Gender getGender() {
-		return gender;
-	}
-
-	public void setGender(Gender gender) {
-		this.gender = gender;
 	}
 
 	public AccountSecurityDetail getSecurityDetail() {
