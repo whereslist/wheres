@@ -8,6 +8,7 @@ import org.hibernate.validator.constraints.Length;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.accountSecurityDetail.AccountSecurityDetail;
+import com.whereslist.api.person.Person;
 import com.whereslist.api.shared.enumerator.Role;
 import com.whereslist.api.shared.validation.annotation.ValidPassword;
 
@@ -77,6 +78,11 @@ public final class Account implements Serializable {
 	/** The security information of the account. */
 	@OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true)
 	private AccountSecurityDetail accountSecurityDetail;
+
+	/** The person of the account. */
+	@JsonIgnore
+	@OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true)
+	private Person person;
 
 	/** The creation date of the account. Must be in the past or future. */
 	@Column(columnDefinition = "DATE", length = 10, nullable = false)
@@ -173,6 +179,14 @@ public final class Account implements Serializable {
 
 	public void setSecurityDetail(AccountSecurityDetail accountSecurityDetail) {
 		this.accountSecurityDetail = accountSecurityDetail;
+	}
+
+	public Person getPerson() {
+		return person;
+	}
+
+	public void setPerson(Person person) {
+		this.person = person;
 	}
 
 	public LocalDate getCreatedAt() {

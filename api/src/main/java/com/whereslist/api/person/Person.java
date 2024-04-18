@@ -6,14 +6,11 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.Account;
 import com.whereslist.api.shared.model.Alias;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.Valid;
@@ -29,6 +26,13 @@ public final class Person {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	/** The account of the person. */
+	@JsonIgnore
+	@NotNull(message = "The account cannot be null")
+	@OneToOne
+	@Valid
+	private Account account;
+
 	/** The name of the person. */
 	@Column(length = 60, nullable = false)
 	@Length(min = 1, max = 60)
@@ -38,20 +42,20 @@ public final class Person {
 	@Valid
 	private Alias alias;
 
-	/** The account of the person. */
-	@JoinColumn(name = "account_id", unique = true)
-	@JsonIgnore
-	@NotNull(message = "The user account cannot be null")
-	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
-	@Valid
-	private Account account;
-
 	public Long getId() {
 		return id;
 	}
 
 	public void setId(Long id) {
 		this.id = id;
+	}
+
+	public Account getAccount() {
+		return account;
+	}
+
+	public void setAccount(Account account) {
+		this.account = account;
 	}
 
 	public String getName() {
@@ -62,12 +66,12 @@ public final class Person {
 		this.name = name;
 	}
 
-	public Account getAccount() {
-		return account;
+	public Alias getAlias() {
+		return alias;
 	}
 
-	public void setAccount(Account account) {
-		this.account = account;
+	public void setAlias(Alias alias) {
+		this.alias = alias;
 	}
 
 }

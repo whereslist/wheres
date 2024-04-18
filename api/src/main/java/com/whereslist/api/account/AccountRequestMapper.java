@@ -5,8 +5,10 @@ import org.springframework.stereotype.Component;
 
 import com.whereslist.api.accountSecurityDetail.AccountSecurityDetail;
 import com.whereslist.api.nationality.Nationality;
+import com.whereslist.api.person.Person;
 import com.whereslist.api.shared.enumerator.Gender;
 import com.whereslist.api.shared.enumerator.Role;
+import com.whereslist.api.shared.model.Alias;
 
 @Component
 public final class AccountRequestMapper {
@@ -20,7 +22,8 @@ public final class AccountRequestMapper {
 		return new AccountRequestDTO(true, account.getUsername(), account.getPassword(), account.getFirstName(),
 				account.getLastName(), account.getSecurityDetail().getCountryIDNumber(),
 				account.getSecurityDetail().getDateOfBirth(), account.getSecurityDetail().getGender().getValue(),
-				account.getSecurityDetail().getNationality().getId(), account.getSecurityDetail().getPinCode());
+				account.getSecurityDetail().getNationality().getId(), account.getSecurityDetail().getPinCode(),
+				account.getPerson().getName(), account.getPerson().getAlias().getAliasName());
 	}
 
 	public Account toAccount(AccountRequestDTO accountRequestDTO, Nationality nationality,
@@ -35,9 +38,12 @@ public final class AccountRequestMapper {
 
 		Account account = new Account();
 		AccountSecurityDetail accountSecurityDetail = new AccountSecurityDetail();
+		Person person = new Person();
 
 		account.setSecurityDetail(accountSecurityDetail);
+		account.setPerson(person);
 		accountSecurityDetail.setAccount(account);
+		person.setAccount(account);
 
 		if (accountRequestDTO.username() != null) {
 			account.setUsername(accountRequestDTO.username());
@@ -65,6 +71,14 @@ public final class AccountRequestMapper {
 		}
 		if (accountRequestDTO.pinCode() != null) {
 			account.getSecurityDetail().setPinCode(passwordEncoder.encode(accountRequestDTO.pinCode()));
+		}
+		if (accountRequestDTO.personName() != null) {
+			account.getPerson().setName(accountRequestDTO.personName());
+		}
+		if (accountRequestDTO.personAlias() != null) {
+			Alias alias = new Alias();
+			alias.setAliasName(accountRequestDTO.personAlias());
+			account.getPerson().setAlias(alias);
 		}
 		account.setAccountNonExpired(true);
 		account.setAccountNonLocked(true);

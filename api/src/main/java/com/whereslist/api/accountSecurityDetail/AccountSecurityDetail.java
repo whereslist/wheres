@@ -19,6 +19,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
 
@@ -43,6 +44,7 @@ public final class AccountSecurityDetail implements Serializable {
 	/** The account. */
 	@JsonIgnore
 	@OneToOne
+	@Valid
 	private Account account;
 
 	/** The country ID of the account holder. */
