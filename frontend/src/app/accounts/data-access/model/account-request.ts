@@ -1,16 +1,14 @@
-export interface Account {
-	id: number;
+export interface AccountRequest {
 	agrees: boolean;
 	username: string;
 	password: string;
 	firstName: string;
 	lastName: string;
-	gender: string;
 	countryIDNumber: string;
 	dateOfBirth: string;
+	gender: string;
 	nationalityId: string;
 	pinCode: string;
-	createdAt: string;
-	expiresAt: string;
-	isEnabled: boolean;
+	personName: string;
+	personAlias: string
 }

@@ -4,7 +4,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
 import { AccountService } from '../../data-access/account.service';
-import { Account } from '../../data-access/model/account';
+import { AccountResponse } from '../../data-access/model/account-response';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatIconModule } from '@angular/material/icon';
 import { DatePipe } from '@angular/common';
@@ -20,7 +20,7 @@ import { AccountSecurityDetailService } from '../../data-access/account-secury-d
   styleUrl: '../../ui/account-form.component.css'
 })
 export class AccountBasicInformationFormComponent implements OnInit {
-  account!: Account;
+  account!: AccountResponse;
   isEditModeName = false;
   formName!: FormGroup;
   formGender!: FormGroup

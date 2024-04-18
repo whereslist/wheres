@@ -1,5 +1,5 @@
 import { HttpClient } from "@angular/common/http";
-import { Account } from "./model/account";
+import { AccountRequest } from "./model/account-request";
 import { Observable } from "rxjs";
 import { environment } from "src/environments/environment";
 import { Injectable } from "@angular/core";
@@ -21,24 +21,24 @@ export class AccountService {
     return this.httpClient.get<boolean>(`${this.url}/public/accounts/${username}`);
   }
 
-  create(record: Account): Observable<Account> {
-    return this.httpClient.post<Account>(`${this.url}/public/accounts`, record);
+  create(record: AccountRequest): Observable<AccountRequest> {
+    return this.httpClient.post<AccountRequest>(`${this.url}/public/accounts`, record);
   }
 
   findAccountSecurityDetailsByUsername(username: UserVerificationRequirement): Observable<any> {
     return this.httpClient.post(`${this.url}/public/accounts/find-security-detail`, username, { responseType: 'text' });
   }
 
-  changePassword(password: Password): Observable<any> {
-    return this.httpClient.post(`${this.url}/public/accounts/change-password`, password);
+  changePassword(record: Password): Observable<any> {
+    return this.httpClient.post(`${this.url}/public/accounts/change-password`, record);
   }
 
-  patchUsername(username: Username): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-username`, username);
+  patchUsername(record: Username): Observable<void> {
+    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-username`, record);
   }
 
-  patchPassword(password: Password): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-password`, password);
+  patchPassword(record: Password): Observable<void> {
+    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-password`, record);
   }
 
   patchBasicInformation(record: AccountBasicInformation): Observable<AccountBasicInformation> {

@@ -5,3 +5,4 @@ export interface AccountSecurityDetail {
     gender: string;
     pinCode: string;
 };
+

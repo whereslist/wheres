@@ -41,7 +41,7 @@ export class NavbarComponent {
   }
 
   mustShowMyAccountLink(): boolean {
-    return this.getCurrentRoute() !== '/my-account';
+    return !this.getCurrentRoute().startsWith('/my-account');
   }
 
   mustShowProfileLink(): boolean {

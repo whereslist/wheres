@@ -12,13 +12,13 @@ import { DatePipe } from '@angular/common';
 import { AccountSecurityDetail } from '../../data-access/model/account-security-detail';
 
 @Component({
-  selector: 'account-security-detail',
+  selector: 'account-security-information-detail',
   standalone: true,
   imports: [RouterLink, MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule, DatePipe],
-  templateUrl: './account-security-detail.component.html',
+  templateUrl: './account-security-information-detail.component.html',
   styleUrls: ['../../ui/account-detail.component.css', '../../ui/account-form.component.css']
 })
-export class AccountSecurityDetailComponent implements OnInit {
+export class AccountSecurityInformationDetailComponent implements OnInit {
   accountSecurityDetail!: AccountSecurityDetail;
 
   constructor(private router: Router, private authService: AuthService, private accountService: AccountService) {

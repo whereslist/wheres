@@ -12,7 +12,7 @@ import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.c
 import { AccountService } from 'src/app/accounts/data-access/account.service';
 import { NationalityService } from '../../../accounts/data-access/nationality.service';
 import { Nationality } from '../../data-access/model/nationality';
-import { Account } from 'src/app/accounts/data-access/model/account';
+import { AccountRequest } from 'src/app/accounts/data-access/model/account-request';
 
 @Component({
   selector: 'register',
@@ -41,7 +41,6 @@ export class RegisterComponent implements OnInit {
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
-      id: [''],
       agrees: [false, [Validators.requiredTrue]],
       username: ['', [Validators.required]],
       password: ['', [Validators.required]],
@@ -51,7 +50,9 @@ export class RegisterComponent implements OnInit {
       countryIDNumber: ['', [Validators.required]],
       dateOfBirth: ['', [Validators.required]],
       nationalityId: ['', [Validators.required]],
-      pinCode: ['', [Validators.required]]
+      pinCode: ['', [Validators.required]],
+      personName: ['', Validators.required],
+      personAlias: ['', Validators.required]
     });
   }
 
@@ -62,7 +63,7 @@ export class RegisterComponent implements OnInit {
   }
 
   onSubmit(): void {
-    this.accountService.create(this.form.value as Account).subscribe(
+    this.accountService.create(this.form.value as AccountRequest).subscribe(
       {
         next: () => {
           this.router.navigate(['/login']);
