@@ -1,0 +1,30 @@
+<div class="detail-container">
+    <h2>
+        <button (click)="goBack()" mat-icon-button aria-label="Voltar">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        Atualizar nacionalidade
+    </h2>
+    <p>Nacionalidade é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.
+    </p>
+    <div class="form-container">
+        <form [formGroup]="form">
+            <!--select nationality-->
+            <div class="input-group">
+                <mat-form-field appearance="outline" class="input">
+                    <mat-label>Selecione sua nacionalidade</mat-label>
+                    <select matNativeControl required formControlName="nationalityId">
+                        <option value="" disabled selected>Selecione</option>
+                        @for (nationality of nationalities; track nationality) {
+                        <option [value]="nationality.id">{{nationality.name}}</option>
+                        }
+                    </select>
+                </mat-form-field>
+            </div>
+        </form>
+        <h5>Ao salvar, você usará a nova nacionalidade para confirmar sua identidade ou recuperar sua conta.</h5>
+        <div class="button">
+            <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
+        </div>
+    </div>
+</div>

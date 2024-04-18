@@ -3,7 +3,7 @@ import { MatTabChangeEvent, MatTabGroup, MatTabsModule } from '@angular/material
 
 import { MatIconModule } from '@angular/material/icon';
 import { AccountFormComponent } from '../../feature/account-form/account-form.component';
-import { AccountPersonalInfoFormComponent } from '../../feature/account-personal-info-form/account-personal-info-form.component';
+import { AccountPersonalInfoFormComponent } from '../account-personal-info-form/account-personal-info-form.component';
 
 @Component({
   selector: 'account-detail',

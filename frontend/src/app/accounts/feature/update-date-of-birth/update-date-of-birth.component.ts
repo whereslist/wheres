@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { Router } from '@angular/router';
+import { AccountSecurityDetailService } from '../../data-access/account-secury-detail.service';
 import { AccountService } from '../../data-access/account.service';
 
 @Component({
@@ -19,7 +20,7 @@ export class UpdateDateOfBirthComponent implements OnInit {
   dateOfBirth!: string;
   form!: FormGroup;
 
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService) {
+  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService, private accountSecurityDetailService: AccountSecurityDetailService) {
     this.form = this.formBuilder.group({
       dateOfBirth: ['', Validators.required]
     });
@@ -35,7 +36,7 @@ export class UpdateDateOfBirthComponent implements OnInit {
   }
 
   onSave(): void {
-    this.accountService.patchDateOfBirth(this.form.value).subscribe(
+    this.accountSecurityDetailService.patchDateOfBirth(this.form.value).subscribe(
       {
         next: () => {
           console.log("OK");

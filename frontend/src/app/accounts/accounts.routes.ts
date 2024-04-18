@@ -7,13 +7,15 @@ import { AccountDetailComponent } from "./ui/account-detail/account-detail.compo
 import { UpdatePinCodeComponent } from "./feature/update-pin-code/update-pin-code.component";
 import { UpdateDateOfBirthComponent } from "./feature/update-date-of-birth/update-date-of-birth.component";
 import { UpdateCountryIdNumberComponent } from "./feature/update-country-id-number/update-country-id-number.component";
+import { UpdateNationalityComponent } from "./feature/update-nationality/update-nationality.component";
 
 export const ACCOUNT_ROUTES: Routes = [
     { path: '', title: 'My account', component: AccountDetailComponent },
     { path: 'security-info', title: 'Security information', component: AccountSecurityInfoDetailComponent },
     { path: 'update-username', title: 'Update username', component: UpdateUsernameComponent },
     { path: 'update-password', title: 'Update password', component: UpdatePasswordComponent },
-    { path: 'update-pin-code', title: 'Update pin code', component: UpdatePinCodeComponent },
     { path: 'update-date-of-birth', title: 'Update date of birth', component: UpdateDateOfBirthComponent },
-    { path: 'update-country-id-number', title: 'Update country id number', component: UpdateCountryIdNumberComponent }
+    { path: 'update-nationality', title: 'Update nationality', component: UpdateNationalityComponent },
+    { path: 'update-country-id-number', title: 'Update country id number', component: UpdateCountryIdNumberComponent },
+    { path: 'update-pin-code', title: 'Update pin code', component: UpdatePinCodeComponent },
 ]

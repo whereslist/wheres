@@ -9,7 +9,7 @@ import { PageNotFoundComponent } from './core/ui/page-not-found/page-not-found.c
 import { FindAccountComponent } from './core/feature/find-account/find-account.component';
 import { RegistrationComponent } from './core/feature/registration/registration.component';
 
-import { securityDetailGuard } from './core/data-access/security-detail.guard';
+import { securityDetailGuard } from './core/data-access/account-security-detail.guard';
 import { QuestionsValidationComponent } from './core/feature/questions-validation/questions-validation.component';
 import { ChangePasswordComponent } from './core/feature/change-password/change-password.component';
 

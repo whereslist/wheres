@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.whereslist.api.nationality.NationalityRequestDTO;
 import com.whereslist.api.shared.exception.AccessForbiddenException;
 import com.whereslist.api.shared.exception.ArgumentNullException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
@@ -75,10 +76,11 @@ public class AccountSecurityDetailController {
 		}
 	}
 
-	@PatchMapping("/auth/account-security-details/patch-nationaltiy")
-	public ResponseEntity<Void> patchNationality(@RequestBody DateOfBirthRequestDTO dateOfBirthRequestDTO) {
+	@PatchMapping("/auth/account-security-details/patch-nationality")
+	public ResponseEntity<Void> patchNationality(@RequestBody NationalityRequestDTO nationalityRequestDTO) {
 		try {
-			accountSecurityDetailService.updateDateOfBirth(dateOfBirthRequestDTO.dateOfBirth());
+			Long nationalityId = Long.parseLong(nationalityRequestDTO.nationalityId());;
+			accountSecurityDetailService.updateNationality(nationalityId);
 			return ResponseEntity.ok().build();
 		} catch (RecordNotFoundException e) {
 			return ResponseEntity.notFound().build();

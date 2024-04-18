@@ -3,7 +3,7 @@ import { Account } from "./account";
 import { Observable } from "rxjs";
 import { environment } from "src/environments/environment";
 import { Injectable } from "@angular/core";
-import { AccountBasicInfo } from "./account-basic-info";
+import { AccountBasicInformation } from "./account-basic-information";
 import { Username } from "src/app/core/data-access/username";
 import { Password } from "src/app/core/data-access/password";
 import { AccountSecurityDetail } from "src/app/core/data-access/account-security-detail";
@@ -26,8 +26,8 @@ export class AccountService {
     return this.httpClient.post<Account>(`${this.url}/public/accounts`, record);
   }
 
-  patchBasicInformation(record: AccountBasicInfo): Observable<AccountBasicInfo> {
-    return this.httpClient.patch<AccountBasicInfo>(`${this.url}/auth/accounts/current/patch-basic-information`, record);
+  patchBasicInformation(record: AccountBasicInformation): Observable<AccountBasicInformation> {
+    return this.httpClient.patch<AccountBasicInformation>(`${this.url}/auth/accounts/current/patch-basic-information`, record);
   }
 
   patchUsername(username: Username): Observable<void> {
@@ -38,16 +38,5 @@ export class AccountService {
     return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-password`, password);
   }
 
-  patchCountryIDNumber(countryIDNumber: string): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/security-information/patch-country-id-number`, { countryIDNumber });
-  }
-
-  patchPinCode(pinCode: string): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/security-information/patch-pin-code`, pinCode);
-  }
-
-  patchDateOfBirth(dateOfBirth: string): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/security-information/patch-date-of-birth`, dateOfBirth);
-  }
 
 }

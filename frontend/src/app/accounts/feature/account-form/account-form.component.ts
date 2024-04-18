@@ -9,24 +9,28 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatIconModule } from '@angular/material/icon';
 import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
-import { AccountBasicInfo } from '../../data-access/account-basic-info';
+import { AccountBasicInformation } from '../../data-access/account-basic-information';
+import { AccountSecurityDetailService } from '../../data-access/account-secury-detail.service';
 
 @Component({
   selector: 'account-form',
   standalone: true,
-  imports: [MatButtonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, FormsModule, MatRadioModule, MatIconModule, DatePipe],
+  imports: [RouterLink, MatButtonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, FormsModule, MatRadioModule, MatIconModule, DatePipe],
   templateUrl: './account-form.component.html',
   styleUrl: '../../ui/account-form.component.css'
 })
 export class AccountFormComponent implements OnInit {
   account!: Account;
   isEditModeName = false;
-  form!: FormGroup;
+  formName!: FormGroup;
+  formGender!: FormGroup
 
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService) {
-    this.form = this.formBuilder.group({
+  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService, private accountSecurityDetailService: AccountSecurityDetailService) {
+    this.formName = this.formBuilder.group({
       firstName: ['', Validators.required],
-      lastName: ['', Validators.required],
+      lastName: ['', Validators.required]
+    });
+    this.formGender = this.formBuilder.group({
       gender: ['', Validators.required]
     });
   }
@@ -34,21 +38,27 @@ export class AccountFormComponent implements OnInit {
   ngOnInit(): void {
     this.accountService.getAccount().subscribe(data => {
       this.account = data;
-      this.form.patchValue({
+      this.formName.patchValue({
         firstName: data.firstName,
         lastName: data.lastName,
+      });
+      this.formGender.patchValue({
         gender: data.gender
       });
     });
   }
 
   onSave(): void {
-    this.accountService.patchBasicInformation(this.form.value as AccountBasicInfo).subscribe(
-      {
-        next: () => {
-          window.location.reload();
-        },
-        error: (error) => { console.log(error) }
-      });
+    this.accountService.patchBasicInformation(this.formName.value as AccountBasicInformation).subscribe({
+      next: () => {
+        this.accountSecurityDetailService.patchGender(this.formGender.value).subscribe({
+          next: () => {
+            window.location.reload();
+          },
+          error: (error) => { console.log(error) }
+        });
+      },
+      error: (error) => { console.log(error) }
+    });
   }
 }
