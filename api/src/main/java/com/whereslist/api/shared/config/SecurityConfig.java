@@ -12,6 +12,7 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -21,6 +22,7 @@ import org.springframework.security.web.authentication.logout.HttpStatusReturnin
 import org.springframework.security.web.header.writers.ClearSiteDataHeaderWriter;
 import org.springframework.security.web.header.writers.ClearSiteDataHeaderWriter.Directive;
 import org.springframework.security.web.session.HttpSessionEventPublisher;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 import org.springframework.session.FindByIndexNameSessionRepository;
 import org.springframework.session.Session;
 import org.springframework.session.security.SpringSessionBackedSessionRegistry;
@@ -48,8 +50,10 @@ public class SecurityConfig<S extends Session> {
 		HeaderWriterLogoutHandler clearSiteData = new HeaderWriterLogoutHandler(
 				new ClearSiteDataHeaderWriter(Directive.ALL));
 
-		httpSecurity.cors(Customizer.withDefaults()).csrf(csrf -> csrf.disable())
+		httpSecurity.cors(Customizer.withDefaults()).csrf(csrf -> csrf.
+				ignoringRequestMatchers("/h2-console/**").disable())
 				.authorizeHttpRequests(authorize -> authorize
+						.requestMatchers(AntPathRequestMatcher.antMatcher("/h2-console/**")).permitAll()
 						.requestMatchers("/api/public/**").permitAll()
 						.requestMatchers("/api/auth/**").hasAnyRole("ADMIN", "USER")
 						.requestMatchers("/api/private/**").hasRole("ADMIN")
@@ -68,7 +72,10 @@ public class SecurityConfig<S extends Session> {
 						.logoutUrl("/api/auth/authentication/logout")
 						.logoutSuccessUrl("/api/public/authentication/login?logout")
 						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.OK)))
-				.httpBasic(Customizer.withDefaults());
+				.httpBasic(Customizer.withDefaults())
+				.headers(httpSecurityHeadersConfigurer -> {
+				    httpSecurityHeadersConfigurer.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable);
+				 });
 
 		return httpSecurity.build();
 	}

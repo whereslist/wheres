@@ -1,5 +1,9 @@
 package com.whereslist.api;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -23,6 +27,15 @@ public class WheresListApiApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(WheresListApiApplication.class, args);
+	}
+
+	@Bean
+	CommandLineRunner initUploadDirectory() {
+		return args -> {
+			String uploadDir = "./uploads";
+			Path uploadPath = Paths.get(uploadDir).toAbsolutePath().normalize();
+			Files.createDirectories(uploadPath);
+		};
 	}
 
 	@Bean
