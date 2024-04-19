@@ -10,11 +10,12 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name = "postal_codes")
+@Table(name = "postal_codes", uniqueConstraints = { @UniqueConstraint(columnNames = { "code", "country_id" }) })
 public final class PostalCode {
 
 	/** The unique identifier of the postal code. */

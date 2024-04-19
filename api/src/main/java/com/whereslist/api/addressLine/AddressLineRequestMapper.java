@@ -2,19 +2,14 @@ package com.whereslist.api.addressLine;
 
 import org.springframework.stereotype.Component;
 
-import com.whereslist.api.addressType.AddressType;
+import com.whereslist.api.district.District;
+import com.whereslist.api.postalCode.PostalCode;
 
 @Component
 public record AddressLineRequestMapper() {
 
-	AddressLineRequestDTO toDTO(AddressLine addressLine) {
-		if (addressLine == null) {
-			return null;
-		}
-		return new AddressLineRequestDTO(addressLine.getName(), addressLine.getNumber());
-	}
-
-	public AddressLine toAddressLine(AddressType addressType, AddressLineRequestDTO addressLineRequestDTO) {
+	public AddressLine toAddressLine(AddressLineRequestDTO addressLineRequestDTO, District district,
+			PostalCode postalCode) {
 
 		if (addressLineRequestDTO == null) {
 			return null;
@@ -24,9 +19,13 @@ public record AddressLineRequestMapper() {
 		if (addressLineRequestDTO.name() != null) {
 			addressLine.setName(addressLineRequestDTO.name());
 		}
-		if (addressLineRequestDTO.number() != null) {
-			addressLine.setNumber(addressLineRequestDTO.number());
+		if (addressLineRequestDTO.districtId() != null) {
+			addressLine.setDistrict(district);
 		}
+		if (addressLineRequestDTO.postalCodeRequestDTO() != null) {
+			addressLine.setPostalCode(postalCode);
+		}
+		addressLine.setRevised(false);
 
 		return addressLine;
 	}

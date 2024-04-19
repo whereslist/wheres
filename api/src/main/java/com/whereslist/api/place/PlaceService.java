@@ -75,7 +75,7 @@ public class PlaceService {
 
 		return place;
 	}
-
+/*
 	public Optional<Place> update(@NonNull Long placeId, Place place) {
 
 		return placeRepository.findById(placeId).map(existingPlace -> {
@@ -98,7 +98,7 @@ public class PlaceService {
 		});
 
 	}
-
+*/
 	public boolean delete(@NonNull Long placeId) {
 		if (placeRepository.existsById(placeId)) {
 			placeRepository.deleteById(placeId);

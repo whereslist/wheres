@@ -9,5 +9,4 @@ import com.whereslist.api.district.District;
 
 @Repository
 public interface AddressRepository extends JpaRepository<Address, Long> {
-	List<Address> findByDistrict(District district);
 }

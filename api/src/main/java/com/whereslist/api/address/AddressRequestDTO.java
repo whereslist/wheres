@@ -1,7 +1,7 @@
 package com.whereslist.api.address;
 
-import com.whereslist.api.postalCode.PostalCodeRequestDTO;
+import com.whereslist.api.addressLine.AddressLineRequestDTO;
 
-public record AddressRequestDTO(String name, String number, String unitNumber, Long districtId, PostalCodeRequestDTO postalCodeRequestDTO) {
+public record AddressRequestDTO(String number, String unitNumber, AddressLineRequestDTO addressLineRequestDTO) {
 
 }

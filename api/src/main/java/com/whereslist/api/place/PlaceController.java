@@ -1,7 +1,5 @@
 package com.whereslist.api.place;
 
-import java.util.Optional;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -11,7 +9,6 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -46,7 +43,7 @@ public class PlaceController {
 		Place createdPlace = placeService.create(placeRequestDTO);
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdPlace);
 	}
-
+/*
 	@PutMapping("/private/places/{placeId}")
 	public ResponseEntity<Place> update(@PathVariable @NotNull @Positive @NonNull Long placeId,
 			@RequestBody @Valid Place place) {
@@ -54,7 +51,7 @@ public class PlaceController {
 		return updatedPlace.map(recordUpdated -> ResponseEntity.ok().body(recordUpdated))
 				.orElse(ResponseEntity.notFound().build());
 	}
-
+*/
 	@DeleteMapping("/private/places/{placeId}")
 	public ResponseEntity<Void> delete(@PathVariable @NotNull @Positive @NonNull Long placeId) {
 		if (placeService.delete(placeId)) {
