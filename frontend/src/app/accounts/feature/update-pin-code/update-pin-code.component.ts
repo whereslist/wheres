@@ -37,7 +37,7 @@ export class UpdatePinCodeComponent {
   }
 
   goBack(): void {
-    this.router.navigate(['my-account/security-info']);
+    this.router.navigate(['my-account/security-information']);
   }
 
 }
