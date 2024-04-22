@@ -11,15 +11,33 @@
     margin-bottom: 2%;
 }
 
-.input-group {
-    width: 90%;
+td {
+    padding: 15px;
 }
 
-.input {
+.input-group {
     width: 100%;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.input-middle {
+    width: 70%;
 }
 
 .button {
     display: block;
     text-align: center;
+}
+
+.button-left {
+    display: block;
+}
+
+.image-card {
+    min-width: 40px;
+    max-width: 200px;
+    margin-bottom: 10px;
 }

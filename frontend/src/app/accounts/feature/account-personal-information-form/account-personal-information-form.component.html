@@ -1,5 +1,43 @@
 <div class="form-container">
     <h4>Informações públicas</h4>
+    <table cellspacing="0">
+        <tr>
+            <!--Name and Alias-->
+            <td>
+                <div class="input-group">
+                    <!--Name-->
+                    <mat-label style="margin-bottom: 10px;">Nome público</mat-label>
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Nome público</mat-label>
+                        <input matInput [type]="'text'">
+                        <mat-icon matSuffix>edit</mat-icon>
+                    </mat-form-field>
+                    <!--Alias-->
+                    <mat-label>Alias</mat-label>
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Alias &</mat-label>
+                        <input matInput [type]="'text'">
+                        <mat-hint>Usado para as pessoas te encontrarem no Wheres.</mat-hint>
+                        <mat-icon matSuffix>edit</mat-icon>
+                    </mat-form-field>
+                </div>
+            </td>
+            <!--Photo-->
+            <td>
+                <div class="input-group">
+                    <!--Photo imagem-->
+                    <mat-card class="image-card">
+                        <img class mat-card-image src="../../../../assets/images/welcome-2.png">
+                    </mat-card>
+                    <!--Photo button-->
+                    <button mat-raised-button color="primary" type="button" (click)="fileInput.click()">Enviar nova
+                        imagem</button>
+                    <input hidden (change)="onFileSelected($event)" #fileInput type="file">
+                </div>
+            </td>
+        </tr>
+    </table>
+
     <h4>Informações de segurança</h4>
     <a routerLink="/my-account/security-information">Ver informações de segurança</a>
 </div>
