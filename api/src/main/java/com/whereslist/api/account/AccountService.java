@@ -3,7 +3,6 @@ package com.whereslist.api.account;
 import java.util.Map;
 import java.util.Optional;
 
-import org.hibernate.Hibernate;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -54,7 +53,6 @@ public class AccountService {
 	public void create(AccountRequestDTO accountRequestDTO) {
 
 		Nationality nationality = nationalityService.findById(accountRequestDTO.nationalityId());
-
 		Account account = accountCreateRequestMapper.toAccount(accountRequestDTO, nationality, passwordEncoder);
 		accountRepository.save(account);
 	}
