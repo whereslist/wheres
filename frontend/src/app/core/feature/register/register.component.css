@@ -15,7 +15,17 @@
 	justify-items: center;
 }
 
-.text {
+.recuo-direita {
+	margin-right: -7%;
+}
+
+.hint {
+	font-size: 14px;
+	color: #777;
+}
+
+
+.center {
 	margin: 0 auto;
 	text-align: center;
 }
@@ -31,12 +41,12 @@
 	max-width: 70%;
 }
 
-mat-hint{
+mat-hint {
 	font-size: x-small;
 }
 
 .full-width {
-    width: 100%;
+	width: 100%;
 }
 
 .button {

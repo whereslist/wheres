@@ -33,6 +33,7 @@ import { AccountRequest } from 'src/app/accounts/data-access/model/account-reque
   styleUrl: './register.component.css'
 })
 export class RegisterComponent implements OnInit {
+  showNameAndAlias = false;
   hide = true;
   nationalities: Nationality[] = [];
   form!: FormGroup;
@@ -46,9 +47,9 @@ export class RegisterComponent implements OnInit {
       password: ['', [Validators.required]],
       firstName: ['', [Validators.required]],
       lastName: ['', [Validators.required]],
-      gender: ['', [Validators.required]],
       countryIDNumber: ['', [Validators.required]],
       dateOfBirth: ['', [Validators.required]],
+      gender: ['', [Validators.required]],
       nationalityId: ['', [Validators.required]],
       pinCode: ['', [Validators.required]],
       personName: ['', Validators.required],
@@ -60,6 +61,14 @@ export class RegisterComponent implements OnInit {
     this.nationalityService.list().subscribe(data => {
       this.nationalities = data;
     });
+  }
+
+  nextAliasAndName(): void {
+    this.showNameAndAlias = true;
+  }
+
+  goBack(): void {
+    this.showNameAndAlias = false;
   }
 
   onSubmit(): void {

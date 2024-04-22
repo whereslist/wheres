@@ -1,22 +1,29 @@
 <div class="center-container">
 	<div class="card">
 		<mat-card>
+			<mat-card-header>
+				@if(showNameAndAlias){
+				<div class="recuo-direita">
+					<button (click)="goBack()" mat-icon-button aria-label="Voltar">
+						<mat-icon>arrow_back</mat-icon>
+					</button>
+				</div>
+				}
+				<div class="center">
+					<mat-card-title>
+						<!--logo-->
+						<wheres-logo [fontSize]="'x-large'"></wheres-logo>
+					</mat-card-title>
+					<mat-card-subtitle>
+						Cadastrar
+					</mat-card-subtitle>
+				</div>
+			</mat-card-header>
 			<mat-card-content>
-				<mat-card-header>
-					<div class="text">
-						<mat-card-title>
-							<!--logo-->
-							<wheres-logo [fontSize]="'x-large'"></wheres-logo>
-						</mat-card-title>
-						<mat-card-subtitle>
-							Cadastrar
-						</mat-card-subtitle>
-					</div>
-				</mat-card-header>
-
 				<form [formGroup]="form">
 					<div class="grid-content">
-						<!--name-->
+						@if(!showNameAndAlias){
+						<!--username-->
 						<div class="input-group">
 							<mat-label>Nome de usuário:</mat-label>
 							<mat-form-field class="full-width">
@@ -24,6 +31,8 @@
 								<input matInput [type]="'text'" (input)="checkUsernameAvailability()"
 									formControlName="username">
 							</mat-form-field>
+							<div class="hint">Nome de usuário é o nome usado para você entrar no Wheres. Não o revele a
+								ninguém.</div>
 						</div>
 
 						<!--password-->
@@ -35,31 +44,22 @@
 							</mat-form-field>
 						</div>
 
-						<!--name-->
+						<!--first name-->
 						<div class="input-group">
-							<mat-label>Nome:</mat-label>
+							<mat-label>Primeiro nome:</mat-label>
 							<mat-form-field class="full-width">
 								<mat-label>Digite seu primeiro nome</mat-label>
 								<input matInput [type]="'text'" formControlName="firstName">
 							</mat-form-field>
 						</div>
 
-						<!--surname-->
+						<!--last name-->
 						<div class="input-group">
 							<mat-label>Sobrenome:</mat-label>
 							<mat-form-field class="full-width">
 								<mat-label>Digite seu sobrenome</mat-label>
 								<input matInput [type]="'text'" formControlName="lastName">
 							</mat-form-field>
-						</div>
-
-						<!--option gender-->
-						<div class="input-group">
-							<mat-label class="label">Gênero:</mat-label>
-							<mat-radio-group formControlName="gender" aria-label="Select an option">
-								<mat-radio-button value="F">Feminino</mat-radio-button>
-								<mat-radio-button value="M">Masculino</mat-radio-button>
-							</mat-radio-group>
 						</div>
 
 						<!--date of birth-->
@@ -87,12 +87,21 @@
 
 						<!--Country ID number-->
 						<div class="input-group">
-							<mat-label>Número de identificação no País:</mat-label>
+							<mat-label>Número de identificação no País da nacionalidade:</mat-label>
 							<mat-form-field>
 								<mat-label>Digite o seu número</mat-label>
 								<input matInput formControlName="countryIDNumber" #input>
 								<mat-hint>Para dar segurança a você</mat-hint>
 							</mat-form-field>
+						</div>
+
+						<!--option gender-->
+						<div class="input-group">
+							<mat-label class="label">Gênero:</mat-label>
+							<mat-radio-group formControlName="gender" aria-label="Select an option">
+								<mat-radio-button value="F">Feminino</mat-radio-button>
+								<mat-radio-button value="M">Masculino</mat-radio-button>
+							</mat-radio-group>
 						</div>
 
 						<!--PIN code-->
@@ -106,18 +115,50 @@
 							</mat-form-field>
 						</div>
 
+						}@else {
+
+						<!--Name-->
+						<div class="input-group">
+							<mat-label>Nome público:</mat-label>
+							<mat-form-field class="full-width">
+								<mat-label>Digite o seu nome</mat-label>
+								<input matInput [type]="'text'" formControlName="personName">
+							</mat-form-field>
+							<div class="hint">O nome público que vai aparecer para as pessoas no Wheres.</div>
+						</div>
+
+						<!--Alias-->
+						<div class="input-group">
+							<mat-label>Alias:</mat-label>
+							<mat-form-field class="full-width">
+								<mat-label>Digite o seu alias, sem espaços</mat-label>
+								<input matInput [type]="'text'" formControlName="personAlias">
+							</mat-form-field>
+							<div class="hint">Alias é o nome usado para as pessoas te encontrarem no Wheres.</div>
+						</div>
+
 						<!--terms-->
 						<div class="input-group">
 							<mat-checkbox formControlName="agrees">Concordo com os termos de uso</mat-checkbox>
 						</div>
+
+						}
 					</div>
 				</form>
 				<mat-card-footer>
 					<mat-card-actions>
+						@if(!showNameAndAlias){
+						<!--next button-->
+						<div class="button">
+							<button type="submit" mat-raised-button color="warn"
+								(click)="nextAliasAndName()">Próximo</button>
+						</div>
+						}@else {
 						<!--submit button-->
 						<div class="button">
 							<button type="submit" mat-raised-button color="warn" (click)="onSubmit()">Cadastrar</button>
 						</div>
+						}
 					</mat-card-actions>
 				</mat-card-footer>
 			</mat-card-content>
