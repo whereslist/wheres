@@ -29,8 +29,7 @@ import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Pattern;
 
 /**
- * The Account entity represents user account information in the application. It
- * implements the UserDetails interface for Spring Security integration.
+ * The Account entity represents user account in the application.
  * 
  * @since 1.0
  * @author Pedro Lucas

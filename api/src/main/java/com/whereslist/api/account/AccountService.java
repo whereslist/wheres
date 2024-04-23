@@ -53,6 +53,11 @@ public class AccountService {
 	public void create(AccountRequestDTO accountRequestDTO) {
 
 		Nationality nationality = nationalityService.findById(accountRequestDTO.nationalityId());
+
+		if (findAccountByUsername(accountRequestDTO.username()).isPresent()) {
+			throw new ElementAlreadyPresentException(accountRequestDTO.username());
+		}
+
 		Account account = accountCreateRequestMapper.toAccount(accountRequestDTO, nationality, passwordEncoder);
 		accountRepository.save(account);
 	}

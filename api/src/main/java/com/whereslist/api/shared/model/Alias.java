@@ -30,7 +30,7 @@ public final class Alias implements Serializable {
 	@Length(min = 1, max = 23)
 	@NotBlank(message = "The alias name cannot be blank")
 	@Pattern(regexp = "^[\\p{L}\\p{N}]+$", message = "The alias name must contain only letters and numbers")
-	private String alias;
+	private String aliasName;
 
 	/**
 	 * Constructs a Alias without arguments.
@@ -43,8 +43,8 @@ public final class Alias implements Serializable {
 	 *
 	 * @param name The alias name to set.
 	 */
-	public Alias(String alias) {
-		this.alias = alias;
+	public Alias(String aliasName) {
+		this.aliasName = aliasName;
 	}
 
 	/**
@@ -53,11 +53,11 @@ public final class Alias implements Serializable {
 	 * @return The full alias name.
 	 */
 	public String getAliasName() {
-		return AMPERSAND + alias;
+		return AMPERSAND + aliasName;
 	}
 
-	public void setAliasName(String alias) {
-		this.alias = alias;
+	public void setAliasName(String aliasName) {
+		this.aliasName = aliasName;
 	}
 
 	public static String getAmpersand() {

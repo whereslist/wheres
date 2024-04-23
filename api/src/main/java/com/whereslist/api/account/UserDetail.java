@@ -9,6 +9,13 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import com.whereslist.api.shared.enumerator.Role;
 
+/**
+ * UserDetail implements the UserDetails interface for Spring Security
+ * integration.
+ * 
+ * @since 1.0
+ * @author Pedro Lucas
+ */
 public class UserDetail implements UserDetails {
 
 	/** The serial version UID. */
