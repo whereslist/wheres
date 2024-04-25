@@ -9,6 +9,7 @@ import com.whereslist.api.account.Account;
 import com.whereslist.api.shared.model.Alias;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,7 +22,7 @@ import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "persons")
-public final class Person implements Serializable{
+public final class Person implements Serializable {
 
 	/** The serialVersionUID. */
 	private static final long serialVersionUID = -7743987892433662397L;
@@ -44,8 +45,15 @@ public final class Person implements Serializable{
 	@NotBlank(message = "The name cannot be blank")
 	private String name;
 
+	/** The alias of the person. */
+	@Embedded
 	@Valid
 	private Alias alias;
+
+	/** (Optional) The optional description of the person. */
+	@Column(length = 120)
+	@Length(max = 120)
+	private String description;
 
 	public Long getId() {
 		return id;
@@ -77,6 +85,14 @@ public final class Person implements Serializable{
 
 	public void setAlias(Alias alias) {
 		this.alias = alias;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
 	}
 
 }

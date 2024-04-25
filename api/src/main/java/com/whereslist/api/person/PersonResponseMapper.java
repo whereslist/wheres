@@ -9,7 +9,7 @@ public class PersonResponseMapper {
 		if (person == null) {
 			return null;
 		}
-		return new PersonResponseDTO(person.getId(), person.getName(), person.getAlias().getAliasName());
+		return new PersonResponseDTO(person.getId(), person.getName(), person.getAlias().getAliasName(), person.getDescription());
 	}
 
 }

@@ -1,7 +1,6 @@
 package com.whereslist.api.person;
 
 import java.util.Map;
-import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,27 +23,25 @@ import jakarta.validation.constraints.NotBlank;
 public class PersonController {
 
 	private final PersonService personService;
-	private final PersonResponseMapper personResponseMapper;
 
-	public PersonController(PersonService personService, PersonResponseMapper personResponseMapper) {
+	public PersonController(PersonService personService) {
 		this.personService = personService;
-		this.personResponseMapper = personResponseMapper;
+
 	}
 
 	@GetMapping("/public/persons/by-alias/{aliasName}")
-	public Optional<Person> findByAliasName(String aliasName) {
+	public PersonResponseDTO findByAliasName(@PathVariable @NotBlank String aliasName) {
 		return personService.findByAliasName(aliasName);
 	}
 
 	@GetMapping("/auth/persons/current")
-	public PersonResponseDTO getPerson() {
-		return personService.getPerson().map(personResponseMapper::toDTO)
-				.orElseThrow(() -> new RecordNotFoundException("Person"));
+	public PersonResponseDTO getCurrentPerson() {
+		return personService.getCurrentPerson();
 	}
 
 	@GetMapping("/public/persons/is-alias/{aliasName}")
 	public boolean isAliasNameExists(@PathVariable @NotBlank String aliasName) {
-		return personService.findByAliasName(aliasName).isPresent();
+		return personService.isAliasNameExists(aliasName);
 	}
 
 	@PatchMapping("/auth/persons/patch-basic-information")
@@ -60,7 +57,7 @@ public class PersonController {
 	}
 
 	@PatchMapping("/auth/persons/patch-alias")
-	public ResponseEntity<Void> patchUsername(@RequestBody @Valid AliasNameRequestDTO aliasNameRequestDTO) {
+	public ResponseEntity<Void> patchAliasName(@RequestBody @Valid AliasNameRequestDTO aliasNameRequestDTO) {
 		try {
 			personService.updateAlias(aliasNameRequestDTO.aliasName());
 			return ResponseEntity.ok().build();

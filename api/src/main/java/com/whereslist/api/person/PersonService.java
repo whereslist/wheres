@@ -1,9 +1,9 @@
 package com.whereslist.api.person;
 
 import java.util.Map;
-import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.account.Account;
 import com.whereslist.api.account.AccountService;
@@ -13,24 +13,33 @@ import com.whereslist.api.shared.exception.RecordNotFoundException;
 
 import jakarta.transaction.Transactional;
 
+@Validated
 @Service
 public class PersonService {
 	private final PersonRepository personRepository;
 	private final AccountService accountService;
+	private final PersonResponseMapper personResponseMapper;
 
-	public PersonService(PersonRepository personRepository, AccountService accountService) {
+	public PersonService(PersonRepository personRepository, AccountService accountService,
+			PersonResponseMapper personResponseMapper) {
 		this.personRepository = personRepository;
 		this.accountService = accountService;
+		this.personResponseMapper = personResponseMapper;
 	}
 
-	public Optional<Person> getPerson() {
+	public PersonResponseDTO getCurrentPerson() {
 		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 		Person person = account.getPerson();
-		return Optional.ofNullable(person);
+		return personResponseMapper.toDTO(person);
 	}
 
-	public Optional<Person> findByAliasName(String aliasName) {
-		return personRepository.findByAliasName(aliasName);
+	public PersonResponseDTO findByAliasName(String aliasName) {
+		return personRepository.findByAliasName(aliasName).map(personResponseMapper::toDTO)
+				.orElseThrow(() -> new RecordNotFoundException(aliasName));
+	}
+
+	public boolean isAliasNameExists(String aliasName) {
+		return personRepository.findByAliasName(aliasName).isPresent();
 	}
 
 	@Transactional
@@ -43,6 +52,9 @@ public class PersonService {
 			case "name":
 				person.setName((String) value);
 				break;
+			case "description":
+				person.setDescription((String) value);
+				break;
 			default:
 				throw new ElementNotFoundException(key);
 			}
@@ -52,15 +64,15 @@ public class PersonService {
 	}
 
 	@Transactional
-	public void updateAlias(String alias) {
+	public void updateAlias(String aliasName) {
 		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 		Person person = account.getPerson();
 
-		if (findByAliasName(alias).isPresent()) {
-			throw new ElementAlreadyPresentException(alias);
+		if (personRepository.findByAliasName(aliasName).isPresent()) {
+			throw new ElementAlreadyPresentException(aliasName);
 		}
 
-		person.getAlias().setAliasName(alias);
+		person.getAlias().setAliasName(aliasName);
 		personRepository.save(person);
 	}
 
