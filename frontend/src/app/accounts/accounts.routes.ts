@@ -8,6 +8,7 @@ import { UpdatePinCodeComponent } from "./feature/update-pin-code/update-pin-cod
 import { UpdateDateOfBirthComponent } from "./feature/update-date-of-birth/update-date-of-birth.component";
 import { UpdateCountryIdNumberComponent } from "./feature/update-country-id-number/update-country-id-number.component";
 import { UpdateNationalityComponent } from "./feature/update-nationality/update-nationality.component";
+import { UpdateAliasComponent } from "./feature/update-alias/update-alias.component";
 
 export const ACCOUNT_ROUTES: Routes = [
     { path: '', title: 'My account', component: AccountDetailComponent },
@@ -18,4 +19,5 @@ export const ACCOUNT_ROUTES: Routes = [
     { path: 'update-nationality', title: 'Update nationality', component: UpdateNationalityComponent },
     { path: 'update-country-id-number', title: 'Update country id number', component: UpdateCountryIdNumberComponent },
     { path: 'update-pin-code', title: 'Update pin code', component: UpdatePinCodeComponent },
+    { path: 'update-alias', title: 'Update alias', component: UpdateAliasComponent }
 ]

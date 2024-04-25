@@ -33,7 +33,9 @@ import { AccountRequest } from 'src/app/accounts/data-access/model/account-reque
   styleUrl: './register.component.css'
 })
 export class RegisterComponent implements OnInit {
-  showNameAndAlias = false;
+  showFirstPage = true; // firstName, lastName, date of birth, gender
+  showSecondPage = false; // alias, nationality, country id number 
+  showThirdPage = false; // username, password, pin code, agrees
   hide = true;
   nationalities: Nationality[] = [];
   form!: FormGroup;
@@ -46,13 +48,12 @@ export class RegisterComponent implements OnInit {
       username: ['', [Validators.required]],
       password: ['', [Validators.required]],
       firstName: ['', [Validators.required]],
-      lastName: ['', [Validators.required]],
+      lastName: [''],
       countryIDNumber: ['', [Validators.required]],
       dateOfBirth: ['', [Validators.required]],
       gender: ['', [Validators.required]],
       nationalityId: ['', [Validators.required]],
       pinCode: ['', [Validators.required]],
-      personName: ['', Validators.required],
       personAlias: ['', Validators.required]
     });
   }
@@ -62,13 +63,35 @@ export class RegisterComponent implements OnInit {
       this.nationalities = data;
     });
   }
-
-  nextAliasAndName(): void {
-    this.showNameAndAlias = true;
+  
+  goFirstPage() {
+    this.showFirstPage = true;
+    this.showSecondPage = false;
+    this.showSecondPage = false;
   }
 
-  goBack(): void {
-    this.showNameAndAlias = false;
+  goSecondPage() {
+    this.showFirstPage = false;
+    this.showSecondPage = true;
+    this.showThirdPage = false;
+  }
+
+  goThirdPage() {
+    this.showFirstPage = false;
+    this.showSecondPage = false;
+    this.showThirdPage = true;
+  }
+
+  toggleShowFirstPage(): void {
+    this.showFirstPage = !this.showFirstPage;
+  }
+
+  toggleShowSecondPage(): void {
+    this.showSecondPage = !this.showSecondPage;
+  }
+
+  toggleShowThirdPage(): void {
+    this.showThirdPage = !this.showThirdPage;
   }
 
   onSubmit(): void {

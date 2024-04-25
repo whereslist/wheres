@@ -2,9 +2,15 @@
 	<div class="card">
 		<mat-card>
 			<mat-card-header>
-				@if(showNameAndAlias){
+				@if(showSecondPage){
 				<div class="recuo-direita">
-					<button (click)="goBack()" mat-icon-button aria-label="Voltar">
+					<button (click)="goFirstPage()" mat-icon-button aria-label="Voltar">
+						<mat-icon>arrow_back</mat-icon>
+					</button>
+				</div>
+				}@else if(showThirdPage){
+				<div class="recuo-direita">
+					<button (click)="goSecondPage()" mat-icon-button aria-label="Voltar">
 						<mat-icon>arrow_back</mat-icon>
 					</button>
 				</div>
@@ -15,38 +21,26 @@
 						<wheres-logo [fontSize]="'x-large'"></wheres-logo>
 					</mat-card-title>
 					<mat-card-subtitle>
-						Cadastrar
+						@if(showFirstPage){
+						Cadastrar uma conta pessoal
+						}@else if(showSecondPage){
+						&, data de nascimento e nacionalidade
+						}@else if(showThirdPage){
+						Nome de usuário, senha e código pin
+						}
 					</mat-card-subtitle>
 				</div>
 			</mat-card-header>
 			<mat-card-content>
 				<form [formGroup]="form">
 					<div class="grid-content">
-						@if(!showNameAndAlias){
-						<!--username-->
-						<div class="input-group">
-							<mat-label>Nome de usuário:</mat-label>
-							<mat-form-field class="full-width">
-								<mat-label>Exemplo: wheres123</mat-label>
-								<input matInput [type]="'text'" (input)="checkUsernameAvailability()"
-									formControlName="username">
-							</mat-form-field>
-							<div class="hint">Nome de usuário é o nome usado para você entrar no Wheres. Não o revele a
-								ninguém.</div>
-						</div>
 
-						<!--password-->
-						<div class="input-group">
-							<mat-label>Senha:</mat-label>
-							<mat-form-field class="full-width">
-								<mat-label>Digite uma senha</mat-label>
-								<input matInput [type]="'text'" formControlName="password">
-							</mat-form-field>
-						</div>
+						<!--First page-->
+						@if(showFirstPage) {
 
 						<!--first name-->
 						<div class="input-group">
-							<mat-label>Primeiro nome:</mat-label>
+							<mat-label>Primeiro nome</mat-label>
 							<mat-form-field class="full-width">
 								<mat-label>Digite seu primeiro nome</mat-label>
 								<input matInput [type]="'text'" formControlName="firstName">
@@ -55,25 +49,50 @@
 
 						<!--last name-->
 						<div class="input-group">
-							<mat-label>Sobrenome:</mat-label>
+							<mat-label>Último nome</mat-label>
 							<mat-form-field class="full-width">
-								<mat-label>Digite seu sobrenome</mat-label>
+								<mat-label>Digite seu último nome (opcional)</mat-label>
 								<input matInput [type]="'text'" formControlName="lastName">
 							</mat-form-field>
 						</div>
 
 						<!--date of birth-->
 						<div class="input-group">
-							<mat-label>Data de nascimento:</mat-label>
+							<mat-label>Data de nascimento</mat-label>
 							<mat-form-field class="full-width">
 								<mat-label>Digite a data</mat-label>
 								<input matInput [type]="'date'" formControlName="dateOfBirth">
 							</mat-form-field>
 						</div>
 
+						<!--option gender-->
+						<div class="input-group">
+							<mat-label class="label">Gênero</mat-label>
+							<mat-radio-group formControlName="gender" aria-label="Select an option">
+								<mat-radio-button value="F">Feminino</mat-radio-button>
+								<mat-radio-button value="M">Masculino</mat-radio-button>
+								<mat-radio-button value="N">Não informado</mat-radio-button>
+							</mat-radio-group>
+						</div>
+
+						<!--Second page-->
+						} @else if(showSecondPage) {
+
+						<!--alias-->
+						<div class="input-group">
+							<mat-label>Alias</mat-label>
+							<mat-form-field class="full-width">
+								<mat-label>Digite o seu alias, sem espaços</mat-label>
+								<input matInput [type]="'text'" formControlName="personAlias">
+							</mat-form-field>
+							<div class="hint">
+								<p>Como as pessoas vão te encontrar no Wheres.</p>
+							</div>
+						</div>
+
 						<!--select nationality-->
 						<div class="input-group">
-							<mat-label>Nacionalidade:</mat-label>
+							<mat-label>Nacionalidade</mat-label>
 							<mat-form-field>
 								<mat-label>Selecione sua nacionalidade</mat-label>
 								<select matNativeControl required formControlName="nationalityId">
@@ -87,54 +106,55 @@
 
 						<!--Country ID number-->
 						<div class="input-group">
-							<mat-label>Número de identificação no País da nacionalidade:</mat-label>
+							<mat-label>Número de identidade do País</mat-label>
 							<mat-form-field>
 								<mat-label>Digite o seu número</mat-label>
 								<input matInput formControlName="countryIDNumber" #input>
-								<mat-hint>Para dar segurança a você</mat-hint>
 							</mat-form-field>
+							<div class="hint">
+								<p>Número de identidade é usado para confirmar sua identidade e
+									recuperar sua conta no Wheres.</p>
+							</div>
 						</div>
 
-						<!--option gender-->
+						<!--Third page-->
+						} @else if(showThirdPage) {
+
+						<!--username-->
 						<div class="input-group">
-							<mat-label class="label">Gênero:</mat-label>
-							<mat-radio-group formControlName="gender" aria-label="Select an option">
-								<mat-radio-button value="F">Feminino</mat-radio-button>
-								<mat-radio-button value="M">Masculino</mat-radio-button>
-							</mat-radio-group>
+							<mat-label>Nome de usuário</mat-label>
+							<mat-form-field class="full-width">
+								<mat-label>Exemplo: wheres123</mat-label>
+								<input matInput [type]="'text'" (input)="checkUsernameAvailability()"
+									formControlName="username" placeholder="Memorize seu nome de usuário">
+							</mat-form-field>
+							<div class="hint">
+								<p>Nome de usuário usado para entrar no Wheres.</p>
+							</div>
+						</div>
+
+						<!--password-->
+						<div class="input-group">
+							<mat-label>Senha</mat-label>
+							<mat-form-field class="full-width">
+								<mat-label>Digite uma senha</mat-label>
+								<input matInput [type]="'text'" formControlName="password"
+									placeholder="Memorize sua senha">
+							</mat-form-field>
 						</div>
 
 						<!--PIN code-->
 						<div class="input-group">
-							<mat-label>Código de 4 dígitos:</mat-label>
+							<mat-label>Código de 4 dígitos</mat-label>
 							<mat-form-field hintLabel="4 dígitos">
 								<mat-label>Digite seu código</mat-label>
 								<input matInput #input formControlName="pinCode" minlength="4" maxlength="4"
 									placeholder="Memorize os 4 dígitos">
 								<mat-hint align="end">{{input.value.length}}/4</mat-hint>
 							</mat-form-field>
-						</div>
-
-						}@else {
-
-						<!--Name-->
-						<div class="input-group">
-							<mat-label>Nome público:</mat-label>
-							<mat-form-field class="full-width">
-								<mat-label>Digite o seu nome</mat-label>
-								<input matInput [type]="'text'" formControlName="personName">
-							</mat-form-field>
-							<div class="hint">O nome público que vai aparecer para as pessoas no Wheres.</div>
-						</div>
-
-						<!--Alias-->
-						<div class="input-group">
-							<mat-label>Alias:</mat-label>
-							<mat-form-field class="full-width">
-								<mat-label>Digite o seu alias, sem espaços</mat-label>
-								<input matInput [type]="'text'" formControlName="personAlias">
-							</mat-form-field>
-							<div class="hint">Alias é o nome usado para as pessoas te encontrarem no Wheres.</div>
+							<div class="hint">
+								<p>Código pin é uma medida de segurança para recuperar sua conta no Wheres.</p>
+							</div>
 						</div>
 
 						<!--terms-->
@@ -147,13 +167,19 @@
 				</form>
 				<mat-card-footer>
 					<mat-card-actions>
-						@if(!showNameAndAlias){
+						@if(showFirstPage){
 						<!--next button-->
 						<div class="button">
 							<button type="submit" mat-raised-button color="warn"
-								(click)="nextAliasAndName()">Próximo</button>
+								(click)="goSecondPage()">Próximo</button>
 						</div>
-						}@else {
+						}@else if(showSecondPage) {
+						<!--next button-->
+						<div class="button">
+							<button type="submit" mat-raised-button color="warn"
+								(click)="goThirdPage()">Próximo</button>
+						</div>
+						}@else if(showThirdPage){
 						<!--submit button-->
 						<div class="button">
 							<button type="submit" mat-raised-button color="warn" (click)="onSubmit()">Cadastrar</button>

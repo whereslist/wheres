@@ -7,19 +7,20 @@
                 <!--Name and Alias-->
                 <td>
                     <div class="input-group">
+                        <h5>Nome</h5>
                         <!--Name-->
-                        <div class="label">Nome</div>
                         <mat-form-field appearance="outline" class="full-width">
                             <mat-label>Nome público</mat-label>
                             <input matInput [type]="'text'" formControlName="name">
                             <mat-icon matSuffix>edit</mat-icon>
                         </mat-form-field>
+                        <h5>Descrição</h5>
                         <!--Resume-->
-                        <div class="label">Descrição</div>
                         <mat-form-field appearance="outline" class="full-width">
                             <mat-label>Breve descrição</mat-label>
-                            <textarea matInput maxlength="120" formControlName="description"></textarea>
+                            <input matInput maxlength="120" formControlName="description">
                         </mat-form-field>
+
                     </div>
                 </td>
                 <!--Photo-->
@@ -37,15 +38,17 @@
                 </td>
             </tr>
         </table>
+        <!--Alias name-->
+        <h5>Alias &</h5>
+        <p>
+            {{person.aliasName}}
+            <a routerLink="/my-account/update-alias">Alterar alias</a>
+        </p>
         <div class="button">
             <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
         </div>
-        <!--Alias name-->
-        <h4>Alias &</h4>
-        <p>
-            {{person.aliasName}}
-            <a routerLink="/my-account/update-alias">Alternar alias</a>
-        </p>
+        }@else {
+        Deu errado!
         }
     </div>
 </form>

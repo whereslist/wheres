@@ -9,6 +9,5 @@ export interface AccountRequest {
 	gender: string;
 	nationalityId: string;
 	pinCode: string;
-	personName: string;
 	personAlias: string
 }
