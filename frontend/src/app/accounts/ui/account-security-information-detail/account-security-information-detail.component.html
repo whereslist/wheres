@@ -1,17 +1,18 @@
 <div class="detail-container">
-    <h1>
+    <h2>
         <button (click)="goBack()" mat-icon-button aria-label="Voltar">
             <mat-icon>arrow_back</mat-icon>
         </button>
-        Informações de segurança
-    </h1>
+        Informações de segurança 
+        <mat-icon>lock</mat-icon>
+    </h2>
     <p>Controle as informações de segurança da sua conta.</p>
     @if(accountSecurityDetail){
     <div class="form-container">
         <!--countryIDNumber-->
         <h4>Número de identificação do País</h4>
         <p>
-            {{accountSecurityDetail.countryIDNumber}}
+            {{ formatarString(accountSecurityDetail.countryIDNumber)}}
             <a routerLink="/my-account/update-country-id-number">
                 Atualizar número de identificação do País
             </a>

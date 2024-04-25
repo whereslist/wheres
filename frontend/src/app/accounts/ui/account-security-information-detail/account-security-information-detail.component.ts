@@ -34,4 +34,13 @@ export class AccountSecurityInformationDetailComponent implements OnInit {
     this.router.navigate(['my-account']);
   }
 
+  formatarString(str: string): string {
+    const tamanho = str.length;
+    const doisPrimeiros = str.substring(0, 2);
+    const doisUltimos = str.substring(tamanho - 2, tamanho);
+    const cobertos = '*'.repeat(tamanho - 4);
+    return doisPrimeiros + cobertos + doisUltimos;
+  }
+  
+
 }

@@ -9,7 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { Nationality } from 'src/app/core/data-access/model/nationality';
-import { NationalityService } from 'src/app/accounts/data-access/nationality.service';
+import { NationalityService } from 'src/app/shared/data-access/nationality.service';
 
 @Component({
   selector: 'update-nationality',

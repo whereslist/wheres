@@ -10,7 +10,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { Router, RouterLink } from '@angular/router';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
 import { AccountService } from 'src/app/accounts/data-access/account.service';
-import { NationalityService } from '../../../accounts/data-access/nationality.service';
+import { NationalityService } from '../../../shared/data-access/nationality.service';
 import { Nationality } from '../../data-access/model/nationality';
 import { AccountRequest } from 'src/app/accounts/data-access/model/account-request';
 

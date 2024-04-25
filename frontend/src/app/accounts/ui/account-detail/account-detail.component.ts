@@ -2,9 +2,9 @@ import { Component } from '@angular/core';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 
 import { MatIconModule } from '@angular/material/icon';
-import { AccountBasicInformationFormComponent } from '../../feature/account-basic-information-form/account-basic-information-form.component';
-import { AccountPersonalInformationFormComponent } from '../../feature/account-personal-information-form/account-personal-information-form.component';
-import { AccountSettingFormComponent } from '../../feature/account-setting-form/account-setting-form.component';
+import { AccountBasicInformationFormComponent } from '../../feature/my-account-form/account-basic-information-form.component';
+import { AccountPersonalInformationFormComponent } from '../../feature/personal-information-form/account-personal-information-form.component';
+import { AccountSettingFormComponent } from '../../feature/setting-form/account-setting-form.component';
 
 @Component({
   selector: 'account-detail',
