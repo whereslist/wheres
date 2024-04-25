@@ -23,7 +23,7 @@ public final class AccountRequestMapper {
 				account.getLastName(), account.getSecurityDetail().getCountryIDNumber(),
 				account.getSecurityDetail().getDateOfBirth(), account.getSecurityDetail().getGender().getValue(),
 				account.getSecurityDetail().getNationality().getId(), account.getSecurityDetail().getPinCode(),
-				account.getPerson().getName(), account.getPerson().getAlias().getAliasName());
+				account.getPerson().getAlias().getAliasName());
 	}
 
 	public Account toAccount(AccountRequestDTO accountRequestDTO, Nationality nationality,
@@ -53,6 +53,7 @@ public final class AccountRequestMapper {
 		}
 		if (accountRequestDTO.firstName() != null) {
 			account.setFirstName(accountRequestDTO.firstName());
+			account.getPerson().setName(accountRequestDTO.firstName());
 		}
 		if (accountRequestDTO.lastName() != null) {
 			account.setLastName(accountRequestDTO.lastName());
@@ -71,9 +72,6 @@ public final class AccountRequestMapper {
 		}
 		if (accountRequestDTO.pinCode() != null) {
 			account.getSecurityDetail().setPinCode(passwordEncoder.encode(accountRequestDTO.pinCode()));
-		}
-		if (accountRequestDTO.personName() != null) {
-			account.getPerson().setName(accountRequestDTO.personName());
 		}
 		if (accountRequestDTO.personAlias() != null) {
 			Alias alias = new Alias();
