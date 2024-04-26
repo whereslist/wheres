@@ -31,7 +31,7 @@ export class UpdateAliasComponent implements OnInit {
     this.personService.getCurrentPerson().subscribe(data => {
       this.personAlias = data.aliasName;
       this.form.patchValue({
-        personAlias: data.aliasName
+        aliasName: data.aliasName
       });
     });
   }
@@ -40,8 +40,7 @@ export class UpdateAliasComponent implements OnInit {
     this.personService.patchAliasName(this.form.value).subscribe(
       {
         next: () => {
-          window.location.href = '/login';
-          localStorage.clear();
+          console.log("ok");
         },
         error: (error) => { console.log(error) }
       });
