@@ -3,21 +3,21 @@ package com.whereslist.api.place;
 import org.springframework.stereotype.Component;
 
 import com.whereslist.api.address.Address;
+import com.whereslist.api.alias.Alias;
 import com.whereslist.api.category.Category;
-import com.whereslist.api.shared.model.Alias;
 
 @Component
 public class PlaceRequestMapper {
 
-	public Place toPlace(PlaceRequestDTO placeRequestDTO, Address address, Category category) {
+	public Place toPlace(PlaceRequestDTO placeRequestDTO, Alias alias, Address address, Category category) {
 		if (placeRequestDTO == null) {
 			return null;
 		}
 
 		Place place = new Place();
 
-		if (placeRequestDTO.alias() != null) {
-			place.setAlias(new Alias(placeRequestDTO.alias()));
+		if (placeRequestDTO.aliasRequestDTO() != null) {
+			place.setAlias(alias);
 		}
 		if (placeRequestDTO.name() != null) {
 			place.setName(placeRequestDTO.name());

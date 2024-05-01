@@ -8,9 +8,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.whereslist.api.alias.Alias;
+import com.whereslist.api.alias.AliasRequestDTO;
+import com.whereslist.api.alias.AliasService;
 import com.whereslist.api.auth.AuthService;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.nationality.NationalityService;
+import com.whereslist.api.shared.enumerator.AliasType;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
@@ -23,14 +27,17 @@ import jakarta.transaction.Transactional;
 @Service
 public class AccountService {
 	private final AccountRepository accountRepository;
+	private final AliasService aliasService;
 	private final NationalityService nationalityService;
 	private final AccountRequestMapper accountCreateRequestMapper;
 	private final PasswordEncoder passwordEncoder;
 	private final AuthService authService;
 
-	public AccountService(AccountRepository accountRepository, NationalityService nationalityService,
-			AccountRequestMapper accountCreateRequestMapper, PasswordEncoder passwordEncoder, AuthService authService) {
+	public AccountService(AccountRepository accountRepository, AliasService aliasService,
+			NationalityService nationalityService, AccountRequestMapper accountCreateRequestMapper,
+			PasswordEncoder passwordEncoder, AuthService authService) {
 		this.accountRepository = accountRepository;
+		this.aliasService = aliasService;
 		this.nationalityService = nationalityService;
 		this.accountCreateRequestMapper = accountCreateRequestMapper;
 		this.passwordEncoder = passwordEncoder;
@@ -52,13 +59,16 @@ public class AccountService {
 	@Transactional
 	public void create(AccountRequestDTO accountRequestDTO) {
 
+		Alias alias = aliasService.create(new AliasRequestDTO(accountRequestDTO.personAlias(),
+				AliasType.PERSON.getValue()));
+
 		Nationality nationality = nationalityService.findById(accountRequestDTO.nationalityId());
 
 		if (findAccountByUsername(accountRequestDTO.username()).isPresent()) {
 			throw new ElementAlreadyPresentException(accountRequestDTO.username());
 		}
 
-		Account account = accountCreateRequestMapper.toAccount(accountRequestDTO, nationality, passwordEncoder);
+		Account account = accountCreateRequestMapper.toAccount(accountRequestDTO, alias, nationality, passwordEncoder);
 		accountRepository.save(account);
 	}
 

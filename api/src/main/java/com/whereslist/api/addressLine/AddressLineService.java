@@ -7,7 +7,6 @@ import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import com.whereslist.api.address.Address;
 import com.whereslist.api.district.District;
 import com.whereslist.api.district.DistrictRepository;
 import com.whereslist.api.postalCode.PostalCode;
@@ -48,6 +47,7 @@ public class AddressLineService {
 
 	public AddressLine findOrCreate(AddressLineRequestDTO addressLineRequestDTO) {
 		Optional<AddressLine> addressLine = findByPostalCodeAndCountryId(addressLineRequestDTO.postalCodeRequestDTO());
+
 		if (addressLine.isPresent()) {
 			return addressLine.get();
 		}

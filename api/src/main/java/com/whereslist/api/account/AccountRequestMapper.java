@@ -4,11 +4,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import com.whereslist.api.accountSecurityDetail.AccountSecurityDetail;
+import com.whereslist.api.alias.Alias;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.person.Person;
 import com.whereslist.api.shared.enumerator.Gender;
 import com.whereslist.api.shared.enumerator.Role;
-import com.whereslist.api.shared.model.Alias;
 
 @Component
 public final class AccountRequestMapper {
@@ -26,7 +26,7 @@ public final class AccountRequestMapper {
 				account.getPerson().getAlias().getAliasName());
 	}
 
-	public Account toAccount(AccountRequestDTO accountRequestDTO, Nationality nationality,
+	public Account toAccount(AccountRequestDTO accountRequestDTO, Alias alias, Nationality nationality,
 			PasswordEncoder passwordEncoder) {
 		if (accountRequestDTO == null) {
 			return null;
@@ -74,8 +74,6 @@ public final class AccountRequestMapper {
 			account.getSecurityDetail().setPinCode(passwordEncoder.encode(accountRequestDTO.pinCode()));
 		}
 		if (accountRequestDTO.personAlias() != null) {
-			Alias alias = new Alias();
-			alias.setAliasName(accountRequestDTO.personAlias());
 			account.getPerson().setAlias(alias);
 		}
 		account.setAccountNonExpired(true);

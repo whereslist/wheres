@@ -1,36 +1,54 @@
-package com.whereslist.api.shared.model;
+package com.whereslist.api.alias;
 
 import java.io.Serializable;
 
 import org.hibernate.validator.constraints.Length;
 
+import com.whereslist.api.shared.enumerator.AliasType;
+
 import jakarta.persistence.Column;
-import jakarta.persistence.Embeddable;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 
 /**
- * Represents an identifier for an public account using the ampersand symbol and
- * the nickname.
+ * Represents an identifier for a public place, person etc.
  *
  * @since 1.0
  * @author Pedro Lucas
  */
-@Embeddable
+@Entity
+@Table(name = "aliases")
 public final class Alias implements Serializable {
-	
+
 	/** The serialVersionUID. */
 	private static final long serialVersionUID = -5274739887916532731L;
+
+	/** The unique identifier for the alias. */
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
 	/** The ampersand symbol of an account. */
 	private static final String AMPERSAND = "&";
 
-	/** The alias name of an account. */
+	/** The alias name. */
 	@Column(length = 23)
 	@Length(min = 1, max = 23)
 	@NotBlank(message = "The alias name cannot be blank")
 	@Pattern(regexp = "^[\\p{L}\\p{N}]+$", message = "The alias name must contain only letters and numbers")
 	private String aliasName;
+
+	/** The alias type (if is a place, person). */
+	@Column(name = "alias_type", nullable = false)
+	@Enumerated(EnumType.ORDINAL)
+	private AliasType aliasType;
 
 	/**
 	 * Constructs a Alias without arguments.
@@ -47,21 +65,32 @@ public final class Alias implements Serializable {
 		this.aliasName = aliasName;
 	}
 
-	/**
-	 * Get the full alias name with the ampersand symbol.
-	 *
-	 * @return The full alias name.
-	 */
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public static String getAmpersand() {
+		return AMPERSAND;
+	}
+
 	public String getAliasName() {
-		return AMPERSAND + aliasName;
+		return aliasName;
 	}
 
 	public void setAliasName(String aliasName) {
 		this.aliasName = aliasName;
 	}
 
-	public static String getAmpersand() {
-		return AMPERSAND;
+	public AliasType getAliasType() {
+		return aliasType;
+	}
+
+	public void setAliasType(AliasType aliasType) {
+		this.aliasType = aliasType;
 	}
 
 }

@@ -6,10 +6,9 @@ import org.hibernate.validator.constraints.Length;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.Account;
-import com.whereslist.api.shared.model.Alias;
+import com.whereslist.api.alias.Alias;
 
 import jakarta.persistence.Column;
-import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -39,16 +38,15 @@ public final class Person implements Serializable {
 	@Valid
 	private Account account;
 
+	/** The alias of the person. */
+	@OneToOne
+	private Alias alias;
+
 	/** The name of the person. */
 	@Column(length = 60, nullable = false)
 	@Length(min = 1, max = 60)
 	@NotBlank(message = "The name cannot be blank")
 	private String name;
-
-	/** The alias of the person. */
-	@Embedded
-	@Valid
-	private Alias alias;
 
 	/** (Optional) The optional description of the person. */
 	@Column(length = 120)
@@ -71,20 +69,20 @@ public final class Person implements Serializable {
 		this.account = account;
 	}
 
-	public String getName() {
-		return name;
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
 	public Alias getAlias() {
 		return alias;
 	}
 
 	public void setAlias(Alias alias) {
 		this.alias = alias;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
 	}
 
 	public String getDescription() {

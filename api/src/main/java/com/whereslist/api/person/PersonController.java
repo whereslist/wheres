@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.whereslist.api.alias.AliasRequestDTO;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
@@ -38,10 +39,10 @@ public class PersonController {
 	public PersonResponseDTO getCurrentPerson() {
 		return personService.getCurrentPerson();
 	}
-
-	@GetMapping("/public/persons/is-alias/{aliasName}")
-	public boolean isAliasNameExists(@PathVariable @NotBlank String aliasName) {
-		return personService.isAliasNameExists(aliasName);
+	
+	@GetMapping("/auth/persons/current/alias-name")
+	public String getAliasNameOfCurrentPerson() {
+		return personService.getCurrentPerson().aliasName();
 	}
 
 	@PatchMapping("/auth/persons/patch-basic-information")
@@ -57,7 +58,7 @@ public class PersonController {
 	}
 
 	@PatchMapping("/auth/persons/patch-alias")
-	public ResponseEntity<Void> patchAliasName(@RequestBody @Valid AliasNameRequestDTO aliasNameRequestDTO) {
+	public ResponseEntity<Void> patchAliasName(@RequestBody @Valid AliasRequestDTO aliasNameRequestDTO) {
 		try {
 			personService.updateAlias(aliasNameRequestDTO.aliasName());
 			return ResponseEntity.ok().build();

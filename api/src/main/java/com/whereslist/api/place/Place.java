@@ -6,6 +6,7 @@ import java.util.Set;
 import org.hibernate.validator.constraints.Length;
 
 import com.whereslist.api.address.Address;
+import com.whereslist.api.alias.Alias;
 import com.whereslist.api.category.Category;
 import com.whereslist.api.placeOwner.PlaceOwner;
 import com.whereslist.api.service.Service;
@@ -14,7 +15,6 @@ import com.whereslist.api.shared.exception.CollectionEmptyException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.MaxElementsExceededException;
-import com.whereslist.api.shared.model.Alias;
 import com.whereslist.api.shared.model.Filter;
 import com.whereslist.api.shared.model.Information;
 import com.whereslist.api.shared.model.PhoneNumber;
@@ -60,8 +60,7 @@ public final class Place {
 	private PlaceOwner placeOwner;
 
 	/** The alias of the place. */
-	@Embedded
-	@Valid
+	@OneToOne
 	private Alias alias;
 
 	/** The name of the place. */
