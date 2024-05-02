@@ -1,0 +1,20 @@
+.person-profile-container {
+    width: 100%;
+    --background-color: blue;
+}
+
+.name-column {
+    width: 50%;
+}
+
+.description-column {
+    width: 50%;
+}
+
+.alias-column {
+    width: 20%;
+}
+
+.alias-row {
+    height: 5%;
+}

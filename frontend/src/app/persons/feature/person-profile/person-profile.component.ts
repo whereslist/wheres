@@ -4,11 +4,13 @@ import { PersonService } from '../../data-access/person.service';
 import { PersonResponse } from '../../data-access/person-response';
 import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Title } from '@angular/platform-browser';
+import { MatGridListModule } from '@angular/material/grid-list';
 
 @Component({
   selector: 'person-profile',
   standalone: true,
-  imports: [],
+  imports: [MatGridListModule],
   templateUrl: './person-profile.component.html',
   styleUrl: './person-profile.component.css'
 })
@@ -17,7 +19,7 @@ export class PersonProfileComponent implements OnInit {
   person!: PersonResponse;
   formPerson!: FormGroup;
 
-  constructor(private route: ActivatedRoute, private formBuilder: NonNullableFormBuilder, private router: Router, private personService: PersonService) {
+  constructor(private route: ActivatedRoute, private formBuilder: NonNullableFormBuilder, private router: Router, private personService: PersonService, private titleService: Title) {
     this.formPerson = this.formBuilder.group({
       id: ['', Validators.required],
       name: ['', Validators.required],
@@ -29,9 +31,11 @@ export class PersonProfileComponent implements OnInit {
   ngOnInit(): void {
     this.route.params.subscribe(params => {
       const aliasName = params['aliasName'];
+
       this.personService.findByAliasName(aliasName).subscribe({
         next: data => {
           this.person = data;
+          this.titleService.setTitle(`${this.person.name} (&${aliasName})`);
           this.formPerson.patchValue({
             name: data.name,
             aliasName: data.aliasName,

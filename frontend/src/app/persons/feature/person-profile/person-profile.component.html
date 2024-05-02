@@ -1,1 +1,23 @@
-<p>person profile works!</p>
+@if(person){
+<table class="person-profile-container">
+    <tr>
+        <td class="name-column">
+            <h2>{{person.name}}</h2>
+
+        </td>
+    </tr>
+    <tr class="alias-row">
+        <td class="alias-column">
+            &{{person.aliasName}}
+        </td>
+    </tr>
+    <tr>
+        <td class="description-column">
+            {{person.description}}
+        </td>
+    </tr>
+
+</table>
+}@else {
+<p>Falha ao carregar perfil de pessoa.</p>
+}
