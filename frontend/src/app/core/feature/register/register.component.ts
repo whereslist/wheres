@@ -63,7 +63,7 @@ export class RegisterComponent implements OnInit {
       this.nationalities = data;
     });
   }
-  
+
   goFirstPage() {
     this.showFirstPage = true;
     this.showSecondPage = false;

@@ -31,7 +31,6 @@ export class NavbarComponent {
     return currentRoute !== '/' && !currentRoute.startsWith('/my-account/update');
   }
 
-
   mustShowLoginLink(): boolean {
     return this.getCurrentRoute() !== '/login';
   }
@@ -45,7 +44,7 @@ export class NavbarComponent {
   }
 
   mustShowProfileLink(): boolean {
-    return this.getCurrentRoute() !== '/profile';
+    return this.getCurrentRoute() == '/' || this.getCurrentRoute() == '/my-account';
   }
 
   logout(): void {
