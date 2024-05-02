@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
+import com.whereslist.api.shared.exception.ElementNotFoundException;
 
 @Service
 @Validated
@@ -21,7 +22,9 @@ public class AliasService {
 	}
 
 	public String getAliasType(String aliasName) {
-		return aliasRepository.findByAliasName(aliasName).get().getAliasType().getValue();
+		Alias alias = aliasRepository.findByAliasName(aliasName)
+				.orElseThrow(() -> new ElementNotFoundException(aliasName));
+		return alias.getAliasType().getValue();
 	}
 
 	public Alias create(AliasRequestDTO aliasRequestDTO) {

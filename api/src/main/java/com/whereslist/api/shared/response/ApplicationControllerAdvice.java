@@ -1,6 +1,9 @@
 package com.whereslist.api.shared.response;
 
+import java.util.NoSuchElementException;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -36,6 +39,19 @@ public class ApplicationControllerAdvice {
 	 * ResponseEntity<Object>("Access denied.", new HttpHeaders(),
 	 * HttpStatus.FORBIDDEN); }
 	 */
+
+	@ExceptionHandler(UsernameNotFoundException.class)
+	@ResponseStatus(HttpStatus.NOT_FOUND)
+	public String handleUsernameNotFoundException(UsernameNotFoundException usernameNotFoundException) {
+		return usernameNotFoundException.getMessage();
+	}
+
+	@ExceptionHandler(NoSuchElementException.class)
+	@ResponseStatus(HttpStatus.NOT_FOUND)
+	public String handleNoSuchElementException(NoSuchElementException noSuchElementException) {
+		return noSuchElementException.getMessage();
+	}
+
 	@ExceptionHandler(ElementNotFoundException.class)
 	@ResponseStatus(HttpStatus.NOT_FOUND)
 	public String handleElementNotFoundException(ElementNotFoundException elementNotFoundException) {
@@ -83,7 +99,7 @@ public class ApplicationControllerAdvice {
 	public String handleConstraintViolationException(ConstraintViolationException constraintViolationException) {
 		return constraintViolationException.getMessage();
 	}
- 
+
 	// a ser melhorado
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	@ResponseStatus(HttpStatus.BAD_REQUEST)

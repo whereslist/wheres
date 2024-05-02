@@ -56,12 +56,7 @@ public class AuthService {
 			return false;
 		}
 
-		Collection<? extends GrantedAuthority> authorities = ((UserDetails) authentication.getPrincipal())
-				.getAuthorities();
-
-		List<String> roles = authorities.stream().map(GrantedAuthority::getAuthority).toList();
-
-		return roles.contains("ROLE_USER");
+		return authentication.isAuthenticated();
 	}
 
 	public boolean isAccountSecurityDetail(HttpSession httpSession) {
