@@ -1,23 +1,44 @@
-@if(person){
-<table class="person-profile-container">
-    <tr>
-        <td class="name-column">
-            <h2>{{person.name}}</h2>
+<div class="person-profile-container">
+    @if(person){
+    <div>
+        <table cellspacing="0">
+            <tr>
+                <td class="column">
+                    <h2>{{person.name}}</h2>
+                </td>
+                <td class="column">
+                    <p>{{person.description}}</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="column">
+                    &{{person.aliasName}}
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div>
+        <table cellspacing="0">
+            <tr>
+                <td></td>
+                <td colspan="2" class=" image-column">
+                    <mat-card class="image-card">
+                        <img class mat-card-image src="../../../../assets/images/welcome.png">
+                    </mat-card>
+                </td>
+            </tr>
+        </table>
 
-        </td>
-    </tr>
-    <tr class="alias-row">
-        <td class="alias-column">
-            &{{person.aliasName}}
-        </td>
-    </tr>
-    <tr>
-        <td class="description-column">
-            {{person.description}}
-        </td>
-    </tr>
+    </div>
 
-</table>
-}@else {
-<p>Falha ao carregar perfil de pessoa.</p>
-}
+    <mat-tab-group animationDuration="0ms" mat-stretch-tabs="false" mat-align-tabs="start" fitInkBarToContent>
+
+        <mat-tab label="Postagens">
+            <mat-divider></mat-divider>
+            <p>Em breve</p>
+        </mat-tab>
+    </mat-tab-group>
+    }@else {
+    <p>Falha ao carregar perfil de pessoa.</p>
+    }
+</div>

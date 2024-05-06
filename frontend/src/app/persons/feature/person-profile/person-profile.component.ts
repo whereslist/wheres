@@ -6,11 +6,14 @@ import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Title } from '@angular/platform-browser';
 import { MatGridListModule } from '@angular/material/grid-list';
+import { MatCardModule } from '@angular/material/card';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatTabsModule } from '@angular/material/tabs';
 
 @Component({
   selector: 'person-profile',
   standalone: true,
-  imports: [MatGridListModule],
+  imports: [MatGridListModule, MatCardModule, MatTabsModule, MatDividerModule],
   templateUrl: './person-profile.component.html',
   styleUrl: './person-profile.component.css'
 })
@@ -35,7 +38,7 @@ export class PersonProfileComponent implements OnInit {
       this.personService.findByAliasName(aliasName).subscribe({
         next: data => {
           this.person = data;
-          this.titleService.setTitle(`${this.person.name} (&${aliasName})`);
+          this.titleService.setTitle(`${this.person.name} (&${aliasName}) / Wheres`);
           this.formPerson.patchValue({
             name: data.name,
             aliasName: data.aliasName,

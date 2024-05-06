@@ -1,20 +1,26 @@
 .person-profile-container {
     width: 100%;
-    --background-color: blue;
 }
 
-.name-column {
-    width: 50%;
+.column {
+    min-width: 140px;
+    --background-color: blueviolet;
 }
 
 .description-column {
-    width: 50%;
+    width: 90%;
 }
 
 .alias-column {
     width: 20%;
 }
 
-.alias-row {
-    height: 5%;
+.image-column {
+    width: 30%;
+}
+
+.image-card {
+    min-width: 40px;
+    max-width: 240px;
+    margin-bottom: 10px;
 }
