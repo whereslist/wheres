@@ -13,7 +13,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Index;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.Valid;
@@ -21,7 +20,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name = "persons", indexes = { @Index(name = "idx_alias", columnList = "alias", unique = true) })
+@Table(name = "persons")
 public final class Person implements Serializable {
 
 	/** The serialVersionUID. */
@@ -41,7 +40,6 @@ public final class Person implements Serializable {
 
 	/** The alias of the person. */
 	@OneToOne
-	@Column(unique = true)
 	private Alias alias;
 
 	/** The name of the person. */
