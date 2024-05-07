@@ -49,9 +49,11 @@
     @if(account.isEnabled){
     <p>Sua conta está ativa.</p>
     }
-    }
+
     <div class="button">
         <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
     </div>
-
+    }@else {
+    Carregando. . .
+    }
 </div>

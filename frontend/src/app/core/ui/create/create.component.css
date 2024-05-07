@@ -1,0 +1,47 @@
+.create-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2%;
+    margin-right: 5%;
+    margin-left: 5%;
+}
+
+.detail-container {
+    margin: 0 auto;
+    width: 55%;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    margin: 15px 0;
+    align-items: flex-start;
+}
+
+.radio-button {
+    margin: 5px;
+}
+
+
+
+.card {
+    width: 40%;
+    min-height: 70px;
+    background-color: rgb(249, 156, 87);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 2%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.card:hover {
+    border-color: rgb(1, 173, 239);
+    background-color: rgb(255, 138, 48);
+    box-shadow: 0px 0px 5px 2px lightblue;
+}

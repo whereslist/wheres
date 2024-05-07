@@ -9,11 +9,13 @@ import { MatGridListModule } from '@angular/material/grid-list';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTabsModule } from '@angular/material/tabs';
+import { MatIcon, MatIconModule } from '@angular/material/icon';
+import { MatButton } from '@angular/material/button';
 
 @Component({
   selector: 'person-profile',
   standalone: true,
-  imports: [MatGridListModule, MatCardModule, MatTabsModule, MatDividerModule],
+  imports: [MatGridListModule, MatCardModule, MatTabsModule, MatDividerModule, MatIconModule, MatButton],
   templateUrl: './person-profile.component.html',
   styleUrl: './person-profile.component.css'
 })

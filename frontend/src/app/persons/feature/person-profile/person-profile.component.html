@@ -1,34 +1,43 @@
 <div class="person-profile-container">
     @if(person){
     <div>
-        <table cellspacing="0">
+        <table class="table-spacing">
             <tr>
-                <td class="column">
+                <td>
                     <h2>{{person.name}}</h2>
                 </td>
-                <td class="column">
+                <td>
                     <p>{{person.description}}</p>
+                </td>
+                <td>
+                    <!-- <button type="submit" mat-stroked-button color="primary">Adicionar</button> !-->
+                    <!-- <button type="submit" mat-flat-button color="accent"><mat-icon>stars</mat-icon>Favoritar</button> !-->
                 </td>
             </tr>
             <tr>
-                <td class="column">
+                <td colspan="3">
                     &{{person.aliasName}}
                 </td>
             </tr>
         </table>
     </div>
     <div>
-        <table cellspacing="0">
-            <tr>
-                <td></td>
-                <td colspan="2" class=" image-column">
+        <table class="table-spacing">
+            <tr class="image-column">
+                <td colspan="2">
+                    <p class="text-container">
+                        <mat-icon>calendar_today</mat-icon> Entrou em Junho de 2024
+                    </p>
+                </td>
+                <td>
+                </td>
+                <td>
                     <mat-card class="image-card">
                         <img class mat-card-image src="../../../../assets/images/welcome.png">
                     </mat-card>
                 </td>
             </tr>
         </table>
-
     </div>
 
     <mat-tab-group animationDuration="0ms" mat-stretch-tabs="false" mat-align-tabs="start" fitInkBarToContent>
@@ -39,6 +48,6 @@
         </mat-tab>
     </mat-tab-group>
     }@else {
-    <p>Falha ao carregar perfil de pessoa.</p>
+    <p>Carregando . . .</p>
     }
 </div>

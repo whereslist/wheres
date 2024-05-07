@@ -13,6 +13,7 @@ import { securityDetailGuard } from './core/data-access/security-detail.guard';
 import { QuestionsValidationComponent } from './core/feature/questions-validation/questions-validation.component';
 import { ChangePasswordComponent } from './core/feature/change-password/change-password.component';
 import { ProfileComponent } from './core/feature/profile/profile.component';
+import { CreateComponent } from './core/ui/create/create.component';
 
 export const APP_ROUTES: Routes = [
 	{ path: 'login', title: 'Login', component: LoginComponent, canActivate: [authGuard] },
@@ -22,6 +23,7 @@ export const APP_ROUTES: Routes = [
 	{ path: 'questions-validation', title: 'Questions validation', component: QuestionsValidationComponent, canActivate: [authGuard, securityDetailGuard] },
 	{ path: 'change-password', title: 'Change password', component: ChangePasswordComponent, canActivate: [authGuard, securityDetailGuard] },
 	{ path: 'my-account', loadChildren: () => import('./accounts/accounts.routes').then(r => r.ACCOUNT_ROUTES), canActivateChild: [loggedInGuard] },
+	{ path: 'create', title: 'Create', component: CreateComponent, canActivate: [loggedInGuard] },
 	{ path: 'page-not-found', title: 'Page not found', component: PageNotFoundComponent },
 	{ path: ':aliasName', title: 'Profile', component: ProfileComponent },
 	{ path: '', title: 'Wheres', component: HomeComponent },

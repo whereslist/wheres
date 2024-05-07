@@ -1,7 +1,7 @@
 <form [formGroup]="formPerson">
     <div class="form-container">
-        <h4>Informações públicas</h4>
         @if(person){
+        <h4>Informações públicas</h4>
         <table cellspacing="0">
             <tr>
                 <!--Name and Alias-->
@@ -41,14 +41,14 @@
         <!--Alias name-->
         <h5>Alias &</h5>
         <p>
-            {{person.aliasName}}
+            &{{person.aliasName}}
             <a routerLink="/my-account/update-alias">Alterar alias</a>
         </p>
         <div class="button">
             <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
         </div>
         }@else {
-        Deu errado!
+        Carregando. . .
         }
     </div>
 </form>
