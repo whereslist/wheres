@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { PersonBasicInformation } from 'src/app/accounts/data-access/model/person-basic-information';
 import { environment } from 'src/environments/environment';
+import { PersonRequestBasicInformation } from './person-request-basic-information';
 
 @Injectable({
   providedIn: 'root'
@@ -24,7 +24,7 @@ export class PersonService {
     return this.httpClient.get<boolean>(`${this.url}/public/persons/${aliasName}`);
   }
 
-  patchBasicInformation(record: PersonBasicInformation): Observable<void> {
+  patchBasicInformation(record: PersonRequestBasicInformation): Observable<void> {
     return this.httpClient.patch<void>(`${this.url}/auth/persons/patch-basic-information`, record);
   }
 

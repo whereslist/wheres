@@ -7,20 +7,18 @@
                 <!--Name and Alias-->
                 <td>
                     <div class="input-group">
-                        <h5>Nome</h5>
                         <!--Name-->
                         <mat-form-field appearance="outline" class="full-width">
                             <mat-label>Nome público</mat-label>
                             <input matInput [type]="'text'" formControlName="name">
                             <mat-icon matSuffix>edit</mat-icon>
                         </mat-form-field>
-                        <h5>Descrição</h5>
                         <!--Resume-->
                         <mat-form-field appearance="outline" class="full-width">
                             <mat-label>Breve descrição</mat-label>
                             <input matInput maxlength="120" formControlName="description">
+                            <mat-icon matSuffix>edit</mat-icon>
                         </mat-form-field>
-
                     </div>
                 </td>
                 <!--Photo-->
@@ -39,11 +37,22 @@
             </tr>
         </table>
         <!--Alias name-->
-        <h5>Alias &</h5>
+        <h4>Alias</h4>
         <p>
             &{{person.aliasName}}
             <a routerLink="/my-account/update-alias">Alterar alias</a>
         </p>
+        <h4>Outras informações</h4>
+        <!--createdAt-->
+        <div class="input-group">
+            <mat-label>Conta criada em</mat-label>
+            {{ person.createdAt | date: 'dd/MM/yyyy' }}
+        </div>
+        <!--expiresAt-->
+        <div class="input-group">
+            <mat-label>Expira em</mat-label>
+            {{ person.expiresAt | date: 'dd/MM/yyyy' }}
+        </div>
         <div class="button">
             <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
         </div>

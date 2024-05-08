@@ -8,12 +8,13 @@ import { MatInputModule } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { PersonResponse } from 'src/app/persons/data-access/person-response';
 import { PersonService } from 'src/app/persons/data-access/person.service';
-import { PersonBasicInformation } from '../../data-access/model/person-basic-information';
+import { PersonRequestBasicInformation } from '../../../persons/data-access/person-request-basic-information';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'account-personal-information-form',
   standalone: true,
-  imports: [RouterLink, MatCardModule, MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatIconModule, MatInputModule],
+  imports: [RouterLink, MatCardModule, MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatIconModule, MatInputModule, DatePipe],
   templateUrl: './account-personal-information-form.component.html',
   styleUrl: '../../ui/account-form.component.css'
 })
@@ -46,7 +47,7 @@ export class AccountPersonalInformationFormComponent implements OnInit {
   }
 
   onSave(): void {
-    this.personService.patchBasicInformation(this.formPerson.value as PersonBasicInformation).subscribe({
+    this.personService.patchBasicInformation(this.formPerson.value as PersonRequestBasicInformation).subscribe({
       next: () => {
         console.log("ok");
       },

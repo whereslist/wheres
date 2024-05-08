@@ -7,7 +7,6 @@ import { AccountService } from '../../data-access/account.service';
 import { AccountResponse } from '../../data-access/model/account-response';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatIconModule } from '@angular/material/icon';
-import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { AccountBasicInformation } from '../../data-access/model/account-basic-information';
 import { AccountSecurityDetailService } from '../../data-access/account-secury-detail.service';
@@ -15,7 +14,7 @@ import { AccountSecurityDetailService } from '../../data-access/account-secury-d
 @Component({
   selector: 'account-basic-information-form',
   standalone: true,
-  imports: [RouterLink, MatButtonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, FormsModule, MatRadioModule, MatIconModule, DatePipe],
+  imports: [RouterLink, MatButtonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, FormsModule, MatRadioModule, MatIconModule],
   templateUrl: './account-basic-information-form.component.html',
   styleUrl: '../../ui/account-form.component.css'
 })

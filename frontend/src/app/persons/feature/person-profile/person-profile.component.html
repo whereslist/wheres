@@ -1,17 +1,14 @@
 <div class="person-profile-container">
     @if(person){
+
     <div>
         <table class="table-spacing">
             <tr>
-                <td>
+                <td colspan="2">
                     <h2>{{person.name}}</h2>
                 </td>
                 <td>
-                    <p>{{person.description}}</p>
-                </td>
-                <td>
-                    <!-- <button type="submit" mat-stroked-button color="primary">Adicionar</button> !-->
-                    <!-- <button type="submit" mat-flat-button color="accent"><mat-icon>stars</mat-icon>Favoritar</button> !-->
+                    <button class="button" type="submit" mat-stroked-button>Adicionar</button>
                 </td>
             </tr>
             <tr>
@@ -19,17 +16,21 @@
                     &{{person.aliasName}}
                 </td>
             </tr>
+            <tr>
+                <td colspan="3">
+                    <p>{{person.description}}</p>
+                </td>
+            </tr>
         </table>
     </div>
+
     <div>
         <table class="table-spacing">
-            <tr class="image-column">
+            <tr>
                 <td colspan="2">
-                    <p class="text-container">
-                        <mat-icon>calendar_today</mat-icon> Entrou em Junho de 2024
+                    <p class="font-smaller">
+                        <mat-icon>calendar_today</mat-icon> Entrou em {{person.createdAt}}
                     </p>
-                </td>
-                <td>
                 </td>
                 <td>
                     <mat-card class="image-card">
@@ -41,13 +42,13 @@
     </div>
 
     <mat-tab-group animationDuration="0ms" mat-stretch-tabs="false" mat-align-tabs="start" fitInkBarToContent>
-
         <mat-tab label="Postagens">
             <mat-divider></mat-divider>
             <p>Em breve</p>
         </mat-tab>
+
     </mat-tab-group>
-    }@else {
-    <p>Carregando . . .</p>
+    } @else {
+    <p>Carregando. . .</p>
     }
 </div>

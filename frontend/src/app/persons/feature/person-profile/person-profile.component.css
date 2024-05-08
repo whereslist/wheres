@@ -14,7 +14,6 @@
 
 .table-spacing td {
     padding-right: 10px;
-    /*margin-bottom: 1%;*/
 }
 
 .table-spacing td:first-child {
@@ -32,23 +31,26 @@
     width: 33%;
 }
 
-.imagem-column {
-    text-align: right;
-}
-
-.text-container{
-    font-size: smaller;
+.font-smaller {
+    font-size: 14px;
 }
 
 .image-card {
     width: 100%;
-    max-width: 240px;
+    max-width: 220px;
     height: auto;
     margin-bottom: 10px;
     float: right;
 }
 
-button {
+.button {
+    margin-right: 10px;
+    float: right;
+    border: none;
+    background-color: rgb(242, 242, 242);
     margin-left: 2%;
-    /*margin-bottom: 1%;*/
+}
+
+.test {
+    float: inline-end;
 }

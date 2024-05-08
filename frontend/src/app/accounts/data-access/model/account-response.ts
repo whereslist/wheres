@@ -7,7 +7,5 @@ export interface AccountResponse {
 	dateOfBirth: string;
 	gender: string;
 	nationality: string;
-	createdAt: string;
-	expiresAt: string;
 	isEnabled: boolean;
 }

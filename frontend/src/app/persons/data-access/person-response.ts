@@ -3,4 +3,6 @@ export interface PersonResponse {
     name: string;
     aliasName: string;
     description: string
+    createdAt: string;
+    expiresAt: string;
 }
