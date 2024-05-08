@@ -14,7 +14,11 @@ public enum AliasType {
 	/**
 	 * Represents the alias of a person.
 	 */
-	PERSON("PE");
+	PERSON("PE"),
+	/**
+	 * Represents the alias of an event.
+	 */
+	EVENT("EV");
 
 	private final String value;
 
@@ -37,6 +41,7 @@ public enum AliasType {
 		return switch (value) {
 		case "PL" -> AliasType.PLACE;
 		case "PE" -> AliasType.PERSON;
+		case "EV" -> AliasType.EVENT;
 		default -> throw new IllegalArgumentException("Invalid alias type:" + value);
 		};
 	}

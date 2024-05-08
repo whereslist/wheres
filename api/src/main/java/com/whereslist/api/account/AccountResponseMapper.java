@@ -14,7 +14,7 @@ public class AccountResponseMapper {
 		return new AccountResponseDTO(account.getUsername(), account.getFirstName(), account.getLastName(),
 				account.getSecurityDetail().getCountryIDNumber(), account.getSecurityDetail().getDateOfBirth(),
 				account.getSecurityDetail().getGender().getValue(),
-				account.getSecurityDetail().getNationality().getName(), account.getCreatedAt(), account.getExpiresAt(),
+				account.getSecurityDetail().getNationality().getName(),
 				account.isEnabled());
 	}
 

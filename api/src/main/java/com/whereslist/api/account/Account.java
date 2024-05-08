@@ -1,11 +1,9 @@
 package com.whereslist.api.account;
 
 import java.io.Serializable;
-import java.time.LocalDate;
 
 import org.hibernate.validator.constraints.Length;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.accountSecurityDetail.AccountSecurityDetail;
 import com.whereslist.api.person.Person;
@@ -23,9 +21,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
-import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Pattern;
 
 /**
@@ -83,21 +79,6 @@ public final class Account implements Serializable {
 	@OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true)
 	private Person person;
 
-	/** The creation date of the account. Must be in the past or future. */
-	@Column(columnDefinition = "DATE", length = 10, nullable = false)
-	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-	@PastOrPresent(message = "The creation date must be in the past or present.")
-	private LocalDate createdAt;
-
-	/**
-	 * The expiration date of the account. The date is defined as six years after
-	 * the creation date. Must be in the present or future.
-	 */
-	@Column(columnDefinition = "DATE", length = 10, nullable = false)
-	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-	@FutureOrPresent(message = "The expiration date must be in the future or present.")
-	private LocalDate expiresAt;
-
 	/** Indicates whether it is account non expired. False by default. */
 	@Column(columnDefinition = "boolean default false", nullable = false)
 	private boolean isAccountNonExpired;
@@ -123,13 +104,6 @@ public final class Account implements Serializable {
 	private Role role;
 
 	public Account() {
-		this.createdAt = LocalDate.now();
-		this.expiresAt = LocalDate.now().plusYears(6);
-	}
-
-	public Account(LocalDate createdAt, LocalDate expiresAt) {
-		this.createdAt = createdAt;
-		this.expiresAt = expiresAt;
 	}
 
 	public Long getId() {
@@ -188,28 +162,6 @@ public final class Account implements Serializable {
 		this.person = person;
 	}
 
-	public LocalDate getCreatedAt() {
-		return createdAt;
-	}
-
-	public void setCreatedAt(LocalDate createdAt) {
-		this.createdAt = createdAt;
-	}
-
-	public LocalDate getExpiresAt() {
-		return expiresAt;
-	}
-
-	public void setExpiresAt(LocalDate expiresAt) {
-		this.expiresAt = expiresAt;
-	}
-
-	public void renewExpirationDate() {
-		LocalDate currentDate = LocalDate.now();
-		if (currentDate.isEqual(expiresAt) || currentDate.isAfter(currentDate)) {
-			expiresAt = currentDate.plusYears(6);
-		}
-	}
 
 	public Role getRole() {
 		return role;

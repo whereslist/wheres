@@ -7,7 +7,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "persons")
+@Table(name = "post")
 public final class Post {
 
 	/** The unique identifier of the post. */

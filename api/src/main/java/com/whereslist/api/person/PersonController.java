@@ -27,7 +27,6 @@ public class PersonController {
 
 	public PersonController(PersonService personService) {
 		this.personService = personService;
-
 	}
 
 	@GetMapping("/public/persons/by-alias/{aliasName}")

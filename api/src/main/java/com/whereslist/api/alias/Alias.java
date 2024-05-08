@@ -14,6 +14,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 
@@ -24,7 +25,7 @@ import jakarta.validation.constraints.Pattern;
  * @author Pedro Lucas
  */
 @Entity
-@Table(name = "aliases")
+@Table(name = "aliases", uniqueConstraints = { @UniqueConstraint(columnNames = { "aliasName" }) })
 public final class Alias implements Serializable {
 
 	/** The serialVersionUID. */
@@ -39,13 +40,13 @@ public final class Alias implements Serializable {
 	private static final String AMPERSAND = "&";
 
 	/** The alias name. */
-	@Column(length = 23)
+	@Column(length = 23, nullable = false, unique = true)
 	@Length(min = 1, max = 23)
 	@NotBlank(message = "The alias name cannot be blank")
 	@Pattern(regexp = "^[\\p{L}\\p{N}]+$", message = "The alias name must contain only letters and numbers")
 	private String aliasName;
 
-	/** The alias type (if is a place, person). */
+	/** The alias type (if is a place, person, event). */
 	@Column(name = "alias_type", nullable = false)
 	@Enumerated(EnumType.ORDINAL)
 	private AliasType aliasType;

@@ -1,9 +1,11 @@
 package com.whereslist.api.person;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 import org.hibernate.validator.constraints.Length;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.Account;
 import com.whereslist.api.alias.Alias;
@@ -16,8 +18,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
 
 @Entity
 @Table(name = "persons")
@@ -52,6 +56,28 @@ public final class Person implements Serializable {
 	@Column(length = 120)
 	@Length(max = 120)
 	private String description;
+
+	/**
+	 * The date of creation of the person account. Must be in the past or present.
+	 */
+	@Column(columnDefinition = "DATE", length = 10, nullable = false)
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+	@PastOrPresent(message = "The date of creation must be in the past or present.")
+	private LocalDate createdAt;
+
+	/**
+	 * The date of expiration of the person account. The date is defined as six
+	 * years after the date of creation. Must be in the present or future.
+	 */
+	@Column(columnDefinition = "DATE", length = 10, nullable = false)
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+	@FutureOrPresent(message = "The date of expiration must be in the future or present.")
+	private LocalDate expiresAt;
+
+	public Person() {
+		this.createdAt = LocalDate.now();
+		this.expiresAt = LocalDate.now().plusYears(6);
+	}
 
 	public Long getId() {
 		return id;
@@ -91,6 +117,29 @@ public final class Person implements Serializable {
 
 	public void setDescription(String description) {
 		this.description = description;
+	}
+
+	public LocalDate getCreatedAt() {
+		return createdAt;
+	}
+
+	public void setCreatedAt(LocalDate createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public LocalDate getExpiresAt() {
+		return expiresAt;
+	}
+
+	public void setExpiresAt(LocalDate expiresAt) {
+		this.expiresAt = expiresAt;
+	}
+
+	public void renewExpirationDate() {
+		LocalDate currentDate = LocalDate.now();
+		if (currentDate.isEqual(expiresAt) || currentDate.isAfter(currentDate)) {
+			expiresAt = currentDate.plusYears(6);
+		}
 	}
 
 }
