@@ -12,9 +12,17 @@ import { PersonService } from 'src/app/persons/data-access/person.service';
 @Component({
   selector: 'update-alias',
   standalone: true,
-  imports: [MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule],
+  imports: [
+    MatButtonModule,
+    ReactiveFormsModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatRadioModule,
+    MatIconModule
+  ],
   templateUrl: './update-alias.component.html',
-  styleUrls: ['../../ui/account-detail.component.css', '../../ui/account-form.component.css']
+  styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdateAliasComponent implements OnInit {
   personAlias!: string;

@@ -15,7 +15,7 @@
 	justify-items: center;
 }
 
-.recuo-direita {
+.right-retreat {
 	margin-right: -7%;
 }
 
@@ -23,7 +23,6 @@
 	font-size: 14px;
 	color: #777;
 }
-
 
 .center {
 	margin: 0 auto;

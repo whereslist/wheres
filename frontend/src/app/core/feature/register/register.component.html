@@ -3,13 +3,13 @@
 		<mat-card>
 			<mat-card-header>
 				@if(showSecondPage){
-				<div class="recuo-direita">
+				<div class="right-retreat">
 					<button (click)="goFirstPage()" mat-icon-button aria-label="Voltar">
 						<mat-icon>arrow_back</mat-icon>
 					</button>
 				</div>
-				}@else if(showThirdPage){
-				<div class="recuo-direita">
+				} @else if(showThirdPage){
+				<div class="right-retreat">
 					<button (click)="goSecondPage()" mat-icon-button aria-label="Voltar">
 						<mat-icon>arrow_back</mat-icon>
 					</button>
@@ -21,11 +21,11 @@
 						<wheres-logo [fontSize]="'x-large'"></wheres-logo>
 					</mat-card-title>
 					<mat-card-subtitle>
-						@if(showFirstPage){
+						@if(showFirstPage) {
 						Cadastrar uma conta pessoal
-						}@else if(showSecondPage){
+						} @else if(showSecondPage) {
 						&, data de nascimento e nacionalidade
-						}@else if(showThirdPage){
+						} @else if(showThirdPage) {
 						Nome de usuário, senha e código pin
 						}
 					</mat-card-subtitle>
@@ -173,13 +173,13 @@
 							<button type="submit" mat-raised-button color="warn"
 								(click)="goSecondPage()">Próximo</button>
 						</div>
-						}@else if(showSecondPage) {
+						} @else if(showSecondPage) {
 						<!--next button-->
 						<div class="button">
 							<button type="submit" mat-raised-button color="warn"
 								(click)="goThirdPage()">Próximo</button>
 						</div>
-						}@else if(showThirdPage){
+						} @else if(showThirdPage){
 						<!--submit button-->
 						<div class="button">
 							<button type="submit" mat-raised-button color="warn" (click)="onSubmit()">Cadastrar</button>

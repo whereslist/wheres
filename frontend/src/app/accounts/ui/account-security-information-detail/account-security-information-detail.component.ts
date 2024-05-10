@@ -14,9 +14,17 @@ import { AccountSecurityDetail } from '../../data-access/model/account-security-
 @Component({
   selector: 'account-security-information-detail',
   standalone: true,
-  imports: [RouterLink, MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule, DatePipe],
+  imports: [
+    RouterLink, 
+    MatButtonModule, 
+    ReactiveFormsModule, 
+    FormsModule, MatFormFieldModule, 
+    MatInputModule, MatRadioModule, 
+    MatIconModule, 
+    DatePipe
+  ],
   templateUrl: './account-security-information-detail.component.html',
-  styleUrls: ['../../ui/account-detail.component.css', '../../ui/account-form.component.css']
+  styleUrls: ['../../ui/account-form.component.css']
 })
 export class AccountSecurityInformationDetailComponent implements OnInit {
   accountSecurityDetail!: AccountSecurityDetail;

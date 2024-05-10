@@ -15,7 +15,7 @@ import { AuthService } from 'src/app/core/data-access/auth.service';
   standalone: true,
   imports: [MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule],
   templateUrl: './update-username.component.html',
-  styleUrls: ['../../ui/account-detail.component.css', '../../ui/account-form.component.css']
+  styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdateUsernameComponent implements OnInit {
   accountUsername!: string;

@@ -14,7 +14,7 @@ import { AccountService } from '../../data-access/account.service';
   standalone: true,
   imports: [MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule],
   templateUrl: './update-password.component.html',
-  styleUrls: ['../../ui/account-detail.component.css', '../../ui/account-form.component.css']
+  styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdatePasswordComponent {
   form!: FormGroup;

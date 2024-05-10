@@ -14,7 +14,7 @@ import { AccountService } from '../../data-access/account.service';
   standalone: true,
   imports: [MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule],
   templateUrl: './update-date-of-birth.component.html',
-  styleUrls: ['../../ui/account-detail.component.css', '../../ui/account-form.component.css']
+  styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdateDateOfBirthComponent implements OnInit {
   dateOfBirth!: string;

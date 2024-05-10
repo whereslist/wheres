@@ -1,0 +1,62 @@
+<div class="horizontal-container">
+    <div>
+        <h2>
+            <button (click)="goBack()" mat-icon-button aria-label="Voltar">
+                <mat-icon>arrow_back</mat-icon>
+            </button>
+            Cadastrar um novo lugar
+        </h2>
+    </div>
+    <p>Preencha as informações abaixo.</p>
+    <mat-card>
+        <mat-card-content>
+            <div class="form-container">
+                <form>
+                    <table>
+                        <tr colspan="3">
+                            <td>
+                                <mat-label>Nome</mat-label>
+                                <mat-form-field>
+                                    <mat-label>Nome</mat-label>
+                                    <input matInput>
+                                </mat-form-field>
+                            </td>
+                            <td>
+                                <mat-label>Alias do lugar</mat-label>
+                                <mat-form-field>
+                                    <mat-label>Alias</mat-label>
+                                    <input matInput>
+                                </mat-form-field>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <mat-label>Cidade</mat-label>
+                                <mat-form-field>
+                                    <mat-label>Cidade</mat-label>
+                                    <input matInput placeholder="Ex. San Francisco">
+                                </mat-form-field>
+                            </td>
+                            <td>
+                                <mat-label>Estado</mat-label>
+                                <mat-form-field>
+                                    <mat-label>Estado</mat-label>
+                                    <input matInput placeholder="Ex. California">
+                                </mat-form-field>
+                            </td>
+                            <td>
+                                <mat-label>Código postal</mat-label>
+                                <mat-form-field>
+                                    <mat-label>Postal Code</mat-label>
+                                    <input matInput #postalCode maxlength="5" placeholder="Ex. 94105" value="94043">
+                                    <mat-hint align="end">{{postalCode.value.length}} / 5</mat-hint>
+                                </mat-form-field>
+                            </td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>

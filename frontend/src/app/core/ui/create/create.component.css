@@ -8,11 +8,6 @@
     margin-left: 5%;
 }
 
-.detail-container {
-    margin: 0 auto;
-    width: 55%;
-}
-
 .radio-group {
     display: flex;
     flex-direction: column;

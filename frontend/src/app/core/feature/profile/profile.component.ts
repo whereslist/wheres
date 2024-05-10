@@ -2,7 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { AliasService } from '../../data-access/alias.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PersonProfileComponent } from 'src/app/persons/feature/person-profile/person-profile.component';
-import { PlaceProfileComponent } from 'src/app/places/place-profile/place-profile.component';
+import { PlaceProfileComponent } from 'src/app/places/feature/place-profile/place-profile.component';
 import { Title } from '@angular/platform-browser';
 
 @Component({

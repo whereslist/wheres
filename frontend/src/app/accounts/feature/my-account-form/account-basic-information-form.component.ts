@@ -14,7 +14,16 @@ import { AccountSecurityDetailService } from '../../data-access/account-secury-d
 @Component({
   selector: 'account-basic-information-form',
   standalone: true,
-  imports: [RouterLink, MatButtonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, FormsModule, MatRadioModule, MatIconModule],
+  imports: [
+    RouterLink,
+    MatButtonModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    FormsModule,
+    MatRadioModule,
+    MatIconModule
+  ],
   templateUrl: './account-basic-information-form.component.html',
   styleUrl: '../../ui/account-form.component.css'
 })

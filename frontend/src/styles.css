@@ -37,3 +37,12 @@ a:hover {
   font-family: 'Bell-Centennial-Std-Bold-Listing';
   src: url('src/assets/fonts/Bell-Centennial-Std-Bold-Listing.ttf') format('truetype');
 }
+
+.full-width {
+  width: 100%;
+}
+
+.horizontal-container {
+  margin: auto;
+  width: 55%;
+}

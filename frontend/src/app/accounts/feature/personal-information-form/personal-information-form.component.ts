@@ -12,13 +12,23 @@ import { PersonRequestBasicInformation } from '../../../persons/data-access/pers
 import { DatePipe } from '@angular/common';
 
 @Component({
-  selector: 'account-personal-information-form',
+  selector: 'personal-information-form',
   standalone: true,
-  imports: [RouterLink, MatCardModule, MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatIconModule, MatInputModule, DatePipe],
-  templateUrl: './account-personal-information-form.component.html',
+  imports: [
+    RouterLink,
+    MatCardModule,
+    MatButtonModule,
+    ReactiveFormsModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    DatePipe
+  ],
+  templateUrl: './personal-information-form.component.html',
   styleUrl: '../../ui/account-form.component.css'
 })
-export class AccountPersonalInformationFormComponent implements OnInit {
+export class PersonalInformationFormComponent implements OnInit {
   person!: PersonResponse;
   isEditModeName = false;
   formPerson!: FormGroup;

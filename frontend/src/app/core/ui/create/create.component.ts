@@ -29,9 +29,9 @@ export class CreateComponent implements OnInit {
 
   onClick(): void {
     if (this.formBusiness.value.business == '1') {
-      this.router.navigate(['new-place']);
+      this.router.navigate(['create/new-place']);
     } else if (this.formBusiness.value.business == '2') {
-      this.router.navigate(['new-event']);
+      this.router.navigate(['create/new-event']);
     }
   }
 
