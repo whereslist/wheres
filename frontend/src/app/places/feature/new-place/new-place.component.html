@@ -8,55 +8,124 @@
         </h2>
     </div>
     <p>Preencha as informações abaixo.</p>
-    <mat-card>
-        <mat-card-content>
-            <div class="form-container">
-                <form>
-                    <table>
-                        <tr colspan="3">
-                            <td>
-                                <mat-label>Nome</mat-label>
-                                <mat-form-field>
-                                    <mat-label>Nome</mat-label>
-                                    <input matInput>
-                                </mat-form-field>
-                            </td>
-                            <td>
-                                <mat-label>Alias do lugar</mat-label>
-                                <mat-form-field>
-                                    <mat-label>Alias</mat-label>
-                                    <input matInput>
-                                </mat-form-field>
-                            </td>
-                        </tr>
+    <form>
+        <table>
+            <!--First page-->
+            @if(showFirstPage) {
+            <tr>
+                <td colspan="3">
+                    <!--Name-->
+                    <div class="input">
+                        <mat-label>Nome do lugar</mat-label>
+                        <mat-form-field class="full-width">
+                            <mat-label>Digite o nome do lugar</mat-label>
+                            <input matInput>
+                        </mat-form-field>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    <div class="autocomplete">
+                        <!--Category-->
+                        <mat-label>Categoria do lugar</mat-label>
+                        <mat-form-field class="full-width">
+                            <mat-label>Digite a categoria</mat-label>
+                            <input matInput>
+                        </mat-form-field>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    <div>
+                        <mat-radio-group aria-label="Select an option">
+                            <mat-radio-button value="1">Sou o dono ou responsável</mat-radio-button>
+                            <mat-radio-button value="1">Não</mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                </td>
+            </tr>
+            <!--Second page-->
+            } @else if(showSecondPage) {
+            <tr>
+                <td>
+                    <!--Telephone-->
+                    <mat-label>Telefone</mat-label>
+                    <div class="phone-inputs">
+                        <mat-form-field class="phone-code">
+                            <mat-label>Código do País</mat-label>
+                            <span matTextPrefix>+</span>
+                            <input matInput minlength="1" maxlength="4" placeholder="Exemplo: 1">
+                        </mat-form-field>
+                        <mat-form-field class="phone-number">
+                            <mat-label>Telefone</mat-label>
+                            <input type="tel" matInput minlength="1" maxlength="15" placeholder="Exemplo: 555-555-5555">
+                            <mat-icon matIconSuffix>phone</mat-icon>
+                        </mat-form-field>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <!--Place types-->
+                    <mat-label>Selecione uma ou mais opções:</mat-label>
+                    <section>
+                        <p>
+                            <!--is commercial-->
+                            <mat-checkbox>É comercial (tem fins comerciais).</mat-checkbox>
+                        </p>
+                        <p>
+                            <!--is mobile-->
+                            <mat-checkbox>É móvel (se muda de local em algum período de tempo).</mat-checkbox>
+                        </p>
+                        <p>
+                            <!--is nature-->
+                            <mat-checkbox>É natureza (ex: reservas ambientais, cachoeiras, lagoas etc).</mat-checkbox>
+                        </p>
+                        <p>
+                            <!--is residence-->
+                            <mat-checkbox>É uma residência (moram pessoas em algum período de tempo).</mat-checkbox>
+                        </p>
+                        <p>
+                            <!--is public space-->
+                            <mat-checkbox>É um espaço público (se não for uma propriedade privada).</mat-checkbox>
+                        </p>
+                    </section>
+                </td>
+            </tr>
+            <!--Third page-->
+            } @else if (showThirdPage) {
+            <tr>
+                <td colspan="2">
+                    <!--Opening hours-->
+                    <mat-label>Horário de funcionamento</mat-label>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <!--Weekly opening hours-->
+                    <weekly-opening-hour></weekly-opening-hour>
+                </td>
+            </tr>
+            }
+        </table>
+    </form>
 
-                        <tr>
-                            <td>
-                                <mat-label>Cidade</mat-label>
-                                <mat-form-field>
-                                    <mat-label>Cidade</mat-label>
-                                    <input matInput placeholder="Ex. San Francisco">
-                                </mat-form-field>
-                            </td>
-                            <td>
-                                <mat-label>Estado</mat-label>
-                                <mat-form-field>
-                                    <mat-label>Estado</mat-label>
-                                    <input matInput placeholder="Ex. California">
-                                </mat-form-field>
-                            </td>
-                            <td>
-                                <mat-label>Código postal</mat-label>
-                                <mat-form-field>
-                                    <mat-label>Postal Code</mat-label>
-                                    <input matInput #postalCode maxlength="5" placeholder="Ex. 94105" value="94043">
-                                    <mat-hint align="end">{{postalCode.value.length}} / 5</mat-hint>
-                                </mat-form-field>
-                            </td>
-                        </tr>
-                    </table>
-                </form>
-            </div>
-        </mat-card-content>
-    </mat-card>
+    <div class="button">
+        @if(showFirstPage) {
+        <!--next button-->
+        <button type="submit" mat-raised-button color="warn" (click)="goSecondPage()">Próximo</button>
+        } @else if(showSecondPage) {
+        <!--Return first page button-->
+        <button class="button-esp" type="submit" mat-raised-button (click)="goFirstPage()">Voltar</button>
+        <!--next button-->
+        <button type="submit" mat-raised-button (click)="goThirdPage()">Próximo</button>
+        } @else if(showThirdPage) {
+        <!--Return second page button-->
+        <button class="button-esp" type="submit" mat-raised-button (click)="goSecondPage()">Voltar</button>
+        <!--submit button-->
+        <button type="submit" mat-raised-button color="warn">Cadastrar</button>
+        }
+    </div>
 </div>

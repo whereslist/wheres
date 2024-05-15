@@ -7,14 +7,44 @@
     text-align: center;
 }
 
-.form-container {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 2%;
-    margin-right: 5%;
-    margin-left: 5%;
+table {
+    width: 100%;
+    min-height: 250px;
+    max-height: 300px;
 }
 
-td {
-    padding: 15px;
+.button-esp {
+    margin: 10px;
+}
+
+.input {
+    width: 50%;
+}
+
+.autocomplete {
+    width: 90%;
+}
+
+.example-section {
+    margin: 12px 0;
+}
+
+.phone-inputs {
+    width: 50%;
+    display: flex;
+    align-items: baseline;
+}
+
+.phone-code {
+    flex: 1;
+    margin-right: 5px;
+}
+
+.phone-number {
+    flex: 2;
+}
+
+.opening-hour-container {
+    display: block;
+    text-align: center;
 }

@@ -1,0 +1,24 @@
+<form [formGroup]="openingHourForm">
+    <table>
+        <tr>
+            <td>
+                <div class="opening-hour-inputs">
+                    <!--Opening time-->
+                    <mat-form-field class="opening-time">
+                        <mat-label>Abre</mat-label>
+                        <input type="time" matInput formControlName="openingTime">
+                    </mat-form-field>
+                    <!--Closing time-->
+                    <mat-form-field class="closing-time">
+                        <mat-label>Fecha</mat-label>
+                        <input type="time" matInput formControlName="closingTime">
+                    </mat-form-field>
+                    <!--Add button-->
+                    <button mat-icon-button aria-label="Add icon">
+                        <mat-icon>add_icon</mat-icon>
+                    </button>
+                </div>
+            </td>
+        </tr>
+    </table>
+</form>

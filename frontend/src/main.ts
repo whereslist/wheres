@@ -9,7 +9,6 @@ import { provideRouter } from '@angular/router';
 import { APP_ROUTES } from './app/app.routes';
 import { credentialInterceptor } from './app/core/data-access/credential.interceptor';
 
-
 bootstrapApplication(AppComponent, {
     providers: [
         importProvidersFrom(BrowserModule),
@@ -19,4 +18,4 @@ bootstrapApplication(AppComponent, {
         provideRouter(APP_ROUTES)
     ]
 })
-  .catch(err => console.error(err));
+    .catch(err => console.error(err));

@@ -1,0 +1,20 @@
+.opening-hour-container {
+    display: block;
+    text-align: center;
+}
+
+.opening-hour-inputs {
+    width: 60%;
+    display: flex;
+    align-items: baseline;
+}
+
+.opening-time {
+    flex: 1;
+    margin-right: 5px;
+}
+
+.closing-time {
+    flex: 1;
+    margin-right: 5px;
+}

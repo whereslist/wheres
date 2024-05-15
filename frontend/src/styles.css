@@ -46,3 +46,13 @@ a:hover {
   margin: auto;
   width: 55%;
 }
+
+.button {
+  display: block;
+  text-align: center;
+}
+
+.hint {
+	font-size: 14px;
+	color: #777;
+}
