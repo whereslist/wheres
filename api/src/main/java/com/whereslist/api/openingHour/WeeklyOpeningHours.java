@@ -1,10 +1,9 @@
-package com.whereslist.api.shared.model;
+package com.whereslist.api.openingHour;
 
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.whereslist.api.openingHour.OpeningHour;
 import com.whereslist.api.shared.exception.ArgumentNullException;
 
 import jakarta.persistence.CascadeType;
@@ -13,8 +12,8 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 
 /**
- * Represents the opening hours in the week for a resource. The schedule
- * contains a list of opening hours for different days of the week.
+ * Represents the opening hours in the week for a resource. Contains a list of
+ * opening hours for different days of the week.
  * 
  * Can be null.
  * 

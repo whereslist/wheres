@@ -15,7 +15,7 @@ import com.whereslist.api.shared.exception.CollectionEmptyException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.MaxElementsExceededException;
-import com.whereslist.api.shared.model.Filter;
+import com.whereslist.api.shared.model.PlaceFilter;
 import com.whereslist.api.shared.model.Information;
 import com.whereslist.api.shared.model.PhoneNumber;
 
@@ -101,7 +101,7 @@ public final class Place {
 	/** The filter of the place, such as status of functioning. */
 	@Embedded
 	@Valid
-	private Filter filter;
+	private PlaceFilter filter = new PlaceFilter();
 
 	/** (Optional) The services offered by an place. */
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
@@ -112,7 +112,7 @@ public final class Place {
 	}
 
 	public Place(Alias alias, String name, byte[] photo, Address address, PhoneNumber phoneNumber, Category category,
-			Information information, Filter filter, Set<Service> services) {
+			Information information, PlaceFilter filter, Set<Service> services) {
 		this.alias = alias;
 		this.name = name;
 		this.photo = photo;
@@ -196,11 +196,11 @@ public final class Place {
 		this.information = information;
 	}
 
-	public Filter getFilter() {
+	public PlaceFilter getFilter() {
 		return filter;
 	}
 
-	public void setFilter(Filter filter) {
+	public void setFilter(PlaceFilter filter) {
 		this.filter = filter;
 	}
 

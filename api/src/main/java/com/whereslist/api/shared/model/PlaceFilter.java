@@ -10,7 +10,7 @@ import jakarta.persistence.Embeddable;
  * @author Pedro Lucas
  */
 @Embeddable
-public final class Filter {
+public final class PlaceFilter {
 
 	/** Indicates whether it is commercial or not. False by default. */
 	@Column(columnDefinition = "boolean default false", nullable = false)
@@ -32,10 +32,10 @@ public final class Filter {
 	@Column(columnDefinition = "boolean default false", nullable = false)
 	private boolean isPublicSpace;
 
-	public Filter() {
+	public PlaceFilter() {
 	}
 
-	public Filter(boolean isCommercial, boolean isMobile, boolean isNature, boolean isResidence,
+	public PlaceFilter(boolean isCommercial, boolean isMobile, boolean isNature, boolean isResidence,
 			boolean isPublicSpace) {
 		this.isCommercial = isCommercial;
 		this.isMobile = isMobile;

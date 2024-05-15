@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 import com.whereslist.api.address.Address;
 import com.whereslist.api.alias.Alias;
 import com.whereslist.api.category.Category;
+import com.whereslist.api.shared.model.PhoneNumber;
 
 @Component
 public class PlaceRequestMapper {
@@ -22,21 +23,21 @@ public class PlaceRequestMapper {
 		if (placeRequestDTO.name() != null) {
 			place.setName(placeRequestDTO.name());
 		}
-		if (placeRequestDTO.photo() != null) {
-			place.setPhoto(placeRequestDTO.photo());
-		}
 		if (placeRequestDTO.addressRequestDTO() != null) {
 			place.setAddress(address);
 		}
 		if (placeRequestDTO.phoneNumber() != null) {
-			place.setPhoneNumber(placeRequestDTO.phoneNumber());
+			PhoneNumber phoneNumber = new PhoneNumber(placeRequestDTO.countryCode(), placeRequestDTO.phoneNumber());
+			place.setPhoneNumber(phoneNumber);
 		}
 		if (placeRequestDTO.categoryId() != null) {
 			place.setCategory(category);
 		}
-		if (placeRequestDTO.filter() != null) {
-			place.setFilter(placeRequestDTO.filter());
-		}
+		place.getFilter().setCommercial(placeRequestDTO.isCommercial());
+		place.getFilter().setMobile(placeRequestDTO.isMobile());
+		place.getFilter().setNature(placeRequestDTO.isNature());
+		place.getFilter().setResidence(placeRequestDTO.isResidence());
+		place.getFilter().setPublicSpace(placeRequestDTO.isPublicSpace());
 		return place;
 	}
 

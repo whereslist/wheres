@@ -1,5 +1,8 @@
 package com.whereslist.api.shared.model;
 
+import com.whereslist.api.closedDays.WeeklyClosedDays;
+import com.whereslist.api.openingHour.WeeklyOpeningHours;
+
 import jakarta.persistence.Embeddable;
 import jakarta.validation.Valid;
 
@@ -16,16 +19,21 @@ public final class Information {
 	@Valid
 	private WeeklyOpeningHours weeklyOpeningHours;
 
-/** (Optional) The evaluation of the resource 
+	/** (Optional) The closed days of the resource. */
 	@Valid
-	private Evaluation evaluation;
-*/
+	private WeeklyClosedDays weeklyClosedDays;
+
+	/**
+	 * (Optional) The evaluation of the resource
+	 * 
+	 * @Valid private Evaluation evaluation;
+	 */
 	public Information() {
 	}
 
 	public Information(WeeklyOpeningHours weeklyOpeningHours) {
 		this.weeklyOpeningHours = weeklyOpeningHours;
-	
+
 	}
 
 	public WeeklyOpeningHours getWeeklyOpeningHours() {
@@ -34,6 +42,14 @@ public final class Information {
 
 	public void setWeeklyOpeningHours(WeeklyOpeningHours weeklyOpeningHours) {
 		this.weeklyOpeningHours = weeklyOpeningHours;
+	}
+
+	public WeeklyClosedDays getWeeklyClosedDays() {
+		return weeklyClosedDays;
+	}
+
+	public void setWeeklyClosedDays(WeeklyClosedDays weeklyClosedDays) {
+		this.weeklyClosedDays = weeklyClosedDays;
 	}
 
 }

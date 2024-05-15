@@ -22,4 +22,13 @@ public class ElementAlreadyPresentException extends RuntimeException {
 	public ElementAlreadyPresentException(String elementName) {
 		super(elementName + " already present.");
 	}
+
+	/**
+	 * Constructs an ElementAlreadyPresentException with the element.
+	 * 
+	 * @param elementName The element.
+	 */
+	public ElementAlreadyPresentException(int elementName) {
+		super(elementName + " already present.");
+	}
 }
