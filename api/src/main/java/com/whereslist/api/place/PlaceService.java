@@ -14,11 +14,17 @@ import com.whereslist.api.account.AccountService;
 import com.whereslist.api.address.Address;
 import com.whereslist.api.address.AddressService;
 import com.whereslist.api.alias.Alias;
+import com.whereslist.api.alias.AliasRequestDTO;
 import com.whereslist.api.alias.AliasService;
 import com.whereslist.api.category.Category;
 import com.whereslist.api.category.CategoryService;
+import com.whereslist.api.closedDays.ClosedDay;
+import com.whereslist.api.closedDays.ClosedDayService;
+import com.whereslist.api.openingHour.OpeningHour;
+import com.whereslist.api.openingHour.OpeningHourService;
 import com.whereslist.api.placeOwner.PlaceOwner;
 import com.whereslist.api.placeOwner.PlaceOwnerService;
+import com.whereslist.api.shared.enumerator.AliasType;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 
 @Validated
@@ -28,17 +34,21 @@ public class PlaceService {
 	private final AliasService aliasService;
 	private final AddressService addressService;
 	private final CategoryService categoryService;
+	private final OpeningHourService openingHourService;
+	private final ClosedDayService closedDayService;
 	private final AccountService accountService;
 	private final PlaceOwnerService placeOwnerService;
 	private final PlaceRequestMapper placeRequestMapper;
 
 	public PlaceService(PlaceRepository placeRepository, AliasService aliasService, AddressService addressService,
-			CategoryService categoryService, AccountService accountService, PlaceOwnerService placeOwnerService,
-			PlaceRequestMapper placeRequestMapper) {
+			CategoryService categoryService, OpeningHourService openingHourService, ClosedDayService closedDayService,
+			AccountService accountService, PlaceOwnerService placeOwnerService, PlaceRequestMapper placeRequestMapper) {
 		this.placeRepository = placeRepository;
 		this.aliasService = aliasService;
 		this.addressService = addressService;
 		this.categoryService = categoryService;
+		this.openingHourService = openingHourService;
+		this.closedDayService = closedDayService;
 		this.accountService = accountService;
 		this.placeOwnerService = placeOwnerService;
 		this.placeRequestMapper = placeRequestMapper;
@@ -59,11 +69,19 @@ public class PlaceService {
 	public Place create(PlaceRequestDTO placeRequestDTO) {
 		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Account"));
 
-		Alias alias = aliasService.create(placeRequestDTO.aliasRequestDTO());
-		Address address = addressService.create(placeRequestDTO.addressRequestDTO());
+		Alias alias = aliasService
+				.create(new AliasRequestDTO(placeRequestDTO.placeAlias(), AliasType.PLACE.getValue()));
+
+		Address address = addressService.create(placeRequestDTO.address());
 		Category category = categoryService.findById(placeRequestDTO.categoryId());
 
-		Place place = placeRequestMapper.toPlace(placeRequestDTO, alias, address, category);
+		List<OpeningHour> openingHours = placeRequestDTO.openingHours().stream()
+				.map(openingHourRequestDTO -> openingHourService.create(openingHourRequestDTO)).toList();
+
+		List<ClosedDay> closedDays = placeRequestDTO.closedDays().stream()
+				.map(closedDayRequestDTO -> closedDayService.create(closedDayRequestDTO)).toList();
+
+		Place place = placeRequestMapper.toPlace(placeRequestDTO, alias, address, category, openingHours, closedDays);
 
 		Optional<PlaceOwner> placeOwner = placeOwnerService.findPlaceOwnerByAccount(account);
 
@@ -77,9 +95,7 @@ public class PlaceService {
 			place.setPlaceOwner(newPlaceOwner);
 		}
 
-		placeRepository.save(place);
-
-		return place;
+		return placeRepository.save(place);
 	}
 
 	/*

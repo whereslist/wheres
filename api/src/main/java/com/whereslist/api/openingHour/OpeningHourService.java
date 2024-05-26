@@ -18,10 +18,13 @@ import com.whereslist.api.shared.exception.RecordNotFoundException;
 @Service
 public class OpeningHourService {
 	private final OpeningHourRepository openingHourRepository;
+	private final OpeningHourRequestMapper openingHourRequestMapper;
 	private final PlaceRepository placeRepository;
 
-	public OpeningHourService(OpeningHourRepository openingHourRepository, PlaceRepository placeRepository) {
+	public OpeningHourService(OpeningHourRepository openingHourRepository,
+			OpeningHourRequestMapper openingHourRequestMapper, PlaceRepository placeRepository) {
 		this.openingHourRepository = openingHourRepository;
+		this.openingHourRequestMapper = openingHourRequestMapper;
 		this.placeRepository = placeRepository;
 	}
 
@@ -41,6 +44,13 @@ public class OpeningHourService {
 
 	public Optional<OpeningHour> findById(@NonNull Long id) {
 		return openingHourRepository.findById(id);
+	}
+
+	@Transactional
+	public OpeningHour create(OpeningHourRequestDTO openingHourRequestDTO) {
+		OpeningHour openingHour = openingHourRequestMapper.toOpeningHour(openingHourRequestDTO);
+
+		return openingHourRepository.save(openingHour);
 	}
 
 	@Transactional
