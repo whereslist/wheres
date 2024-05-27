@@ -1,5 +1,4 @@
-export interface OpeningHour {
-    id?: number;
+export interface OpeningHourRequest {
     dayOfWeek: number;
     openingTime: string;
     closingTime: string;

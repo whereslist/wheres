@@ -1,12 +1,10 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { DayOfWeek } from '../../data-access/model/day-of-week';
-import { OpeningHour } from '../../data-access/model/opening-hour';
 
 @Component({
   selector: 'opening-hour-form',
@@ -22,23 +20,26 @@ import { OpeningHour } from '../../data-access/model/opening-hour';
   templateUrl: './opening-hour-form.component.html',
   styleUrl: './opening-hour-form.component.css'
 })
-export class OpeningHourFormComponent {
+export class OpeningHourFormComponent implements OnInit {
 
-  dayOfWeek!: DayOfWeek;
-  openingHourForm: FormGroup;
+  @Output() openingHourSubmit = new EventEmitter<FormGroup>(); // emite para o componente pai
+  @Input() dayOfWeek!: number; // recebe do componente pai
 
-  @Output() openingHourAdded = new EventEmitter<FormGroup>();
+  openingHourForm!: FormGroup;
+  isUnique: boolean = true;
 
-  constructor(private formBuilder: FormBuilder) {
+  constructor(private formBuilder: FormBuilder) { }
+
+  ngOnInit(): void {
     this.openingHourForm = this.formBuilder.group({
-      dayOfWeek: ['', Validators.required],
+      dayOfWeek: [this.dayOfWeek, Validators.required],
       openingTime: ['', Validators.required],
       closingTime: ['', Validators.required]
     });
-  
+
     this.openingHourForm.valueChanges.subscribe(() => {
       if (this.openingHourForm.valid) {
-        this.openingHourAdded.emit(this.openingHourForm);
+        this.openingHourSubmit.emit(this.openingHourForm);
       }
     });
   }

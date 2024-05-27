@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -10,10 +10,17 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { Router, RouterLink } from '@angular/router';
 import { CategoryService } from 'src/app/categories/data-access/category.service';
-import { Category } from 'src/app/core/data-access/model/category';
+import { AsyncPipe } from '@angular/common';
+import { CategoryResponse } from 'src/app/core/data-access/model/category-response';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { OpeningHourFormComponent } from 'src/app/opening-hour/ui/opening-hour-form/opening-hour-form.component';
 import { WeeklyOpeningHourComponent } from 'src/app/opening-hour/feature/weekly-opening-hour/weekly-opening-hour.component';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
+import { OpeningHourRequest } from 'src/app/opening-hour/data-access/model/opening-hour-request';
+import { ClosedDayRequest } from 'src/app/opening-hour/data-access/model/closed-day-request';
+import { PlaceRequest } from '../../data-access/place-request';
+import { PlaceService } from '../../data-access/place.service';
+import { Observable, map, startWith } from 'rxjs';
 
 @Component({
   selector: 'new-place',
@@ -25,42 +32,107 @@ import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.c
     MatSelectModule,
     MatCardModule,
     ReactiveFormsModule,
+    MatAutocompleteModule,
     MatFormFieldModule,
     MatRadioModule,
     MatCheckboxModule,
     WheresLogoComponent,
     OpeningHourFormComponent,
     WeeklyOpeningHourComponent,
-    RouterLink
+    RouterLink,
+    AsyncPipe
   ],
   templateUrl: './new-place.component.html',
   styleUrl: './new-place.component.css'
 })
 export class NewPlaceComponent implements OnInit {
-  showFirstPage = true; // name, category, isOwner
-  showSecondPage = false; // place types, phone number
-  showThirdPage = false; // address, opening hours, agrees
-  categories: Category[] = [];
-  form!: FormGroup;
-  placeTypesForm!: FormGroup;
+  showFirstPage = true;
+  showSecondPage = false;
+  showThirdPage = false;
+  openingHours: OpeningHourRequest[] = [];
+  closedDays: ClosedDayRequest[] = [];
+  categories: CategoryResponse[] = [];
+  filteredCategories: Observable<CategoryResponse[]> = new Observable<CategoryResponse[]>();
+  selectedCategory: CategoryResponse | null = null;
+  newPlaceForm!: FormGroup;
   private categoryService = inject(CategoryService);
+  private placeService = inject(PlaceService);
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
-    this.form = this.formBuilder.group({
+  }
+
+  ngOnInit(): void {
+    this.categoryService.list().subscribe(categories => {
+      this.categories = categories;
+    });
+
+    this.newPlaceForm = this.formBuilder.group({
       agress: [false, [Validators.requiredTrue]],
+      placeAlias: ['', [Validators.required]],
       name: ['', [Validators.required]],
-      isOwner: [false],
+      address: [],
+      countryCode: [],
+      phoneNumber: [],
+      category: [],
+      categoryId: [, [Validators.required]],
+      openingHours: [[]],
+      closedDays: [[]],
+      isCommercial: [false],
       isMobile: [false],
       isNature: [false],
       isResidence: [false],
       isPublicSpace: [false]
     });
+
+    this.filteredCategories = this.newPlaceForm.controls['category'].valueChanges.pipe(
+      startWith(''),
+      map(value => this._filter(value.name || ''))
+    );
+
   }
 
-  ngOnInit(): void {
-    //this.categoryService.list().subscribe(data => {
-    //this.categoryService = data;
-    //})
+  private _filter(value: string): CategoryResponse[] {
+    
+    const filterValue = value.toLowerCase();
+
+    return this.categories.filter(category => category['name'].toLowerCase().includes(filterValue));
+  }
+
+  displayCategory(category: CategoryResponse): string {
+    return category && category.name ? category.name : '';
+  }
+
+  onCategorySelected(event: any): void {
+    const category = event.option.value;
+    console.log(category);
+    this.newPlaceForm.get('categoryId')!.setValue(category.id);
+  }
+
+  onWeeklyOpeningHoursSubmit(openingHours: OpeningHourRequest[]) {
+    this.newPlaceForm.patchValue({
+      openingHours: openingHours
+    });
+  }
+
+  onClosedDaysSubmit(closedDays: ClosedDayRequest[]) {
+    this.newPlaceForm.patchValue({
+      closedDays: closedDays
+    });
+  }
+
+  onSubmit(): void {
+    this.newPlaceForm.removeControl('category');
+    this.placeService.create(this.newPlaceForm.value as PlaceRequest).subscribe(
+      {
+        next: () => {
+          console.log('OK');
+        },
+        error: (error) => {
+          console.log(error)
+        }
+      }
+    );
+    this.newPlaceForm.addControl('category', new FormControl(''));
   }
 
   goBack(): void {

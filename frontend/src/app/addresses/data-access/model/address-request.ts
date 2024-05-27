@@ -1,6 +1,6 @@
-import { AddressLine } from "./address-line";
+import { AddressLine } from "./address-line-request";
 
-export interface Address {
+export interface AddressRequest {
     id: number;
     number: string;
     unitNumber: string;

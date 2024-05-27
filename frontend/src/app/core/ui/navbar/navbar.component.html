@@ -12,11 +12,11 @@
 		<a (click)="logout()">Sair</a>
 		<button mat-button [matMenuTriggerFor]="menu"><a>Minha conta</a></button>
 		<mat-menu #menu="matMenu">
-			@if(mustShowCreateLink()){
-			<button mat-menu-item routerLink="/create">Criar</button>
-			}
 			@if(mustShowMyAccountLink()){
 			<button mat-menu-item routerLink="/my-account">Configurações</button>
+			}
+			@if(mustShowCreateLink()){
+			<button mat-menu-item routerLink="/create">Criar</button>
 			}
 		</mat-menu>
 		@if(mustShowProfileLink()){

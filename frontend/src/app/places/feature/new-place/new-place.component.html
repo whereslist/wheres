@@ -8,7 +8,7 @@
         </h2>
     </div>
     <p>Preencha as informações abaixo.</p>
-    <form>
+    <form [formGroup]="newPlaceForm">
         <table>
             <!--First page-->
             @if(showFirstPage) {
@@ -19,7 +19,7 @@
                         <mat-label>Nome do lugar</mat-label>
                         <mat-form-field class="full-width">
                             <mat-label>Digite o nome do lugar</mat-label>
-                            <input matInput>
+                            <input matInput formControlName="name">
                         </mat-form-field>
                     </div>
                 </td>
@@ -28,11 +28,18 @@
                 <td colspan="3">
                     <div class="autocomplete">
                         <!--Category-->
-                        <mat-label>Categoria do lugar</mat-label>
+                        <mat-label>Categoria</mat-label>
                         <mat-form-field class="full-width">
-                            <mat-label>Digite a categoria</mat-label>
-                            <input matInput>
+                            <input type="text" matInput formControlName="category" [matAutocomplete]="auto"
+                                placeholder="Digite uma categoria">
+                            <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete"
+                                [displayWith]="displayCategory" (optionSelected)="onCategorySelected($event)">
+                                @for (category of filteredCategories | async; track category) {
+                                <mat-option [value]="category">{{category.name}}</mat-option>
+                                }
+                            </mat-autocomplete>
                         </mat-form-field>
+                        <input type="hidden" formControlName="categoryId">
                     </div>
                 </td>
             </tr>
@@ -41,7 +48,7 @@
                     <div>
                         <mat-radio-group aria-label="Select an option">
                             <mat-radio-button value="1">Sou o dono ou responsável</mat-radio-button>
-                            <mat-radio-button value="1">Não</mat-radio-button>
+                            <mat-radio-button value="2">Não</mat-radio-button>
                         </mat-radio-group>
                     </div>
                 </td>
@@ -54,13 +61,15 @@
                     <mat-label>Telefone</mat-label>
                     <div class="phone-inputs">
                         <mat-form-field class="phone-code">
-                            <mat-label>Código do País</mat-label>
+                            <mat-label>Código País</mat-label>
                             <span matTextPrefix>+</span>
-                            <input matInput minlength="1" maxlength="4" placeholder="Exemplo: 1">
+                            <input matInput minlength="1" maxlength="4" placeholder="Exemplo: 1"
+                                formControlName="countryCode">
                         </mat-form-field>
                         <mat-form-field class="phone-number">
                             <mat-label>Telefone</mat-label>
-                            <input type="tel" matInput minlength="1" maxlength="15" placeholder="Exemplo: 555-555-5555">
+                            <input type="tel" matInput minlength="1" maxlength="15" placeholder="Exemplo: 555-555-5555"
+                                formControlName="phoneNumber">
                             <mat-icon matIconSuffix>phone</mat-icon>
                         </mat-form-field>
                     </div>
@@ -69,27 +78,35 @@
             <tr>
                 <td>
                     <!--Place types-->
-                    <mat-label>Selecione uma ou mais opções:</mat-label>
+                    <mat-label>
+                        <h4>Selecione uma ou mais opções:</h4>
+                    </mat-label>
                     <section>
                         <p>
                             <!--is commercial-->
-                            <mat-checkbox>É comercial (tem fins comerciais).</mat-checkbox>
+                            <mat-checkbox formControlName="isCommercial">É comercial (tem fins
+                                comerciais).</mat-checkbox>
                         </p>
                         <p>
                             <!--is mobile-->
-                            <mat-checkbox>É móvel (se muda de local em algum período de tempo).</mat-checkbox>
+                            <mat-checkbox formControlName="isMobile">É móvel (se muda de local em algum período de
+                                tempo).</mat-checkbox>
                         </p>
                         <p>
                             <!--is nature-->
-                            <mat-checkbox>É natureza (ex: reservas ambientais, cachoeiras, lagoas etc).</mat-checkbox>
+                            <mat-checkbox formControlName="isNature">É natureza (ex: reservas ambientais, cachoeiras,
+                                lagoas
+                                etc).</mat-checkbox>
                         </p>
                         <p>
                             <!--is residence-->
-                            <mat-checkbox>É uma residência (moram pessoas em algum período de tempo).</mat-checkbox>
+                            <mat-checkbox formControlName="isResidence">É uma residência (moram pessoas em algum período
+                                de tempo).</mat-checkbox>
                         </p>
                         <p>
                             <!--is public space-->
-                            <mat-checkbox>É um espaço público (se não for uma propriedade privada).</mat-checkbox>
+                            <mat-checkbox formControlName="isPublicSpace">É um espaço público (se não for uma
+                                propriedade privada).</mat-checkbox>
                         </p>
                     </section>
                 </td>
@@ -97,15 +114,41 @@
             <!--Third page-->
             } @else if (showThirdPage) {
             <tr>
+                <td>
+                    <mat-label>
+                        <h4>Alias</h4>
+                    </mat-label>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="input">
+                        <!--Alias-->
+                        <mat-form-field class="full-width">
+                            <mat-label>Digite o alias, sem espaços</mat-label>
+                            <input matInput formControlName="placeAlias">
+                        </mat-form-field>
+                        <div class="hint">
+                            <p>Como as pessoas vão te encontrar no Wheres.</p>
+                        </div>
+                    </div>
+
+                </td>
+            </tr>
+            <tr>
                 <td colspan="2">
                     <!--Opening hours-->
-                    <mat-label>Horário de funcionamento</mat-label>
+                    <mat-label>
+                        <h4>Horário de funcionamento</h4>
+                    </mat-label>
                 </td>
             </tr>
             <tr>
                 <td>
                     <!--Weekly opening hours-->
-                    <weekly-opening-hour></weekly-opening-hour>
+                    <weekly-opening-hour (weeklyOpeningHoursSubmit)="onWeeklyOpeningHoursSubmit($event)"
+                        (closedDaysSubmit)="onClosedDaysSubmit($event)">
+                    </weekly-opening-hour>
                 </td>
             </tr>
             }
@@ -125,7 +168,7 @@
         <!--Return second page button-->
         <button class="button-esp" type="submit" mat-raised-button (click)="goSecondPage()">Voltar</button>
         <!--submit button-->
-        <button type="submit" mat-raised-button color="warn">Cadastrar</button>
+        <button type="submit" mat-raised-button color="warn" (click)="onSubmit()">Cadastrar</button>
         }
     </div>
 </div>

@@ -4,19 +4,21 @@
             <td>
                 <div class="opening-hour-inputs">
                     <!--Opening time-->
-                    <mat-form-field class="opening-time">
+                    <mat-form-field appearance="outline" class="opening-time">
                         <mat-label>Abre</mat-label>
                         <input type="time" matInput formControlName="openingTime">
                     </mat-form-field>
                     <!--Closing time-->
-                    <mat-form-field class="closing-time">
+                    <mat-form-field appearance="outline" class="closing-time">
                         <mat-label>Fecha</mat-label>
                         <input type="time" matInput formControlName="closingTime">
                     </mat-form-field>
                     <!--Add button-->
+                    @if(!isUnique){
                     <button mat-icon-button aria-label="Add icon">
                         <mat-icon>add_icon</mat-icon>
                     </button>
+                    }
                 </div>
             </td>
         </tr>
