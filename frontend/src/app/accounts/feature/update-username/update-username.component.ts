@@ -40,8 +40,8 @@ export class UpdateUsernameComponent implements OnInit {
     this.accountService.patchUsername(this.form.value).subscribe(
       {
         next: () => {
-          window.location.href = '/login';
           localStorage.clear();
+          window.location.href = '/login';
         },
         error: (error) => { console.log(error) }
       });

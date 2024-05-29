@@ -1,0 +1,13 @@
+<form [formGroup]="stateForm">
+    <!--Country-->
+    <mat-form-field class="full-width">
+        <input type="text" matInput formControlName="state" [matAutocomplete]="auto"
+            placeholder="Digite e selecione um Estado*">
+        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" [displayWith]="displayState"
+            (optionSelected)="onStateSelected($event)">
+            @for (state of filteredStates| async; track state) {
+            <mat-option [value]="state">{{state.name}}</mat-option>
+            }
+        </mat-autocomplete>
+    </mat-form-field>
+</form>

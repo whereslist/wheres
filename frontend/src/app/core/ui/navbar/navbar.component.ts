@@ -35,11 +35,6 @@ export class NavbarComponent implements OnInit {
     this.router.navigate(['../'], { relativeTo: this.activatedRoute });
   }
 
-  mustShowGoBackLink(): boolean {
-    const currentRoute = this.getCurrentRoute();
-    return currentRoute !== '/' && !currentRoute.startsWith('/my-account/update');
-  }
-
   mustShowLoginLink(): boolean {
     return this.getCurrentRoute() !== '/login';
   }
@@ -57,14 +52,13 @@ export class NavbarComponent implements OnInit {
   }
 
   mustShowProfileLink(): boolean {
-    return this.getCurrentRoute() == '/' || this.getCurrentRoute() == '/my-account';
+    return this.getCurrentRoute() == '/' || this.getCurrentRoute() == '/my-account' || this.getCurrentRoute().startsWith('/create');
   }
 
   logout(): void {
     this.authService.logout().subscribe(() => {
       localStorage.clear();
       window.location.href = '/login';
-      localStorage.clear();
     });
   }
 

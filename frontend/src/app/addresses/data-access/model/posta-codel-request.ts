@@ -1,4 +1,4 @@
-export interface PostalCode {
+export interface PostalCodeRequest {
     id: number;
     code: string;
     countryId: number;

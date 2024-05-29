@@ -42,9 +42,23 @@ a:hover {
   width: 100%;
 }
 
+.half-width {
+  width: 50%;
+}
+
 .horizontal-container {
   margin: auto;
   width: 55%;
+}
+
+.margin-container {
+  margin-bottom: 2%;
+  margin-right: 5%;
+  margin-left: 5%;
+}
+
+.autocomplete {
+  width: 90%;
 }
 
 .button {
@@ -53,6 +67,6 @@ a:hover {
 }
 
 .hint {
-	font-size: 14px;
-	color: #777;
+  font-size: 14px;
+  color: #777;
 }

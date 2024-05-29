@@ -10,8 +10,8 @@ export const loggedInGuard: CanActivateFn = () => {
     return authService.isAuth().pipe(
         map(isAuth => {
             if (!isAuth) {
-                window.location.href = '/login';
                 localStorage.clear();
+                window.location.href = '/login';
                 return false;
             }
             return true;

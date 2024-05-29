@@ -1,0 +1,77 @@
+<form [formGroup]="addressForm">
+    <table>
+        <!--addressLineRequestDTO-->
+        <div formGroupName="addressLineRequestDTO">
+            <div formGroupName="postalCodeRequestDTO">
+                <tr>
+                    <td>
+                        <div>
+                            <!--Country list form-->
+                            <mat-label>País ou Região</mat-label>
+                            <country-form></country-form>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <!--Postal code-->
+                        <mat-label>Código postal</mat-label>
+                        <mat-form-field class="full-width">
+                            <mat-label>Digite o código postal</mat-label>
+                            <input matInput formControlName="code">
+                        </mat-form-field>
+                    </td>
+                </tr>
+            </div>
+            <tr>
+                <td>
+                    <!--District list form-->
+                    <mat-label>Distrito ou Bairro</mat-label>
+                    <district-form></district-form>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <!--Name-->
+                    <mat-label>Endereço</mat-label>
+                    <mat-form-field class="full-width">
+                        <mat-label>Digite o endereço</mat-label>
+                        <input matInput formControlName="name">
+                    </mat-form-field>
+                </td>
+            </tr>
+        </div>
+        <tr>
+            <td>
+                <!--City list form-->
+                <mat-label>Cidade</mat-label>
+                <city-form></city-form>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <!--State list form-->
+                <mat-label>State</mat-label>
+                <state-form></state-form>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <!--Number-->
+                <mat-label>Número do endereço</mat-label>
+                <mat-form-field class="address-number">
+                    <mat-label>Digite o número do endereço</mat-label>
+                    <input matInput formControlName="number">
+                </mat-form-field>
+            </td>
+            <td>
+                <!--Unit number-->
+                <mat-label>Número da unidade</mat-label>
+                <mat-form-field class="address-unit-number">
+                    <mat-label>Digite o número da unidade</mat-label>
+                    <input matInput formControlName="unitNumber">
+                </mat-form-field>
+            </td>
+        </tr>
+    </table>
+</form>

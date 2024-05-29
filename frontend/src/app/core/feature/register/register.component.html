@@ -80,13 +80,15 @@
 
 						<!--alias-->
 						<div class="input-group">
-							<mat-label>Alias</mat-label>
+							<mat-label>Apelido (alias)</mat-label>
 							<mat-form-field class="full-width">
-								<mat-label>Digite o seu alias, sem espaços</mat-label>
-								<input matInput [type]="'text'" formControlName="personAlias">
+								<mat-label>Digite seu apelido, sem espaços</mat-label>
+								<span matTextPrefix>&</span>
+								<input matInput [type]="'text'" formControlName="personAlias"
+									placeholder="Ex: pedrinho">
 							</mat-form-field>
 							<div class="hint">
-								<p>Como as pessoas vão encontrar o seu lugar no Wheres.</p>
+								Alias é como as pessoas vão te encontrar no Wheres.
 							</div>
 						</div>
 
@@ -112,8 +114,8 @@
 								<input matInput formControlName="countryIDNumber" #input>
 							</mat-form-field>
 							<div class="hint">
-								<p>Número de identidade é usado para confirmar sua identidade e
-									recuperar sua conta no Wheres.</p>
+								Número de identidade é usado para confirmar sua identidade e
+								recuperar sua conta no Wheres.
 							</div>
 						</div>
 
@@ -129,7 +131,7 @@
 									formControlName="username" placeholder="Memorize seu nome de usuário">
 							</mat-form-field>
 							<div class="hint">
-								<p>Nome de usuário usado para entrar no Wheres.</p>
+								Nome de usuário usado para entrar no Wheres.
 							</div>
 						</div>
 
@@ -153,7 +155,7 @@
 								<mat-hint align="end">{{input.value.length}}/4</mat-hint>
 							</mat-form-field>
 							<div class="hint">
-								<p>Código pin é uma medida de segurança para recuperar sua conta no Wheres.</p>
+								Código pin é uma medida de segurança para recuperar sua conta no Wheres.
 							</div>
 						</div>
 

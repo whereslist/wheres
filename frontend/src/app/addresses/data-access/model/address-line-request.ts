@@ -1,8 +1,8 @@
-import { PostalCode } from "./posta-codel-request";
+import { PostalCodeRequest } from "./posta-codel-request";
 
-export interface AddressLine {
+export interface AddressLineRequest {
     id: number;
     name: string;
     districtId: number;
-    postalCodeRequestDTO: PostalCode;
+    postalCodeRequestDTO: PostalCodeRequest;
 }

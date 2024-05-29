@@ -9,7 +9,6 @@
 		}
 		}
 		@else if(isLoggedIn) {
-		<a (click)="logout()">Sair</a>
 		<button mat-button [matMenuTriggerFor]="menu"><a>Minha conta</a></button>
 		<mat-menu #menu="matMenu">
 			@if(mustShowMyAccountLink()){
@@ -18,13 +17,11 @@
 			@if(mustShowCreateLink()){
 			<button mat-menu-item routerLink="/create">Criar</button>
 			}
+			<button mat-menu-item (click)="logout()">Sair</button>
 		</mat-menu>
 		@if(mustShowProfileLink()){
 		<a routerLink="/profile">Perfil</a>
 		}
-		}
-		@if(mustShowGoBackLink()){
-		<a (click)="goBack()">Voltar</a>
 		}
 	</div>
 </div>

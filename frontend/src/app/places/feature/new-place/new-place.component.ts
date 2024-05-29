@@ -21,6 +21,8 @@ import { ClosedDayRequest } from 'src/app/opening-hour/data-access/model/closed-
 import { PlaceRequest } from '../../data-access/place-request';
 import { PlaceService } from '../../data-access/place.service';
 import { Observable, map, startWith } from 'rxjs';
+import { CountryFormComponent } from 'src/app/countries/feature/country-form/country-form.component';
+import { AddressFormComponent } from 'src/app/addresses/feature/address-form/address-form.component';
 
 @Component({
   selector: 'new-place',
@@ -39,6 +41,7 @@ import { Observable, map, startWith } from 'rxjs';
     WheresLogoComponent,
     OpeningHourFormComponent,
     WeeklyOpeningHourComponent,
+    AddressFormComponent,
     RouterLink,
     AsyncPipe
   ],
@@ -53,7 +56,6 @@ export class NewPlaceComponent implements OnInit {
   closedDays: ClosedDayRequest[] = [];
   categories: CategoryResponse[] = [];
   filteredCategories: Observable<CategoryResponse[]> = new Observable<CategoryResponse[]>();
-  selectedCategory: CategoryResponse | null = null;
   newPlaceForm!: FormGroup;
   private categoryService = inject(CategoryService);
   private placeService = inject(PlaceService);
@@ -73,7 +75,7 @@ export class NewPlaceComponent implements OnInit {
       address: [],
       countryCode: [],
       phoneNumber: [],
-      category: [],
+      category: ['', [Validators.required]],
       categoryId: [, [Validators.required]],
       openingHours: [[]],
       closedDays: [[]],
@@ -92,7 +94,7 @@ export class NewPlaceComponent implements OnInit {
   }
 
   private _filter(value: string): CategoryResponse[] {
-    
+
     const filterValue = value.toLowerCase();
 
     return this.categories.filter(category => category['name'].toLowerCase().includes(filterValue));

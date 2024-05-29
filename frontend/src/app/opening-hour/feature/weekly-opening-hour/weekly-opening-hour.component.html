@@ -9,7 +9,9 @@
                 @if(!closedDaysForm.get('sunday')?.value){
                 <opening-hour-form [dayOfWeek]=1 (openingHourSubmit)="onOpeningHourAdded($event)"></opening-hour-form>
                 }@else {
-                Fechado
+                <div class="closed-label">
+                    Fechado
+                </div>
                 }
             </td>
             <td>
@@ -25,7 +27,9 @@
                 @if(!closedDaysForm.get('monday')?.value){
                 <opening-hour-form [dayOfWeek]=2 (openingHourSubmit)="onOpeningHourAdded($event)"></opening-hour-form>
                 }@else {
-                Fechado
+                <div class="closed-label">
+                    Fechado
+                </div>
                 }
             </td>
             <td>
@@ -41,7 +45,9 @@
                 @if(!closedDaysForm.get('tuesday')?.value){
                 <opening-hour-form [dayOfWeek]=3 (openingHourSubmit)="onOpeningHourAdded($event)"></opening-hour-form>
                 }@else {
-                Fechado
+                <div class="closed-label">
+                    Fechado
+                </div>
                 }
             </td>
             <td>
@@ -57,7 +63,9 @@
                 @if(!closedDaysForm.get('wednesday')?.value){
                 <opening-hour-form [dayOfWeek]=4 (openingHourSubmit)="onOpeningHourAdded($event)"></opening-hour-form>
                 }@else {
-                Fechado
+                <div class="closed-label">
+                    Fechado
+                </div>
                 }
             </td>
             <td>
@@ -73,7 +81,9 @@
                 @if(!closedDaysForm.get('thursday')?.value){
                 <opening-hour-form [dayOfWeek]=5 (openingHourSubmit)="onOpeningHourAdded($event)"></opening-hour-form>
                 }@else {
-                Fechado
+                <div class="closed-label">
+                    Fechado
+                </div>
                 }
             </td>
             <td>
@@ -89,7 +99,9 @@
                 @if(!closedDaysForm.get('friday')?.value){
                 <opening-hour-form [dayOfWeek]=6 (openingHourSubmit)="onOpeningHourAdded($event)"></opening-hour-form>
                 }@else {
-                Fechado
+                <div class="closed-label">
+                    Fechado
+                </div>
                 }
             </td>
             <td>
@@ -105,7 +117,9 @@
                 @if(!closedDaysForm.get('saturday')?.value){
                 <opening-hour-form [dayOfWeek]=7 (openingHourSubmit)="onOpeningHourAdded($event)"></opening-hour-form>
                 }@else {
-                Fechado
+                <div class="closed-label">
+                    Fechado
+                </div>
                 }
             </td>
             <td>

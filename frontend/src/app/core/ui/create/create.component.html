@@ -1,18 +1,19 @@
 <div class="horizontal-container">
     <h2>Criar no Wheres</h2>
     <p>Coloque o seu negócio no Wheres.</p>
-    <p>Selecione uma opção:</p>
-    <form [formGroup]="formBusiness">
-        <mat-radio-group class="radio-group" aria-label="Select an option" formControlName="business">
-            <mat-radio-button class="radio-button" value="1">Cadastrar um novo lugar</mat-radio-button>
-            <mat-radio-button class="radio-button" value="2">Cadastrar um novo evento</mat-radio-button>
-            <mat-radio-button class="radio-button" value="3">Cadastrar um novo serviço</mat-radio-button>
-            <mat-radio-button class="radio-button" value="4">Cadastrar uma nova campanha</mat-radio-button>
-            <mat-radio-button class="radio-button" value="5">Cadastrar um novo anúncio</mat-radio-button>
-        </mat-radio-group>
-        <button mat-raised-button color="warn" (click)="onClick()" aria-label="click">
-            Continuar
-            <mat-icon>arrow_forward</mat-icon>
-        </button>
-    </form>
+    <div class="margin-container">
+        <form [formGroup]="formBusiness">
+            <mat-radio-group class="radio-group" aria-label="Select an option" formControlName="business">
+                <mat-radio-button class="radio-button" value="1">Cadastrar um novo lugar</mat-radio-button>
+                <mat-radio-button class="radio-button" value="2">Cadastrar um novo evento</mat-radio-button>
+                <mat-radio-button class="radio-button" value="3">Cadastrar um novo serviço</mat-radio-button>
+                <mat-radio-button class="radio-button" value="4">Cadastrar uma nova campanha</mat-radio-button>
+                <mat-radio-button class="radio-button" value="5">Cadastrar um novo anúncio</mat-radio-button>
+            </mat-radio-group>
+            <button mat-raised-button color="warn" (click)="onClick()" aria-label="click">
+                Continuar
+                <mat-icon>arrow_forward</mat-icon>
+            </button>
+        </form>
+    </div>
 </div>

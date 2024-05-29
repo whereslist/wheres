@@ -1,0 +1,13 @@
+<form [formGroup]="districtForm">
+    <!--Country-->
+    <mat-form-field class="full-width">
+        <input type="text" matInput formControlName="district" [matAutocomplete]="auto"
+            placeholder="Digite e selecione um Distrito*">
+        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" [displayWith]="displayDistrict"
+            (optionSelected)="onDistrictSelected($event)">
+            @for (district of filteredDistricts | async; track district) {
+            <mat-option [value]="district">{{district.name}}</mat-option>
+            }
+        </mat-autocomplete>
+    </mat-form-field>
+</form>

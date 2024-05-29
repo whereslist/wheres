@@ -2,12 +2,6 @@
     min-width: 700px;
 }
 
-.form-container {
-    margin-bottom: 2%;
-    margin-right: 5%;
-    margin-left: 5%;
-}
-
 .center {
     margin: 0 auto;
     text-align: center;
@@ -21,14 +15,6 @@ table {
 
 .button-esp {
     margin: 10px;
-}
-
-.input {
-    width: 50%;
-}
-
-.autocomplete {
-    width: 90%;
 }
 
 .example-section {
