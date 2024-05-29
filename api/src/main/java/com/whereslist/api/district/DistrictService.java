@@ -1,0 +1,29 @@
+package com.whereslist.api.district;
+
+import java.util.List;
+
+import org.springframework.lang.NonNull;
+import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
+
+import com.whereslist.api.city.City;
+import com.whereslist.api.city.CityRepository;
+import com.whereslist.api.shared.exception.RecordNotFoundException;
+
+@Validated
+@Service
+public class DistrictService {
+	private final DistrictRepository districtRepository;
+	private final CityRepository cityRepository;
+
+	public DistrictService(DistrictRepository districtRepository, CityRepository cityRepository) {
+		this.districtRepository = districtRepository;
+		this.cityRepository = cityRepository;
+	}
+
+	public List<District> listByCity(@NonNull Long cityId) {
+		City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
+		return districtRepository.findByCity(city);
+	}
+
+}

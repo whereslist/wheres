@@ -15,9 +15,9 @@ import com.whereslist.api.shared.exception.CollectionEmptyException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.MaxElementsExceededException;
-import com.whereslist.api.shared.model.PlaceFilter;
 import com.whereslist.api.shared.model.Information;
 import com.whereslist.api.shared.model.PhoneNumber;
+import com.whereslist.api.shared.model.PlaceFilter;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
