@@ -21,8 +21,8 @@ import { ClosedDayRequest } from 'src/app/opening-hour/data-access/model/closed-
 import { PlaceRequest } from '../../data-access/place-request';
 import { PlaceService } from '../../data-access/place.service';
 import { Observable, map, startWith } from 'rxjs';
-import { CountryFormComponent } from 'src/app/countries/feature/country-form/country-form.component';
 import { AddressFormComponent } from 'src/app/addresses/feature/address-form/address-form.component';
+import { AddressRequest } from 'src/app/addresses/data-access/model/address-request';
 
 @Component({
   selector: 'new-place',
@@ -52,6 +52,7 @@ export class NewPlaceComponent implements OnInit {
   showFirstPage = true;
   showSecondPage = false;
   showThirdPage = false;
+  address!: AddressRequest;
   openingHours: OpeningHourRequest[] = [];
   closedDays: ClosedDayRequest[] = [];
   categories: CategoryResponse[] = [];
@@ -69,7 +70,7 @@ export class NewPlaceComponent implements OnInit {
     });
 
     this.newPlaceForm = this.formBuilder.group({
-      agress: [false, [Validators.requiredTrue]],
+      agrees: [false, [Validators.requiredTrue]],
       placeAlias: ['', [Validators.required]],
       name: ['', [Validators.required]],
       address: [],
@@ -108,6 +109,12 @@ export class NewPlaceComponent implements OnInit {
     const category = event.option.value;
     console.log(category);
     this.newPlaceForm.get('categoryId')!.setValue(category.id);
+  }
+
+  onAddressChange(address: AddressRequest): void {
+    this.newPlaceForm.get('address')?.setValue(address);
+    this.address = address;
+    console.log(address)
   }
 
   onWeeklyOpeningHoursSubmit(openingHours: OpeningHourRequest[]) {

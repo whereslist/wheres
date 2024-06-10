@@ -1,13 +1,13 @@
 <form [formGroup]="countryForm">
-        <!--Country-->
-        <mat-form-field class="full-width">
-            <input type="text" matInput formControlName="country" [matAutocomplete]="auto"
-                placeholder="Digite e selecione um País*">
-            <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" [displayWith]="displayCountry"
-                (optionSelected)="onCountrySelected($event)">
-                @for (country of filteredCountries | async; track country) {
-                <mat-option [value]="country">{{country.name}}</mat-option>
-                }
-            </mat-autocomplete>
-        </mat-form-field>
+    <!--Country-->
+    <mat-form-field class="full-width">
+        <input type="text" matInput formControlName="country" [matAutocomplete]="auto"
+            placeholder="País*">
+        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" [displayWith]="displayCountry"
+            (optionSelected)="onCountrySubmit($event)">
+            @for (country of filteredCountries | async; track country) {
+            <mat-option [value]="country">{{country.name}}</mat-option>
+            }
+        </mat-autocomplete>
+    </mat-form-field>
 </form>

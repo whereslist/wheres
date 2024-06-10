@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, EventEmitter, OnInit, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, inject } from '@angular/core';
 import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -21,8 +21,9 @@ import { CityService } from '../../data-access/city.service';
   templateUrl: './city-form.component.html',
   styleUrl: './city-form.component.css'
 })
-export class CityFormComponent implements OnInit {
-  @Output() cityIdSelected = new EventEmitter<number>();
+export class CityFormComponent implements OnInit, OnChanges {
+  @Output() cityIdSubmit= new EventEmitter<number>();
+  @Input() stateId!: number;
   cityForm!: FormGroup;
   filteredCities: Observable<CityResponse[]> = new Observable<CityResponse[]>();
   cities: CityResponse[] = [];
@@ -32,19 +33,32 @@ export class CityFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.cityService.listByState(1).subscribe(data => {
-      this.cities = data;
-    });
-
     this.cityForm = this.formBuilder.group({
-      city: ['', [Validators.required]],
+      city: [{ value: '', disabled: true }, Validators.required],
       cityId: []
-    })
+    });
 
     this.filteredCities = this.cityForm.controls['city'].valueChanges.pipe(
       startWith(''),
       map(value => this._filter(value.name || ''))
     );
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!this.cityForm) {
+      return;
+    }
+    if (changes['stateId']) {
+      if (this.stateId) {
+        this.cityService.listByState(this.stateId).subscribe(data => {
+          this.cities = data;
+          this.cityForm.get('city')?.enable();
+        });
+      } else {
+        this.cityForm.get('city')?.disable();
+        this.cities = [];
+      }
+    }
   }
 
   private _filter(value: string): CityResponse[] {
@@ -58,10 +72,10 @@ export class CityFormComponent implements OnInit {
     return data && data.name ? data.name : '';
   }
 
-  onCitySelected(event: any): void {
+  onCitySubmit(event: any): void {
     const city = event.option.value;
-    this.cityForm.get('countryId')!.setValue(city.id);
-    this.cityIdSelected.emit(city.id);
+    this.cityForm.get('cityId')!.setValue(city.id);
+    this.cityIdSubmit.emit(city.id);
   }
 
 }

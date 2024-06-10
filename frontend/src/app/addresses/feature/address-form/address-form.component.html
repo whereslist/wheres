@@ -2,23 +2,21 @@
     <table>
         <!--addressLineRequestDTO-->
         <div formGroupName="addressLineRequestDTO">
+            <!--postalCodeRequestDTO-->
             <div formGroupName="postalCodeRequestDTO">
                 <tr>
                     <td>
-                        <div>
-                            <!--Country list form-->
-                            <mat-label>País ou Região</mat-label>
-                            <country-form></country-form>
-                        </div>
+                        <!--Country list form-->
+                        <country-form (countryIdSubmit)="onCountryChange($event)"></country-form>
                     </td>
                 </tr>
                 <tr>
                     <td>
                         <!--Postal code-->
-                        <mat-label>Código postal</mat-label>
                         <mat-form-field class="full-width">
-                            <mat-label>Digite o código postal</mat-label>
+                            <mat-label>Código postal</mat-label>
                             <input matInput formControlName="code">
+                            <mat-icon matIconSuffix>markunread_mailbox</mat-icon>
                         </mat-form-field>
                     </td>
                 </tr>
@@ -26,16 +24,14 @@
             <tr>
                 <td>
                     <!--District list form-->
-                    <mat-label>Distrito ou Bairro</mat-label>
-                    <district-form></district-form>
+                    <district-form [cityId]="cityId" (districtIdSubmit)="onDistrictChange($event)"></district-form>
                 </td>
             </tr>
             <tr>
                 <td>
                     <!--Name-->
-                    <mat-label>Endereço</mat-label>
                     <mat-form-field class="full-width">
-                        <mat-label>Digite o endereço</mat-label>
+                        <mat-label>Endereço</mat-label>
                         <input matInput formControlName="name">
                     </mat-form-field>
                 </td>
@@ -44,34 +40,31 @@
         <tr>
             <td>
                 <!--City list form-->
-                <mat-label>Cidade</mat-label>
-                <city-form></city-form>
+                <city-form [stateId]="stateId" (cityIdSubmit)="onCityChange($event)"></city-form>
             </td>
         </tr>
         <tr>
             <td>
                 <!--State list form-->
-                <mat-label>State</mat-label>
-                <state-form></state-form>
+                <state-form [countryId]="countryId" (stateIdSubmit)="onStateChange($event)"></state-form>
             </td>
         </tr>
         <tr>
             <td>
-                <!--Number-->
-                <mat-label>Número do endereço</mat-label>
-                <mat-form-field class="address-number">
-                    <mat-label>Digite o número do endereço</mat-label>
-                    <input matInput formControlName="number">
-                </mat-form-field>
-            </td>
+
+                <div class="address-input">
+                    <!--Number-->
+                    <mat-form-field class="address-number">
+                        <mat-label>Número do endereço (opcional)</mat-label>
+                        <input matInput formControlName="number">
+                    </mat-form-field>
+                    <!--Unit number-->
+                    <mat-form-field class="address-unit-number">
+                        <mat-label>Número da unidade (opcional)</mat-label>
+                        <input matInput formControlName="unitNumber">
+                    </mat-form-field>
+                </div>
             <td>
-                <!--Unit number-->
-                <mat-label>Número da unidade</mat-label>
-                <mat-form-field class="address-unit-number">
-                    <mat-label>Digite o número da unidade</mat-label>
-                    <input matInput formControlName="unitNumber">
-                </mat-form-field>
-            </td>
         </tr>
     </table>
 </form>

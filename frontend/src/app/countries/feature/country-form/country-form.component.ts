@@ -22,7 +22,7 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './country-form.component.css'
 })
 export class CountryFormComponent implements OnInit {
-  @Output() countryIdSelected = new EventEmitter<number>();
+  @Output() countryIdSubmit = new EventEmitter<number>();
   countryForm!: FormGroup;
   filteredCountries: Observable<CountryResponse[]> = new Observable<CountryResponse[]>();
   countries: CountryResponse[] = [];
@@ -58,10 +58,10 @@ export class CountryFormComponent implements OnInit {
     return data && data.name ? data.name : '';
   }
 
-  onCountrySelected(event: any): void {
+  onCountrySubmit(event: any): void {
     const country = event.option.value;
     this.countryForm.get('countryId')!.setValue(country.id);
-    this.countryIdSelected.emit(country.id);
+    this.countryIdSubmit.emit(country.id);
   }
 
 }

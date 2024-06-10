@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, EventEmitter, OnInit, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, inject } from '@angular/core';
 import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -21,8 +21,9 @@ import { DistrictService } from '../../data-access/district.service';
   templateUrl: './district-form.component.html',
   styleUrl: './district-form.component.css'
 })
-export class DistrictFormComponent implements OnInit {
-  @Output() districtIdSelected = new EventEmitter<number>();
+export class DistrictFormComponent implements OnInit, OnChanges {
+  @Output() districtIdSubmit = new EventEmitter<number>();
+  @Input() cityId!: number;
   districtForm!: FormGroup;
   filteredDistricts: Observable<DistrictResponse[]> = new Observable<DistrictResponse[]>();
   districts: DistrictResponse[] = [];
@@ -32,19 +33,32 @@ export class DistrictFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.districtService.listByCity(1).subscribe(data => {
-      this.districts = data;
-    });
-
     this.districtForm = this.formBuilder.group({
-      district: ['', [Validators.required]],
+      district: [{ value: '', disabled: true }, Validators.required],
       districtId: []
-    })
+    });
 
     this.filteredDistricts = this.districtForm.controls['district'].valueChanges.pipe(
       startWith(''),
       map(value => this._filter(value.name || ''))
     );
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!this.districtForm) {
+      return;
+    }
+    if (changes['cityId']) {
+      if (this.cityId) {
+        this.districtService.listByCity(this.cityId).subscribe(data => {
+          this.districts = data;
+          this.districtForm.get('district')?.enable();
+        });
+      } else {
+        this.districtForm.get('district')?.disable();
+        this.districts = [];
+      }
+    }
   }
 
   private _filter(value: string): DistrictResponse[] {
@@ -58,10 +72,10 @@ export class DistrictFormComponent implements OnInit {
     return data && data.name ? data.name : '';
   }
 
-  onDistrictSelected(event: any): void {
+  onDistrictSubmit(event: any): void {
     const district = event.option.value;
-    this.districtForm.get('countryId')!.setValue(district.id);
-    this.districtIdSelected.emit(district.id);
+    this.districtForm.get('districtId')!.setValue(district.id);
+    this.districtIdSubmit.emit(district.id);
   }
 
 }

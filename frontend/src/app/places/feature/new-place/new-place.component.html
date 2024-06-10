@@ -73,10 +73,20 @@
                 <tr>
                     <td>
                         <!--Telephone-->
-                        <mat-label>Telefone</mat-label>
+                        <mat-label>
+                            <h4>Telefone (opcional)</h4>
+                        </mat-label>
+                        <div class="hint">
+                            Insira um telefone para as pessoas poderem entrar em contato com o seu lugar (opcional).
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+
                         <div class="phone-inputs">
                             <mat-form-field class="phone-code">
-                                <mat-label>Código País</mat-label>
+                                <mat-label>Código do País</mat-label>
                                 <span matTextPrefix>+</span>
                                 <input matInput minlength="1" maxlength="4" placeholder="Exemplo: 1"
                                     formControlName="countryCode">
@@ -131,19 +141,24 @@
                 } @else if (showThirdPage) {
                 <tr>
                     <td>
+                        <mat-label>
+                            <h4>Apelido (alias)</h4>
+                        </mat-label>
+                        <div class="hint">
+                            Crie um alias para as pessoas encontrarem o seu lugar.
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
                         <div class="half-width">
                             <!--Alias-->
-                            <mat-label>Apelido (alias)</mat-label>
                             <mat-form-field class="full-width">
                                 <mat-label>Digite o apelido sem espaços</mat-label>
                                 <span matTextPrefix>&</span>
                                 <input matInput formControlName="placeAlias" placeholder="Digite o apelido sem espaços">
                             </mat-form-field>
-                            <div class="hint">
-                                Alias é como as pessoas vão encontrar o seu lugar no Wheres.
-                            </div>
                         </div>
-
                     </td>
                 </tr>
                 <tr>
@@ -151,12 +166,15 @@
                         <!--Opening hours-->
                         <mat-label>
                             <h4>Endereço</h4>
+                            <div class="hint">
+                                Insira o endereço para as pessoas visitarem o seu lugar pessoalmente.
+                            </div>
                         </mat-label>
                     </td>
                 </tr>
                 <tr>
                     <td>
-                        <address-form></address-form>
+                        <address-form (addressSubmit)="onAddressChange($event)"></address-form>
                     </td>
                 </tr>
                 <tr>
@@ -164,6 +182,9 @@
                         <!--Opening hours-->
                         <mat-label>
                             <h4>Horário de funcionamento</h4>
+                            <div class="hint">
+                                Insira o horário de funcionamento para as pessoas saberem quando visitar o seu lugar.
+                            </div>
                         </mat-label>
                     </td>
                 </tr>
@@ -173,6 +194,12 @@
                         <weekly-opening-hour (weeklyOpeningHoursSubmit)="onWeeklyOpeningHoursSubmit($event)"
                             (closedDaysSubmit)="onClosedDaysSubmit($event)">
                         </weekly-opening-hour>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <!--terms-->
+                        <mat-checkbox formControlName="agrees">Concordo com os termos de uso</mat-checkbox>
                     </td>
                 </tr>
                 }

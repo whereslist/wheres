@@ -2,9 +2,9 @@
     <!--Country-->
     <mat-form-field class="full-width">
         <input type="text" matInput formControlName="city" [matAutocomplete]="auto"
-            placeholder="Digite e selecione uma Cidade*">
+            placeholder="Cidade*">
         <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" [displayWith]="displayCity"
-            (optionSelected)="onCitySelected($event)">
+            (optionSelected)="onCitySubmit($event)">
             @for (city of filteredCities| async; track city) {
             <mat-option [value]="city">{{city.name}}</mat-option>
             }
