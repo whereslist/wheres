@@ -7,29 +7,33 @@ import org.springframework.stereotype.Component;
 @Component
 public class OpeningHourRequestMapper {
 
-	public List<OpeningHour> toOpeningHours(List<OpeningHourRequestDTO> openingHours) {
-		return openingHours.stream().map(this::toOpeningHour).toList();
-	}
+    public List<OpeningHour> toOpeningHours(List<OpeningHourRequestDTO> openingHours) {
+        if (openingHours == null) {
+            return null;
+        }
 
-	public OpeningHour toOpeningHour(OpeningHourRequestDTO openingHourRequestDTO) {
+        return openingHours.stream().map(this::toOpeningHour).toList();
+    }
 
-		if (openingHourRequestDTO == null) {
-			return null;
-		}
+    public OpeningHour toOpeningHour(OpeningHourRequestDTO openingHourRequestDTO) {
 
-		OpeningHour openingHour = new OpeningHour();
+        if (openingHourRequestDTO == null) {
+            return null;
+        }
 
-		if (openingHourRequestDTO.dayOfWeek() > 0 && openingHourRequestDTO.dayOfWeek() > 8) {
-			openingHour.setDayOfWeek(openingHourRequestDTO.dayOfWeek());
-		}
-		if (openingHourRequestDTO.openingTime() != null) {
-			openingHour.setOpeningTime(openingHourRequestDTO.openingTime());
-		}
-		if (openingHourRequestDTO.closingTime() != null) {
-			openingHour.setClosingTime(openingHourRequestDTO.closingTime());
-		}
+        OpeningHour openingHour = new OpeningHour();
 
-		return openingHour;
-	}
+        if (openingHourRequestDTO.dayOfWeek() > 0 && openingHourRequestDTO.dayOfWeek() > 8) {
+            openingHour.setDayOfWeek(openingHourRequestDTO.dayOfWeek());
+        }
+        if (openingHourRequestDTO.openingTime() != null) {
+            openingHour.setOpeningTime(openingHourRequestDTO.openingTime());
+        }
+        if (openingHourRequestDTO.closingTime() != null) {
+            openingHour.setClosingTime(openingHourRequestDTO.closingTime());
+        }
+
+        return openingHour;
+    }
 
 }

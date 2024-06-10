@@ -17,11 +17,11 @@ public final class Information {
 
 	/** (Optional) The opening hours of the resource. */
 	@Valid
-	private WeeklyOpeningHours weeklyOpeningHours;
+	private WeeklyOpeningHours weeklyOpeningHours = new WeeklyOpeningHours();
 
 	/** (Optional) The closed days of the resource. */
 	@Valid
-	private WeeklyClosedDays weeklyClosedDays;
+	private WeeklyClosedDays weeklyClosedDays = new WeeklyClosedDays();
 
 	/**
 	 * (Optional) The evaluation of the resource

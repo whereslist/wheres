@@ -6,6 +6,8 @@ import org.springframework.validation.annotation.Validated;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 
+import jakarta.transaction.Transactional;
+
 @Service
 @Validated
 public class AliasService {
@@ -27,6 +29,7 @@ public class AliasService {
 		return alias.getAliasType().getValue();
 	}
 
+	@Transactional
 	public Alias create(AliasRequestDTO aliasRequestDTO) {
 		if (isAliasNameExists(aliasRequestDTO.aliasName())) {
 			throw new ElementAlreadyPresentException(aliasRequestDTO.aliasName());

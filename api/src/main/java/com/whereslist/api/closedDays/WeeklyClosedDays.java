@@ -6,10 +6,10 @@ import java.util.List;
 import com.whereslist.api.shared.exception.ArgumentNullException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 
-import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Embeddable;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.JoinColumn;
 
 /**
  * 
@@ -20,7 +20,8 @@ import jakarta.persistence.OneToMany;
 public final class WeeklyClosedDays {
 
 	/** (Optional) The list of closed days of a resource. */
-	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	@ElementCollection
+	@CollectionTable(name = "places_closed_days", joinColumns = @JoinColumn(name = "placeId"))
 	private List<ClosedDay> closedDays = new ArrayList<>();
 
 	public List<ClosedDay> getClosedDays() {
