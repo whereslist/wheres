@@ -34,7 +34,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -47,8 +46,7 @@ import jakarta.validation.constraints.NotNull;
  * @author Pedro Lucas
  */
 @Entity
-@Table(indexes = @Index(name = "idx_name", columnList = "name"), name = "places", uniqueConstraints = {
-		@UniqueConstraint(columnNames = { "name" }) })
+@Table(indexes = @Index(name = "idx_name", columnList = "name"), name = "places")
 public final class Place {
 
 	/** The unique identifier of the place. */

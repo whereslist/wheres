@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import com.whereslist.api.account.Account;
-import com.whereslist.api.place.Place;
 import com.whereslist.api.shared.enumerator.Role;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 
@@ -34,11 +33,6 @@ public class PlaceOwnerService {
 			placeOwner.getAccount().setRole(Role.ROLE_ADMIN);
 		}
 
-		return placeOwnerRepository.save(placeOwner);
-	}
-	
-	public PlaceOwner addPlace(PlaceOwner placeOwner, Place place) {
-		placeOwner.getPlaces().add(place);
 		return placeOwnerRepository.save(placeOwner);
 	}
 

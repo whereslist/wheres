@@ -7,6 +7,8 @@ import com.whereslist.api.country.Country;
 import com.whereslist.api.country.CountryService;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 
+import jakarta.transaction.Transactional;
+
 @Service
 @Validated
 public class PostalCodeService {
@@ -21,12 +23,13 @@ public class PostalCodeService {
 		this.postalCodeRequestMapper = postalCodeRequestMapper;
 	}
 
-	public PostalCode findByIdOrCreate(PostalCodeRequestDTO postalCodeRequestDTO) {
+	@Transactional
+	public PostalCode findByCodeAndCountryIdOrCreate(PostalCodeRequestDTO postalCodeRequestDTO) {
 		Long countryId = postalCodeRequestDTO.countryId();
 
 		Country country = countryService.findById(countryId).orElseThrow(() -> new RecordNotFoundException(countryId));
 
-		return postalCodeRepository.findById(postalCodeRequestDTO.id()).map(existingPostalCode -> existingPostalCode)
+		return postalCodeRepository.findByCodeAndCountryId(postalCodeRequestDTO.code(),countryId).map(existingPostalCode -> existingPostalCode)
 				.orElseGet(() -> postalCodeRepository
 						.save(postalCodeRequestMapper.toPostalCode(postalCodeRequestDTO, country)));
 	}

@@ -73,7 +73,7 @@ public class PlaceService {
 
 	@Transactional
 	public Place create(PlaceRequestDTO placeRequestDTO) {
-		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Account"));
+		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Lascou!"));
 
 		Alias alias = aliasService
 				.create(new AliasRequestDTO(placeRequestDTO.placeAlias(), AliasType.PLACE.getValue()));
@@ -96,12 +96,10 @@ public class PlaceService {
 		Optional<PlaceOwner> placeOwner = placeOwnerService.findPlaceOwnerByAccount(account);
 
 		if (placeOwner.isPresent()) {
-			placeOwnerService.addPlace(placeOwner.get(), place);
 			place.setPlaceOwner(placeOwner.get());
 		} else {
 			PlaceOwner newPlaceOwner = new PlaceOwner();
 			newPlaceOwner.setAccount(account);
-			newPlaceOwner.setPlaces(List.of(place));
 			place.setPlaceOwner(newPlaceOwner);
 		}
 

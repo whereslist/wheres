@@ -57,7 +57,7 @@ public class AddressLineService {
 		District district = districtRepository.findById(districtId)
 				.orElseThrow(() -> new RecordNotFoundException(districtId));
 
-		PostalCode postalCode = postalCodeService.findByIdOrCreate(addressLineRequestDTO.postalCodeRequestDTO());
+		PostalCode postalCode = postalCodeService.findByCodeAndCountryIdOrCreate(addressLineRequestDTO.postalCodeRequestDTO());
 
 		AddressLine newAddressLine = addressLineRequestMapper.toAddressLine(addressLineRequestDTO, district,
 				postalCode);

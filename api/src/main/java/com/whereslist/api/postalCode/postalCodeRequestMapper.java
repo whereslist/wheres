@@ -11,7 +11,7 @@ public class postalCodeRequestMapper {
 		if (postalCode == null) {
 			return null;
 		}
-		return new PostalCodeRequestDTO(postalCode.getId(), postalCode.getCode(), postalCode.getCountry().getId());
+		return new PostalCodeRequestDTO(postalCode.getCode(), postalCode.getCountry().getId());
 	}
 
 	public PostalCode toPostalCode(PostalCodeRequestDTO postalCodeRequestDTO, Country country) {

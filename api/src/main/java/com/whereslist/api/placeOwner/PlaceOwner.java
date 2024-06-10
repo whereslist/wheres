@@ -30,11 +30,6 @@ public class PlaceOwner {
 	@OneToOne(cascade = CascadeType.MERGE, optional = false)
 	private Account account;
 
-	/** The places of the owner. */
-	@JsonIgnore
-	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy="placeOwner", orphanRemoval = true)
-	private List<Place> places;
-
 	public PlaceOwner() {
 	}
 
@@ -52,14 +47,6 @@ public class PlaceOwner {
 
 	public void setAccount(Account account) {
 		this.account = account;
-	}
-
-	public List<Place> getPlaces() {
-		return places;
-	}
-
-	public void setPlaces(List<Place> places) {
-		this.places = places;
 	}
 
 }
