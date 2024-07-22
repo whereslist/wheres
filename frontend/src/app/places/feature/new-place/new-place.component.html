@@ -18,7 +18,7 @@
             <button (click)="goSecondPage()" mat-icon-button aria-label="Voltar">
                 <mat-icon>arrow_back</mat-icon>
             </button>
-            &, endereço e horário de funcionamento
+            Apelido, endereço e horário de funcionamento
             }
         </h2>
     </div>
@@ -88,8 +88,7 @@
                             <mat-form-field class="phone-code">
                                 <mat-label>Código do País</mat-label>
                                 <span matTextPrefix>+</span>
-                                <input matInput minlength="1" maxlength="4" placeholder="Exemplo: 1"
-                                    formControlName="countryCode">
+                                <input matInput minlength="1" maxlength="4" formControlName="countryCode">
                             </mat-form-field>
                             <mat-form-field class="phone-number">
                                 <mat-label>Telefone</mat-label>
@@ -109,30 +108,28 @@
                         <section>
                             <p>
                                 <!--is commercial-->
-                                <mat-checkbox formControlName="isCommercial">É comercial (tem fins
-                                    comerciais).</mat-checkbox>
+                                <mat-checkbox formControlName="isCommercial">É um lugar comercial?</mat-checkbox>
                             </p>
                             <p>
                                 <!--is mobile-->
-                                <mat-checkbox formControlName="isMobile">É móvel (muda de local em algum
-                                    período).</mat-checkbox>
+                                <mat-checkbox formControlName="isMobile">É um lugar móvel? (Marcar apenas se o local se
+                                    mudar
+                                    de lugar com alguma frequência).</mat-checkbox>
                             </p>
                             <p>
                                 <!--is nature-->
-                                <mat-checkbox formControlName="isNature">É natureza (ex: reservas ambientais,
-                                    cachoeiras,
-                                    lagoas
-                                    etc).</mat-checkbox>
+                                <mat-checkbox formControlName="isNature">É uma natureza? (ex: reservas ambientais,
+                                    cachoeiras e lagoas).</mat-checkbox>
                             </p>
                             <p>
                                 <!--is residence-->
-                                <mat-checkbox formControlName="isResidence">É uma residência (moram pessoas em algum
-                                    período).</mat-checkbox>
+                                <mat-checkbox formControlName="isResidence">É uma residência? (Marcar apenas se o local
+                                    servir como moradia fixa
+                                    para pessoas).</mat-checkbox>
                             </p>
                             <p>
                                 <!--is public space-->
-                                <mat-checkbox formControlName="isPublicSpace">É um espaço público (se não for uma
-                                    propriedade privada).</mat-checkbox>
+                                <mat-checkbox formControlName="isPublicSpace">É um espaço público?</mat-checkbox>
                             </p>
                         </section>
                     </td>
@@ -142,10 +139,11 @@
                 <tr>
                     <td>
                         <mat-label>
-                            <h4>Apelido (alias)</h4>
+                            <h4>Apelido</h4>
                         </mat-label>
                         <div class="hint">
-                            Crie um alias para as pessoas encontrarem o seu lugar.
+                            Como as pessoas vão encontrar o seu lugar.
+                            O &apelido é único. Você sempre pode mudar depois.
                         </div>
                     </td>
                 </tr>
@@ -154,9 +152,8 @@
                         <div class="half-width">
                             <!--Alias-->
                             <mat-form-field class="full-width">
-                                <mat-label>Digite o apelido sem espaços</mat-label>
                                 <span matTextPrefix>&</span>
-                                <input matInput formControlName="placeAlias" placeholder="Digite o apelido sem espaços">
+                                <input matInput formControlName="placeAlias">
                             </mat-form-field>
                         </div>
                     </td>

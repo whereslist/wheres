@@ -36,7 +36,8 @@ export class RegisterComponent implements OnInit {
   showFirstPage = true; // firstName, lastName, date of birth, gender
   showSecondPage = false; // alias, nationality, country id number 
   showThirdPage = false; // username, password, pin code, agrees
-  hide = true;
+  hidePassword = true;
+  hidePinCode = true;
   nationalities: Nationality[] = [];
   form!: FormGroup;
   private accountService = inject(AccountService);

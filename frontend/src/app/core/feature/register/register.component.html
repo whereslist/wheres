@@ -24,7 +24,7 @@
 						@if(showFirstPage) {
 						Cadastrar uma conta pessoal
 						} @else if(showSecondPage) {
-						&, data de nascimento e nacionalidade
+						Apelido, data de nascimento e nacionalidade
 						} @else if(showThirdPage) {
 						Nome de usuário, senha e código pin
 						}
@@ -33,139 +33,146 @@
 			</mat-card-header>
 			<mat-card-content>
 				<form [formGroup]="form">
-					<div class="grid-content">
+					<!--First page-->
+					@if(showFirstPage) {
 
-						<!--First page-->
-						@if(showFirstPage) {
-
-						<!--first name-->
-						<div class="input-group">
-							<mat-label>Primeiro nome</mat-label>
-							<mat-form-field class="full-width">
-								<mat-label>Digite seu primeiro nome</mat-label>
-								<input matInput [type]="'text'" formControlName="firstName">
-							</mat-form-field>
-						</div>
-
-						<!--last name-->
-						<div class="input-group">
-							<mat-label>Último nome</mat-label>
-							<mat-form-field class="full-width">
-								<mat-label>Digite seu último nome (opcional)</mat-label>
-								<input matInput [type]="'text'" formControlName="lastName">
-							</mat-form-field>
-						</div>
-
-						<!--date of birth-->
-						<div class="input-group">
-							<mat-label>Data de nascimento</mat-label>
-							<mat-form-field class="full-width">
-								<mat-label>Digite a data</mat-label>
-								<input matInput [type]="'date'" formControlName="dateOfBirth">
-							</mat-form-field>
-						</div>
-
-						<!--option gender-->
-						<div class="input-group">
-							<mat-label class="label">Gênero</mat-label>
-							<mat-radio-group formControlName="gender" aria-label="Select an option">
-								<mat-radio-button value="F">Feminino</mat-radio-button>
-								<mat-radio-button value="M">Masculino</mat-radio-button>
-								<mat-radio-button value="N">Não informado</mat-radio-button>
-							</mat-radio-group>
-						</div>
-
-						<!--Second page-->
-						} @else if(showSecondPage) {
-
-						<!--alias-->
-						<div class="input-group">
-							<mat-label>Apelido (alias)</mat-label>
-							<mat-form-field class="full-width">
-								<mat-label>Digite seu apelido, sem espaços</mat-label>
-								<span matTextPrefix>&</span>
-								<input matInput [type]="'text'" formControlName="personAlias"
-									placeholder="Ex: pedrinho">
-							</mat-form-field>
-							<div class="hint">
-								Alias é como as pessoas vão te encontrar no Wheres.
-							</div>
-						</div>
-
-						<!--select nationality-->
-						<div class="input-group">
-							<mat-label>Nacionalidade</mat-label>
-							<mat-form-field>
-								<mat-label>Selecione sua nacionalidade</mat-label>
-								<select matNativeControl required formControlName="nationalityId">
-									<option value="" disabled selected>Selecione</option>
-									@for (nationality of nationalities; track nationality) {
-									<option [value]="nationality.id">{{nationality.name}}</option>
-									}
-								</select>
-							</mat-form-field>
-						</div>
-
-						<!--Country ID number-->
-						<div class="input-group">
-							<mat-label>Número de identidade do País</mat-label>
-							<mat-form-field>
-								<mat-label>Digite o seu número</mat-label>
-								<input matInput formControlName="countryIDNumber" #input>
-							</mat-form-field>
-							<div class="hint">
-								Número de identidade é usado para confirmar sua identidade e
-								recuperar sua conta no Wheres.
-							</div>
-						</div>
-
-						<!--Third page-->
-						} @else if(showThirdPage) {
-
-						<!--username-->
-						<div class="input-group">
-							<mat-label>Nome de usuário</mat-label>
-							<mat-form-field class="full-width">
-								<mat-label>Exemplo: wheres123</mat-label>
-								<input matInput [type]="'text'" (input)="checkUsernameAvailability()"
-									formControlName="username" placeholder="Memorize seu nome de usuário">
-							</mat-form-field>
-							<div class="hint">
-								Nome de usuário usado para entrar no Wheres.
-							</div>
-						</div>
-
-						<!--password-->
-						<div class="input-group">
-							<mat-label>Senha</mat-label>
-							<mat-form-field class="full-width">
-								<mat-label>Digite uma senha</mat-label>
-								<input matInput [type]="'text'" formControlName="password"
-									placeholder="Memorize sua senha">
-							</mat-form-field>
-						</div>
-
-						<!--PIN code-->
-						<div class="input-group">
-							<mat-label>Código de 4 dígitos</mat-label>
-							<mat-form-field hintLabel="4 dígitos">
-								<mat-label>Digite seu código</mat-label>
-								<input matInput #input formControlName="pinCode" minlength="4" maxlength="4"
-									placeholder="Memorize os 4 dígitos">
-								<mat-hint align="end">{{input.value.length}}/4</mat-hint>
-							</mat-form-field>
-							<div class="hint">
-								Código pin é uma medida de segurança para recuperar sua conta no Wheres.
-							</div>
-						</div>
-
-						<!--terms-->
-						<div class="input-group">
-							<mat-checkbox formControlName="agrees">Concordo com os termos de uso</mat-checkbox>
-						</div>
-
-						}
+					<!--first name-->
+					<div class="input-group">
+						<mat-label>Primeiro nome</mat-label>
+						<mat-form-field class="full-width">
+							<mat-label>Digite seu primeiro nome</mat-label>
+							<input matInput [type]="'text'" formControlName="firstName">
+						</mat-form-field>
 					</div>
+
+					<!--last name-->
+					<div class="input-group">
+						<mat-label>Último nome</mat-label>
+						<mat-form-field class="full-width">
+							<mat-label>Digite seu último nome (opcional)</mat-label>
+							<input matInput [type]="'text'" formControlName="lastName">
+						</mat-form-field>
+					</div>
+
+					<!--date of birth-->
+					<div class="input-group">
+						<mat-label>Data de nascimento</mat-label>
+						<mat-form-field class="full-width">
+							<mat-label>Digite a data</mat-label>
+							<input matInput [type]="'date'" formControlName="dateOfBirth">
+						</mat-form-field>
+					</div>
+
+					<!--option gender-->
+					<div class="input-group">
+						<mat-label class="label">Gênero</mat-label>
+						<mat-radio-group formControlName="gender" aria-label="Select an option">
+							<mat-radio-button value="F">Feminino</mat-radio-button>
+							<mat-radio-button value="M">Masculino</mat-radio-button>
+							<mat-radio-button value="N">Não informado</mat-radio-button>
+						</mat-radio-group>
+					</div>
+
+					<!--Second page-->
+					} @else if(showSecondPage) {
+
+					<!--alias-->
+					<div class="input-group">
+						<mat-label>Apelido</mat-label>
+						<div class="hint">
+							O seu &apelido é único. Você sempre pode mudar depois.
+						</div>
+						<mat-form-field class="full-width">
+							<span matTextPrefix>&</span>
+							<input matInput [type]="'text'" formControlName="personAlias">
+						</mat-form-field>
+					</div>
+
+					<!--select nationality-->
+					<div class="input-group">
+						<mat-label class="label">Nacionalidade</mat-label>
+						<mat-form-field class="full-width">
+							<mat-label>Selecione sua nacionalidade</mat-label>
+							<select matNativeControl required formControlName="nationalityId">
+								<option value="" disabled selected>Selecione</option>
+								@for (nationality of nationalities; track nationality) {
+								<option [value]="nationality.id">{{nationality.name}}</option>
+								}
+							</select>
+						</mat-form-field>
+					</div>
+
+					<!--Country ID number-->
+					<div class="input-group">
+						<mat-label>Número de identidade do País</mat-label>
+						<div class="hint">
+							Número de identidade é usado para confirmar que você é uma pessoa e
+							recuperar sua conta no Wheres.
+						</div>
+						<mat-form-field class="full-width">
+							<mat-label>Digite o seu número de identidade</mat-label>
+							<input matInput formControlName="countryIDNumber" #input>
+						</mat-form-field>
+					</div>
+
+					<!--Third page-->
+					} @else if(showThirdPage) {
+
+					<!--username-->
+					<div class="input-group">
+						<mat-label>Nome de usuário</mat-label>
+						<div class="hint">
+							O seu nome de usuário é secreto. Você sempre vai usar para entrar. Não revele ele
+							para ninguém.
+						</div>
+						<mat-form-field class="full-width">
+							<mat-label>Exemplo: wheres123</mat-label>
+							<input matInput [type]="'text'" (input)="checkUsernameAvailability()"
+								formControlName="username" autocomplete="new-username">
+						</mat-form-field>
+					</div>
+
+					<!--password-->
+					<div class="input-group">
+						<mat-label>Senha</mat-label>
+						<mat-form-field class="full-width">
+							<mat-label>Digite uma senha</mat-label>
+							<input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password"
+								autocomplete="new-password" placeholder="Memorize sua senha">
+							<!--hide/show icon-->
+							<button mat-icon-button matSuffix (click)="hidePassword = !hidePassword">
+								<mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+							</button>
+						</mat-form-field>
+					</div>
+
+					<!--PIN code-->
+					<div class="input-group">
+						<mat-label class="label">Código de 4 dígitos</mat-label>
+						<div class="hint">
+							Código de 4 dígitos (código pin) é uma medida de segurança para recuperar sua conta no
+							Wheres.
+						</div>
+						<mat-form-field class="full-width" hintLabel="4 dígitos">
+							<mat-label>Digite seu código</mat-label>
+							<input matInput #input [type]="hidePinCode? 'password' : 'text'" formControlName="pinCode"
+								autocomplete="new-pin-code" minlength="4" maxlength="4" pattern="[0-9]{4}"
+								placeholder="Memorize os 4 dígitos">
+							<mat-hint align="end">{{input.value.length}}/4</mat-hint>
+							<!--hide/show icon-->
+							<button mat-icon-button matSuffix (click)="hidePinCode = !hidePinCode">
+								<mat-icon>{{hidePinCode ? 'visibility_off' : 'visibility'}}</mat-icon>
+							</button>
+						</mat-form-field>
+					</div>
+
+					<!--terms-->
+					<div class="input-group">
+						<mat-checkbox formControlName="agrees">Concordo com os termos de uso</mat-checkbox>
+					</div>
+
+					}
+
 				</form>
 				<mat-card-footer>
 					<mat-card-actions>

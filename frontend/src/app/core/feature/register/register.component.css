@@ -5,14 +5,7 @@
 }
 
 .card {
-	min-width: 700px;
-}
-
-.grid-content {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-	gap: 0px;
-	justify-items: center;
+	min-width: 500px;
 }
 
 .right-retreat {
@@ -33,6 +26,11 @@
 .input-group {
 	min-width: 60%;
 	max-width: 70%;
+	margin: 0 auto;
+}
+
+span{
+	color: #333;
 }
 
 mat-hint {

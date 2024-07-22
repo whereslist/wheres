@@ -28,9 +28,21 @@ export class AppComponent {
   constructor(private router: Router) {
   }
 
+  mustShowHeader(): boolean {
+    const currentRoute = this.router.url;
+    const prohibitedRoutes = ['/about'];
+    return !prohibitedRoutes.some(route => currentRoute.startsWith(route));
+  }
+
+  mustShowNavbar(): boolean {
+    const currentRoute = this.router.url;
+    const prohibitedRoutes = ['/about'];
+    return !prohibitedRoutes.some(route => currentRoute.startsWith(route));
+  }
+
   mustShowSidebar(): boolean {
     const currentRoute = this.router.url;
-    const prohibitedRoutes = ['/login', '/register', '/categories'];
+    const prohibitedRoutes = ['/login', '/register', '/categories', '/about'];
     return !prohibitedRoutes.some(route => currentRoute.startsWith(route));
   }
 

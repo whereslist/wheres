@@ -3,7 +3,6 @@ import { AliasService } from '../../data-access/alias.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PersonProfileComponent } from 'src/app/persons/feature/person-profile/person-profile.component';
 import { PlaceProfileComponent } from 'src/app/places/feature/place-profile/place-profile.component';
-import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'profile',
@@ -25,10 +24,8 @@ export class ProfileComponent implements OnInit {
       this.aliasService.getAliasType(aliasName).subscribe({
         next: data => {
           this.aliasType = data
-          console.log('Tipo de alias:', data);
         },
         error: error => {
-          console.error('Erro ao obter o tipo de alias:', error);
           this.router.navigate(['/page-not-found']);
         }
       });

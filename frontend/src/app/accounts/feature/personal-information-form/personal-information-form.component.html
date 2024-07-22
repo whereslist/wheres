@@ -2,42 +2,33 @@
     <div class="form-container">
         @if(person){
         <h4>Informações públicas</h4>
-        <table cellspacing="0">
-            <tr>
-                <!--Name and Alias-->
-                <td>
-                    <div class="input-group">
-                        <!--Name-->
-                        <mat-form-field appearance="outline" class="full-width">
-                            <mat-label>Nome público</mat-label>
-                            <input matInput [type]="'text'" formControlName="name">
-                            <mat-icon matSuffix>edit</mat-icon>
-                        </mat-form-field>
-                        <!--Resume-->
-                        <mat-form-field appearance="outline" class="full-width">
-                            <mat-label>Breve descrição</mat-label>
-                            <input matInput maxlength="120" formControlName="description">
-                            <mat-icon matSuffix>edit</mat-icon>
-                        </mat-form-field>
-                    </div>
-                </td>
-                <!--Photo-->
-                <td>
-                    <div class="input-group">
-                        <!--Photo imagem-->
-                        <mat-card class="image-card">
-                            <img class mat-card-image src="../../../../assets/images/welcome.png">
-                        </mat-card>
-                        <!--Photo button-->
-                        <button mat-raised-button color="primary" type="button" (click)="fileInput.click()">Nova
-                            imagem</button>
-                        <input hidden (change)="onFileSelected($event)" #fileInput type="file">
-                    </div>
-                </td>
-            </tr>
-        </table>
+        <!--Photo--> <!--DEVE SER UM COMPONENTE!-->
+        <div class="input-group">
+            <!--Photo imagem-->
+            <div class="image-container">
+                <img class="rounded-image" src="../../../../assets/images/welcome.png" (click)="triggerFileInput()">
+                <div class="edit-icon">
+                    <!-- Substitua pelo ícone de edição desejado -->
+                    <mat-icon matSuffix>edit</mat-icon>
+                </div>
+            </div>
+            <input hidden (change)="onFileSelected($event)" #fileInput type="file">
+        </div>
+        <!--Name and Alias-->
+        <div class="input-group">
+            <!--Name-->
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Nome público</mat-label>
+                <input matInput [type]="'text'" formControlName="name">
+            </mat-form-field>
+            <!--Resume-->
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Breve descrição</mat-label>
+                <input matInput maxlength="120" formControlName="description">
+            </mat-form-field>
+        </div>
         <!--Alias name-->
-        <h4>Alias</h4>
+        <h4>Apelido</h4>
         <p>
             &{{person.aliasName}}
             <a routerLink="/my-account/update-alias">Alterar alias</a>

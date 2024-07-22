@@ -47,6 +47,10 @@ export class NavbarComponent implements OnInit {
     return !this.getCurrentRoute().startsWith('/create');
   }
 
+  mustShowMyCreationsLink(): boolean{
+    return !this.getCurrentRoute().startsWith('/my-creations');
+  }
+
   mustShowMyAccountLink(): boolean {
     return !this.getCurrentRoute().startsWith('/my-account');
   }
@@ -58,7 +62,7 @@ export class NavbarComponent implements OnInit {
   logout(): void {
     this.authService.logout().subscribe(() => {
       localStorage.clear();
-      window.location.href = '/login';
+      window.location.href = '/about';
     });
   }
 

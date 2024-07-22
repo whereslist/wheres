@@ -4,11 +4,6 @@
 	position: absolute;
 	text-align: center;
 	width: 20%;
-	--height: 100%;
 	right: 0%;
 	padding-top: 1%;
-}
-
-.category {
-	font-weight: bold;
 }

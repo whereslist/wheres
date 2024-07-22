@@ -1,0 +1,18 @@
+<button type="button" mat-button (click)="drawer.toggle()">
+    Clique
+</button>
+<mat-drawer-container class="settings-container" autosize>
+    <mat-drawer #drawer class="settings-sidenav" mode="side">
+        <p>Abriu</p>
+        @if (showFiller) {
+        <p>Texto.</p>
+        }
+    </mat-drawer>
+    <mat-drawer-content>
+        <div class="horizontal-container">
+            <h2>Configurações</h2>
+            <div class="form-container">
+            </div>
+        </div>
+    </mat-drawer-content>
+</mat-drawer-container>

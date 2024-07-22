@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
+import {MatListModule} from '@angular/material/list';
 
 @Component({
-  selector: 'app-category',
+  selector: 'category',
   standalone: true,
-  imports: [],
+  imports: [MatListModule],
   templateUrl: './category.component.html',
   styleUrl: './category.component.css'
 })

@@ -25,7 +25,7 @@ import { Login } from '../../data-access/model/login';
     RouterLink
   ],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.css'
+  styleUrls: ['./login.component.css', '../../../shared/ui/shared-card.css']
 })
 export class LoginComponent {
   formLogin!: FormGroup;

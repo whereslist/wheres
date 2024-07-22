@@ -1,0 +1,28 @@
+mat-list-item {
+    display: block;
+    padding: 1%;
+    border-radius: 15px;
+}
+
+.icon::before {
+    line-height: 1.5;
+    top: 50%;
+    content: attr(data-icon);
+    font-size: 24px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+mat-list-item:hover {
+    background-color: #f5f5f5;
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2%;
+    margin-right: 5%;
+    margin-left: 5%;
+}

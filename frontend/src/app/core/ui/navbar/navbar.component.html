@@ -12,10 +12,13 @@
 		<button mat-button [matMenuTriggerFor]="menu"><a>Minha conta</a></button>
 		<mat-menu #menu="matMenu">
 			@if(mustShowMyAccountLink()){
-			<button mat-menu-item routerLink="/my-account">Configurações</button>
+			<button mat-menu-item routerLink="/my-account">Editar conta</button>
+			}
+			@if(mustShowMyCreationsLink()){
+			<button mat-menu-item routerLink="/my-creations">Minhas criações</button>
 			}
 			@if(mustShowCreateLink()){
-			<button mat-menu-item routerLink="/create">Criar</button>
+			<button mat-menu-item routerLink="/create">Criar algo</button>
 			}
 			<button mat-menu-item (click)="logout()">Sair</button>
 		</mat-menu>

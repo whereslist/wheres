@@ -1,14 +1,15 @@
 <div class="horizontal-container">
-    <h2>Criar no Wheres</h2>
-    <p>Coloque o seu negócio no Wheres.</p>
+    <h1>Criar no Wheres</h1>
+    <p>Crie algo no Wheres.</p>
     <div class="margin-container">
         <form [formGroup]="formBusiness">
             <mat-radio-group class="radio-group" aria-label="Select an option" formControlName="business">
-                <mat-radio-button class="radio-button" value="1">Cadastrar um novo lugar</mat-radio-button>
-                <mat-radio-button class="radio-button" value="2">Cadastrar um novo evento</mat-radio-button>
-                <mat-radio-button class="radio-button" value="3">Cadastrar um novo serviço</mat-radio-button>
-                <mat-radio-button class="radio-button" value="4">Cadastrar uma nova campanha</mat-radio-button>
-                <mat-radio-button class="radio-button" value="5">Cadastrar um novo anúncio</mat-radio-button>
+                <mat-radio-button class="radio-button" value="1">Criar um lugar</mat-radio-button>
+                <mat-radio-button class="radio-button" value="2">Criar um evento</mat-radio-button>
+                <mat-radio-button class="radio-button" value="3">Criar um serviço</mat-radio-button>
+                <mat-radio-button class="radio-button" value="4">Criar um produto</mat-radio-button>
+                <mat-radio-button class="radio-button" value="5">Criar um anúncio (Ex: contrata-se,
+                    procura-se)</mat-radio-button>
             </mat-radio-group>
             <button mat-raised-button color="warn" (click)="onClick()" aria-label="click">
                 Continuar

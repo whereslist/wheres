@@ -15,6 +15,7 @@
 	position: relative;
 	display: inline-block;
 	vertical-align: middle;
+	
 }
 
 .letter:nth-child(1) {

@@ -10,6 +10,10 @@ export class PlaceService {
 
     constructor(private httpClient: HttpClient) { }
 
+    findByAliasName(aliasName: string): Observable<any> {
+        return this.httpClient.get<any>(`${this.url}/public/places/by-alias/${aliasName}`);
+    }
+
     create(record: PlaceRequest): Observable<PlaceRequest> {
         return this.httpClient.post<PlaceRequest>(`${this.url}/auth/places`, record);
     }

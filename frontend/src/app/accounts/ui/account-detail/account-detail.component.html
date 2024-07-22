@@ -1,15 +1,45 @@
 <div class="horizontal-container">
-    <h1><mat-icon>account_circle</mat-icon> Minha conta</h1>
-    <p>Controle suas informações privadas e públicas.</p>
+    @if(indexSelected == 0){
+    <h1>Início</h1>
+    <p>Controle suas informações da conta.</p>
+    }@else if (indexSelected == 1) {
+    <h1>Informações pessoais</h1>
+    <p>Controle suas informações pessoas e públicas.</p>
+    }@else if(indexSelected == 2){
+    <h1>Segurança</h1>
+    <p>Controle suas informações de segurança.</p>
+    }@else if(indexSelected == 3){
+    <h1>Configurações</h1>
+    <p>Outras configurações</p>
+    }
+
     <mat-tab-group animationDuration="0ms" [selectedIndex]="indexSelected" (selectedTabChange)="onTabChanged($event)">
-        <mat-tab label="Minha conta">
+        <mat-tab>
+            <ng-template mat-tab-label>
+                <mat-icon class="tab-icon">account_circle</mat-icon>
+                Início
+            </ng-template>
             <account-basic-information-form></account-basic-information-form>
         </mat-tab>
-        <mat-tab label="Informações pessoais">
+        <mat-tab>
+            <ng-template mat-tab-label>
+                <mat-icon class="tab-icon">person</mat-icon>
+                Informações pessoais
+            </ng-template>
             <personal-information-form></personal-information-form>
         </mat-tab>
-        <mat-tab label="Meus perfis">Content 4</mat-tab>
-        <mat-tab label=" Configurações">
+        <mat-tab>
+            <ng-template mat-tab-label>
+                <mat-icon class="tab-icon">lock</mat-icon>
+                Segurança
+            </ng-template>
+            <security-detail></security-detail>
+        </mat-tab>
+        <mat-tab>
+            <ng-template mat-tab-label>
+                <mat-icon class="tab-icon">settings</mat-icon>
+                Configurações
+            </ng-template>
             <account-setting-form></account-setting-form>
         </mat-tab>
     </mat-tab-group>

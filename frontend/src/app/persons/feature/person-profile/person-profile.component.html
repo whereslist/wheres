@@ -1,6 +1,5 @@
-<div class="person-profile-container">
+<div class="horizontal-container">
     @if(person){
-
     <div>
         <table class="table-spacing">
             <tr>
@@ -13,7 +12,7 @@
             </tr>
             <tr>
                 <td colspan="3">
-                    &{{person.aliasName}}
+                    &amp;{{person.aliasName}}
                 </td>
             </tr>
             <tr>
@@ -49,6 +48,5 @@
 
     </mat-tab-group>
     } @else {
-    <p>Carregando. . .</p>
     }
 </div>

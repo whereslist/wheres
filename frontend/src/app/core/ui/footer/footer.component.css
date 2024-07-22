@@ -1,19 +1,9 @@
-.footer-container {
-	position: sticky;
-	bottom: 0;
-	width: 100%;
-	height: 4%;
-	font-size: smaller;
-	padding-top: 0.5%;
-	padding-bottom: 0.5%;
-}
-
 .right-container {
 	display: flex;
 	justify-content: right;
 	width: 100%;
 }
 
-.link {
+.footer-link {
 	margin-right: 4%;
 }

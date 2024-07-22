@@ -12,7 +12,15 @@ import { AccountService } from '../../data-access/account.service';
 @Component({
   selector: 'app-update-date-of-birth',
   standalone: true,
-  imports: [MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule],
+  imports: [
+    MatButtonModule, 
+    ReactiveFormsModule, 
+    FormsModule, 
+    MatFormFieldModule, 
+    MatInputModule, 
+    MatRadioModule, 
+    MatIconModule
+  ],
   templateUrl: './update-date-of-birth.component.html',
   styleUrls: ['../../ui/account-form.component.css']
 })
