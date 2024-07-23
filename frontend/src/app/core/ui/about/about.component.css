@@ -1,19 +1,13 @@
 .about-container {
-    background: linear-gradient(135deg, #4a90e2, #f99c57);
+    background: linear-gradient(180deg, #4a90e2, #f99c57);
     height: 100vh;
     display: flex;
     align-items: center;
-    justify-content: center;
 }
 
 .logo-container {
     position: relative;
     flex: 2;
-}
-
-p {
-    font-size: 1.1em;
-    margin: 0;
 }
 
 .content {
@@ -43,6 +37,7 @@ p {
 .feature-card:hover {
     transform: translateY(-10px);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    --cursor: pointer;
 }
 
 .feature-card .emoji {
@@ -52,4 +47,37 @@ p {
 .feature-card h2 {
     font-size: 1.5em;
     margin: 10px 0;
+}
+
+.feature-card p {
+    font-size: 1.1em;
+    margin: 0;
+}
+
+.explanation-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15%;
+    box-sizing: border-box;
+}
+
+.emoji-content {
+    position: relative;
+    flex: 2;
+}
+
+.text-content {
+    flex: 1;
+}
+
+.text-content h2 {
+    font-size: 1.5em;
+    margin: 10px 0;
+}
+
+.text-content p {
+    font-size: 1.4em;
+    margin: 0;
 }
