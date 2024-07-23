@@ -1,14 +1,13 @@
 package com.whereslist.api.shared.validation.annotation;
 
+import com.whereslist.api.shared.validation.validator.PasswordValidator;
+import jakarta.validation.Constraint;
+import jakarta.validation.Payload;
+
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
-import com.whereslist.api.shared.validation.validator.PasswordValidator;
-
-import jakarta.validation.Constraint;
-import jakarta.validation.Payload;
 
 @Target({ ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER })
 @Retention(RetentionPolicy.RUNTIME)

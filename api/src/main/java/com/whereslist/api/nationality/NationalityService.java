@@ -1,14 +1,13 @@
 package com.whereslist.api.nationality;
 
-import java.util.List;
-
+import com.whereslist.api.shared.exception.RecordNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import com.whereslist.api.shared.exception.RecordNotFoundException;
+import java.util.List;
 
 @Validated
 @Service

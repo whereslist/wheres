@@ -37,9 +37,9 @@ public enum PriceRange {
 	HIGH_STANDARD("high_standard");
 
 	private final String value;
-	private static ResourceBundle bundle = ResourceBundle.getBundle("price_range");
+	private static final ResourceBundle bundle = ResourceBundle.getBundle("price_range");
 
-	private PriceRange(String value) {
+	PriceRange(String value) {
 		this.value = value;
 	}
 

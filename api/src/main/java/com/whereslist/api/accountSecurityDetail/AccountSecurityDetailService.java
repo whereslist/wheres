@@ -40,12 +40,8 @@ public class AccountSecurityDetailService {
 			return false;
 		}
 
-		if (!passwordEncoder.matches(request.pinCode(), response.pinCode())) {
-			return false;
-		}
-
-		return true;
-	}
+        return passwordEncoder.matches(request.pinCode(), response.pinCode());
+    }
 
 	@Transactional
 	public AccountSecurityDetail updateCountryIDNumber(String countryIDNumber) {

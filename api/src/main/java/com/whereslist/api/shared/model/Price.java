@@ -1,11 +1,11 @@
 package com.whereslist.api.shared.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
 import java.math.BigDecimal;
 import java.util.Currency;
 import java.util.Locale;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Embeddable;
 
 /**
  * A price of a service. Can be null.

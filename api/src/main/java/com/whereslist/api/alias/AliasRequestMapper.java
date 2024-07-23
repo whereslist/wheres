@@ -1,8 +1,7 @@
 package com.whereslist.api.alias;
 
-import org.springframework.stereotype.Component;
-
 import com.whereslist.api.shared.enumerator.AliasType;
+import org.springframework.stereotype.Component;
 
 @Component
 public final class AliasRequestMapper {

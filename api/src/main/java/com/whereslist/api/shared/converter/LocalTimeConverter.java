@@ -1,10 +1,10 @@
 package com.whereslist.api.shared.converter;
 
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
+
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Converter for a {@link java.time.LocalTime} object to {@link java.sql.Time} with format "HH:mm".

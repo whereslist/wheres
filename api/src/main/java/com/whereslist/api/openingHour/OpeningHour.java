@@ -1,17 +1,12 @@
 package com.whereslist.api.openingHour;
 
-import java.time.LocalTime;
-
 import com.fasterxml.jackson.annotation.JsonFormat;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import lombok.*;
+
+import java.time.LocalTime;
 
 /**
  * The opening and closing time on a day of the week. Can be null.
@@ -21,6 +16,12 @@ import jakarta.validation.constraints.Min;
  */
 @Entity
 @Table(name = "opening_hours")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = {"id", "dayOfWeek"})
 public final class OpeningHour {
 
 	/** The unique identifier of the opening hour. */
@@ -43,47 +44,5 @@ public final class OpeningHour {
 	@Column(length = 5, nullable = false)
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm")
 	private LocalTime closingTime;
-
-	/** Constructs an OpeningHour without arguments. */
-	public OpeningHour() {
-	}
-
-	public OpeningHour(int dayOfWeek, LocalTime openingTime, LocalTime closingTime) {
-		this.dayOfWeek = dayOfWeek;
-		this.openingTime = openingTime;
-		this.closingTime = closingTime;
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public int getDayOfWeek() {
-		return dayOfWeek;
-	}
-
-	public void setDayOfWeek(int dayOfWeek) {
-		this.dayOfWeek = dayOfWeek;
-	}
-
-	public LocalTime getOpeningTime() {
-		return openingTime;
-	}
-
-	public void setOpeningTime(LocalTime openingTime) {
-		this.openingTime = openingTime;
-	}
-
-	public LocalTime getClosingTime() {
-		return closingTime;
-	}
-
-	public void setClosingTime(LocalTime closingTime) {
-		this.closingTime = closingTime;
-	}
 
 }

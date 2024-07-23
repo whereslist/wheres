@@ -31,9 +31,9 @@ public enum OperationalStatus {
 	TEMPORARILY_CLOSED("temporarily_closed");
 
 	private final String value;
-	private static ResourceBundle bundle = ResourceBundle.getBundle("operational_status");
+	private static final ResourceBundle bundle = ResourceBundle.getBundle("operational_status");
 
-	private OperationalStatus(String value) {
+	OperationalStatus(String value) {
 		this.value = value;
 	}
 

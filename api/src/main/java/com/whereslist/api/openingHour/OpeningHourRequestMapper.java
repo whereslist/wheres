@@ -1,8 +1,8 @@
 package com.whereslist.api.openingHour;
 
-import java.util.List;
-
 import org.springframework.stereotype.Component;
+
+import java.util.List;
 
 @Component
 public class OpeningHourRequestMapper {

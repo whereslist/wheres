@@ -1,8 +1,7 @@
 package com.whereslist.api.address;
 
-import org.springframework.stereotype.Component;
-
 import com.whereslist.api.addressLine.AddressLine;
+import org.springframework.stereotype.Component;
 
 @Component
 public final class AddressRequestMapper {

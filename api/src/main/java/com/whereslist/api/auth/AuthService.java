@@ -1,7 +1,10 @@
 package com.whereslist.api.auth;
 
-import java.util.Collection;
-
+import com.whereslist.api.account.LoginRequestDTO;
+import com.whereslist.api.accountSecurityDetail.AccountSecurityDetailResponseDTO;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -15,107 +18,99 @@ import org.springframework.session.data.redis.RedisIndexedSessionRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import com.whereslist.api.account.LoginRequestDTO;
-import com.whereslist.api.accountSecurityDetail.AccountSecurityDetailResponseDTO;
-
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
+import java.util.Collection;
 
 @Service
 @Validated
 public class AuthService {
-	private static final String SECURITY_DETAIL = "AccountSecurityDetail";
-	private final AuthenticationManager authenticationManager;
-	private RedisIndexedSessionRepository redisIndexedSessionRepository;
+    private static final String SECURITY_DETAIL = "AccountSecurityDetail";
+    private final AuthenticationManager authenticationManager;
+    private final RedisIndexedSessionRepository redisIndexedSessionRepository;
 
-	public AuthService(AuthenticationManager authenticationManager,
-			RedisIndexedSessionRepository redisIndexedSessionRepository) {
-		this.authenticationManager = authenticationManager;
-		this.redisIndexedSessionRepository = redisIndexedSessionRepository;
-	}
+    public AuthService(AuthenticationManager authenticationManager,
+                       RedisIndexedSessionRepository redisIndexedSessionRepository) {
+        this.authenticationManager = authenticationManager;
+        this.redisIndexedSessionRepository = redisIndexedSessionRepository;
+    }
 
-	public String getUsername() {
-		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+    public String getUsername() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-		if (authentication == null || !(authentication.getPrincipal() instanceof UserDetails)) {
-			return null;
-		}
-		return ((UserDetails) authentication.getPrincipal()).getUsername();
-	}
+        if (authentication == null || !(authentication.getPrincipal() instanceof UserDetails)) {
+            return null;
+        }
+        return ((UserDetails) authentication.getPrincipal()).getUsername();
+    }
 
-	public Collection<? extends Session> listSessions() {
-		String username = getUsername();
-		return redisIndexedSessionRepository.findByPrincipalName(username).values();
-	}
+    public Collection<? extends Session> listSessions() {
+        String username = getUsername();
+        return redisIndexedSessionRepository.findByPrincipalName(username).values();
+    }
 
-	public boolean isAuthenticated() {
-		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+    public boolean isAuthenticated() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-		if (authentication == null || !(authentication.getPrincipal() instanceof UserDetails)) {
-			return false;
-		}
+        if (authentication == null || !(authentication.getPrincipal() instanceof UserDetails)) {
+            return false;
+        }
 
-		return authentication.isAuthenticated();
-	}
+        return authentication.isAuthenticated();
+    }
 
-	public boolean isAccountSecurityDetail(HttpSession httpSession) {
+    public boolean isAccountSecurityDetail(HttpSession httpSession) {
 
-		if (httpSession == null) {
-			return false;
-		}
+        if (httpSession == null) {
+            return false;
+        }
 
-		AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = (AccountSecurityDetailResponseDTO) httpSession
-				.getAttribute(SECURITY_DETAIL);
-		if (accountSecurityDetailResponseDTO == null) {
-			return false;
-		}
-		return true;
-	}
+        AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = (AccountSecurityDetailResponseDTO) httpSession
+                .getAttribute(SECURITY_DETAIL);
+        return accountSecurityDetailResponseDTO != null;
+    }
 
-	public boolean isValidSession(HttpSession httpSession) {
+    public boolean isValidSession(HttpSession httpSession) {
 
-		if (httpSession == null) {
-			return false;
-		}
+        if (httpSession == null) {
+            return false;
+        }
 
-		String username = getUsername();
+        String username = getUsername();
 
-		if (username == null) {
-			return false;
-		}
+        if (username == null) {
+            return false;
+        }
 
-		String sessionId = httpSession.getId();
+        String sessionId = httpSession.getId();
 
-		return redisIndexedSessionRepository.findByPrincipalName(username).keySet().stream()
-				.anyMatch(sessionId::equals);
-	}
+        return redisIndexedSessionRepository.findByPrincipalName(username).keySet().stream()
+                .anyMatch(sessionId::equals);
+    }
 
-	public void login(HttpServletRequest request, LoginRequestDTO loginRequestDTO) {
+    public void login(HttpServletRequest request, LoginRequestDTO loginRequestDTO) {
 
-		Authentication authentication = authenticationManager.authenticate(
-				new UsernamePasswordAuthenticationToken(loginRequestDTO.username(), loginRequestDTO.password()));
+        Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(loginRequestDTO.username(), loginRequestDTO.password()));
 
-		SecurityContext securityContext = SecurityContextHolder.getContext();
-		securityContext.setAuthentication(authentication);
+        SecurityContext securityContext = SecurityContextHolder.getContext();
+        securityContext.setAuthentication(authentication);
 
-		HttpSession session = request.getSession(true);
-		session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, securityContext);
-	}
+        HttpSession session = request.getSession(true);
+        session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, securityContext);
+    }
 
-	public void logout(HttpServletRequest request, HttpServletResponse response, Authentication authentication) {
-		new SecurityContextLogoutHandler().logout(request, response, authentication);
-	}
+    public void logout(HttpServletRequest request, HttpServletResponse response, Authentication authentication) {
+        new SecurityContextLogoutHandler().logout(request, response, authentication);
+    }
 
-	public void logoutSessions(HttpServletRequest request, HttpServletResponse response,
-			Authentication authentication) {
+    public void logoutSessions(HttpServletRequest request, HttpServletResponse response,
+                               Authentication authentication) {
 
-		String username = getUsername();
+        String username = getUsername();
 
-		this.redisIndexedSessionRepository.findByPrincipalName(username).keySet()
-				.forEach(redisIndexedSessionRepository::deleteById);
+        this.redisIndexedSessionRepository.findByPrincipalName(username).keySet()
+                .forEach(redisIndexedSessionRepository::deleteById);
 
-		logout(request, response, authentication);
-	}
+        logout(request, response, authentication);
+    }
 
 }

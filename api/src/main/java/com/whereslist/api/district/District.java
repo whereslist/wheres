@@ -1,23 +1,14 @@
 package com.whereslist.api.district;
 
-import org.hibernate.validator.constraints.Length;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.city.City;
 import com.whereslist.api.text.Text;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.*;
+import org.hibernate.validator.constraints.Length;
 
 /**
  * The district where a resource is located.
@@ -27,6 +18,12 @@ import jakarta.validation.constraints.NotNull;
  */
 @Entity
 @Table(name = "districts")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = {"id", "name"})
 public final class District {
 
 	/** The unique identifier of the district. */
@@ -38,6 +35,7 @@ public final class District {
 	@Column(length = 60, nullable = false)
 	@Length(min = 1, max = 60)
 	@NotBlank(message = "The city cannot be empty")
+	@Getter(AccessLevel.NONE)
 	private String name;
 
 	/** The text. */
@@ -51,36 +49,8 @@ public final class District {
 	@Valid
 	private City city;
 
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
 	public String getName() {
 		return this.text.getTextTranslated(name);
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public Text getText() {
-		return text;
-	}
-
-	public void setText(Text text) {
-		this.text = text;
-	}
-
-	public City getCity() {
-		return city;
-	}
-
-	public void setCity(City city) {
-		this.city = city;
 	}
 
 }

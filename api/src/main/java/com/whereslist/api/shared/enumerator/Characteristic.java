@@ -31,9 +31,9 @@ public enum Characteristic {
 	STUDY_WORK_SPACE("study_work_space");
 
 	private final String value;
-	private static ResourceBundle bundle = ResourceBundle.getBundle("characteristcs");
+	private static final ResourceBundle bundle = ResourceBundle.getBundle("characteristcs");
 
-	private Characteristic(String value) {
+	Characteristic(String value) {
 		this.value = value;
 	}
 

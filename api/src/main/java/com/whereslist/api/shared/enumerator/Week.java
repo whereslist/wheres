@@ -42,10 +42,10 @@ public enum Week {
 	 */
 	SATURDAY("saturday");
 
-	private String value;
-	private static ResourceBundle bundle = ResourceBundle.getBundle("days");
+	private final String value;
+	private static final ResourceBundle bundle = ResourceBundle.getBundle("days");
 
-	private Week(String value) {
+	Week(String value) {
 		this.value = value;
 	}
 

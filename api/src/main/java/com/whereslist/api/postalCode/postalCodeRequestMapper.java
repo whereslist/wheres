@@ -1,8 +1,7 @@
 package com.whereslist.api.postalCode;
 
-import org.springframework.stereotype.Component;
-
 import com.whereslist.api.country.Country;
+import org.springframework.stereotype.Component;
 
 @Component
 public class postalCodeRequestMapper {

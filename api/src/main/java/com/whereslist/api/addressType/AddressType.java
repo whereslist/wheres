@@ -1,65 +1,48 @@
 package com.whereslist.api.addressType;
 
-import org.hibernate.validator.constraints.Length;
-
 import com.whereslist.api.text.Text;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import lombok.*;
+import org.hibernate.validator.constraints.Length;
 
 /**
  * The type of an address, e.g., street, avenue.
- * 
- * @since 1.0
+ *
  * @author Pedro Lucas
+ * @since 1.0
  */
 @Entity
 @Table(name = "address_types")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = {"id", "name"})
 public class AddressType {
 
-	/** The unique identifier of the address type. */
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    /**
+     * The unique identifier of the address type.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	/** The type of the address, e.g., street, avenue. */
-	@Column(length = 20, nullable = false)
-	@Length(min = 1, max = 20)
-	@NotBlank(message = "The type of the address cannot be empty")
-	private String name;
-	
-	@OneToOne(cascade = CascadeType.PERSIST)
-	private Text text;
+    /**
+     * The type of the address, e.g., street, avenue.
+     */
+    @Column(length = 20, nullable = false)
+    @Length(min = 1, max = 20)
+    @NotBlank(message = "The type of the address cannot be empty")
+    @Getter(AccessLevel.NONE)
+    private String name;
 
-	public Long getId() {
-		return id;
-	}
+    @OneToOne(cascade = CascadeType.PERSIST)
+    private Text text;
 
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public Text getText() {
-		return text;
-	}
-
-	public void setText(Text text) {
-		this.text = text;
-	}
+    public String getName() {
+        return this.text.getTextTranslated(name);
+    }
 
 }

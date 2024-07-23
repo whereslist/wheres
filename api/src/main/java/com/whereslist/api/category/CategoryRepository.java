@@ -1,13 +1,14 @@
 package com.whereslist.api.category;
 
-import java.util.List;
-
+import com.whereslist.api.categoryDivision.Division;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
-import com.whereslist.api.categoryDivision.Division;
+import java.util.List;
 
+@Repository
 public interface CategoryRepository extends JpaRepository<Category, Long> {
 	@Query("SELECT c FROM Category c WHERE c.division = :division")
 	List<Category> findByDivision(Division division);

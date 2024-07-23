@@ -1,10 +1,9 @@
 package com.whereslist.api.shared.model;
 
-import org.hibernate.validator.constraints.Length;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.validation.constraints.NotBlank;
+import org.hibernate.validator.constraints.Length;
 
 /**
  * The phone number in the international format E.164. Can be null.

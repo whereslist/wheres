@@ -1,15 +1,14 @@
 package com.whereslist.api.openingHour;
 
-import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.List;
-
 import com.whereslist.api.shared.exception.ArgumentNullException;
-
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
+
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Represents the opening hours in the week for a resource. Contains a list of

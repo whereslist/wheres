@@ -1,17 +1,10 @@
 package com.whereslist.api.review;
 
 import com.whereslist.api.shared.enumerator.PriceRange;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import lombok.*;
 
 /**
  * The review about a resource given by a person. Can be null.
@@ -21,19 +14,31 @@ import jakarta.validation.constraints.Min;
  */
 @Entity
 @Table(name = "reviews")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = "id")
 public final class Review {
 
-	/** The unique identifier of the review. */
+	/**
+	 * The unique identifier of the review.
+	 */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	/** The rating between 1 and 10 given by a person. */
+	/**
+	 * The rating between 1 and 10 given by a person.
+	 */
 	@Max(value = 10, message = "The score must be at most 10")
 	@Min(value = 1, message = "The score must be at least 1")
 	private Integer rating;
 
-	/** (Optional) The price range given by a person. */
+	/**
+	 * (Optional) The price range given by a person.
+	 */
 	@Column(length = 20)
 	@Enumerated(EnumType.STRING)
 	private PriceRange priceRange;
@@ -42,32 +47,4 @@ public final class Review {
 	 * A commentary given by a person, with a max limit of 120 characters.
 	 */
 	// private String commentary;
-
-	public Review() {
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public Integer getRating() {
-		return rating;
-	}
-
-	public void setRating(Integer rating) {
-		this.rating = rating;
-	}
-
-	public PriceRange getPriceRange() {
-		return priceRange;
-	}
-
-	public void setPriceRange(PriceRange priceRange) {
-		this.priceRange = priceRange;
-	}
-
 }

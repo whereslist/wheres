@@ -1,15 +1,5 @@
 package com.whereslist.api.place;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.lang.NonNull;
-import org.springframework.stereotype.Service;
-import org.springframework.validation.annotation.Validated;
-
 import com.whereslist.api.account.Account;
 import com.whereslist.api.account.AccountService;
 import com.whereslist.api.address.Address;
@@ -27,124 +17,139 @@ import com.whereslist.api.placeOwner.PlaceOwner;
 import com.whereslist.api.placeOwner.PlaceOwnerService;
 import com.whereslist.api.shared.enumerator.AliasType;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
-
 import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.lang.NonNull;
+import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 @Validated
 @Service
 public class PlaceService {
 
-	private final PlaceRepository placeRepository;
-	private final AliasService aliasService;
-	private final AddressService addressService;
-	private final CategoryService categoryService;
-	private final OpeningHourService openingHourService;
-	private final AccountService accountService;
-	private final PlaceOwnerService placeOwnerService;
-	private final ClosedDayRequestMapper closedDayRequestMapper;
-	private final PlaceRequestMapper placeRequestMapper;
+    private final PlaceRepository placeRepository;
+    private final AliasService aliasService;
+    private final AddressService addressService;
+    private final CategoryService categoryService;
+    private final OpeningHourService openingHourService;
+    private final AccountService accountService;
+    private final PlaceOwnerService placeOwnerService;
+    private final ClosedDayRequestMapper closedDayRequestMapper;
+    private final PlaceRequestMapper placeRequestMapper;
+    private final PlaceResponseMapper placeResponseMapper;
 
-	public PlaceService(PlaceRepository placeRepository, AliasService aliasService, AddressService addressService,
-			CategoryService categoryService, OpeningHourService openingHourService, AccountService accountService,
-			PlaceOwnerService placeOwnerService, ClosedDayRequestMapper closedDayRequestMapper,
-			PlaceRequestMapper placeRequestMapper) {
-		this.placeRepository = placeRepository;
-		this.aliasService = aliasService;
-		this.addressService = addressService;
-		this.categoryService = categoryService;
-		this.openingHourService = openingHourService;
-		this.accountService = accountService;
-		this.placeOwnerService = placeOwnerService;
-		this.closedDayRequestMapper = closedDayRequestMapper;
-		this.placeRequestMapper = placeRequestMapper;
-	}
+    public PlaceService(PlaceRepository placeRepository, AliasService aliasService, AddressService addressService,
+                        CategoryService categoryService, OpeningHourService openingHourService, AccountService accountService,
+                        PlaceOwnerService placeOwnerService, ClosedDayRequestMapper closedDayRequestMapper,
+                        PlaceRequestMapper placeRequestMapper, PlaceResponseMapper placeResponseMapper) {
+        this.placeRepository = placeRepository;
+        this.aliasService = aliasService;
+        this.addressService = addressService;
+        this.categoryService = categoryService;
+        this.openingHourService = openingHourService;
+        this.accountService = accountService;
+        this.placeOwnerService = placeOwnerService;
+        this.closedDayRequestMapper = closedDayRequestMapper;
+        this.placeRequestMapper = placeRequestMapper;
+        this.placeResponseMapper = placeResponseMapper;
+    }
 
-	public Page<Place> listPageable(@NonNull Pageable pageable) {
-		return placeRepository.findAll(pageable);
-	}
+    public Page<Place> listPageable(@NonNull Pageable pageable) {
+        return placeRepository.findAll(pageable);
+    }
 
-	public List<Place> list() {
-		return placeRepository.findAll();
-	}
+    public List<Place> list() {
+        return placeRepository.findAll();
+    }
 
-	public Optional<Place> findById(@NonNull Long placeId) {
-		return placeRepository.findById(placeId);
-	}
+    public PlaceResponseDTO findByAliasName(String aliasName) {
+        return placeRepository.findByAliasName(aliasName).map(placeResponseMapper::toDTO)
+                .orElseThrow(() -> new RecordNotFoundException(aliasName));
+    }
 
-	@Transactional
-	public Place create(PlaceRequestDTO placeRequestDTO) {
-		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Lascou!"));
+    public Optional<Place> findById(@NonNull Long placeId) {
+        return placeRepository.findById(placeId);
+    }
 
-		Alias alias = aliasService
-				.create(new AliasRequestDTO(placeRequestDTO.placeAlias(), AliasType.PLACE.getValue()));
+    @Transactional
+    public Place create(PlaceRequestDTO placeRequestDTO) {
+        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Lascou!"));
 
-		Address address = addressService.create(placeRequestDTO.address());
-		Category category = categoryService.findById(placeRequestDTO.categoryId());
+        Alias alias = aliasService
+                .create(new AliasRequestDTO(placeRequestDTO.placeAlias(), AliasType.PLACE.getValue()));
 
-		List<OpeningHour> openingHours = placeRequestDTO.openingHours() != null
-				? placeRequestDTO.openingHours().stream()
-						.map(openingHourRequestDTO -> openingHourService.create(openingHourRequestDTO)).toList()
-				: new ArrayList<>();
+        Address address = addressService.create(placeRequestDTO.address());
+        Category category = categoryService.findById(placeRequestDTO.categoryId());
 
-		List<ClosedDay> closedDays = placeRequestDTO.closedDays() != null
-				? placeRequestDTO.closedDays().stream()
-						.map(closedDayRequestDTO -> closedDayRequestMapper.toClosedDay(closedDayRequestDTO)).toList()
-				: new ArrayList<>();
+        List<OpeningHour> openingHours = placeRequestDTO.openingHours() != null
+                ? placeRequestDTO.openingHours().stream()
+                .map(openingHourService::create).toList()
+                : new ArrayList<>();
 
-		Place place = placeRequestMapper.toPlace(placeRequestDTO, alias, address, category, openingHours, closedDays);
+        List<ClosedDay> closedDays = placeRequestDTO.closedDays() != null
+                ? placeRequestDTO.closedDays().stream()
+                .map(closedDayRequestMapper::toClosedDay).toList()
+                : new ArrayList<>();
 
-		Optional<PlaceOwner> placeOwner = placeOwnerService.findPlaceOwnerByAccount(account);
+        Place place = placeRequestMapper.toPlace(placeRequestDTO, alias, address, category, openingHours, closedDays);
 
-		if (placeOwner.isPresent()) {
-			place.setPlaceOwner(placeOwner.get());
-		} else {
-			PlaceOwner newPlaceOwner = new PlaceOwner();
-			newPlaceOwner.setAccount(account);
-			place.setPlaceOwner(newPlaceOwner);
-		}
+        Optional<PlaceOwner> placeOwner = placeOwnerService.findPlaceOwnerByAccount(account);
 
-		return placeRepository.save(place);
-	}
+        if (placeOwner.isPresent()) {
+            place.setPlaceOwner(placeOwner.get());
+        } else {
+            PlaceOwner newPlaceOwner = new PlaceOwner();
+            newPlaceOwner.setAccount(account);
+            place.setPlaceOwner(newPlaceOwner);
+        }
 
-	/*
-	 * public Optional<Place> update(@NonNull Long placeId, Place place) {
-	 * 
-	 * return placeRepository.findById(placeId).map(existingPlace -> { Long
-	 * addressId = place.getAddress().getId(); Long districtId =
-	 * place.getAddress().getDistrict().getId(); Long categoryId =
-	 * place.getCategory().getId();
-	 * 
-	 * Category category = categoryService.findById(categoryId);
-	 * 
-	 * existingPlace.setAlias(place.getAlias());
-	 * existingPlace.setName(place.getName());
-	 * existingPlace.setAddress(addressService.update(addressId, place.getAddress(),
-	 * districtId) .orElseThrow(() -> new RecordNotFoundException(districtId)));
-	 * existingPlace.setPhoneNumber(place.getPhoneNumber());
-	 * existingPlace.setCategory(category);
-	 * existingPlace.setInformation(place.getInformation());
-	 * existingPlace.setFilter(place.getFilter());
-	 * 
-	 * return placeRepository.save(existingPlace); });
-	 * 
-	 * }
-	 */
-	public boolean delete(@NonNull Long placeId) {
-		if (placeRepository.existsById(placeId)) {
-			placeRepository.deleteById(placeId);
-			return true;
-		}
-		return false;
-	}
+        return placeRepository.save(place);
+    }
 
-	/*
-	 * public void verifyAccountAuthorizationForPlace(@NonNull Long
-	 * accountId, @NonNull Long placeId) {
-	 * 
-	 * Place existingPlace = findById(placeId).orElseThrow(() -> new
-	 * RecordNotFoundException(placeId));
-	 * 
-	 * if (!accountId.equals(existingPlace.getAccountId())) { throw new
-	 * AccessForbiddenException(); } }
-	 */
+    /*
+     * public Optional<Place> update(@NonNull Long placeId, Place place) {
+     *
+     * return placeRepository.findById(placeId).map(existingPlace -> { Long
+     * addressId = place.getAddress().getId(); Long districtId =
+     * place.getAddress().getDistrict().getId(); Long categoryId =
+     * place.getCategory().getId();
+     *
+     * Category category = categoryService.findById(categoryId);
+     *
+     * existingPlace.setAlias(place.getAlias());
+     * existingPlace.setName(place.getName());
+     * existingPlace.setAddress(addressService.update(addressId, place.getAddress(),
+     * districtId) .orElseThrow(() -> new RecordNotFoundException(districtId)));
+     * existingPlace.setPhoneNumber(place.getPhoneNumber());
+     * existingPlace.setCategory(category);
+     * existingPlace.setInformation(place.getInformation());
+     * existingPlace.setFilter(place.getFilter());
+     *
+     * return placeRepository.save(existingPlace); });
+     *
+     * }
+     */
+    public boolean delete(@NonNull Long placeId) {
+        if (placeRepository.existsById(placeId)) {
+            placeRepository.deleteById(placeId);
+            return true;
+        }
+        return false;
+    }
+
+    /*
+     * public void verifyAccountAuthorizationForPlace(@NonNull Long
+     * accountId, @NonNull Long placeId) {
+     *
+     * Place existingPlace = findById(placeId).orElseThrow(() -> new
+     * RecordNotFoundException(placeId));
+     *
+     * if (!accountId.equals(existingPlace.getAccountId())) { throw new
+     * AccessForbiddenException(); } }
+     */
 }

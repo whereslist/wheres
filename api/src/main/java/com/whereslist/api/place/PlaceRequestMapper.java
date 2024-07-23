@@ -1,15 +1,14 @@
 package com.whereslist.api.place;
 
-import java.util.List;
-
-import org.springframework.stereotype.Component;
-
 import com.whereslist.api.address.Address;
 import com.whereslist.api.alias.Alias;
 import com.whereslist.api.category.Category;
 import com.whereslist.api.closedDays.ClosedDay;
 import com.whereslist.api.openingHour.OpeningHour;
 import com.whereslist.api.shared.model.PhoneNumber;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
 
 @Component
 public class PlaceRequestMapper {

@@ -1,24 +1,23 @@
 package com.whereslist.api.event;
 
-import org.hibernate.validator.constraints.Length;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.Account;
 import com.whereslist.api.alias.Alias;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.*;
+import org.hibernate.validator.constraints.Length;
 
 @Entity
 @Table(name = "events")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = {"id", "name"})
 public final class Event {
 
 	/** The unique identifier of the event. */
@@ -47,7 +46,5 @@ public final class Event {
 	@Column(length = 120)
 	@Length(max = 120)
 	private String description;
-	
-	
 	
 }

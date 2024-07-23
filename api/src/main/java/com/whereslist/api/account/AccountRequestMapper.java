@@ -1,88 +1,87 @@
 package com.whereslist.api.account;
 
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Component;
-
 import com.whereslist.api.accountSecurityDetail.AccountSecurityDetail;
 import com.whereslist.api.alias.Alias;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.person.Person;
 import com.whereslist.api.shared.enumerator.Gender;
 import com.whereslist.api.shared.enumerator.Role;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
 
 @Component
 public final class AccountRequestMapper {
 
-	public AccountRequestDTO toDTO(Account account) {
+    public AccountRequestDTO toDTO(Account account) {
 
-		if (account == null) {
-			return null;
-		}
+        if (account == null) {
+            return null;
+        }
 
-		return new AccountRequestDTO(true, account.getUsername(), account.getPassword(), account.getFirstName(),
-				account.getLastName(), account.getSecurityDetail().getCountryIDNumber(),
-				account.getSecurityDetail().getDateOfBirth(), account.getSecurityDetail().getGender().getValue(),
-				account.getSecurityDetail().getNationality().getId(), account.getSecurityDetail().getPinCode(),
-				account.getPerson().getAlias().getAliasName());
-	}
+        return new AccountRequestDTO(true, account.getUsername(), account.getPassword(), account.getFirstName(),
+                account.getLastName(), account.getAccountSecurityDetail().getCountryIDNumber(),
+                account.getAccountSecurityDetail().getDateOfBirth(), account.getAccountSecurityDetail().getGender().getValue(),
+                account.getAccountSecurityDetail().getNationality().getId(), account.getAccountSecurityDetail().getPinCode(),
+                account.getPerson().getAlias().getAliasName());
+    }
 
-	public Account toAccount(AccountRequestDTO accountRequestDTO, Alias alias, Nationality nationality,
-			PasswordEncoder passwordEncoder) {
-		if (accountRequestDTO == null) {
-			return null;
-		}
+    public Account toAccount(AccountRequestDTO accountRequestDTO, Alias alias, Nationality nationality,
+                             PasswordEncoder passwordEncoder) {
+        if (accountRequestDTO == null) {
+            return null;
+        }
 
-		if (!accountRequestDTO.agrees()) {
-			return null;
-		}
+        if (!accountRequestDTO.agrees()) {
+            return null;
+        }
 
-		Account account = new Account();
-		AccountSecurityDetail accountSecurityDetail = new AccountSecurityDetail();
-		Person person = new Person();
+        Account account = new Account();
+        AccountSecurityDetail accountSecurityDetail = new AccountSecurityDetail();
+        Person person = new Person();
 
-		account.setSecurityDetail(accountSecurityDetail);
-		account.setPerson(person);
-		accountSecurityDetail.setAccount(account);
-		person.setAccount(account);
+        account.setAccountSecurityDetail(accountSecurityDetail);
+        account.setPerson(person);
+        accountSecurityDetail.setAccount(account);
+        person.setAccount(account);
 
-		if (accountRequestDTO.username() != null) {
-			account.setUsername(accountRequestDTO.username());
-		}
-		if (accountRequestDTO.password() != null) {
-			account.setPassword(passwordEncoder.encode(accountRequestDTO.password()));
-		}
-		if (accountRequestDTO.firstName() != null) {
-			account.setFirstName(accountRequestDTO.firstName());
-			account.getPerson().setName(accountRequestDTO.firstName());
-		}
-		if (accountRequestDTO.lastName() != null) {
-			account.setLastName(accountRequestDTO.lastName());
-		}
-		if (accountRequestDTO.countryIDNumber() != null) {
-			account.getSecurityDetail().setCountryIDNumber(accountRequestDTO.countryIDNumber());
-		}
-		if (accountRequestDTO.dateOfBirth() != null) {
-			account.getSecurityDetail().setDateOfBirth(accountRequestDTO.dateOfBirth());
-		}
-		if (accountRequestDTO.gender() != null) {
-			account.getSecurityDetail().setGender(Gender.convertValue(accountRequestDTO.gender()));
-		}
-		if (accountRequestDTO.nationalityId() != null) {
-			account.getSecurityDetail().setNationality(nationality);
-		}
-		if (accountRequestDTO.pinCode() != null) {
-			account.getSecurityDetail().setPinCode(passwordEncoder.encode(accountRequestDTO.pinCode()));
-		}
-		if (accountRequestDTO.personAlias() != null) {
-			account.getPerson().setAlias(alias);
-		}
-		account.setAccountNonExpired(true);
-		account.setAccountNonLocked(true);
-		account.setCredentialsNonExpired(true);
-		account.setEnabled(true);
-		account.setRole(Role.ROLE_USER);
+        if (accountRequestDTO.username() != null) {
+            account.setUsername(accountRequestDTO.username());
+        }
+        if (accountRequestDTO.password() != null) {
+            account.setPassword(passwordEncoder.encode(accountRequestDTO.password()));
+        }
+        if (accountRequestDTO.firstName() != null) {
+            account.setFirstName(accountRequestDTO.firstName());
+            account.getPerson().setName(accountRequestDTO.firstName());
+        }
+        if (accountRequestDTO.lastName() != null) {
+            account.setLastName(accountRequestDTO.lastName());
+        }
+        if (accountRequestDTO.countryIDNumber() != null) {
+            account.getAccountSecurityDetail().setCountryIDNumber(accountRequestDTO.countryIDNumber());
+        }
+        if (accountRequestDTO.dateOfBirth() != null) {
+            account.getAccountSecurityDetail().setDateOfBirth(accountRequestDTO.dateOfBirth());
+        }
+        if (accountRequestDTO.gender() != null) {
+            account.getAccountSecurityDetail().setGender(Gender.convertValue(accountRequestDTO.gender()));
+        }
+        if (accountRequestDTO.nationalityId() != null) {
+            account.getAccountSecurityDetail().setNationality(nationality);
+        }
+        if (accountRequestDTO.pinCode() != null) {
+            account.getAccountSecurityDetail().setPinCode(passwordEncoder.encode(accountRequestDTO.pinCode()));
+        }
+        if (accountRequestDTO.personAlias() != null) {
+            account.getPerson().setAlias(alias);
+        }
+        account.setAccountNonExpired(true);
+        account.setAccountNonLocked(true);
+        account.setCredentialsNonExpired(true);
+        account.setEnabled(true);
+        account.setRole(Role.ROLE_USER);
 
-		return account;
-	}
+        return account;
+    }
 
 }

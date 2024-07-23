@@ -2,7 +2,6 @@ package com.whereslist.api.shared.model;
 
 import com.whereslist.api.closedDays.WeeklyClosedDays;
 import com.whereslist.api.openingHour.WeeklyOpeningHours;
-
 import jakarta.persistence.Embeddable;
 import jakarta.validation.Valid;
 

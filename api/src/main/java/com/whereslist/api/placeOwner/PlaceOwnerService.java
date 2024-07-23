@@ -1,14 +1,13 @@
 package com.whereslist.api.placeOwner;
 
-import java.util.Optional;
-
+import com.whereslist.api.account.Account;
+import com.whereslist.api.shared.enumerator.Role;
+import com.whereslist.api.shared.exception.RecordNotFoundException;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import com.whereslist.api.account.Account;
-import com.whereslist.api.shared.enumerator.Role;
-import com.whereslist.api.shared.exception.RecordNotFoundException;
+import java.util.Optional;
 
 @Validated
 @Service

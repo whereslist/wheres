@@ -1,9 +1,5 @@
 package com.whereslist.api;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -25,128 +21,119 @@ import com.whereslist.api.text.Text;
 @SpringBootApplication
 public class WheresListApiApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(WheresListApiApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(WheresListApiApplication.class, args);
+    }
 
-	@Bean
-	CommandLineRunner initUploadDirectory() {
-		return args -> {
-			String uploadDir = "./uploads";
-			Path uploadPath = Paths.get(uploadDir).toAbsolutePath().normalize();
-			Files.createDirectories(uploadPath);
-		};
-	}
+    @Bean
+    CommandLineRunner initNationality(NationalityRepository nationalityRepository) {
+        return args -> {
+            nationalityRepository.deleteAll();
 
-	@Bean
-	CommandLineRunner initNationality(NationalityRepository nationalityRepository) {
-		return args -> {
-			nationalityRepository.deleteAll();
+            // Nationality
+            Nationality nationality = new Nationality();
+            nationality.setName("United States");
 
-			// Nationaltiy
-			Nationality nationality = new Nationality();
-			nationality.setName("United States");
+            // Nationality Text
+            Text nationalityText = new Text();
+            nationalityText.setTranslations(null);
 
-			// Nationaltiy Text
-			Text nationalityText = new Text();
-			nationalityText.setTranslations(null);
+            nationality.setText(nationalityText);
 
-			nationality.setText(nationalityText);
+            nationalityRepository.save(nationality);
 
-			nationalityRepository.save(nationality);
+        };
+    }
 
-		};
-	}
+    @Bean
+    CommandLineRunner initDistrict(DistrictRepository districtRepository) {
+        return args -> {
+            districtRepository.deleteAll();
 
-	@Bean
-	CommandLineRunner initDistrict(DistrictRepository districtRepository) {
-		return args -> {
-			districtRepository.deleteAll();
+            // Country
+            Country unitedStates = new Country();
+            unitedStates.setName("United States");
 
-			// Country
-			Country unitedStates = new Country();
-			unitedStates.setName("United States");
+            // Country Text
+            Text unitedStatesText = new Text();
+            unitedStatesText.setTranslations(null);
+            unitedStates.setText(unitedStatesText);
 
-			// Country Text
-			Text unitedStatesText = new Text();
-			unitedStatesText.setTranslations(null);
-			unitedStates.setText(unitedStatesText);
+            // Sate
+            State california = new State();
+            california.setName("California");
+            california.setCountry(unitedStates);
 
-			// Sate
-			State california = new State();
-			california.setName("California");
-			california.setCountry(unitedStates);
+            // State Text
+            Text californiaText = new Text();
+            californiaText.setTranslations(null);
+            california.setText(californiaText);
 
-			// State Text
-			Text californiaText = new Text();
-			californiaText.setTranslations(null);
-			california.setText(californiaText);
+            // City
+            City coolsVille = new City();
+            coolsVille.setName("Coolsville");
+            coolsVille.setState(california);
 
-			// City
-			City coolsVille = new City();
-			coolsVille.setName("Coolsville");
-			coolsVille.setState(california);
+            // City Text
+            Text coolsVilleText = new Text();
+            coolsVilleText.setTranslations(null);
+            coolsVille.setText(coolsVilleText);
 
-			// City Text
-			Text coolsVilleText = new Text();
-			coolsVilleText.setTranslations(null);
-			coolsVille.setText(coolsVilleText);
+            // District
+            District coolDistrict = new District();
+            coolDistrict.setName("Coool");
+            coolDistrict.setCity(coolsVille);
 
-			// District
-			District coolDistrict = new District();
-			coolDistrict.setName("Coool");
-			coolDistrict.setCity(coolsVille);
+            // District Text
+            Text coolsDistrictText = new Text();
+            coolsDistrictText.setTranslations(null);
+            coolDistrict.setText(coolsDistrictText);
 
-			// District Text
-			Text coolsDistrictText = new Text();
-			coolsDistrictText.setTranslations(null);
-			coolDistrict.setText(coolsDistrictText);
+            districtRepository.save(coolDistrict);
+        };
+    }
 
-			districtRepository.save(coolDistrict);
-		};
-	}
+    @Bean
+    CommandLineRunner initCategory(CategoryRepository categoryRepository) {
+        return args -> {
+            categoryRepository.deleteAll();
 
-	@Bean
-	CommandLineRunner initCategory(CategoryRepository categoryRepository) {
-		return args -> {
-			categoryRepository.deleteAll();
+            // Section
+            Section sec = new Section();
+            sec.setName("Section");
 
-			// Section
-			Section sec = new Section();
-			sec.setName("Section");
+            // Section Text
+            Text sectionText = new Text();
+            sectionText.setTranslations(null);
 
-			// Section Text
-			Text sectionText = new Text();
-			sectionText.setTranslations(null);
+            sec.setText(sectionText);
 
-			sec.setText(sectionText);
+            // Division
+            Division div = new Division();
+            div.setName("Division");
+            div.setSection(sec);
 
-			// Division
-			Division div = new Division();
-			div.setName("Division");
-			div.setSection(sec);
+            // Division Text
+            Text divisionText = new Text();
+            divisionText.setTranslations(null);
 
-			// Division Text
-			Text divisionText = new Text();
-			divisionText.setTranslations(null);
+            div.setText(divisionText);
 
-			div.setText(divisionText);
+            // Category
+            Category ca = new Category();
+            ca.setName("Category");
+            ca.setPlaces(null);
+            ca.setDivision(div);
 
-			// Category
-			Category ca = new Category();
-			ca.setName("Category");
-			ca.setPlaces(null);
-			ca.setDivision(div);
+            // Category Text
+            Text categoryText = new Text();
+            categoryText.setTranslations(null);
 
-			// Category Text
-			Text categoryText = new Text();
-			categoryText.setTranslations(null);
+            ca.setText(categoryText);
 
-			ca.setText(categoryText);
+            categoryRepository.save(ca);
 
-			categoryRepository.save(ca);
-
-		};
-	}
+        };
+    }
 
 }

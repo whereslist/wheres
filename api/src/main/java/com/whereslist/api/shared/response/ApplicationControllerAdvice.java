@@ -1,7 +1,8 @@
 package com.whereslist.api.shared.response;
 
-import java.util.NoSuchElementException;
-
+import com.whereslist.api.shared.exception.*;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.transaction.TransactionSystemException;
@@ -12,17 +13,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.whereslist.api.shared.exception.AccessForbiddenException;
-import com.whereslist.api.shared.exception.ArgumentNullException;
-import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
-import com.whereslist.api.shared.exception.ElementNotFoundException;
-import com.whereslist.api.shared.exception.MaxElementsExceededException;
-import com.whereslist.api.shared.exception.RecordNotFoundException;
-import com.whereslist.api.shared.exception.ValidationDetail;
-import com.whereslist.api.shared.exception.ValidationErrorResponse;
-
-import jakarta.persistence.EntityNotFoundException;
-import jakarta.validation.ConstraintViolationException;
+import java.util.NoSuchElementException;
 
 @RestControllerAdvice
 public class ApplicationControllerAdvice {

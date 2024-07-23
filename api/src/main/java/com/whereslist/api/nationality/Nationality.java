@@ -1,23 +1,14 @@
 package com.whereslist.api.nationality;
 
-import java.io.Serializable;
-
-import org.hibernate.validator.constraints.Length;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.text.Text;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
+import lombok.*;
+import org.hibernate.validator.constraints.Length;
+
+import java.io.Serial;
+import java.io.Serializable;
 
 /**
  * Represents all nationalities supported by the application.
@@ -27,8 +18,15 @@ import jakarta.validation.constraints.NotEmpty;
  */
 @Entity
 @Table(name = "nationalities")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = {"id", "name"})
 public final class Nationality implements Serializable {
 	
+	@Serial
 	private static final long serialVersionUID = 8808867193740301436L;
 
 	@Id
@@ -38,6 +36,7 @@ public final class Nationality implements Serializable {
 	@Column(length = 60, nullable = false)
 	@Length(min = 1, max = 60)
 	@NotEmpty(message = "The nationality name cannot be empty")
+	@Getter(AccessLevel.NONE)
 	private String name;
 
 	@JoinColumn(name = "text_id")
@@ -45,28 +44,8 @@ public final class Nationality implements Serializable {
 	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
 	private Text text;
 
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
 	public String getName() {
 		return this.text.getTextTranslated(name);
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public Text getText() {
-		return text;
-	}
-
-	public void setText(Text text) {
-		this.text = text;
 	}
 
 }

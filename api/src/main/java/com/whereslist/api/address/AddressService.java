@@ -1,16 +1,15 @@
 package com.whereslist.api.address;
 
-import java.util.Optional;
-
+import com.whereslist.api.addressLine.AddressLine;
+import com.whereslist.api.addressLine.AddressLineService;
+import com.whereslist.api.shared.exception.RecordNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import com.whereslist.api.addressLine.AddressLine;
-import com.whereslist.api.addressLine.AddressLineService;
-import com.whereslist.api.shared.exception.RecordNotFoundException;
+import java.util.Optional;
 
 @Validated
 @Service

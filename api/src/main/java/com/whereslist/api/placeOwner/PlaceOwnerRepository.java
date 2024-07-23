@@ -1,11 +1,12 @@
 package com.whereslist.api.placeOwner;
 
+import com.whereslist.api.account.Account;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
 import java.util.Optional;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-
-import com.whereslist.api.account.Account;
-
+@Repository
 public interface PlaceOwnerRepository extends JpaRepository<PlaceOwner, Long> {
 	 Optional<PlaceOwner> findByAccount(Account account);
 }

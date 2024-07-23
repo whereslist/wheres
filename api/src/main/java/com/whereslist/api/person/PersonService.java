@@ -1,17 +1,15 @@
 package com.whereslist.api.person;
 
-import java.util.Map;
-
-import org.springframework.stereotype.Service;
-import org.springframework.validation.annotation.Validated;
-
 import com.whereslist.api.account.Account;
 import com.whereslist.api.account.AccountService;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
-
 import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
+
+import java.util.Map;
 
 @Validated
 @Service

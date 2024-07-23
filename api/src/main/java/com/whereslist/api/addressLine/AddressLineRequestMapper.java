@@ -1,9 +1,8 @@
 package com.whereslist.api.addressLine;
 
-import org.springframework.stereotype.Component;
-
 import com.whereslist.api.district.District;
 import com.whereslist.api.postalCode.PostalCode;
+import org.springframework.stereotype.Component;
 
 @Component
 public record AddressLineRequestMapper() {

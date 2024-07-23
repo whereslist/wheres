@@ -1,17 +1,16 @@
 package com.whereslist.api.categoryDivision;
 
-import java.util.List;
-import java.util.Optional;
-
+import com.whereslist.api.categorySection.Section;
+import com.whereslist.api.categorySection.SectionRepository;
+import com.whereslist.api.shared.exception.RecordNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import com.whereslist.api.categorySection.Section;
-import com.whereslist.api.categorySection.SectionRepository;
-import com.whereslist.api.shared.exception.RecordNotFoundException;
+import java.util.List;
+import java.util.Optional;
 
 @Validated
 @Service

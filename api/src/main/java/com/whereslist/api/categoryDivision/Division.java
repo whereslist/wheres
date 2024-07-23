@@ -3,86 +3,54 @@ package com.whereslist.api.categoryDivision;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.categorySection.Section;
 import com.whereslist.api.text.Text;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import lombok.*;
 
 /**
- * The division of an category.
- * 
- * @since 1.0
- * @author Pedro Lucas
+ * The division of a category.
  *
+ * @author Pedro Lucas
+ * @since 1.0
  */
 @Entity
 @Table(name = "divisions")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = {"id", "name"})
 public final class Division {
 
-	/** The unique identifier of the division. */
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    /**
+     * The unique identifier of the division.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	/** The name of the division. */
-	private String name;
+    /**
+     * The name of the division.
+     */
+    @Getter(AccessLevel.NONE)
+    private String name;
 
-	/** The text of the division. */
-	@JsonIgnore
-	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
-	private Text text;
+    /**
+     * The text of the division.
+     */
+    @JsonIgnore
+    @OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+    private Text text;
 
-	/** The section of the division. */
-	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
-	@JoinColumn(name = "section_id")
-	private Section section;
+    /**
+     * The section of the division.
+     */
+    @OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
+    @JoinColumn(name = "section_id")
+    private Section section;
 
-	public Division() {
-	}
-
-	public Division(Long id, String name, Text text, Section section) {
-		this.id = id;
-		this.name = name;
-		this.text = text;
-		this.section = section;
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public String getName() {
-		return this.text.getTextTranslated(name);
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public Text getText() {
-		return text;
-	}
-
-	public void setText(Text text) {
-		this.text = text;
-	}
-
-	public Section getSection() {
-		return section;
-	}
-
-	public void setSection(Section section) {
-		this.section = section;
-	}
+    public String getName() {
+        return this.text.getTextTranslated(name);
+    }
 
 }

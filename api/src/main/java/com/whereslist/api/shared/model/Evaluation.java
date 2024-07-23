@@ -1,13 +1,5 @@
 package com.whereslist.api.shared.model;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.review.Review;
 import com.whereslist.api.shared.enumerator.PriceRange;
@@ -15,13 +7,16 @@ import com.whereslist.api.shared.exception.ArgumentNullException;
 import com.whereslist.api.shared.exception.CollectionEmptyException;
 import com.whereslist.api.shared.exception.CollectionNullException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Embeddable;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
 
 /**
  * Represents the evaluation information for a resource. The evaluation contains

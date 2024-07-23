@@ -1,13 +1,13 @@
 package com.whereslist.api.account;
 
-import java.util.Collection;
-import java.util.List;
-
+import com.whereslist.api.shared.enumerator.Role;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import com.whereslist.api.shared.enumerator.Role;
+import java.io.Serial;
+import java.util.Collection;
+import java.util.List;
 
 /**
  * UserDetail implements the UserDetails interface for Spring Security
@@ -19,6 +19,7 @@ import com.whereslist.api.shared.enumerator.Role;
 public class UserDetail implements UserDetails {
 
 	/** The serial version UID. */
+	@Serial
 	private static final long serialVersionUID = -6676620567638122748L;
 
 	private final Account account;

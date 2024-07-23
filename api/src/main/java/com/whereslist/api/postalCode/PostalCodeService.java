@@ -1,13 +1,11 @@
 package com.whereslist.api.postalCode;
 
-import org.springframework.stereotype.Service;
-import org.springframework.validation.annotation.Validated;
-
 import com.whereslist.api.country.Country;
 import com.whereslist.api.country.CountryService;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
-
 import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
 
 @Service
 @Validated
@@ -29,9 +27,8 @@ public class PostalCodeService {
 
 		Country country = countryService.findById(countryId).orElseThrow(() -> new RecordNotFoundException(countryId));
 
-		return postalCodeRepository.findByCodeAndCountryId(postalCodeRequestDTO.code(),countryId).map(existingPostalCode -> existingPostalCode)
-				.orElseGet(() -> postalCodeRepository
-						.save(postalCodeRequestMapper.toPostalCode(postalCodeRequestDTO, country)));
+		return postalCodeRepository.findByCodeAndCountryId(postalCodeRequestDTO.code(), countryId).orElseGet(() -> postalCodeRepository
+                .save(postalCodeRequestMapper.toPostalCode(postalCodeRequestDTO, country)));
 	}
 
 }

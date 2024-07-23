@@ -1,86 +1,64 @@
 package com.whereslist.api.city;
 
-import org.hibernate.validator.constraints.Length;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.state.State;
 import com.whereslist.api.text.Text;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.*;
+import org.hibernate.validator.constraints.Length;
 
 /**
  * The city where a resource is located.
- * 
- * @since 1.0
+ *
  * @author Pedro Lucas
+ * @since 1.0
  */
 @Entity
 @Table(name = "cities")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = {"id", "name"})
 public final class City {
 
-	/** The unique identifier of the state. */
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    /**
+     * The unique identifier of the state.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	/** The name of the city. */
-	@Column(length = 60, nullable = false)
-	@Length(min = 1, max = 60)
-	@NotBlank(message = "The city cannot be empty")
-	private String name;
+    /**
+     * The name of the city.
+     */
+    @Column(length = 60, nullable = false)
+    @Length(min = 1, max = 60)
+    @NotBlank(message = "The city cannot be empty")
+    @Getter(AccessLevel.NONE)
+    private String name;
 
-	/** */
-	@JsonIgnore
-	@OneToOne(cascade = CascadeType.PERSIST)
-	private Text text;
+    /**
+     *
+     */
+    @JsonIgnore
+    @OneToOne(cascade = CascadeType.PERSIST)
+    private Text text;
 
-	/** The state of the city. */
-	@ManyToOne(cascade = CascadeType.PERSIST, optional = false)
-	@NotNull(message = "The state cannot be null")
-	@Valid
-	private State state;
+    /**
+     * The state of the city.
+     */
+    @ManyToOne(cascade = CascadeType.PERSIST, optional = false)
+    @NotNull(message = "The state cannot be null")
+    @Valid
+    private State state;
 
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public String getName() {
-		return this.text.getTextTranslated(name);
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public Text getText() {
-		return text;
-	}
-
-	public void setText(Text text) {
-		this.text = text;
-	}
-
-	public State getState() {
-		return state;
-	}
-
-	public void setState(State state) {
-		this.state = state;
-	}
+    public String getName() {
+        return this.text.getTextTranslated(name);
+    }
 
 }

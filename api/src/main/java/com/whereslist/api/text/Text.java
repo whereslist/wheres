@@ -1,34 +1,34 @@
 package com.whereslist.api.text;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.whereslist.api.translation.Translation;
+import jakarta.persistence.*;
+import lombok.*;
+import org.springframework.context.i18n.LocaleContextHolder;
+
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.context.i18n.LocaleContextHolder;
-
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.whereslist.api.translation.Translation;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
-
 /**
- *
+ * Represents the text to be translated.
  * 
  * @since 1.0
  * @author Pedro Lucas
  */
 @Entity
 @Table(name = "texts")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = "id")
 public final class Text implements Serializable {
 
+	@Serial
 	private static final long serialVersionUID = 701250980332247154L;
 
 	/** The unique identifier of the text. */
@@ -41,24 +41,8 @@ public final class Text implements Serializable {
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "text", fetch = FetchType.LAZY, orphanRemoval = true)
 	private List<Translation> translations = new ArrayList<>();
 
-	public Text() {
-	}
-
-	public Text(Long id, List<Translation> translations) {
-		this.id = id;
-		this.translations = translations;
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
 	public String getTextTranslated(String name) {
-		return Optional.ofNullable(getTranslation()).map(translation -> translation).orElse(name);
+		return Optional.ofNullable(getTranslation()).orElse(name);
 	}
 
 	public String getTranslation() {
@@ -77,11 +61,4 @@ public final class Text implements Serializable {
 		return null;
 	}
 
-	public List<Translation> getTranslations() {
-		return translations;
-	}
-
-	public void setTranslations(List<Translation> translations) {
-		this.translations = translations;
-	}
 }

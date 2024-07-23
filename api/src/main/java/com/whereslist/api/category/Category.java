@@ -1,108 +1,70 @@
 package com.whereslist.api.category;
 
-import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.categoryDivision.Division;
 import com.whereslist.api.place.Place;
 import com.whereslist.api.text.Text;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.Valid;
+import lombok.*;
+
+import java.util.List;
 
 /**
  * The category of the resource, with section, division, group and a specific
  * class.
- * 
- * @since 1.0
+ *
  * @author Pedro Lucas
+ * @since 1.0
  */
 @Entity
 @Table(name = "categories")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = {"id", "name"})
 public final class Category {
 
-	/** The unique identifier of the category. */
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    /**
+     * The unique identifier of the category.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	/** The name of the category. */
-	private String name;
+    /**
+     * The name of the category.
+     */
+    @Getter(AccessLevel.NONE)
+    private String name;
 
-	/** The text of the category. */
-	@JsonIgnore
-	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
-	@Valid
-	private Text text;
+    /**
+     * The text of the category.
+     */
+    @JsonIgnore
+    @OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+    @Valid
+    private Text text;
 
-	/** The establishments of the category. */
-	@JsonIgnore
-	@OneToMany(cascade = CascadeType.ALL, mappedBy = "category", fetch = FetchType.LAZY, orphanRemoval = true)
-	private List<Place> places;
+    /**
+     * The establishments of the category.
+     */
+    @JsonIgnore
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "category", fetch = FetchType.LAZY, orphanRemoval = true)
+    private List<Place> places;
 
-	/** The division of the category. */
-	@JoinColumn(name = "division_id")
-	@OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
-	@Valid
-	private Division division;
+    /**
+     * The division of the category.
+     */
+    @JoinColumn(name = "division_id")
+    @OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
+    @Valid
+    private Division division;
 
-	public Category() {
-	}
-
-	public Category(String name, Text text, List<Place> places, Division division) {
-		this.name = name;
-		this.text = text;
-		this.places = places;
-		this.division = division;
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public String getName() {
-		return this.text.getTextTranslated(name);
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public Text getText() {
-		return text;
-	}
-
-	public void setText(Text text) {
-		this.text = text;
-	}
-
-	public List<Place> getPlaces() {
-		return places;
-	}
-
-	public void setPlaces(List<Place> places) {
-		this.places = places;
-	}
-
-	public Division getDivision() {
-		return division;
-	}
-
-	public void setDivision(Division division) {
-		this.division = division;
-	}
+    public String getName() {
+        return this.text.getTextTranslated(name);
+    }
 
 }
