@@ -16,87 +16,87 @@ import jakarta.transaction.Transactional;
 
 @Service
 public class AccountSecurityDetailService {
-	private final AccountSecurityDetailRepository accountSecurityDetailRepository;
-	private final NationalityService nationalityService;
-	private final AccountService accountService;
-	private final PasswordEncoder passwordEncoder;
+    private final AccountSecurityDetailRepository accountSecurityDetailRepository;
+    private final NationalityService nationalityService;
+    private final AccountService accountService;
+    private final PasswordEncoder passwordEncoder;
 
-	public AccountSecurityDetailService(AccountSecurityDetailRepository accountSecurityDetailRepository,
-			NationalityService nationalityService, PasswordEncoder passwordEncoder, AccountService accountService) {
-		this.accountSecurityDetailRepository = accountSecurityDetailRepository;
-		this.nationalityService = nationalityService;
-		this.passwordEncoder = passwordEncoder;
-		this.accountService = accountService;
-	}
+    public AccountSecurityDetailService(AccountSecurityDetailRepository accountSecurityDetailRepository,
+                                        NationalityService nationalityService, PasswordEncoder passwordEncoder, AccountService accountService) {
+        this.accountSecurityDetailRepository = accountSecurityDetailRepository;
+        this.nationalityService = nationalityService;
+        this.passwordEncoder = passwordEncoder;
+        this.accountService = accountService;
+    }
 
-	public boolean questionsValidation(AccountSecurityDetailRequestDTO request,
-			AccountSecurityDetailResponseDTO response) {
+    public boolean questionsValidation(AccountSecurityDetailRequestDTO request,
+                                       AccountSecurityDetailResponseDTO response) {
 
-		if (!request.countryIDNumber().equals(response.countryIDNumber())) {
-			return false;
-		}
+        if (!request.countryIDNumber().equals(response.countryIDNumber())) {
+            return false;
+        }
 
-		if (!request.dateOfBirth().isEqual(response.dateOfBirth())) {
-			return false;
-		}
+        if (!request.dateOfBirth().isEqual(response.dateOfBirth())) {
+            return false;
+        }
 
         return passwordEncoder.matches(request.pinCode(), response.pinCode());
     }
 
-	@Transactional
-	public AccountSecurityDetail updateCountryIDNumber(String countryIDNumber) {
+    @Transactional
+    public AccountSecurityDetail updateCountryIDNumber(String countryIDNumber) {
 
-		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 
-		AccountSecurityDetail accountSecurityDetail = account.getSecurityDetail();
-		accountSecurityDetail.setCountryIDNumber(countryIDNumber);
+        AccountSecurityDetail accountSecurityDetail = account.getAccountSecurityDetail();
+        accountSecurityDetail.setCountryIDNumber(countryIDNumber);
 
-		return accountSecurityDetailRepository.save(accountSecurityDetail);
-	}
+        return accountSecurityDetailRepository.save(accountSecurityDetail);
+    }
 
-	@Transactional
-	public AccountSecurityDetail updateDateOfBirth(LocalDate dateOfBirth) {
+    @Transactional
+    public AccountSecurityDetail updateDateOfBirth(LocalDate dateOfBirth) {
 
-		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 
-		AccountSecurityDetail accountSecurityDetail = account.getSecurityDetail();
-		accountSecurityDetail.setDateOfBirth(dateOfBirth);
+        AccountSecurityDetail accountSecurityDetail = account.getAccountSecurityDetail();
+        accountSecurityDetail.setDateOfBirth(dateOfBirth);
 
-		return accountSecurityDetailRepository.save(accountSecurityDetail);
-	}
-	
-	@Transactional
-	public AccountSecurityDetail updateGender(String gender) {
+        return accountSecurityDetailRepository.save(accountSecurityDetail);
+    }
 
-		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+    @Transactional
+    public AccountSecurityDetail updateGender(String gender) {
 
-		AccountSecurityDetail accountSecurityDetail = account.getSecurityDetail();
-		accountSecurityDetail.setGender(Gender.convertValue(gender));
+        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 
-		return accountSecurityDetailRepository.save(accountSecurityDetail);
-	}
+        AccountSecurityDetail accountSecurityDetail = account.getAccountSecurityDetail();
+        accountSecurityDetail.setGender(Gender.convertValue(gender));
 
-	@Transactional
-	public AccountSecurityDetail updateNationality(Long nationalityId) {
+        return accountSecurityDetailRepository.save(accountSecurityDetail);
+    }
 
-		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-		Nationality nationality = nationalityService.findById(nationalityId);
+    @Transactional
+    public AccountSecurityDetail updateNationality(Long nationalityId) {
 
-		AccountSecurityDetail accountSecurityDetail = account.getSecurityDetail();
-		accountSecurityDetail.setNationality(nationality);
+        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+        Nationality nationality = nationalityService.findById(nationalityId);
 
-		return accountSecurityDetailRepository.save(accountSecurityDetail);
-	}
+        AccountSecurityDetail accountSecurityDetail = account.getAccountSecurityDetail();
+        accountSecurityDetail.setNationality(nationality);
 
-	@Transactional
-	public AccountSecurityDetail updatePinCode(String pinCode) {
+        return accountSecurityDetailRepository.save(accountSecurityDetail);
+    }
 
-		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+    @Transactional
+    public AccountSecurityDetail updatePinCode(String pinCode) {
 
-		AccountSecurityDetail accountSecurityDetail = account.getSecurityDetail();
-		accountSecurityDetail.setPinCode(passwordEncoder.encode(pinCode));
+        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 
-		return accountSecurityDetailRepository.save(accountSecurityDetail);
-	}
+        AccountSecurityDetail accountSecurityDetail = account.getAccountSecurityDetail();
+        accountSecurityDetail.setPinCode(passwordEncoder.encode(pinCode));
+
+        return accountSecurityDetailRepository.save(accountSecurityDetail);
+    }
 
 }
