@@ -16,6 +16,7 @@ import com.whereslist.api.openingHour.OpeningHourService;
 import com.whereslist.api.placeOwner.PlaceOwner;
 import com.whereslist.api.placeOwner.PlaceOwnerService;
 import com.whereslist.api.shared.enumerator.AliasType;
+import com.whereslist.api.shared.enumerator.Role;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
@@ -63,8 +64,11 @@ public class PlaceService {
         return placeRepository.findAll(pageable);
     }
 
-    public List<Place> list() {
-        return placeRepository.findAll();
+    public List<Place> getPlacesByPlaceOwner() {
+        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Account"));
+        PlaceOwner placeOwner = placeOwnerService.findPlaceOwnerByAccount(account)
+                .orElseThrow(() -> new RecordNotFoundException("PlaceOwner"));
+        return placeRepository.findByPlaceOwnerId(placeOwner.getId());
     }
 
     public PlaceResponseDTO findByAliasName(String aliasName) {
@@ -78,7 +82,7 @@ public class PlaceService {
 
     @Transactional
     public Place create(PlaceRequestDTO placeRequestDTO) {
-        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Lascou!"));
+        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Account"));
 
         Alias alias = aliasService
                 .create(new AliasRequestDTO(placeRequestDTO.placeAlias(), AliasType.PLACE.getValue()));
@@ -104,6 +108,7 @@ public class PlaceService {
             place.setPlaceOwner(placeOwner.get());
         } else {
             PlaceOwner newPlaceOwner = new PlaceOwner();
+            account.setRole(Role.ROLE_ADMIN);
             newPlaceOwner.setAccount(account);
             place.setPlaceOwner(newPlaceOwner);
         }

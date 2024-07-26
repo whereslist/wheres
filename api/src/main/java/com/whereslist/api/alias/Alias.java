@@ -1,5 +1,6 @@
 package com.whereslist.api.alias;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.shared.enumerator.AliasType;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -58,6 +59,7 @@ public final class Alias implements Serializable {
      */
     @Column(name = "alias_type", nullable = false)
     @Enumerated(EnumType.ORDINAL)
+    @JsonIgnore
     private AliasType aliasType;
 
 }

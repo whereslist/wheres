@@ -1,5 +1,7 @@
 package com.whereslist.api.place;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.whereslist.api.address.Address;
 import com.whereslist.api.alias.Alias;
 import com.whereslist.api.category.Category;
@@ -15,6 +17,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
+import org.hibernate.validator.constraints.URL;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -43,12 +46,13 @@ public final class Place {
     private Long id;
 
     @ManyToOne(cascade = CascadeType.PERSIST, optional = false)
+    @JsonIgnore
     private PlaceOwner placeOwner;
 
     /**
      * The alias of the place.
      */
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     private Alias alias;
 
     /**
@@ -62,9 +66,9 @@ public final class Place {
     /**
      * (Optional) The photo of the place.
      */
-    @Lob
-    @Column(name = "photo")
-    private byte[] photo;
+    @Column(name = "photo_url")
+    @URL(message = "The photo URL must be a valid URL")
+    private String photoUrl;
 
     /**
      * The address of the place.
@@ -103,10 +107,11 @@ public final class Place {
      */
     @Embedded
     @Valid
+    @JsonUnwrapped
     private PlaceFilter filter = new PlaceFilter();
 
     /**
-     * (Optional) The services offered by an place.
+     * (Optional) The services offered by a place.
      */
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     private Set<Service> services;

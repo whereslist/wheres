@@ -51,7 +51,7 @@ public final class Person implements Serializable {
     /**
      * The alias of the person.
      */
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     private Alias alias;
 
     /**
