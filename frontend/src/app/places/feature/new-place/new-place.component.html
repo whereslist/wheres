@@ -32,8 +32,7 @@
                     <td colspan="3">
                         <!--Name-->
                         <div class="half-width">
-                            <mat-label>Nome do lugar</mat-label>
-                            <mat-form-field class="full-width">
+                            <mat-form-field appearance="outline" class="full-width">
                                 <mat-label>Digite o nome do lugar</mat-label>
                                 <input matInput formControlName="name">
                             </mat-form-field>
@@ -44,8 +43,7 @@
                     <td colspan="3">
                         <div class="autocomplete">
                             <!--Category-->
-                            <mat-label>Categoria do lugar</mat-label>
-                            <mat-form-field class="full-width">
+                            <mat-form-field appearance="outline" class="full-width">
                                 <input type="text" matInput formControlName="category" [matAutocomplete]="auto"
                                     placeholder="Digite e selecione uma categoria*">
                                 <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete"
@@ -85,12 +83,12 @@
                     <td>
 
                         <div class="phone-inputs">
-                            <mat-form-field class="phone-code">
+                            <mat-form-field appearance="outline" class="phone-code">
                                 <mat-label>Código do País</mat-label>
                                 <span matTextPrefix>+</span>
                                 <input matInput minlength="1" maxlength="4" formControlName="countryCode">
                             </mat-form-field>
-                            <mat-form-field class="phone-number">
+                            <mat-form-field appearance="outline" class="phone-number">
                                 <mat-label>Telefone</mat-label>
                                 <input type="tel" matInput minlength="1" maxlength="15"
                                     placeholder="Exemplo: 555-555-5555" formControlName="phoneNumber">
@@ -151,7 +149,7 @@
                     <td>
                         <div class="half-width">
                             <!--Alias-->
-                            <mat-form-field class="full-width">
+                            <mat-form-field appearance="outline" class="full-width">
                                 <span matTextPrefix>&</span>
                                 <input matInput formControlName="placeAlias">
                             </mat-form-field>

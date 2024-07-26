@@ -1,5 +1,5 @@
 .about-container {
-    background: linear-gradient(180deg, #4a90e2, #f99c57);
+    background: linear-gradient(120deg, #4a90e2 70%, #f99c57);
     height: 100vh;
     display: flex;
     align-items: center;
@@ -8,7 +8,9 @@
 .logo-container {
     position: relative;
     flex: 2;
+    text-align: center;
 }
+
 
 .content {
     flex: 1;
@@ -31,13 +33,14 @@
     margin: 10px;
     width: 120px;
     text-align: center;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .feature-card:hover {
     transform: translateY(-10px);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    --cursor: pointer;
+    cursor: pointer;
 }
 
 .feature-card .emoji {

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormGroup, NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -28,12 +28,21 @@ import { AccountService } from 'src/app/accounts/data-access/account.service';
 })
 export class ChangePasswordComponent {
   form!: FormGroup;
+  hidePassword = true;
+  hideConfirmPassword = true;
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService) {
     this.form = this.formBuilder.group({
-      password: ['', Validators.required]
-    });
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      confirmPassword: ['', Validators.required]
+    }, { validators: this.passwordsMatchValidator });
   }
+
+  passwordsMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+    const password = control.get('password')?.value;
+    const confirmPassword = control.get('confirmPassword')?.value;
+    return password === confirmPassword ? null : { passwordsMismatch: true };
+  };
 
   onClick(): void {
     this.accountService.changePassword(this.form.value as Password).subscribe(

@@ -1,6 +1,6 @@
 .cards-container {
     display: flex;
-    justify-content: start;
+    justify-content: flex-start;
     gap: 10px;
     flex-wrap: wrap;
     margin-top: 60px;

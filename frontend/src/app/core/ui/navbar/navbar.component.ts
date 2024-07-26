@@ -62,7 +62,7 @@ export class NavbarComponent implements OnInit {
   logout(): void {
     this.authService.logout().subscribe(() => {
       localStorage.clear();
-      window.location.href = '/about';
+      window.location.href = '/login';
     });
   }
 

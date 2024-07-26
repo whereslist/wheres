@@ -4,16 +4,16 @@ import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'creations',
+  selector: 'creation-detail',
   standalone: true,
   imports: [
     MatButtonModule,
     MatCardModule,
     RouterLink
   ],
-  templateUrl: './creations.component.html',
-  styleUrl: './creations.component.css'
+  templateUrl: './creation-detail.component.html',
+  styleUrl: './creation-detail.component.css'
 })
-export class CreationsComponent {
+export class CreationDetailComponent {
 
 }

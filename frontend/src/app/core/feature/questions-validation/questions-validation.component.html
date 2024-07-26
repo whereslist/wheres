@@ -17,8 +17,8 @@
                 <form [formGroup]="form">
                     <!--countryIDNumber-->
                     <div class="input-group">
-                        <mat-label class="label">Digite o número de identificação:</mat-label>
-                        <mat-form-field appearance="outline" class="input">
+                        <mat-label class="label">Digite o número de identificação</mat-label>
+                        <mat-form-field class="input">
                             <mat-label>Se Brasil, CPF</mat-label>
                             <input matInput [type]="'text'" formControlName="countryIDNumber">
                         </mat-form-field>
@@ -26,8 +26,8 @@
 
                     <!--date of birth-->
                     <div class="input-group">
-                        <mat-label>Data de nascimento:</mat-label>
-                        <mat-form-field appearance="outline" class="input">
+                        <mat-label>Data de nascimento</mat-label>
+                        <mat-form-field class="input">
                             <mat-label>Digite a data</mat-label>
                             <input matInput [type]="'date'" formControlName="dateOfBirth">
                         </mat-form-field>
@@ -35,8 +35,8 @@
 
                     <!--PIN code-->
                     <div class="input-group">
-                        <mat-label>Código de 4 dígitos:</mat-label>
-                        <mat-form-field appearance="outline" hintLabel="4 dígitos">
+                        <mat-label>Código de 4 dígitos</mat-label>
+                        <mat-form-field hintLabel="4 dígitos">
                             <mat-label>Digite seu código</mat-label>
                             <input matInput #input formControlName="pinCode" minlength="4" maxlength="4">
                             <mat-hint align="end">{{input.value.length}}/4</mat-hint>

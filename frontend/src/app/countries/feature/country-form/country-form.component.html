@@ -1,8 +1,7 @@
 <form [formGroup]="countryForm">
     <!--Country-->
-    <mat-form-field class="full-width">
-        <input type="text" matInput formControlName="country" [matAutocomplete]="auto"
-            placeholder="País*">
+    <mat-form-field appearance="outline" class="full-width">
+        <input type="text" matInput formControlName="country" [matAutocomplete]="auto" placeholder="País*">
         <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" [displayWith]="displayCountry"
             (optionSelected)="onCountrySubmit($event)">
             @for (country of filteredCountries | async; track country) {

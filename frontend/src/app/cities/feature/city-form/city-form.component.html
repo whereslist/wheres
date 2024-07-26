@@ -1,8 +1,7 @@
 <form [formGroup]="cityForm">
     <!--Country-->
-    <mat-form-field class="full-width">
-        <input type="text" matInput formControlName="city" [matAutocomplete]="auto"
-            placeholder="Cidade*">
+    <mat-form-field appearance="outline" class="full-width">
+        <input type="text" matInput formControlName="city" [matAutocomplete]="auto" placeholder="Cidade*">
         <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" [displayWith]="displayCity"
             (optionSelected)="onCitySubmit($event)">
             @for (city of filteredCities| async; track city) {

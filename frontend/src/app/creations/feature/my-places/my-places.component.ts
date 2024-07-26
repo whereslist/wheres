@@ -1,0 +1,44 @@
+import { Component, OnInit, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTableModule } from '@angular/material/table';
+import { Router, RouterLink } from '@angular/router';
+import { PlaceResponse } from 'src/app/places/data-access/place-response';
+import { PlaceService } from 'src/app/places/data-access/place.service';
+
+@Component({
+  selector: 'my-places',
+  standalone: true,
+  imports: [
+    MatTableModule,
+    MatButtonModule,
+    MatIconModule,
+    RouterLink
+  ],
+  templateUrl: './my-places.component.html',
+  styleUrl: './my-places.component.css'
+})
+export class MyPlacesComponent implements OnInit {
+  displayedColumns: string[] = ['name'];
+  dataSource: PlaceResponse[] = [];
+
+  private placeService = inject(PlaceService);
+
+  constructor(private router: Router) { }
+
+  ngOnInit(): void {
+    this.placeService.getPlacesByPlaceOwner().subscribe({
+      next: (places: PlaceResponse[]) => {
+        this.dataSource = places;
+      },
+      error: (err) => {
+        console.error('Error fetching places:', err);
+      }
+    });
+  }
+
+  goBack(): void {
+    this.router.navigate(['my-creations']);
+  }
+
+}
