@@ -6,15 +6,19 @@
 	width: 10%;
 	left: 0%;
 	padding-top: 1%;
+
+}
+
+button{
+	margin-bottom: 10px;
+	border-radius: 100px;
+}
+.text{
+	font-size: 1.1em;
 }
 
 .links-content{
 	text-align: start;
-	margin-left: 30%;
 }
 
-button{
-	padding-left: 30px;
-	padding-right: 30px;
-	border-radius: 144px;
-}
+

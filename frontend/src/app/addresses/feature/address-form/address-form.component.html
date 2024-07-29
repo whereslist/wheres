@@ -39,14 +39,14 @@
         </div>
         <tr>
             <td>
-                <!--City list form-->
-                <city-form [stateId]="stateId" (cityIdSubmit)="onCityChange($event)"></city-form>
+                <!--State list form-->
+                <state-form [countryId]="countryId" (stateIdSubmit)="onStateChange($event)"></state-form>
             </td>
         </tr>
         <tr>
             <td>
-                <!--State list form-->
-                <state-form [countryId]="countryId" (stateIdSubmit)="onStateChange($event)"></state-form>
+                <!--City list form-->
+                <city-form [stateId]="stateId" (cityIdSubmit)="onCityChange($event)"></city-form>
             </td>
         </tr>
         <tr>

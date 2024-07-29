@@ -21,6 +21,7 @@ import { PlaceService } from 'src/app/places/data-access/place.service';
 export class MyPlacesComponent implements OnInit {
   displayedColumns: string[] = ['name'];
   dataSource: PlaceResponse[] = [];
+  isLoading = true;
 
   private placeService = inject(PlaceService);
 
@@ -30,9 +31,11 @@ export class MyPlacesComponent implements OnInit {
     this.placeService.getPlacesByPlaceOwner().subscribe({
       next: (places: PlaceResponse[]) => {
         this.dataSource = places;
+        this.isLoading = false;
       },
       error: (err) => {
         console.error('Error fetching places:', err);
+        this.isLoading = false;
       }
     });
   }

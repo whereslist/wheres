@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PersonService } from '../../data-access/person.service';
 import { PersonResponse } from '../../data-access/person-response';
@@ -10,13 +10,15 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatIconModule } from '@angular/material/icon';
-import { MatButton } from '@angular/material/button';
-import { Location } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import { CommonModule, Location } from '@angular/common';
+import { MatAccordion, MatExpansionModule } from '@angular/material/expansion';
+
 
 @Component({
   selector: 'person-profile',
   standalone: true,
-  imports: [MatGridListModule, MatCardModule, MatTabsModule, MatDividerModule, MatIconModule, MatButton],
+  imports: [CommonModule, MatGridListModule, MatCardModule, MatTabsModule, MatAccordion, MatExpansionModule, MatDividerModule, MatIconModule, MatButtonModule],
   templateUrl: './person-profile.component.html',
   styleUrl: './person-profile.component.css'
 })
@@ -24,6 +26,18 @@ export class PersonProfileComponent implements OnInit {
   aliasName: string | null = null;
   person!: PersonResponse;
   formPerson!: FormGroup;
+  readonly panelOpenState = signal(false);
+  expandedPanel: string | null = null;
+  activeButton: string | null = null;
+
+  togglePanel(panel: string): void {
+    if (this.activeButton === panel) {
+      this.activeButton = null;
+    } else {
+      this.activeButton = panel;
+    }
+    this.expandedPanel = this.expandedPanel === panel ? null : panel;
+  }
 
   constructor(
     private route: ActivatedRoute,

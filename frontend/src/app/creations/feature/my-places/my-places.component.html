@@ -7,11 +7,8 @@
   </h2>
   <p>Gerencie seus lugares.</p>
   <div class="form-container">
-    @if(dataSource.length === 0){
-    Você ainda não tem nenhum lugar.
-    }@else {
+    @if(dataSource.length > 0){
     <mat-table [dataSource]="dataSource">
-
       <ng-container matColumnDef="name">
         <mat-header-cell mat-header-cell *matHeaderCellDef>
           <h4>Nome</h4>
@@ -24,6 +21,8 @@
       <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
       <mat-row matRipple *matRowDef="let row; columns: displayedColumns;"></mat-row>
     </mat-table>
+    }@else if(!isLoading) {
+    Você não tem nenhum lugar cadastrado.
     }
   </div>
 </div>

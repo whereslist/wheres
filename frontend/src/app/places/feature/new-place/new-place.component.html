@@ -18,7 +18,7 @@
             <button (click)="goSecondPage()" mat-icon-button aria-label="Voltar">
                 <mat-icon>arrow_back</mat-icon>
             </button>
-            Apelido, endereço e horário de funcionamento
+            Endereço e horário de funcionamento
             }
         </h2>
     </div>
@@ -30,6 +30,9 @@
                 @if(showFirstPage) {
                 <tr>
                     <td colspan="3">
+                        <mat-label>
+                            <h4>Nome e categoria</h4>
+                        </mat-label>
                         <!--Name-->
                         <div class="half-width">
                             <mat-form-field appearance="outline" class="full-width">
@@ -52,6 +55,28 @@
                                     <mat-option [value]="category">{{category.name}}</mat-option>
                                     }
                                 </mat-autocomplete>
+                            </mat-form-field>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <mat-label>
+                            <h4>Apelido</h4>
+                        </mat-label>
+                        <div class="hint">
+                            Como as pessoas vão encontrar o seu lugar.
+                            O &apelido é único. Você sempre pode mudar depois.
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="half-width">
+                            <!--Alias-->
+                            <mat-form-field appearance="outline" class="full-width">
+                                <span matTextPrefix>&</span>
+                                <input matInput formControlName="placeAlias">
                             </mat-form-field>
                         </div>
                     </td>
@@ -101,61 +126,37 @@
                     <td>
                         <!--Place types-->
                         <mat-label>
-                            <h4>Selecione uma ou mais opções:</h4>
+                            <h4>Selecione ao menos uma opção</h4>
                         </mat-label>
                         <section>
                             <p>
                                 <!--is commercial-->
-                                <mat-checkbox formControlName="isCommercial">É um lugar comercial?</mat-checkbox>
+                                <mat-checkbox formControlName="isCommercial">É um lugar comercial</mat-checkbox>
                             </p>
                             <p>
                                 <!--is mobile-->
-                                <mat-checkbox formControlName="isMobile">É um lugar móvel? (Marcar apenas se o local se
-                                    mudar
-                                    de lugar com alguma frequência).</mat-checkbox>
+                                <mat-checkbox formControlName="isMobile">É um lugar móvel (muda
+                                    frequentemente)</mat-checkbox>
                             </p>
                             <p>
                                 <!--is nature-->
-                                <mat-checkbox formControlName="isNature">É uma natureza? (ex: reservas ambientais,
-                                    cachoeiras e lagoas).</mat-checkbox>
+                                <mat-checkbox formControlName="isNature">É uma natureza (integrado à
+                                    natureza)</mat-checkbox>
                             </p>
                             <p>
                                 <!--is residence-->
-                                <mat-checkbox formControlName="isResidence">É uma residência? (Marcar apenas se o local
-                                    servir como moradia fixa
-                                    para pessoas).</mat-checkbox>
+                                <mat-checkbox formControlName="isResidence">É uma residência (moradia
+                                    fixa)</mat-checkbox>
                             </p>
                             <p>
                                 <!--is public space-->
-                                <mat-checkbox formControlName="isPublicSpace">É um espaço público?</mat-checkbox>
+                                <mat-checkbox formControlName="isPublicSpace">É um espaço público</mat-checkbox>
                             </p>
                         </section>
                     </td>
                 </tr>
                 <!--Third page-->
                 } @else if (showThirdPage) {
-                <tr>
-                    <td>
-                        <mat-label>
-                            <h4>Apelido</h4>
-                        </mat-label>
-                        <div class="hint">
-                            Como as pessoas vão encontrar o seu lugar.
-                            O &apelido é único. Você sempre pode mudar depois.
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="half-width">
-                            <!--Alias-->
-                            <mat-form-field appearance="outline" class="full-width">
-                                <span matTextPrefix>&</span>
-                                <input matInput formControlName="placeAlias">
-                            </mat-form-field>
-                        </div>
-                    </td>
-                </tr>
                 <tr>
                     <td colspan="2">
                         <!--Opening hours-->

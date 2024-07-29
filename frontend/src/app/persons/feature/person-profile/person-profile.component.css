@@ -12,45 +12,43 @@
     padding-right: 10px;
 }
 
-.table-spacing td:first-child {
-    --background-color: greenyellow;
-    width: 34%;
-}
-
-.table-spacing td:nth-child(2) {
-    --background-color: blueviolet;
-    width: 33%;
-}
-
-.table-spacing td:nth-child(3) {
-    --background-color: yellow;
-    width: 33%;
-}
-
 .font-smaller {
     font-size: 14px;
 }
 
 mat-card {
-  border-radius: 0 !important;
+    border-radius: 0 !important;
 }
 
 .image-card {
     width: 100%;
-    max-width: 260px;
+    max-width: 200px;
     height: auto;
     margin-bottom: 10px;
     float: right;
 }
 
 .button {
-    margin-right: 10px;
     float: right;
     border: none;
     background-color: rgb(242, 242, 242);
-    margin-left: 2%;
 }
 
-.test {
-    float: inline-end;
+.flex-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    margin: 20px;
+}
+
+button {
+    background-color: rgb(242, 242, 242);
+    font-size: 16px;
+    max-width: 150px;
+    transition: background-color 0.3s ease;
+}
+
+button.active {
+    background-color: rgb(223, 223, 223);
+    color: #000000;
 }
