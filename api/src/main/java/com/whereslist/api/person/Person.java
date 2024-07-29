@@ -12,6 +12,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
+import org.hibernate.validator.constraints.URL;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -61,6 +62,13 @@ public final class Person implements Serializable {
     @Length(min = 1, max = 60)
     @NotBlank(message = "The name cannot be blank")
     private String name;
+
+    /**
+     * (Optional) The photo of the place.
+     */
+    @Column(name = "photo_url")
+    @URL(message = "The photo URL must be a valid URL")
+    private String photoUrl;
 
     /**
      * (Optional) The optional description of the person.
