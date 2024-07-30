@@ -12,8 +12,8 @@
 		<button mat-button [matMenuTriggerFor]="menu"><a>Minha conta</a></button>
 		<mat-menu #menu="matMenu">
 			<button mat-menu-item routerLink="/profile">Perfil</button>
-			@if(mustShowMyAccountLink()){
-			<button mat-menu-item routerLink="/my-account">Configurações</button>
+			@if(mustShowSettingsLink()){
+			<button mat-menu-item routerLink="/settings">Configurações</button>
 			}
 			@if(mustShowMyCreationsLink()){
 			<button mat-menu-item routerLink="/my-creations">Minhas criações</button>

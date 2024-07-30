@@ -1,15 +1,12 @@
 .settings-container {
-    width: 70%;
-    height: 100%;
-    background-color: white;
+    width: auto;
+    background: white;
 }
 
-.settings-sidenav {
-    padding: 60px;
+.sidenav {
+    padding: 40px;
 }
 
-.horizontal-container {
-    margin: auto;
-    width: 80%;
-  }
-  
+.no-shadow {
+    box-shadow: none !important;
+}

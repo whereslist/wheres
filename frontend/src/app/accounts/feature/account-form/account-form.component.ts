@@ -12,7 +12,7 @@ import { AccountBasicInformation } from '../../data-access/model/account-basic-i
 import { AccountSecurityDetailService } from '../../data-access/account-secury-detail.service';
 
 @Component({
-  selector: 'account-basic-information-form',
+  selector: 'account-form',
   standalone: true,
   imports: [
     RouterLink,

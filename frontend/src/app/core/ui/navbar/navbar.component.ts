@@ -53,8 +53,8 @@ export class NavbarComponent implements OnInit {
     return !this.getCurrentRoute().startsWith('/my-creations');
   }
 
-  mustShowMyAccountLink(): boolean {
-    return !this.getCurrentRoute().startsWith('/my-account');
+  mustShowSettingsLink(): boolean {
+    return !this.getCurrentRoute().startsWith('/settings');
   }
 
   mustShowProfileLink(): boolean {

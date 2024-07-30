@@ -19,34 +19,3 @@
 .button-left {
     display: block;
 }
-
-.image-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    margin-bottom: 40px;
-}
-
-.rounded-image {
-    min-width: 40px;
-    max-width: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    cursor: pointer;
-}
-
-.rounded-image:hover {
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-}
-
-.edit-icon {
-    position: absolute;
-    top: 33%;
-    left: 53%;
-    display: none;
-}
-
-.image-container:hover .edit-icon {
-    display: block;
-}

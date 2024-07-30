@@ -26,7 +26,7 @@ import { DatePipe } from '@angular/common';
     DatePipe
   ],
   templateUrl: './profile-form.component.html',
-  styleUrl: '../../ui/account-form.component.css'
+  styleUrl: './profile-form.component.css'
 })
 export class ProfileFormComponent implements OnInit {
   @ViewChild('fileInput', { static: false }) fileInput!: ElementRef;
