@@ -1,6 +1,6 @@
 <div class="navbar-container">
 	<div class="right-container">
-		@if(!isLoggedIn){
+		@if(!isLoggedIn && isLoading){
 		@if(mustShowRegisterLink()){
 		<a routerLink="/register">Cadastrar</a>
 		}
@@ -8,11 +8,12 @@
 		<a routerLink="/login">Entrar</a>
 		}
 		}
-		@else if(isLoggedIn) {
+		@else if(isLoggedIn && isLoading) {
 		<button mat-button [matMenuTriggerFor]="menu"><a>Minha conta</a></button>
 		<mat-menu #menu="matMenu">
+			<button mat-menu-item routerLink="/profile">Perfil</button>
 			@if(mustShowMyAccountLink()){
-			<button mat-menu-item routerLink="/my-account">Editar conta</button>
+			<button mat-menu-item routerLink="/my-account">Configurações</button>
 			}
 			@if(mustShowMyCreationsLink()){
 			<button mat-menu-item routerLink="/my-creations">Minhas criações</button>
@@ -22,9 +23,6 @@
 			}
 			<button mat-menu-item (click)="logout()">Sair</button>
 		</mat-menu>
-		@if(mustShowProfileLink()){
-		<a routerLink="/profile">Perfil</a>
-		}
 		}
 	</div>
 </div>

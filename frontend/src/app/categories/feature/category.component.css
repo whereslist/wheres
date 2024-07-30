@@ -18,11 +18,3 @@ mat-list-item:hover {
     transform: translateY(-2px);
     cursor: pointer;
 }
-
-.form-container {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 2%;
-    margin-right: 5%;
-    margin-left: 5%;
-}

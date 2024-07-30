@@ -24,10 +24,10 @@ import { AccountSecurityDetailService } from '../../data-access/account-secury-d
     MatRadioModule,
     MatIconModule
   ],
-  templateUrl: './account-basic-information-form.component.html',
+  templateUrl: './account-form.component.html',
   styleUrl: '../../ui/account-form.component.css'
 })
-export class AccountBasicInformationFormComponent implements OnInit {
+export class AccountFormComponent implements OnInit {
   account!: AccountResponse;
   isEditModeName = false;
   formName!: FormGroup;

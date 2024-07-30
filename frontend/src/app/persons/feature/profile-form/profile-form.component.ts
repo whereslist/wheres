@@ -12,7 +12,7 @@ import { PersonRequestBasicInformation } from '../../../persons/data-access/pers
 import { DatePipe } from '@angular/common';
 
 @Component({
-  selector: 'personal-information-form',
+  selector: 'profile-form',
   standalone: true,
   imports: [
     RouterLink,
@@ -25,10 +25,10 @@ import { DatePipe } from '@angular/common';
     MatInputModule,
     DatePipe
   ],
-  templateUrl: './personal-information-form.component.html',
+  templateUrl: './profile-form.component.html',
   styleUrl: '../../ui/account-form.component.css'
 })
-export class PersonalInformationFormComponent implements OnInit {
+export class ProfileFormComponent implements OnInit {
   @ViewChild('fileInput', { static: false }) fileInput!: ElementRef;
   person!: PersonResponse;
   isEditModeName = false;

@@ -11,5 +11,5 @@ import { MatSidenavModule } from '@angular/material/sidenav';
   styleUrl: './settings.component.css'
 })
 export class SettingsComponent {
-  showFiller = false;
+
 }

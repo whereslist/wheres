@@ -2,22 +2,20 @@ import { Component } from '@angular/core';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 
 import { MatIconModule } from '@angular/material/icon';
-import { AccountBasicInformationFormComponent } from '../../feature/my-account-form/account-basic-information-form.component';
-import { AccountSettingFormComponent } from '../../feature/setting-form/account-setting-form.component';
-import { PersonalInformationFormComponent } from '../../feature/personal-information-form/personal-information-form.component';
+import { AccountFormComponent } from '../../feature/account-form/account-form.component';
 import { SecurityInformationFormComponent } from '../../feature/security-information-form/security-information-form.component';
 import { SecurityDetailComponent } from '../security-detail/security-detail.component';
+import { MatSidenavModule } from '@angular/material/sidenav';
 
 @Component({
   selector: 'account-detail',
   standalone: true,
   imports: [
     MatTabsModule,
-    AccountBasicInformationFormComponent,
-    PersonalInformationFormComponent,
+    AccountFormComponent,
     SecurityInformationFormComponent,
-    AccountSettingFormComponent,
     SecurityDetailComponent,
+    MatSidenavModule,
     MatIconModule
   ],
   templateUrl: './account-detail.component.html',

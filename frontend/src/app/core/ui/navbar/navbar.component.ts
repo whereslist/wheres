@@ -17,6 +17,7 @@ import { MatMenuModule } from '@angular/material/menu';
 })
 export class NavbarComponent implements OnInit {
   isLoggedIn: boolean = false;
+  isLoading = false;
 
   constructor(private router: Router, private activatedRoute: ActivatedRoute, private authService: AuthService) {
   }
@@ -24,6 +25,7 @@ export class NavbarComponent implements OnInit {
   ngOnInit(): void {
     this.authService.isAuth().subscribe(isAuth => {
       this.isLoggedIn = isAuth;
+      this.isLoading = true;
     });
   }
 

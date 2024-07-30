@@ -14,7 +14,7 @@ import { QuestionsValidationComponent } from './core/feature/questions-validatio
 import { ChangePasswordComponent } from './core/feature/change-password/change-password.component';
 import { ProfileComponent } from './core/feature/profile/profile.component';
 import { AboutComponent } from './core/ui/about/about.component';
-import { SettingsComponent } from './core/ui/settings/settings.component';
+import { SettingsComponent } from './settings/settings.component';
 import { PersonProfileComponent } from './persons/feature/person-profile/person-profile.component';
 
 export const APP_ROUTES: Routes = [
