@@ -1,0 +1,27 @@
+.settings-container {
+    width: auto;
+    background: white;
+}
+
+.sidenav {
+    padding: 40px;
+    /*Se telas pequenas ajustar*/
+}
+
+.no-shadow {
+    box-shadow: none !important;
+}
+
+.vertical-toggle-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.mat-list-item {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.active-link {
+    background-color: rgba(0, 0, 0, 0.1);
+}

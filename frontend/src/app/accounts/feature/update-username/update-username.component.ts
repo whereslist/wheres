@@ -48,7 +48,7 @@ export class UpdateUsernameComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['my-account']);
+    this.router.navigate(['settings/my-account']);
   }
 
 }

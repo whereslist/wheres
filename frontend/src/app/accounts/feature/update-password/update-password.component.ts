@@ -37,7 +37,7 @@ export class UpdatePasswordComponent {
   }
 
   goBack(): void {
-    this.router.navigate(['my-account']);
+    this.router.navigate(['settings/my-account']);
   }
 
 }
