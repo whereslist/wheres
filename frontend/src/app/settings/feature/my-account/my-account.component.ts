@@ -3,8 +3,6 @@ import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 
 import { MatIconModule } from '@angular/material/icon';
 import { AccountFormComponent } from '../../../accounts/feature/account-form/account-form.component';
-import { SecurityInformationFormComponent } from '../../../accounts/feature/security-information-form/security-information-form.component';
-import { SecurityDetailComponent } from '../../../accounts/ui/security-detail/security-detail.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 
 @Component({
@@ -13,8 +11,6 @@ import { MatSidenavModule } from '@angular/material/sidenav';
   imports: [
     MatTabsModule,
     AccountFormComponent,
-    SecurityInformationFormComponent,
-    SecurityDetailComponent,
     MatSidenavModule,
     MatIconModule
   ],

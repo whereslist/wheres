@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from 'src/app/core/data-access/auth.service';
@@ -10,6 +10,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
 import { DatePipe } from '@angular/common';
 import { AccountSecurityDetail } from '../../data-access/model/account-security-detail';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 
 @Component({
   selector: 'security-information-form',
@@ -18,8 +19,10 @@ import { AccountSecurityDetail } from '../../data-access/model/account-security-
     RouterLink,
     MatButtonModule,
     ReactiveFormsModule,
-    FormsModule, MatFormFieldModule,
-    MatInputModule, MatRadioModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatRadioModule,
     MatIconModule,
     DatePipe
   ],
@@ -28,6 +31,7 @@ import { AccountSecurityDetail } from '../../data-access/model/account-security-
 })
 export class SecurityInformationFormComponent implements OnInit {
   accountSecurityDetail!: AccountSecurityDetail;
+  private navigationService = inject(NavigationService);
 
   constructor(private router: Router, private authService: AuthService, private accountService: AccountService) {
   }
@@ -39,7 +43,7 @@ export class SecurityInformationFormComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['my-account']);
+    return this.navigationService.goBack();
   }
 
   hideString(str: string): string {
@@ -49,6 +53,5 @@ export class SecurityInformationFormComponent implements OnInit {
     const hided = '*'.repeat(length - 2);
     return first + hided + last;
   }
-
 
 }

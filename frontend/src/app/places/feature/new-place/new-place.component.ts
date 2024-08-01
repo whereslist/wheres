@@ -23,6 +23,7 @@ import { PlaceService } from '../../data-access/place.service';
 import { Observable, map, startWith } from 'rxjs';
 import { AddressFormComponent } from 'src/app/addresses/feature/address-form/address-form.component';
 import { AddressRequest } from 'src/app/addresses/data-access/model/address-request';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 
 @Component({
   selector: 'new-place',
@@ -60,6 +61,8 @@ export class NewPlaceComponent implements OnInit {
   newPlaceForm!: FormGroup;
   private categoryService = inject(CategoryService);
   private placeService = inject(PlaceService);
+  private navigationService = inject(NavigationService);
+
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
   }
@@ -145,7 +148,7 @@ export class NewPlaceComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['create']);
+    return this.navigationService.goBack();
   }
 
   goFirstPage() {

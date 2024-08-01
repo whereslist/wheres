@@ -10,6 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { Nationality } from 'src/app/core/data-access/model/nationality';
 import { NationalityService } from 'src/app/shared/data-access/nationality.service';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 
 @Component({
   selector: 'update-nationality',
@@ -22,6 +23,7 @@ export class UpdateNationalityComponent implements OnInit {
   nationalities: Nationality[] = [];
   form!: FormGroup;
   private nationalityService = inject(NationalityService);
+  private navigationService = inject(NavigationService);
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService, private accountSecurityDetailService: AccountSecurityDetailService) {
     this.form = this.formBuilder.group({
@@ -46,6 +48,6 @@ export class UpdateNationalityComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['my-account/security-information']);
+    return this.navigationService.goBack();
   }
 }

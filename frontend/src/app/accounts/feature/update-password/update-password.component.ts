@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -8,6 +8,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/core/data-access/auth.service';
 import { AccountService } from '../../data-access/account.service';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 
 @Component({
   selector: 'app-update-password',
@@ -18,6 +19,7 @@ import { AccountService } from '../../data-access/account.service';
 })
 export class UpdatePasswordComponent {
   form!: FormGroup;
+  private navigationService = inject(NavigationService);
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private authService: AuthService, private accountService: AccountService) {
     this.form = this.formBuilder.group({
@@ -37,7 +39,7 @@ export class UpdatePasswordComponent {
   }
 
   goBack(): void {
-    this.router.navigate(['settings/my-account']);
+    return this.navigationService.goBack();
   }
 
 }

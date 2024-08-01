@@ -1,57 +1,47 @@
-<div class="horizontal-container">
+<div class="margin-container">
     @if(accountSecurityDetail){
-    <h2>
-        <button (click)="goBack()" mat-icon-button aria-label="Voltar">
-            <mat-icon>close</mat-icon>
-        </button>
-        Informações de segurança
-    </h2>
-    <p>Controle as informações de segurança da sua conta.</p>
-
-    <div class="margin-container">
-        <!--countryIDNumber-->
-        <h4>Número de identificação do País</h4>
-        <p>
-            {{ hideString(accountSecurityDetail.countryIDNumber)}}
-            <a routerLink="/my-account/update-country-id-number">
-                Atualizar número de identificação do País
-            </a>
-        </p>
-        <!--nationality-->
-        <h4>Nacionalidade</h4>
-        <p>
-            {{accountSecurityDetail.nationality}}
-            <a routerLink="/my-account/update-nationality">
-                Atualizar nacionalidade
-            </a>
-        </p>
-        <!--dateOfBirth-->
-        <h4>Data de nascimento</h4>
-        <p>
-            {{ accountSecurityDetail.dateOfBirth | date: 'dd/MM/yyyy' }}
-            <a routerLink="/my-account/update-date-of-birth">
-                Atualizar data de nascimento
-            </a>
-        </p>
-        <h4>Gênero</h4>
-        <p>
-            @if(accountSecurityDetail.gender == 'N'){
-            Não informado
-            }@else if(accountSecurityDetail.gender == 'M'){
-            Masculino
-            }@else if(accountSecurityDetail.gender == 'F'){
-            Feminino
-            }
-            <a routerLink="/my-account/update-gender">
-                Atualizar gênero
-            </a>
-        </p>
-        <!--pinCode-->
-        <h4>Pin code</h4>
-        <a routerLink="/my-account/update-pin-code">
-            Atualizar código de quatro dígitos (pin code)
+    <!--countryIDNumber-->
+    <h4>Número de identificação do País</h4>
+    <p>
+        {{ hideString(accountSecurityDetail.countryIDNumber)}}
+        <a routerLink="/settings/my-account/update-country-id-number">
+            Atualizar número de identificação do País
         </a>
-    </div>
+    </p>
+    <!--nationality-->
+    <h4>Nacionalidade</h4>
+    <p>
+        {{accountSecurityDetail.nationality}}
+        <a routerLink="/settings/my-account/update-nationality">
+            Atualizar nacionalidade
+        </a>
+    </p>
+    <!--dateOfBirth-->
+    <h4>Data de nascimento</h4>
+    <p>
+        {{ accountSecurityDetail.dateOfBirth | date: 'dd/MM/yyyy' }}
+        <a routerLink="/settings/my-account/update-date-of-birth">
+            Atualizar data de nascimento
+        </a>
+    </p>
+    <h4>Gênero</h4>
+    <p>
+        @if(accountSecurityDetail.gender == 'N'){
+        Não informado
+        }@else if(accountSecurityDetail.gender == 'M'){
+        Masculino
+        }@else if(accountSecurityDetail.gender == 'F'){
+        Feminino
+        }
+        <a routerLink="/settings/my-account/update-gender">
+            Atualizar gênero
+        </a>
+    </p>
+    <!--pinCode-->
+    <h4>Pin code</h4>
+    <a routerLink="/settings/my-account/update-pin-code">
+        Atualizar código de quatro dígitos (pin code)
+    </a>
     }@else {
     }
 </div>

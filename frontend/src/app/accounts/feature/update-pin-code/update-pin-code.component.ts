@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -8,6 +8,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { Router } from '@angular/router';
 import { AccountService } from '../../data-access/account.service';
 import { AccountSecurityDetailService } from '../../data-access/account-secury-detail.service';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 
 @Component({
   selector: 'update-pin-code',
@@ -17,8 +18,8 @@ import { AccountSecurityDetailService } from '../../data-access/account-secury-d
   styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdatePinCodeComponent {
-
   form!: FormGroup;
+  private navigationService = inject(NavigationService);
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService, private accountSecurityDetailService: AccountSecurityDetailService) {
     this.form = this.formBuilder.group({
@@ -37,7 +38,7 @@ export class UpdatePinCodeComponent {
   }
 
   goBack(): void {
-    this.router.navigate(['my-account/security-information']);
+    return this.navigationService.goBack();
   }
 
 }

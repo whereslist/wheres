@@ -8,6 +8,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatIconModule } from '@angular/material/icon';
 import { PersonService } from 'src/app/persons/data-access/person.service';
+import { Location } from '@angular/common';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 
 @Component({
   selector: 'update-alias',
@@ -28,8 +30,9 @@ export class UpdateAliasComponent implements OnInit {
   personAlias!: string;
   form!: FormGroup;
   private personService = inject(PersonService);
+  private navigationService = inject(NavigationService);
 
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
+  constructor(private router: Router, private location: Location, private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
       aliasName: ['', Validators.required]
     });
@@ -55,7 +58,7 @@ export class UpdateAliasComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['my-account']);
+    return this.navigationService.goBack();
   }
 
 }

@@ -5,6 +5,7 @@ import { MatTableModule } from '@angular/material/table';
 import { Router, RouterLink } from '@angular/router';
 import { PlaceResponse } from 'src/app/places/data-access/place-response';
 import { PlaceService } from 'src/app/places/data-access/place.service';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 
 @Component({
   selector: 'my-places',
@@ -22,7 +23,7 @@ export class MyPlacesComponent implements OnInit {
   displayedColumns: string[] = ['name'];
   dataSource: PlaceResponse[] = [];
   isLoading = true;
-
+  private navigationService = inject(NavigationService);
   private placeService = inject(PlaceService);
 
   constructor(private router: Router) { }
@@ -41,7 +42,7 @@ export class MyPlacesComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['my-creations']);
+    return this.navigationService.goBack();
   }
 
 }

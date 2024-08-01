@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -9,6 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from 'src/app/core/data-access/auth.service';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 
 @Component({
   selector: 'update-username',
@@ -20,6 +21,7 @@ import { AuthService } from 'src/app/core/data-access/auth.service';
 export class UpdateUsernameComponent implements OnInit {
   accountUsername!: string;
   form!: FormGroup;
+  private navigationService = inject(NavigationService);
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private authService: AuthService, private accountService: AccountService) {
     this.form = this.formBuilder.group({
@@ -48,7 +50,7 @@ export class UpdateUsernameComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['settings/my-account']);
+    return this.navigationService.goBack();
   }
 
 }
