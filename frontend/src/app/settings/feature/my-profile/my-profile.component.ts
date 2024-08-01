@@ -6,7 +6,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { ProfileFormComponent } from 'src/app/persons/feature/profile-form/profile-form.component';
 
 @Component({
-    selector: 'profile-detail',
+    selector: 'my-profile',
     standalone: true,
     imports: [
         MatTabsModule,
@@ -14,10 +14,10 @@ import { ProfileFormComponent } from 'src/app/persons/feature/profile-form/profi
         MatIconModule,
         ProfileFormComponent
     ],
-    templateUrl: './profile-detail.component.html',
-    styleUrl: 'profile-detail.component.css',
+    templateUrl: './my-profile.component.html',
+    styleUrl: 'my-profile.component.css',
 })
-export class ProfileDetailComponent {
+export class MyProfileComponent {
     indexSelected = 0;
 
     public onTabChanged(tabChangeEvent: MatTabChangeEvent): void {

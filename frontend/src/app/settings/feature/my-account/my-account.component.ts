@@ -2,13 +2,13 @@ import { Component } from '@angular/core';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 
 import { MatIconModule } from '@angular/material/icon';
-import { AccountFormComponent } from '../../feature/account-form/account-form.component';
-import { SecurityInformationFormComponent } from '../../feature/security-information-form/security-information-form.component';
-import { SecurityDetailComponent } from '../security-detail/security-detail.component';
+import { AccountFormComponent } from '../../../accounts/feature/account-form/account-form.component';
+import { SecurityInformationFormComponent } from '../../../accounts/feature/security-information-form/security-information-form.component';
+import { SecurityDetailComponent } from '../../../accounts/ui/security-detail/security-detail.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 
 @Component({
-  selector: 'account-detail',
+  selector: 'my-account',
   standalone: true,
   imports: [
     MatTabsModule,
@@ -18,10 +18,10 @@ import { MatSidenavModule } from '@angular/material/sidenav';
     MatSidenavModule,
     MatIconModule
   ],
-  templateUrl: './account-detail.component.html',
-  styleUrl: 'account-detail.component.css',
+  templateUrl: './my-account.component.html',
+  styleUrl: 'my-account.component.css',
 })
-export class AccountDetailComponent {
+export class MyAccountComponent {
   indexSelected = 0;
 
   public onTabChanged(tabChangeEvent: MatTabChangeEvent): void {

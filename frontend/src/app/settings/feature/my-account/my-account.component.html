@@ -2,17 +2,12 @@
     @if(indexSelected == 0){
     <h1>Minha conta</h1>
     <p>Controle suas informações da conta.</p>
-    }@else if (indexSelected == 1) {
-    <h1>Informações pessoais</h1>
-    <p>Controle suas informações pessoas e públicas.</p>
-    }@else if(indexSelected == 2){
+    }@else if(indexSelected == 1){
     <h1>Segurança</h1>
     <p>Controle suas informações de segurança.</p>
-    }@else if(indexSelected == 3){
-    <h1>Configurações</h1>
-    <p>Outras configurações</p>
     }
-    <mat-tab-group fitInkBarToContent animationDuration="0ms" [selectedIndex]="indexSelected" (selectedTabChange)="onTabChanged($event)">
+    <mat-tab-group fitInkBarToContent animationDuration="0ms" [selectedIndex]="indexSelected"
+        (selectedTabChange)="onTabChanged($event)">
         <mat-tab>
             <ng-template mat-tab-label>
                 <mat-icon class="tab-icon">account_circle</mat-icon>
@@ -20,15 +15,6 @@
             </ng-template>
             <account-form></account-form>
         </mat-tab>
-        <!-- 
-                <mat-tab>
-            <ng-template mat-tab-label>
-                <mat-icon class="tab-icon">person</mat-icon>
-                Meu perfil
-            </ng-template>
-            <profile-form></profile-form>
-        </mat-tab>
-        -->
         <mat-tab>
             <ng-template mat-tab-label>
                 <mat-icon class="tab-icon">lock</mat-icon>
