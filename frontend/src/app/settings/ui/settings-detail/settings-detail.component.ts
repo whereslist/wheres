@@ -6,6 +6,7 @@ import { MatListModule } from '@angular/material/list';
 
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'settings-detail',
@@ -14,6 +15,7 @@ import { RouterModule } from '@angular/router';
     MatSidenavModule,
     MatButtonModule,
     MatButtonToggleModule,
+    MatIconModule,
     MatListModule,
     CommonModule,
     RouterModule

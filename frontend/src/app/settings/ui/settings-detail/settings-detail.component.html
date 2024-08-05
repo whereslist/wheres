@@ -1,9 +1,11 @@
 <mat-drawer-container class="settings-container" [hasBackdrop]="false" autosize>
-    <mat-drawer class="sidenav no-shadow" #drawer mode="over" opened>
-        <mat-nav-list>
+    <mat-drawer class="sidenav no-shadow fixed-drawer" #drawer mode="over" opened>
+        <mat-nav-list class="fixed-nav-list">
             <mat-list-item routerLink="/settings/my-account" routerLinkActive="active-link">Minha Conta</mat-list-item>
-            <mat-list-item routerLink="/settings/my-profile" routerLinkActive="active-link">Meu Perfil</mat-list-item>
-            <mat-list-item routerLink="/settings/my-security" routerLinkActive="active-link">Segurança</mat-list-item>
+            <mat-list-item routerLink="/settings/my-profile" routerLinkActive="active-link">
+                Meu Perfil</mat-list-item>
+            <mat-list-item routerLink="/settings/my-security" routerLinkActive="active-link">
+                Segurança</mat-list-item>
         </mat-nav-list>
     </mat-drawer>
     <mat-drawer-content>

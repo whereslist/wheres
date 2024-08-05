@@ -4,6 +4,7 @@ import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 import { MatIconModule } from '@angular/material/icon';
 import { AccountFormComponent } from '../../../accounts/feature/account-form/account-form.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
   selector: 'my-account',
@@ -12,7 +13,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
     MatTabsModule,
     AccountFormComponent,
     MatSidenavModule,
-    MatIconModule
+    MatDividerModule
   ],
   templateUrl: './my-account.component.html',
   styleUrl: 'my-account.component.css',

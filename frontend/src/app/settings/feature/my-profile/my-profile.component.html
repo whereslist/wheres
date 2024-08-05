@@ -3,13 +3,10 @@
     <h1>Meu perfil</h1>
     <p>Controle suas informações pessoas e públicas.</p>
     }
-    <mat-tab-group fitInkBarToContent animationDuration="0ms" [selectedIndex]="indexSelected"
-        (selectedTabChange)="onTabChanged($event)">
-        <mat-tab>
-            <ng-template mat-tab-label>
-                <mat-icon class="tab-icon">person</mat-icon>
-                Meu perfil
-            </ng-template>
+    <mat-tab-group fitInkBarToContent mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms"
+        [selectedIndex]="indexSelected" (selectedTabChange)="onTabChanged($event)">
+        <mat-tab label="Meu perfil">
+            <mat-divider></mat-divider>
             <profile-form></profile-form>
         </mat-tab>
     </mat-tab-group>

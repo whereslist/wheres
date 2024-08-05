@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 
-import { MatIconModule } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { ProfileFormComponent } from 'src/app/persons/feature/profile-form/profile-form.component';
+import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
     selector: 'my-profile',
@@ -11,8 +11,8 @@ import { ProfileFormComponent } from 'src/app/persons/feature/profile-form/profi
     imports: [
         MatTabsModule,
         MatSidenavModule,
-        MatIconModule,
-        ProfileFormComponent
+        ProfileFormComponent,
+        MatDividerModule
     ],
     templateUrl: './my-profile.component.html',
     styleUrl: 'my-profile.component.css',

@@ -6,23 +6,11 @@
     <h1>Segurança</h1>
     <p>Controle suas informações de segurança.</p>
     }
-    <mat-tab-group fitInkBarToContent animationDuration="0ms" [selectedIndex]="indexSelected"
-        (selectedTabChange)="onTabChanged($event)">
-        <mat-tab>
-            <ng-template mat-tab-label>
-                <mat-icon class="tab-icon">account_circle</mat-icon>
-                Minha conta
-            </ng-template>
+    <mat-tab-group fitInkBarToContent mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms"
+        [selectedIndex]="indexSelected" (selectedTabChange)="onTabChanged($event)">
+        <mat-tab label="Minha conta">
+            <mat-divider></mat-divider>
             <account-form></account-form>
         </mat-tab>
-        <!-- 
-        <mat-tab>
-            <ng-template mat-tab-label>
-                <mat-icon class="tab-icon">lock</mat-icon>
-                Segurança
-            </ng-template>
-            <security-detail></security-detail>
-        </mat-tab>
-         -->
     </mat-tab-group>
 </div>

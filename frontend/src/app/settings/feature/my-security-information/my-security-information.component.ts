@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 import { SecurityInformationFormComponent } from 'src/app/accounts/feature/security-information-form/security-information-form.component';
@@ -10,7 +10,7 @@ import { SecurityInformationFormComponent } from 'src/app/accounts/feature/secur
   imports: [
     MatTabsModule,
     MatSidenavModule,
-    MatIconModule,
+    MatDividerModule,
     SecurityInformationFormComponent
   ],
   templateUrl: './my-security-information.component.html',

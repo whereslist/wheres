@@ -36,8 +36,8 @@ mat-card {
 
 .flex-container {
     display: flex;
-    gap: 40px;
-    justify-content: center;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
     margin: 20px;
 }
 

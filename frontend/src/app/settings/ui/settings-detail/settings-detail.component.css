@@ -4,12 +4,22 @@
 }
 
 .sidenav {
-    padding: 40px;
-    /*Se telas pequenas ajustar*/
+    margin-left: 40px;
 }
 
 .no-shadow {
     box-shadow: none !important;
+}
+
+.fixed-drawer {
+    max-height: 300px;
+}
+
+.fixed-nav-list {
+    max-height: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
 }
 
 .vertical-toggle-group {
