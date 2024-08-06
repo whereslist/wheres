@@ -3,6 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../data-access/auth.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
   selector: 'navbar',
@@ -10,7 +11,8 @@ import { MatMenuModule } from '@angular/material/menu';
   imports: [
     RouterLink,
     MatButtonModule,
-    MatMenuModule
+    MatMenuModule,
+    MatDividerModule
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css'
@@ -45,20 +47,12 @@ export class NavbarComponent implements OnInit {
     return this.getCurrentRoute() !== '/register';
   }
 
-  mustShowCreateLink(): boolean {
-    return !this.getCurrentRoute().startsWith('/create');
-  }
-
-  mustShowMyCreationsLink(): boolean{
+  mustShowMyCreationsLink(): boolean {
     return !this.getCurrentRoute().startsWith('/my-creations');
   }
 
   mustShowSettingsLink(): boolean {
     return !this.getCurrentRoute().startsWith('/settings');
-  }
-
-  mustShowProfileLink(): boolean {
-    return this.getCurrentRoute() == '/' || this.getCurrentRoute() == '/my-account' || this.getCurrentRoute().startsWith('/create');
   }
 
   logout(): void {

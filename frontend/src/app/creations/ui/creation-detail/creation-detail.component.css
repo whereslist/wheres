@@ -8,11 +8,17 @@
     text-align: center;
 }
 
-.card{
+.title-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card {
     transition: box-shadow 0.3s ease;
 }
 
-.card:hover{
+.card:hover {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.22);
     cursor: pointer;
 }

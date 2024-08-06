@@ -39,6 +39,7 @@ export class OpeningHourFormComponent implements OnInit {
 
     this.openingHourForm.valueChanges.subscribe(() => {
       if (this.openingHourForm.valid) {
+        console.log(this.openingHourForm.value.dayOfWeek);
         this.openingHourSubmit.emit(this.openingHourForm);
       }
     });

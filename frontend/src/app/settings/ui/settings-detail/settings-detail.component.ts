@@ -7,6 +7,7 @@ import { MatListModule } from '@angular/material/list';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
   selector: 'settings-detail',
@@ -18,7 +19,8 @@ import { MatIconModule } from '@angular/material/icon';
     MatIconModule,
     MatListModule,
     CommonModule,
-    RouterModule
+    RouterModule,
+    MatDividerModule
   ],
   templateUrl: './settings-detail.component.html',
   styleUrl: './settings-detail.component.css'

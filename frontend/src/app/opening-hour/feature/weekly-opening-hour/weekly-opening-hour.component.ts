@@ -57,19 +57,23 @@ export class WeeklyOpeningHourComponent implements OnInit {
         this.closedDays.push({ dayOfWeek: this.daysMap[day] });
       }
     }
-    console.log(this.closedDays);
-
     this.closedDaysSubmit.emit(this.closedDays);
   }
 
   onOpeningHourAdded(openingHourForm: FormGroup): void {
     if (openingHourForm.valid) {
+      console.log(openingHourForm.value.dayOfWeek);
       const openingHour: OpeningHourRequest = {
         dayOfWeek: openingHourForm.value.dayOfWeek,
         openingTime: openingHourForm.value.openingTime,
         closingTime: openingHourForm.value.closingTime
       };
-      this.openingHours.push(openingHour);
+      const index = this.openingHours.findIndex(oh => oh.dayOfWeek === openingHour.dayOfWeek);
+      if (index !== -1) {
+        this.openingHours[index] = openingHour;
+      } else {
+        this.openingHours.push(openingHour);
+      }
       this.weeklyOpeningHoursSubmit.emit(this.openingHours);
     }
   }
