@@ -23,7 +23,7 @@ public class OpeningHourRequestMapper {
 
         OpeningHour openingHour = new OpeningHour();
 
-        if (openingHourRequestDTO.dayOfWeek() > 0 && openingHourRequestDTO.dayOfWeek() > 8) {
+        if (openingHourRequestDTO.dayOfWeek() > 0 && openingHourRequestDTO.dayOfWeek() < 8) {
             openingHour.setDayOfWeek(openingHourRequestDTO.dayOfWeek());
         }
         if (openingHourRequestDTO.openingTime() != null) {
