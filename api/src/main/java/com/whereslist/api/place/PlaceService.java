@@ -71,6 +71,22 @@ public class PlaceService {
         return placeRepository.findByPlaceOwnerId(placeOwner.getId());
     }
 
+    public Address getAddressByPlaceId(Long placeId) {
+        return placeRepository.findAddressByPlaceId(placeId);
+    }
+
+    public Category getCategoryByPlaceId(Long placeId) {
+        return placeRepository.findCategoryByPlaceId(placeId);
+    }
+
+    public List<OpeningHour> getOpeningHours(Long placeId) {
+        return placeRepository.findOpeningHoursByPlaceId(placeId);
+    }
+
+    public List<ClosedDay> getClosedDays(Long placeId) {
+        return placeRepository.findClosedDaysByPlaceId(placeId);
+    }
+
     public PlaceResponseDTO findByAliasName(String aliasName) {
         return placeRepository.findByAliasName(aliasName).map(placeResponseMapper::toDTO)
                 .orElseThrow(() -> new RecordNotFoundException(aliasName));
