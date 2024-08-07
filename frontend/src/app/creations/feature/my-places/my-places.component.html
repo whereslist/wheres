@@ -7,14 +7,14 @@
   </h2>
   <p>Gerencie seus lugares.</p>
   <div class="margin-container">
-    @if(dataSource.length > 0){
-    <mat-table [dataSource]="dataSource">
+    @if(placeResponse.length > 0){
+    <mat-table [dataSource]="placeResponse">
       <ng-container matColumnDef="name">
         <mat-header-cell mat-header-cell *matHeaderCellDef>
           <h4>Nome</h4>
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          <a [routerLink]="['/my-creations/places', element.id]">{{element.name}} (&{{element.alias.aliasName}})</a>
+          <a (click)="editPlace(element)">{{element.name}} (&{{element.alias.aliasName}})</a>
         </mat-cell>
       </ng-container>
 

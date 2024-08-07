@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { PlaceRequest } from './place-request';
 import { Observable } from 'rxjs';
+import { PlaceResponse } from './place-response';
 
 @Injectable({ providedIn: 'root' })
 export class PlaceService {
@@ -10,12 +11,16 @@ export class PlaceService {
 
     constructor(private httpClient: HttpClient) { }
 
-    getPlacesByPlaceOwner(): Observable<any>{
+    getPlacesByPlaceOwner(): Observable<any> {
         return this.httpClient.get<any>(`${this.url}/auth/places/current`)
     }
 
     findByAliasName(aliasName: string): Observable<any> {
         return this.httpClient.get<any>(`${this.url}/public/places/by-alias/${aliasName}`);
+    }
+
+    findById(placeId: string): Observable<PlaceResponse> {
+        return this.httpClient.get<PlaceResponse>(`${this.url}/public/places/${placeId}`);
     }
 
     create(record: PlaceRequest): Observable<PlaceRequest> {

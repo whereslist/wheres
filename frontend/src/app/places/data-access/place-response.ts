@@ -1,5 +1,12 @@
+import { AliasResponse } from "src/app/shared/data-access/model/alias";
+
 export interface PlaceResponse{
-    id: number,
+    id: number;
     name: string;
-    placeAlias: string;
+    alias: AliasResponse;
+    commercial: boolean;
+    mobile: boolean;
+    nature: boolean;
+    residence: boolean;
+    publicSpace: boolean;
 }

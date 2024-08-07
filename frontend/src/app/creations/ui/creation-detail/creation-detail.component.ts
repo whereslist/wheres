@@ -25,5 +25,4 @@ export class CreationDetailComponent {
     this.router.navigate(['/create']);
   }
 
-
 }

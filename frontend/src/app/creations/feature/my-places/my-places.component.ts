@@ -6,6 +6,7 @@ import { Router, RouterLink } from '@angular/router';
 import { PlaceResponse } from 'src/app/places/data-access/place-response';
 import { PlaceService } from 'src/app/places/data-access/place.service';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
+import { SharedPlaceService } from 'src/app/shared/data-access/shared-place.service';
 
 @Component({
   selector: 'my-places',
@@ -21,9 +22,10 @@ import { NavigationService } from 'src/app/shared/data-access/navigation.service
 })
 export class MyPlacesComponent implements OnInit {
   displayedColumns: string[] = ['name'];
-  dataSource: PlaceResponse[] = [];
+  placeResponse: PlaceResponse[] = [];
   isLoading = true;
   private navigationService = inject(NavigationService);
+  private sharedPlaceService = inject(SharedPlaceService);
   private placeService = inject(PlaceService);
 
   constructor(private router: Router) { }
@@ -31,7 +33,7 @@ export class MyPlacesComponent implements OnInit {
   ngOnInit(): void {
     this.placeService.getPlacesByPlaceOwner().subscribe({
       next: (places: PlaceResponse[]) => {
-        this.dataSource = places;
+        this.placeResponse = places;
         this.isLoading = false;
       },
       error: (err) => {
@@ -43,6 +45,11 @@ export class MyPlacesComponent implements OnInit {
 
   goBack(): void {
     return this.navigationService.goBack();
+  }
+
+  editPlace(placeResponse: PlaceResponse): void {
+    this.sharedPlaceService.setPlace(placeResponse);
+    this.router.navigate(['/my-creations/places', placeResponse.id]);
   }
 
 }
