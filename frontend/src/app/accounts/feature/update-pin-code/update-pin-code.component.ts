@@ -13,12 +13,21 @@ import { NavigationService } from 'src/app/shared/data-access/navigation.service
 @Component({
   selector: 'update-pin-code',
   standalone: true,
-  imports: [MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule],
+  imports: [
+    MatButtonModule, 
+    ReactiveFormsModule, 
+    FormsModule, 
+    MatFormFieldModule, 
+    MatInputModule, 
+    MatRadioModule, 
+    MatIconModule
+  ],
   templateUrl: './update-pin-code.component.html',
   styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdatePinCodeComponent {
   form!: FormGroup;
+  hidePinCode= true;
   private navigationService = inject(NavigationService);
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService, private accountSecurityDetailService: AccountSecurityDetailService) {

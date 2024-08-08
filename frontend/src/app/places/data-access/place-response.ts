@@ -1,3 +1,4 @@
+import { CategoryResponse } from "src/app/core/data-access/model/category-response";
 import { AliasResponse } from "src/app/shared/data-access/model/alias";
 
 export interface PlaceResponse{
@@ -9,4 +10,5 @@ export interface PlaceResponse{
     nature: boolean;
     residence: boolean;
     publicSpace: boolean;
+    category: CategoryResponse;
 }

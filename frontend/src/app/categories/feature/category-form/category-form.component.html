@@ -1,0 +1,13 @@
+<form [formGroup]="categoryForm">
+    <!--Category-->
+    <mat-form-field appearance="outline" class="full-width">
+        <input type="text" matInput formControlName="category" [matAutocomplete]="auto"
+            placeholder="Digite e selecione uma categoria*">
+        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" [displayWith]="displayCategory"
+            (optionSelected)="onCategorySubmit($event)">
+            @for (category of filteredCategories | async; track category) {
+            <mat-option [value]="category">{{category.name}}</mat-option>
+            }
+        </mat-autocomplete>
+    </mat-form-field>
+</form>

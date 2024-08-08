@@ -8,11 +8,17 @@
     <p>Pin code é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.</p>
     <div class="margin-container">
         <form [formGroup]="form">
-            <!--password-->
+            <!--pin code-->
             <div class="input-group">
                 <mat-form-field appearance="outline" class="full-width">
                     <mat-label>Novo código de quatro dígitos</mat-label>
-                    <input matInput [type]="'text'" formControlName="pinCode">
+                    <input matInput #input [type]="hidePinCode ? 'password' : 'text'" formControlName="pinCode"
+                        autocomplete="new-password" minlength="4" maxlength="4" pattern="[0-9]{4}">
+                    <mat-hint align="end">{{input.value.length}}/4</mat-hint>
+                    <!--hide/show icon-->
+                    <button mat-icon-button matSuffix (click)="hidePinCode = !hidePinCode">
+                        <mat-icon>{{hidePinCode ? 'visibility_off' : 'visibility'}}</mat-icon>
+                    </button>
                     <mat-icon matSuffix>edit</mat-icon>
                 </mat-form-field>
             </div>

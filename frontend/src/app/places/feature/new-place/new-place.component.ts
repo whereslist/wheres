@@ -24,6 +24,7 @@ import { Observable, map, startWith } from 'rxjs';
 import { AddressFormComponent } from 'src/app/addresses/feature/address-form/address-form.component';
 import { AddressRequest } from 'src/app/addresses/data-access/model/address-request';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
+import { CategoryFormComponent } from "../../../categories/feature/category-form/category-form.component";
 
 @Component({
   selector: 'new-place',
@@ -40,38 +41,35 @@ import { NavigationService } from 'src/app/shared/data-access/navigation.service
     MatRadioModule,
     MatCheckboxModule,
     WheresLogoComponent,
+    CategoryFormComponent,
     OpeningHourFormComponent,
     WeeklyOpeningHourComponent,
     AddressFormComponent,
     RouterLink,
-    AsyncPipe
+    AsyncPipe,
+    CategoryFormComponent
   ],
   templateUrl: './new-place.component.html',
   styleUrl: './new-place.component.css'
 })
 export class NewPlaceComponent implements OnInit {
-  showFirstPage = true;
-  showSecondPage = false;
-  showThirdPage = false;
+
   address!: AddressRequest;
   openingHours: OpeningHourRequest[] = [];
   closedDays: ClosedDayRequest[] = [];
-  categories: CategoryResponse[] = [];
-  filteredCategories: Observable<CategoryResponse[]> = new Observable<CategoryResponse[]>();
+  categoryId!: number;
   newPlaceForm!: FormGroup;
-  private categoryService = inject(CategoryService);
   private placeService = inject(PlaceService);
   private navigationService = inject(NavigationService);
+  showFirstPage = true;
+  showSecondPage = false;
+  showThirdPage = false;
 
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
   }
 
   ngOnInit(): void {
-    this.categoryService.list().subscribe(categories => {
-      this.categories = categories;
-    });
-
     this.newPlaceForm = this.formBuilder.group({
       agrees: [false, [Validators.requiredTrue]],
       placeAlias: ['', [Validators.required]],
@@ -79,7 +77,6 @@ export class NewPlaceComponent implements OnInit {
       address: [],
       countryCode: [],
       phoneNumber: [],
-      category: ['', [Validators.required]],
       categoryId: [, [Validators.required]],
       openingHours: [[]],
       closedDays: [[]],
@@ -90,28 +87,12 @@ export class NewPlaceComponent implements OnInit {
       isPublicSpace: [false]
     });
 
-    this.filteredCategories = this.newPlaceForm.controls['category'].valueChanges.pipe(
-      startWith(''),
-      map(value => this._filter(value.name || ''))
-    );
-
   }
 
-  private _filter(value: string): CategoryResponse[] {
-
-    const filterValue = value.toLowerCase();
-
-    return this.categories.filter(category => category['name'].toLowerCase().includes(filterValue));
-  }
-
-  displayCategory(category: CategoryResponse): string {
-    return category && category.name ? category.name : '';
-  }
-
-  onCategorySelected(event: any): void {
-    const category = event.option.value;
-    console.log(category);
-    this.newPlaceForm.get('categoryId')!.setValue(category.id);
+  onCategoryChange(categoryId: number): void {
+    this.categoryId = categoryId;
+    console.log(categoryId);
+    this.newPlaceForm.get('categoryId')!.setValue(categoryId);
   }
 
   onAddressChange(address: AddressRequest): void {
@@ -133,7 +114,6 @@ export class NewPlaceComponent implements OnInit {
   }
 
   onSubmit(): void {
-    this.newPlaceForm.removeControl('category');
     this.placeService.create(this.newPlaceForm.value as PlaceRequest).subscribe(
       {
         next: () => {
@@ -144,7 +124,6 @@ export class NewPlaceComponent implements OnInit {
         }
       }
     );
-    this.newPlaceForm.addControl('category', new FormControl(''));
   }
 
   goBack(): void {

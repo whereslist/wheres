@@ -52,7 +52,7 @@
                     <button type="submit" mat-raised-button>Salvar apelido</button>
                 </div>
             </mat-expansion-panel>
-            <!-- -->
+            <!-- Filter -->
             <mat-expansion-panel>
                 <mat-expansion-panel-header>
                     <mat-panel-title>
@@ -98,7 +98,7 @@
                     <button type="submit" mat-raised-button>Salvar</button>
                 </div>
             </mat-expansion-panel>
-            <mat-expansion-panel>
+            <mat-expansion-panel (click)="onCategory(placeResponse.id)">
                 <mat-expansion-panel-header>
                     <mat-panel-title>
                         <h4>Categoria</h4>
@@ -107,7 +107,9 @@
                         Edite a categoria
                     </mat-panel-description>
                 </mat-expansion-panel-header>
-                <p>I'm visible because I am open</p>
+                <!--Country list form-->
+                <category-form [categoryId]="placeResponse.category.id"
+                    (categoryIdSubmit)="onCategoryChange($event)"></category-form>
             </mat-expansion-panel>
             <mat-expansion-panel>
                 <mat-expansion-panel-header>

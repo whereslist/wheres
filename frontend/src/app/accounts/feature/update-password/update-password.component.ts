@@ -6,7 +6,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { Router } from '@angular/router';
-import { AuthService } from 'src/app/core/data-access/auth.service';
 import { AccountService } from '../../data-access/account.service';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 
@@ -19,9 +18,10 @@ import { NavigationService } from 'src/app/shared/data-access/navigation.service
 })
 export class UpdatePasswordComponent {
   form!: FormGroup;
+  hidePassword = true;
   private navigationService = inject(NavigationService);
 
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private authService: AuthService, private accountService: AccountService) {
+  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService) {
     this.form = this.formBuilder.group({
       password: ['', Validators.required]
     });

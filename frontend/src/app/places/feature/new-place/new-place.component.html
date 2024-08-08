@@ -28,12 +28,12 @@
             <table>
                 <!--First page-->
                 @if(showFirstPage) {
+                <!--Name-->
                 <tr>
                     <td colspan="3">
                         <mat-label>
                             <h4>Nome e categoria</h4>
                         </mat-label>
-                        <!--Name-->
                         <div class="half-width">
                             <mat-form-field appearance="outline" class="full-width">
                                 <mat-label>Digite o nome do lugar</mat-label>
@@ -42,23 +42,16 @@
                         </div>
                     </td>
                 </tr>
+                <!--Category-->
                 <tr>
                     <td colspan="3">
                         <div class="autocomplete">
-                            <!--Category-->
-                            <mat-form-field appearance="outline" class="full-width">
-                                <input type="text" matInput formControlName="category" [matAutocomplete]="auto"
-                                    placeholder="Digite e selecione uma categoria*">
-                                <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete"
-                                    [displayWith]="displayCategory" (optionSelected)="onCategorySelected($event)">
-                                    @for (category of filteredCategories | async; track category) {
-                                    <mat-option [value]="category">{{category.name}}</mat-option>
-                                    }
-                                </mat-autocomplete>
-                            </mat-form-field>
+                            <!--Country list form-->
+                            <category-form (categoryIdSubmit)="onCategoryChange($event)"></category-form>
                         </div>
                     </td>
                 </tr>
+                <!--Alias-->
                 <tr>
                     <td>
                         <mat-label>
@@ -73,7 +66,6 @@
                 <tr>
                     <td>
                         <div class="half-width">
-                            <!--Alias-->
                             <mat-form-field appearance="outline" class="full-width">
                                 <span matTextPrefix>&</span>
                                 <input matInput formControlName="placeAlias">
@@ -81,6 +73,7 @@
                         </div>
                     </td>
                 </tr>
+                <!-- IsOwner -->
                 <tr>
                     <td colspan="3">
                         <div>
@@ -93,9 +86,9 @@
                 </tr>
                 <!--Second page-->
                 } @else if(showSecondPage) {
+                <!--Telephone-->
                 <tr>
                     <td>
-                        <!--Telephone-->
                         <mat-label>
                             <h4>Telefone (opcional)</h4>
                         </mat-label>
@@ -121,9 +114,9 @@
                         </div>
                     </td>
                 </tr>
+                <!--Place types-->
                 <tr>
                     <td>
-                        <!--Place types-->
                         <mat-label>
                             <h4>Selecione ao menos uma opção</h4>
                         </mat-label>
@@ -160,9 +153,10 @@
                 </tr>
                 <!--Third page-->
                 } @else if (showThirdPage) {
+                <!--Address-->
                 <tr>
                     <td colspan="2">
-                        <!--Opening hours-->
+
                         <mat-label>
                             <h4>Endereço</h4>
                             <div class="hint">
@@ -176,9 +170,9 @@
                         <address-form (addressSubmit)="onAddressChange($event)"></address-form>
                     </td>
                 </tr>
+                <!--Opening hours-->
                 <tr>
                     <td colspan="2">
-                        <!--Opening hours-->
                         <mat-label>
                             <h4>Horário de funcionamento</h4>
                             <div class="hint">
@@ -187,17 +181,17 @@
                         </mat-label>
                     </td>
                 </tr>
+                <!--Weekly opening hours-->
                 <tr>
                     <td>
-                        <!--Weekly opening hours-->
                         <weekly-opening-hour (weeklyOpeningHoursSubmit)="onWeeklyOpeningHoursSubmit($event)"
                             (closedDaysSubmit)="onClosedDaysSubmit($event)">
                         </weekly-opening-hour>
                     </td>
                 </tr>
+                <!--Terms-->
                 <tr>
                     <td>
-                        <!--terms-->
                         <mat-checkbox formControlName="agrees">Concordo com os termos de uso</mat-checkbox>
                     </td>
                 </tr>

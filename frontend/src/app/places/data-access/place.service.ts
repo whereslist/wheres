@@ -4,6 +4,7 @@ import { environment } from 'src/environments/environment';
 import { PlaceRequest } from './place-request';
 import { Observable } from 'rxjs';
 import { PlaceResponse } from './place-response';
+import { CategoryResponse } from 'src/app/core/data-access/model/category-response';
 
 @Injectable({ providedIn: 'root' })
 export class PlaceService {
@@ -13,6 +14,10 @@ export class PlaceService {
 
     getPlacesByPlaceOwner(): Observable<any> {
         return this.httpClient.get<any>(`${this.url}/auth/places/current`)
+    }
+
+    getCategoryByPlaceId(placeId: string): Observable<CategoryResponse> {
+        return this.httpClient.get<CategoryResponse>(`${this.url}/auth/places/${placeId}/category`);
     }
 
     findByAliasName(aliasName: string): Observable<any> {

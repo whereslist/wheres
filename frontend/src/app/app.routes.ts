@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { CategoryComponent } from './categories/feature/category.component';
+import { CategoryComponent } from './categories/feature/category/category.component';
 import { authGuard } from './core/data-access/auth.guard';
 import { loggedInGuard } from './core/data-access/logged-in.guard';
 import { HomeComponent } from './core/feature/home/home.component';
