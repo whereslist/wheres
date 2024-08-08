@@ -8,20 +8,10 @@
     <p>Nacionalidade é a informação pessoal usada para confirmar sua identidade no Wheres.
     </p>
     <div class="margin-container">
-        <form [formGroup]="form">
-            <!--select nationality-->
-            <div class="input-group">
-                <mat-form-field appearance="outline" class="full-width">
-                    <mat-label>Selecione sua nacionalidade</mat-label>
-                    <select matNativeControl required formControlName="nationalityId">
-                        <option value="" disabled selected>Selecione</option>
-                        @for (nationality of nationalities; track nationality) {
-                        <option [value]="nationality.id">{{nationality.name}}</option>
-                        }
-                    </select>
-                </mat-form-field>
-            </div>
-        </form>
+        <!--select nationality-->
+        <div class="input-group">
+            <nationality-form (nationalityIdSubmit)="onNationalityChange($event)"></nationality-form>
+        </div>
         <h5>Ao salvar, você usará a nacionalidade atualizada para confirmar sua identidade.</h5>
         <div class="button">
             <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
