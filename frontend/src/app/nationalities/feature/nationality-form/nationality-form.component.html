@@ -1,5 +1,5 @@
 <form [formGroup]="form">
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field [appearance]="appearance" class="full-width">
         <mat-label>Selecione sua nacionalidade</mat-label>
         <select matNativeControl required formControlName="nationalityId">
             <option value="" disabled selected>Selecione</option>

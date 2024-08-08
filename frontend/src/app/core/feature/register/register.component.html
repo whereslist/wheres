@@ -91,15 +91,8 @@
 					<!--select nationality-->
 					<div class="input-group">
 						<mat-label class="label">Nacionalidade</mat-label>
-						<mat-form-field class="full-width">
-							<mat-label>Selecione sua nacionalidade</mat-label>
-							<select matNativeControl required formControlName="nationalityId">
-								<option value="" disabled selected>Selecione</option>
-								@for (nationality of nationalities; track nationality) {
-								<option [value]="nationality.id">{{nationality.name}}</option>
-								}
-							</select>
-						</mat-form-field>
+						<nationality-form appearance="fill"
+							(nationalityIdSubmit)="onNationalityChange($event)"></nationality-form>
 					</div>
 
 					<!--Country ID number-->

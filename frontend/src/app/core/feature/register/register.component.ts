@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -10,9 +10,9 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { Router, RouterLink } from '@angular/router';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
 import { AccountService } from 'src/app/accounts/data-access/account.service';
-import { NationalityService } from '../../../nationalities/data-access/nationality.service';
 import { Nationality } from '../../data-access/model/nationality';
 import { AccountRequest } from 'src/app/accounts/data-access/model/account-request';
+import { NationalityFormComponent } from 'src/app/nationalities/feature/nationality-form/nationality-form.component';
 
 @Component({
   selector: 'register',
@@ -27,21 +27,21 @@ import { AccountRequest } from 'src/app/accounts/data-access/model/account-reque
     MatRadioModule,
     MatCheckboxModule,
     WheresLogoComponent,
-    RouterLink
+    RouterLink,
+    NationalityFormComponent
   ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css'
 })
-export class RegisterComponent implements OnInit {
-  showFirstPage = true; // firstName, lastName, date of birth, gender
-  showSecondPage = false; // alias, nationality, country id number 
-  showThirdPage = false; // username, password, pin code, agrees
+export class RegisterComponent {
   hidePassword = true;
   hidePinCode = true;
   nationalities: Nationality[] = [];
   form!: FormGroup;
   private accountService = inject(AccountService);
-  private nationalityService = inject(NationalityService);
+  showFirstPage = true; // firstName, lastName, date of birth, gender
+  showSecondPage = false; // alias, nationality, country id number 
+  showThirdPage = false; // username, password, pin code, agrees
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
@@ -59,10 +59,32 @@ export class RegisterComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void {
-    this.nationalityService.list().subscribe(data => {
-      this.nationalities = data;
-    });
+  onSubmit(): void {
+    this.accountService.create(this.form.value as AccountRequest).subscribe(
+      {
+        next: () => {
+          this.router.navigate(['/login']);
+        },
+        error: (error) => {
+          console.log(error)
+        }
+      }
+    );
+  }
+
+  onNationalityChange(nationalityId: number): void {
+    this.form.get('nationalityId')?.setValue(nationalityId);
+  }
+
+  checkUsernameAvailability() {
+    this.accountService.isUsernameExists(this.form.value.username)
+      .subscribe(exists => {
+        if (exists) {
+          console.log('Nome de usuário indisponível');
+        } else {
+          console.log('Nome de usuário disponível');
+        }
+      });
   }
 
   goFirstPage() {
@@ -93,30 +115,6 @@ export class RegisterComponent implements OnInit {
 
   toggleShowThirdPage(): void {
     this.showThirdPage = !this.showThirdPage;
-  }
-
-  onSubmit(): void {
-    this.accountService.create(this.form.value as AccountRequest).subscribe(
-      {
-        next: () => {
-          this.router.navigate(['/login']);
-        },
-        error: (error) => {
-          console.log(error)
-        }
-      }
-    );
-  }
-
-  checkUsernameAvailability() {
-    this.accountService.isUsernameExists(this.form.value.username)
-      .subscribe(exists => {
-        if (exists) {
-          console.log('Nome de usuário indisponível');
-        } else {
-          console.log('Nome de usuário disponível');
-        }
-      });
   }
 
 }
