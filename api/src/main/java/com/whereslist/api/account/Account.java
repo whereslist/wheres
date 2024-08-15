@@ -80,14 +80,14 @@ public final class Account implements Serializable {
     /**
      * The security information of the account.
      */
-    @OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true)
+    @OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true, fetch = FetchType.LAZY)
     private AccountSecurityDetail accountSecurityDetail;
 
     /**
      * The person of the account.
      */
     @JsonIgnore
-    @OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true)
+    @OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true, fetch = FetchType.LAZY)
     private Person person;
 
     /**

@@ -31,15 +31,11 @@ export class AccountFormComponent implements OnInit {
   account!: AccountResponse;
   isEditModeName = false;
   formName!: FormGroup;
-  formGender!: FormGroup
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService, private accountSecurityDetailService: AccountSecurityDetailService) {
     this.formName = this.formBuilder.group({
       firstName: ['', Validators.required],
       lastName: ['', Validators.required]
-    });
-    this.formGender = this.formBuilder.group({
-      gender: ['', Validators.required]
     });
   }
 
@@ -50,21 +46,13 @@ export class AccountFormComponent implements OnInit {
         firstName: data.firstName,
         lastName: data.lastName,
       });
-      this.formGender.patchValue({
-        gender: data.gender
-      });
     });
   }
 
   onSave(): void {
     this.accountService.patchBasicInformation(this.formName.value as AccountBasicInformation).subscribe({
       next: () => {
-        this.accountSecurityDetailService.patchGender(this.formGender.value).subscribe({
-          next: () => {
-            window.location.reload();
-          },
-          error: (error) => { console.log(error) }
-        });
+        console.log('Ok');
       },
       error: (error) => { console.log(error) }
     });

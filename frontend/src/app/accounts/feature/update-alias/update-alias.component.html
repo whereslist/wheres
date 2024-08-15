@@ -3,23 +3,22 @@
         <button (click)="goBack()" mat-icon-button aria-label="Voltar">
             <mat-icon>arrow_back</mat-icon>
         </button>
-        Atualizar alias
+        Atualizar apelido
     </h2>
-    <p>Alias é a informação pública usada para as pessoas te encontrarem no Wheres.</p>
+    <p>Apelido é a informação pública usada para as pessoas te encontrarem no Wheres.</p>
     <div class="margin-container">
-
         <form [formGroup]="form">
             <!--Alias-->
             <div class="input-group">
                 <mat-form-field appearance="outline" class="full-width">
-                    <mat-label>Alias</mat-label>
+                    <mat-label>Apelido</mat-label>
+                    <span matTextPrefix>&amp;</span>
                     <input matInput [type]="'text'" formControlName="aliasName">
                     <mat-icon matSuffix>edit</mat-icon>
                 </mat-form-field>
             </div>
         </form>
-        <h5>Ao salvar, você será encontrado pelo seu novo alias.</h5>
-
+        <h5>Ao salvar, você será encontrado pelo seu novo apelido.</h5>
         <div class="button">
             <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
         </div>

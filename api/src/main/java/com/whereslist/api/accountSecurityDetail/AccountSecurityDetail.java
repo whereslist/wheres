@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.Account;
+import com.whereslist.api.country.Country;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.shared.enumerator.Gender;
 
@@ -63,11 +64,18 @@ public final class AccountSecurityDetail implements Serializable {
     private Account account;
 
     /**
-     * The country ID of the account holder.
+     * The country of residence of the account holder.
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="country_of_residence_id", nullable = false)
+    private Country countryOfResidence;
      */
-    @Column(name = "country_id_number", nullable = false)
+
+    /**
+     * The ID number in the country of residence of the account holder.
+     */
+    @Column(name = "id_number", nullable = false)
     @JsonIgnore
-    @NotBlank(message = "The ID cannot be blank")
+    @NotBlank(message = "The ID number cannot be blank")
     private String countryIDNumber;
 
     /**

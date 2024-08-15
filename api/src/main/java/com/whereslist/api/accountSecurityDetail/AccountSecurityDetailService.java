@@ -44,40 +44,40 @@ public class AccountSecurityDetailService {
     }
 
     @Transactional
-    public AccountSecurityDetail updateCountryIDNumber(String countryIDNumber) {
+    public void updateCountryIDNumber(String countryIDNumber) {
 
         Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 
         AccountSecurityDetail accountSecurityDetail = account.getAccountSecurityDetail();
         accountSecurityDetail.setCountryIDNumber(countryIDNumber);
 
-        return accountSecurityDetailRepository.save(accountSecurityDetail);
+        accountSecurityDetailRepository.save(accountSecurityDetail);
     }
 
     @Transactional
-    public AccountSecurityDetail updateDateOfBirth(LocalDate dateOfBirth) {
+    public void updateDateOfBirth(LocalDate dateOfBirth) {
 
         Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 
         AccountSecurityDetail accountSecurityDetail = account.getAccountSecurityDetail();
         accountSecurityDetail.setDateOfBirth(dateOfBirth);
 
-        return accountSecurityDetailRepository.save(accountSecurityDetail);
+        accountSecurityDetailRepository.save(accountSecurityDetail);
     }
 
     @Transactional
-    public AccountSecurityDetail updateGender(String gender) {
+    public void updateGender(String gender) {
 
         Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 
         AccountSecurityDetail accountSecurityDetail = account.getAccountSecurityDetail();
         accountSecurityDetail.setGender(Gender.convertValue(gender));
 
-        return accountSecurityDetailRepository.save(accountSecurityDetail);
+        accountSecurityDetailRepository.save(accountSecurityDetail);
     }
 
     @Transactional
-    public AccountSecurityDetail updateNationality(Long nationalityId) {
+    public void updateNationality(Long nationalityId) {
 
         Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
         Nationality nationality = nationalityService.findById(nationalityId);
@@ -85,18 +85,18 @@ public class AccountSecurityDetailService {
         AccountSecurityDetail accountSecurityDetail = account.getAccountSecurityDetail();
         accountSecurityDetail.setNationality(nationality);
 
-        return accountSecurityDetailRepository.save(accountSecurityDetail);
+        accountSecurityDetailRepository.save(accountSecurityDetail);
     }
 
     @Transactional
-    public AccountSecurityDetail updatePinCode(String pinCode) {
+    public void updatePinCode(String pinCode) {
 
         Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 
         AccountSecurityDetail accountSecurityDetail = account.getAccountSecurityDetail();
         accountSecurityDetail.setPinCode(passwordEncoder.encode(pinCode));
 
-        return accountSecurityDetailRepository.save(accountSecurityDetail);
+        accountSecurityDetailRepository.save(accountSecurityDetail);
     }
 
 }
