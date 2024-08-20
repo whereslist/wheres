@@ -13,6 +13,8 @@ import org.hibernate.validator.constraints.Length;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * The Account entity represents user account in the application.
@@ -118,8 +120,9 @@ public final class Account implements Serializable {
     /**
      * The role of the account in the system.
      */
-    @Column(name = "role", nullable = false)
     @Enumerated(EnumType.STRING)
-    private Role role;
+    @CollectionTable(name = "account_roles", joinColumns = @JoinColumn(name = "account_id"))
+    @ElementCollection(targetClass = Role.class, fetch = FetchType.EAGER)
+    private Set<Role> roles = new HashSet<>();
 
 }

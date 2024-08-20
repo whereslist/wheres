@@ -34,84 +34,89 @@ import java.util.List;
 @EnableMethodSecurity
 @EnableWebSecurity
 public class SecurityConfig<S extends Session> {
-	private final FindByIndexNameSessionRepository<S> sessionRepository;
-	private final UserDetailService userDetailService;
+    private final FindByIndexNameSessionRepository<S> sessionRepository;
+    private final UserDetailService userDetailService;
 
-	public SecurityConfig(FindByIndexNameSessionRepository<S> sessionRepository, UserDetailService userDetailService) {
-		this.sessionRepository = sessionRepository;
-		this.userDetailService = userDetailService;
-	}
+    public SecurityConfig(FindByIndexNameSessionRepository<S> sessionRepository, UserDetailService userDetailService) {
+        this.sessionRepository = sessionRepository;
+        this.userDetailService = userDetailService;
+    }
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
 
-		HeaderWriterLogoutHandler clearSiteData = new HeaderWriterLogoutHandler(
-				new ClearSiteDataHeaderWriter(Directive.ALL));
+        HeaderWriterLogoutHandler clearSiteData = new HeaderWriterLogoutHandler(
+                new ClearSiteDataHeaderWriter(Directive.ALL));
 
-		httpSecurity.cors(Customizer.withDefaults()).csrf(csrf -> csrf.
-				ignoringRequestMatchers("/h2-console/**").disable())
-				.authorizeHttpRequests(authorize -> authorize
-						.requestMatchers("/h2-console/**").permitAll()
-						.requestMatchers("/api/public/**").permitAll()
-						.requestMatchers("/api/auth/**").hasAnyRole("ADMIN", "USER")
-						.requestMatchers("/api/private/**").hasRole("ADMIN")
-						.anyRequest().authenticated())
-				.userDetailsService(userDetailService)
-				.sessionManagement(session -> session
-						.sessionFixation().migrateSession()
-						.invalidSessionUrl("/api/public/authentication/login?invalid")
-						.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED).maximumSessions(2)
-						.maxSessionsPreventsLogin(false).expiredUrl("/api/public/authentication/login?expired")
-						.sessionRegistry(sessionRegistry()))
-				.logout(logout -> logout
-						.addLogoutHandler(clearSiteData)
-						.deleteCookies("SESSION")
-						.invalidateHttpSession(true)
-						.logoutUrl("/api/auth/authentication/logout")
-						.logoutSuccessUrl("/api/public/authentication/login?logout")
-						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.OK)))
-				.httpBasic(Customizer.withDefaults())
-				.headers(httpSecurityHeadersConfigurer -> {
-				    httpSecurityHeadersConfigurer.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable);
-				 });
+        httpSecurity.cors(Customizer.withDefaults()).csrf(csrf -> csrf.
+                        ignoringRequestMatchers("/h2-console/**").disable())
+                .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/h2-console/**").permitAll()
+                        .requestMatchers("/api/auth/places/**").hasAnyRole("PLACE_OWNER", "PLACE_MANAGER")
+                        .requestMatchers("/api/auth/events/**").hasAnyRole("EVENT_ORGANIZER", "EVENT_MANAGER")
+                        .requestMatchers("/api/auth/products/**").hasAnyRole("PRODUCT_OWNER", "PRODUCT_MANAGER")
+                        .requestMatchers("/api/auth/services/**").hasAnyRole("SERVICE_ORGANIZER", "SERVICE_MANAGER")
+                        .requestMatchers("/api/auth/**").hasRole("USER")
+                        .requestMatchers("/api/private/places/**").hasRole("PLACE_OWNER")
+                        .requestMatchers("/api/private/events/**").hasRole("EVENT_ORGANIZER")
+                        .requestMatchers("/api/private/products/**").hasRole("PRODUCT_OWNER")
+                        .requestMatchers("/api/private/services/**").hasRole("SERVICE_ORGANIZER")
+                        .requestMatchers("/api/public/**").permitAll()
+                        .anyRequest().authenticated())
+                .userDetailsService(userDetailService)
+                .sessionManagement(session -> session
+                        .sessionFixation().migrateSession()
+                        .invalidSessionUrl("/api/public/authentication/login?invalid")
+                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED).maximumSessions(2)
+                        .maxSessionsPreventsLogin(false).expiredUrl("/api/public/authentication/login?expired")
+                        .sessionRegistry(sessionRegistry()))
+                .logout(logout -> logout
+                        .addLogoutHandler(clearSiteData)
+                        .deleteCookies("SESSION")
+                        .invalidateHttpSession(true)
+                        .logoutUrl("/api/auth/authentication/logout")
+                        .logoutSuccessUrl("/api/public/authentication/login?logout")
+                        .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.OK)))
+                .httpBasic(Customizer.withDefaults())
+                .headers(httpSecurityHeadersConfigurer -> httpSecurityHeadersConfigurer.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable));
 
-		return httpSecurity.build();
-	}
+        return httpSecurity.build();
+    }
 
-	@Bean
-	CorsConfigurationSource corsConfigurationSource() {
-		CorsConfiguration configuration = new CorsConfiguration();
-		configuration.setAllowedOrigins(List.of("http://localhost:4200"));
-		configuration.setAllowedMethods(
-				Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD", "TRACE", "CONNECT"));
-		configuration.setAllowedHeaders(List.of("Accept", "Cookie", "Set-Cookie", "Origin", "Content-Type", "Depth",
-				"User-Agent", "If-Modified-Since", "Cache-Control", "Authorization", "X-Req", "X-File-Size",
-				"X-Requested-With", "X-File-Name"));
-		configuration.setExposedHeaders(List.of("Cookie", "Set-Cookie", "Authorization"));
-		configuration.setAllowCredentials(true);
-		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-		source.registerCorsConfiguration("/**", configuration);
-		return source;
-	}
+    @Bean
+    CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(List.of("http://localhost:4200"));
+        configuration.setAllowedMethods(
+                Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD", "TRACE", "CONNECT"));
+        configuration.setAllowedHeaders(List.of("Accept", "Cookie", "Set-Cookie", "Origin", "Content-Type", "Depth",
+                "User-Agent", "If-Modified-Since", "Cache-Control", "Authorization", "X-Req", "X-File-Size",
+                "X-Requested-With", "X-File-Name"));
+        configuration.setExposedHeaders(List.of("Cookie", "Set-Cookie", "Authorization"));
+        configuration.setAllowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", configuration);
+        return source;
+    }
 
     @Bean
     SpringSessionBackedSessionRegistry<S> sessionRegistry() {
-		return new SpringSessionBackedSessionRegistry<>(this.sessionRepository);
-	}
+        return new SpringSessionBackedSessionRegistry<>(this.sessionRepository);
+    }
 
     @Bean
     HttpSessionEventPublisher httpSessionEventPublisher() {
-		return new HttpSessionEventPublisher();
-	}
+        return new HttpSessionEventPublisher();
+    }
 
     @Bean
     AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration)
             throws Exception {
-		return authenticationConfiguration.getAuthenticationManager();
-	}
+        return authenticationConfiguration.getAuthenticationManager();
+    }
 
     @Bean
     PasswordEncoder passwordEncoder() {
-		return new BCryptPasswordEncoder();
-	}
+        return new BCryptPasswordEncoder();
+    }
 }

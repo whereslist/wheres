@@ -76,6 +76,11 @@ public class AccountService {
     }
 
     @Transactional
+    public void save(Account account){
+        accountRepository.save(account);
+    }
+
+    @Transactional
     public void updateUsername(HttpServletRequest request, HttpServletResponse response, Authentication authentication,
                                UsernameRequestDTO usernameRequestDTO) {
 

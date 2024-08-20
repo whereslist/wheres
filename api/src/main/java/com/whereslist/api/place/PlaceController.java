@@ -3,9 +3,7 @@ package com.whereslist.api.place;
 import com.whereslist.api.address.Address;
 import com.whereslist.api.category.Category;
 import com.whereslist.api.closedDays.ClosedDay;
-import com.whereslist.api.closedDays.WeeklyClosedDays;
 import com.whereslist.api.openingHour.OpeningHour;
-import com.whereslist.api.openingHour.WeeklyOpeningHours;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -88,7 +86,7 @@ public class PlaceController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PostMapping("/auth/places")
+    @PostMapping("/public/places")
     public ResponseEntity<Place> create(@RequestBody @Valid PlaceRequestDTO placeRequestDTO) {
         Place createdPlace = placeService.create(placeRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdPlace);
@@ -98,7 +96,7 @@ public class PlaceController {
      * @PutMapping("/private/places/{placeId}") public ResponseEntity<Place>
      * update(@PathVariable @NotNull @Positive @NonNull Long placeId,
      *
-     * @RequestBody @Valid Place place) { Optional<Place> updatedPlace =
+     * @RequestBody (@Valid Place place) { Optional<Place> updatedPlace =
      * placeService.update(placeId, place); return updatedPlace.map(recordUpdated ->
      * ResponseEntity.ok().body(recordUpdated))
      * .orElse(ResponseEntity.notFound().build()); }

@@ -124,8 +124,10 @@ public class PlaceService {
             place.setPlaceOwner(placeOwner.get());
         } else {
             PlaceOwner newPlaceOwner = new PlaceOwner();
-            account.setRole(Role.ROLE_ADMIN);
+            account.getRoles().add(Role.ROLE_PLACE_OWNER);
+            accountService.save(account);
             newPlaceOwner.setAccount(account);
+
             place.setPlaceOwner(newPlaceOwner);
         }
 

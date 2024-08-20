@@ -28,8 +28,8 @@ public class PlaceOwnerService {
 
 	public PlaceOwner create(PlaceOwner placeOwner) {
 
-		if (placeOwner.getAccount().getRole().equals(Role.ROLE_USER)) {
-			placeOwner.getAccount().setRole(Role.ROLE_ADMIN);
+		if (placeOwner.getAccount().getRoles().contains(Role.ROLE_USER)) {
+			placeOwner.getAccount().getRoles().add(Role.ROLE_PLACE_OWNER);
 		}
 
 		return placeOwnerRepository.save(placeOwner);

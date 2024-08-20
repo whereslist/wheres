@@ -79,7 +79,7 @@ public final class AccountRequestMapper {
         account.setAccountNonLocked(true);
         account.setCredentialsNonExpired(true);
         account.setEnabled(true);
-        account.setRole(Role.ROLE_USER);
+        account.getRoles().add(Role.ROLE_USER);
 
         return account;
     }
