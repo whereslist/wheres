@@ -1,5 +1,6 @@
 package com.whereslist.api.accountSecurityDetail;
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,7 +27,7 @@ public class AccountSecurityDetailController {
     }
 
     @PostMapping("/public/account-security-details/questions-validation")
-    public String questionsValidation(@RequestBody AccountSecurityDetailRequestDTO accountSecurityDetailRequestDTO,
+    public String questionsValidation(@RequestBody @Valid AccountSecurityDetailRequestDTO accountSecurityDetailRequestDTO,
                                       HttpSession session) {
 
         AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = (AccountSecurityDetailResponseDTO) session
@@ -88,7 +89,7 @@ public class AccountSecurityDetailController {
     }
 
     @PatchMapping("/auth/account-security-details/patch-pin-code")
-    public ResponseEntity<Void> patchPinCode(@RequestBody PinCodeRequestDTO pinCodeRequestDTO) {
+    public ResponseEntity<Void> patchPinCode(@RequestBody @Valid PinCodeRequestDTO pinCodeRequestDTO) {
         try {
             accountSecurityDetailService.updatePinCode(pinCodeRequestDTO.pinCode());
             return ResponseEntity.ok().build();

@@ -7,7 +7,6 @@ import java.time.LocalDate;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.Account;
-import com.whereslist.api.country.Country;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.shared.enumerator.Gender;
 
@@ -105,5 +104,6 @@ public final class AccountSecurityDetail implements Serializable {
      */
     @Column(name = "pin_code", nullable = false)
     @JsonIgnore
+    @NotBlank(message = "The pin code cannot be blank")
     private String pinCode;
 }

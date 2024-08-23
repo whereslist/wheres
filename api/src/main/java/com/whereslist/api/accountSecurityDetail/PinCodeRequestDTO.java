@@ -1,5 +1,7 @@
 package com.whereslist.api.accountSecurityDetail;
 
-public record PinCodeRequestDTO(String pinCode) {
+import com.whereslist.api.shared.validation.annotation.ValidPinCode;
+
+public record PinCodeRequestDTO(@ValidPinCode String pinCode) {
 
 }
