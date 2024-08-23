@@ -18,6 +18,9 @@
 			@if(mustShowMyCreationsLink()){
 			<button mat-menu-item routerLink="/my-creations">Gerenciar criações</button>
 			}
+			@if(mustShowCreateLink()){
+				<button mat-menu-item routerLink="/create">Criar</button>
+				}
 			<mat-divider></mat-divider>
 			<button mat-menu-item (click)="logout()">Sair</button>
 		</mat-menu>

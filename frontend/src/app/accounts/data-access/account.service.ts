@@ -25,7 +25,7 @@ export class AccountService {
     return this.httpClient.post<AccountRequest>(`${this.url}/public/accounts`, record);
   }
 
-  findAccountSecurityDetailsByUsername(username: UserVerificationRequirement): Observable<any> {
+  findAccountSecurityDetailsByUsername(username: any): Observable<any> {
     return this.httpClient.post(`${this.url}/public/accounts/find-security-detail`, username, { responseType: 'text' });
   }
 

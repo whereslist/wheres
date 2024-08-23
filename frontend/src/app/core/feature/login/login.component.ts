@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,6 +10,7 @@ import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } fr
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../data-access/auth.service';
 import { Login } from '../../data-access/model/login';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'login',
@@ -28,6 +29,7 @@ import { Login } from '../../data-access/model/login';
   styleUrls: ['./login.component.css', '../../../shared/ui/shared-card.css']
 })
 export class LoginComponent {
+  private _snackBar = inject(MatSnackBar);
   formLogin!: FormGroup;
   hide = true;
 
@@ -44,7 +46,7 @@ export class LoginComponent {
         next: () => {
           window.location.href = '/';
         },
-        error: (error) => { console.log(error) }
+        error: (error) => { this._snackBar.open('Falha no login. Verifique suas informações.', 'Fechar'); }
       });
   }
 }

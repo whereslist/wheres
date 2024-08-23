@@ -1,6 +1,8 @@
-<mat-toolbar color="primary">
+<mat-toolbar>
   <div class="input-container">
+    @if(mustShowTitle()){
     <a href="/" (click)="goToHome()" class="title">WHERES</a>
+    }
     @if(mustShowSearchInput()){
     <search-input></search-input>
     }

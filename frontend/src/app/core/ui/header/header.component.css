@@ -1,5 +1,5 @@
 mat-toolbar{
-	background-color: rgb(40, 180, 235);
+	background-color: #00bfff; /* ceu azul profundo: 00bfff, ceu azul claro: 87cefa, ceu azul: 87ceeb*/
 }
 
 .input-container {
@@ -8,7 +8,6 @@ mat-toolbar{
 }
 
 .title {
-	color: black;
 	font-family: Bell-Centennial-Std-Name-Number;
 	font-size: large;
 }

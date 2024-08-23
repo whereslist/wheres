@@ -1,9 +1,10 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 
 import { CommonModule } from '@angular/common';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { SearchInputComponent } from 'src/app/shared/ui/search-input/search-input.component';
+import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
 
 @Component({
   selector: 'header',
@@ -12,6 +13,7 @@ import { SearchInputComponent } from 'src/app/shared/ui/search-input/search-inpu
     CommonModule,
     MatToolbarModule,
     SearchInputComponent,
+    WheresLogoComponent,
     RouterLink
   ],
   templateUrl: './header.component.html',
@@ -34,6 +36,11 @@ export class HeaderComponent implements OnInit {
     const prohibitedRoutes = ['/login', '/register', '/find-account', '/questions-validation', '/change-password'];
 
     return currentRoute !== '/' && !prohibitedRoutes.some(route => currentRoute.startsWith(route));
+  }
+
+  mustShowTitle(): boolean {
+    const currentRoute = this.router.url;
+    return currentRoute !== '/';
   }
 
   goToHome(): void {

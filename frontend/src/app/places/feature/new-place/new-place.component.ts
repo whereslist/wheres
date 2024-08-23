@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { FormControl, FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -9,9 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { Router, RouterLink } from '@angular/router';
-import { CategoryService } from 'src/app/categories/data-access/category.service';
 import { AsyncPipe } from '@angular/common';
-import { CategoryResponse } from 'src/app/core/data-access/model/category-response';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { OpeningHourFormComponent } from 'src/app/opening-hour/ui/opening-hour-form/opening-hour-form.component';
 import { WeeklyOpeningHourComponent } from 'src/app/opening-hour/feature/weekly-opening-hour/weekly-opening-hour.component';
@@ -20,11 +18,11 @@ import { OpeningHourRequest } from 'src/app/opening-hour/data-access/model/openi
 import { ClosedDayRequest } from 'src/app/opening-hour/data-access/model/closed-day-request';
 import { PlaceRequest } from '../../data-access/place-request';
 import { PlaceService } from '../../data-access/place.service';
-import { Observable, map, startWith } from 'rxjs';
 import { AddressFormComponent } from 'src/app/addresses/feature/address-form/address-form.component';
 import { AddressRequest } from 'src/app/addresses/data-access/model/address-request';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 import { CategoryFormComponent } from "../../../categories/feature/category-form/category-form.component";
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'new-place',
@@ -61,6 +59,7 @@ export class NewPlaceComponent implements OnInit {
   newPlaceForm!: FormGroup;
   private placeService = inject(PlaceService);
   private navigationService = inject(NavigationService);
+  private _snackBar = inject(MatSnackBar);
   showFirstPage = true;
   showSecondPage = false;
   showThirdPage = false;
@@ -117,10 +116,11 @@ export class NewPlaceComponent implements OnInit {
     this.placeService.create(this.newPlaceForm.value as PlaceRequest).subscribe(
       {
         next: () => {
-          console.log('OK');
+          this._snackBar.open('Lugar criado com sucesso!', 'Ok');
+          this.router.navigate(['/my-creations']);
         },
         error: (error) => {
-          console.log(error)
+          this._snackBar.open('Falha ao criar um lugar.', 'Fechar');
         }
       }
     );

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -9,6 +9,7 @@ import { Router, RouterLink } from '@angular/router';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
 import { AccountSecurityDetail } from '../../../accounts/data-access/model/account-security-detail';
 import { AccountSecurityDetailService } from 'src/app/accounts/data-access/account-secury-detail.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'questions-validation',
@@ -28,8 +29,10 @@ import { AccountSecurityDetailService } from 'src/app/accounts/data-access/accou
 })
 export class QuestionsValidationComponent {
   form!: FormGroup;
+  private accountSecurityDetailService = inject(AccountSecurityDetailService);
+  private _snackBar = inject(MatSnackBar);
 
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountSecurityDetailService: AccountSecurityDetailService) {
+  constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
       countryIDNumber: ['', Validators.required],
       dateOfBirth: ['', Validators.required],
@@ -44,7 +47,7 @@ export class QuestionsValidationComponent {
           this.router.navigate(['/change-password']);
         },
         error: (error) => {
-          console.log(error);
+          this._snackBar.open('Informações inválidas. Tente novamente desde o início.', 'Fechar');
           this.router.navigate(['/find-account']);
         }
       }

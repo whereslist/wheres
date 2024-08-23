@@ -13,6 +13,7 @@ import { AccountService } from 'src/app/accounts/data-access/account.service';
 import { Nationality } from '../../data-access/model/nationality';
 import { AccountRequest } from 'src/app/accounts/data-access/model/account-request';
 import { NationalityFormComponent } from 'src/app/nationalities/feature/nationality-form/nationality-form.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'register',
@@ -39,6 +40,7 @@ export class RegisterComponent {
   nationalities: Nationality[] = [];
   form!: FormGroup;
   private accountService = inject(AccountService);
+  private _snackBar = inject(MatSnackBar);
   showFirstPage = true; // firstName, lastName, date of birth, gender
   showSecondPage = false; // alias, nationality, country id number 
   showThirdPage = false; // username, password, pin code, agrees
@@ -63,10 +65,11 @@ export class RegisterComponent {
     this.accountService.create(this.form.value as AccountRequest).subscribe(
       {
         next: () => {
+          this._snackBar.open('Conta criada com sucesso.', 'Ok');
           this.router.navigate(['/login']);
         },
-        error: (error) => {
-          console.log(error)
+        error: () => {
+          this._snackBar.open('Falha ao criar uma conta.', 'Fechar');
         }
       }
     );

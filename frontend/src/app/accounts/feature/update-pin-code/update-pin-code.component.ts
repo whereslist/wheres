@@ -9,17 +9,18 @@ import { Router } from '@angular/router';
 import { AccountService } from '../../data-access/account.service';
 import { AccountSecurityDetailService } from '../../data-access/account-secury-detail.service';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'update-pin-code',
   standalone: true,
   imports: [
-    MatButtonModule, 
-    ReactiveFormsModule, 
-    FormsModule, 
-    MatFormFieldModule, 
-    MatInputModule, 
-    MatRadioModule, 
+    MatButtonModule,
+    ReactiveFormsModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatRadioModule,
     MatIconModule
   ],
   templateUrl: './update-pin-code.component.html',
@@ -27,8 +28,9 @@ import { NavigationService } from 'src/app/shared/data-access/navigation.service
 })
 export class UpdatePinCodeComponent {
   form!: FormGroup;
-  hidePinCode= true;
+  hidePinCode = true;
   private navigationService = inject(NavigationService);
+  private _snackbar = inject(MatSnackBar);
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService, private accountSecurityDetailService: AccountSecurityDetailService) {
     this.form = this.formBuilder.group({
@@ -40,9 +42,12 @@ export class UpdatePinCodeComponent {
     this.accountSecurityDetailService.patchPinCode(this.form.value).subscribe(
       {
         next: () => {
-          console.log("OK");
+          this._snackbar.open('Pin code salvo com sucesso', 'Ok');
+          this.navigationService.goBack();
         },
-        error: (error) => { console.log(error) }
+        error: () => {
+          this._snackbar.open('Erro ao salvar pin code', 'Fechar');
+        }
       });
   }
 

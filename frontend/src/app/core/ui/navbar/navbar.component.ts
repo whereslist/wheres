@@ -4,6 +4,7 @@ import { AuthService } from '../../data-access/auth.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'navbar',
@@ -12,7 +13,8 @@ import { MatDividerModule } from '@angular/material/divider';
     RouterLink,
     MatButtonModule,
     MatMenuModule,
-    MatDividerModule
+    MatDividerModule,
+    MatIconModule
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css'
@@ -49,6 +51,10 @@ export class NavbarComponent implements OnInit {
 
   mustShowMyCreationsLink(): boolean {
     return !this.getCurrentRoute().startsWith('/my-creations');
+  }
+
+  mustShowCreateLink(): boolean {
+    return !this.getCurrentRoute().startsWith('/create');
   }
 
   mustShowSettingsLink(): boolean {
