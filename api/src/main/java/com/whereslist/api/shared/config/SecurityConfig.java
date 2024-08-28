@@ -36,6 +36,14 @@ import java.util.List;
 public class SecurityConfig<S extends Session> {
     private final FindByIndexNameSessionRepository<S> sessionRepository;
     private final UserDetailService userDetailService;
+    private static final String[] SWAGGER_WHITELIST = {
+            "/swagger-ui/**",
+            "/v3/api-docs/**",
+            "/swagger-resources/**",
+            "/swagger-resources"
+    };
+
+    private static final String[] WHITELIST = {"/h2-console/**"};
 
     public SecurityConfig(FindByIndexNameSessionRepository<S> sessionRepository, UserDetailService userDetailService) {
         this.sessionRepository = sessionRepository;
@@ -49,9 +57,10 @@ public class SecurityConfig<S extends Session> {
                 new ClearSiteDataHeaderWriter(Directive.ALL));
 
         httpSecurity.cors(Customizer.withDefaults()).csrf(csrf -> csrf.
-                        ignoringRequestMatchers("/h2-console/**").disable())
+                        ignoringRequestMatchers(WHITELIST).disable())
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/h2-console/**").permitAll()
+                        .requestMatchers(WHITELIST).permitAll()
+                        .requestMatchers(SWAGGER_WHITELIST).permitAll()
                         .requestMatchers("/api/auth/places/**").hasAnyRole("PLACE_OWNER", "PLACE_MANAGER")
                         .requestMatchers("/api/auth/events/**").hasAnyRole("EVENT_ORGANIZER", "EVENT_MANAGER")
                         .requestMatchers("/api/auth/products/**").hasAnyRole("PRODUCT_OWNER", "PRODUCT_MANAGER")

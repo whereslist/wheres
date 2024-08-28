@@ -13,12 +13,15 @@ import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
+@Validated
 public class AccountController {
     private static final String SECURITY_DETAIL = "AccountSecurityDetail";
     private final AccountService accountService;
@@ -55,14 +58,26 @@ public class AccountController {
     }
 
     @PostMapping("/public/accounts/find-security-detail")
-    public String findSecurityDetailsByUsername(@RequestBody @NotBlank String username, HttpSession session) {
+    public ResponseEntity<?> findSecurityDetailsByUsername(@RequestBody UsernameRequestDTO username, HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+
+        if (session == null) {
+            session = request.getSession(true);
+        }
+
+        if (username.username() == null) {
+            throw new IllegalArgumentException("Username cannot be null");
+        }
 
         AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = accountSecurityDetailResponseMapper
-                .toDTO(accountService.findAccountByUsername(username)
-                        .orElseThrow(() -> new RecordNotFoundException(username)));
+                .toDTO(accountService.findAccountByUsername(username.username())
+                        .orElseThrow(() -> new RecordNotFoundException(username.username())));
 
         session.setAttribute(SECURITY_DETAIL, accountSecurityDetailResponseDTO);
-        return "redirect:/api/public/account-security-details/questions-validation";
+
+        Map<String, String> response = new HashMap<>();
+        response.put("redirectUrl", "/api/public/account-security-details/questions-validation");
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping("/public/accounts/change-password")

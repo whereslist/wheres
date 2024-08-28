@@ -13,6 +13,7 @@ import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.transaction.Transactional;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -43,7 +44,7 @@ public class AccountService {
         this.authService = authService;
     }
 
-    public Optional<Account> findAccountByUsername(String username) {
+    public Optional<Account> findAccountByUsername(@NotBlank String username) {
         return accountRepository.findByUsername(username);
     }
 
