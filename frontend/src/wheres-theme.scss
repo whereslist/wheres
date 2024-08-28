@@ -8,10 +8,13 @@ $wh-warn: mat.define-palette(mat.$red-palette);
 
 $wh-theme: mat.define-light-theme((
  color: (
+	theme-type: light,
   	primary: $wh-primary,
+	tertiary: mat.$blue-palette,
   	accent: $wh-accent,
   	warn: $wh-warn,
  ),
 ));
 
 @include mat.all-component-themes($wh-theme);
+//@include mat.color-variants-backwards-compatibility($wh-theme);

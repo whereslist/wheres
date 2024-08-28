@@ -43,7 +43,10 @@ export class FindAccountComponent {
         next: () => {
           this.router.navigate(['/questions-validation']);
         },
-        error: (error) => { this._snackBar.open('Nome de usuário inválido. Tente novamente.', 'Fechar'); }
+        error: (error) => {
+          console.log(error);
+          this._snackBar.open('Nome de usuário inválido. Tente novamente.', 'Fechar');
+        }
       }
     );
   }
