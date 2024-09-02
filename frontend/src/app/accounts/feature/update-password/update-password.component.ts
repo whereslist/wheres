@@ -1,13 +1,14 @@
-import { Component, inject } from '@angular/core';
-import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatRadioModule } from '@angular/material/radio';
-import { Router } from '@angular/router';
-import { AccountService } from '../../data-access/account.service';
-import { NavigationService } from 'src/app/shared/data-access/navigation.service';
+import {Component, inject} from '@angular/core';
+import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import {MatButtonModule} from '@angular/material/button';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatIconModule} from '@angular/material/icon';
+import {MatInputModule} from '@angular/material/input';
+import {MatRadioModule} from '@angular/material/radio';
+import {Router} from '@angular/router';
+import {AccountService} from '../../data-access/account.service';
+import {NavigationService} from 'src/app/shared/data-access/navigation.service';
+import {MatSnackBar} from "@angular/material/snack-bar";
 
 @Component({
   selector: 'app-update-password',
@@ -20,8 +21,10 @@ export class UpdatePasswordComponent {
   form!: FormGroup;
   hidePassword = true;
   private navigationService = inject(NavigationService);
+  private accountService = inject(AccountService);
+  private _snackBar = inject(MatSnackBar);
 
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService) {
+  constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
       password: ['', Validators.required]
     });
@@ -31,10 +34,11 @@ export class UpdatePasswordComponent {
     this.accountService.patchPassword(this.form.value).subscribe(
       {
         next: () => {
-          localStorage.clear();
-          window.location.href = '/login';
+          this._snackBar.open('Senha atualizada com sucesso.', 'Ok');
         },
-        error: (error) => { console.log(error) }
+        error: (error) => {
+          this._snackBar.open('Senha inválida. Tente novamente.', 'Fechar');
+        }
       });
   }
 
