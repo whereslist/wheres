@@ -51,7 +51,6 @@ public class AccountController {
         try {
             accountService.create(accountCreateRequestDTO);
         } catch (Exception exception) {
-            exception.printStackTrace();
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         return ResponseEntity.ok().build();
@@ -95,10 +94,9 @@ public class AccountController {
     }
 
     @PatchMapping("/auth/accounts/current/patch-username")
-    public ResponseEntity<Void> patchUsername(HttpServletRequest request, HttpServletResponse response,
-                                              Authentication authentication, @RequestBody @Valid UsernameRequestDTO usernameRequestDTO) {
+    public ResponseEntity<Void> patchUsername(HttpSession session, @RequestBody @Valid UsernameRequestDTO usernameRequestDTO) {
         try {
-            accountService.updateUsername(request, response, authentication, usernameRequestDTO);
+            accountService.updateUsername(session, usernameRequestDTO);
             return ResponseEntity.ok().build();
         } catch (RecordNotFoundException e) {
             return ResponseEntity.notFound().build();
@@ -108,10 +106,9 @@ public class AccountController {
     }
 
     @PatchMapping("/auth/accounts/current/patch-password")
-    public ResponseEntity<Void> patchPassword(HttpServletRequest request, HttpServletResponse response,
-                                              Authentication authentication, @RequestBody PasswordRequestDTO passwordRequestDTO) {
+    public ResponseEntity<Void> patchPassword(HttpSession session, @RequestBody PasswordRequestDTO passwordRequestDTO) {
         try {
-            accountService.updatePassword(request, response, authentication, passwordRequestDTO.password());
+            accountService.updatePassword(session, passwordRequestDTO.password());
             return ResponseEntity.ok().build();
         } catch (RecordNotFoundException e) {
             return ResponseEntity.notFound().build();
@@ -119,9 +116,9 @@ public class AccountController {
     }
 
     @PatchMapping("/auth/accounts/current/patch-basic-information")
-    public ResponseEntity<Void> patchBasicInformation(@RequestBody Map<String, Object> updates) {
+    public ResponseEntity<Void> patchBasicInformation(HttpSession session, @RequestBody Map<String, Object> updates) {
         try {
-            accountService.updateBasicInformation(updates);
+            accountService.updateBasicInformation(session, updates);
             return ResponseEntity.ok().build();
         } catch (RecordNotFoundException e) {
             return ResponseEntity.notFound().build();

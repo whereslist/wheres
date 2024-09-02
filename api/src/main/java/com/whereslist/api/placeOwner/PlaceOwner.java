@@ -22,7 +22,7 @@ public class PlaceOwner {
 
 	/** The account of the place owner. */
 	@JsonIgnore
-	@OneToOne(cascade = CascadeType.MERGE, optional = false)
+	@OneToOne(cascade = CascadeType.MERGE, optional = false, fetch = FetchType.LAZY)
 	private Account account;
 
 }

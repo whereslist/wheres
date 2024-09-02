@@ -12,6 +12,7 @@ import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.security.core.Authentication;
@@ -27,21 +28,21 @@ import java.util.Optional;
 @Service
 public class AccountService {
     private final AccountRepository accountRepository;
+    private final AuthService authService;
     private final AliasService aliasService;
     private final NationalityService nationalityService;
     private final AccountRequestMapper accountCreateRequestMapper;
     private final PasswordEncoder passwordEncoder;
-    private final AuthService authService;
 
-    public AccountService(AccountRepository accountRepository, AliasService aliasService,
+    public AccountService(AccountRepository accountRepository, AuthService authService, AliasService aliasService,
                           NationalityService nationalityService, AccountRequestMapper accountCreateRequestMapper,
-                          PasswordEncoder passwordEncoder, AuthService authService) {
+                          PasswordEncoder passwordEncoder) {
         this.accountRepository = accountRepository;
+        this.authService = authService;
         this.aliasService = aliasService;
         this.nationalityService = nationalityService;
         this.accountCreateRequestMapper = accountCreateRequestMapper;
         this.passwordEncoder = passwordEncoder;
-        this.authService = authService;
     }
 
     public Optional<Account> findAccountByUsername(@NotBlank String username) {
@@ -77,12 +78,12 @@ public class AccountService {
     }
 
     @Transactional
-    public void save(Account account){
+    public void save(Account account) {
         accountRepository.save(account);
     }
 
     @Transactional
-    public void updateUsername(HttpServletRequest request, HttpServletResponse response, Authentication authentication,
+    public void updateUsername(HttpSession session,
                                UsernameRequestDTO usernameRequestDTO) {
 
         Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
@@ -94,7 +95,7 @@ public class AccountService {
         account.setUsername(usernameRequestDTO.username());
 
         accountRepository.save(account);
-        authService.logoutSessions(request, response, authentication);
+        authService.refreshUserDetail(session, account.getUsername());
     }
 
     @Transactional
@@ -105,18 +106,18 @@ public class AccountService {
     }
 
     @Transactional
-    public void updatePassword(HttpServletRequest request, HttpServletResponse response, Authentication authentication,
+    public void updatePassword(HttpSession session,
                                String password) {
 
         Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 
         account.setPassword(passwordEncoder.encode(password));
         accountRepository.save(account);
-        authService.logoutSessions(request, response, authentication);
+        authService.refreshUserDetail(session, account.getUsername());
     }
 
     @Transactional
-    public void updateBasicInformation(Map<String, Object> updates) {
+    public void updateBasicInformation(HttpSession session, Map<String, Object> updates) {
 
         Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 
@@ -134,6 +135,7 @@ public class AccountService {
         });
 
         accountRepository.save(account);
+        authService.refreshUserDetail(session, account.getUsername());
     }
 
     @Transactional
@@ -141,5 +143,9 @@ public class AccountService {
         Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
         accountRepository.delete(account);
         authService.logoutSessions(request, response, authentication);
+    }
+
+    public void refreshUserDetail(HttpSession session, String username) {
+        this.authService.refreshUserDetail(session, username);
     }
 }

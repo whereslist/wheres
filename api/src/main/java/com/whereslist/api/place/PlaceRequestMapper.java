@@ -14,8 +14,8 @@ import java.util.List;
 public class PlaceRequestMapper {
 
     public Place toPlace(PlaceRequestDTO placeRequestDTO, Alias alias, Address address, Category category,
-            List<OpeningHour> openingHours, List<ClosedDay> closedDays) {
-   
+                         List<OpeningHour> openingHours, List<ClosedDay> closedDays) {
+
         if (placeRequestDTO == null) {
             return null;
         }
@@ -44,10 +44,10 @@ public class PlaceRequestMapper {
         }
         if (placeRequestDTO.openingHours() != null) {
             place.getInformation().getWeeklyOpeningHours().setOpeningHours(openingHours);
-        } 
+        }
         if (placeRequestDTO.closedDays() != null) {
             place.getInformation().getWeeklyClosedDays().setClosedDays(closedDays);
-        } 
+        }
         place.getFilter().setCommercial(placeRequestDTO.isCommercial());
         place.getFilter().setMobile(placeRequestDTO.isMobile());
         place.getFilter().setNature(placeRequestDTO.isNature());
@@ -55,5 +55,16 @@ public class PlaceRequestMapper {
         place.getFilter().setPublicSpace(placeRequestDTO.isPublicSpace());
         return place;
     }
+
+    public PlaceDocument toPlaceDocument(Place place) {
+        if (place == null) {
+            return null;
+        }
+        PlaceDocument placeDocument = new PlaceDocument();
+        placeDocument.setId(place.getId());
+        placeDocument.setName(place.getName());
+        return placeDocument;
+    }
+
 
 }

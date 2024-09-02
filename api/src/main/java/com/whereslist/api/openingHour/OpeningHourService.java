@@ -3,8 +3,6 @@ package com.whereslist.api.openingHour;
 import com.whereslist.api.place.Place;
 import com.whereslist.api.place.PlaceRepository;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,14 +23,6 @@ public class OpeningHourService {
         this.openingHourRepository = openingHourRepository;
         this.openingHourRequestMapper = openingHourRequestMapper;
         this.placeRepository = placeRepository;
-    }
-
-    public Page<OpeningHour> listPageable(@NonNull Pageable pageable) {
-        return openingHourRepository.findAll(pageable);
-    }
-
-    public List<OpeningHour> list() {
-        return openingHourRepository.findAll();
     }
 
     public List<OpeningHour> listForPlace(@NonNull Long placeId) {

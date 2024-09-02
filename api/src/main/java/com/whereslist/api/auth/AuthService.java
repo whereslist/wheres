@@ -1,6 +1,7 @@
 package com.whereslist.api.auth;
 
 import com.whereslist.api.account.LoginRequestDTO;
+import com.whereslist.api.account.UserDetailService;
 import com.whereslist.api.accountSecurityDetail.AccountSecurityDetailResponseDTO;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -24,11 +25,13 @@ import java.util.Collection;
 @Validated
 public class AuthService {
     private static final String SECURITY_DETAIL = "AccountSecurityDetail";
+    private final UserDetailService userDetailService;
     private final AuthenticationManager authenticationManager;
     private final RedisIndexedSessionRepository redisIndexedSessionRepository;
 
-    public AuthService(AuthenticationManager authenticationManager,
+    public AuthService(UserDetailService userDetailService, AuthenticationManager authenticationManager,
                        RedisIndexedSessionRepository redisIndexedSessionRepository) {
+        this.userDetailService = userDetailService;
         this.authenticationManager = authenticationManager;
         this.redisIndexedSessionRepository = redisIndexedSessionRepository;
     }
@@ -111,6 +114,22 @@ public class AuthService {
                 .forEach(redisIndexedSessionRepository::deleteById);
 
         logout(request, response, authentication);
+    }
+
+    public void refreshUserDetail(HttpSession session, String username) {
+
+        UserDetails updatedUserDetails = userDetailService.loadUserByUsername(username);
+
+        Authentication authentication = new UsernamePasswordAuthenticationToken(
+                updatedUserDetails,
+                updatedUserDetails.getPassword(),
+                updatedUserDetails.getAuthorities()
+        );
+
+        SecurityContext securityContext = SecurityContextHolder.getContext();
+        securityContext.setAuthentication(authentication);
+
+        session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, securityContext);
     }
 
 }

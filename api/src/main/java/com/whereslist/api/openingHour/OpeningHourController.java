@@ -1,11 +1,7 @@
 package com.whereslist.api.openingHour;
 
-import com.whereslist.api.shared.exception.RecordNotFoundException;
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,17 +16,12 @@ public class OpeningHourController {
 		this.openingHourService = openingHourService;
 	}
 
-	@GetMapping("/public/openinghours")
-	public @ResponseBody List<OpeningHour> list() {
-		return openingHourService.list();
-	}
-
-	@GetMapping("/public/places/{placeId}/openinghours")
+	@GetMapping("/public/opening-hours/by-place/{placeId}")
 	public @ResponseBody List<OpeningHour> listOpeningHoursForPlace(@PathVariable @NotNull @Positive @NonNull Long placeId) {
 		return openingHourService.listForPlace(placeId);
 	}
-
-	@GetMapping("/public/places/{placeId}/openinghours/{openingHourId}")
+/*
+	@GetMapping("/public/opening-hours/by-place/{placeId}/{openingHourId}")
 	public ResponseEntity<OpeningHour> findOpeningHourByIdForPlace(@PathVariable @NotNull @Positive Long placeId,
 			@PathVariable @NotNull @Positive @NonNull Long openingHourId) {
 		OpeningHour openingHour = openingHourService.findById(openingHourId)
@@ -38,14 +29,14 @@ public class OpeningHourController {
 		return ResponseEntity.ok(openingHour);
 	}
 
-	@PostMapping("/auth/places/{placeId}/openinghours")
+	@PostMapping("/auth/opening-hours/places/{placeId}")
 	public ResponseEntity<OpeningHour> createOpeningHourForPlace(@PathVariable @NotNull @Positive @NonNull Long placeId,
 			@RequestBody @Valid OpeningHour openingHour) {
 		OpeningHour createdOpeningHour = openingHourService.createForPlace(placeId, openingHour);
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdOpeningHour);
 	}
 
-	@PutMapping("/auth/places/{placeId}/openinghours/{openingHourId}")
+	@PutMapping("/auth/opening-hours/places/{placeId}/{openingHourId}")
 	public ResponseEntity<OpeningHour> updateOpeningHourForPlace(@PathVariable @NotNull @Positive @NonNull Long openingHourId,
 			@PathVariable @NotNull @Positive Long placeId, @RequestBody @Valid OpeningHour openingHour) {
 		OpeningHour updatedOpeningHour = openingHourService.update(openingHourId, openingHour);
@@ -56,11 +47,11 @@ public class OpeningHourController {
 		}
 	}
 
-	@DeleteMapping("/auth/places/{placeId}/openinghours/{openingHourId}")
+	@DeleteMapping("/auth/opening-hours/places/{placeId}/{openingHourId}")
 	public ResponseEntity<Void> deleteOpeningHourForPlace(@PathVariable @NotNull @Positive @NonNull Long openingHourId,
 			@PathVariable @NotNull @Positive @NonNull Long placeId) {
 		openingHourService.deleteForPlace(openingHourId, placeId);
 		return ResponseEntity.noContent().build();
 	}
-
+*/
 }

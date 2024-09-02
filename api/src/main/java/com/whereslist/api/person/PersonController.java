@@ -4,6 +4,7 @@ import com.whereslist.api.alias.AliasRequestDTO;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
@@ -38,9 +39,9 @@ public class PersonController {
 	}
 
 	@PatchMapping("/auth/persons/patch-basic-information")
-	public ResponseEntity<Void> patchBasicInformation(@RequestBody Map<String, Object> updates) {
+	public ResponseEntity<Void> patchBasicInformation(HttpSession session, @RequestBody Map<String, Object> updates) {
 		try {
-			personService.updateBasicInformation(updates);
+			personService.updateBasicInformation(session, updates);
 			return ResponseEntity.ok().build();
 		} catch (RecordNotFoundException e) {
 			return ResponseEntity.notFound().build();
@@ -50,9 +51,9 @@ public class PersonController {
 	}
 
 	@PatchMapping("/auth/persons/patch-alias")
-	public ResponseEntity<Void> patchAliasName(@RequestBody @Valid AliasRequestDTO aliasNameRequestDTO) {
+	public ResponseEntity<Void> patchAliasName(HttpSession session, @RequestBody @Valid AliasRequestDTO aliasNameRequestDTO) {
 		try {
-			personService.updateAlias(aliasNameRequestDTO.aliasName());
+			personService.updateAlias(session, aliasNameRequestDTO.aliasName());
 			return ResponseEntity.ok().build();
 		} catch (RecordNotFoundException e) {
 			return ResponseEntity.notFound().build();

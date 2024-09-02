@@ -5,6 +5,7 @@ import com.whereslist.api.account.AccountService;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
+import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -41,7 +42,7 @@ public class PersonService {
 	}
 
 	@Transactional
-	public void updateBasicInformation(Map<String, Object> updates) {
+	public void updateBasicInformation(HttpSession session, Map<String, Object> updates) {
 
 		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 		Person person = account.getPerson();
@@ -59,10 +60,11 @@ public class PersonService {
 		});
 
 		personRepository.save(person);
+		accountService.refreshUserDetail(session, account.getUsername());
 	}
 
 	@Transactional
-	public void updateAlias(String aliasName) {
+	public void updateAlias(HttpSession session, String aliasName) {
 		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
 		Person person = account.getPerson();
 
@@ -72,6 +74,7 @@ public class PersonService {
 
 		person.getAlias().setAliasName(aliasName);
 		personRepository.save(person);
+		accountService.refreshUserDetail(session, account.getUsername());
 	}
 
 }

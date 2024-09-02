@@ -3,10 +3,9 @@ package com.whereslist.api.place;
 import com.whereslist.api.address.Address;
 import com.whereslist.api.category.Category;
 import com.whereslist.api.closedDays.ClosedDay;
-import com.whereslist.api.closedDays.WeeklyClosedDays;
 import com.whereslist.api.openingHour.OpeningHour;
-import com.whereslist.api.openingHour.WeeklyOpeningHours;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -15,22 +14,22 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface PlaceRepository extends JpaRepository<Place, Long> {
-	@Query("SELECT p FROM Place p WHERE p.alias.aliasName = :aliasName")
-	Optional<Place> findByAliasName(String aliasName);
+public interface PlaceRepository extends JpaRepository<Place, Long>, JpaSpecificationExecutor<Place> {
+    @Query("SELECT p FROM Place p WHERE p.alias.aliasName = :aliasName")
+    Optional<Place> findByAliasName(String aliasName);
 
-	List<Place> findByPlaceOwnerId(Long placeOwnerId);
+    List<Place> findByPlaceOwnerId(Long placeOwnerId);
 
-	@Query("SELECT p.address FROM Place p WHERE p.id = :placeId")
-	Address findAddressByPlaceId(@Param("placeId") Long placeId);
+    @Query("SELECT p.address FROM Place p WHERE p.id = :placeId")
+    Address findAddressByPlaceId(@Param("placeId") Long placeId);
 
-	@Query("SELECT p.category FROM Place p WHERE p.id = :placeId")
-	Category findCategoryByPlaceId(@Param("placeId") Long placeId);
+    @Query("SELECT p.category FROM Place p WHERE p.id = :placeId")
+    Category findCategoryByPlaceId(@Param("placeId") Long placeId);
 
-	@Query("SELECT oh FROM Place p JOIN p.information.weeklyOpeningHours.openingHours oh WHERE p.id = :placeId")
-	List<OpeningHour> findOpeningHoursByPlaceId(@Param("placeId") Long placeId);
+    @Query("SELECT oh FROM Place p JOIN p.information.weeklyOpeningHours.openingHours oh WHERE p.id = :placeId")
+    List<OpeningHour> findOpeningHoursByPlaceId(@Param("placeId") Long placeId);
 
-	@Query("SELECT cd FROM Place p JOIN p.information.weeklyClosedDays.closedDays cd WHERE p.id = :placeId")
-	List<ClosedDay> findClosedDaysByPlaceId(@Param("placeId") Long placeId);
+    @Query("SELECT cd FROM Place p JOIN p.information.weeklyClosedDays.closedDays cd WHERE p.id = :placeId")
+    List<ClosedDay> findClosedDaysByPlaceId(@Param("placeId") Long placeId);
 
 }

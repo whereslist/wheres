@@ -10,14 +10,33 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
 @Configuration
-@Profile({"!prod && swagger"})
+@Profile({"!prod"})
 public class SwaggerConfig {
+
+    @Bean
+    public GroupedOpenApi allApi() {
+        return GroupedOpenApi.builder()
+                .group("all-apis")
+                .displayName("All APIs")
+                .pathsToMatch("/**")
+                .build();
+    }
 
     @Bean
     public GroupedOpenApi publicApi() {
         return GroupedOpenApi.builder()
                 .group("public-apis")
-                .pathsToMatch("/**")
+                .displayName("Public APIs")
+                .pathsToMatch("/api/public/**")
+                .build();
+    }
+
+    @Bean
+    public GroupedOpenApi authApi() {
+        return GroupedOpenApi.builder()
+                .group("auth-apis")
+                .displayName("Auth APIs")
+                .pathsToMatch("/api/auth/**")
                 .build();
     }
 

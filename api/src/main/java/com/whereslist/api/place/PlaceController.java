@@ -8,9 +8,6 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.lang.NonNull;
@@ -25,13 +22,6 @@ public class PlaceController {
 
     public PlaceController(PlaceService placeService) {
         this.placeService = placeService;
-    }
-
-    @GetMapping("/public/places")
-    public @ResponseBody Page<Place> list(@RequestParam(defaultValue = "0") int page) {
-        int pageSize = 10;
-        Pageable pageable = PageRequest.of(page, pageSize);
-        return placeService.listPageable(pageable);
     }
 
     @GetMapping("/auth/places/current")

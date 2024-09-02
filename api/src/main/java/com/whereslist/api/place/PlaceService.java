@@ -19,8 +19,6 @@ import com.whereslist.api.shared.enumerator.AliasType;
 import com.whereslist.api.shared.enumerator.Role;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.transaction.Transactional;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -34,6 +32,7 @@ import java.util.Optional;
 public class PlaceService {
 
     private final PlaceRepository placeRepository;
+    private final PlaceElasticsearchRepository placeElasticsearchRepository;
     private final AliasService aliasService;
     private final AddressService addressService;
     private final CategoryService categoryService;
@@ -44,11 +43,12 @@ public class PlaceService {
     private final PlaceRequestMapper placeRequestMapper;
     private final PlaceResponseMapper placeResponseMapper;
 
-    public PlaceService(PlaceRepository placeRepository, AliasService aliasService, AddressService addressService,
+    public PlaceService(PlaceRepository placeRepository, PlaceElasticsearchRepository placeElasticsearchRepository, AliasService aliasService, AddressService addressService,
                         CategoryService categoryService, OpeningHourService openingHourService, AccountService accountService,
                         PlaceOwnerService placeOwnerService, ClosedDayRequestMapper closedDayRequestMapper,
                         PlaceRequestMapper placeRequestMapper, PlaceResponseMapper placeResponseMapper) {
         this.placeRepository = placeRepository;
+        this.placeElasticsearchRepository = placeElasticsearchRepository;
         this.aliasService = aliasService;
         this.addressService = addressService;
         this.categoryService = categoryService;
@@ -58,10 +58,6 @@ public class PlaceService {
         this.closedDayRequestMapper = closedDayRequestMapper;
         this.placeRequestMapper = placeRequestMapper;
         this.placeResponseMapper = placeResponseMapper;
-    }
-
-    public Page<Place> listPageable(@NonNull Pageable pageable) {
-        return placeRepository.findAll(pageable);
     }
 
     public List<Place> getPlacesByPlaceOwner() {
@@ -131,7 +127,9 @@ public class PlaceService {
             place.setPlaceOwner(newPlaceOwner);
         }
 
-        return placeRepository.save(place);
+        Place newPlace = placeRepository.save(place);
+        placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(newPlace));
+        return newPlace;
     }
 
     /*
@@ -160,6 +158,7 @@ public class PlaceService {
     public boolean delete(@NonNull Long placeId) {
         if (placeRepository.existsById(placeId)) {
             placeRepository.deleteById(placeId);
+            placeElasticsearchRepository.deleteById(placeId);
             return true;
         }
         return false;

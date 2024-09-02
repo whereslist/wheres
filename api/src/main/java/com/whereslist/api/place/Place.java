@@ -16,9 +16,11 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.validator.constraints.Length;
 import org.hibernate.validator.constraints.URL;
 
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -115,6 +117,9 @@ public final class Place {
      */
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     private Set<Service> services;
+
+    @UpdateTimestamp
+    private Date modificationDate;
 
     /**
      * Adds a new service to the place.
