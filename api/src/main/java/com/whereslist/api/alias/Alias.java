@@ -1,6 +1,7 @@
 package com.whereslist.api.alias;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.whereslist.api.shared.validation.annotation.ValidAlias;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -50,7 +51,7 @@ public final class Alias implements Serializable {
     @Column(length = 23, nullable = false, unique = true)
     @Length(min = 1, max = 23)
     @NotBlank(message = "The alias name cannot be blank")
-    @Pattern(regexp = "^[\\p{L}\\p{N}]+$", message = "The alias name must contain only letters and numbers")
+    @ValidAlias
     private String aliasName;
 
     /**

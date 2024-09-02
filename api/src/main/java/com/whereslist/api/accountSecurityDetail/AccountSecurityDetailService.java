@@ -21,8 +21,11 @@ public class AccountSecurityDetailService {
     private final AccountService accountService;
     private final PasswordEncoder passwordEncoder;
 
-    public AccountSecurityDetailService(AccountSecurityDetailRepository accountSecurityDetailRepository,
-                                        NationalityService nationalityService, PasswordEncoder passwordEncoder, AccountService accountService) {
+    public AccountSecurityDetailService(
+            AccountSecurityDetailRepository accountSecurityDetailRepository,
+            NationalityService nationalityService,
+            PasswordEncoder passwordEncoder,
+            AccountService accountService) {
         this.accountSecurityDetailRepository = accountSecurityDetailRepository;
         this.nationalityService = nationalityService;
         this.passwordEncoder = passwordEncoder;

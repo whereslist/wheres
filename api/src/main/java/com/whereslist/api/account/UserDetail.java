@@ -15,7 +15,7 @@ import java.util.List;
 /**
  * UserDetail implements the UserDetails interface for Spring Security
  * integration.
- * Note: This class cannot be a Record, because the internal attributes of the Account may change at some point.
+
  *
  * @author Pedro Lucas
  * @since 1.0

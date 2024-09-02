@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.accountSecurityDetail.AccountSecurityDetail;
 import com.whereslist.api.person.Person;
 import com.whereslist.api.shared.validation.annotation.ValidPassword;
+import com.whereslist.api.shared.validation.annotation.ValidUsername;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -50,12 +51,13 @@ public final class Account implements Serializable {
     @Column(length = 23, nullable = false, unique = true)
     @Length(min = 6, max = 23)
     @NotBlank(message = "The username cannot be blank")
-    @Pattern(regexp = "^(?=.*[a-zA-Z])(?=.*\\d)[a-zA-Z\\d]+$", message = "The username must contain only letters (at least one letter) and numbers (at least one number)")
+    @ValidUsername
     private String username;
 
     /**
      * The password for authentication. Must contain at least one letter and one
      * number.
+     * Note: The password will be stored encrypted in the database.
      */
     @Column(name = "password", nullable = false)
     @JsonIgnore

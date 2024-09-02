@@ -10,6 +10,8 @@ import com.whereslist.api.account.Account;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.shared.enumerator.Gender;
 
+import com.whereslist.api.shared.validation.annotation.ValidDateOfBirth;
+import com.whereslist.api.shared.validation.annotation.ValidPinCode;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -64,9 +66,9 @@ public final class AccountSecurityDetail implements Serializable {
 
     /**
      * The country of residence of the account holder.
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="country_of_residence_id", nullable = false)
-    private Country countryOfResidence;
+     @ManyToOne(fetch = FetchType.LAZY)
+     @JoinColumn(name="country_of_residence_id", nullable = false)
+     private Country countryOfResidence;
      */
 
     /**
@@ -83,6 +85,7 @@ public final class AccountSecurityDetail implements Serializable {
     @Column(columnDefinition = "DATE", length = 10, nullable = false)
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     @Past(message = "The date of birth must be in the past.")
+    @ValidDateOfBirth
     private LocalDate dateOfBirth;
 
     /**
@@ -101,6 +104,7 @@ public final class AccountSecurityDetail implements Serializable {
 
     /**
      * The pin code to confirm the account.
+     * Note: The pin code will be stored encrypted in the database.
      */
     @Column(name = "pin_code", nullable = false)
     @JsonIgnore

@@ -99,9 +99,9 @@ public class AccountService {
     }
 
     @Transactional
-    public void changePassword(String username, PasswordRequestDTO password) {
+    public void changePassword(String username, PasswordRequestDTO passwordRequestDTO) {
         Account account = findAccountByUsername(username).orElseThrow(() -> new RecordNotFoundException(username));
-        account.setPassword(passwordEncoder.encode(password.password()));
+        account.setPassword(passwordEncoder.encode(passwordRequestDTO.password()));
         accountRepository.save(account);
     }
 

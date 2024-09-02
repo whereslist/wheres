@@ -1,5 +1,7 @@
 package com.whereslist.api.account;
 
-public record UsernameRequestDTO(String username) {
+import com.whereslist.api.shared.validation.annotation.ValidUsername;
+
+public record UsernameRequestDTO(@ValidUsername String username) {
 
 }
