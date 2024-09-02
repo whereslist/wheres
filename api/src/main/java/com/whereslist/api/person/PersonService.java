@@ -15,66 +15,72 @@ import java.util.Map;
 @Validated
 @Service
 public class PersonService {
-	private final PersonRepository personRepository;
-	private final AccountService accountService;
-	private final PersonResponseMapper personResponseMapper;
+    private final PersonRepository personRepository;
+    private final PersonElastichsearchRepository personElastichsearchRepository;
+    private final AccountService accountService;
+    private final PersonRequestMapper personRequestMapper;
+    private final PersonResponseMapper personResponseMapper;
 
-	public PersonService(PersonRepository personRepository, AccountService accountService,
-			PersonResponseMapper personResponseMapper) {
-		this.personRepository = personRepository;
-		this.accountService = accountService;
-		this.personResponseMapper = personResponseMapper;
-	}
+    public PersonService(PersonRepository personRepository, PersonElastichsearchRepository personElastichsearchRepository, AccountService accountService,
+                         PersonRequestMapper personRequestMapper, PersonResponseMapper personResponseMapper) {
+        this.personRepository = personRepository;
+        this.personElastichsearchRepository = personElastichsearchRepository;
+        this.accountService = accountService;
+        this.personRequestMapper = personRequestMapper;
+        this.personResponseMapper = personResponseMapper;
+    }
 
-	public PersonResponseDTO getCurrentPerson() {
-		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-		Person person = account.getPerson();
-		return personResponseMapper.toDTO(person);
-	}
+    public PersonResponseDTO getCurrentPerson() {
+        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+        Person person = account.getPerson();
+        return personResponseMapper.toDTO(person);
+    }
 
-	public PersonResponseDTO findByAliasName(String aliasName) {
-		return personRepository.findByAliasName(aliasName).map(personResponseMapper::toDTO)
-				.orElseThrow(() -> new RecordNotFoundException(aliasName));
-	}
+    public PersonResponseDTO findByAliasName(String aliasName) {
+        return personRepository.findByAliasName(aliasName).map(personResponseMapper::toDTO)
+                .orElseThrow(() -> new RecordNotFoundException(aliasName));
+    }
 
-	public boolean isAliasNameExists(String aliasName) {
-		return personRepository.findByAliasName(aliasName).isPresent();
-	}
+    public boolean isAliasNameExists(String aliasName) {
+        return personRepository.findByAliasName(aliasName).isPresent();
+    }
 
-	@Transactional
-	public void updateBasicInformation(HttpSession session, Map<String, Object> updates) {
+    @Transactional
+    public void updateBasicInformation(HttpSession session, Map<String, Object> updates) {
 
-		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-		Person person = account.getPerson();
-		updates.forEach((key, value) -> {
-			switch (key) {
-			case "name":
-				person.setName((String) value);
-				break;
-			case "description":
-				person.setDescription((String) value);
-				break;
-			default:
-				throw new ElementNotFoundException(key);
-			}
-		});
+        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+        Person person = account.getPerson();
+        updates.forEach((key, value) -> {
+            switch (key) {
+                case "name":
+                    person.setName((String) value);
+                    break;
+                case "description":
+                    person.setDescription((String) value);
+                    break;
+                default:
+                    throw new ElementNotFoundException(key);
+            }
+        });
 
-		personRepository.save(person);
-		accountService.refreshUserDetail(session, account.getUsername());
-	}
+        Person personUpdated = personRepository.save(person);
+        personElastichsearchRepository.save(this.personRequestMapper.toPersonDocument(personUpdated));
+        accountService.refreshUserDetail(session, account.getUsername());
+    }
 
-	@Transactional
-	public void updateAlias(HttpSession session, String aliasName) {
-		Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-		Person person = account.getPerson();
+    @Transactional
+    public void updateAlias(HttpSession session, String aliasName) {
+        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+        Person person = account.getPerson();
 
-		if (personRepository.findByAliasName(aliasName).isPresent()) {
-			throw new ElementAlreadyPresentException(aliasName);
-		}
+        if (personRepository.findByAliasName(aliasName).isPresent()) {
+            throw new ElementAlreadyPresentException(aliasName);
+        }
 
-		person.getAlias().setAliasName(aliasName);
-		personRepository.save(person);
-		accountService.refreshUserDetail(session, account.getUsername());
-	}
+        person.getAlias().setAliasName(aliasName);
+        Person personUpdated = personRepository.save(person);
+        personElastichsearchRepository.save(this.personRequestMapper.toPersonDocument(personUpdated));
+        accountService.refreshUserDetail(session, account.getUsername());
+    }
 
 }

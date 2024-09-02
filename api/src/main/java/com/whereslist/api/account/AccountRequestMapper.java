@@ -5,7 +5,6 @@ import com.whereslist.api.alias.Alias;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.person.Person;
 import com.whereslist.api.shared.enumerator.Gender;
-import com.whereslist.api.shared.enumerator.Role;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 

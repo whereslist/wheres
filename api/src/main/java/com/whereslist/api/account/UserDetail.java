@@ -1,6 +1,5 @@
 package com.whereslist.api.account;
 
-import com.whereslist.api.shared.enumerator.Role;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

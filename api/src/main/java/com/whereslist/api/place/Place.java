@@ -10,7 +10,6 @@ import com.whereslist.api.service.Service;
 import com.whereslist.api.shared.exception.*;
 import com.whereslist.api.shared.model.Information;
 import com.whereslist.api.shared.model.PhoneNumber;
-import com.whereslist.api.shared.model.PlaceFilter;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -69,6 +68,13 @@ public final class Place {
     @Column(name = "photo_url")
     @URL(message = "The photo URL must be a valid URL")
     private String photoUrl;
+
+    /**
+     * (Optional) The optional description of the place.
+     */
+    @Column(length = 120)
+    @Length(max = 120)
+    private String description;
 
     /**
      * The address of the place.

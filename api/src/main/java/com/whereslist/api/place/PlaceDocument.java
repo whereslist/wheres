@@ -12,5 +12,7 @@ import org.springframework.data.elasticsearch.annotations.Document;
 @ToString(of = {"id", "name"})
 public class PlaceDocument {
     private Long id;
+    private String alias;
     private String name;
+    private String description;
 }

@@ -3,7 +3,6 @@ package com.whereslist.api.account;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.accountSecurityDetail.AccountSecurityDetail;
 import com.whereslist.api.person.Person;
-import com.whereslist.api.shared.enumerator.Role;
 import com.whereslist.api.shared.validation.annotation.ValidPassword;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;

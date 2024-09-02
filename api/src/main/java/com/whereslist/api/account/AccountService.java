@@ -3,10 +3,10 @@ package com.whereslist.api.account;
 import com.whereslist.api.alias.Alias;
 import com.whereslist.api.alias.AliasRequestDTO;
 import com.whereslist.api.alias.AliasService;
-import com.whereslist.api.auth.AuthService;
+import com.whereslist.api.accountAuth.AccountAuthService;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.nationality.NationalityService;
-import com.whereslist.api.shared.enumerator.AliasType;
+import com.whereslist.api.alias.AliasType;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
@@ -28,17 +28,17 @@ import java.util.Optional;
 @Service
 public class AccountService {
     private final AccountRepository accountRepository;
-    private final AuthService authService;
+    private final AccountAuthService accountAuthService;
     private final AliasService aliasService;
     private final NationalityService nationalityService;
     private final AccountRequestMapper accountCreateRequestMapper;
     private final PasswordEncoder passwordEncoder;
 
-    public AccountService(AccountRepository accountRepository, AuthService authService, AliasService aliasService,
+    public AccountService(AccountRepository accountRepository, AccountAuthService accountAuthService, AliasService aliasService,
                           NationalityService nationalityService, AccountRequestMapper accountCreateRequestMapper,
                           PasswordEncoder passwordEncoder) {
         this.accountRepository = accountRepository;
-        this.authService = authService;
+        this.accountAuthService = accountAuthService;
         this.aliasService = aliasService;
         this.nationalityService = nationalityService;
         this.accountCreateRequestMapper = accountCreateRequestMapper;
@@ -95,7 +95,7 @@ public class AccountService {
         account.setUsername(usernameRequestDTO.username());
 
         accountRepository.save(account);
-        authService.refreshUserDetail(session, account.getUsername());
+        accountAuthService.refreshUserDetail(session, account.getUsername());
     }
 
     @Transactional
@@ -113,7 +113,7 @@ public class AccountService {
 
         account.setPassword(passwordEncoder.encode(password));
         accountRepository.save(account);
-        authService.refreshUserDetail(session, account.getUsername());
+        accountAuthService.refreshUserDetail(session, account.getUsername());
     }
 
     @Transactional
@@ -135,17 +135,17 @@ public class AccountService {
         });
 
         accountRepository.save(account);
-        authService.refreshUserDetail(session, account.getUsername());
+        accountAuthService.refreshUserDetail(session, account.getUsername());
     }
 
     @Transactional
     public void delete(HttpServletRequest request, HttpServletResponse response, Authentication authentication) {
         Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
         accountRepository.delete(account);
-        authService.logoutSessions(request, response, authentication);
+        accountAuthService.logoutSessions(request, response, authentication);
     }
 
     public void refreshUserDetail(HttpSession session, String username) {
-        this.authService.refreshUserDetail(session, username);
+        this.accountAuthService.refreshUserDetail(session, username);
     }
 }

@@ -1,4 +1,4 @@
-package com.whereslist.api.shared.model;
+package com.whereslist.api.place;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;

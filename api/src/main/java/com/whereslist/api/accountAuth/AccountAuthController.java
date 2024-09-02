@@ -1,4 +1,4 @@
-package com.whereslist.api.auth;
+package com.whereslist.api.accountAuth;
 
 import com.whereslist.api.account.LoginRequestDTO;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,11 +14,11 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api")
-public class AuthController {
-    private final AuthService authService;
+public class AccountAuthController {
+    private final AccountAuthService accountAuthService;
 
-    public AuthController(AuthService authService) {
-        this.authService = authService;
+    public AccountAuthController(AccountAuthService accountAuthService) {
+        this.accountAuthService = accountAuthService;
     }
 
     @GetMapping("/auth/authentication/current-username")
@@ -28,23 +28,23 @@ public class AuthController {
 
     @GetMapping("/public/authentication/is-auth")
     public boolean isAuthenticated() {
-        return authService.isAuthenticated();
+        return accountAuthService.isAuthenticated();
     }
 
     @GetMapping("/public/authentication/is-account-security-detail")
     public boolean isAccountSecurityDetail(HttpSession httpSession) {
-        return authService.isAccountSecurityDetail(httpSession);
+        return accountAuthService.isAccountSecurityDetail(httpSession);
     }
 
     @GetMapping("/public/authentication/is-valid-session")
     public boolean isValidSession(HttpSession httpSession) {
-        return authService.isValidSession(httpSession);
+        return accountAuthService.isValidSession(httpSession);
     }
 
     @PostMapping("/public/authentication/login")
     public ResponseEntity<Void> login(HttpServletRequest request, @RequestBody LoginRequestDTO loginRequestDTO) {
         try {
-            authService.login(request, loginRequestDTO);
+            accountAuthService.login(request, loginRequestDTO);
         } catch (AuthenticationException authenticationException) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
@@ -54,7 +54,7 @@ public class AuthController {
     @GetMapping("/auth/authentication/logout-sessions")
     public ResponseEntity<Void> logoutSessions(HttpServletRequest request, HttpServletResponse response,
                                                Authentication authentication) {
-        authService.logoutSessions(request, response, authentication);
+        accountAuthService.logoutSessions(request, response, authentication);
         return ResponseEntity.ok().build();
     }
 

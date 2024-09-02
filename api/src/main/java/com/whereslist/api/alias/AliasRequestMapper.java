@@ -1,6 +1,5 @@
 package com.whereslist.api.alias;
 
-import com.whereslist.api.shared.enumerator.AliasType;
 import org.springframework.stereotype.Component;
 
 @Component

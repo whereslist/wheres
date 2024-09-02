@@ -9,7 +9,7 @@ public class PlaceResponseMapper {
 		if (place == null) {
 			return null;
 		}
-		return new PlaceResponseDTO(place.getId(), place.getName(), place.getAlias().getAliasName());
+		return new PlaceResponseDTO(place.getId(), place.getName(), place.getAlias().getAliasName(), place.getDescription());
 	}
 
 }

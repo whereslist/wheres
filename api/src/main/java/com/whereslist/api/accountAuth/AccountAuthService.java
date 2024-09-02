@@ -1,4 +1,4 @@
-package com.whereslist.api.auth;
+package com.whereslist.api.accountAuth;
 
 import com.whereslist.api.account.LoginRequestDTO;
 import com.whereslist.api.account.UserDetailService;
@@ -23,14 +23,14 @@ import java.util.Collection;
 
 @Service
 @Validated
-public class AuthService {
+public class AccountAuthService {
     private static final String SECURITY_DETAIL = "AccountSecurityDetail";
     private final UserDetailService userDetailService;
     private final AuthenticationManager authenticationManager;
     private final RedisIndexedSessionRepository redisIndexedSessionRepository;
 
-    public AuthService(UserDetailService userDetailService, AuthenticationManager authenticationManager,
-                       RedisIndexedSessionRepository redisIndexedSessionRepository) {
+    public AccountAuthService(UserDetailService userDetailService, AuthenticationManager authenticationManager,
+                              RedisIndexedSessionRepository redisIndexedSessionRepository) {
         this.userDetailService = userDetailService;
         this.authenticationManager = authenticationManager;
         this.redisIndexedSessionRepository = redisIndexedSessionRepository;

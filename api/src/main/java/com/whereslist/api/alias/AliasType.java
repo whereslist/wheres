@@ -1,4 +1,4 @@
-package com.whereslist.api.shared.enumerator;
+package com.whereslist.api.alias;
 
 /**
  * Represents the alias type.
