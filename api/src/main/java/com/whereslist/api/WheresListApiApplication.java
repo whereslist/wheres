@@ -23,7 +23,6 @@ import org.springframework.data.elasticsearch.repository.ElasticsearchRepository
 import org.springframework.data.elasticsearch.repository.config.EnableElasticsearchRepositories;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
-import org.springframework.scheduling.annotation.EnableScheduling;
 
 @EnableJpaRepositories(
         excludeFilters = @ComponentScan.Filter(
@@ -31,7 +30,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableElasticsearchRepositories(
         excludeFilters = @ComponentScan.Filter(
                 type = FilterType.ASSIGNABLE_TYPE, classes = JpaRepository.class))
-//@EnableScheduling
 @SpringBootApplication
 public class WheresListApiApplication {
 
