@@ -7,6 +7,8 @@ import com.whereslist.api.accountAuth.AccountAuthService;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.nationality.NationalityService;
 import com.whereslist.api.alias.AliasType;
+import com.whereslist.api.person.PersonElastichsearchRepository;
+import com.whereslist.api.person.PersonRequestMapper;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
@@ -27,22 +29,32 @@ import java.util.Optional;
 @Validated
 @Service
 public class AccountService {
+
     private final AccountRepository accountRepository;
     private final AccountAuthService accountAuthService;
     private final AliasService aliasService;
     private final NationalityService nationalityService;
     private final AccountRequestMapper accountCreateRequestMapper;
     private final PasswordEncoder passwordEncoder;
+    private final PersonElastichsearchRepository personElastichsearchRepository;
+    private final PersonRequestMapper personRequestMapper;
 
-    public AccountService(AccountRepository accountRepository, AccountAuthService accountAuthService, AliasService aliasService,
-                          NationalityService nationalityService, AccountRequestMapper accountCreateRequestMapper,
-                          PasswordEncoder passwordEncoder) {
+    public AccountService(AccountRepository accountRepository,
+                          AccountAuthService accountAuthService,
+                          AliasService aliasService,
+                          NationalityService nationalityService,
+                          AccountRequestMapper accountCreateRequestMapper,
+                          PasswordEncoder passwordEncoder,
+                          PersonElastichsearchRepository personElastichsearchRepository,
+                          PersonRequestMapper personRequestMapper) {
         this.accountRepository = accountRepository;
         this.accountAuthService = accountAuthService;
         this.aliasService = aliasService;
         this.nationalityService = nationalityService;
         this.accountCreateRequestMapper = accountCreateRequestMapper;
         this.passwordEncoder = passwordEncoder;
+        this.personElastichsearchRepository = personElastichsearchRepository;
+        this.personRequestMapper = personRequestMapper;
     }
 
     public Optional<Account> findAccountByUsername(@NotBlank String username) {
@@ -64,17 +76,17 @@ public class AccountService {
     @Transactional
     public void create(AccountRequestDTO accountRequestDTO) {
 
-        Alias alias = aliasService.create(new AliasRequestDTO(accountRequestDTO.personAlias(),
+        Alias alias = this.aliasService.create(new AliasRequestDTO(accountRequestDTO.personAlias(),
                 AliasType.PERSON.getValue()));
 
-        Nationality nationality = nationalityService.findById(accountRequestDTO.nationalityId());
+        Nationality nationality = this.nationalityService.findById(accountRequestDTO.nationalityId());
 
         if (findAccountByUsername(accountRequestDTO.username()).isPresent()) {
             throw new ElementAlreadyPresentException(accountRequestDTO.username());
         }
 
-        Account account = accountCreateRequestMapper.toAccount(accountRequestDTO, alias, nationality, passwordEncoder);
-        accountRepository.save(account);
+        Account newAccount = this.accountRepository.save(this.accountCreateRequestMapper.toAccount(accountRequestDTO, alias, nationality, passwordEncoder));
+        this.personElastichsearchRepository.save(this.personRequestMapper.toPersonDocument(newAccount.getPerson()));
     }
 
     @Transactional

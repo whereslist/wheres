@@ -43,10 +43,17 @@ public class PlaceService {
     private final PlaceRequestMapper placeRequestMapper;
     private final PlaceResponseMapper placeResponseMapper;
 
-    public PlaceService(PlaceRepository placeRepository, PlaceElasticsearchRepository placeElasticsearchRepository, AliasService aliasService, AddressService addressService,
-                        CategoryService categoryService, OpeningHourService openingHourService, AccountService accountService,
-                        PlaceOwnerService placeOwnerService, ClosedDayRequestMapper closedDayRequestMapper,
-                        PlaceRequestMapper placeRequestMapper, PlaceResponseMapper placeResponseMapper) {
+    public PlaceService(PlaceRepository placeRepository,
+                        PlaceElasticsearchRepository placeElasticsearchRepository,
+                        AliasService aliasService,
+                        AddressService addressService,
+                        CategoryService categoryService,
+                        OpeningHourService openingHourService,
+                        AccountService accountService,
+                        PlaceOwnerService placeOwnerService,
+                        ClosedDayRequestMapper closedDayRequestMapper,
+                        PlaceRequestMapper placeRequestMapper,
+                        PlaceResponseMapper placeResponseMapper) {
         this.placeRepository = placeRepository;
         this.placeElasticsearchRepository = placeElasticsearchRepository;
         this.aliasService = aliasService;

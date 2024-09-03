@@ -15,14 +15,18 @@ import java.util.Map;
 @Validated
 @Service
 public class PersonService {
+
     private final PersonRepository personRepository;
     private final PersonElastichsearchRepository personElastichsearchRepository;
     private final AccountService accountService;
     private final PersonRequestMapper personRequestMapper;
     private final PersonResponseMapper personResponseMapper;
 
-    public PersonService(PersonRepository personRepository, PersonElastichsearchRepository personElastichsearchRepository, AccountService accountService,
-                         PersonRequestMapper personRequestMapper, PersonResponseMapper personResponseMapper) {
+    public PersonService(PersonRepository personRepository,
+                         PersonElastichsearchRepository personElastichsearchRepository,
+                         AccountService accountService,
+                         PersonRequestMapper personRequestMapper,
+                         PersonResponseMapper personResponseMapper) {
         this.personRepository = personRepository;
         this.personElastichsearchRepository = personElastichsearchRepository;
         this.accountService = accountService;
@@ -73,7 +77,7 @@ public class PersonService {
         Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
         Person person = account.getPerson();
 
-        if (personRepository.findByAliasName(aliasName).isPresent()) {
+        if (isAliasNameExists(aliasName)) {
             throw new ElementAlreadyPresentException(aliasName);
         }
 
