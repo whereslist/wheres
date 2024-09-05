@@ -1,5 +1,9 @@
 package com.whereslist.api;
 
+import com.whereslist.api.person.PersonDocument;
+import com.whereslist.api.place.PlaceDocument;
+import jakarta.annotation.PreDestroy;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -19,6 +23,7 @@ import com.whereslist.api.state.State;
 import com.whereslist.api.text.Text;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
+import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
 import org.springframework.data.elasticsearch.repository.config.EnableElasticsearchRepositories;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -32,6 +37,15 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
                 type = FilterType.ASSIGNABLE_TYPE, classes = JpaRepository.class))
 @SpringBootApplication
 public class WheresListApiApplication {
+
+    @Autowired
+    ElasticsearchOperations operations;
+
+    @PreDestroy
+    public void deleteIndex() {
+        operations.indexOps(PersonDocument.class).delete();
+        operations.indexOps(PlaceDocument.class).delete();
+    }
 
     public static void main(String[] args) {
         SpringApplication.run(WheresListApiApplication.class, args);

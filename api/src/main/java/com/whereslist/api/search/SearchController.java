@@ -1,6 +1,5 @@
 package com.whereslist.api.search;
 
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -19,9 +18,8 @@ public class SearchController {
         this.searchService = searchService;
     }
 
-    @GetMapping("/search")
-    public ResponseEntity<List<?>> searchWithAutoSuggestion(@RequestParam String query) throws IOException {
-        List<?> results = searchService.search(query);
-        return ResponseEntity.ok(results);
+    @GetMapping("/public/search")
+    public List<DocumentResponseDTO> searchWithAutoSuggestion(@RequestParam String query, @RequestParam int page) throws IOException {
+        return searchService.search(query, page);
     }
 }
