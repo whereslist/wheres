@@ -1,7 +1,7 @@
 export interface DocumentResponse {
-  class: string;
-  id: int;
+  _class: string;
+  id: number;
   alias: string;
-  name: string
-  description: string
+  name: string;
+  photoUrl: string;
 }

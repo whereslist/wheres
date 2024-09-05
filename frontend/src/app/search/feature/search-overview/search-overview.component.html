@@ -1,0 +1,12 @@
+<div class="horizontal-container">
+  <div class="margin-container">
+    <!-- Principal result-->
+    <div></div>
+    <!-- Overview result -->
+    <div class="results-container">
+      @for (result of results; track result) {
+        <search-overview-card [result]="result"></search-overview-card>
+      }
+    </div>
+  </div>
+</div>

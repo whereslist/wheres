@@ -1,17 +1,27 @@
 <form [formGroup]="form" class="search-container">
-  <input [matAutocomplete]="auto"
-         formControlName="partialString"
-         type="search"
-         spellcheck="false" placeholder="Pessoas, lugares, eventos, produtos, serviços e mais..."
-         class="search-input"
+  <!-- Search input -->
+  <input
+    [matAutocomplete]="auto"
+    formControlName="partialString"
+    type="search"
+    spellcheck="false"
+    placeholder="Pessoas, lugares, eventos, produtos, serviços e mais..."
+    class="search-input"
   />
-  <button class="search-button">
+  <!-- Lookup button -->
+  <button type="submit" class="search-button" (click)="onSearch()">
     <mat-icon>search</mat-icon>
   </button>
-  <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" [displayWith]="displaySearch">
+  <!-- Autocomplete -->
+  <mat-autocomplete
+    #auto="matAutocomplete"
+    [displayWith]="displaySearch"
+    (optionSelected)="onOptionSelected($event)"
+  >
+    <!-- Autocomplete options -->
     @for (result of results | async; track result) {
       <mat-option [value]="result">
-       <search-card [result]="result"></search-card>
+        <search-input-option-card [result]="result"></search-input-option-card>
       </mat-option>
     }
   </mat-autocomplete>

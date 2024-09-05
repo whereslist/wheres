@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
-import { SearchInputComponent } from 'src/app/shared/ui/search-input/search-input.component';
+import { SearchInputComponent } from '../../../shared/feature/search-input/search-input.component';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
 import { RouterLink } from '@angular/router';
 
@@ -11,13 +11,14 @@ import { RouterLink } from '@angular/router';
   standalone: true,
   imports: [
     RouterLink,
-    MatButtonModule, 
-    CommonModule, 
-    WheresLogoComponent, 
+    MatButtonModule,
+    CommonModule,
+    WheresLogoComponent,
     SearchInputComponent
 ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
 export class HomeComponent {
+
 }

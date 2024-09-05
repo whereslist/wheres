@@ -3,7 +3,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 
 import { CommonModule } from '@angular/common';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
-import { SearchInputComponent } from 'src/app/shared/ui/search-input/search-input.component';
+import { SearchInputComponent } from '../../../shared/feature/search-input/search-input.component';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
 
 @Component({

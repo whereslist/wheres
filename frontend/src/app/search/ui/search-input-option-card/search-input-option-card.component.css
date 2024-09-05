@@ -1,0 +1,29 @@
+.custom-option-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.option-photo {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+}
+
+.option-text {
+  flex-grow: 1;
+}
+
+.option-name {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.option-alias {
+  font-size: 14px;
+  color: gray;
+}
+.option-description{
+  font-size: 14px;
+  color: gray;
+}
