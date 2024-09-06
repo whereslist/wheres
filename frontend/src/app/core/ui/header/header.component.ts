@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 
 import { CommonModule } from '@angular/common';
-import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import {ActivatedRoute, NavigationEnd, Router, RouterLink} from '@angular/router';
 import { SearchInputComponent } from '../../../shared/feature/search-input/search-input.component';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
 
@@ -20,8 +20,9 @@ import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.c
   styleUrl: './header.component.css'
 })
 export class HeaderComponent implements OnInit {
+  query!: string;
 
-  constructor(private router: Router) { }
+  constructor(private router: Router, private route: ActivatedRoute) { }
 
   ngOnInit(): void {
     this.router.events.subscribe(event => {
@@ -29,6 +30,12 @@ export class HeaderComponent implements OnInit {
         this.mustShowSearchInput();
       }
     })
+
+    this.route.queryParams.subscribe(params => {
+      if(params){
+        this.query = params['q'];
+      }
+    });
   }
 
   mustShowSearchInput(): boolean {

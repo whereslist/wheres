@@ -1,15 +1,16 @@
-<form [formGroup]="form" class="search-container">
+<form [formGroup]="form" class="search-container" (ngSubmit)="onSearch()">
   <!-- Search input -->
   <input
     [matAutocomplete]="auto"
-    formControlName="partialString"
     type="search"
+    autocomplete="off"
+    formControlName="partialString"
     spellcheck="false"
     placeholder="Pessoas, lugares, eventos, produtos, serviços e mais..."
     class="search-input"
   />
   <!-- Lookup button -->
-  <button type="submit" class="search-button" (click)="onSearch()">
+  <button type="submit" class="search-button" >
     <mat-icon>search</mat-icon>
   </button>
   <!-- Autocomplete -->

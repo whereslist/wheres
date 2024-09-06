@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, EventEmitter, inject, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import {
   FormGroup,
   FormsModule,
@@ -18,7 +18,7 @@ import {
   SearchInputOptionCardComponent
 } from "../../../search/ui/search-input-option-card/search-input-option-card.component";
 import {SharedResultService} from "../../data-access/shared-result.service";
-import {Router} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 
 @Component({
   selector: 'search-input',
@@ -43,8 +43,10 @@ export class SearchInputComponent implements OnInit {
   results: Observable<DocumentResponse[]> = new Observable<DocumentResponse[]>();
   private sharedResultService = inject(SharedResultService);
   private searchService = inject(SearchService);
+  @Input() query: string ='';
 
-  constructor(private formBuilder: NonNullableFormBuilder, private router: Router) {
+  constructor(private formBuilder: NonNullableFormBuilder,
+              private router: Router) {
   }
 
   ngOnInit(): void {
@@ -52,6 +54,10 @@ export class SearchInputComponent implements OnInit {
     this.form = this.formBuilder.group({
       partialString: []
     });
+
+    if (this.query && this.query !== '' && !this.form.controls['partialString'].value) {
+      this.form.controls['partialString'].setValue(this.query);
+    }
 
     this.results = this.form.controls['partialString'].valueChanges.pipe(
       distinctUntilChanged(),
@@ -66,7 +72,10 @@ export class SearchInputComponent implements OnInit {
       shareReplay(1));
   }
 
-  displaySearch(data: DocumentResponse): string {
+  displaySearch(data: DocumentResponse | string): string {
+    if (typeof data === 'string') {
+      return data;
+    }
     return data && data.name ? data.name : '';
   }
 
@@ -77,17 +86,26 @@ export class SearchInputComponent implements OnInit {
   }
 
   onSearch() {
-    const query = this.form.controls['partialString'].value;
+    this.handleSearch(this.form.controls['partialString'].value);
+  }
+
+  onOptionSelected(event: any): void {
+    this.handleSearch(event.option.value);
+  }
+
+  handleSearch(result: any): void {
+    const query = this.correctQuery(result);
     if (query) {
       this.updateSharedResults();
       this.router.navigate(['/search'], {queryParams: {q: query}});
     }
   }
 
-  onOptionSelected(event: any): void {
-    const result = event.option.value;
-    this.updateSharedResults();
-    this.router.navigate(['/search'], {queryParams: {q: result.name}});
+  correctQuery(result: any): string {
+    if (result && typeof result === 'object') {
+      return result.name || '';
+    }
+    return result || '';
   }
 
 }

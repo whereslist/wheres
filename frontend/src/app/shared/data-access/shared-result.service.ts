@@ -16,4 +16,10 @@ export class SharedResultService {
   clearResults() {
     this.resultsSubject.next(null);
   }
+
+  hasResults(): boolean {
+    const results = this.resultsSubject.getValue();
+    return Array.isArray(results) && results.length > 0;
+  }
+
 }

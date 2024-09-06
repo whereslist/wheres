@@ -4,7 +4,7 @@
     <a href="/" (click)="goToHome()" class="title">WHERES</a>
     }
     @if(mustShowSearchInput()){
-    <search-input></search-input>
+    <search-input [query]="query"></search-input>
     }
   </div>
 </mat-toolbar>

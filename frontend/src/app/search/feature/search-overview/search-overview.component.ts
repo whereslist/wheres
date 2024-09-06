@@ -6,7 +6,10 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {SearchService} from "../../data-access/search.service";
 import {SearchOverviewCardComponent} from "../../ui/search-overview-card/search-overview-card.component";
 import {Title} from "@angular/platform-browser";
-
+import {take} from "rxjs";
+// Se for só 1 resultado, mostrar resultado principal
+// Se for mais de um resultado e houver correspondência exata, mostrar resultado principal, outros resultados corresponedentes e resultados semelhantes
+// Se for mais de um resultado e não houver correspondência, mostrar outros resultados corresponedentes e resultados semelhantes
 @Component({
   selector: 'search-overview',
   standalone: true,
@@ -21,6 +24,7 @@ export class SearchOverviewComponent implements OnInit {
   results: DocumentResponse[] | null = null;
   private sharedResultService = inject(SharedResultService);
   private searchService = inject(SearchService);
+  query: string = '';
 
   constructor(private route: ActivatedRoute,
               private router: Router,
@@ -29,19 +33,22 @@ export class SearchOverviewComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
-      const query = params['q'];
-      if (!query) {
+      this.query = params['q'];
+
+      if (!this.query) {
         this.router.navigate(['/']);
+        return;
+      }
+
+      this.titleService.setTitle(`${this.query} / Wheres`);
+
+      if (this.sharedResultService.hasResults()) {
+        this.sharedResultService.results$.pipe(take(1)).subscribe((data) => {
+          this.results = data;
+          this.sharedResultService.clearResults();
+        });
       } else {
-        this.titleService.setTitle(`${query} / Wheres`);
-        this.sharedResultService.results$.subscribe(
-          (data) => {
-            this.results = data;
-          }
-        );
-        if (!this.results) {
-          this.executeSearch(query);
-        }
+        this.executeSearch(this.query);
       }
     });
   }
@@ -49,6 +56,7 @@ export class SearchOverviewComponent implements OnInit {
   executeSearch(query: string) {
     this.searchService.searchWithAutoSuggestion(query).subscribe(results => {
       this.results = results;
+      this.titleService.setTitle(`${query} / Wheres`);
     });
   }
 }
