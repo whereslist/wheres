@@ -5,6 +5,20 @@ body {
   --background-color: #FFFAFA;
 }
 
+img {
+  object-fit: cover;
+  width: 100%;
+}
+
+a {
+  color: #333;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
 body {
   margin: 0;
   font-family: Bell-Centennial-Std-Address, Bell-Centennial-Std-Sub-Caption, Bell-Centennial-Std-Name-Number, serif;
@@ -30,15 +44,6 @@ body {
   src: url('src/assets/fonts/Bell-Centennial-Std-Bold-Listing.ttf') format('truetype');
 }
 
-a {
-  color: #333;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
 .full-width {
   width: 100%;
 }
@@ -58,7 +63,6 @@ a:hover {
   margin-bottom: 2%;
   margin-right: 5%;
   margin-left: 5%;
-
 }
 
 .autocomplete {
@@ -73,9 +77,4 @@ a:hover {
 .hint {
   font-size: 14px;
   color: #777;
-}
-
-img {
-  object-fit: cover;
-  width: 100%;
 }

@@ -18,7 +18,7 @@ import {
   SearchInputOptionCardComponent
 } from "../../../search/ui/search-input-option-card/search-input-option-card.component";
 import {SharedResultService} from "../../data-access/shared-result.service";
-import {ActivatedRoute, Router} from "@angular/router";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'search-input',
@@ -70,6 +70,10 @@ export class SearchInputComponent implements OnInit {
         }
       }),
       shareReplay(1));
+  }
+
+  enableAutocomplete() {
+    this.form.controls['partialString'].enable();
   }
 
   displaySearch(data: DocumentResponse | string): string {

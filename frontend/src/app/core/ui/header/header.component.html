@@ -1,10 +1,48 @@
 <mat-toolbar>
-  <div class="input-container">
-    @if(mustShowTitle()){
-    <a href="/" (click)="goToHome()" class="title">WHERES</a>
-    }
-    @if(mustShowSearchInput()){
-    <search-input [query]="query"></search-input>
-    }
-  </div>
+  @if (isLoading) {
+    <div class="toolbar-content">
+      <!-- Left container -->
+      <div class="left-container">
+        @if (mustShowTitle()) {
+          <a href="/" (click)="goToHome()" class="title">WHERES</a>
+        }
+      </div>
+      <!-- Input container -->
+      <div class="input-container">
+        <div class="search-input">
+          @if (mustShowSearchInput()) {
+            <search-input [query]="query"></search-input>
+          } @else {
+          }
+        </div>
+      </div>
+      <!-- Right container -->
+      <div class="right-container">
+        @if (!isLoggedIn) {
+          @if (mustShowRegisterLink()) {
+            <button mat-flat-button routerLink="/register">Cadastrar</button>
+          }
+          @if (mustShowLoginLink()) {
+            <button mat-flat-button routerLink="/login">Entrar</button>
+          }
+        } @else if (isLoggedIn) {
+          <button mat-flat-button [matMenuTriggerFor]="menu">Minha conta</button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item routerLink="/profile">Meu perfil</button>
+            @if (mustShowSettingsLink()) {
+              <button mat-menu-item routerLink="/settings">Configurações</button>
+            }
+            @if (mustShowMyCreationsLink()) {
+              <button mat-menu-item routerLink="/my-creations">Gerenciar criações</button>
+            }
+            @if (mustShowCreateLink()) {
+              <button mat-menu-item routerLink="/create">Criar</button>
+            }
+            <mat-divider></mat-divider>
+            <button mat-menu-item (click)="logout()">Sair</button>
+          </mat-menu>
+        }
+      </div>
+    </div>
+  }
 </mat-toolbar>

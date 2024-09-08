@@ -10,16 +10,12 @@
     class="search-input"
   />
   <!-- Lookup button -->
-  <button type="submit" class="search-button" >
+  <button mat-icon-button type="submit">
     <mat-icon>search</mat-icon>
   </button>
   <!-- Autocomplete -->
-  <mat-autocomplete
-    #auto="matAutocomplete"
-    [displayWith]="displaySearch"
-    (optionSelected)="onOptionSelected($event)"
-  >
-    <!-- Autocomplete options -->
+  <mat-autocomplete #auto="matAutocomplete" [displayWith]="displaySearch" (optionSelected)="onOptionSelected($event)">
+    <!-- Search options -->
     @for (result of results | async; track result) {
       <mat-option [value]="result">
         <search-input-option-card [result]="result"></search-input-option-card>

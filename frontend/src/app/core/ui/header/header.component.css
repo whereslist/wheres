@@ -1,17 +1,55 @@
 mat-toolbar{
 	background-color: #00bfff; /* ceu azul profundo: 00bfff, ceu azul claro: 87cefa, ceu azul: 87ceeb*/
+  position: relative;
+  width: 100%;
+}
+
+.toolbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  --background-color: blue;
 }
 
 .input-container {
-	text-align: center;
-	width: 100%;
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  text-align: center;
+  width: 100%;
+  --background-color: red;
+}
+
+.right-container {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  min-width: 20%;
+  max-width: 50%;
+  --background-color: green;
+}
+
+.left-container {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  min-width: 20%;
+  max-width: 50%;
+  --background-color: green;
 }
 
 .title {
-	font-family: Bell-Centennial-Std-Name-Number;
-	font-size: large;
+  font-family: Bell-Centennial-Std-Name-Number, serif;
+  font-size: large;
+  margin: auto;
+  --padding-left: 40px;
+  text-decoration: none;
 }
 
-a:hover {
-	text-decoration: none;
+.search-input {
+  width: 100%;
+  max-width: 600px;
+  --background-color: pink;
+  margin: auto;
 }
