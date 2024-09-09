@@ -7,7 +7,7 @@
 
 .search-container{
   margin: auto;
-  width: 47%;
+  width: 50%;
 }
 
 .logo-container {
@@ -17,9 +17,8 @@
 }
 
 .button {
-	display: flex;
+  background-color: #e8e8e8;
   margin: 1% auto 0;
-  border: 1px solid rgb(128, 128, 128);
 	border-radius: 10px;
 	padding: 10px;
 	cursor: pointer;

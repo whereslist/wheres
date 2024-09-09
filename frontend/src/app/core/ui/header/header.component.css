@@ -43,7 +43,6 @@ mat-toolbar{
   font-family: Bell-Centennial-Std-Name-Number, serif;
   font-size: large;
   margin: auto;
-  --padding-left: 40px;
   text-decoration: none;
 }
 

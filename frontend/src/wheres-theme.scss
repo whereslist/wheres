@@ -10,7 +10,7 @@ $wh-theme: mat.define-light-theme((
  color: (
 	theme-type: light,
   	primary: $wh-primary,
-	tertiary: mat.$blue-palette,
+	  tertiary: mat.$blue-palette,
   	accent: $wh-accent,
   	warn: $wh-warn,
  ),
