@@ -82,15 +82,6 @@ public class PlaceController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdPlace);
     }
 
-    /*
-     * @PutMapping("/private/places/{placeId}") public ResponseEntity<Place>
-     * update(@PathVariable @NotNull @Positive @NonNull Long placeId,
-     *
-     * @RequestBody (@Valid Place place) { Optional<Place> updatedPlace =
-     * placeService.update(placeId, place); return updatedPlace.map(recordUpdated ->
-     * ResponseEntity.ok().body(recordUpdated))
-     * .orElse(ResponseEntity.notFound().build()); }
-     */
     @DeleteMapping("/private/places/{placeId}")
     public ResponseEntity<Void> delete(@PathVariable @NotNull @Positive @NonNull Long placeId) {
         if (placeService.delete(placeId)) {

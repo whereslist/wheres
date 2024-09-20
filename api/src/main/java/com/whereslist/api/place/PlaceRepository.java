@@ -17,7 +17,8 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
     @Query("SELECT p FROM Place p WHERE p.alias.aliasName = :aliasName")
     Optional<Place> findByAliasName(String aliasName);
 
-    List<Place> findByPlaceOwnerId(Long placeOwnerId);
+    @Query("SELECT p FROM Place p WHERE p.placeOwner.account.id = :accountId")
+    Optional<Place> findByAccountId(@Param("accountId") Long accountId);
 
     @Query("SELECT p.address FROM Place p WHERE p.id = :placeId")
     Address findAddressByPlaceId(@Param("placeId") Long placeId);
@@ -31,4 +32,5 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
     @Query("SELECT cd FROM Place p JOIN p.information.weeklyClosedDays.closedDays cd WHERE p.id = :placeId")
     List<ClosedDay> findClosedDaysByPlaceId(@Param("placeId") Long placeId);
 
+    List<Place> findByPlaceOwnerId(Long placeOwnerId);
 }

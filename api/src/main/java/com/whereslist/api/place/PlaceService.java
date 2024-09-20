@@ -2,11 +2,13 @@ package com.whereslist.api.place;
 
 import com.whereslist.api.account.Account;
 import com.whereslist.api.account.AccountService;
+import com.whereslist.api.account.Role;
 import com.whereslist.api.address.Address;
 import com.whereslist.api.address.AddressService;
 import com.whereslist.api.alias.Alias;
 import com.whereslist.api.alias.AliasRequestDTO;
 import com.whereslist.api.alias.AliasService;
+import com.whereslist.api.alias.AliasType;
 import com.whereslist.api.category.Category;
 import com.whereslist.api.category.CategoryService;
 import com.whereslist.api.closedDays.ClosedDay;
@@ -15,8 +17,6 @@ import com.whereslist.api.openingHour.OpeningHour;
 import com.whereslist.api.openingHour.OpeningHourService;
 import com.whereslist.api.placeOwner.PlaceOwner;
 import com.whereslist.api.placeOwner.PlaceOwnerService;
-import com.whereslist.api.alias.AliasType;
-import com.whereslist.api.account.Role;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.lang.NonNull;
@@ -139,46 +139,15 @@ public class PlaceService {
         return newPlace;
     }
 
-    /*
-     * public Optional<Place> update(@NonNull Long placeId, Place place) {
-     *
-     * return placeRepository.findById(placeId).map(existingPlace -> { Long
-     * addressId = place.getAddress().getId(); Long districtId =
-     * place.getAddress().getDistrict().getId(); Long categoryId =
-     * place.getCategory().getId();
-     *
-     * Category category = categoryService.findById(categoryId);
-     *
-     * existingPlace.setAlias(place.getAlias());
-     * existingPlace.setName(place.getName());
-     * existingPlace.setAddress(addressService.update(addressId, place.getAddress(),
-     * districtId) .orElseThrow(() -> new RecordNotFoundException(districtId)));
-     * existingPlace.setPhoneNumber(place.getPhoneNumber());
-     * existingPlace.setCategory(category);
-     * existingPlace.setInformation(place.getInformation());
-     * existingPlace.setFilter(place.getFilter());
-     *
-     * return placeRepository.save(existingPlace); });
-     *
-     * }
-     */
+    @Transactional
     public boolean delete(@NonNull Long placeId) {
-        if (placeRepository.existsById(placeId)) {
+        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Account"));
+        Optional<Place> optionalPlace = placeRepository.findByAccountId(account.getId());
+        if (optionalPlace.isPresent()) {
             placeRepository.deleteById(placeId);
             placeElasticsearchRepository.deleteById(placeId);
             return true;
         }
         return false;
     }
-
-    /*
-     * public void verifyAccountAuthorizationForPlace(@NonNull Long
-     * accountId, @NonNull Long placeId) {
-     *
-     * Place existingPlace = findById(placeId).orElseThrow(() -> new
-     * RecordNotFoundException(placeId));
-     *
-     * if (!accountId.equals(existingPlace.getAccountId())) { throw new
-     * AccessForbiddenException(); } }
-     */
 }
