@@ -11,6 +11,10 @@
   flex-direction: column;
 }
 
+.result-query {
+  font-size: 16px;
+}
+
 .result-photo {
   width: 80px;
   height: 80px;
@@ -19,7 +23,7 @@
 
 .result-name {
   font-weight: bold;
-  font-size: 16px;
+  font-size: 22px;
 }
 
 .result-alias {

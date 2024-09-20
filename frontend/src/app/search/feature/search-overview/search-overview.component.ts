@@ -7,6 +7,7 @@ import {SearchService} from "../../data-access/search.service";
 import {SearchOverviewCardComponent} from "../../ui/search-overview-card/search-overview-card.component";
 import {Title} from "@angular/platform-browser";
 import {take} from "rxjs";
+import {SearchPrincipalCardComponent} from "../../ui/search-principal-card/search-principal-card.component";
 // Se for só 1 resultado, mostrar resultado principal
 // Se for mais de um resultado e houver correspondência exata, mostrar resultado principal, outros resultados corresponedentes e resultados semelhantes
 // Se for mais de um resultado e não houver correspondência, mostrar outros resultados corresponedentes e resultados semelhantes
@@ -15,7 +16,8 @@ import {take} from "rxjs";
   standalone: true,
   imports: [
     AsyncPipe,
-    SearchOverviewCardComponent
+    SearchOverviewCardComponent,
+    SearchPrincipalCardComponent
   ],
   templateUrl: './search-overview.component.html',
   styleUrl: './search-overview.component.css'

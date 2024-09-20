@@ -62,7 +62,7 @@ export class SearchInputComponent implements OnInit {
     this.results = this.form.controls['partialString'].valueChanges.pipe(
       distinctUntilChanged(),
       switchMap(value => {
-        if (value.length > 0) {
+        if (value.length > 0 && !value.startsWith(' ')) {
           return this.searchService.searchWithAutoSuggestion(value);
         } else {
           this.sharedResultService.clearResults();
@@ -99,7 +99,7 @@ export class SearchInputComponent implements OnInit {
 
   handleSearch(result: any): void {
     const query = this.correctQuery(result);
-    if (query) {
+    if (query && !query.startsWith(' ')) {
       this.updateSharedResults();
       this.router.navigate(['/search'], {queryParams: {q: query}});
     }

@@ -1,0 +1,71 @@
+.principal-card-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px;
+  max-width: 100%;
+}
+
+.principal-card-info {
+  flex: 1;
+  padding-right: 20px;
+}
+
+.principal-card-name {
+  font-size: 24px;
+  color: #333;
+  margin: 0;
+}
+
+.principal-card-alias {
+  font-size: 18px;
+  color: #777;
+  --margin-top: 5px;
+}
+
+.principal-card-description {
+  font-size: 16px;
+}
+
+.principal-card-image {
+  position: relative;
+}
+
+.principal-card-image img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .principal-card-container {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .principal-card-name {
+    font-size: 22px;
+  }
+
+  .principal-card-description {
+    font-size: 14px;
+  }
+
+  principal-card-alias{
+    font-size: 16px;
+    margin-top: 8px;
+  }
+
+  .principal-card-info {
+    padding-right: 0;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .principal-card-image img {
+    width: 120px;
+    height: 120px;
+  }
+}

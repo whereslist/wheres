@@ -13,7 +13,7 @@ export class PlaceService {
     constructor(private httpClient: HttpClient) { }
 
     getPlacesByPlaceOwner(): Observable<any> {
-        return this.httpClient.get<any>(`${this.url}/auth/places/current`)
+        return this.httpClient.get<any>(`${this.url}/private/places`)
     }
 
     getCategoryByPlaceId(placeId: string): Observable<CategoryResponse> {
