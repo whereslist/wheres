@@ -24,7 +24,7 @@ public class PlaceController {
         this.placeService = placeService;
     }
 
-    @GetMapping("/auth/places/current")
+    @GetMapping("/private/places")
     public List<Place> getPlacesByPlaceOwner() {
         return placeService.getPlacesByPlaceOwner();
     }

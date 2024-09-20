@@ -69,9 +69,7 @@ public class PlaceService {
 
     public List<Place> getPlacesByPlaceOwner() {
         Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Account"));
-        PlaceOwner placeOwner = placeOwnerService.findPlaceOwnerByAccount(account)
-                .orElseThrow(() -> new RecordNotFoundException("PlaceOwner"));
-        return placeRepository.findByPlaceOwnerId(placeOwner.getId());
+        return placeRepository.findAllByPlaceOwner_Account_Id(account.getId());
     }
 
     public Address getAddressByPlaceId(Long placeId) {
@@ -142,7 +140,7 @@ public class PlaceService {
     @Transactional
     public boolean delete(@NonNull Long placeId) {
         Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Account"));
-        Optional<Place> optionalPlace = placeRepository.findByAccountId(account.getId());
+        Optional<Place> optionalPlace = placeRepository.findByIdAndPlaceOwner_Account_Id(placeId, account.getId());
         if (optionalPlace.isPresent()) {
             placeRepository.deleteById(placeId);
             placeElasticsearchRepository.deleteById(placeId);

@@ -67,6 +67,7 @@ public final class Alias implements Serializable {
      *
      * @return the alias name with the ampersand, e.g: &wheres.
      */
+    @JsonIgnore
     public String getAliasNameWithAmpersand() {
         return AMPERSAND + this.aliasName;
     }
