@@ -1,18 +1,29 @@
 <div class="horizontal-container">
   @if (results) {
-    <div class="result-query">Resultado para <b>{{ this.query }}</b></div>
+    <div class="result-query">
+      Resultado para <b>{{ this.query }}</b>
+    </div>
     <!-- Principal result-->
     @if (results.length === 1) {
       <div class="principal-container">
         <search-principal-card [result]="results[0]"></search-principal-card>
       </div>
-    } @else {
+    } @else if (results.length > 1) {
       <!-- Overview result -->
+        <!-- Principal result-->
+      <div class="principal-container">
+        <search-principal-card [result]="results[0]"></search-principal-card>
+      </div>
+      <!-- Others results -->
       <div class="results-container">
         @for (result of results; track result) {
-          <search-overview-card [result]="result"></search-overview-card>
+          @if (result !== results[0]) {
+            <search-overview-card [result]="result"></search-overview-card>
+          }
         }
       </div>
+    } @else {
+      <!-- Query not found -->
     }
   }
 </div>

@@ -2,7 +2,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px;
+  padding: 20px;
   --background-color: #f0f0f0;
 }
 
@@ -16,14 +16,20 @@
 }
 
 .result-photo {
-  width: 80px;
-  height: 80px;
+  position: relative;
   --margin-right: 15px;
+}
+
+.result-photo img{
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .result-name {
   font-weight: bold;
-  font-size: 22px;
+  font-size: 19px;
 }
 
 .result-alias {
