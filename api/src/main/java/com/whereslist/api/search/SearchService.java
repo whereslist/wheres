@@ -3,6 +3,7 @@ package com.whereslist.api.search;
 import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import co.elastic.clients.elasticsearch._types.query_dsl.Query;
 import co.elastic.clients.elasticsearch.core.search.Hit;
+import com.whereslist.api.person.PersonResponseDTO;
 import com.whereslist.api.shared.util.ElasticsearchUtil;
 import org.springframework.stereotype.Service;
 
@@ -24,9 +25,9 @@ public class SearchService {
     public List<DocumentResponseDTO> search(String query, int page) throws IOException {
         if (query != null && !query.trim().isEmpty()) {
             if (query.startsWith("&")) {
-                return searchAllByAliasWithAutoSuggestion(query, page);
+                return searchAllWithExactAndFuzzyAutoSuggestion("Alias", query, page);
             } else {
-                return searchAllCompleteWithAutoSuggestion(query, page);
+                return searchAllWithExactAndFuzzyAutoSuggestion(query, page);
             }
         }
         return new ArrayList<>(0);
@@ -48,12 +49,36 @@ public class SearchService {
                 .collect(Collectors.toList());
     }
 
-    private List<DocumentResponseDTO> searchAllByAliasWithAutoSuggestion(String query, int page) throws IOException {
-        return searchAll(ElasticsearchUtil.createSupplierAliasMatchAutoSuggestion(query), page);
+    private List<PersonResponseDTO> searchPersons(Supplier<Query> supplier, int page) throws IOException {
+
+        int pageSize = 14;
+        int from = (page - 1) * pageSize;
+
+        return elasticsearchClient.search(s -> s
+                                .index("persons")
+                                .query(supplier.get())
+                                .from(from)
+                                .size(pageSize),
+                        PersonResponseDTO.class
+                ).hits().hits().stream()
+                .map(Hit::source)
+                .collect(Collectors.toList());
     }
 
-    private List<DocumentResponseDTO> searchAllCompleteWithAutoSuggestion(String query, int page) throws IOException {
-        return searchAll(ElasticsearchUtil.createSupplierMultiMatchAutoSuggestion(query), page);
+    private List<DocumentResponseDTO> searchAllWithExactAndFuzzyAutoSuggestion(String field, String query, int page) throws IOException {
+        return searchAll(ElasticsearchUtil.buildExactAndFuzzyQuery(field, query), page);
+    }
+
+    private List<DocumentResponseDTO> searchAllWithExactAndFuzzyAutoSuggestion(String query, int page) throws IOException {
+        return searchAll(ElasticsearchUtil.buildExactAndFuzzyMultiMatchQuery(query), page);
+    }
+
+    private List<DocumentResponseDTO> searchAllWithAutoSuggestion(String field, String query, int page) throws IOException {
+        return searchAll(ElasticsearchUtil.buildMatchQuery(field, query), page);
+    }
+
+    private List<DocumentResponseDTO> searchAllWithAutoSuggestion(String query, int page) throws IOException {
+        return searchAll(ElasticsearchUtil.buildMultiMatchQuery(query), page);
     }
 
 }
