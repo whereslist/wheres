@@ -25,9 +25,9 @@ public class SearchService {
     public List<DocumentResponseDTO> search(String query, int page) throws IOException {
         if (query != null && !query.trim().isEmpty()) {
             if (query.startsWith("&")) {
-                return searchAllWithExactAndFuzzyAutoSuggestion("Alias", query, page);
+                return searchAllOptimizedQuery("alias", query, page);
             } else {
-                return searchAllWithExactAndFuzzyAutoSuggestion(query, page);
+                return searchAllOptimizedMultiMatchQuery(List.of("name", "description"), query, page);
             }
         }
         return new ArrayList<>(0);
@@ -65,12 +65,12 @@ public class SearchService {
                 .collect(Collectors.toList());
     }
 
-    private List<DocumentResponseDTO> searchAllWithExactAndFuzzyAutoSuggestion(String field, String query, int page) throws IOException {
-        return searchAll(ElasticsearchUtil.buildExactAndFuzzyQuery(field, query), page);
+    private List<DocumentResponseDTO> searchAllOptimizedQuery(String field, String query, int page) throws IOException {
+        return searchAll(ElasticsearchUtil.buildOptimizedMatchQuery(field, query), page);
     }
 
-    private List<DocumentResponseDTO> searchAllWithExactAndFuzzyAutoSuggestion(String query, int page) throws IOException {
-        return searchAll(ElasticsearchUtil.buildExactAndFuzzyMultiMatchQuery(query), page);
+    private List<DocumentResponseDTO> searchAllOptimizedMultiMatchQuery(List<String> fields, String query, int page) throws IOException {
+        return searchAll(ElasticsearchUtil.buildOptimizedMultiMatchQuery(fields, query), page);
     }
 
     private List<DocumentResponseDTO> searchAllWithAutoSuggestion(String field, String query, int page) throws IOException {

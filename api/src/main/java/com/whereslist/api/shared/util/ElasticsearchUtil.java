@@ -2,86 +2,66 @@ package com.whereslist.api.shared.util;
 
 import co.elastic.clients.elasticsearch._types.query_dsl.MatchQuery;
 import co.elastic.clients.elasticsearch._types.query_dsl.Query;
-import co.elastic.clients.elasticsearch._types.query_dsl.TermQuery;
 import co.elastic.clients.elasticsearch._types.query_dsl.TextQueryType;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public class ElasticsearchUtil {
 
-    /**
-     * Creates a {@link Supplier} that provides an Elasticsearch {@link Query}
-     * to perform an exact and fuzzy search for the field.
-     *
-     * <p>This method first prioritizes an exact match for the field, using a {@link TermQuery}.
-     * It then performs a fuzzy match for the same field. Exact matches are given a higher boost
-     * to ensure they appear first in the search results.</p>
-     *
-     * @param partialString the string to search for
-     * @return a {@link Supplier} that returns an Elasticsearch {@link Query} configured for exact and fuzzy matching
-     */
-    public static Supplier<Query> buildExactAndFuzzyQuery(String field, String partialString) {
+    public static Supplier<Query> buildOptimizedMatchQuery(String field, String partialString) {
         return () -> Query.of(q -> q.bool(b -> b
-                .should(s -> s
-                        .term(t -> t
-                                .field(field)
-                                .value(partialString)
-                                .boost(3.0F)))
-                .should(s -> s
-                        .fuzzy(f -> f
-                                .field(field)
-                                .value(partialString)
-                                .fuzziness("AUTO")))
-                .minimumShouldMatch("1")));
-    }
-
-    public static Supplier<Query> buildAliasRankedMatchQuery(String partialString) {
-        return () -> Query.of(q -> q.bool(b -> b
-                .should(s -> s
-                        .term(t -> t
-                                .field("alias")
-                                .value(partialString)
-                                .boost(3.0F)))
-                .should(s -> s
-                        .wildcard(w -> w
-                                .field("alias")
-                                .value(partialString + "*")
-                                .boost(2.0F)))
-                .should(s -> s
-                        .fuzzy(f -> f
-                                .field("alias")
-                                .value(partialString)
-                                .fuzziness("AUTO")))
+                .should(s -> s.match(m -> m
+                        .field(field)
+                        .query(partialString)
+                        .boost(5.0F)))
+                .should(s -> s.fuzzy(f -> f
+                        .field(field)
+                        .value(partialString)
+                        .fuzziness("AUTO")
+                        .boost(3.0F)))
+                .should(s -> s.matchPhrasePrefix(mp -> mp
+                        .field(field)
+                        .query(partialString)
+                        .boost(2.0F)))
+                .should(s -> s.prefix(p -> p
+                        .field(field)
+                        .value(partialString)
+                        .boost(1.5F)))
+                .should(s -> s.wildcard(w -> w
+                        .field(field)
+                        .value("*" + partialString + "*")
+                        .boost(1.0F)))
                 .minimumShouldMatch("1")
         ));
     }
 
-    /**
-     * Creates a {@link Supplier} that provides an Elasticsearch {@link Query}
-     * that combines both exact and fuzzy multi-match search.
-     *
-     * <p>The query searches for the given partial string in the "name" and "description"
-     * fields. The first part of the query prioritizes exact matches using a multi-match query
-     * with the {@link TextQueryType#BestFields}. The second part of the query performs a fuzzy search
-     * across the same fields to capture less precise matches. Exact matches are prioritized over fuzzy
-     * results.</p>
-     *
-     * @param partialString the partial string to search for
-     * @return a {@link Supplier} that provides an Elasticsearch {@link Query} for both exact and fuzzy matching
-     */
-    public static Supplier<Query> buildExactAndFuzzyMultiMatchQuery(String partialString) {
+    public static Supplier<Query> buildOptimizedMultiMatchQuery(List<String> fields, String partialString) {
         return () -> Query.of(q -> q.bool(b -> b
-                .should(s -> s
-                        .multiMatch(m -> m
-                                .query(partialString)
-                                .fields("name^3", "description")
-                                .type(TextQueryType.BestFields)))
-                .should(s -> s
-                        .multiMatch(m -> m
-                                .query(partialString)
-                                .fields("name^3", "description")
-                                .fuzziness("AUTO")
-                                .type(TextQueryType.BestFields)))
+                .should(s -> s.multiMatch(mm -> mm
+                        .fields(fields)
+                        .query(partialString)
+                        .type(TextQueryType.BestFields)
+                        .boost(5.0F)))
+                .should(s -> s.multiMatch(mm -> mm
+                        .fields(fields)
+                        .query(partialString)
+                        .fuzziness("AUTO")
+                        .boost(3.0F)))
+                .should(s -> s.multiMatch(mm -> mm
+                        .fields(fields)
+                        .query(partialString)
+                        .type(TextQueryType.PhrasePrefix)
+                        .boost(2.0F)))
+                .should(s -> s.multiMatch(mm -> mm
+                        .fields(fields)
+                        .query(partialString)
+                        .type(TextQueryType.Phrase)
+                        .boost(1.5F)))
+                .should(s -> s.multiMatch(mm -> mm
+                        .fields(fields)
+                        .query("*" + partialString + "*")
+                        .boost(1.0F)))
                 .minimumShouldMatch("1")
         ));
     }

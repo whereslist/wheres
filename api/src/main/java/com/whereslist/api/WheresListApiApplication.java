@@ -1,33 +1,31 @@
 package com.whereslist.api;
 
-import com.whereslist.api.person.PersonDocument;
-import com.whereslist.api.place.PlaceDocument;
-import jakarta.annotation.PreDestroy;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.Bean;
-
 import com.whereslist.api.category.Category;
 import com.whereslist.api.category.CategoryRepository;
 import com.whereslist.api.categoryDivision.Division;
 import com.whereslist.api.categorySection.Section;
 import com.whereslist.api.city.City;
 import com.whereslist.api.country.Country;
+import com.whereslist.api.country.CountryRepository;
 import com.whereslist.api.district.District;
 import com.whereslist.api.district.DistrictRepository;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.nationality.NationalityRepository;
 import com.whereslist.api.state.State;
 import com.whereslist.api.text.Text;
+import com.whereslist.api.timezone.TimeZone;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
-import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
 import org.springframework.data.elasticsearch.repository.config.EnableElasticsearchRepositories;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+
+import java.util.Optional;
 
 @EnableJpaRepositories(
         excludeFilters = @ComponentScan.Filter(
@@ -38,37 +36,8 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 @SpringBootApplication
 public class WheresListApiApplication {
 
-    @Autowired
-    ElasticsearchOperations operations;
-
-    @PreDestroy
-    public void deleteIndex() {
-        operations.indexOps(PersonDocument.class).delete();
-        operations.indexOps(PlaceDocument.class).delete();
-    }
-
     public static void main(String[] args) {
         SpringApplication.run(WheresListApiApplication.class, args);
-    }
-
-    @Bean
-    CommandLineRunner initNationality(NationalityRepository nationalityRepository) {
-        return args -> {
-            nationalityRepository.deleteAll();
-
-            // Nationality
-            Nationality nationality = new Nationality();
-            nationality.setName("United States");
-
-            // Nationality Text
-            Text nationalityText = new Text();
-            nationalityText.setTranslations(null);
-
-            nationality.setText(nationalityText);
-
-            nationalityRepository.save(nationality);
-
-        };
     }
 
     @Bean
@@ -79,6 +48,8 @@ public class WheresListApiApplication {
             // Country
             Country unitedStates = new Country();
             unitedStates.setName("United States");
+            unitedStates.setCountryCodeAlpha2("US");
+            unitedStates.setCountryCodeAlpha3("USA");
 
             // Country Text
             Text unitedStatesText = new Text();
@@ -95,10 +66,15 @@ public class WheresListApiApplication {
             californiaText.setTranslations(null);
             california.setText(californiaText);
 
+            // Time zone
+            TimeZone timeZone = new TimeZone();
+            timeZone.setName("America/Los_Angeles");
+
             // City
             City coolsVille = new City();
             coolsVille.setName("Coolsville");
             coolsVille.setState(california);
+            coolsVille.setTimeZone(timeZone);
 
             // City Text
             Text coolsVilleText = new Text();
@@ -116,6 +92,27 @@ public class WheresListApiApplication {
             coolDistrict.setText(coolsDistrictText);
 
             districtRepository.save(coolDistrict);
+        };
+    }
+
+    @Bean
+    CommandLineRunner initNationality(NationalityRepository nationalityRepository, CountryRepository countryRepository) {
+        return args -> {
+            nationalityRepository.deleteAll();
+            Optional<Country> optionalCountry = countryRepository.findCountryByCountryCodeAlpha2("US");
+
+            // Nationality
+            Nationality nationality = new Nationality();
+            nationality.setName("American");
+            optionalCountry.ifPresent(nationality::setCountry);
+
+            // Nationality Text
+            Text nationalityText = new Text();
+            nationalityText.setTranslations(null);
+
+            nationality.setText(nationalityText);
+
+            nationalityRepository.save(nationality);
         };
     }
 

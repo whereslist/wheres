@@ -3,6 +3,7 @@ package com.whereslist.api.city;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.state.State;
 import com.whereslist.api.text.Text;
+import com.whereslist.api.timezone.TimeZone;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -42,12 +43,16 @@ public final class City {
     @Getter(AccessLevel.NONE)
     private String name;
 
-    /**
-     *
-     */
+    /** The text. */
     @JsonIgnore
     @OneToOne(cascade = CascadeType.PERSIST)
     private Text text;
+
+    @JsonIgnore
+    @ManyToOne(cascade = CascadeType.PERSIST, optional = false)
+    @NotNull
+    @Valid
+    private TimeZone timeZone;
 
     /**
      * The state of the city.

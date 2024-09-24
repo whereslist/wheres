@@ -65,6 +65,11 @@ public class PlaceController {
         return ResponseEntity.ok(closedDays);
     }
 
+    @GetMapping("/public/places/{placeId}/is-open")
+    public boolean getIsOpen(@PathVariable Long placeId) {
+        return placeService.isOpen(placeId);
+    }
+
     @GetMapping("/public/places/by-alias/{aliasName}")
     public PlaceResponseDTO findByAliasName(@PathVariable @NotBlank String aliasName) {
         return placeService.findByAliasName(aliasName);

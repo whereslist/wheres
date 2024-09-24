@@ -1,11 +1,23 @@
 package com.whereslist.api.address;
 
 import com.whereslist.api.addressLine.AddressLine;
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 import org.hibernate.validator.constraints.Length;
 
 /**
@@ -47,7 +59,8 @@ public class Address {
     private String number;
 
     /**
-     * (Optional) The number of the unit.
+     * (Optional) The number of the unit. For example, if it is an apartment in a building, it
+     * would be the apartment number.
      */
     @Column(length = 5)
     @Length(max = 5)
