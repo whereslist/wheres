@@ -47,7 +47,7 @@ export class UpdateCountryIdNumberComponent implements OnInit {
       });
   }
 
-  goBack(): void {
-    return this.navigationService.goBack();
+  toGoBack(): void {
+    return this.navigationService.back();
   }
 }

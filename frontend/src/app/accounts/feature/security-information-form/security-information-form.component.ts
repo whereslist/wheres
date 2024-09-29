@@ -42,10 +42,6 @@ export class SecurityInformationFormComponent implements OnInit {
     });
   }
 
-  goBack(): void {
-    return this.navigationService.goBack();
-  }
-
   hideString(str: string): string {
     const length = str.length;
     const first = str.substring(0, 1);

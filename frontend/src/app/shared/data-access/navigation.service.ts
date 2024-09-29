@@ -1,29 +1,38 @@
-import { Location } from '@angular/common';
-import { Injectable } from '@angular/core';
-import { NavigationEnd, Router, Event, NavigationStart } from '@angular/router';
-import { filter } from 'rxjs/operators';
+import {Location} from '@angular/common';
+import {inject, Injectable} from '@angular/core';
+import {NavigationEnd, Router, Event} from '@angular/router';
+import {filter} from 'rxjs/operators';
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
 export class NavigationService {
-    private previousUrl: string = '';
+  private previousUrl: string = '';
+  private router = inject(Router);
+  private location = inject(Location);
 
-    constructor(private router: Router, private location: Location) {
-        this.router.events.pipe(
-            filter((event: Event): event is NavigationEnd => event instanceof NavigationEnd)
-        ).subscribe((event: NavigationEnd) => {
-            this.previousUrl = event.urlAfterRedirects;
-        });
-    }
+  constructor() {
+    this.router.events.pipe(
+      filter((event: Event): event is NavigationEnd => event instanceof NavigationEnd)
+    ).subscribe((event: NavigationEnd) => {
+      this.previousUrl = event.urlAfterRedirects;
+    });
+  }
 
-    public goBack(): void {
-        if (this.previousUrl === '') {
-            console.log(this.previousUrl);
-            this.router.navigate(['/']);
-        } else {
-            this.location.back();
-        }
+  public back(): void {
+    if (this.previousUrl === '') {
+      void this.router.navigate(['/']);
+    } else {
+      this.location.back();
     }
+  }
+
+  public navigate(...path: (string | number)[]): void {
+    void this.router.navigate(path);
+  }
+
+  public navigateWithParams(params: any, ...path: (string | number)[]): void {
+    void this.router.navigate([path], {queryParams: params})
+  }
 
 }

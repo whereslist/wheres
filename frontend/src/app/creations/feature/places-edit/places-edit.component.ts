@@ -107,7 +107,7 @@ export class PlacesEditComponent implements OnInit {
             });
           });
         } else {
-          this.goBack();
+          this.toGoBack();
         }
       });
     }
@@ -132,8 +132,8 @@ export class PlacesEditComponent implements OnInit {
     }
   }
 
-  goBack(): void {
-    return this.navigationService.goBack();
+  toGoBack(): void {
+    return this.navigationService.back();
   }
 
 }

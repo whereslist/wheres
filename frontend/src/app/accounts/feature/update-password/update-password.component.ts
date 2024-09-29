@@ -36,14 +36,14 @@ export class UpdatePasswordComponent {
         next: () => {
           this._snackBar.open('Senha atualizada com sucesso.', 'Ok');
         },
-        error: (error) => {
+        error: () => {
           this._snackBar.open('Senha inválida. Tente novamente.', 'Fechar');
         }
       });
   }
 
-  goBack(): void {
-    return this.navigationService.goBack();
+  toGoBack(): void {
+    return this.navigationService.back();
   }
 
 }

@@ -33,39 +33,4 @@ export class NavbarComponent implements OnInit {
     });
   }
 
-  private getCurrentRoute(): string {
-    return this.router.url;
-  }
-
-  goBack(): void {
-    this.router.navigate(['../'], { relativeTo: this.activatedRoute });
-  }
-
-  mustShowLoginLink(): boolean {
-    return this.getCurrentRoute() !== '/login';
-  }
-
-  mustShowRegisterLink(): boolean {
-    return this.getCurrentRoute() !== '/register';
-  }
-
-  mustShowMyCreationsLink(): boolean {
-    return !this.getCurrentRoute().startsWith('/my-creations');
-  }
-
-  mustShowCreateLink(): boolean {
-    return !this.getCurrentRoute().startsWith('/create');
-  }
-
-  mustShowSettingsLink(): boolean {
-    return !this.getCurrentRoute().startsWith('/settings');
-  }
-
-  logout(): void {
-    this.authService.logout().subscribe(() => {
-      localStorage.clear();
-      window.location.href = '/login';
-    });
-  }
-
 }

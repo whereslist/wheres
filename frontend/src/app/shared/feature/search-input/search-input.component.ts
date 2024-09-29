@@ -1,10 +1,5 @@
-import {Component, EventEmitter, inject, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
-import {
-  FormGroup,
-  FormsModule,
-  NonNullableFormBuilder,
-  ReactiveFormsModule,
-} from '@angular/forms';
+import {Component, inject, Input, OnInit} from '@angular/core';
+import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule,} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
 import {SearchService} from "../../../search/data-access/search.service";
 import {DocumentResponse} from "../../../search/data-access/model/document-response";

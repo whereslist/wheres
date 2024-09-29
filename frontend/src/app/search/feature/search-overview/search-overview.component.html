@@ -1,5 +1,5 @@
 <div class="horizontal-container">
-  @if (results) {
+  @if (results && results.length > 0) {
     <div class="result-query">
       Resultado para <b>{{ this.query }}</b>
     </div>
@@ -22,8 +22,8 @@
           }
         }
       </div>
-    } @else {
-      <!-- Query not found -->
     }
+  } @else {
+    <p>Sem resultados</p>
   }
 </div>

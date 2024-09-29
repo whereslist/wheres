@@ -8,6 +8,7 @@ import {SearchOverviewCardComponent} from "../../ui/search-overview-card/search-
 import {Title} from "@angular/platform-browser";
 import {take} from "rxjs";
 import {SearchPrincipalCardComponent} from "../../ui/search-principal-card/search-principal-card.component";
+import {NavigationService} from "../../../shared/data-access/navigation.service";
 // Se for só 1 resultado, mostrar resultado principal
 // Se for mais de um resultado e houver correspondência exata, mostrar resultado principal, outros resultados corresponedentes e resultados semelhantes
 // Se for mais de um resultado e não houver correspondência, mostrar outros resultados corresponedentes e resultados semelhantes
@@ -23,14 +24,14 @@ import {SearchPrincipalCardComponent} from "../../ui/search-principal-card/searc
   styleUrl: './search-overview.component.css'
 })
 export class SearchOverviewComponent implements OnInit {
-  results: DocumentResponse[] | null = null;
-  private sharedResultService = inject(SharedResultService);
-  private searchService = inject(SearchService);
+  results: DocumentResponse[] = [];
   query: string = '';
+  private searchService = inject(SearchService);
+  private sharedResultService = inject(SharedResultService);
+  private titleService = inject(Title);
+  private navigationService = inject(NavigationService);
 
-  constructor(private route: ActivatedRoute,
-              private router: Router,
-              private titleService: Title) {
+  constructor(private route: ActivatedRoute) {
   }
 
   ngOnInit(): void {
@@ -38,7 +39,7 @@ export class SearchOverviewComponent implements OnInit {
       this.query = params['q'];
 
       if (!this.query) {
-        this.router.navigate(['/']);
+        this.navigationService.navigate('/');
         return;
       }
 

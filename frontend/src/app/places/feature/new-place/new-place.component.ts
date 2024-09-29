@@ -126,8 +126,8 @@ export class NewPlaceComponent implements OnInit {
     );
   }
 
-  goBack(): void {
-    return this.navigationService.goBack();
+  toGoBack(): void {
+    return this.navigationService.back();
   }
 
   goFirstPage() {

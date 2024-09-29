@@ -6,7 +6,7 @@ import {DocumentResponse} from "../../search/data-access/model/document-response
   providedIn: 'root'
 })
 export class SharedResultService {
-  private resultsSubject = new BehaviorSubject<DocumentResponse[] | null>(null);
+  private resultsSubject = new BehaviorSubject<DocumentResponse[]>([]);
   results$ = this.resultsSubject.asObservable();
 
   setResults(results: DocumentResponse[]) {
@@ -14,7 +14,7 @@ export class SharedResultService {
   }
 
   clearResults() {
-    this.resultsSubject.next(null);
+    this.resultsSubject.next([]);
   }
 
   hasResults(): boolean {

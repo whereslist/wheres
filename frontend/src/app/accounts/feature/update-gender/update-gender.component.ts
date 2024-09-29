@@ -1,14 +1,14 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatRadioModule } from '@angular/material/radio';
-import { Router } from '@angular/router';
-import { AccountService } from '../../data-access/account.service';
-import { AccountSecurityDetailService } from '../../data-access/account-secury-detail.service';
-import { NavigationService } from 'src/app/shared/data-access/navigation.service';
+import {Component, OnInit, inject} from '@angular/core';
+import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import {MatButtonModule} from '@angular/material/button';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatIconModule} from '@angular/material/icon';
+import {MatInputModule} from '@angular/material/input';
+import {MatRadioModule} from '@angular/material/radio';
+import {Router} from '@angular/router';
+import {AccountService} from '../../data-access/account.service';
+import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
+import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 
 @Component({
   selector: 'update-gender',
@@ -51,12 +51,14 @@ export class UpdateGenderComponent implements OnInit {
         next: () => {
           console.log("OK");
         },
-        error: (error) => { console.log(error) }
+        error: (error) => {
+          console.log(error)
+        }
       });
   }
 
-  goBack(): void {
-    return this.navigationService.goBack();
+  toGoBack(): void {
+    return this.navigationService.back();
   }
 
 }

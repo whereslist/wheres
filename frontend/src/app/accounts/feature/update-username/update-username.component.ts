@@ -46,14 +46,14 @@ export class UpdateUsernameComponent implements OnInit {
         next: () => {
           this._snackBar.open('Nome de usuário atualizado com sucesso.', 'Ok');
         },
-        error: (error) => {
+        error: () => {
           this._snackBar.open('Erro ao atualizar nome de usuário.', 'Fechar');
         }
       });
   }
 
-  goBack(): void {
-    return this.navigationService.goBack();
+  toGoBack(): void {
+    return this.navigationService.back();
   }
 
 }

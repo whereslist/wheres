@@ -1,15 +1,15 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatRadioModule } from '@angular/material/radio';
-import { Router } from '@angular/router';
-import { AccountService } from '../../data-access/account.service';
-import { AccountSecurityDetailService } from '../../data-access/account-secury-detail.service';
-import { NavigationService } from 'src/app/shared/data-access/navigation.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import {Component, OnInit, inject} from '@angular/core';
+import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import {MatButtonModule} from '@angular/material/button';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatIconModule} from '@angular/material/icon';
+import {MatInputModule} from '@angular/material/input';
+import {MatRadioModule} from '@angular/material/radio';
+import {Router} from '@angular/router';
+import {AccountService} from '../../data-access/account.service';
+import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
+import {NavigationService} from 'src/app/shared/data-access/navigation.service';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
   selector: 'update-pin-code',
@@ -43,7 +43,7 @@ export class UpdatePinCodeComponent {
       {
         next: () => {
           this._snackbar.open('Pin code salvo com sucesso', 'Ok');
-          this.navigationService.goBack();
+          this.toGoBack();
         },
         error: () => {
           this._snackbar.open('Erro ao salvar pin code', 'Fechar');
@@ -51,8 +51,8 @@ export class UpdatePinCodeComponent {
       });
   }
 
-  goBack(): void {
-    return this.navigationService.goBack();
+  toGoBack(): void {
+    return this.navigationService.back();
   }
 
 }
