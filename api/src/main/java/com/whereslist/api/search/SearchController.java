@@ -18,8 +18,8 @@ public class SearchController {
         this.searchService = searchService;
     }
 
-    @GetMapping("/public/search")
-    public List<DocumentResponseDTO> searchWithAutoSuggestion(@RequestParam String query, @RequestParam int page) throws IOException {
+    @GetMapping("/public/auto-suggestion-search")
+    public List<DocumentResponseDTO> autoSuggestionSearch(@RequestParam String query, @RequestParam int page) throws IOException {
         return searchService.search(query, page);
     }
 }

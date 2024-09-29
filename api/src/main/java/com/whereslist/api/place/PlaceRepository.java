@@ -16,7 +16,7 @@ import java.util.Optional;
 @Repository
 public interface PlaceRepository extends JpaRepository<Place, Long> {
     @Query("SELECT p FROM Place p WHERE p.alias.aliasName = :aliasName")
-    Optional<Place> findByAliasName(String aliasName);
+    Optional<Place> findByAliasName(@Param("aliasName") String aliasName);
 
     @Query("SELECT p FROM Place p WHERE p.id = :placeId AND p.placeOwner.account.id = :accountId")
     Optional<Place> findByIdAndPlaceOwner_Account_Id(@Param("placeId") Long placeId, @Param("accountId") Long accountId);
@@ -25,7 +25,7 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
     Address findAddressByPlaceId(@Param("placeId") Long placeId);
 
     @Query("SELECT p.address.addressLine.district.city FROM Place p WHERE p.id = :placeId")
-    Optional<City> findCityByPlaceId(Long placeId);
+    Optional<City> findCityByPlaceId(@Param("placeId") Long placeId);
 
     @Query("SELECT p.category FROM Place p WHERE p.id = :placeId")
     Category findCategoryByPlaceId(@Param("placeId") Long placeId);

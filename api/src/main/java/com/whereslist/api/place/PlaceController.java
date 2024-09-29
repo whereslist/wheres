@@ -25,26 +25,8 @@ public class PlaceController {
     }
 
     @GetMapping("/private/places")
-    public List<Place> getPlacesByPlaceOwner() {
-        return placeService.getPlacesByPlaceOwner();
-    }
-
-    @GetMapping("/auth/places/{placeId}/address")
-    public ResponseEntity<Address> getAddress(@PathVariable Long placeId) {
-        Address address = placeService.getAddressByPlaceId(placeId);
-        if (address == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(address);
-    }
-
-    @GetMapping("/auth/places/{placeId}/category")
-    public ResponseEntity<Category> getCategory(@PathVariable Long placeId) {
-        Category category = placeService.getCategoryByPlaceId(placeId);
-        if (category == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(category);
+    public List<Place> getPlacesOfPlaceOwner() {
+        return placeService.getPlacesOfPlaceOwner();
     }
 
     @GetMapping("/auth/places/{placeId}/opening-hours")
@@ -63,6 +45,24 @@ public class PlaceController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(closedDays);
+    }
+
+    @GetMapping("/auth/places/{placeId}/address")
+    public ResponseEntity<Address> getAddress(@PathVariable Long placeId) {
+        Address address = placeService.getAddressByPlaceId(placeId);
+        if (address == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(address);
+    }
+
+    @GetMapping("/auth/places/{placeId}/category")
+    public ResponseEntity<Category> getCategory(@PathVariable Long placeId) {
+        Category category = placeService.getCategoryByPlaceId(placeId);
+        if (category == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(category);
     }
 
     @GetMapping("/public/places/{placeId}/is-open")

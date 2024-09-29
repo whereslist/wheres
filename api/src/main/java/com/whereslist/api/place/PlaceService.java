@@ -19,7 +19,6 @@ import com.whereslist.api.openingHour.OpeningHourService;
 import com.whereslist.api.placeOwner.PlaceOwner;
 import com.whereslist.api.placeOwner.PlaceOwnerService;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
-import com.whereslist.api.timezone.TimeZone;
 import jakarta.transaction.Transactional;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
@@ -73,21 +72,9 @@ public class PlaceService {
         this.placeResponseMapper = placeResponseMapper;
     }
 
-    public List<Place> getPlacesByPlaceOwner() {
+    public List<Place> getPlacesOfPlaceOwner() {
         Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("Account"));
         return placeRepository.findAllByPlaceOwner_Account_Id(account.getId());
-    }
-
-    public Address getAddressByPlaceId(Long placeId) {
-        return placeRepository.findAddressByPlaceId(placeId);
-    }
-
-    public Optional<City> getCityByPlaceId(Long placeId) {
-        return placeRepository.findCityByPlaceId(placeId);
-    }
-
-    public Category getCategoryByPlaceId(Long placeId) {
-        return placeRepository.findCategoryByPlaceId(placeId);
     }
 
     public List<OpeningHour> getOpeningHours(Long placeId) {
@@ -98,22 +85,30 @@ public class PlaceService {
         return placeRepository.findClosedDaysByPlaceId(placeId);
     }
 
+    public Optional<City> findCityByPlaceId(Long placeId) {
+        return placeRepository.findCityByPlaceId(placeId);
+    }
+
+    public Address getAddressByPlaceId(Long placeId) {
+        return placeRepository.findAddressByPlaceId(placeId);
+    }
+
+    public Category getCategoryByPlaceId(Long placeId) {
+        return placeRepository.findCategoryByPlaceId(placeId);
+    }
+
     public boolean isOpen(Long placeId) {
         Optional<City> optionalCity = placeRepository.findCityByPlaceId(placeId);
 
         if (optionalCity.isPresent()) {
-            //System.out.println("Entrei na cidade " + optionalCity.get().getName());
+
             String timeZone = optionalCity.get().getTimeZone().getName();
-            //System.out.println("Time zone da cidade " + timeZone);
             ZonedDateTime nowInPlaceTimezone = ZonedDateTime.now(ZoneId.of(timeZone));
-            //System.out.println("Time zone do lugar " + nowInPlaceTimezone);
-            //System.out.println("Zone id do time zone " + ZoneId.of(timeZone));
             DayOfWeek dayOfWeek = nowInPlaceTimezone.getDayOfWeek();
-            //System.out.println("Dia da semana do time zone do lugar " + dayOfWeek);
 
             Optional<ClosedDay> optionalClosedDay = placeRepository.findClosedDayByPlaceIdAndDayOfWeek(placeId, dayOfWeek.getValue());
+
             if (optionalClosedDay.isPresent()) {
-                //System.out.println("Está fechado");
                 return false;
             }
 
@@ -123,7 +118,6 @@ public class PlaceService {
 
                 LocalTime openingTime = openingHour.getOpeningTime();
                 LocalTime closingTime = openingHour.getClosingTime();
-
                 LocalTime nowLocalTime = nowInPlaceTimezone.toLocalTime();
                 return nowLocalTime.isAfter(openingTime) && nowLocalTime.isBefore(closingTime);
             }
@@ -154,12 +148,12 @@ public class PlaceService {
         List<OpeningHour> openingHours = placeRequestDTO.openingHours() != null
                 ? placeRequestDTO.openingHours().stream()
                 .map(openingHourService::create).toList()
-                : new ArrayList<>();
+                : new ArrayList<>(1);
 
         List<ClosedDay> closedDays = placeRequestDTO.closedDays() != null
                 ? placeRequestDTO.closedDays().stream()
                 .map(closedDayRequestMapper::toClosedDay).toList()
-                : new ArrayList<>();
+                : new ArrayList<>(1);
 
         Place place = placeRequestMapper.toPlace(placeRequestDTO, alias, address, category, openingHours, closedDays);
 

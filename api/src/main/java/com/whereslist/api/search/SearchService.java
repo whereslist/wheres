@@ -3,7 +3,6 @@ package com.whereslist.api.search;
 import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import co.elastic.clients.elasticsearch._types.query_dsl.Query;
 import co.elastic.clients.elasticsearch.core.search.Hit;
-import com.whereslist.api.person.PersonResponseDTO;
 import com.whereslist.api.shared.util.ElasticsearchUtil;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +15,9 @@ import java.util.stream.Collectors;
 @Service
 public class SearchService {
 
+    private static final int PAGE_SIZE = 14;
+    private static final List<String> DEFAULT_INDICES = List.of("persons", "places");
+
     private final ElasticsearchClient elasticsearchClient;
 
     public SearchService(ElasticsearchClient elasticsearchClient) {
@@ -23,62 +25,41 @@ public class SearchService {
     }
 
     public List<DocumentResponseDTO> search(String query, int page) throws IOException {
-        if (query != null && !query.trim().isEmpty()) {
-            if (query.startsWith("&")) {
-                return searchAllOptimizedQuery("alias", query, page);
-            } else {
-                return searchAllOptimizedMultiMatchQuery(List.of("name", "description"), query, page);
-            }
+        if (isValidQuery(query)) {
+            Supplier<Query> querySupplier = buildQuerySupplier(query);
+            return searchAll(querySupplier, page, DEFAULT_INDICES, true);
         }
         return new ArrayList<>(0);
     }
 
-    private List<DocumentResponseDTO> searchAll(Supplier<Query> supplier, int page) throws IOException {
-
-        int pageSize = 14;
-        int from = (page - 1) * pageSize;
+    private List<DocumentResponseDTO> searchAll(Supplier<Query> querySupplier, int page, List<String> indices, boolean isPageable) throws IOException {
+        int from = calculateFrom(page, isPageable);
 
         return elasticsearchClient.search(s -> s
-                                .index("persons", "places")
-                                .query(supplier.get())
+                                .index(indices)
+                                .query(querySupplier.get())
                                 .from(from)
-                                .size(pageSize),
+                                .size(PAGE_SIZE),
                         DocumentResponseDTO.class
                 ).hits().hits().stream()
                 .map(Hit::source)
                 .collect(Collectors.toList());
     }
 
-    private List<PersonResponseDTO> searchPersons(Supplier<Query> supplier, int page) throws IOException {
-
-        int pageSize = 14;
-        int from = (page - 1) * pageSize;
-
-        return elasticsearchClient.search(s -> s
-                                .index("persons")
-                                .query(supplier.get())
-                                .from(from)
-                                .size(pageSize),
-                        PersonResponseDTO.class
-                ).hits().hits().stream()
-                .map(Hit::source)
-                .collect(Collectors.toList());
+    private Supplier<Query> buildQuerySupplier(String query) {
+        if (query.startsWith("&")) {
+            return ElasticsearchUtil.buildOptimizedMatchQuery(query, "alias");
+        } else {
+            return ElasticsearchUtil.buildOptimizedMultiMatchQuery(query, "name", "description");
+        }
     }
 
-    private List<DocumentResponseDTO> searchAllOptimizedQuery(String field, String query, int page) throws IOException {
-        return searchAll(ElasticsearchUtil.buildOptimizedMatchQuery(field, query), page);
+    private boolean isValidQuery(String query) {
+        return query != null && !query.trim().isEmpty();
     }
 
-    private List<DocumentResponseDTO> searchAllOptimizedMultiMatchQuery(List<String> fields, String query, int page) throws IOException {
-        return searchAll(ElasticsearchUtil.buildOptimizedMultiMatchQuery(fields, query), page);
-    }
-
-    private List<DocumentResponseDTO> searchAllWithAutoSuggestion(String field, String query, int page) throws IOException {
-        return searchAll(ElasticsearchUtil.buildMatchQuery(field, query), page);
-    }
-
-    private List<DocumentResponseDTO> searchAllWithAutoSuggestion(String query, int page) throws IOException {
-        return searchAll(ElasticsearchUtil.buildMultiMatchQuery(query), page);
+    private int calculateFrom(int page, boolean isPageable) {
+        return isPageable ? (page - 1) * PAGE_SIZE : 0;
     }
 
 }

@@ -4,12 +4,13 @@ import co.elastic.clients.elasticsearch._types.query_dsl.MatchQuery;
 import co.elastic.clients.elasticsearch._types.query_dsl.Query;
 import co.elastic.clients.elasticsearch._types.query_dsl.TextQueryType;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
 
 public class ElasticsearchUtil {
 
-    public static Supplier<Query> buildOptimizedMatchQuery(String field, String partialString) {
+    public static Supplier<Query> buildOptimizedMatchQuery(String partialString, String field) {
         return () -> Query.of(q -> q.bool(b -> b
                 .should(s -> s.match(m -> m
                         .field(field)
@@ -36,30 +37,32 @@ public class ElasticsearchUtil {
         ));
     }
 
-    public static Supplier<Query> buildOptimizedMultiMatchQuery(List<String> fields, String partialString) {
+    public static Supplier<Query> buildOptimizedMultiMatchQuery(String partialString, String... fields) {
+        List<String> fieldsList = Arrays.asList(fields);
+
         return () -> Query.of(q -> q.bool(b -> b
                 .should(s -> s.multiMatch(mm -> mm
-                        .fields(fields)
+                        .fields(fieldsList)
                         .query(partialString)
                         .type(TextQueryType.BestFields)
                         .boost(5.0F)))
                 .should(s -> s.multiMatch(mm -> mm
-                        .fields(fields)
+                        .fields(fieldsList)
                         .query(partialString)
                         .fuzziness("AUTO")
                         .boost(3.0F)))
                 .should(s -> s.multiMatch(mm -> mm
-                        .fields(fields)
+                        .fields(fieldsList)
                         .query(partialString)
                         .type(TextQueryType.PhrasePrefix)
                         .boost(2.0F)))
                 .should(s -> s.multiMatch(mm -> mm
-                        .fields(fields)
+                        .fields(fieldsList)
                         .query(partialString)
                         .type(TextQueryType.Phrase)
                         .boost(1.5F)))
                 .should(s -> s.multiMatch(mm -> mm
-                        .fields(fields)
+                        .fields(fieldsList)
                         .query("*" + partialString + "*")
                         .boost(1.0F)))
                 .minimumShouldMatch("1")
