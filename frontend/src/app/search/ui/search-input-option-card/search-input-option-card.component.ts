@@ -12,6 +12,6 @@ import {MatIcon} from "@angular/material/icon";
   styleUrl: './search-input-option-card.component.css'
 })
 export class SearchInputOptionCardComponent {
-  @Input() result!: DocumentResponse;
+  @Input() result!: DocumentResponse | undefined;
 
 }

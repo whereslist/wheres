@@ -1,5 +1,15 @@
+.horizontal-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 77%;
+}
+
 .results-container {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 40px;
+}
+
+.pagination-container {
+  margin-top: auto;
 }

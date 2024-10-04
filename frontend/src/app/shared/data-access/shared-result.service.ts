@@ -1,25 +1,27 @@
 import {Injectable} from '@angular/core';
 import {BehaviorSubject} from "rxjs";
-import {DocumentResponse} from "../../search/data-access/model/document-response";
+import {SearchResponse} from "../../search/data-access/model/search-response";
 
 @Injectable({
   providedIn: 'root'
 })
 export class SharedResultService {
-  private resultsSubject = new BehaviorSubject<DocumentResponse[]>([]);
+
+  private resultsSubject = new BehaviorSubject<SearchResponse | null>(null);
+
   results$ = this.resultsSubject.asObservable();
 
-  setResults(results: DocumentResponse[]) {
+  setResults(results: SearchResponse) {
     this.resultsSubject.next(results);
   }
 
   clearResults() {
-    this.resultsSubject.next([]);
+    this.resultsSubject.next(null);
   }
 
   hasResults(): boolean {
     const results = this.resultsSubject.getValue();
-    return Array.isArray(results) && results.length > 0;
+    return results !== null && results.totalHits > 0;
   }
 
 }

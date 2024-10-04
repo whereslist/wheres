@@ -3,7 +3,7 @@ import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule,} fr
 import {MatIconModule} from '@angular/material/icon';
 import {SearchService} from "../../../search/data-access/search.service";
 import {DocumentResponse} from "../../../search/data-access/model/document-response";
-import {distinctUntilChanged, Observable, of, shareReplay, switchMap} from "rxjs";
+import {distinctUntilChanged, of, switchMap} from "rxjs";
 import {AsyncPipe, NgOptimizedImage} from "@angular/common";
 import {MatAutocompleteModule} from "@angular/material/autocomplete";
 import {MatFormFieldModule} from "@angular/material/form-field";
@@ -14,6 +14,7 @@ import {
 } from "../../../search/ui/search-input-option-card/search-input-option-card.component";
 import {SharedResultService} from "../../data-access/shared-result.service";
 import {Router} from "@angular/router";
+import {SearchResponse} from "../../../search/data-access/model/search-response";
 
 @Component({
   selector: 'search-input',
@@ -34,11 +35,14 @@ import {Router} from "@angular/router";
   styleUrl: './search-input.component.css'
 })
 export class SearchInputComponent implements OnInit {
-  form!: FormGroup;
-  results: Observable<DocumentResponse[]> = new Observable<DocumentResponse[]>();
+
+  @Input() query: string = '';
+
   private sharedResultService = inject(SharedResultService);
   private searchService = inject(SearchService);
-  @Input() query: string ='';
+
+  form!: FormGroup;
+  searchResponse: SearchResponse = { results: [], totalHits: 0 };
 
   constructor(private formBuilder: NonNullableFormBuilder,
               private router: Router) {
@@ -54,21 +58,22 @@ export class SearchInputComponent implements OnInit {
       this.form.controls['partialString'].setValue(this.query);
     }
 
-    this.results = this.form.controls['partialString'].valueChanges.pipe(
+    this.form.controls['partialString'].valueChanges.pipe(
       distinctUntilChanged(),
       switchMap(value => {
         if (value.length > 0 && !value.startsWith(' ')) {
-          return this.searchService.searchWithAutoSuggestion(value);
+          return this.searchService.autoSuggestionSearch(value, 0);
         } else {
           this.sharedResultService.clearResults();
-          return of([]);
+          return of(null);
         }
-      }),
-      shareReplay(1));
-  }
+      })
+    ).subscribe(results => {
+      if (results) {
+        this.searchResponse = results;
+      }
+    });
 
-  enableAutocomplete() {
-    this.form.controls['partialString'].enable();
   }
 
   displaySearch(data: DocumentResponse | string): string {
@@ -79,9 +84,7 @@ export class SearchInputComponent implements OnInit {
   }
 
   private updateSharedResults(): void {
-    this.results.subscribe(results => {
-      this.sharedResultService.setResults(results);
-    });
+    this.sharedResultService.setResults(this.searchResponse);
   }
 
   onSearch() {

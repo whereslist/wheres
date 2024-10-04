@@ -9,5 +9,5 @@ import {DocumentResponse} from "../../data-access/model/document-response";
   styleUrl: './search-principal-card.component.css'
 })
 export class SearchPrincipalCardComponent {
-  @Input() result!: DocumentResponse;
+  @Input() result!: DocumentResponse | undefined;
 }

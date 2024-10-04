@@ -46,12 +46,8 @@ export class HeaderComponent implements OnInit {
     this.currentRoute = this.router.url;
 
     this.authService.isAuth().subscribe(isAuth => {
-      console.log('Antes isLoggedIn', this.isLoggedIn);
-      console.log('Antes isLoading', this.isLoading);
       this.isLoading = true;
       this.isLoggedIn = isAuth;
-      console.log('Depois isLoggedIn', this.isLoggedIn);
-      console.log('Depois isLoading', this.isLoading);
     });
 
 

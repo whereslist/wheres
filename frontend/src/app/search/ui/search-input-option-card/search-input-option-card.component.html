@@ -1,11 +1,11 @@
 <div class="custom-option-card">
-  @if (result.photoUrl) {
-    <img [src]="result.photoUrl" class="result-photo" alt="image">
+  @if (result?.photoUrl) {
+    <img [src]="result?.photoUrl" class="result-photo" alt="image">
   } @else {
     <mat-icon>search</mat-icon>
   }
   <div class="option-text">
-    <div class="option-name">{{ result.name }}</div>
-    <div class="option-alias">{{ result.alias }}</div>
+    <div class="option-name">{{ result?.name }}</div>
+    <div class="option-alias">{{ result?.alias }}</div>
   </div>
 </div>

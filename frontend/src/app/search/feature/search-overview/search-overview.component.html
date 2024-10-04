@@ -1,28 +1,40 @@
 <div class="horizontal-container">
-  @if (results && results.length > 0) {
+  @if (searchResponse.results && searchResponse.results.length > 0) {
     <div class="result-query">
       Resultado para <b>{{ this.query }}</b>
     </div>
     <!-- Principal result-->
-    @if (results.length === 1) {
+    @if (searchResponse.totalHits === 1) {
       <div class="principal-container">
-        <search-principal-card [result]="results[0]"></search-principal-card>
+        <search-principal-card [result]="searchResponse.results[0]"></search-principal-card>
       </div>
-    } @else if (results.length > 1) {
       <!-- Overview result -->
-        <!-- Principal result-->
+    } @else if (searchResponse.totalHits > 1) {
+      <!-- Principal result-->
       <div class="principal-container">
-        <search-principal-card [result]="results[0]"></search-principal-card>
+        @if (currentPage == 0) {
+          <search-principal-card [result]="searchResponse.results[0]"></search-principal-card>
+        }
       </div>
       <!-- Others results -->
       <div class="results-container">
-        @for (result of results; track result) {
-          @if (result !== results[0]) {
+        @for (result of searchResponse.results; track result) {
+          @if (result !== searchResponse.results[0]) {
             <search-overview-card [result]="result"></search-overview-card>
           }
         }
       </div>
     }
+    <!-- Pagination -->
+    <div class="pagination-container">
+      <mat-paginator [length]="searchResponse.totalHits"
+                     [pageSize]="pageSize"
+                     [pageSizeOptions]="[14, 28, 42]"
+                     [hidePageSize]="true"
+                     (page)="onPageChange($event)"
+                     aria-label="Select page">
+      </mat-paginator>
+    </div>
   } @else {
     <p>Sem resultados</p>
   }

@@ -2,7 +2,7 @@ import {Injectable} from '@angular/core';
 import {Observable} from "rxjs";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {environment} from "../../../environments/environment";
-import {DocumentResponse} from "./model/document-response";
+import {SearchResponse} from "./model/search-response";
 
 @Injectable({
   providedIn: 'root'
@@ -13,14 +13,13 @@ export class SearchService {
   constructor(private httpClient: HttpClient) {
   }
 
-  searchWithAutoSuggestion(partialString: string): Observable<DocumentResponse[]> {
+  autoSuggestionSearch(partialString: string, page: number): Observable<SearchResponse> {
 
     const params = new HttpParams()
-      .set('query', partialString)
-      .set('page', '1');
+      .set('q', partialString)
+      .set('p', page);
 
-    return this.httpClient.get<DocumentResponse[]>(`${this.url}/public/search`, { params });
+    return this.httpClient.get<SearchResponse>(`${this.url}/public/search`, { params });
   }
-
 
 }
