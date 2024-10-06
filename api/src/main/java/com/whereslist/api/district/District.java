@@ -12,9 +12,9 @@ import org.hibernate.validator.constraints.Length;
 
 /**
  * The district where a resource is located.
- * 
- * @since 1.0
+ *
  * @author Pedro Lucas
+ * @since 1.0
  */
 @Entity
 @Table(name = "districts")
@@ -26,31 +26,39 @@ import org.hibernate.validator.constraints.Length;
 @ToString(of = {"id", "name"})
 public final class District {
 
-	/** The unique identifier of the district. */
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    /**
+     * The unique identifier of the district.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	/** The name of the district. */
-	@Column(length = 60, nullable = false)
-	@Length(min = 1, max = 60)
-	@NotBlank(message = "The city cannot be empty")
-	@Getter(AccessLevel.NONE)
-	private String name;
+    /**
+     * (Optional) The name of the district.
+     */
+    @Column(length = 60)
+    @Length(min = 1, max = 60)
+    @NotBlank(message = "The city cannot be empty")
+    @Getter(AccessLevel.NONE)
+    private String name;
 
-	/** The text. */
-	@JsonIgnore
-	@OneToOne(cascade = CascadeType.PERSIST)
-	private Text text;
+    /**
+     * The text.
+     */
+    @JsonIgnore
+    @OneToOne(cascade = CascadeType.PERSIST)
+    private Text text;
 
-	/** The city of the district. */
-	@ManyToOne(cascade = CascadeType.PERSIST, optional = false)
-	@NotNull(message = "The city cannot be null")
-	@Valid
-	private City city;
+    /**
+     * The city of the district.
+     */
+    @ManyToOne(cascade = CascadeType.PERSIST, optional = false)
+    @NotNull(message = "The city cannot be null")
+    @Valid
+    private City city;
 
-	public String getName() {
-		return this.text.getTextTranslated(name);
-	}
+    public String getName() {
+        return this.text.getTextTranslated(name);
+    }
 
 }

@@ -13,7 +13,7 @@ public class PersonRequestMapper {
         }
         PersonDocument personDocument = new PersonDocument();
         personDocument.setId(person.getId());
-        personDocument.setAlias(person.getAlias().getAliasNameWithAmpersand());
+        personDocument.setAlias(person.getAlias().getAliasName());
         personDocument.setName(person.getName());
         personDocument.setDescription(person.getDescription());
         return personDocument;

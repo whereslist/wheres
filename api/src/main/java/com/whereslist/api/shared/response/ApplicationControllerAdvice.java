@@ -1,9 +1,22 @@
 package com.whereslist.api.shared.response;
 
-import com.whereslist.api.shared.exception.*;
+import co.elastic.clients.elasticsearch._types.ElasticsearchException;
+import com.whereslist.api.shared.exception.AccessForbiddenException;
+import com.whereslist.api.shared.exception.ArgumentNullException;
+import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
+import com.whereslist.api.shared.exception.ElementNotFoundException;
+import com.whereslist.api.shared.exception.MaxElementsExceededException;
+import com.whereslist.api.shared.exception.RecordNotFoundException;
+import com.whereslist.api.shared.exception.ValidationDetail;
+import com.whereslist.api.shared.exception.ValidationErrorResponse;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.ConstraintViolationException;
+import org.springframework.beans.BeanInstantiationException;
+import org.springframework.beans.factory.BeanCreationException;
+import org.springframework.beans.factory.UnsatisfiedDependencyException;
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.validation.FieldError;
@@ -13,106 +26,160 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.net.ConnectException;
 import java.util.NoSuchElementException;
 
 @RestControllerAdvice
 public class ApplicationControllerAdvice {
 
-	@ExceptionHandler(AccessForbiddenException.class)
-	@ResponseStatus(HttpStatus.FORBIDDEN)
-	public String handleAccessForbiddenException(AccessForbiddenException accessForbiddenException) {
-		return accessForbiddenException.getMessage();
-	}
+    @ExceptionHandler(UnsatisfiedDependencyException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleUnsatisfiedDependency(UnsatisfiedDependencyException unsatisfiedDependencyException) {
+        return unsatisfiedDependencyException.getMessage();
+    }
 
-	/*
-	 * @ExceptionHandler(AccessDeniedException.class) public ResponseEntity<Object>
-	 * handleAccessDeniedException(Exception ex, WebRequest request) { return new
-	 * ResponseEntity<Object>("Access denied.", new HttpHeaders(),
-	 * HttpStatus.FORBIDDEN); }
-	 */
+    @ExceptionHandler(BeanCreationException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleBeanCreation(BeanCreationException beanCreationException) {
+        return beanCreationException.getMessage();
+    }
 
-	@ExceptionHandler(UsernameNotFoundException.class)
-	@ResponseStatus(HttpStatus.NOT_FOUND)
-	public String handleUsernameNotFoundException(UsernameNotFoundException usernameNotFoundException) {
-		return usernameNotFoundException.getMessage();
-	}
+    @ExceptionHandler(BeanInstantiationException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleBeanInstantiation(BeanInstantiationException beanInstantiationException) {
+        return beanInstantiationException.getMessage();
+    }
 
-	@ExceptionHandler(NoSuchElementException.class)
-	@ResponseStatus(HttpStatus.NOT_FOUND)
-	public String handleNoSuchElementException(NoSuchElementException noSuchElementException) {
-		return noSuchElementException.getMessage();
-	}
+    @ExceptionHandler(ConnectException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleConnectException(ConnectException connectException) {
+        return connectException.getMessage();
+    }
 
-	@ExceptionHandler(ElementNotFoundException.class)
-	@ResponseStatus(HttpStatus.NOT_FOUND)
-	public String handleElementNotFoundException(ElementNotFoundException elementNotFoundException) {
-		return elementNotFoundException.getMessage();
-	}
+    @ExceptionHandler(ElasticsearchException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleElasticsearchException(ElasticsearchException elasticsearchException) {
+        return elasticsearchException.getMessage();
+    }
 
-	@ExceptionHandler(EntityNotFoundException.class)
-	@ResponseStatus(HttpStatus.NOT_FOUND)
-	public String handleEntityNotFoundException(EntityNotFoundException entityNotFoundException) {
-		return entityNotFoundException.getMessage();
-	}
+    @ExceptionHandler(DataAccessResourceFailureException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleDataAccessResourceFailure(DataAccessResourceFailureException dataAccessResourceFailureException) {
+        return dataAccessResourceFailureException.getMessage();
+    }
 
-	@ExceptionHandler(RecordNotFoundException.class)
-	@ResponseStatus(HttpStatus.NOT_FOUND)
-	public String handleRecordNotFoundException(RecordNotFoundException recordNotFoundException) {
-		return recordNotFoundException.getMessage();
-	}
+    @ExceptionHandler(RuntimeException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleRuntimeException(RuntimeException runtimeException) {
+        return runtimeException.getMessage();
+    }
 
-	@ExceptionHandler(IllegalArgumentException.class)
-	@ResponseStatus(HttpStatus.BAD_REQUEST)
-	public String handleIllegalArgumentException(IllegalArgumentException illegalArgumentException) {
-		return illegalArgumentException.getMessage();
-	}
+    @ExceptionHandler(AccessForbiddenException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public String handleAccessForbiddenException(AccessForbiddenException accessForbiddenException) {
+        return accessForbiddenException.getMessage();
+    }
 
-	@ExceptionHandler(ArgumentNullException.class)
-	@ResponseStatus(HttpStatus.BAD_REQUEST)
-	public String handleIllegalArgumentException(ArgumentNullException argumentNullException) {
-		return argumentNullException.getMessage();
-	}
+    /**
+     * Handle the Spring Framework AccessDeniedException.
+     *
+     * @param accessDeniedException the exception.
+     * @return the message.
+     */
+    @ExceptionHandler(AccessDeniedException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public String handleAccessDeniedException(AccessDeniedException accessDeniedException) {
+        return accessDeniedException.getMessage();
+    }
 
-	@ExceptionHandler(ElementAlreadyPresentException.class)
-	@ResponseStatus(HttpStatus.BAD_REQUEST)
-	public String handleElementAlreadyPresentException(ElementAlreadyPresentException elementAlreadyPresentException) {
-		return elementAlreadyPresentException.getMessage();
-	}
+    /**
+     * Handle the Spring Framework UsernameNotFoundException.
+     *
+     * @param usernameNotFoundException the exception.
+     * @return the message.
+     */
+    @ExceptionHandler(UsernameNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleUsernameNotFoundException(UsernameNotFoundException usernameNotFoundException) {
+        return usernameNotFoundException.getMessage();
+    }
 
-	@ExceptionHandler(MaxElementsExceededException.class)
-	@ResponseStatus(HttpStatus.BAD_REQUEST)
-	public String handleMaxElementsExceededException(MaxElementsExceededException maxElementsExceededException) {
-		return maxElementsExceededException.getMessage();
-	}
+    @ExceptionHandler(NoSuchElementException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleNoSuchElementException(NoSuchElementException noSuchElementException) {
+        return noSuchElementException.getMessage();
+    }
 
-	@ExceptionHandler(ConstraintViolationException.class)
-	@ResponseStatus(HttpStatus.BAD_REQUEST)
-	public String handleConstraintViolationException(ConstraintViolationException constraintViolationException) {
-		return constraintViolationException.getMessage();
-	}
+    @ExceptionHandler(ElementNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleElementNotFoundException(ElementNotFoundException elementNotFoundException) {
+        return elementNotFoundException.getMessage();
+    }
 
-	// a ser melhorado
-	@ExceptionHandler(MethodArgumentNotValidException.class)
-	@ResponseStatus(HttpStatus.BAD_REQUEST)
-	@ResponseBody
-	ValidationErrorResponse handleMethodArgumentNotValidException(
-			MethodArgumentNotValidException methodArgumentNotValidException) {
-		ValidationErrorResponse error = new ValidationErrorResponse();
-		for (FieldError fieldError : methodArgumentNotValidException.getBindingResult().getFieldErrors()) {
-			error.getDetails().add(new ValidationDetail(fieldError.getField(), fieldError.getDefaultMessage()));
-		}
-		return error;
-	}
+    @ExceptionHandler(EntityNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleEntityNotFoundException(EntityNotFoundException entityNotFoundException) {
+        return entityNotFoundException.getMessage();
+    }
 
-	// a ser melhorado
-	@ExceptionHandler(TransactionSystemException.class)
-	@ResponseStatus(HttpStatus.BAD_REQUEST)
-	public String handleTransactionSystemException(TransactionSystemException transactionSystemException) {
-		Throwable throwable = transactionSystemException.getCause();
-		if (throwable instanceof ConstraintViolationException ex) {
-			return ex.getMessage();
-		}
-		return null;
-	}
+    @ExceptionHandler(RecordNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleRecordNotFoundException(RecordNotFoundException recordNotFoundException) {
+        return recordNotFoundException.getMessage();
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String handleIllegalArgumentException(IllegalArgumentException illegalArgumentException) {
+        return illegalArgumentException.getMessage();
+    }
+
+    @ExceptionHandler(ArgumentNullException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String handleIllegalArgumentException(ArgumentNullException argumentNullException) {
+        return argumentNullException.getMessage();
+    }
+
+    @ExceptionHandler(ElementAlreadyPresentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String handleElementAlreadyPresentException(ElementAlreadyPresentException elementAlreadyPresentException) {
+        return elementAlreadyPresentException.getMessage();
+    }
+
+    @ExceptionHandler(MaxElementsExceededException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String handleMaxElementsExceededException(MaxElementsExceededException maxElementsExceededException) {
+        return maxElementsExceededException.getMessage();
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String handleConstraintViolationException(ConstraintViolationException constraintViolationException) {
+        return constraintViolationException.getMessage();
+    }
+
+    // a ser melhorado
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ResponseBody
+    ValidationErrorResponse handleMethodArgumentNotValidException(
+            MethodArgumentNotValidException methodArgumentNotValidException) {
+        ValidationErrorResponse error = new ValidationErrorResponse();
+        for (FieldError fieldError : methodArgumentNotValidException.getBindingResult().getFieldErrors()) {
+            error.getDetails().add(new ValidationDetail(fieldError.getField(), fieldError.getDefaultMessage()));
+        }
+        return error;
+    }
+
+    // a ser melhorado
+    @ExceptionHandler(TransactionSystemException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String handleTransactionSystemException(TransactionSystemException transactionSystemException) {
+        Throwable throwable = transactionSystemException.getCause();
+        if (throwable instanceof ConstraintViolationException ex) {
+            return ex.getMessage();
+        }
+        return null;
+    }
 
 }

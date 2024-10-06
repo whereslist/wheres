@@ -62,11 +62,10 @@ public class PlaceRequestMapper {
         }
         PlaceDocument placeDocument = new PlaceDocument();
         placeDocument.setId(place.getId());
-        placeDocument.setAlias(place.getAlias().getAliasNameWithAmpersand());
+        placeDocument.setAlias(place.getAlias().getAliasName());
         placeDocument.setName(place.getName());
         placeDocument.setDescription(place.getDescription());
         return placeDocument;
     }
-
 
 }

@@ -8,7 +8,6 @@ import com.whereslist.api.shared.util.ElasticsearchUtil;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
