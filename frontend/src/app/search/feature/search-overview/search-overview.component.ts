@@ -1,7 +1,7 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {AsyncPipe} from "@angular/common";
 import {SharedResultService} from "../../../shared/data-access/shared-result.service";
-import {ActivatedRoute, Router} from "@angular/router";
+import {ActivatedRoute} from "@angular/router";
 import {SearchService} from "../../data-access/search.service";
 import {SearchOverviewCardComponent} from "../../ui/search-overview-card/search-overview-card.component";
 import {Title} from "@angular/platform-browser";
@@ -78,7 +78,6 @@ export class SearchOverviewComponent implements OnInit {
           this.searchResponse = response;
         });
     }
-
   }
 
 }

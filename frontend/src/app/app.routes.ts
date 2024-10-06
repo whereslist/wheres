@@ -18,12 +18,12 @@ import {SearchOverviewComponent} from "./search/feature/search-overview/search-o
 import {queryGuard} from "./search/data-access/query.guard";
 
 export const APP_ROUTES: Routes = [
-  { path: 'search', title: 'Search / Wheres', component: SearchOverviewComponent, canActivate: [queryGuard] },
-  { path: 'categories', title: 'Categories / Wheres', component: CategoryComponent },
-	{ path: 'login', title: 'Login / Wheres', component: LoginComponent, canActivate: [authGuard] },
-	{ path: 'register', title: 'Register / Wheres', component: RegisterComponent, canActivate: [authGuard] },
+  { path: 'search', title: 'Search', component: SearchOverviewComponent, canActivate: [queryGuard] },
+  { path: 'categories', title: 'Categories', component: CategoryComponent },
+	{ path: 'login', title: 'Login', component: LoginComponent, canActivate: [authGuard] },
+	{ path: 'register', title: 'Register', component: RegisterComponent, canActivate: [authGuard] },
 	{ path: 'find-account', title: 'Find account', component: FindAccountComponent, canActivate: [authGuard] },
-  { path: 'about', title: 'About / Wheres', component: AboutComponent, canActivate: [authGuard] },
+  { path: 'about', title: 'About', component: AboutComponent, canActivate: [authGuard] },
 	{ path: 'questions-validation', title: 'Questions validation', component: QuestionsValidationComponent, canActivate: [authGuard, securityDetailGuard] },
 	{ path: 'change-password', title: 'Change password', component: ChangePasswordComponent, canActivate: [authGuard, securityDetailGuard] },
 	{ path: 'my-creations', loadChildren: () => import('./creations/creations.routes').then(r => r.CREATION_ROUTES), canActivateChild: [loggedInGuard] },

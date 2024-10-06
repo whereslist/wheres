@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
-import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
-import { PlaceService } from '../../data-access/place.service';
-import { HttpErrorResponse } from '@angular/common/http';
-import { PlaceResponse } from '../../data-access/place-response';
+import {Component, inject, OnInit} from '@angular/core';
+import {FormGroup, NonNullableFormBuilder, Validators} from '@angular/forms';
+import {Title} from '@angular/platform-browser';
+import {ActivatedRoute} from '@angular/router';
+import {PlaceService} from '../../data-access/place.service';
+import {PlaceResponse} from '../../data-access/place-response';
+import {NavigationService} from "../../../shared/data-access/navigation.service";
+import {Location} from "@angular/common";
 
 @Component({
   selector: 'place-profile',
@@ -13,41 +14,45 @@ import { PlaceResponse } from '../../data-access/place-response';
   templateUrl: './place-profile.component.html',
   styleUrl: './place-profile.component.css'
 })
-export class PlaceProfileComponent {
-  aliasName: string | null = null;
+export class PlaceProfileComponent implements OnInit {
+
+  private placeService = inject(PlaceService);
+  private titleService = inject(Title);
+  private navigationService = inject(NavigationService);
+  private locationService = inject(Location);
+
   place!: PlaceResponse;
   form!: FormGroup;
-  private placeServce = inject(PlaceService);
+  aliasName: string | null = null;
 
-  constructor(private route: ActivatedRoute, private formBuilder: NonNullableFormBuilder, private router: Router, private titleService: Title) {
+  constructor(
+    private route: ActivatedRoute,
+    private formBuilder: NonNullableFormBuilder) {
+
     this.form = this.formBuilder.group({
       id: ['', Validators.required],
       name: ['', Validators.required],
       aliasName: ['', Validators.required],
     })
+
   }
 
   ngOnInit(): void {
     this.route.params.subscribe(params => {
       const aliasName = params['aliasName'];
 
-      this.placeServce.findByAliasName(aliasName).subscribe({
+      this.placeService.findByAliasName(aliasName).subscribe({
         next: data => {
           this.place = data;
-          this.titleService.setTitle(`${this.place.name} (&${aliasName}) / Wheres`);
+          this.titleService.setTitle(`${this.place.name} (&${this.place.alias.aliasName}) / Wheres`);
+
           this.form.patchValue({
             id: data.id,
             name: data.name,
             aliasName: data.aliasName,
           });
         },
-        error: error => {
-          if (error instanceof HttpErrorResponse && error.status === 404) {
-            this.router.navigate(['/page-not-found']);
-          } else {
-            this.router.navigate(['/page-not-found']);
-          }
-        }
+        error: error => this.navigationService.navigate('/page-not-found')
       });
     });
   }

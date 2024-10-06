@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../data-access/auth.service';
 import { MatButtonModule } from '@angular/material/button';
@@ -20,10 +20,13 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './navbar.component.css'
 })
 export class NavbarComponent implements OnInit {
+
+  private authService = inject(AuthService);
+
   isLoggedIn: boolean = false;
   isLoading = false;
 
-  constructor(private router: Router, private activatedRoute: ActivatedRoute, private authService: AuthService) {
+  constructor() {
   }
 
   ngOnInit(): void {

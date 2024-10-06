@@ -1,11 +1,10 @@
-<div class="result">
-  <div class="result-card">
-    <div class="result-info">
-      <div class="result-name">{{ result?.name }}</div>
-      <div class="result-alias">{{ result?.alias }}</div>
-    </div>
-    <div class="result-photo">
-      <img src="../../../../assets/images/tow_mater.webp">
-    </div>
+<div class="result-card" (click)="onClick()">
+  <div class="result-info">
+    <div class="result-name">{{ result?.name }}</div>
+    <div class="result-alias">&amp;{{ result?.alias }}</div>
+    <p class="result-description">Descrição legal</p>
+  </div>
+  <div class="result-photo">
+    <img src="../../../../assets/images/tow_mater.webp">
   </div>
 </div>

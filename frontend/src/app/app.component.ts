@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component} from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './core/ui/header/header.component';
 import { NavbarComponent } from './core/ui/navbar/navbar.component';
@@ -23,7 +23,6 @@ import { CategoryComponent } from './categories/feature/category/category.compon
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'wheres-list-frontend';
 
   constructor(private router: Router) {
   }

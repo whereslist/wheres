@@ -6,6 +6,13 @@
   max-width: 100%;
 }
 
+.principal-card-container:hover {
+  cursor: pointer;
+  .principal-card-name{
+    text-decoration: underline;
+  }
+}
+
 .principal-card-info {
   flex: 1;
   padding-right: 20px;

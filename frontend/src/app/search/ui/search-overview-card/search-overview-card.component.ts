@@ -1,5 +1,6 @@
-import {Component, Input} from '@angular/core';
+import {Component, inject, Input} from '@angular/core';
 import {DocumentResponse} from "../../data-access/model/document-response";
+import {NavigationService} from "../../../shared/data-access/navigation.service";
 
 @Component({
   selector: 'search-overview-card',
@@ -9,5 +10,12 @@ import {DocumentResponse} from "../../data-access/model/document-response";
   styleUrl: './search-overview-card.component.css'
 })
 export class SearchOverviewCardComponent {
+
   @Input() result!: DocumentResponse | undefined;
+
+  private navigationService = inject(NavigationService);
+
+  onClick(): void {
+    this.navigationService.navigate(this.result?.alias as string);
+  }
 }
