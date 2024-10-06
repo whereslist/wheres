@@ -116,6 +116,10 @@ export class PersonProfileComponent implements OnInit {
     this.navigationService.navigate('/page-not-found');
   }
 
+  toGoBack(): void {
+    return this.navigationService.back();
+  }
+
   togglePanel(panel: string): void {
     if (this.activeButton === panel) {
       this.activeButton = null;

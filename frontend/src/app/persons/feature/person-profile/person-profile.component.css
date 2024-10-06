@@ -1,54 +1,89 @@
-.column {
-    min-width: 30%;
-    max-width: 40%;
+.person-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px;
+  max-width: 100%;
+  flex-wrap: wrap;
 }
 
-.table-spacing {
-    width: 100%;
-    border-collapse: collapse;
+.person-info {
+  flex: 1;
+  padding-right: 20px;
 }
 
-.table-spacing td {
-    padding-right: 10px;
+.person-alias {
+  font-size: 18px;
+  color: #777;
 }
 
-.font-smaller {
-    font-size: 14px;
+.person-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-mat-card {
-    border-radius: 0 !important;
+.person-header h2 {
+  margin: 0;
+  font-size: 24px;
 }
 
-.image-card {
-    width: 100%;
-    max-width: 200px;
-    height: auto;
-    margin-bottom: 10px;
-    float: right;
+.follow-button {
+  float: right;
+  border: none;
+  background-color: rgb(242, 242, 242);
 }
 
-.button {
-    float: right;
-    border: none;
-    background-color: rgb(242, 242, 242);
+.person-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.person-body p {
+  flex: 1;
+  margin-right: 20px;
+}
+
+.person-image {
+  position: relative;
+}
+
+.person-image img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  filter: brightness(1);
+}
+
+.person-image:hover {
+  cursor: pointer;
+}
+
+.person-image:hover img {
+  filter: brightness(0.9);
 }
 
 .flex-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    margin: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  margin: 20px;
 }
 
-button {
-    background-color: rgb(242, 242, 242);
-    font-size: 16px;
-    max-width: 150px;
-    transition: background-color 0.3s ease;
+.button-panel {
+  background-color: rgb(242, 242, 242);
+  font-size: 16px;
+  max-width: 150px;
+  transition: background-color 0.3s ease;
 }
 
-button.active {
+.button-panel{
+  button.active {
     background-color: rgb(223, 223, 223);
     color: #000000;
+  }
 }
+
+
