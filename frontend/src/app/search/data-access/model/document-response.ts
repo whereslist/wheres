@@ -3,4 +3,5 @@ export interface DocumentResponse {
   alias: string;
   name: string;
   photoUrl: string;
+  description: string;
 }

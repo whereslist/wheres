@@ -8,7 +8,8 @@
 
 .principal-card-container:hover {
   cursor: pointer;
-  .principal-card-name{
+
+  .principal-card-name {
     text-decoration: underline;
   }
 }
@@ -27,7 +28,6 @@
 .principal-card-alias {
   font-size: 18px;
   color: #777;
-  --margin-top: 5px;
 }
 
 .principal-card-description {
@@ -60,7 +60,7 @@
     font-size: 14px;
   }
 
-  principal-card-alias{
+  principal-card-alias {
     font-size: 16px;
     margin-top: 8px;
   }

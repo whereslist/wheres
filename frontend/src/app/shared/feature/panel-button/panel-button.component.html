@@ -1,0 +1,11 @@
+<section class="panel-container">
+  @for (panel of panels; track panel) {
+    <button
+      class="button-panel"
+      (click)="selectPanel(panel)"
+      [ngClass]="{'button-panel active': activePanel === panel}"
+      mat-flat-button>
+      {{ panel | titlecase }}
+    </button>
+  }
+</section>

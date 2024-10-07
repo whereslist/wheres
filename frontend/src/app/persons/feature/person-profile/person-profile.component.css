@@ -65,25 +65,3 @@
   filter: brightness(0.9);
 }
 
-.flex-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-evenly;
-  margin: 20px;
-}
-
-.button-panel {
-  background-color: rgb(242, 242, 242);
-  font-size: 16px;
-  max-width: 150px;
-  transition: background-color 0.3s ease;
-}
-
-.button-panel{
-  button.active {
-    background-color: rgb(223, 223, 223);
-    color: #000000;
-  }
-}
-
-

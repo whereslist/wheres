@@ -20,87 +20,18 @@
         </div>
       </div>
     </section>
-    <!-- buttons -->
-    <section class="flex-container">
-      <button class="button-panel" (click)="togglePanel('agenda')" [ngClass]="{'button-panel active': activeButton === 'agenda'}"
-              mat-flat-button>Agenda
-      </button>
-      <button class="button-panel" (click)="togglePanel('anuncios')" [ngClass]="{'button-panel active': activeButton === 'anuncios'}"
-              mat-flat-button>Anúncios
-      </button>
-      <button class="button-panel" (click)="togglePanel('atividades')"
-              [ngClass]="{'button-panel active': activeButton === 'atividades'}"
-              mat-flat-button>Atividades
-      </button>
-      <button class="button-panel" (click)="togglePanel('eventos')" [ngClass]="{'button-panel active': activeButton === 'eventos'}"
-              mat-flat-button>Eventos
-      </button>
-      <button class="button-panel" (click)="togglePanel('produtos')" [ngClass]="{'button-panel active': activeButton === 'produtos'}"
-              mat-flat-button>Produtos
-      </button>
-      <button class="button-panel" (click)="togglePanel('servicos')" [ngClass]="{'button-panel active': activeButton === 'servicos'}"
-              mat-flat-button>Serviços
-      </button>
-    </section>
-    <!-- panels -->
-    <section>
-      <mat-accordion>
-        @if (expandedPanel === 'agenda') {
-          <mat-expansion-panel [expanded]="true" (opened)="panelOpenState.set(true)"
-                               (closed)="panelOpenState.set(false)">
-            <mat-expansion-panel-header>
-              <mat-panel-title>Agenda</mat-panel-title>
-            </mat-expansion-panel-header>
-            <p>Conteúdo da Agenda</p>
-          </mat-expansion-panel>
-        }
-        @if (expandedPanel === 'anuncios') {
-          <mat-expansion-panel [expanded]="true" (opened)="panelOpenState.set(true)"
-                               (closed)="panelOpenState.set(false)">
-            <mat-expansion-panel-header>
-              <mat-panel-title>Anúncios</mat-panel-title>
-            </mat-expansion-panel-header>
-            <p>Conteúdo dos Anúncios</p>
-          </mat-expansion-panel>
-        }
-        @if (expandedPanel === 'atividades') {
-          <mat-expansion-panel [expanded]="true" (opened)="panelOpenState.set(true)"
-                               (closed)="panelOpenState.set(false)">
-            <mat-expansion-panel-header>
-              <mat-panel-title>Atividades</mat-panel-title>
-            </mat-expansion-panel-header>
-            <p>Conteúdo das Atividades</p>
-          </mat-expansion-panel>
-        }
-        @if (expandedPanel === 'eventos') {
-          <mat-expansion-panel [expanded]="true" (opened)="panelOpenState.set(true)"
-                               (closed)="panelOpenState.set(false)">
-            <mat-expansion-panel-header>
-              <mat-panel-title>Eventos</mat-panel-title>
-            </mat-expansion-panel-header>
-            <p>Conteúdo dos Eventos</p>
-          </mat-expansion-panel>
-        }
-        @if (expandedPanel === 'produtos') {
-          <mat-expansion-panel [expanded]="true" (opened)="panelOpenState.set(true)"
-                               (closed)="panelOpenState.set(false)">
-            <mat-expansion-panel-header>
-              <mat-panel-title>Produtos</mat-panel-title>
-            </mat-expansion-panel-header>
-            <p>Conteúdo dos Produtos</p>
-          </mat-expansion-panel>
-        }
-        @if (expandedPanel === 'servicos') {
-          <mat-expansion-panel [expanded]="true" (opened)="panelOpenState.set(true)"
-                               (closed)="panelOpenState.set(false)">
-            <mat-expansion-panel-header>
-              <mat-panel-title>Serviços</mat-panel-title>
-            </mat-expansion-panel-header>
-            <p>Conteúdo dos Serviços</p>
-          </mat-expansion-panel>
-        }
-      </mat-accordion>
-    </section>
+
+    <panel-button
+      [activePanel]="activePanel"
+      [panels]="panelList"
+      (panelSelected)="onPanelSelected($event)">
+    </panel-button>
+
+    <panel-content
+      [activePanel]="activePanel"
+      [panels]="panelList">
+    </panel-content>
+
     <!-- tab -->
     <section>
       <mat-tab-group animationDuration="0ms">
@@ -118,6 +49,6 @@
         </mat-tab>
       </mat-tab-group>
     </section>
-  } @else {
+  }@else{
   }
 </div>

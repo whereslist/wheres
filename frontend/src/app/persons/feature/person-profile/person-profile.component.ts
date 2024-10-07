@@ -13,6 +13,8 @@ import {MatButtonModule} from '@angular/material/button';
 import {CommonModule, Location} from '@angular/common';
 import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
+import {PanelButtonComponent} from "../../../shared/feature/panel-button/panel-button.component";
+import {PanelContentComponent} from "../../../shared/feature/panel-content/panel-content.component";
 
 @Component({
   selector: 'person-profile',
@@ -26,7 +28,9 @@ import {NavigationService} from "../../../shared/data-access/navigation.service"
     MatExpansionModule,
     MatDividerModule,
     MatIconModule,
-    MatButtonModule
+    MatButtonModule,
+    PanelButtonComponent,
+    PanelContentComponent
   ],
   templateUrl: './person-profile.component.html',
   styleUrl: './person-profile.component.css'
@@ -38,12 +42,11 @@ export class PersonProfileComponent implements OnInit {
   private navigationService = inject(NavigationService);
   private locationService = inject(Location);
 
-  readonly panelOpenState = signal(false);
-
   person!: PersonResponse;
   formPerson!: FormGroup;
-  expandedPanel: string | null = null;
-  activeButton: string | null = null;
+
+  panelList = ['agenda', 'anuncios', 'atividades', 'eventos', 'produtos', 'servicos'];
+  activePanel: string | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -120,13 +123,8 @@ export class PersonProfileComponent implements OnInit {
     return this.navigationService.back();
   }
 
-  togglePanel(panel: string): void {
-    if (this.activeButton === panel) {
-      this.activeButton = null;
-    } else {
-      this.activeButton = panel;
-    }
-    this.expandedPanel = this.expandedPanel === panel ? null : panel;
+  onPanelSelected(panel: string) {
+    this.activePanel = this.activePanel === panel ? null : panel;
   }
 
 }
