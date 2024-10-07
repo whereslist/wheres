@@ -4,10 +4,13 @@
   align-items: flex-start;
   padding: 20px;
   max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .principal-card-container:hover {
   cursor: pointer;
+  overflow: hidden;
 
   .principal-card-name {
     text-decoration: underline;
@@ -23,6 +26,7 @@
   font-size: 24px;
   color: #333;
   margin: 0;
+  overflow: hidden;
 }
 
 .principal-card-alias {
@@ -35,14 +39,24 @@
 }
 
 .principal-card-image {
+  width: 250px;
+  height: 250px;
   position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  flex-shrink: 0;
 }
 
 .principal-card-image img {
-  width: 250px;
-  height: 250px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   border-radius: 10px;
+  transition: transform 0.1s ease;
+}
+
+.principal-card-image:hover img {
+  transform: scale(1.1);
 }
 
 @media (max-width: 768px) {
