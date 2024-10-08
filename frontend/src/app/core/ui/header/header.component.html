@@ -18,6 +18,18 @@
       </div>
       <!-- Right container -->
       <div class="right-container">
+        <!--
+        <div class="theme-control">
+          <mat-slide-toggle (click)="toggleTheme()"></mat-slide-toggle>
+          <button mat-icon-button>
+            @if (themeService.themeSignal() === "light") {
+              <mat-icon>brightness_7</mat-icon>
+            } @else {
+              <mat-icon>bedtime</mat-icon>
+            }
+          </button>
+        </div>
+        -->
         @if (!isLoggedIn) {
           @if (mustShowRegisterLink()) {
             <button mat-flat-button routerLink="/register">Criar conta</button>

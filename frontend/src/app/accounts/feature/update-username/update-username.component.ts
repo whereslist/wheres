@@ -1,4 +1,4 @@
-import {Component, OnInit, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Router} from '@angular/router';
 
@@ -6,7 +6,6 @@ import {AccountService} from '../../data-access/account.service';
 import {MatButtonModule} from '@angular/material/button';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
-import {MatRadioModule} from '@angular/material/radio';
 import {MatIconModule} from '@angular/material/icon';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {MatSnackBar} from "@angular/material/snack-bar";
@@ -14,16 +13,25 @@ import {MatSnackBar} from "@angular/material/snack-bar";
 @Component({
   selector: 'update-username',
   standalone: true,
-  imports: [MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule],
+  imports: [
+    MatButtonModule,
+    ReactiveFormsModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule
+  ],
   templateUrl: './update-username.component.html',
   styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdateUsernameComponent implements OnInit {
+
   private _snackBar = inject(MatSnackBar);
   private accountService = inject(AccountService);
+  private navigationService = inject(NavigationService);
+
   accountUsername!: string;
   form!: FormGroup;
-  private navigationService = inject(NavigationService);
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
@@ -41,6 +49,12 @@ export class UpdateUsernameComponent implements OnInit {
   }
 
   onSave(): void {
+
+    if (this.accountUsername == this.form.value.username) {
+      this._snackBar.open('Nome de usuário igual.', 'Fechar');
+      return;
+    }
+
     this.accountService.patchUsername(this.form.value).subscribe(
       {
         next: () => {

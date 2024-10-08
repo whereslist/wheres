@@ -1,60 +1,30 @@
-import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { Router, RouterLink } from '@angular/router';
-import { AccountService } from '../../data-access/account.service';
-import { AccountResponse } from '../../data-access/model/account-response';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { AccountBasicInformation } from '../../data-access/model/account-basic-information';
-import { AccountSecurityDetailService } from '../../data-access/account-secury-detail.service';
+import {Component, inject, OnInit} from '@angular/core';
+import {RouterLink} from '@angular/router';
+import {AccountService} from '../../data-access/account.service';
+import {AccountResponse} from '../../data-access/model/account-response';
 
 @Component({
   selector: 'account-form',
   standalone: true,
   imports: [
-    RouterLink,
-    MatButtonModule,
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    FormsModule,
-    MatRadioModule,
-    MatIconModule
+    RouterLink
   ],
   templateUrl: './account-form.component.html',
   styleUrl: '../../ui/account-form.component.css'
 })
 export class AccountFormComponent implements OnInit {
-  account!: AccountResponse;
-  isEditModeName = false;
-  formName!: FormGroup;
 
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService, private accountSecurityDetailService: AccountSecurityDetailService) {
-    this.formName = this.formBuilder.group({
-      firstName: ['', Validators.required],
-      lastName: ['', Validators.required]
-    });
+  private accountService = inject(AccountService);
+
+  account!: AccountResponse;
+
+  constructor() {
   }
 
   ngOnInit(): void {
     this.accountService.getAccount().subscribe(data => {
       this.account = data;
-      this.formName.patchValue({
-        firstName: data.firstName,
-        lastName: data.lastName,
-      });
     });
   }
 
-  onSave(): void {
-    this.accountService.patchBasicInformation(this.formName.value as AccountBasicInformation).subscribe({
-      next: () => {
-        console.log('Ok');
-      },
-      error: (error) => { console.log(error) }
-    });
-  }
 }

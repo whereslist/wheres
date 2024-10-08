@@ -1,12 +1,16 @@
 <div class="horizontal-container">
+
     <h2>
         <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
             <mat-icon>arrow_back</mat-icon>
         </button>
         Atualizar gênero
     </h2>
+
     <p>Gênero da sua conta no Wheres.</p>
+
     <div class="margin-container">
+
         <form [formGroup]="form">
             <!--option gender-->
             <div class="input-group">
@@ -16,10 +20,14 @@
                     <mat-radio-button value="F">Feminino</mat-radio-button>
                 </mat-radio-group>
             </div>
+
         </form>
+
         <h5>Ao salvar, você usará seu gênero para confirmar sua identidade.</h5>
+
         <div class="button">
             <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
         </div>
+
     </div>
 </div>

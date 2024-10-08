@@ -35,4 +35,8 @@ export class NavigationService {
     void this.router.navigate([path], {queryParams: params})
   }
 
+  public url(): string {
+    return this.router.url;
+  }
+
 }

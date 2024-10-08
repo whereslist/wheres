@@ -1,0 +1,42 @@
+<div class="horizontal-container">
+
+  <h2>
+    <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    Atualizar nome e sobrenome
+  </h2>
+
+  <p>Nome e sobrenome da sua conta do Wheres.</p>
+
+  <div class="margin-container">
+    @if (firstName && lastName) {
+
+      <form [formGroup]="form">
+        <!--first name-->
+        <div class="input-group">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Primeiro nome</mat-label>
+            <input matInput [type]="'text'" formControlName="firstName">
+            <mat-icon matSuffix>edit</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <!--last name-->
+        <div class="input-group">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Sobrenome</mat-label>
+            <input matInput [type]="'text'" formControlName="lastName">
+            <mat-icon matSuffix>edit</mat-icon>
+          </mat-form-field>
+        </div>
+      </form>
+
+      <h5>Ao salvar, seu nome e sobrenome da sua conta será atualizado.</h5>
+      <div class="button">
+        <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
+      </div>
+
+    }
+  </div>
+</div>

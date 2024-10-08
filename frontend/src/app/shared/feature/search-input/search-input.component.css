@@ -1,5 +1,5 @@
 .search-container {
-	background-color: white;
+  background: #fff;
 	display: inline-flex;
 	justify-content: center;
 	align-items: center;
@@ -7,7 +7,8 @@
 	width: 100%;
 	min-width: 12%;
 	border: 1px solid rgb(177, 177, 177);
-	border-radius: 144px;
+	border-radius: 50px;
+  padding: 0;
 }
 
 .search-container:hover,
@@ -22,10 +23,11 @@
   border: none;
   border-radius: inherit;
   outline: none;
+  margin: 0;
+  box-sizing: border-box;
 }
 
 .search-button {
-	background-color: white;
 	cursor: pointer;
   border: none;
   border-radius: inherit;

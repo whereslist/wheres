@@ -1,11 +1,13 @@
-import {Component} from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './core/ui/header/header.component';
-import { NavbarComponent } from './core/ui/navbar/navbar.component';
-import { RightSidebarComponent } from './core/ui/right-sidebar/right-sidebar.component';
-import { LeftSidebarComponent } from './core/ui/left-sidebar/left-sidebar.component';
-import { FooterComponent } from './core/ui/footer/footer.component';
-import { CategoryComponent } from './categories/feature/category/category.component';
+import {Component, inject} from '@angular/core';
+import {RouterOutlet} from '@angular/router';
+import {HeaderComponent} from './core/ui/header/header.component';
+import {NavbarComponent} from './core/ui/navbar/navbar.component';
+import {RightSidebarComponent} from './core/ui/right-sidebar/right-sidebar.component';
+import {LeftSidebarComponent} from './core/ui/left-sidebar/left-sidebar.component';
+import {FooterComponent} from './core/ui/footer/footer.component';
+import {CategoryComponent} from './categories/feature/category/category.component';
+import {CommonModule} from "@angular/common";
+import {NavigationService} from "./shared/data-access/navigation.service";
 
 @Component({
   selector: 'app-root',
@@ -17,36 +19,33 @@ import { CategoryComponent } from './categories/feature/category/category.compon
     LeftSidebarComponent,
     CategoryComponent,
     FooterComponent,
-    RouterOutlet
+    RouterOutlet,
+    CommonModule
   ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
 
-  constructor(private router: Router) {
-  }
+  private navigationService = inject(NavigationService);
 
   mustShowHeader(): boolean {
-    const currentRoute = this.router.url;
     const prohibitedRoutes = ['/about'];
-    return !prohibitedRoutes.some(route => currentRoute.startsWith(route));
+    return !prohibitedRoutes.some(route => this.navigationService.url().startsWith(route));
   }
 
   mustShowNavbar(): boolean {
-    const currentRoute = this.router.url;
     const prohibitedRoutes = ['/about'];
-    return !prohibitedRoutes.some(route => currentRoute.startsWith(route));
+    return !prohibitedRoutes.some(route => this.navigationService.url().startsWith(route));
   }
 
   mustShowSidebar(): boolean {
-    const currentRoute = this.router.url;
     const prohibitedRoutes = ['/login', '/register', '/categories', '/about'];
-    return !prohibitedRoutes.some(route => currentRoute.startsWith(route));
+    return !prohibitedRoutes.some(route => this.navigationService.url().startsWith(route));
   }
 
   mustShowFooter(): boolean {
-    const currentRoute = this.router.url;
+    const currentRoute = this.navigationService.url();
     const permittedRoutes = ['/login', '/register'];
     return currentRoute === '/' || permittedRoutes.some(route => currentRoute.includes(route));
   }

@@ -1,31 +1,39 @@
 <div class="horizontal-container">
-    <h2>
-        <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
-            <mat-icon>arrow_back</mat-icon>
-        </button>
-        Atualizar código de quatro dígitos
-    </h2>
-    <p>Pin code é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.</p>
-    <div class="margin-container">
-        <form [formGroup]="form">
-            <!--pin code-->
-            <div class="input-group">
-                <mat-form-field appearance="outline" class="full-width">
-                    <mat-label>Novo código de quatro dígitos</mat-label>
-                    <input matInput #input [type]="hidePinCode ? 'password' : 'text'" formControlName="pinCode"
-                        autocomplete="new-password" minlength="4" maxlength="4" pattern="[0-9]{4}">
-                    <mat-hint align="end">{{input.value.length}}/4</mat-hint>
-                    <!--hide/show icon-->
-                    <button mat-icon-button matSuffix (click)="hidePinCode = !hidePinCode">
-                        <mat-icon>{{hidePinCode ? 'visibility_off' : 'visibility'}}</mat-icon>
-                    </button>
-                    <mat-icon matSuffix>edit</mat-icon>
-                </mat-form-field>
-            </div>
-        </form>
-        <h5>Ao salvar, você usará o novo código para confirmar sua identidade ou recuperar sua conta.</h5>
-        <div class="button">
-            <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
-        </div>
+
+  <h2>
+    <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    Atualizar código de quatro dígitos
+  </h2>
+
+  <p>Pin code é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.</p>
+
+  <div class="margin-container">
+    <form [formGroup]="form">
+
+      <!--pin code-->
+      <div class="input-group">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Novo código de quatro dígitos</mat-label>
+          <input matInput #input [type]="hidePinCode ? 'password' : 'text'" formControlName="pinCode"
+                 autocomplete="new-password" minlength="4" maxlength="4" pattern="[0-9]{4}">
+          <mat-hint align="end">{{ input.value.length }}/4</mat-hint>
+          <!--hide/show icon-->
+          <button mat-icon-button matSuffix (click)="hidePinCode = !hidePinCode">
+            <mat-icon>{{ hidePinCode ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-icon matSuffix>edit</mat-icon>
+
+        </mat-form-field>
+      </div>
+    </form>
+
+    <h5>Ao salvar, você usará o novo código para confirmar sua identidade ou recuperar sua conta.</h5>
+
+    <div class="button">
+      <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
     </div>
+
+  </div>
 </div>

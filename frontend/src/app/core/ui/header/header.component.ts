@@ -10,9 +10,11 @@ import {MatDivider, MatDividerModule} from "@angular/material/divider";
 import {MatMenuItem, MatMenuModule} from "@angular/material/menu";
 import {AuthService} from "../../data-access/auth.service";
 import {MatIconModule} from "@angular/material/icon";
+import {ThemeService} from "../../../shared/data-access/theme.service";
+import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 
 @Component({
-  selector: 'header',
+  selector: 'wheres-header',
   standalone: true,
   imports: [
     CommonModule,
@@ -26,17 +28,21 @@ import {MatIconModule} from "@angular/material/icon";
     MatButtonModule,
     MatMenuModule,
     MatDividerModule,
-    MatIconModule
+    MatIconModule,
+    MatSlideToggleModule
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
 export class HeaderComponent implements OnInit {
+
+  private authService = inject(AuthService);
+  themeService: ThemeService = inject(ThemeService);
+
   query!: string;
   isLoggedIn: boolean = false;
   isLoading = false;
   currentRoute: string = '';
-  private authService = inject(AuthService);
 
   constructor(private router: Router,
               private route: ActivatedRoute) { }
@@ -63,6 +69,10 @@ export class HeaderComponent implements OnInit {
         this.query = params['q'];
       }
     });
+  }
+
+  toggleTheme(): void {
+    this.themeService.updateTheme();
   }
 
   mustShowSearchInput(): boolean {

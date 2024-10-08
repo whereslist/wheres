@@ -9,6 +9,7 @@ import {Router} from '@angular/router';
 import {AccountService} from '../../data-access/account.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {MatSnackBar} from "@angular/material/snack-bar";
+import {Password} from "../../../core/data-access/model/password";
 
 @Component({
   selector: 'app-update-password',
@@ -18,20 +19,35 @@ import {MatSnackBar} from "@angular/material/snack-bar";
   styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdatePasswordComponent {
-  form!: FormGroup;
-  hidePassword = true;
+
   private navigationService = inject(NavigationService);
   private accountService = inject(AccountService);
   private _snackBar = inject(MatSnackBar);
 
+  form!: FormGroup;
+  hidePassword = true;
+  hideConfirmPassword = true;
+
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
-      password: ['', Validators.required]
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      confirmPassword: ['', Validators.required]
     });
   }
 
   onSave(): void {
-    this.accountService.patchPassword(this.form.value).subscribe(
+
+    if (this.form.value.password == '' || this.form.value.confirmPassword == '') {
+      this._snackBar.open('As senhas não podem ser vazias.', 'Fechar');
+      return;
+    }
+
+    if (this.form.value.password !== this.form.value.confirmPassword) {
+      this._snackBar.open('As senhas não coincidem.', 'Fechar');
+      return;
+    }
+
+    this.accountService.patchPassword(this.form.value as Password).subscribe(
       {
         next: () => {
           this._snackBar.open('Senha atualizada com sucesso.', 'Ok');
