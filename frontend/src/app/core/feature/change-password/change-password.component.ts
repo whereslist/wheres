@@ -1,13 +1,5 @@
 import {Component, inject} from '@angular/core';
-import {
-  AbstractControl,
-  FormGroup,
-  NonNullableFormBuilder,
-  ReactiveFormsModule,
-  ValidationErrors,
-  ValidatorFn,
-  Validators
-} from '@angular/forms';
+import {FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
 import {MatFormFieldModule} from '@angular/material/form-field';
@@ -18,6 +10,7 @@ import {WheresLogoComponent} from 'src/app/shared/ui/wheres-logo/wheres-logo.com
 import {PasswordRequest} from '../../data-access/model/password-request';
 import {AccountService} from 'src/app/accounts/data-access/account.service';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
+import {FormValidationService} from "../../../shared/data-access/form-validation.service";
 
 @Component({
   selector: 'change-password',
@@ -39,6 +32,7 @@ export class ChangePasswordComponent {
 
   private navigationService = inject(NavigationService);
   private accountService = inject(AccountService);
+  formValidationService = inject(FormValidationService);
 
   form!: FormGroup;
   hidePassword = true;
@@ -47,17 +41,17 @@ export class ChangePasswordComponent {
   constructor(private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
       password: ['', [Validators.required, Validators.minLength(6)]],
-      confirmPassword: ['', Validators.required]
-    }, {validators: this.passwordsMatchValidator});
+      confirmPassword: ['', [Validators.required, Validators.minLength(6)]]
+    }, {validators: this.formValidationService.matchFieldsValidator('password', 'confirmPassword')});
   }
 
-  passwordsMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
-    const password = control.get('password')?.value;
-    const confirmPassword = control.get('confirmPassword')?.value;
-    return password === confirmPassword ? null : {passwordsMismatch: true};
-  };
-
   onClick(): void {
+
+    if (this.form.invalid) {
+      this.formValidationService.validateAllFormFields(this.form);
+      return;
+    }
+
     this.accountService.changePassword(this.form.value as PasswordRequest).subscribe(
       {
         next: () => {

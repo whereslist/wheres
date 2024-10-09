@@ -30,10 +30,10 @@ export class NavbarComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.authService.isAuth().subscribe(isAuth => {
-      this.isLoggedIn = isAuth;
-      this.isLoading = true;
-    });
+    //this.authService.isAuth().subscribe(isAuth => {
+    //  this.isLoggedIn = isAuth;
+    //  this.isLoading = true;
+    //});
   }
 
 }
