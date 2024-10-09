@@ -1,12 +1,11 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {Injectable} from '@angular/core';
 
-import { Observable } from 'rxjs';
+import {Observable} from 'rxjs';
 
-import { Router } from '@angular/router';
-import { Login } from './model/login';
-import { environment } from 'src/environments/environment';
-import { Username } from './model/username';
+import {Router} from '@angular/router';
+import {environment} from 'src/environments/environment';
+import {LoginRequest} from "./model/login-request";
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -30,8 +29,8 @@ export class AuthService {
     return this.httpClient.get<boolean>(`${this.url}/public/authentication/is-valid-session`);
   }
 
-  login(record: Login): Observable<Login> {
-    return this.httpClient.post<Login>(`${this.url}/public/authentication/login`, record);
+  login(record: LoginRequest): Observable<LoginRequest> {
+    return this.httpClient.post<LoginRequest>(`${this.url}/public/authentication/login`, record);
   }
 
   logout(): Observable<any> {

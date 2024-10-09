@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
 import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Nationality } from 'src/app/core/data-access/model/nationality';
+import { NationalityResponse } from '../../../core/data-access/model/nationality-response';
 import { NationalityService } from '../../data-access/nationality.service';
 import { AccountService } from 'src/app/accounts/data-access/account.service';
 import { AccountSecurityDetailService } from 'src/app/accounts/data-access/account-secury-detail.service';
@@ -20,9 +20,9 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './nationality-form.component.css'
 })
 export class NationalityFormComponent implements OnInit {
-  @Input() appearance: MatFormFieldAppearance = 'outline'; 
+  @Input() appearance: MatFormFieldAppearance = 'outline';
   @Output() nationalityIdSubmit = new EventEmitter<number>();
-  nationalities: Nationality[] = [];
+  nationalities: NationalityResponse[] = [];
   form!: FormGroup;
   private nationalityService = inject(NationalityService);
 

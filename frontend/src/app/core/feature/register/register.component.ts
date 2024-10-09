@@ -1,19 +1,18 @@
-import { Component, inject } from '@angular/core';
-import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { Router, RouterLink } from '@angular/router';
-import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
-import { AccountService } from 'src/app/accounts/data-access/account.service';
-import { Nationality } from '../../data-access/model/nationality';
-import { AccountRequest } from 'src/app/accounts/data-access/model/account-request';
-import { NationalityFormComponent } from 'src/app/nationalities/feature/nationality-form/nationality-form.component';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import {Component, inject} from '@angular/core';
+import {FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCardModule} from '@angular/material/card';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatIconModule} from '@angular/material/icon';
+import {MatInputModule} from '@angular/material/input';
+import {MatRadioModule} from '@angular/material/radio';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import {Router, RouterLink} from '@angular/router';
+import {WheresLogoComponent} from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
+import {AccountService} from 'src/app/accounts/data-access/account.service';
+import {AccountRequest} from 'src/app/accounts/data-access/model/account-request';
+import {NationalityFormComponent} from 'src/app/nationalities/feature/nationality-form/nationality-form.component';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
   selector: 'register',
@@ -35,21 +34,22 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   styleUrl: './register.component.css'
 })
 export class RegisterComponent {
-  hidePassword = true;
-  hidePinCode = true;
-  nationalities: Nationality[] = [];
-  form!: FormGroup;
+
   private accountService = inject(AccountService);
   private _snackBar = inject(MatSnackBar);
+
+  form!: FormGroup;
+  hidePassword = true;
+  hidePinCode = true;
   showFirstPage = true; // firstName, lastName, date of birth, gender
-  showSecondPage = false; // alias, nationality, country id number 
+  showSecondPage = false; // alias, nationality, country id number
   showThirdPage = false; // username, password, pin code, agrees
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
       agrees: [false, [Validators.requiredTrue]],
-      username: ['', [Validators.required]],
-      password: ['', [Validators.required]],
+      username: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
       firstName: ['', [Validators.required]],
       lastName: [''],
       countryIDNumber: ['', [Validators.required]],
@@ -82,10 +82,10 @@ export class RegisterComponent {
   checkUsernameAvailability() {
     this.accountService.isUsernameExists(this.form.value.username)
       .subscribe(exists => {
-        if (exists) {
-          console.log('Nome de usuário indisponível');
-        } else {
-          console.log('Nome de usuário disponível');
+        if (this.form.value.username.length > 6) {
+          if (exists) {
+            this._snackBar.open('Nome de usuário indisponível.', 'Fechar');
+          }
         }
       });
   }
@@ -106,18 +106,6 @@ export class RegisterComponent {
     this.showFirstPage = false;
     this.showSecondPage = false;
     this.showThirdPage = true;
-  }
-
-  toggleShowFirstPage(): void {
-    this.showFirstPage = !this.showFirstPage;
-  }
-
-  toggleShowSecondPage(): void {
-    this.showSecondPage = !this.showSecondPage;
-  }
-
-  toggleShowThirdPage(): void {
-    this.showThirdPage = !this.showThirdPage;
   }
 
 }

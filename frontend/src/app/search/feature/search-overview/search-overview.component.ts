@@ -30,10 +30,10 @@ export class SearchOverviewComponent implements OnInit {
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
 
+  searchResponse: SearchResponse = { results: [], totalHits: 0 };
   query: string = '';
   pageSize: number = 15;
   currentPage: number = 0;
-  searchResponse: SearchResponse = { results: [], totalHits: 0 };
 
   constructor(private route: ActivatedRoute) {
   }

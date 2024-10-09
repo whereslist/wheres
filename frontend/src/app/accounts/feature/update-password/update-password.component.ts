@@ -9,7 +9,7 @@ import {Router} from '@angular/router';
 import {AccountService} from '../../data-access/account.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {MatSnackBar} from "@angular/material/snack-bar";
-import {Password} from "../../../core/data-access/model/password";
+import {PasswordRequest} from "../../../core/data-access/model/password-request";
 
 @Component({
   selector: 'app-update-password',
@@ -47,7 +47,7 @@ export class UpdatePasswordComponent {
       return;
     }
 
-    this.accountService.patchPassword(this.form.value as Password).subscribe(
+    this.accountService.patchPassword(this.form.value as PasswordRequest).subscribe(
       {
         next: () => {
           this._snackBar.open('Senha atualizada com sucesso.', 'Ok');

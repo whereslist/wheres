@@ -1,8 +1,8 @@
 import {Component, inject, Input, OnInit} from '@angular/core';
 import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule,} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
-import {SearchService} from "../../../search/data-access/search.service";
-import {DocumentResponse} from "../../../search/data-access/model/document-response";
+import {SearchService} from "../../data-access/search.service";
+import {DocumentResponse} from "../../data-access/model/document-response";
 import {distinctUntilChanged, of, switchMap} from "rxjs";
 import {AsyncPipe, NgOptimizedImage} from "@angular/common";
 import {MatAutocompleteModule} from "@angular/material/autocomplete";
@@ -11,10 +11,10 @@ import {MatInputModule} from "@angular/material/input";
 import {MatButtonModule} from "@angular/material/button";
 import {
   SearchInputOptionCardComponent
-} from "../../../search/ui/search-input-option-card/search-input-option-card.component";
-import {SharedResultService} from "../../data-access/shared-result.service";
+} from "../../ui/search-input-option-card/search-input-option-card.component";
+import {SharedResultService} from "../../../shared/data-access/shared-result.service";
 import {Router} from "@angular/router";
-import {SearchResponse} from "../../../search/data-access/model/search-response";
+import {SearchResponse} from "../../data-access/model/search-response";
 
 @Component({
   selector: 'search-input',

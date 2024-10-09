@@ -1,8 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { AliasService } from '../../data-access/alias.service';
+import { AliasService } from '../../../core/data-access/alias.service';
 import { ActivatedRoute } from '@angular/router';
-import { PersonProfileComponent } from 'src/app/persons/feature/person-profile/person-profile.component';
-import { PlaceProfileComponent } from 'src/app/places/feature/place-profile/place-profile.component';
+import { PersonProfileComponent } from '../person-profile/person-profile.component';
+import { PlaceProfileComponent } from '../place-profile/place-profile.component';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 
 @Component({

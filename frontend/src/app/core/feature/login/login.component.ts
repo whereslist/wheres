@@ -1,16 +1,16 @@
-import { Component, inject } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { WheresLogoComponent } from '../../../shared/ui/wheres-logo/wheres-logo.component';
-import { MatButtonModule } from '@angular/material/button';
-import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {Component, inject} from '@angular/core';
+import {MatCardModule} from '@angular/material/card';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatIconModule} from '@angular/material/icon';
+import {MatInputModule} from '@angular/material/input';
+import {WheresLogoComponent} from '../../../shared/ui/wheres-logo/wheres-logo.component';
+import {MatButtonModule} from '@angular/material/button';
+import {FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 
-import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../data-access/auth.service';
-import { Login } from '../../data-access/model/login';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import {Router, RouterLink} from '@angular/router';
+import {AuthService} from '../../data-access/auth.service';
+import {MatSnackBar} from '@angular/material/snack-bar';
+import {LoginRequest} from "../../data-access/model/login-request";
 
 @Component({
   selector: 'login',
@@ -41,7 +41,7 @@ export class LoginComponent {
   }
 
   onLogin(): void {
-    this.authService.login(this.formLogin.value as Login).subscribe(
+    this.authService.login(this.formLogin.value as LoginRequest).subscribe(
       {
         next: () => {
           window.location.href = '/';

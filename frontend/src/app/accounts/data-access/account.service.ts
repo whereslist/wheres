@@ -4,8 +4,8 @@ import {Observable} from "rxjs";
 import {environment} from "src/environments/environment";
 import {Injectable} from "@angular/core";
 import {AccountBasicInformation} from "./model/account-basic-information";
-import {Username} from "src/app/core/data-access/model/username";
-import {Password} from "src/app/core/data-access/model/password";
+import {UsernameRequest} from "../../core/data-access/model/username-request";
+import {PasswordRequest} from "../../core/data-access/model/password-request";
 
 @Injectable({providedIn: 'root'})
 export class AccountService {
@@ -30,15 +30,15 @@ export class AccountService {
     return this.httpClient.post<{ redirectUrl: string }>(`${this.url}/public/accounts/find-security-detail`, { username });
   }
 
-  changePassword(record: Password): Observable<any> {
+  changePassword(record: PasswordRequest): Observable<any> {
     return this.httpClient.post(`${this.url}/public/accounts/change-password`, record);
   }
 
-  patchUsername(record: Username): Observable<void> {
+  patchUsername(record: UsernameRequest): Observable<void> {
     return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-username`, record);
   }
 
-  patchPassword(record: Password): Observable<void> {
+  patchPassword(record: PasswordRequest): Observable<void> {
     return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-password`, record);
   }
 

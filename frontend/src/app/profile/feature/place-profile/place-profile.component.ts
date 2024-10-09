@@ -2,8 +2,8 @@ import {Component, inject, OnInit} from '@angular/core';
 import {FormGroup, NonNullableFormBuilder, Validators} from '@angular/forms';
 import {Title} from '@angular/platform-browser';
 import {ActivatedRoute} from '@angular/router';
-import {PlaceService} from '../../data-access/place.service';
-import {PlaceResponse} from '../../data-access/place-response';
+import {PlaceService} from '../../../places/data-access/place.service';
+import {PlaceResponse} from '../../../places/data-access/place-response';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 import {Location} from "@angular/common";
 

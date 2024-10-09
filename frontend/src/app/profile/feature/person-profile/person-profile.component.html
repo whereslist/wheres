@@ -3,20 +3,26 @@
     <section class="person-container">
       <div class="person-info">
         <div class="person-header">
+
           <h2>
             <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
               <mat-icon>arrow_back</mat-icon>
             </button>
             {{ person.name }}
           </h2>
+
           <button class="follow-button" mat-stroked-button>Seguir</button>
+
         </div>
+
         <span class="person-alias">&amp;{{ person.aliasName }}</span>
+
         <div class="person-body">
           <p>{{ person.description }}</p>
           <div class="person-image">
             <img src="../../../../assets/images/tow_mater.webp">
           </div>
+
         </div>
       </div>
     </section>
@@ -49,6 +55,5 @@
         </mat-tab>
       </mat-tab-group>
     </section>
-  }@else{
   }
 </div>

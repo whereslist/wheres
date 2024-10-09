@@ -13,9 +13,9 @@ import {MatCardModule} from '@angular/material/card';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatIconModule} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
-import {Router, RouterLink} from '@angular/router';
+import {RouterLink} from '@angular/router';
 import {WheresLogoComponent} from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
-import {Password} from '../../data-access/model/password';
+import {PasswordRequest} from '../../data-access/model/password-request';
 import {AccountService} from 'src/app/accounts/data-access/account.service';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 
@@ -58,7 +58,7 @@ export class ChangePasswordComponent {
   };
 
   onClick(): void {
-    this.accountService.changePassword(this.form.value as Password).subscribe(
+    this.accountService.changePassword(this.form.value as PasswordRequest).subscribe(
       {
         next: () => {
           this.navigationService.navigate('/login');

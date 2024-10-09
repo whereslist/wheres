@@ -1,7 +1,7 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
-import {PersonService} from '../../data-access/person.service';
-import {PersonResponse} from '../../data-access/person-response';
+import {PersonService} from '../../../persons/data-access/person.service';
+import {PersonResponse} from '../../../persons/data-access/person-response';
 import {FormGroup, NonNullableFormBuilder, Validators} from '@angular/forms';
 import {Title} from '@angular/platform-browser';
 import {MatGridListModule} from '@angular/material/grid-list';
@@ -13,8 +13,8 @@ import {MatButtonModule} from '@angular/material/button';
 import {CommonModule, Location} from '@angular/common';
 import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {PanelButtonComponent} from "../../../shared/feature/panel-button/panel-button.component";
-import {PanelContentComponent} from "../../../shared/feature/panel-content/panel-content.component";
+import {PanelButtonComponent} from "../../../shared/ui/panel-button/panel-button.component";
+import {PanelContentComponent} from "../../../shared/ui/panel-content/panel-content.component";
 
 @Component({
   selector: 'person-profile',
@@ -44,7 +44,6 @@ export class PersonProfileComponent implements OnInit {
 
   person!: PersonResponse;
   formPerson!: FormGroup;
-
   panelList = ['agenda', 'anuncios', 'atividades', 'eventos', 'produtos', 'servicos'];
   activePanel: string | null = null;
 

@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
-import { SearchInputComponent } from '../../../shared/feature/search-input/search-input.component';
+import { SearchInputComponent } from '../../../search/feature/search-input/search-input.component';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
 import { RouterLink } from '@angular/router';
 

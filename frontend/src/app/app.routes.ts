@@ -1,24 +1,23 @@
-import { Routes } from '@angular/router';
+import {Routes} from '@angular/router';
 
-import { CategoryComponent } from './categories/feature/category/category.component';
-import { authGuard } from './core/data-access/auth.guard';
-import { loggedInGuard } from './core/data-access/logged-in.guard';
-import { HomeComponent } from './core/feature/home/home.component';
-import { LoginComponent } from './core/feature/login/login.component';
-import { PageNotFoundComponent } from './core/ui/page-not-found/page-not-found.component';
-import { FindAccountComponent } from './core/feature/find-account/find-account.component';
-import { RegisterComponent } from './core/feature/register/register.component';
-import { securityDetailGuard } from './core/data-access/security-detail.guard';
-import { QuestionsValidationComponent } from './core/feature/questions-validation/questions-validation.component';
-import { ChangePasswordComponent } from './core/feature/change-password/change-password.component';
-import { ProfileComponent } from './core/feature/profile/profile.component';
-import { AboutComponent } from './core/ui/about/about.component';
-import { PersonProfileComponent } from './persons/feature/person-profile/person-profile.component';
+import {CategoryComponent} from './categories/feature/category/category.component';
+import {authGuard} from './core/data-access/auth.guard';
+import {loggedInGuard} from './core/data-access/logged-in.guard';
+import {HomeComponent} from './core/feature/home/home.component';
+import {LoginComponent} from './core/feature/login/login.component';
+import {PageNotFoundComponent} from './core/ui/page-not-found/page-not-found.component';
+import {FindAccountComponent} from './core/feature/find-account/find-account.component';
+import {RegisterComponent} from './core/feature/register/register.component';
+import {securityDetailGuard} from './core/data-access/security-detail.guard';
+import {QuestionsValidationComponent} from './core/feature/questions-validation/questions-validation.component';
+import {ChangePasswordComponent} from './core/feature/change-password/change-password.component';
+import {ProfileComponent} from './profile/feature/profile/profile.component';
+import {AboutComponent} from './core/ui/about/about.component';
+import {PersonProfileComponent} from './profile/feature/person-profile/person-profile.component';
 import {SearchOverviewComponent} from "./search/feature/search-overview/search-overview.component";
-import {queryGuard} from "./search/data-access/query.guard";
 
 export const APP_ROUTES: Routes = [
-  { path: 'search', title: 'Search', component: SearchOverviewComponent, canActivate: [queryGuard] },
+  { path: 'search', title: 'Search', component: SearchOverviewComponent },
   { path: 'categories', title: 'Categories', component: CategoryComponent },
 	{ path: 'login', title: 'Login', component: LoginComponent, canActivate: [authGuard] },
 	{ path: 'register', title: 'Register', component: RegisterComponent, canActivate: [authGuard] },
