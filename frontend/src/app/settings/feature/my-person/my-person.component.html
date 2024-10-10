@@ -1,13 +1,13 @@
 <div class="horizontal-container">
-    @if(indexSelected == 0){
+  @if (indexSelected == 0) {
     <h1>Meu perfil</h1>
     <p>Controle suas informações públicas.</p>
-    }
-    <mat-tab-group fitInkBarToContent mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms"
-        [selectedIndex]="indexSelected" (selectedTabChange)="onTabChanged($event)">
-        <mat-tab label="Meu perfil">
-            <mat-divider></mat-divider>
-            <person-form></person-form>
-        </mat-tab>
-    </mat-tab-group>
+  }
+  <mat-tab-group fitInkBarToContent mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms"
+                 [selectedIndex]="indexSelected" (selectedTabChange)="onTabChanged($event)">
+    <mat-tab label="Meu perfil">
+      <mat-divider></mat-divider>
+      <person-settings></person-settings>
+    </mat-tab>
+  </mat-tab-group>
 </div>

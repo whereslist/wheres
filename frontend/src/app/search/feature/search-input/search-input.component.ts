@@ -41,8 +41,8 @@ export class SearchInputComponent implements OnInit {
   private sharedResultService = inject(SharedResultService);
   private searchService = inject(SearchService);
 
-  form!: FormGroup;
   searchResponse: SearchResponse = { results: [], totalHits: 0 };
+  form!: FormGroup;
 
   constructor(private formBuilder: NonNullableFormBuilder,
               private router: Router) {

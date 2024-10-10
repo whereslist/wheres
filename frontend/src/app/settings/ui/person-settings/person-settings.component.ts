@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnInit, ViewChild, inject} from '@angular/core';
+import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
 import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
@@ -6,13 +6,12 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatIconModule} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
 import {RouterLink} from '@angular/router';
-import {PersonResponse} from 'src/app/persons/data-access/person-response';
-import {PersonService} from 'src/app/persons/data-access/person.service';
-import {PersonRequestBasicInformation} from '../../../persons/data-access/person-request-basic-information';
+import {PersonResponse} from '../../../persons/data-access/person-response';
+import {PersonService} from '../../../persons/data-access/person.service';
 import {DatePipe} from '@angular/common';
 
 @Component({
-  selector: 'person-form',
+  selector: 'person-settings',
   standalone: true,
   imports: [
     RouterLink,
@@ -25,10 +24,10 @@ import {DatePipe} from '@angular/common';
     MatInputModule,
     DatePipe
   ],
-  templateUrl: './person-form.component.html',
-  styleUrl: './person-form.component.css'
+  templateUrl: './person-settings.component.html',
+  styleUrl: './person-settings.component.css'
 })
-export class PersonFormComponent implements OnInit {
+export class PersonSettingsComponent implements OnInit {
 
   @ViewChild('fileInput', {static: false}) fileInput!: ElementRef;
 
@@ -63,17 +62,6 @@ export class PersonFormComponent implements OnInit {
     if (input.files && input.files.length > 0) {
       input.files[0];
     }
-  }
-
-  onSave(): void {
-    this.personService.patchBasicInformation(this.formPerson.value as PersonRequestBasicInformation).subscribe({
-      next: () => {
-        console.log("ok");
-      },
-      error: (error) => {
-        console.log(error)
-      }
-    });
   }
 
 }

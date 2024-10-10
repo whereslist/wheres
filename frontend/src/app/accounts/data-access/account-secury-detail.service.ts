@@ -1,14 +1,14 @@
 import { HttpClient } from "@angular/common/http";
-import { Injectable } from "@angular/core";
+import {inject, Injectable} from "@angular/core";
 import { Observable } from "rxjs";
 import { AccountSecurityDetail } from "src/app/accounts/data-access/model/account-security-detail";
 import { environment } from "src/environments/environment";
 
 @Injectable({ providedIn: 'root' })
 export class AccountSecurityDetailService {
-    private url = environment.BASE_URL;
 
-    constructor(private httpClient: HttpClient) { }
+    private readonly url = environment.BASE_URL;
+    private readonly httpClient: HttpClient = inject(HttpClient);
 
     questionsValidation(record: AccountSecurityDetail): Observable<any> {
         return this.httpClient.post(`${this.url}/public/account-security-details/questions-validation`, record, { responseType: 'text' });

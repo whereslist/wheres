@@ -1,64 +1,48 @@
-<form [formGroup]="formPerson">
-  <div class="margin-container">
-    @if (person) {
+<div class="margin-container">
+  @if (person) {
 
-      <h4>Informações públicas</h4>
+    <h4>Informações públicas</h4>
 
-      <!--Photo-->
-      <div class="input-group">
-        <!--Photo imagem-->
-        <div class="image-container">
-          <img class="rounded-image" src="../../../../assets/images/welcome.png" (click)="triggerFileInput()">
-          <div class="edit-icon">
-            <!-- Substitua pelo ícone de edição desejado -->
-            <mat-icon matSuffix>edit</mat-icon>
-          </div>
+    <!--Photo-->
+    <div class="input-group">
+      <!--Photo imagem-->
+      <div class="image-container">
+        <img class="rounded-image" src="../../../../assets/images/welcome.png" (click)="triggerFileInput()">
+        <div class="edit-icon">
+          <!-- Substitua pelo ícone de edição desejado -->
+          <mat-icon matSuffix>edit</mat-icon>
         </div>
-        <input hidden (change)="onFileSelected($event)" #fileInput type="file">
       </div>
+      <input hidden (change)="onFileSelected($event)" #fileInput type="file">
+    </div>
 
-      <!--Name and Description-->
-      <div class="input-group">
+    <!--Alias name-->
+    <h4>Nome público</h4>
+    <p>
+      {{ person.name }}
+      <a routerLink="/settings/my-profile/update-name">Alterar nome</a>
+    </p>
 
-        <!--Name-->
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Nome público</mat-label>
-          <input matInput [type]="'text'" formControlName="name">
-        </mat-form-field>
+    <!--Alias name-->
+    <h4>Apelido</h4>
+    <p>
+      &amp;{{ person.aliasName }}
+      <a routerLink="/settings/my-profile/update-alias">Alterar apelido</a>
+    </p>
 
-        <!--Resume-->
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Breve descrição</mat-label>
-          <input matInput maxlength="120" formControlName="description">
-        </mat-form-field>
+    <h4>Outras informações</h4>
 
-      </div>
+    <!--createdAt-->
+    <div class="input-group">
+      <mat-label>Conta criada em</mat-label>
+      {{ person.createdAt | date: 'dd/MM/yyyy' }}
+    </div>
 
-      <!--Alias name-->
-      <h4>Apelido</h4>
-      <p>
-        &amp;{{ person.aliasName }}
-        <a routerLink="/settings/my-profile/update-alias">Alterar apelido</a>
-      </p>
+    <!--expiresAt-->
+    <div class="input-group">
+      <mat-label>Expira em</mat-label>
+      {{ person.expiresAt | date: 'dd/MM/yyyy' }}
+    </div>
 
-      <h4>Outras informações</h4>
-
-      <!--createdAt-->
-      <div class="input-group">
-        <mat-label>Conta criada em</mat-label>
-        {{ person.createdAt | date: 'dd/MM/yyyy' }}
-      </div>
-
-      <!--expiresAt-->
-      <div class="input-group">
-        <mat-label>Expira em</mat-label>
-        {{ person.expiresAt | date: 'dd/MM/yyyy' }}
-      </div>
-
-      <div class="button">
-        <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
-      </div>
-
-    }
-  </div>
-</form>
+  }
+</div>

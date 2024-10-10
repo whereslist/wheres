@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 
 import { MatIconModule } from '@angular/material/icon';
-import { AccountFormComponent } from '../../../accounts/feature/account-form/account-form.component';
+import { AccountSettingsComponent } from '../../ui/account-settings/account-settings.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatDividerModule } from '@angular/material/divider';
 
@@ -11,7 +11,7 @@ import { MatDividerModule } from '@angular/material/divider';
   standalone: true,
   imports: [
     MatTabsModule,
-    AccountFormComponent,
+    AccountSettingsComponent,
     MatSidenavModule,
     MatDividerModule
   ],

@@ -30,9 +30,10 @@ import {FormValidationService} from "../../../shared/data-access/form-validation
 })
 export class ChangePasswordComponent {
 
+  readonly formValidationService = inject(FormValidationService);
+
   private navigationService = inject(NavigationService);
   private accountService = inject(AccountService);
-  formValidationService = inject(FormValidationService);
 
   form!: FormGroup;
   hidePassword = true;

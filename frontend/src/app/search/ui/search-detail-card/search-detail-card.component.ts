@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-search-detail-card',
+  selector: 'search-detail-card',
   standalone: true,
   imports: [],
   templateUrl: './search-detail-card.component.html',

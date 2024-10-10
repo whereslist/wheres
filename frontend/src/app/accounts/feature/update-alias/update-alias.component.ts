@@ -1,15 +1,15 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import {Component, OnInit, inject} from '@angular/core';
+import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import {Router} from '@angular/router';
 
-import { MatButtonModule } from '@angular/material/button';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatIconModule } from '@angular/material/icon';
-import { PersonService } from 'src/app/persons/data-access/person.service';
-import { Location } from '@angular/common';
-import { NavigationService } from 'src/app/shared/data-access/navigation.service';
+import {MatButtonModule} from '@angular/material/button';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatInputModule} from '@angular/material/input';
+import {MatRadioModule} from '@angular/material/radio';
+import {MatIconModule} from '@angular/material/icon';
+import {PersonService} from 'src/app/persons/data-access/person.service';
+import {Location} from '@angular/common';
+import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 
 @Component({
   selector: 'update-alias',
@@ -53,7 +53,9 @@ export class UpdateAliasComponent implements OnInit {
         next: () => {
           console.log("ok");
         },
-        error: (error) => { console.log(error) }
+        error: (error) => {
+          console.log(error)
+        }
       });
   }
 

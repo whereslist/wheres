@@ -1,16 +1,15 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { environment } from 'src/environments/environment';
-import { PersonRequestBasicInformation } from './person-request-basic-information';
+import {HttpClient} from '@angular/common/http';
+import {inject, Injectable} from '@angular/core';
+import {Observable} from 'rxjs';
+import {environment} from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PersonService {
-  private url = environment.BASE_URL;
 
-  constructor(private httpClient: HttpClient) { }
+  private readonly url = environment.BASE_URL;
+  private readonly httpClient: HttpClient = inject(HttpClient);
 
   findByAliasName(aliasName: string): Observable<any> {
     return this.httpClient.get<any>(`${this.url}/public/persons/by-alias/${aliasName}`);
@@ -24,8 +23,12 @@ export class PersonService {
     return this.httpClient.get<boolean>(`${this.url}/public/persons/${aliasName}`);
   }
 
-  patchBasicInformation(record: PersonRequestBasicInformation): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/persons/patch-basic-information`, record);
+  patchPublicName(record: string): Observable<void> {
+    return this.httpClient.patch<void>(`${this.url}/auth/persons/patch-public-name`, record);
+  }
+
+  patchDescription(record: string): Observable<void> {
+    return this.httpClient.patch<void>(`${this.url}/auth/persons/patch-description`, record);
   }
 
   patchAliasName(record: string): Observable<void> {

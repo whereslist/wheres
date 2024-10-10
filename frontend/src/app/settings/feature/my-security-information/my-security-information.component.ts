@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
-import { SecurityInformationFormComponent } from 'src/app/accounts/feature/security-information-form/security-information-form.component';
+import { SecurityInformationSettingsComponent } from '../../ui/security-information-settings/security-information-settings.component';
 
 @Component({
   selector: 'security-detail',
@@ -11,7 +11,7 @@ import { SecurityInformationFormComponent } from 'src/app/accounts/feature/secur
     MatTabsModule,
     MatSidenavModule,
     MatDividerModule,
-    SecurityInformationFormComponent
+    SecurityInformationSettingsComponent
   ],
   templateUrl: './my-security-information.component.html',
   styleUrl: 'my-security-information.component.css'

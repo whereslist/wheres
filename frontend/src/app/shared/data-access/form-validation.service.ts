@@ -24,7 +24,7 @@ export class FormValidationService {
         control.markAsTouched({onlySelf: true});
       } else if (control instanceof UntypedFormGroup || control instanceof UntypedFormArray) {
         control.markAsTouched({onlySelf: true});
-        this.validateAllFormFields(control); // Recursively mark controls as touched
+        this.validateAllFormFields(control);
       }
     });
   }

@@ -1,19 +1,17 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { AuthService } from 'src/app/core/data-access/auth.service';
-import { AccountService } from '../../data-access/account.service';
-import { MatIconModule } from '@angular/material/icon';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatButtonModule } from '@angular/material/button';
-import { DatePipe } from '@angular/common';
-import { AccountSecurityDetail } from '../../data-access/model/account-security-detail';
-import { NavigationService } from 'src/app/shared/data-access/navigation.service';
+import {Component, inject, OnInit} from '@angular/core';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {RouterLink} from '@angular/router';
+import {AccountService} from '../../../accounts/data-access/account.service';
+import {MatIconModule} from '@angular/material/icon';
+import {MatRadioModule} from '@angular/material/radio';
+import {MatInputModule} from '@angular/material/input';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatButtonModule} from '@angular/material/button';
+import {DatePipe} from '@angular/common';
+import {AccountSecurityDetail} from '../../../accounts/data-access/model/account-security-detail';
 
 @Component({
-  selector: 'security-information-form',
+  selector: 'security-information-settings',
   standalone: true,
   imports: [
     RouterLink,
@@ -26,15 +24,14 @@ import { NavigationService } from 'src/app/shared/data-access/navigation.service
     MatIconModule,
     DatePipe
   ],
-  templateUrl: './security-information-form.component.html',
-  styleUrls: ['../../ui/account-form.component.css']
+  templateUrl: './security-information-settings.component.html',
+  styleUrls: ['../../../accounts/ui/account-form.component.css']
 })
-export class SecurityInformationFormComponent implements OnInit {
-  accountSecurityDetail!: AccountSecurityDetail;
-  private navigationService = inject(NavigationService);
+export class SecurityInformationSettingsComponent implements OnInit {
 
-  constructor(private router: Router, private authService: AuthService, private accountService: AccountService) {
-  }
+  accountSecurityDetail!: AccountSecurityDetail;
+
+  private readonly accountService: AccountService = inject(AccountService);
 
   ngOnInit(): void {
     this.accountService.getAccount().subscribe(data => {

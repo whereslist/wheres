@@ -2,7 +2,7 @@ import {Component} from '@angular/core';
 import {MatTabChangeEvent, MatTabsModule} from '@angular/material/tabs';
 
 import {MatSidenavModule} from '@angular/material/sidenav';
-import {PersonFormComponent} from '../../../persons/feature/person-form/person-form.component';
+import {PersonSettingsComponent} from '../../ui/person-settings/person-settings.component';
 import {MatDividerModule} from '@angular/material/divider';
 
 @Component({
@@ -11,7 +11,7 @@ import {MatDividerModule} from '@angular/material/divider';
   imports: [
     MatTabsModule,
     MatSidenavModule,
-    PersonFormComponent,
+    PersonSettingsComponent,
     MatDividerModule
   ],
   templateUrl: './my-person.component.html',

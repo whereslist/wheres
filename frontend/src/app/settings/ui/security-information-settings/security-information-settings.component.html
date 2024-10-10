@@ -1,47 +1,52 @@
 <div class="margin-container">
-    @if(accountSecurityDetail){
+
+  @if (accountSecurityDetail) {
+
     <!--countryIDNumber-->
     <h4>Número de identificação do País</h4>
     <p>
-        {{ hideString(accountSecurityDetail.countryIDNumber)}}
-        <a routerLink="/settings/my-security/update-country-id-number">
-            Atualizar número de identificação do País
-        </a>
+      {{ hideString(accountSecurityDetail.countryIDNumber) }}
+      <a routerLink="/settings/my-security/update-country-id-number">
+        Atualizar número de identificação do País
+      </a>
     </p>
+
     <!--nationality-->
     <h4>Nacionalidade</h4>
     <p>
-        {{accountSecurityDetail.nationality}}
-        <a routerLink="/settings/my-security/update-nationality">
-            Atualizar nacionalidade
-        </a>
+      {{ accountSecurityDetail.nationality }}
+      <a routerLink="/settings/my-security/update-nationality">
+        Atualizar nacionalidade
+      </a>
     </p>
+
     <!--dateOfBirth-->
     <h4>Data de nascimento</h4>
     <p>
-        {{ accountSecurityDetail.dateOfBirth | date: 'dd/MM/yyyy' }}
-        <a routerLink="/settings/my-security/update-date-of-birth">
-            Atualizar data de nascimento
-        </a>
+      {{ accountSecurityDetail.dateOfBirth | date: 'dd/MM/yyyy' }}
+      <a routerLink="/settings/my-security/update-date-of-birth">
+        Atualizar data de nascimento
+      </a>
     </p>
+
     <h4>Gênero</h4>
     <p>
-        @if(accountSecurityDetail.gender == 'N'){
+      @if (accountSecurityDetail.gender == 'N') {
         Não informado
-        }@else if(accountSecurityDetail.gender == 'M'){
+      } @else if (accountSecurityDetail.gender == 'M') {
         Masculino
-        }@else if(accountSecurityDetail.gender == 'F'){
+      } @else if (accountSecurityDetail.gender == 'F') {
         Feminino
-        }
-        <a routerLink="/settings/my-security/update-gender">
-            Atualizar gênero
-        </a>
+      }
+      <a routerLink="/settings/my-security/update-gender">
+        Atualizar gênero
+      </a>
     </p>
+
     <!--pinCode-->
     <h4>Pin code</h4>
     <a routerLink="/settings/my-security/update-pin-code">
-        Atualizar código de quatro dígitos (pin code)
+      Atualizar código de quatro dígitos (pin code)
     </a>
-    }@else {
-    }
+  }
 </div>

@@ -2,17 +2,16 @@ import {HttpClient} from "@angular/common/http";
 import {AccountRequest} from "./model/account-request";
 import {Observable} from "rxjs";
 import {environment} from "src/environments/environment";
-import {Injectable} from "@angular/core";
+import {inject, Injectable} from "@angular/core";
 import {AccountBasicInformation} from "./model/account-basic-information";
 import {UsernameRequest} from "../../core/data-access/model/username-request";
 import {PasswordRequest} from "../../core/data-access/model/password-request";
 
 @Injectable({providedIn: 'root'})
 export class AccountService {
-  private url = environment.BASE_URL;
 
-  constructor(private httpClient: HttpClient) {
-  }
+  private readonly url = environment.BASE_URL;
+  private readonly httpClient: HttpClient = inject(HttpClient);
 
   getAccount(): Observable<any> {
     return this.httpClient.get<any>(`${this.url}/auth/accounts/current`);
