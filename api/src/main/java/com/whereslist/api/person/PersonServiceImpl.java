@@ -1,0 +1,88 @@
+package com.whereslist.api.person;
+
+import com.whereslist.api.account.Account;
+import com.whereslist.api.account.AccountService;
+import com.whereslist.api.person.elastic.PersonElasticsearchService;
+import com.whereslist.api.shared.exception.AccountNotFoundException;
+import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
+import com.whereslist.api.shared.exception.RecordNotFoundException;
+import jakarta.servlet.http.HttpSession;
+import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
+
+@Service
+@Validated
+public class PersonServiceImpl implements PersonService {
+
+    private final PersonRepository personRepository;
+    private final AccountService accountService;
+    private final PersonResponseMapper personResponseMapper;
+    private final PersonElasticsearchService personElasticsearchService;
+
+    public PersonServiceImpl(PersonRepository personRepository,
+                             AccountService accountService,
+                             PersonResponseMapper personResponseMapper,
+                             PersonElasticsearchService personElasticsearchService) {
+        this.personRepository = personRepository;
+        this.accountService = accountService;
+        this.personResponseMapper = personResponseMapper;
+        this.personElasticsearchService = personElasticsearchService;
+    }
+
+    @Override
+    public PersonResponseDTO getCurrentPerson() {
+        Account account = getCurrentAccount();
+        Person person = account.getPerson();
+        return personResponseMapper.toDTO(person);
+    }
+
+    @Override
+    public PersonResponseDTO findByAliasName(String aliasName) {
+        return personRepository.findByAliasName(aliasName)
+                .map(personResponseMapper::toDTO)
+                .orElseThrow(() -> new RecordNotFoundException(aliasName));
+    }
+
+    @Override
+    public boolean isAliasNameExists(String aliasName) {
+        return personRepository.findByAliasName(aliasName).isPresent();
+    }
+
+    @Override
+    @Transactional
+    public void updatePublicName(HttpSession session, String name) {
+        Person person = getCurrentAccount().getPerson();
+        person.setName(name);
+        Person personUpdated = personRepository.save(person);
+        personElasticsearchService.savePerson(personUpdated);
+        accountService.refreshUserDetail(session, getCurrentAccount().getUsername());
+    }
+
+    @Override
+    @Transactional
+    public void updateDescription(HttpSession session, String description) {
+        Person person = getCurrentAccount().getPerson();
+        person.setDescription(description);
+        Person personUpdated = personRepository.save(person);
+        personElasticsearchService.savePerson(personUpdated);
+        accountService.refreshUserDetail(session, getCurrentAccount().getUsername());
+    }
+
+    @Override
+    @Transactional
+    public void updateAlias(HttpSession session, String aliasName) {
+        if (isAliasNameExists(aliasName)) {
+            throw new ElementAlreadyPresentException(aliasName);
+        }
+        Person person = getCurrentAccount().getPerson();
+        person.getAlias().setAliasName(aliasName);
+        Person personUpdated = personRepository.save(person);
+        personElasticsearchService.savePerson(personUpdated);
+        accountService.refreshUserDetail(session, getCurrentAccount().getUsername());
+    }
+
+    private Account getCurrentAccount() {
+        return accountService.getAccount().orElseThrow(AccountNotFoundException::new);
+    }
+}

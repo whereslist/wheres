@@ -1,6 +1,6 @@
 package com.whereslist.api.shared.config;
 
-import com.whereslist.api.account.UserDetailService;
+import com.whereslist.api.account.UserDetailServiceImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
@@ -35,11 +35,11 @@ import java.util.List;
 @EnableWebSecurity
 public class SecurityConfig<S extends Session> {
     private final FindByIndexNameSessionRepository<S> sessionRepository;
-    private final UserDetailService userDetailService;
+    private final UserDetailServiceImpl userDetailService;
     private static final String[] SWAGGER_WHITELIST = {"/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/swagger-resources"};
     private static final String[] WHITELIST = {"/h2-console/**"};
 
-    public SecurityConfig(FindByIndexNameSessionRepository<S> sessionRepository, UserDetailService userDetailService) {
+    public SecurityConfig(FindByIndexNameSessionRepository<S> sessionRepository, UserDetailServiceImpl userDetailService) {
         this.sessionRepository = sessionRepository;
         this.userDetailService = userDetailService;
     }

@@ -1,90 +1,71 @@
 package com.whereslist.api.person;
 
-import com.whereslist.api.account.Account;
-import com.whereslist.api.account.AccountService;
+import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
-import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.servlet.http.HttpSession;
-import jakarta.transaction.Transactional;
-import org.springframework.stereotype.Service;
-import org.springframework.validation.annotation.Validated;
 
-import java.util.Map;
+/**
+ * Service interface for managing person-related operations.
+ * This interface provides methods for retrieving and updating person information
+ * associated with an account, such as the person's name, description, and alias.
+ *
+ * @author Pedro Lucas
+ * @since 1.0
+ */
+public interface PersonService {
 
-@Validated
-@Service
-public class PersonService {
+    /**
+     * Retrieves the current person associated with the authenticated account.
+     *
+     * @return a {@link PersonResponseDTO} containing the current person's details.
+     * @throws AccountNotFoundException if no account is found for the current user.
+     */
+    PersonResponseDTO getCurrentPerson();
 
-    private final PersonRepository personRepository;
-    private final PersonElastichsearchRepository personElastichsearchRepository;
-    private final AccountService accountService;
-    private final PersonRequestMapper personRequestMapper;
-    private final PersonResponseMapper personResponseMapper;
+    /**
+     * Finds a person by their alias name.
+     *
+     * @param aliasName the alias name of the person to be retrieved.
+     * @return a {@link PersonResponseDTO} containing the person's details if found.
+     * @throws RecordNotFoundException if no person is found with the given alias name.
+     */
+    PersonResponseDTO findByAliasName(String aliasName);
 
-    public PersonService(PersonRepository personRepository,
-                         PersonElastichsearchRepository personElastichsearchRepository,
-                         AccountService accountService,
-                         PersonRequestMapper personRequestMapper,
-                         PersonResponseMapper personResponseMapper) {
-        this.personRepository = personRepository;
-        this.personElastichsearchRepository = personElastichsearchRepository;
-        this.accountService = accountService;
-        this.personRequestMapper = personRequestMapper;
-        this.personResponseMapper = personResponseMapper;
-    }
+    /**
+     * Checks if a person with the given alias name exists.
+     *
+     * @param aliasName the alias name to check for existence.
+     * @return true if a person with the alias name exists, false otherwise.
+     */
+    boolean isAliasNameExists(String aliasName);
 
-    public PersonResponseDTO getCurrentPerson() {
-        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-        Person person = account.getPerson();
-        return personResponseMapper.toDTO(person);
-    }
+    /**
+     * Updates the public name of the current person associated with the authenticated account.
+     *
+     * @param session the current HTTP session.
+     * @param name    the new public name for the person.
+     * @throws AccountNotFoundException if no account is found for the current user.
+     */
+    void updatePublicName(HttpSession session, String name);
 
-    public PersonResponseDTO findByAliasName(String aliasName) {
-        return personRepository.findByAliasName(aliasName).map(personResponseMapper::toDTO)
-                .orElseThrow(() -> new RecordNotFoundException(aliasName));
-    }
+    /**
+     * Updates the description of the current person associated with the authenticated account.
+     *
+     * @param session     the current HTTP session.
+     * @param description the new description for the person.
+     * @throws AccountNotFoundException if no account is found for the current user.
+     */
+    void updateDescription(HttpSession session, String description);
 
-    public boolean isAliasNameExists(String aliasName) {
-        return personRepository.findByAliasName(aliasName).isPresent();
-    }
-
-    @Transactional
-    public void updateBasicInformation(HttpSession session, Map<String, Object> updates) {
-
-        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-        Person person = account.getPerson();
-        updates.forEach((key, value) -> {
-            switch (key) {
-                case "name":
-                    person.setName((String) value);
-                    break;
-                case "description":
-                    person.setDescription((String) value);
-                    break;
-                default:
-                    throw new ElementNotFoundException(key);
-            }
-        });
-
-        Person personUpdated = personRepository.save(person);
-        personElastichsearchRepository.save(this.personRequestMapper.toPersonDocument(personUpdated));
-        accountService.refreshUserDetail(session, account.getUsername());
-    }
-
-    @Transactional
-    public void updateAlias(HttpSession session, String aliasName) {
-        Account account = accountService.getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-        Person person = account.getPerson();
-
-        if (isAliasNameExists(aliasName)) {
-            throw new ElementAlreadyPresentException(aliasName);
-        }
-
-        person.getAlias().setAliasName(aliasName);
-        Person personUpdated = personRepository.save(person);
-        personElastichsearchRepository.save(this.personRequestMapper.toPersonDocument(personUpdated));
-        accountService.refreshUserDetail(session, account.getUsername());
-    }
-
+    /**
+     * Updates the alias name of the current person associated with the authenticated account.
+     * If the alias name already exists, an exception is thrown.
+     *
+     * @param session   the current HTTP session.
+     * @param aliasName the new alias name for the person.
+     * @throws AccountNotFoundException       if no account is found for the current user.
+     * @throws ElementAlreadyPresentException if the alias name already exists.
+     */
+    void updateAlias(HttpSession session, String aliasName);
 }

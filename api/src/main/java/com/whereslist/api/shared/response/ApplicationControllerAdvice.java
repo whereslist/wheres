@@ -2,6 +2,7 @@ package com.whereslist.api.shared.response;
 
 import co.elastic.clients.elasticsearch._types.ElasticsearchException;
 import com.whereslist.api.shared.exception.AccessForbiddenException;
+import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ArgumentNullException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
@@ -108,6 +109,12 @@ public class ApplicationControllerAdvice {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public String handleNoSuchElementException(NoSuchElementException noSuchElementException) {
         return noSuchElementException.getMessage();
+    }
+
+    @ExceptionHandler(AccountNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleAccountNotFoundException(AccountNotFoundException accountNotFoundException) {
+        return accountNotFoundException.getMessage();
     }
 
     @ExceptionHandler(ElementNotFoundException.class)

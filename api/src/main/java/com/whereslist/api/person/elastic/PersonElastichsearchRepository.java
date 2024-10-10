@@ -1,4 +1,4 @@
-package com.whereslist.api.person;
+package com.whereslist.api.person.elastic;
 
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
 import org.springframework.stereotype.Repository;

@@ -42,6 +42,6 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
     @Query("SELECT cd FROM Place p JOIN p.information.weeklyClosedDays.closedDays cd WHERE p.id = :placeId")
     List<ClosedDay> findClosedDaysByPlaceId(@Param("placeId") Long placeId);
 
-    @Query("SELECT p FROM Place p WHERE p.placeOwner.account.id = :accountId")
+    @Query("SELECT p FROM Place p JOIN p.placeOwner po JOIN po.account a WHERE a.id = :accountId")
     List<Place> findAllByPlaceOwner_Account_Id(@Param("accountId") Long accountId);
 }

@@ -1,7 +1,6 @@
 package com.whereslist.api.person;
 
-import com.whereslist.api.place.Place;
-import com.whereslist.api.place.PlaceDocument;
+import com.whereslist.api.person.elastic.PersonDocument;
 import org.springframework.stereotype.Component;
 
 @Component

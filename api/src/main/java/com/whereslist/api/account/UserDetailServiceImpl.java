@@ -6,10 +6,10 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserDetailService implements UserDetailsService {
+public class UserDetailServiceImpl implements UserDetailsService {
 	private final AccountRepository accountRepository;
 
-	public UserDetailService(AccountRepository accountRepository) {
+	public UserDetailServiceImpl(AccountRepository accountRepository) {
 		this.accountRepository = accountRepository;
 	}
 

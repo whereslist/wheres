@@ -1,8 +1,5 @@
 package com.whereslist.api.account;
 
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -15,23 +12,17 @@ import java.util.List;
 /**
  * UserDetail implements the UserDetails interface for Spring Security
  * integration.
-
  *
  * @author Pedro Lucas
  * @since 1.0
  */
-@Getter
-@AllArgsConstructor
-@EqualsAndHashCode
-public class UserDetail implements UserDetails {
+public record UserDetail(Account account) implements UserDetails {
 
     /**
      * The serial version UID.
      */
     @Serial
     private static final long serialVersionUID = -6676620567638122748L;
-
-    private final Account account;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

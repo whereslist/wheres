@@ -1,5 +1,7 @@
 package com.whereslist.api.shared.exception;
 
+import java.io.Serial;
+
 /**
  * Thrown when trying to pass a null argument.
  * 
@@ -12,6 +14,7 @@ public class ArgumentNullException extends IllegalArgumentException {
 	/**
 	 * The serialVersionUID.
 	 */
+	@Serial
 	private static final long serialVersionUID = 5746354610273768148L;
 
 	/**

@@ -4,15 +4,15 @@ import {AccountService} from '../../data-access/account.service';
 import {AccountResponse} from '../../data-access/model/account-response';
 
 @Component({
-  selector: 'account-form',
+  selector: 'account-settings',
   standalone: true,
   imports: [
     RouterLink
   ],
-  templateUrl: './account-form.component.html',
+  templateUrl: './account-settings.component.html',
   styleUrl: '../../ui/account-form.component.css'
 })
-export class AccountFormComponent implements OnInit {
+export class AccountSettingsComponent implements OnInit {
 
   private accountService = inject(AccountService);
 

@@ -1,7 +1,7 @@
 package com.whereslist.api.accountAuth;
 
 import com.whereslist.api.account.LoginRequestDTO;
-import com.whereslist.api.account.UserDetailService;
+import com.whereslist.api.account.UserDetailServiceImpl;
 import com.whereslist.api.accountSecurityDetail.AccountSecurityDetailResponseDTO;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -25,11 +25,11 @@ import java.util.Collection;
 @Validated
 public class AccountAuthService {
     private static final String SECURITY_DETAIL = "AccountSecurityDetail";
-    private final UserDetailService userDetailService;
+    private final UserDetailServiceImpl userDetailService;
     private final AuthenticationManager authenticationManager;
     private final RedisIndexedSessionRepository redisIndexedSessionRepository;
 
-    public AccountAuthService(UserDetailService userDetailService, AuthenticationManager authenticationManager,
+    public AccountAuthService(UserDetailServiceImpl userDetailService, AuthenticationManager authenticationManager,
                               RedisIndexedSessionRepository redisIndexedSessionRepository) {
         this.userDetailService = userDetailService;
         this.authenticationManager = authenticationManager;
