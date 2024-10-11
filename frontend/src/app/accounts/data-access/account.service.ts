@@ -1,4 +1,4 @@
-import {HttpClient} from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
 import {AccountRequest} from "./model/account-request";
 import {Observable} from "rxjs";
 import {environment} from "src/environments/environment";
