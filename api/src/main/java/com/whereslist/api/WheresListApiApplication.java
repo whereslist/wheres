@@ -20,6 +20,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
+import org.springframework.core.annotation.Order;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
 import org.springframework.data.elasticsearch.repository.config.EnableElasticsearchRepositories;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -41,6 +42,7 @@ public class WheresListApiApplication {
     }
 
     @Bean
+    @Order(3)
     CommandLineRunner initDistrict(DistrictRepository districtRepository) {
         return args -> {
             districtRepository.deleteAll();
@@ -96,6 +98,7 @@ public class WheresListApiApplication {
     }
 
     @Bean
+    @Order(2)
     CommandLineRunner initNationality(NationalityRepository nationalityRepository, CountryRepository countryRepository) {
         return args -> {
             nationalityRepository.deleteAll();
@@ -117,6 +120,7 @@ public class WheresListApiApplication {
     }
 
     @Bean
+    @Order(1)
     CommandLineRunner initCategory(CategoryRepository categoryRepository) {
         return args -> {
             categoryRepository.deleteAll();

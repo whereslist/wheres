@@ -45,6 +45,7 @@ public class AccountAuthService {
         if (authentication == null || !(authentication.getPrincipal() instanceof UserDetails)) {
             return null;
         }
+
         return ((UserDetails) authentication.getPrincipal()).getUsername();
     }
 

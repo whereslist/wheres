@@ -1,163 +1,35 @@
 package com.whereslist.api.account;
 
-import com.whereslist.api.alias.Alias;
-import com.whereslist.api.alias.AliasRequestDTO;
-import com.whereslist.api.alias.AliasService;
-import com.whereslist.api.accountAuth.AccountAuthService;
-import com.whereslist.api.nationality.Nationality;
-import com.whereslist.api.nationality.NationalityService;
-import com.whereslist.api.alias.AliasType;
-import com.whereslist.api.person.elastic.PersonElasticsearchRepository;
-import com.whereslist.api.person.PersonRequestMapper;
-import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
-import com.whereslist.api.shared.exception.ElementNotFoundException;
-import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import jakarta.transaction.Transactional;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-import org.springframework.validation.annotation.Validated;
 
 import java.util.Map;
 import java.util.Optional;
 
-@Validated
-@Service
-public class AccountService {
+public interface AccountService {
 
-    private final AccountRepository accountRepository;
-    private final AccountAuthService accountAuthService;
-    private final AliasService aliasService;
-    private final NationalityService nationalityService;
-    private final AccountRequestMapper accountCreateRequestMapper;
-    private final PasswordEncoder passwordEncoder;
-    private final PersonElasticsearchRepository personElastichsearchRepository;
-    private final PersonRequestMapper personRequestMapper;
+    Optional<Account> findAccountByUsername(@NotBlank String username);
 
-    public AccountService(AccountRepository accountRepository,
-                          AccountAuthService accountAuthService,
-                          AliasService aliasService,
-                          NationalityService nationalityService,
-                          AccountRequestMapper accountCreateRequestMapper,
-                          PasswordEncoder passwordEncoder,
-                          PersonElasticsearchRepository personElastichsearchRepository,
-                          PersonRequestMapper personRequestMapper) {
-        this.accountRepository = accountRepository;
-        this.accountAuthService = accountAuthService;
-        this.aliasService = aliasService;
-        this.nationalityService = nationalityService;
-        this.accountCreateRequestMapper = accountCreateRequestMapper;
-        this.passwordEncoder = passwordEncoder;
-        this.personElastichsearchRepository = personElastichsearchRepository;
-        this.personRequestMapper = personRequestMapper;
-    }
+    Optional<Account> getAccount();
 
-    public Optional<Account> findAccountByUsername(@NotBlank String username) {
-        return accountRepository.findByUsername(username);
-    }
+    Long getId();
 
-    public Optional<Account> getAccount() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication != null && authentication.getPrincipal() instanceof UserDetail) {
-            return Optional.of(((UserDetail) authentication.getPrincipal()).account());
-        }
-        return Optional.empty();
-    }
+    void create(AccountRequestDTO accountRequestDTO);
 
-    public Long getId() {
-        return getAccount().orElseThrow(() -> new RecordNotFoundException("User")).getId();
-    }
+    void save(Account account);
 
-    @Transactional
-    public void create(AccountRequestDTO accountRequestDTO) {
+    void updateUsername(HttpSession session, UsernameRequestDTO usernameRequestDTO);
 
-        Alias alias = this.aliasService.create(new AliasRequestDTO(accountRequestDTO.personAlias(),
-                AliasType.PERSON.getValue()));
+    void changePassword(String username, PasswordRequestDTO passwordRequestDTO);
 
-        Nationality nationality = this.nationalityService.findById(accountRequestDTO.nationalityId());
+    void updatePassword(HttpSession session, String password);
 
-        if (findAccountByUsername(accountRequestDTO.username()).isPresent()) {
-            throw new ElementAlreadyPresentException(accountRequestDTO.username());
-        }
+    void updateBasicInformation(HttpSession session, Map<String, Object> updates);
 
-        Account newAccount = this.accountRepository.save(this.accountCreateRequestMapper.toAccount(accountRequestDTO, alias, nationality, passwordEncoder));
-        this.personElastichsearchRepository.save(this.personRequestMapper.toPersonDocument(newAccount.getPerson()));
-    }
+    void delete(HttpServletRequest request, HttpServletResponse response, Authentication authentication);
 
-    @Transactional
-    public void save(Account account) {
-        accountRepository.save(account);
-    }
-
-    @Transactional
-    public void updateUsername(HttpSession session,
-                               UsernameRequestDTO usernameRequestDTO) {
-
-        Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-
-        if (findAccountByUsername(usernameRequestDTO.username()).isPresent()) {
-            throw new ElementAlreadyPresentException(usernameRequestDTO.username());
-        }
-
-        account.setUsername(usernameRequestDTO.username());
-
-        accountRepository.save(account);
-        accountAuthService.refreshUserDetail(session, account.getUsername());
-    }
-
-    @Transactional
-    public void changePassword(String username, PasswordRequestDTO passwordRequestDTO) {
-        Account account = findAccountByUsername(username).orElseThrow(() -> new RecordNotFoundException(username));
-        account.setPassword(passwordEncoder.encode(passwordRequestDTO.password()));
-        accountRepository.save(account);
-    }
-
-    @Transactional
-    public void updatePassword(HttpSession session,
-                               String password) {
-
-        Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-
-        account.setPassword(passwordEncoder.encode(password));
-        accountRepository.save(account);
-        accountAuthService.refreshUserDetail(session, account.getUsername());
-    }
-
-    @Transactional
-    public void updateBasicInformation(HttpSession session, Map<String, Object> updates) {
-
-        Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-
-        updates.forEach((key, value) -> {
-            switch (key) {
-                case "firstName":
-                    account.setFirstName((String) value);
-                    break;
-                case "lastName":
-                    account.setLastName((String) value);
-                    break;
-                default:
-                    throw new ElementNotFoundException(key);
-            }
-        });
-
-        accountRepository.save(account);
-        accountAuthService.refreshUserDetail(session, account.getUsername());
-    }
-
-    @Transactional
-    public void delete(HttpServletRequest request, HttpServletResponse response, Authentication authentication) {
-        Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
-        accountRepository.delete(account);
-        accountAuthService.logoutSessions(request, response, authentication);
-    }
-
-    public void refreshUserDetail(HttpSession session, String username) {
-        this.accountAuthService.refreshUserDetail(session, username);
-    }
+    void refreshUserDetail(HttpSession session, String username);
 }

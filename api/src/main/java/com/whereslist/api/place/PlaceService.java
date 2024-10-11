@@ -163,8 +163,8 @@ public class PlaceService {
         if (placeOwner.isPresent()) {
             place.setPlaceOwner(placeOwner.get());
         } else {
-            PlaceOwner newPlaceOwner = new PlaceOwner();
             account.getRoles().add(Role.ROLE_PLACE_OWNER);
+            PlaceOwner newPlaceOwner = new PlaceOwner();
             accountService.save(account);
             newPlaceOwner.setAccount(account);
 

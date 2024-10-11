@@ -23,12 +23,15 @@ import java.util.Map;
 @RequestMapping("/api")
 @Validated
 public class AccountController {
+
     private static final String SECURITY_DETAIL = "AccountSecurityDetail";
+
     private final AccountService accountService;
     private final AccountResponseMapper accountResponseMapper;
     private final AccountSecurityDetailResponseMapper accountSecurityDetailResponseMapper;
 
-    public AccountController(AccountService accountService, AccountResponseMapper accountResponseMapper,
+    public AccountController(AccountService accountService,
+                             AccountResponseMapper accountResponseMapper,
                              AccountSecurityDetailResponseMapper accountSecurityDetailResponseMapper) {
         this.accountService = accountService;
         this.accountResponseMapper = accountResponseMapper;
@@ -51,6 +54,7 @@ public class AccountController {
         try {
             accountService.create(accountCreateRequestDTO);
         } catch (Exception exception) {
+            System.out.println(exception);
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         return ResponseEntity.ok().build();
