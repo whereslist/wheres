@@ -16,12 +16,20 @@
       <input hidden (change)="onFileSelected($event)" #fileInput type="file">
     </div>
 
-    <!--Alias name-->
+    <!--Name-->
     <h4>Nome público</h4>
     <p>
       {{ person.name }}
       <a routerLink="/settings/my-profile/update-name">Alterar nome</a>
     </p>
+
+    <!--Description-->
+    <h4>Descrição</h4>
+    <p>
+      {{ person.description }}
+      <a routerLink="/settings/my-profile/update-description">Alterar descrição</a>
+    </p>
+
 
     <!--Alias name-->
     <h4>Apelido</h4>
