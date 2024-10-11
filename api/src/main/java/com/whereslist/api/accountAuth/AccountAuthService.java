@@ -1,7 +1,7 @@
 package com.whereslist.api.accountAuth;
 
+import com.whereslist.api.account.CustomUserDetailsService;
 import com.whereslist.api.account.LoginRequestDTO;
-import com.whereslist.api.account.UserDetailServiceImpl;
 import com.whereslist.api.accountSecurityDetail.AccountSecurityDetailResponseDTO;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -24,14 +24,17 @@ import java.util.Collection;
 @Service
 @Validated
 public class AccountAuthService {
+
     private static final String SECURITY_DETAIL = "AccountSecurityDetail";
-    private final UserDetailServiceImpl userDetailService;
+
+    private final CustomUserDetailsService customUserDetailsService;
     private final AuthenticationManager authenticationManager;
     private final RedisIndexedSessionRepository redisIndexedSessionRepository;
 
-    public AccountAuthService(UserDetailServiceImpl userDetailService, AuthenticationManager authenticationManager,
+    public AccountAuthService(CustomUserDetailsService customUserDetailsService,
+                              AuthenticationManager authenticationManager,
                               RedisIndexedSessionRepository redisIndexedSessionRepository) {
-        this.userDetailService = userDetailService;
+        this.customUserDetailsService = customUserDetailsService;
         this.authenticationManager = authenticationManager;
         this.redisIndexedSessionRepository = redisIndexedSessionRepository;
     }
@@ -118,7 +121,7 @@ public class AccountAuthService {
 
     public void refreshUserDetail(HttpSession session, String username) {
 
-        UserDetails updatedUserDetails = userDetailService.loadUserByUsername(username);
+        UserDetails updatedUserDetails = customUserDetailsService.loadUserByUsername(username);
 
         Authentication authentication = new UsernamePasswordAuthenticationToken(
                 updatedUserDetails,

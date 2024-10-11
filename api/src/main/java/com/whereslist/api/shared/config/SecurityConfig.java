@@ -1,6 +1,6 @@
 package com.whereslist.api.shared.config;
 
-import com.whereslist.api.account.UserDetailServiceImpl;
+import com.whereslist.api.account.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
@@ -34,14 +34,17 @@ import java.util.List;
 @EnableMethodSecurity
 @EnableWebSecurity
 public class SecurityConfig<S extends Session> {
-    private final FindByIndexNameSessionRepository<S> sessionRepository;
-    private final UserDetailServiceImpl userDetailService;
+
     private static final String[] SWAGGER_WHITELIST = {"/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/swagger-resources"};
     private static final String[] WHITELIST = {"/h2-console/**"};
 
-    public SecurityConfig(FindByIndexNameSessionRepository<S> sessionRepository, UserDetailServiceImpl userDetailService) {
+    private final FindByIndexNameSessionRepository<S> sessionRepository;
+    private final CustomUserDetailsService customUserDetailsService;
+
+    public SecurityConfig(FindByIndexNameSessionRepository<S> sessionRepository,
+                          CustomUserDetailsService customUserDetailsService) {
         this.sessionRepository = sessionRepository;
-        this.userDetailService = userDetailService;
+        this.customUserDetailsService = customUserDetailsService;
     }
 
     @Bean
@@ -66,7 +69,7 @@ public class SecurityConfig<S extends Session> {
                         .requestMatchers("/api/private/services/**").hasRole("SERVICE_ORGANIZER")
                         .requestMatchers("/api/public/**").permitAll()
                         .anyRequest().authenticated())
-                .userDetailsService(userDetailService)
+                .userDetailsService(customUserDetailsService)
                 .sessionManagement(session -> session
                         .sessionFixation().migrateSession()
                         .invalidSessionUrl("/api/public/authentication/login?invalid")

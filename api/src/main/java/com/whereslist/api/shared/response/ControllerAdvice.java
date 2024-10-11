@@ -31,7 +31,7 @@ import java.net.ConnectException;
 import java.util.NoSuchElementException;
 
 @RestControllerAdvice
-public class ApplicationControllerAdvice {
+public class ControllerAdvice {
 
     @ExceptionHandler(UnsatisfiedDependencyException.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -69,6 +69,12 @@ public class ApplicationControllerAdvice {
         return dataAccessResourceFailureException.getMessage();
     }
 
+    /**
+     * Handle the Java RuntimeException.
+     *
+     * @param runtimeException the exception.
+     * @return the message.
+     */
     @ExceptionHandler(RuntimeException.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String handleRuntimeException(RuntimeException runtimeException) {
@@ -105,6 +111,12 @@ public class ApplicationControllerAdvice {
         return usernameNotFoundException.getMessage();
     }
 
+    /**
+     * Handle the Java NoSuchElementException.
+     *
+     * @param noSuchElementException the exception
+     * @return the message.
+     */
     @ExceptionHandler(NoSuchElementException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public String handleNoSuchElementException(NoSuchElementException noSuchElementException) {
@@ -143,14 +155,8 @@ public class ApplicationControllerAdvice {
 
     @ExceptionHandler(ArgumentNullException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public String handleIllegalArgumentException(ArgumentNullException argumentNullException) {
+    public String handleArgumentNullException(ArgumentNullException argumentNullException) {
         return argumentNullException.getMessage();
-    }
-
-    @ExceptionHandler(ElementAlreadyPresentException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public String handleElementAlreadyPresentException(ElementAlreadyPresentException elementAlreadyPresentException) {
-        return elementAlreadyPresentException.getMessage();
     }
 
     @ExceptionHandler(MaxElementsExceededException.class)
@@ -163,6 +169,12 @@ public class ApplicationControllerAdvice {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public String handleConstraintViolationException(ConstraintViolationException constraintViolationException) {
         return constraintViolationException.getMessage();
+    }
+
+    @ExceptionHandler(ElementAlreadyPresentException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public String handleElementAlreadyPresentException(ElementAlreadyPresentException elementAlreadyPresentException) {
+        return elementAlreadyPresentException.getMessage();
     }
 
     // a ser melhorado
@@ -183,8 +195,8 @@ public class ApplicationControllerAdvice {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public String handleTransactionSystemException(TransactionSystemException transactionSystemException) {
         Throwable throwable = transactionSystemException.getCause();
-        if (throwable instanceof ConstraintViolationException ex) {
-            return ex.getMessage();
+        if (throwable instanceof ConstraintViolationException constraintViolationException) {
+            return constraintViolationException.getMessage();
         }
         return null;
     }

@@ -16,6 +16,7 @@ import com.whereslist.api.closedDays.ClosedDay;
 import com.whereslist.api.closedDays.ClosedDayRequestMapper;
 import com.whereslist.api.openingHour.OpeningHour;
 import com.whereslist.api.openingHour.OpeningHourService;
+import com.whereslist.api.place.elastic.PlaceElasticsearchRepository;
 import com.whereslist.api.placeOwner.PlaceOwner;
 import com.whereslist.api.placeOwner.PlaceOwnerService;
 import com.whereslist.api.shared.exception.RecordNotFoundException;

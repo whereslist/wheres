@@ -1,5 +1,6 @@
 package com.whereslist.api.person;
 
+import com.whereslist.api.alias.AliasNameRequestDTO;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
@@ -27,10 +28,10 @@ public interface PersonService {
      * Finds a person by their alias name.
      *
      * @param aliasName the alias name of the person to be retrieved.
-     * @return a {@link PersonResponseDTO} containing the person's details if found.
+     * @return a {@link PersonProfileResponseDTO} containing the person's details if found.
      * @throws RecordNotFoundException if no person is found with the given alias name.
      */
-    PersonResponseDTO findByAliasName(String aliasName);
+    PersonProfileResponseDTO findByAliasName(String aliasName);
 
     /**
      * Checks if a person with the given alias name exists.
@@ -62,10 +63,10 @@ public interface PersonService {
      * Updates the alias name of the current person associated with the authenticated account.
      * If the alias name already exists, an exception is thrown.
      *
-     * @param session   the current HTTP session.
-     * @param aliasName the new alias name for the person.
+     * @param session             the current HTTP session.
+     * @param aliasNameRequestDTO the new alias name for the person.
      * @throws AccountNotFoundException       if no account is found for the current user.
      * @throws ElementAlreadyPresentException if the alias name already exists.
      */
-    void updateAlias(HttpSession session, String aliasName);
+    void updateAlias(HttpSession session, AliasNameRequestDTO aliasNameRequestDTO);
 }

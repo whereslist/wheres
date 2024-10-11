@@ -2,6 +2,7 @@ package com.whereslist.api.person;
 
 import com.whereslist.api.account.Account;
 import com.whereslist.api.account.AccountService;
+import com.whereslist.api.alias.AliasNameRequestDTO;
 import com.whereslist.api.person.elastic.PersonElasticsearchService;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
@@ -34,13 +35,13 @@ public class PersonServiceImpl implements PersonService {
     public PersonResponseDTO getCurrentPerson() {
         Account account = getCurrentAccount();
         Person person = account.getPerson();
-        return personResponseMapper.toDTO(person);
+        return personResponseMapper.toPersonDTO(person);
     }
 
     @Override
-    public PersonResponseDTO findByAliasName(String aliasName) {
+    public PersonProfileResponseDTO findByAliasName(String aliasName) {
         return personRepository.findByAliasName(aliasName)
-                .map(personResponseMapper::toDTO)
+                .map(personResponseMapper::toPersonProfileDTO)
                 .orElseThrow(() -> new RecordNotFoundException(aliasName));
     }
 
@@ -71,10 +72,14 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     @Transactional
-    public void updateAlias(HttpSession session, String aliasName) {
+    public void updateAlias(HttpSession session, AliasNameRequestDTO aliasNameRequestDTO) {
+
+        String aliasName = aliasNameRequestDTO.aliasName();
+
         if (isAliasNameExists(aliasName)) {
             throw new ElementAlreadyPresentException(aliasName);
         }
+
         Person person = getCurrentAccount().getPerson();
         person.getAlias().setAliasName(aliasName);
         Person personUpdated = personRepository.save(person);

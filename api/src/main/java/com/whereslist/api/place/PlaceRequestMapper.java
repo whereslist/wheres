@@ -5,6 +5,7 @@ import com.whereslist.api.alias.Alias;
 import com.whereslist.api.category.Category;
 import com.whereslist.api.closedDays.ClosedDay;
 import com.whereslist.api.openingHour.OpeningHour;
+import com.whereslist.api.place.elastic.PlaceDocument;
 import com.whereslist.api.shared.model.PhoneNumber;
 import org.springframework.stereotype.Component;
 

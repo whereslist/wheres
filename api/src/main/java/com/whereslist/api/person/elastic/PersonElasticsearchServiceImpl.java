@@ -9,16 +9,17 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 public class PersonElasticsearchServiceImpl implements PersonElasticsearchService {
 
-    private final PersonElastichsearchRepository personElastichsearchRepository;
+    private final PersonElasticsearchRepository personElasticsearchRepository;
     private final PersonRequestMapper personRequestMapper;
 
-    public PersonElasticsearchServiceImpl(PersonElastichsearchRepository repository, PersonRequestMapper mapper) {
-        this.personElastichsearchRepository = repository;
-        this.personRequestMapper = mapper;
+    public PersonElasticsearchServiceImpl(PersonElasticsearchRepository personElasticsearchRepository,
+                                          PersonRequestMapper personRequestMapper) {
+        this.personElasticsearchRepository = personElasticsearchRepository;
+        this.personRequestMapper = personRequestMapper;
     }
 
     @Override
     public void savePerson(Person person) {
-        personElastichsearchRepository.save(personRequestMapper.toPersonDocument(person));
+        personElasticsearchRepository.save(personRequestMapper.toPersonDocument(person));
     }
 }

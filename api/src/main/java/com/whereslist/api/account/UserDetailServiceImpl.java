@@ -1,12 +1,12 @@
 package com.whereslist.api.account;
 
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserDetailServiceImpl implements UserDetailsService {
+public class UserDetailServiceImpl implements CustomUserDetailsService {
+
 	private final AccountRepository accountRepository;
 
 	public UserDetailServiceImpl(AccountRepository accountRepository) {

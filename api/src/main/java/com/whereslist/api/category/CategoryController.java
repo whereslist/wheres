@@ -26,7 +26,7 @@ public class CategoryController {
     /*
         @GetMapping("/categories/{categoryId}")
         public ResponseEntity<CategoryDTO> findById(@PathVariable @NotNull @Positive @NonNull Long categoryId) {
-            CategoryDTO category = categoryService.findById(categoryId).map(categoryMapper::toDTO)
+            CategoryDTO category = categoryService.findById(categoryId).map(categoryMapper::toPersonDTO)
                     .orElseThrow(() -> new RecordNotFoundException(categoryId));
             return ResponseEntity.ok(category);
         }
@@ -50,7 +50,7 @@ public class CategoryController {
         @GetMapping("/sections/{sectionId}/divisions/{divisionId}/categories/{categoryId}")
         public ResponseEntity<CategoryDTO> findByDivisionAndId(@PathVariable @NotNull @Positive Long sectionId,
                 @PathVariable @NotNull @Positive Long divisionId, @PathVariable @NotNull @Positive @NonNull Long categoryId) {
-            CategoryDTO category = categoryService.findById(categoryId).map(categoryMapper::toDTO)
+            CategoryDTO category = categoryService.findById(categoryId).map(categoryMapper::toPersonDTO)
                     .orElseThrow(() -> new RecordNotFoundException(categoryId));
             return ResponseEntity.ok(category);
         }

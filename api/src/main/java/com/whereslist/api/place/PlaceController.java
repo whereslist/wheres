@@ -24,6 +24,22 @@ public class PlaceController {
         this.placeService = placeService;
     }
 
+    @GetMapping("/public/places/by-alias/{aliasName}")
+    public PlaceResponseDTO findByAliasName(@PathVariable @NotBlank String aliasName) {
+        return placeService.findByAliasName(aliasName);
+    }
+
+    @GetMapping("/public/places/{placeId}")
+    public ResponseEntity<Place> findById(@PathVariable @NotNull @Positive @NonNull Long placeId) {
+        return placeService.findById(placeId).map(recordFound -> ResponseEntity.ok().body(recordFound))
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/public/places/{placeId}/is-open")
+    public boolean getIsOpen(@PathVariable Long placeId) {
+        return placeService.isOpen(placeId);
+    }
+
     @GetMapping("/private/places")
     public List<Place> getPlacesOfPlaceOwner() {
         return placeService.getPlacesOfPlaceOwner();
@@ -63,22 +79,6 @@ public class PlaceController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(category);
-    }
-
-    @GetMapping("/public/places/{placeId}/is-open")
-    public boolean getIsOpen(@PathVariable Long placeId) {
-        return placeService.isOpen(placeId);
-    }
-
-    @GetMapping("/public/places/by-alias/{aliasName}")
-    public PlaceResponseDTO findByAliasName(@PathVariable @NotBlank String aliasName) {
-        return placeService.findByAliasName(aliasName);
-    }
-
-    @GetMapping("/public/places/{placeId}")
-    public ResponseEntity<Place> findById(@PathVariable @NotNull @Positive @NonNull Long placeId) {
-        return placeService.findById(placeId).map(recordFound -> ResponseEntity.ok().body(recordFound))
-                .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping("/public/places")

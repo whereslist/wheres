@@ -7,7 +7,7 @@ import com.whereslist.api.accountAuth.AccountAuthService;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.nationality.NationalityService;
 import com.whereslist.api.alias.AliasType;
-import com.whereslist.api.person.elastic.PersonElastichsearchRepository;
+import com.whereslist.api.person.elastic.PersonElasticsearchRepository;
 import com.whereslist.api.person.PersonRequestMapper;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
@@ -36,7 +36,7 @@ public class AccountService {
     private final NationalityService nationalityService;
     private final AccountRequestMapper accountCreateRequestMapper;
     private final PasswordEncoder passwordEncoder;
-    private final PersonElastichsearchRepository personElastichsearchRepository;
+    private final PersonElasticsearchRepository personElastichsearchRepository;
     private final PersonRequestMapper personRequestMapper;
 
     public AccountService(AccountRepository accountRepository,
@@ -45,7 +45,7 @@ public class AccountService {
                           NationalityService nationalityService,
                           AccountRequestMapper accountCreateRequestMapper,
                           PasswordEncoder passwordEncoder,
-                          PersonElastichsearchRepository personElastichsearchRepository,
+                          PersonElasticsearchRepository personElastichsearchRepository,
                           PersonRequestMapper personRequestMapper) {
         this.accountRepository = accountRepository;
         this.accountAuthService = accountAuthService;
