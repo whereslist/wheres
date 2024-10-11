@@ -2,15 +2,15 @@
 
 @include mat.core();
 
-$wh-primary: mat.define-palette(mat.$light-blue-palette, 500);
-$wh-accent: mat.define-palette(mat.$amber-palette, A200, A100, A400);
-$wh-warn: mat.define-palette(mat.$red-palette);
+$wh-primary: mat.m2-define-palette(mat.$m2-light-blue-palette, 500);
+$wh-accent: mat.m2-define-palette(mat.$m2-amber-palette, A200, A100, A400);
+$wh-warn: mat.m2-define-palette(mat.$m2-red-palette);
 
-$wh-theme: mat.define-light-theme((
+$wh-theme: mat.m2-define-light-theme((
  color: (
 	theme-type: light,
   	primary: $wh-primary,
-	  tertiary: mat.$blue-palette,
+	  tertiary: mat.$m2-blue-palette,
   	accent: $wh-accent,
   	warn: $wh-warn,
  ),
