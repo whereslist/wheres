@@ -2,7 +2,7 @@ package com.whereslist.api.person;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.whereslist.api.account.Account;
+import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.alias.Alias;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;

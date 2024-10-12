@@ -1,5 +1,7 @@
 package com.whereslist.api.account;
 
+import com.whereslist.api.account.boundary.AccountResponseDTO;
+import com.whereslist.api.account.entity.Account;
 import org.springframework.stereotype.Component;
 
 @Component

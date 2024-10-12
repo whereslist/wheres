@@ -1,9 +1,9 @@
 package com.whereslist.api.person;
 
-import com.whereslist.api.account.Account;
-import com.whereslist.api.account.AccountService;
+import com.whereslist.api.account.entity.Account;
+import com.whereslist.api.account.boundary.AccountService;
 import com.whereslist.api.alias.AliasNameRequestDTO;
-import com.whereslist.api.person.elastic.PersonElasticsearchService;
+import com.whereslist.api.elasticsearch.person.PersonElasticsearchService;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;

@@ -1,5 +1,6 @@
 package com.whereslist.api.account;
 
+import com.whereslist.api.account.entity.Account;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

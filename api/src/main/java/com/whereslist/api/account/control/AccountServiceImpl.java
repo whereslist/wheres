@@ -1,5 +1,10 @@
 package com.whereslist.api.account;
 
+import com.whereslist.api.account.boundary.AccountRequestDTO;
+import com.whereslist.api.account.boundary.AccountService;
+import com.whereslist.api.account.boundary.PasswordRequestDTO;
+import com.whereslist.api.account.boundary.UsernameRequestDTO;
+import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.accountAuth.AccountAuthService;
 import com.whereslist.api.alias.Alias;
 import com.whereslist.api.alias.AliasRequestDTO;
@@ -8,7 +13,7 @@ import com.whereslist.api.alias.AliasType;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.nationality.NationalityService;
 import com.whereslist.api.person.PersonRequestMapper;
-import com.whereslist.api.person.elastic.PersonElasticsearchRepository;
+import com.whereslist.api.elasticsearch.person.PersonElasticsearchRepository;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
@@ -16,7 +21,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
-import jakarta.validation.constraints.NotBlank;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;

@@ -1,6 +1,6 @@
 package com.whereslist.api.person;
 
-import com.whereslist.api.person.elastic.PersonDocument;
+import com.whereslist.api.elasticsearch.person.PersonDocument;
 import org.springframework.stereotype.Component;
 
 @Component
