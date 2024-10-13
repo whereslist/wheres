@@ -1,17 +1,15 @@
-import { HttpClient } from '@angular/common/http';
-import {Injectable} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {inject, Injectable} from '@angular/core';
 
 import {Observable} from 'rxjs';
-
-import {Router} from '@angular/router';
 import {environment} from 'src/environments/environment';
 import {LoginRequest} from "./model/login-request";
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private url = environment.BASE_URL;
 
-  constructor(private router: Router, private httpClient: HttpClient) { }
+  private readonly url = environment.BASE_URL;
+  private readonly httpClient: HttpClient = inject(HttpClient);
 
   getUsername(): Observable<string> {
     return this.httpClient.get<string>(`${this.url}/auth/authentication/current-username`);
