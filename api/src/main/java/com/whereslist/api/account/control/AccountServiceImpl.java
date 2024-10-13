@@ -1,18 +1,19 @@
-package com.whereslist.api.account;
+package com.whereslist.api.account.control;
 
 import com.whereslist.api.account.boundary.AccountRequestDTO;
 import com.whereslist.api.account.boundary.AccountService;
 import com.whereslist.api.account.boundary.PasswordRequestDTO;
+import com.whereslist.api.account.boundary.UserDetail;
 import com.whereslist.api.account.boundary.UsernameRequestDTO;
 import com.whereslist.api.account.entity.Account;
-import com.whereslist.api.accountAuth.AccountAuthService;
+import com.whereslist.api.accountAuth.boundary.AccountAuthService;
 import com.whereslist.api.alias.Alias;
 import com.whereslist.api.alias.AliasRequestDTO;
 import com.whereslist.api.alias.AliasService;
 import com.whereslist.api.alias.AliasType;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.nationality.NationalityService;
-import com.whereslist.api.person.PersonRequestMapper;
+import com.whereslist.api.person.control.PersonRequestMapper;
 import com.whereslist.api.elasticsearch.person.PersonElasticsearchRepository;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
@@ -168,7 +169,7 @@ public class AccountServiceImpl implements AccountService {
     public void delete(HttpServletRequest request, HttpServletResponse response, Authentication authentication) {
         Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
         accountRepository.delete(account);
-        accountAuthService.logoutSessions(request, response, authentication);
+        accountAuthService.logoutAllSessions(request, response, authentication);
     }
 
     @Override

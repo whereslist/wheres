@@ -1,8 +1,8 @@
-package com.whereslist.api.account;
+package com.whereslist.api.account.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.whereslist.api.accountSecurityDetail.AccountSecurityDetail;
-import com.whereslist.api.person.Person;
+import com.whereslist.api.accountSecurityDetail.entity.AccountSecurityDetail;
+import com.whereslist.api.person.entity.Person;
 import com.whereslist.api.shared.validation.annotation.ValidPassword;
 import com.whereslist.api.shared.validation.annotation.ValidUsername;
 import jakarta.persistence.CascadeType;

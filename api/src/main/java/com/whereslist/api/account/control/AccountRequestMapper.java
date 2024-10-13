@@ -1,11 +1,12 @@
-package com.whereslist.api.account;
+package com.whereslist.api.account.control;
 
 import com.whereslist.api.account.boundary.AccountRequestDTO;
 import com.whereslist.api.account.entity.Account;
-import com.whereslist.api.accountSecurityDetail.AccountSecurityDetail;
+import com.whereslist.api.account.entity.Role;
+import com.whereslist.api.accountSecurityDetail.entity.AccountSecurityDetail;
 import com.whereslist.api.alias.Alias;
 import com.whereslist.api.nationality.Nationality;
-import com.whereslist.api.person.Person;
+import com.whereslist.api.person.entity.Person;
 import com.whereslist.api.shared.enumerator.Gender;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;

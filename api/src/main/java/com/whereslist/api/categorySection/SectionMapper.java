@@ -1,6 +1,6 @@
 package com.whereslist.api.categorySection;
 
-import com.whereslist.api.text.Text;
+import com.whereslist.api.text.entity.Text;
 import org.springframework.stereotype.Component;
 
 @Component

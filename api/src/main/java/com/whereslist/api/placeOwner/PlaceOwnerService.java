@@ -1,7 +1,7 @@
 package com.whereslist.api.placeOwner;
 
-import com.whereslist.api.account.Account;
-import com.whereslist.api.account.Role;
+import com.whereslist.api.account.entity.Account;
+import com.whereslist.api.account.entity.Role;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;

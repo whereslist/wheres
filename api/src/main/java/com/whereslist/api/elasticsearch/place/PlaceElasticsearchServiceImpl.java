@@ -1,7 +1,7 @@
-package com.whereslist.api.place.elastic;
+package com.whereslist.api.elasticsearch.place;
 
-import com.whereslist.api.place.Place;
-import com.whereslist.api.place.PlaceRequestMapper;
+import com.whereslist.api.place.entity.Place;
+import com.whereslist.api.place.control.PlaceRequestMapper;
 
 public class PlaceElasticsearchServiceImpl implements PlaceElasticsearchService {
 

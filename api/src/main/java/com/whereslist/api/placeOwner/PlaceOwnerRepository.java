@@ -1,6 +1,6 @@
 package com.whereslist.api.placeOwner;
 
-import com.whereslist.api.account.Account;
+import com.whereslist.api.account.entity.Account;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

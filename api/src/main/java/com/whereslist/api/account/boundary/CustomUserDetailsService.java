@@ -1,4 +1,4 @@
-package com.whereslist.api.account;
+package com.whereslist.api.account.boundary;
 
 import org.springframework.security.core.userdetails.UserDetailsService;
 

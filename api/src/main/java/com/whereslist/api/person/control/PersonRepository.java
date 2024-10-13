@@ -1,5 +1,6 @@
-package com.whereslist.api.person;
+package com.whereslist.api.person.control;
 
+import com.whereslist.api.person.entity.Person;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

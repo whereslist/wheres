@@ -1,4 +1,4 @@
-package com.whereslist.api.account;
+package com.whereslist.api.account.entity;
 
 /**
  * Enum representing the different roles a user can have in the application.

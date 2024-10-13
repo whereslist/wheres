@@ -1,12 +1,9 @@
-package com.whereslist.api.person;
+package com.whereslist.api.person.boundary;
 
 import com.whereslist.api.alias.AliasNameRequestDTO;
-import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
-import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;

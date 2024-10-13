@@ -1,5 +1,6 @@
-package com.whereslist.api.account;
+package com.whereslist.api.account.boundary;
 
+import com.whereslist.api.account.entity.Account;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;

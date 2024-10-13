@@ -1,6 +1,6 @@
 package com.whereslist.api.addressType;
 
-import com.whereslist.api.text.Text;
+import com.whereslist.api.text.entity.Text;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;

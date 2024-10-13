@@ -1,4 +1,4 @@
-package com.whereslist.api.person;
+package com.whereslist.api.person.boundary;
 
 import com.whereslist.api.alias.AliasNameRequestDTO;
 import com.whereslist.api.shared.exception.AccountNotFoundException;

@@ -2,11 +2,10 @@ package com.whereslist.api.nationality;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.country.Country;
-import com.whereslist.api.text.Text;
+import com.whereslist.api.text.entity.Text;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 

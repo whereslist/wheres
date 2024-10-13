@@ -1,6 +1,6 @@
 package com.whereslist.api.shared.config;
 
-import com.whereslist.api.account.CustomUserDetailsService;
+import com.whereslist.api.account.boundary.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;

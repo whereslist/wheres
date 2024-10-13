@@ -1,7 +1,8 @@
-package com.whereslist.api.account;
+package com.whereslist.api.account.boundary;
 
-import com.whereslist.api.accountSecurityDetail.AccountSecurityDetailResponseDTO;
-import com.whereslist.api.accountSecurityDetail.AccountSecurityDetailResponseMapper;
+import com.whereslist.api.account.control.AccountResponseMapper;
+import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailResponseDTO;
+import com.whereslist.api.accountSecurityDetail.control.AccountSecurityDetailResponseMapper;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
@@ -24,7 +25,7 @@ import java.util.Map;
 @Validated
 public class AccountController {
 
-    private static final String SECURITY_DETAIL = "AccountSecurityDetail";
+    private static final String SECURITY_DETAIL = "ACCOUNT_SECURITY_DETAIL";
 
     private final AccountService accountService;
     private final AccountResponseMapper accountResponseMapper;
@@ -54,7 +55,6 @@ public class AccountController {
         try {
             accountService.create(accountCreateRequestDTO);
         } catch (Exception exception) {
-            System.out.println(exception);
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         return ResponseEntity.ok().build();

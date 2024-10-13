@@ -1,4 +1,4 @@
-package com.whereslist.api.person;
+package com.whereslist.api.person.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;

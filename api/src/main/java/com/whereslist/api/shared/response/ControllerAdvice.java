@@ -18,6 +18,7 @@ import org.springframework.beans.factory.UnsatisfiedDependencyException;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.validation.FieldError;
@@ -32,54 +33,6 @@ import java.util.NoSuchElementException;
 
 @RestControllerAdvice
 public class ControllerAdvice {
-
-    @ExceptionHandler(UnsatisfiedDependencyException.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public String handleUnsatisfiedDependency(UnsatisfiedDependencyException unsatisfiedDependencyException) {
-        return unsatisfiedDependencyException.getMessage();
-    }
-
-    @ExceptionHandler(BeanCreationException.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public String handleBeanCreation(BeanCreationException beanCreationException) {
-        return beanCreationException.getMessage();
-    }
-
-    @ExceptionHandler(BeanInstantiationException.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public String handleBeanInstantiation(BeanInstantiationException beanInstantiationException) {
-        return beanInstantiationException.getMessage();
-    }
-
-    @ExceptionHandler(ConnectException.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public String handleConnectException(ConnectException connectException) {
-        return connectException.getMessage();
-    }
-
-    @ExceptionHandler(ElasticsearchException.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public String handleElasticsearchException(ElasticsearchException elasticsearchException) {
-        return elasticsearchException.getMessage();
-    }
-
-    @ExceptionHandler(DataAccessResourceFailureException.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public String handleDataAccessResourceFailure(DataAccessResourceFailureException dataAccessResourceFailureException) {
-        return dataAccessResourceFailureException.getMessage();
-    }
-
-    /**
-     * Handle the Java RuntimeException.
-     *
-     * @param runtimeException the exception.
-     * @return the message.
-     */
-    @ExceptionHandler(RuntimeException.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public String handleRuntimeException(RuntimeException runtimeException) {
-        return runtimeException.getMessage();
-    }
 
     @ExceptionHandler(AccessForbiddenException.class)
     @ResponseStatus(HttpStatus.FORBIDDEN)
@@ -97,6 +50,18 @@ public class ControllerAdvice {
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public String handleAccessDeniedException(AccessDeniedException accessDeniedException) {
         return accessDeniedException.getMessage();
+    }
+
+    /**
+     * Handle the Spring Framework AuthenticationException.
+     *
+     * @param authenticationException the exception.
+     * @return the message.
+     */
+    @ExceptionHandler(AuthenticationException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public String handleAuthenticationException(AuthenticationException authenticationException) {
+        return authenticationException.getMessage();
     }
 
     /**
@@ -175,6 +140,54 @@ public class ControllerAdvice {
     @ResponseStatus(HttpStatus.CONFLICT)
     public String handleElementAlreadyPresentException(ElementAlreadyPresentException elementAlreadyPresentException) {
         return elementAlreadyPresentException.getMessage();
+    }
+
+    @ExceptionHandler(UnsatisfiedDependencyException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleUnsatisfiedDependency(UnsatisfiedDependencyException unsatisfiedDependencyException) {
+        return unsatisfiedDependencyException.getMessage();
+    }
+
+    @ExceptionHandler(BeanCreationException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleBeanCreation(BeanCreationException beanCreationException) {
+        return beanCreationException.getMessage();
+    }
+
+    @ExceptionHandler(BeanInstantiationException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleBeanInstantiation(BeanInstantiationException beanInstantiationException) {
+        return beanInstantiationException.getMessage();
+    }
+
+    @ExceptionHandler(ConnectException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleConnectException(ConnectException connectException) {
+        return connectException.getMessage();
+    }
+
+    @ExceptionHandler(ElasticsearchException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleElasticsearchException(ElasticsearchException elasticsearchException) {
+        return elasticsearchException.getMessage();
+    }
+
+    @ExceptionHandler(DataAccessResourceFailureException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleDataAccessResourceFailure(DataAccessResourceFailureException dataAccessResourceFailureException) {
+        return dataAccessResourceFailureException.getMessage();
+    }
+
+    /**
+     * Handle the Java RuntimeException.
+     *
+     * @param runtimeException the exception.
+     * @return the message.
+     */
+    @ExceptionHandler(RuntimeException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleRuntimeException(RuntimeException runtimeException) {
+        return runtimeException.getMessage();
     }
 
     // a ser melhorado

@@ -1,4 +1,4 @@
-package com.whereslist.api.person;
+package com.whereslist.api.person.boundary;
 
 import java.time.LocalDate;
 

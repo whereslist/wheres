@@ -1,4 +1,4 @@
-package com.whereslist.api.place.elastic;
+package com.whereslist.api.elasticsearch.place;
 
 import lombok.*;
 import org.springframework.data.elasticsearch.annotations.Document;

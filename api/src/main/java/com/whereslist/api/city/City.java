@@ -2,8 +2,8 @@ package com.whereslist.api.city;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.state.State;
-import com.whereslist.api.text.Text;
-import com.whereslist.api.timezone.TimeZone;
+import com.whereslist.api.text.entity.Text;
+import com.whereslist.api.timezone.entity.TimeZone;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

@@ -1,7 +1,7 @@
 package com.whereslist.api.categorySection;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.whereslist.api.text.Text;
+import com.whereslist.api.text.entity.Text;
 import jakarta.persistence.*;
 import lombok.*;
 

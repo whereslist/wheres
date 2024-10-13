@@ -1,5 +1,7 @@
-package com.whereslist.api.account;
+package com.whereslist.api.account.control;
 
+import com.whereslist.api.account.boundary.CustomUserDetailsService;
+import com.whereslist.api.account.boundary.UserDetail;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;

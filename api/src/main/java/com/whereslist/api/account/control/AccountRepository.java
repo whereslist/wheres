@@ -1,4 +1,4 @@
-package com.whereslist.api.account;
+package com.whereslist.api.account.control;
 
 import com.whereslist.api.account.entity.Account;
 import org.springframework.data.jpa.repository.JpaRepository;

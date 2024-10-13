@@ -1,7 +1,7 @@
 package com.whereslist.api.openingHour;
 
-import com.whereslist.api.place.Place;
-import com.whereslist.api.place.PlaceRepository;
+import com.whereslist.api.place.entity.Place;
+import com.whereslist.api.place.control.PlaceRepository;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;

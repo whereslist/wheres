@@ -1,7 +1,7 @@
-package com.whereslist.api.person.elastic;
+package com.whereslist.api.elasticsearch.person;
 
-import com.whereslist.api.person.Person;
-import com.whereslist.api.person.PersonRequestMapper;
+import com.whereslist.api.person.entity.Person;
+import com.whereslist.api.person.control.PersonRequestMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 

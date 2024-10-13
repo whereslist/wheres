@@ -2,7 +2,7 @@ package com.whereslist.api.district;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.city.City;
-import com.whereslist.api.text.Text;
+import com.whereslist.api.text.entity.Text;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
