@@ -1,6 +1,6 @@
 package com.whereslist.api.place.boundary;
 
-import com.whereslist.api.address.Address;
+import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.category.Category;
 import com.whereslist.api.city.City;
 import com.whereslist.api.closedDays.ClosedDay;
@@ -31,7 +31,7 @@ public interface PlaceService {
 
     Category getCategoryByPlaceId(Long placeId);
 
-    void create(PlaceRequestDTO placeRequestDTO);
+    void create(PlaceCreateRequestDTO placeCreateRequestDTO);
 
     boolean delete(@NonNull Long placeId);
 

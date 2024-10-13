@@ -1,4 +1,4 @@
-package com.whereslist.api.address;
+package com.whereslist.api.address.entity;
 
 import com.whereslist.api.addressLine.AddressLine;
 import jakarta.persistence.CascadeType;

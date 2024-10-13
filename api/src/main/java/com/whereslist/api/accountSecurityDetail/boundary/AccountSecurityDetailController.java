@@ -30,8 +30,7 @@ public class AccountSecurityDetailController {
     }
 
     @PostMapping("/public/account-security-details/questions-validation")
-    public String questionsValidation(@RequestBody @Valid AccountSecurityDetailRequestDTO accountSecurityDetailRequestDTO,
-                                      HttpSession session) {
+    public String questionsValidation(HttpSession session, @RequestBody @Valid AccountSecurityDetailRequestDTO accountSecurityDetailRequestDTO) {
 
         AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = (AccountSecurityDetailResponseDTO) session
                 .getAttribute(SECURITY_DETAIL);
@@ -61,7 +60,7 @@ public class AccountSecurityDetailController {
     }
 
     @PatchMapping("/auth/account-security-details/patch-date-of-birth")
-    public ResponseEntity<Void> patchDateOfBirth(@RequestBody DateOfBirthRequestDTO dateOfBirthRequestDTO) {
+    public ResponseEntity<Void> patchDateOfBirth(@RequestBody @Valid DateOfBirthRequestDTO dateOfBirthRequestDTO) {
         try {
             accountSecurityDetailService.updateDateOfBirth(dateOfBirthRequestDTO.dateOfBirth());
             return ResponseEntity.ok().build();

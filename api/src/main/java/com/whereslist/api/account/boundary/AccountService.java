@@ -26,7 +26,7 @@ public interface AccountService {
 
     void changePassword(String username, PasswordRequestDTO passwordRequestDTO);
 
-    void updatePassword(HttpSession session, String password);
+    void updatePassword(HttpSession session, PasswordRequestDTO passwordRequestDTO);
 
     void updateBasicInformation(HttpSession session, Map<String, Object> updates);
 

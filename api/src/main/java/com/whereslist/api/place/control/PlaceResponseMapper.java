@@ -7,11 +7,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class PlaceResponseMapper {
 
-	public PlaceResponseDTO toDTO(Place place) {
-		if (place == null) {
-			return null;
-		}
-		return new PlaceResponseDTO(place.getId(), place.getName(), place.getAlias().getAliasName(), place.getDescription());
-	}
+    public PlaceResponseDTO toDTO(Place place) {
+        if (place == null) {
+            return null;
+        }
+        return new PlaceResponseDTO(place.getId(), place.getName(), null, place.getAlias().getAliasName(), place.getDescription());
+    }
 
 }

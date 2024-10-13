@@ -14,7 +14,7 @@ public class PersonResponseMapper {
             return null;
         }
 
-        return new PersonResponseDTO(person.getId(), person.getName(), person.getAlias().getAliasName(),
+        return new PersonResponseDTO(person.getId(), person.getName(), null, person.getAlias().getAliasName(),
                 person.getDescription(), person.getCreatedAt(), person.getExpiresAt());
     }
 
@@ -24,7 +24,7 @@ public class PersonResponseMapper {
             return null;
         }
 
-        return new PersonProfileResponseDTO(person.getId(), person.getName(), person.getAlias().getAliasName(),
+        return new PersonProfileResponseDTO(person.getName(), null, person.getAlias().getAliasName(),
                 person.getDescription(), person.getCreatedAt());
     }
 

@@ -1,5 +1,6 @@
-package com.whereslist.api.address;
+package com.whereslist.api.address.boundary;
 
+import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api")
 public class AddressController {
+
     private final AddressService addressService;
 
     public AddressController(AddressService addressService) {
@@ -30,14 +32,15 @@ public class AddressController {
             return addressService.listByDistrict(districtId);
         }
     */
+
     @PostMapping("/auth/addresses")
-    public ResponseEntity<Address> create(@RequestBody @Valid AddressRequestDTO addressRequestDTO) {
-        Address createdAddress = addressService.create(addressRequestDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdAddress);
+    public ResponseEntity<Void> create(@RequestBody @Valid AddressRequestDTO addressRequestDTO) {
+        addressService.create(addressRequestDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     /*
-        @PutMapping("/auth/countries/{countryId}/states/{stateId}/cities/{cityId}/addresses/{addressId}")
+        @PutMapping("/auth/addresses/{addressId}")
         public ResponseEntity<Address> update(@PathVariable @NotNull @Positive Long countryId,
                 @PathVariable @NotNull @Positive Long stateId, @PathVariable @NotNull @Positive @NonNull Long cityId,
                 @PathVariable @NotNull @Positive @NonNull Long addressId, @RequestBody @Valid Address address) {
@@ -46,6 +49,7 @@ public class AddressController {
                     .orElse(ResponseEntity.notFound().build());
         }
     */
+
     @DeleteMapping("/private/addresses/{addressId}")
     public void delete(@PathVariable @NotNull @Positive @NonNull Long addressId) {
         addressService.delete(addressId);

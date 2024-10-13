@@ -11,10 +11,11 @@ import com.whereslist.api.alias.Alias;
 import com.whereslist.api.alias.AliasRequestDTO;
 import com.whereslist.api.alias.AliasService;
 import com.whereslist.api.alias.AliasType;
+import com.whereslist.api.elasticsearch.person.PersonElasticsearchRepository;
 import com.whereslist.api.nationality.Nationality;
 import com.whereslist.api.nationality.NationalityService;
 import com.whereslist.api.person.control.PersonRequestMapper;
-import com.whereslist.api.elasticsearch.person.PersonElasticsearchRepository;
+import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
@@ -45,13 +46,13 @@ public class AccountServiceImpl implements AccountService {
     private final PersonRequestMapper personRequestMapper;
 
     public AccountServiceImpl(AccountRepository accountRepository,
-                          AccountAuthService accountAuthService,
-                          AliasService aliasService,
-                          NationalityService nationalityService,
-                          AccountRequestMapper accountCreateRequestMapper,
-                          PasswordEncoder passwordEncoder,
-                          PersonElasticsearchRepository personElasticsearchRepository,
-                          PersonRequestMapper personRequestMapper) {
+                              AccountAuthService accountAuthService,
+                              AliasService aliasService,
+                              NationalityService nationalityService,
+                              AccountRequestMapper accountCreateRequestMapper,
+                              PasswordEncoder passwordEncoder,
+                              PersonElasticsearchRepository personElasticsearchRepository,
+                              PersonRequestMapper personRequestMapper) {
         this.accountRepository = accountRepository;
         this.accountAuthService = accountAuthService;
         this.aliasService = aliasService;
@@ -78,7 +79,7 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     public Long getId() {
-        return getAccount().orElseThrow(() -> new RecordNotFoundException("User")).getId();
+        return getCurrentAccount().getId();
     }
 
     @Override
@@ -109,7 +110,7 @@ public class AccountServiceImpl implements AccountService {
     public void updateUsername(HttpSession session,
                                UsernameRequestDTO usernameRequestDTO) {
 
-        Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+        Account account = getCurrentAccount();
 
         if (findAccountByUsername(usernameRequestDTO.username()).isPresent()) {
             throw new ElementAlreadyPresentException(usernameRequestDTO.username());
@@ -131,12 +132,11 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     @Transactional
-    public void updatePassword(HttpSession session,
-                               String password) {
+    public void updatePassword(HttpSession session, PasswordRequestDTO passwordRequestDTO) {
 
-        Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+        Account account = getCurrentAccount();
 
-        account.setPassword(passwordEncoder.encode(password));
+        account.setPassword(passwordEncoder.encode(passwordRequestDTO.password()));
         accountRepository.save(account);
         accountAuthService.refreshUserDetail(session, account.getUsername());
     }
@@ -145,7 +145,7 @@ public class AccountServiceImpl implements AccountService {
     @Transactional
     public void updateBasicInformation(HttpSession session, Map<String, Object> updates) {
 
-        Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+        Account account = getCurrentAccount();
 
         updates.forEach((key, value) -> {
             switch (key) {
@@ -167,7 +167,9 @@ public class AccountServiceImpl implements AccountService {
     @Override
     @Transactional
     public void delete(HttpServletRequest request, HttpServletResponse response, Authentication authentication) {
-        Account account = getAccount().orElseThrow(() -> new RecordNotFoundException("User"));
+
+        Account account = getCurrentAccount();
+
         accountRepository.delete(account);
         accountAuthService.logoutAllSessions(request, response, authentication);
     }
@@ -175,6 +177,10 @@ public class AccountServiceImpl implements AccountService {
     @Override
     public void refreshUserDetail(HttpSession session, String username) {
         this.accountAuthService.refreshUserDetail(session, username);
+    }
+
+    private Account getCurrentAccount() {
+        return this.getAccount().orElseThrow(AccountNotFoundException::new);
     }
 }
 

@@ -1,6 +1,6 @@
 package com.whereslist.api.place.boundary;
 
-import com.whereslist.api.address.Address;
+import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.category.Category;
 import com.whereslist.api.closedDays.ClosedDay;
 import com.whereslist.api.openingHour.OpeningHour;
@@ -84,8 +84,8 @@ public class PlaceController {
     }
 
     @PostMapping("/public/places")
-    public ResponseEntity<Void> create(@RequestBody @Valid PlaceRequestDTO placeRequestDTO) {
-        placeService.create(placeRequestDTO);
+    public ResponseEntity<Void> create(@RequestBody @Valid PlaceCreateRequestDTO placeCreateRequestDTO) {
+        placeService.create(placeCreateRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 

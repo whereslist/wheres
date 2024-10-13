@@ -1,4 +1,4 @@
-package com.whereslist.api.search;
+package com.whereslist.api.search.entity;
 
 import java.util.List;
 

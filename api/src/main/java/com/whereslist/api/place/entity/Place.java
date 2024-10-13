@@ -2,7 +2,7 @@ package com.whereslist.api.place.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
-import com.whereslist.api.address.Address;
+import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.alias.Alias;
 import com.whereslist.api.category.Category;
 import com.whereslist.api.placeOwner.PlaceOwner;

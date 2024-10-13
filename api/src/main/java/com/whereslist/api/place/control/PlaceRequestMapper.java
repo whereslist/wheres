@@ -1,12 +1,12 @@
 package com.whereslist.api.place.control;
 
-import com.whereslist.api.address.Address;
+import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.alias.Alias;
 import com.whereslist.api.category.Category;
 import com.whereslist.api.closedDays.ClosedDay;
 import com.whereslist.api.openingHour.OpeningHour;
 import com.whereslist.api.elasticsearch.place.PlaceDocument;
-import com.whereslist.api.place.boundary.PlaceRequestDTO;
+import com.whereslist.api.place.boundary.PlaceCreateRequestDTO;
 import com.whereslist.api.place.entity.Place;
 import com.whereslist.api.shared.model.PhoneNumber;
 import org.springframework.stereotype.Component;
@@ -16,46 +16,46 @@ import java.util.List;
 @Component
 public class PlaceRequestMapper {
 
-    public Place toPlace(PlaceRequestDTO placeRequestDTO, Alias alias, Address address, Category category,
+    public Place toPlace(PlaceCreateRequestDTO placeCreateRequestDTO, Alias alias, Address address, Category category,
                          List<OpeningHour> openingHours, List<ClosedDay> closedDays) {
 
-        if (placeRequestDTO == null) {
+        if (placeCreateRequestDTO == null) {
             return null;
         }
 
-        if (!placeRequestDTO.agrees()) {
+        if (!placeCreateRequestDTO.agrees()) {
             return null;
         }
 
         Place place = new Place();
 
-        if (placeRequestDTO.placeAlias() != null) {
+        if (placeCreateRequestDTO.placeAlias() != null) {
             place.setAlias(alias);
         }
-        if (placeRequestDTO.name() != null) {
-            place.setName(placeRequestDTO.name());
+        if (placeCreateRequestDTO.name() != null) {
+            place.setName(placeCreateRequestDTO.name());
         }
-        if (placeRequestDTO.address() != null) {
+        if (placeCreateRequestDTO.address() != null) {
             place.setAddress(address);
         }
-        if (placeRequestDTO.phoneNumber() != null) {
-            PhoneNumber phoneNumber = new PhoneNumber(placeRequestDTO.countryCode(), placeRequestDTO.phoneNumber());
+        if (placeCreateRequestDTO.phoneNumber() != null) {
+            PhoneNumber phoneNumber = new PhoneNumber(placeCreateRequestDTO.countryCode(), placeCreateRequestDTO.phoneNumber());
             place.setPhoneNumber(phoneNumber);
         }
-        if (placeRequestDTO.categoryId() != null) {
+        if (placeCreateRequestDTO.categoryId() != null) {
             place.setCategory(category);
         }
-        if (placeRequestDTO.openingHours() != null) {
+        if (placeCreateRequestDTO.openingHours() != null) {
             place.getInformation().getWeeklyOpeningHours().setOpeningHours(openingHours);
         }
-        if (placeRequestDTO.closedDays() != null) {
+        if (placeCreateRequestDTO.closedDays() != null) {
             place.getInformation().getWeeklyClosedDays().setClosedDays(closedDays);
         }
-        place.getFilter().setCommercial(placeRequestDTO.isCommercial());
-        place.getFilter().setMobile(placeRequestDTO.isMobile());
-        place.getFilter().setNature(placeRequestDTO.isNature());
-        place.getFilter().setResidence(placeRequestDTO.isResidence());
-        place.getFilter().setPublicSpace(placeRequestDTO.isPublicSpace());
+        place.getFilter().setCommercial(placeCreateRequestDTO.isCommercial());
+        place.getFilter().setMobile(placeCreateRequestDTO.isMobile());
+        place.getFilter().setNature(placeCreateRequestDTO.isNature());
+        place.getFilter().setResidence(placeCreateRequestDTO.isResidence());
+        place.getFilter().setPublicSpace(placeCreateRequestDTO.isPublicSpace());
         return place;
     }
 

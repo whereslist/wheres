@@ -2,5 +2,6 @@ package com.whereslist.api.person.boundary;
 
 import java.time.LocalDate;
 
-public record PersonProfileResponseDTO(Long id, String name, String aliasName, String description, LocalDate createdAt) {
+public record PersonProfileResponseDTO(String name, String photoUrl, String aliasName, String description,
+                                       LocalDate createdAt) {
 }

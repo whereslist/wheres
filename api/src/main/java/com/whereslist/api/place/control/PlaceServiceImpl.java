@@ -3,8 +3,8 @@ package com.whereslist.api.place.control;
 import com.whereslist.api.account.boundary.AccountService;
 import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.account.entity.Role;
-import com.whereslist.api.address.Address;
-import com.whereslist.api.address.AddressService;
+import com.whereslist.api.address.entity.Address;
+import com.whereslist.api.address.boundary.AddressService;
 import com.whereslist.api.alias.Alias;
 import com.whereslist.api.alias.AliasRequestDTO;
 import com.whereslist.api.alias.AliasService;
@@ -17,7 +17,7 @@ import com.whereslist.api.closedDays.ClosedDayRequestMapper;
 import com.whereslist.api.elasticsearch.place.PlaceElasticsearchRepository;
 import com.whereslist.api.openingHour.OpeningHour;
 import com.whereslist.api.openingHour.OpeningHourService;
-import com.whereslist.api.place.boundary.PlaceRequestDTO;
+import com.whereslist.api.place.boundary.PlaceCreateRequestDTO;
 import com.whereslist.api.place.boundary.PlaceResponseDTO;
 import com.whereslist.api.place.boundary.PlaceService;
 import com.whereslist.api.place.entity.Place;
@@ -152,27 +152,28 @@ public class PlaceServiceImpl implements PlaceService {
 
     @Override
     @Transactional
-    public void create(PlaceRequestDTO placeRequestDTO) {
+    public void create(PlaceCreateRequestDTO placeCreateRequestDTO) {
 
         Account account = getCurrentAccount();
 
         Alias alias = aliasService
-                .create(new AliasRequestDTO(placeRequestDTO.placeAlias(), AliasType.PLACE.getValue()));
+                .create(new AliasRequestDTO(placeCreateRequestDTO.placeAlias(), AliasType.PLACE.getValue()));
 
-        Address address = addressService.create(placeRequestDTO.address());
-        Category category = categoryService.findById(placeRequestDTO.categoryId());
+        Address address = addressService.create(placeCreateRequestDTO.address());
 
-        List<OpeningHour> openingHours = placeRequestDTO.openingHours() != null
-                ? placeRequestDTO.openingHours().stream()
+        Category category = categoryService.findById(placeCreateRequestDTO.categoryId());
+
+        List<OpeningHour> openingHours = placeCreateRequestDTO.openingHours() != null
+                ? placeCreateRequestDTO.openingHours().stream()
                 .map(openingHourService::create).toList()
                 : new ArrayList<>(1);
 
-        List<ClosedDay> closedDays = placeRequestDTO.closedDays() != null
-                ? placeRequestDTO.closedDays().stream()
+        List<ClosedDay> closedDays = placeCreateRequestDTO.closedDays() != null
+                ? placeCreateRequestDTO.closedDays().stream()
                 .map(closedDayRequestMapper::toClosedDay).toList()
                 : new ArrayList<>(1);
 
-        Place place = placeRequestMapper.toPlace(placeRequestDTO, alias, address, category, openingHours, closedDays);
+        Place place = placeRequestMapper.toPlace(placeCreateRequestDTO, alias, address, category, openingHours, closedDays);
 
         Optional<PlaceOwner> placeOwner = placeOwnerService.findPlaceOwnerByAccount(account);
 

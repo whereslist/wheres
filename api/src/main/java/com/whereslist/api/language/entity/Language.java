@@ -1,4 +1,4 @@
-package com.whereslist.api.language;
+package com.whereslist.api.language.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

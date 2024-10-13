@@ -1,5 +1,7 @@
-package com.whereslist.api.address;
+package com.whereslist.api.address.control;
 
+import com.whereslist.api.address.boundary.AddressRequestDTO;
+import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.addressLine.AddressLine;
 import org.springframework.stereotype.Component;
 

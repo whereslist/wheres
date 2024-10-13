@@ -1,6 +1,6 @@
 package com.whereslist.api.translation.entity;
 
-import com.whereslist.api.language.Language;
+import com.whereslist.api.language.entity.Language;
 import com.whereslist.api.text.entity.Text;
 import jakarta.persistence.*;
 import lombok.*;

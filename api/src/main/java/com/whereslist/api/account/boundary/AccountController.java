@@ -84,7 +84,7 @@ public class AccountController {
     }
 
     @PostMapping("/public/accounts/change-password")
-    public ResponseEntity<Void> changePassword(@RequestBody @Valid PasswordRequestDTO password, HttpSession session) {
+    public ResponseEntity<Void> changePassword(HttpSession session, @RequestBody @Valid PasswordRequestDTO password) {
 
         AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = (AccountSecurityDetailResponseDTO) session
                 .getAttribute(SECURITY_DETAIL);
@@ -110,9 +110,9 @@ public class AccountController {
     }
 
     @PatchMapping("/auth/accounts/current/patch-password")
-    public ResponseEntity<Void> patchPassword(HttpSession session, @RequestBody PasswordRequestDTO passwordRequestDTO) {
+    public ResponseEntity<Void> patchPassword(HttpSession session, @RequestBody @Valid PasswordRequestDTO passwordRequestDTO) {
         try {
-            accountService.updatePassword(session, passwordRequestDTO.password());
+            accountService.updatePassword(session, passwordRequestDTO);
             return ResponseEntity.ok().build();
         } catch (RecordNotFoundException e) {
             return ResponseEntity.notFound().build();

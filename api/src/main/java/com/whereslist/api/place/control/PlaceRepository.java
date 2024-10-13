@@ -1,6 +1,6 @@
 package com.whereslist.api.place.control;
 
-import com.whereslist.api.address.Address;
+import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.category.Category;
 import com.whereslist.api.city.City;
 import com.whereslist.api.closedDays.ClosedDay;

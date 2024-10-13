@@ -1,5 +1,6 @@
-package com.whereslist.api.search;
+package com.whereslist.api.search.boundary;
 
+import com.whereslist.api.search.entity.SearchResponseDTO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
