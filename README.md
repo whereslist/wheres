@@ -44,25 +44,15 @@ Clean Architecture é um conceito arquitetônico criado por Robert C. Martin (Un
 
 #### Princípios da Clean Architecture
 
-1. Separação de Preocupações
+1. **Separação de Preocupações**: A Clean Architecture promove a separação de responsabilidades, onde cada parte do sistema tem uma função claramente definida. Isso facilita a compreensão, teste e manutenção do código.
 
-A Clean Architecture promove a separação de responsabilidades, onde cada parte do sistema tem uma função claramente definida. Isso facilita a compreensão, teste e manutenção do código.
+2. **Dependências Direcionais**: As dependências no sistema devem fluir de fora para dentro. Isso significa que as camadas mais internas (domínio) não devem depender das camadas externas (apresentação, infraestrutura). As camadas externas podem depender das internas, mas não o contrário.
 
-2. Dependências Direcionais
+3. **Independência de Frameworks**: O design da arquitetura não deve ser dependente de nenhum framework específico. Isso permite que você mude de framework sem afetar a lógica de negócios do sistema.
 
-As dependências no sistema devem fluir de fora para dentro. Isso significa que as camadas mais internas (domínio) não devem depender das camadas externas (apresentação, infraestrutura). As camadas externas podem depender das internas, mas não o contrário.
+4. **Testabilidade**: A arquitetura deve ser projetada de forma que cada parte do sistema possa ser testada de maneira isolada, facilitando a criação de testes unitários e de integração.
 
-3. Independência de Frameworks
-
-O design da arquitetura não deve ser dependente de nenhum framework específico. Isso permite que você mude de framework sem afetar a lógica de negócios do sistema.
-
-4. Testabilidade
-
-A arquitetura deve ser projetada de forma que cada parte do sistema possa ser testada de maneira isolada, facilitando a criação de testes unitários e de integração.
-
-5. Independência de Interface do Usuário
-
-A interface do usuário deve ser separada da lógica de negócios, permitindo que diferentes interfaces (web, mobile, etc.) utilizem a mesma lógica de negócios sem modificações.
+5. **Independência de Interface do Usuário**: A interface do usuário deve ser separada da lógica de negócios, permitindo que diferentes interfaces (web, mobile, etc.) utilizem a mesma lógica de negócios sem modificações.
 
 #### Estrutura da Clean Architecture
 
@@ -72,15 +62,15 @@ A Clean Architecture é frequentemente representada por círculos concêntricos,
 
 #### Camadas
 
--    Interface do Usuário: A camada mais externa, que inclui todos os elementos visíveis para o usuário, como páginas da web e aplicativos móveis. Essa camada se comunica com a camada de Casos de Uso.
+- **Interface do Usuário**: A camada mais externa, que inclui todos os elementos visíveis para o usuário, como páginas da web e aplicativos móveis. Essa camada se comunica com a camada de Casos de Uso.
 
--    Casos de Uso: Esta camada contém a lógica de aplicação, que orquestra a interação entre a interface do usuário e o domínio. Ela é responsável por executar as operações do sistema, utilizando as regras de negócio definidas no domínio.
+- **Casos de Uso**: Esta camada contém a lógica de aplicação, que orquestra a interação entre a interface do usuário e o domínio. Ela é responsável por executar as operações do sistema, utilizando as regras de negócio definidas no domínio.
 
--    Domínio: A camada central que contém as entidades e as regras de negócio. Esta camada não deve ter conhecimento de nenhuma outra camada externa, mantendo a lógica de negócio isolada.
+- **Domínio**: A camada central que contém as entidades e as regras de negócio. Esta camada não deve ter conhecimento de nenhuma outra camada externa, mantendo a lógica de negócio isolada.
 
--    Adapters/Ports: Interfaces que definem como as camadas externas interagem com as camadas internas. Os adaptadores implementam essas interfaces, permitindo que as camadas externas se comuniquem com a lógica de negócios sem acoplamento direto.
+- **Adapters/Ports**: Interfaces que definem como as camadas externas interagem com as camadas internas. Os adaptadores implementam essas interfaces, permitindo que as camadas externas se comuniquem com a lógica de negócios sem acoplamento direto.
 
--    Infraestrutura: A camada mais externa, que inclui implementações específicas de tecnologia, como bancos de dados, serviços de rede e outras dependências externas. Esta camada pode depender de todas as camadas internas, mas não deve influenciar as camadas internas.
+- **Infraestrutura**: A camada mais externa, que inclui implementações específicas de tecnologia, como bancos de dados, serviços de rede e outras dependências externas. Esta camada pode depender de todas as camadas internas, mas não deve influenciar as camadas internas.
 
 ### Estrutura de Pacotes: Package by Feature
 
@@ -101,11 +91,11 @@ A estrutura de pacotes está organizada por funcionalidade, onde cada funcionali
 
 ##### Descrição das Camadas
 
--    Boundary (Limite): Esta camada é responsável pela interação do sistema com o mundo externo, como interfaces de usuário e APIs. Ela lida com a entrada e saída de dados, garantindo que as informações recebidas estejam validadas antes de serem processadas.
+- **Boundary (Limite)**: Esta camada é responsável pela interação do sistema com o mundo externo, como interfaces de usuário e APIs. Ela lida com a entrada e saída de dados, garantindo que as informações recebidas estejam validadas antes de serem processadas.
 
--   Control (Controle): A camada de controle gerencia a lógica de negócios do aplicativo. Ela atua como intermediária entre as camadas de Boundary e Entity, coordenando a execução das operações e interagindo com os repositórios para persistência de dados.
+- **Control (Controle)**: A camada de controle gerencia a lógica de negócios do aplicativo. Ela atua como intermediária entre as camadas de Boundary e Entity, coordenando a execução das operações e interagindo com os repositórios para persistência de dados.
 
--    Entity (Entidade): Esta camada contém as classes que representam os modelos de dados do sistema, encapsulando tanto os atributos quanto os comportamentos associados às entidades. Aqui, também são implementadas regras de validação específicas de cada entidade.
+- **Entity (Entidade)**: Esta camada contém as classes que representam os modelos de dados do sistema, encapsulando tanto os atributos quanto os comportamentos associados às entidades. Aqui, também são implementadas regras de validação específicas de cada entidade.
 
 ##### Exemplo de Estrutura de Pacotes
 
@@ -143,23 +133,23 @@ A estrutura de pacotes está organizada por funcionalidade, onde cada funcionali
 
 ##### Descrição das Camadas
 
-- data-access: Contém serviços e modelos que interagem diretamente com APIs ou fontes de dados. Essa camada é responsável por gerenciar a comunicação com o backend, encapsulando a lógica de acesso a dados.
+- **data-access**: Contém serviços e modelos que interagem diretamente com APIs ou fontes de dados. Essa camada é responsável por gerenciar a comunicação com o backend, encapsulando a lógica de acesso a dados.
 
-- feature: Contém componentes que são específicos de cada funcionalidade do sistema.
+- **feature**: Contém componentes que são específicos de cada funcionalidade do sistema.
 
-- ui: Contém componentes reutilizáveis e layouts que podem ser utilizados em diversas partes do aplicativo. Essa camada é responsável pela apresentação visual e pela interface do usuário.
+- **ui**: Contém componentes reutilizáveis e layouts que podem ser utilizados em diversas partes do aplicativo. Essa camada é responsável pela apresentação visual e pela interface do usuário.
 
 ### Estrutura do código: Princípios SOLID
 
 Os princípios SOLID são cinco princípios fundamentais que visam facilitar o design e a manutenção de sistemas de software. Abaixo, explicamos como cada um desses princípios é aplicado em nossa estrutura:
 
-- S - Single Responsibility Principle (SRP): Princípio da Responsabilidade Única: Uma classe deve ter uma única razão para mudar, ou seja, deve ter apenas uma responsabilidade.
+- **S - Single Responsibility Principle (SRP)**: Princípio da Responsabilidade Única: Uma classe deve ter uma única razão para mudar, ou seja, deve ter apenas uma responsabilidade.
 
-- O - Open/Closed Principle (OCP): Princípio Aberto/Fechado: As classes devem ser abertas para extensão, mas fechadas para modificação.
+- **O - Open/Closed Principle (OCP)**: Princípio Aberto/Fechado: As classes devem ser abertas para extensão, mas fechadas para modificação.
 
-- L - Liskov Substitution Principle (LSP): Princípio da Substituição de Liskov: As subclasses devem ser substituíveis por suas classes base.
+- **L - Liskov Substitution Principle (LSP)**: Princípio da Substituição de Liskov: As subclasses devem ser substituíveis por suas classes base.
 
-- I - Interface Segregation Principle (ISP): Princípio da Segregação de Interfaces: Os clientes não devem ser forçados a depender de interfaces que não utilizam.
+- **I - Interface Segregation Principle (ISP)**: Princípio da Segregação de Interfaces: Os clientes não devem ser forçados a depender de interfaces que não utilizam.
 
-- D - Dependency Inversion Principle (DIP): Princípio da Inversão de Dependência: Dependências devem ser de abstrações, não de implementações.
+- **D - Dependency Inversion Principle (DIP)**: Princípio da Inversão de Dependência: Dependências devem ser de abstrações, não de implementações.
 
