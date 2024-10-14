@@ -13,6 +13,63 @@ MVP1 em progresso.
 ### Este repositório
 Neste repositório, você encontrará a versão atual do projeto List do Wheres (Ondes) no código e a documentação das histórias de usuário na forma de issues.
 
+### Tecnologias
+
+#### Backend
+
+| Nome                          | Versão   | Uso                          | Configuração   |
+| ------------------------------ | -------- | ---------------------------- | -------------- |
+| **Java**                       | 21 (LTS) | Linguagem                    | Site oficial   |
+| **Spring Boot**                | 3.3.2    | Framework web                | Automática     |
+| **Maven**                      | 3.9.9    | Dependências                 | Site oficial   |
+| **MySQL**                      | 8.1.0    | Banco de dados relacional     | Automática     |
+| **Redis**                      | 7.2.2    | Banco de dados cache          | Automática     |
+| **Elasticsearch**              | 8.0      | Banco de dados não-relacional | Automática     |
+| **H2**                         | -        | Banco de dados de desenvolvimento | Automática  |
+| **Lombok**                     | -        | Código boilerplate            | Automática     |
+| **Spring Doc Open API / Swagger** | -      | Documentação                 | Automática     |
+| **Jakarta Persistence API**     | -        | Conexão com banco de dados    | Automática     |
+| **Jakarta Bean Validation**     | -        | Validação das requisições     | Automática     |
+| **Hibernate**                  | -        | Conexão com banco de dados    | Automática     |
+| **Jackson**                    | -        | Controle do JSON              | Automática     |
+| **AWS**                        | -        | Nuvem                        | -              |
+| **Docker**                     | -        | Imagem, container             | -              |
+
+#### Frontend:
+
+| Nome              | Versão                      | Uso                           | Configuração                        |
+| ----------------- | --------------------------- | ----------------------------- | ----------------------------------- |
+| **Angular**       | 18.2.8 (Latest)             | Framework web                 | Automática                          |
+| **Angular Material** | Equivalen a versão do Angular | Biblioteca               | Automática                          |
+| **Typescript**    | Mínimo: 5.4                 | Linguagem                     | Automática                          |
+| **nvm**           | Latest                      | Gerenciador de versões do Node | [nvm GitHub](https://github.com/nvm-sh/nvm) |
+| **Node**          | v18.19.0 a v20.18.0 (LTS)   | Somente para ter o npm | **Pelo nvm** ou [Site oficial](https://nodejs.org) |
+| **npm**           | -                           | Gerenciador de pacotes        | Automático com Node                 |
+| **HTML**          | 5                           | Estrutura                     | Automática                          |
+| **CSS**           | 3                           | Estilo                        | Automática                          |
+| **SCSS**          | -                           | Estilo                        | Automática                          |
+
+
+#### Rotas principais:
+
+**Documentação da API:**
+http://localhost:8080/swagger-ui/index.html
+
+**API:**
+http://localhost:8080/api
+
+**Banco de desenvolvimento:**
+http://localhost:8080/h2-console
+
+**Elasticsearch:**
+https://localhost:9200
+
+**Kibana (não utilizado ainda):**
+http://localhost:5601
+
+**Frontend:**
+http://localhost:4200
+
 ### Como subir o backend (Linux OS) 
 
 Você também pode seguir estes mesmos passos para Windows usando o WSL.
@@ -112,15 +169,14 @@ account/
 │
 ├── control/
 │   ├── AccountServiceImpl.java         # Implementação do serviço de conta
-│   ├── AccountRepository.java          # Repositório para acesso a dados de conta
-│   └── UserDetailService.java          # Serviço para gerenciar detalhes do usuário
+│   └── AccountRepository.java          # Repositório para acesso a dados de conta
 │
 └── entity/
     ├── Account.java                    # Classe que representa a entidade Account
     └── Role.java                       # Enum que representa os papéis do usuário
 ```
 
-#### Estrutura de Pacotes do frontend: Nxjs
+#### Estrutura de Pacotes do frontend: RxJs
 
 A estrutura de pacotes está organizada por funcionalidade, onde cada funcionalidade (feature) tem seus componentes agrupados em três camadas: Data Access, Feature e UI.
 
