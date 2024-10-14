@@ -7,8 +7,16 @@ Wheres - List
 </h1>
 
 ## Português-BR
+
+### Sobre
+
+O Wheres é um site de lugares, pessoas, eventos, serviços, produtos, atividades e muito mais, com o objetivo de facilitar a localização do endereço, forma de contato e outras informações, permitir a troca de informações e notícias em tempo real e conectar pessoas a seus interesses.
+
+### Objetivos
+Fornecer um repositório de diferentes entidades, pesquisado fundamentalmente por nome, apelido, categoria, horário de funcionamento e localidade e outros filtros e conectar pessoas a essas entidades.
+
 ### Status do projeto
-MVP1 em progresso.
+MVP1 em progresso. [Ir para milestone do MVP1](https://github.com/WheresList/wheres-list/milestone/1)
 
 ### Este repositório
 Neste repositório, você encontrará a versão atual do projeto List do Wheres (Ondes) no código e a documentação das histórias de usuário na forma de issues.
@@ -17,37 +25,36 @@ Neste repositório, você encontrará a versão atual do projeto List do Wheres 
 
 #### Backend
 
-| Nome                          | Versão   | Uso                          | Configuração   |
-| ------------------------------ | -------- | ---------------------------- | -------------- |
-| **Java**                       | 21 (LTS) | Linguagem                    | Site oficial   |
-| **Spring Boot**                | 3.3.2    | Framework web                | Automática     |
-| **Maven**                      | 3.9.9    | Dependências                 | Site oficial   |
-| **MySQL**                      | 8.1.0    | Banco de dados relacional     | Automática     |
-| **Redis**                      | 7.2.2    | Banco de dados cache          | Automática     |
-| **Elasticsearch**              | 8.0      | Banco de dados não-relacional | Automática     |
-| **H2**                         | -        | Banco de dados de desenvolvimento | Automática  |
-| **Lombok**                     | -        | Código boilerplate            | Automática     |
-| **Spring Doc Open API / Swagger** | -      | Documentação                 | Automática     |
-| **Jakarta Persistence API**     | -        | Conexão com banco de dados    | Automática     |
-| **Jakarta Bean Validation**     | -        | Validação das requisições     | Automática     |
-| **Hibernate**                  | -        | Conexão com banco de dados    | Automática     |
-| **Jackson**                    | -        | Controle do JSON              | Automática     |
-| **AWS**                        | -        | Nuvem                        | -              |
-| **Docker**                     | -        | Imagem, container             | -              |
+| Nome                             | Versão   | Uso                           | Configuração   |
+| -------------------------------- | -------- | ----------------------------- | -------------- |
+| **Java**                         | 21 (LTS) | Linguagem                     | Site oficial   |
+| **Spring Boot**                  | 3.3.2    | Framework web                 | Automática     |
+| **Maven**                        | 3.9.9    | Dependências                  | Site oficial   |
+| **MySQL**                        | 8.1.0    | Banco de dados relacional     | Automática     |
+| **Redis**                        | 7.2.2    | Banco de dados cache          | Automática     |
+| **Elasticsearch**                | 8.0      | Banco de dados não-relacional | Automática     |
+| **H2**                           | -        | Banco de dados de desenvolvimento | Automática |
+| **Lombok**                       | -        | Código boilerplate            | Automática     |
+| **Open API Swagger**             | -        | Documentação                  | Automática     |
+| **Jakarta Persistence API (JPA)**| -        | Conexão com banco de dados    | Automática     |
+| **Jakarta Bean Validation**      | -        | Validação das requisições     | Automática     |
+| **Jackson**                      | -        | Controle do JSON              | Automática     |
+| **AWS**                          | -        | Nuvem                         | -              |
+| **Docker**                       | -        | Imagem, container             | Site oficial   |
 
 #### Frontend:
 
-| Nome              | Versão                      | Uso                           | Configuração                        |
-| ----------------- | --------------------------- | ----------------------------- | ----------------------------------- |
-| **Angular**       | 18.2.8 (Latest)             | Framework web                 | Automática                          |
-| **Angular Material** | Equivalen a versão do Angular | Biblioteca               | Automática                          |
-| **Typescript**    | Mínimo: 5.4                 | Linguagem                     | Automática                          |
-| **nvm**           | Latest                      | Gerenciador de versões do Node | [nvm GitHub](https://github.com/nvm-sh/nvm) |
-| **Node**          | v18.19.0 a v20.18.0 (LTS)   | Somente para ter o npm | **Pelo nvm** ou [Site oficial](https://nodejs.org) |
-| **npm**           | -                           | Gerenciador de pacotes        | Automático com Node                 |
-| **HTML**          | 5                           | Estrutura                     | Automática                          |
-| **CSS**           | 3                           | Estilo                        | Automática                          |
-| **SCSS**          | -                           | Estilo                        | Automática                          |
+| Nome                 | Versão                      | Uso                           | Configuração                        |
+| -------------------- | --------------------------- | ----------------------------- | ----------------------------------- |
+| **Angular**          | 18.2.8 (Latest)             | Framework web                 | Automática                          |
+| **Angular Material** | Mesma que versão do Angular | Biblioteca                    | Automática                          |
+| **TypeScript**       | 5.4 ou superior             | Linguagem                     | Automática                          |
+| **nvm**              | Latest                      | Gerenciador de versões do Node | [nvm GitHub](https://github.com/nvm-sh/nvm) |
+| **Node**             | v18.19.0 até v20.18.0 (LTS) | Somente para ter o npm        | **Pelo nvm** ou [Site oficial](https://nodejs.org) |
+| **npm**              | Compatível com Node         | Gerenciador de pacotes        | Automático com nvm*                 |
+| **HTML**             | 5                           | Estrutura                     | Automática                          |
+| **CSS**              | 3                           | Estilo                        | Automática                          |
+| **SCSS**             | -                           | Estilo                        | Automática                          |
 
 
 #### Rotas principais:
