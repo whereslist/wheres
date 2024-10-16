@@ -10,11 +10,10 @@ Wheres - List
 
 ### Sobre
 
-O Wheres é um site de lugares, pessoas, eventos, serviços, produtos, atividades e muito mais, com o objetivo de facilitar a localização do endereço, forma de contato e outras informações, permitir a troca de informações e notícias em tempo real e conectar pessoas a seus interesses.
+O Wheres é uma plataforma abrangente que facilita a descoberta de lugares, pessoas, eventos, serviços, produtos e atividades. Além de fornecer informações detalhadas como endereços e formas de contato, o Wheres permite a troca de notícias em tempo real e conecta usuários a seus interesses.
 
 ### Objetivos
-Fornecer um repositório de diferentes entidades, pesquisado fundamentalmente por nome, apelido, categoria, horário de funcionamento e localidade e outros filtros e conectar pessoas a essas entidades.
-
+Conectar pessoas aos seus interesses, facilitando a descoberta de lugares, serviços, produtos, eventos e atividades de forma precisa e dinâmica.
 ### Status do projeto
 MVP1 em progresso. [Ir para milestone do MVP1](https://github.com/WheresList/wheres-list/milestone/1)
 
@@ -50,8 +49,8 @@ Neste repositório, você encontrará a versão atual do projeto List do Wheres 
 | **Angular Material** | Mesma que versão do Angular | Biblioteca                    | Automática                          |
 | **TypeScript**       | 5.4 ou superior             | Linguagem                     | Automática                          |
 | **nvm**              | Latest                      | Gerenciador de versões do Node | [nvm GitHub](https://github.com/nvm-sh/nvm) |
-| **Node**             | v18.19.0 até v20.18.0 (LTS) | Somente para ter o npm        | **Pelo nvm** ou [Site oficial](https://nodejs.org) |
-| **npm**              | Compatível com Node         | Gerenciador de pacotes        | Automático com nvm*                 |
+| **Node**             | v18.19.0 até v20.18.0 (LTS) | Somente para ter o npm        | Pelo nvm ou [Site oficial](https://nodejs.org) |
+| **npm**              | Compatível com Node         | Gerenciador de pacotes        | Automático com nvm                 |
 | **HTML**             | 5                           | Estrutura                     | Automática                          |
 | **CSS**              | 3                           | Estilo                        | Automática                          |
 | **SCSS**             | -                           | Estilo                        | Automática                          |
