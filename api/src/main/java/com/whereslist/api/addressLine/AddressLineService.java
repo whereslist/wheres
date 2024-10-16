@@ -1,9 +1,13 @@
 package com.whereslist.api.addressLine;
 
-import com.whereslist.api.district.District;
-import com.whereslist.api.district.DistrictRepository;
-import com.whereslist.api.postalCode.PostalCode;
-import com.whereslist.api.postalCode.PostalCodeRequestDTO;
+import com.whereslist.api.addressLine.boundary.AddressLineRequestDTO;
+import com.whereslist.api.addressLine.control.AddressLineRepository;
+import com.whereslist.api.addressLine.control.AddressLineRequestMapper;
+import com.whereslist.api.addressLine.entity.AddressLine;
+import com.whereslist.api.district.entity.District;
+import com.whereslist.api.district.control.DistrictRepository;
+import com.whereslist.api.postalCode.entity.PostalCode;
+import com.whereslist.api.postalCode.boundary.PostalCodeRequestDTO;
 import com.whereslist.api.postalCode.PostalCodeService;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import org.springframework.lang.NonNull;

@@ -1,5 +1,7 @@
 package com.whereslist.api.country;
 
+import com.whereslist.api.country.control.CountryRepository;
+import com.whereslist.api.country.entity.Country;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.lang.NonNull;

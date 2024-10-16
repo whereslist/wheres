@@ -1,17 +1,17 @@
 package com.whereslist.api;
 
-import com.whereslist.api.category.Category;
-import com.whereslist.api.category.CategoryRepository;
+import com.whereslist.api.category.entity.Category;
+import com.whereslist.api.category.control.CategoryRepository;
 import com.whereslist.api.categoryDivision.Division;
 import com.whereslist.api.categorySection.Section;
-import com.whereslist.api.city.City;
-import com.whereslist.api.country.Country;
-import com.whereslist.api.country.CountryRepository;
-import com.whereslist.api.district.District;
-import com.whereslist.api.district.DistrictRepository;
-import com.whereslist.api.nationality.Nationality;
-import com.whereslist.api.nationality.NationalityRepository;
-import com.whereslist.api.state.State;
+import com.whereslist.api.city.entity.City;
+import com.whereslist.api.country.entity.Country;
+import com.whereslist.api.country.control.CountryRepository;
+import com.whereslist.api.district.entity.District;
+import com.whereslist.api.district.control.DistrictRepository;
+import com.whereslist.api.nationality.entity.Nationality;
+import com.whereslist.api.nationality.control.NationalityRepository;
+import com.whereslist.api.state.entity.State;
 import com.whereslist.api.text.entity.Text;
 import com.whereslist.api.timezone.entity.TimeZone;
 import org.springframework.boot.CommandLineRunner;

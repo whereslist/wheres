@@ -1,5 +1,7 @@
 package com.whereslist.api.addressType;
 
+import com.whereslist.api.addressType.entity.AddressType;
+import com.whereslist.api.addressType.control.AddressTypeRepository;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;

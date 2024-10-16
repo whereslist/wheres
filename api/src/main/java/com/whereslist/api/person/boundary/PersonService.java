@@ -1,6 +1,6 @@
 package com.whereslist.api.person.boundary;
 
-import com.whereslist.api.alias.AliasNameRequestDTO;
+import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;

@@ -3,30 +3,29 @@ package com.whereslist.api.place.control;
 import com.whereslist.api.account.boundary.AccountService;
 import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.account.entity.Role;
-import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.address.boundary.AddressService;
-import com.whereslist.api.alias.Alias;
-import com.whereslist.api.alias.AliasRequestDTO;
+import com.whereslist.api.address.entity.Address;
+import com.whereslist.api.alias.entity.Alias;
+import com.whereslist.api.alias.boundary.AliasRequestDTO;
 import com.whereslist.api.alias.AliasService;
-import com.whereslist.api.alias.AliasType;
-import com.whereslist.api.category.Category;
+import com.whereslist.api.alias.entity.AliasType;
+import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.category.CategoryService;
-import com.whereslist.api.city.City;
-import com.whereslist.api.closedDays.ClosedDay;
-import com.whereslist.api.closedDays.ClosedDayRequestMapper;
+import com.whereslist.api.city.entity.City;
+import com.whereslist.api.closedDays.entity.ClosedDay;
+import com.whereslist.api.closedDays.control.ClosedDayRequestMapper;
 import com.whereslist.api.elasticsearch.place.PlaceElasticsearchRepository;
-import com.whereslist.api.openingHour.OpeningHour;
+import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.openingHour.OpeningHourService;
 import com.whereslist.api.place.boundary.PlaceCreateRequestDTO;
 import com.whereslist.api.place.boundary.PlaceResponseDTO;
 import com.whereslist.api.place.boundary.PlaceService;
 import com.whereslist.api.place.entity.Place;
-import com.whereslist.api.placeOwner.PlaceOwner;
+import com.whereslist.api.placeOwner.entity.PlaceOwner;
 import com.whereslist.api.placeOwner.PlaceOwnerService;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.transaction.Transactional;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
@@ -85,7 +84,7 @@ public class PlaceServiceImpl implements PlaceService {
     }
 
     @Override
-    public Optional<Place> findById(@NonNull Long placeId) {
+    public Optional<Place> findById(Long placeId) {
         return placeRepository.findById(placeId);
     }
 
@@ -194,7 +193,7 @@ public class PlaceServiceImpl implements PlaceService {
 
     @Override
     @Transactional
-    public boolean delete(@NonNull Long placeId) {
+    public boolean delete(Long placeId) {
 
         Account account = getCurrentAccount();
 

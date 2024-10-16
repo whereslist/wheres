@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.whereslist.api.nationality.NationalityRequestDTO;
+import com.whereslist.api.nationality.boundary.NationalityRequestDTO;
 import com.whereslist.api.shared.exception.AccessForbiddenException;
 import com.whereslist.api.shared.exception.ArgumentNullException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;

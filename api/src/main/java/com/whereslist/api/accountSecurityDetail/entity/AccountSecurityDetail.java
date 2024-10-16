@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.entity.Account;
-import com.whereslist.api.nationality.Nationality;
+import com.whereslist.api.nationality.entity.Nationality;
 import com.whereslist.api.shared.enumerator.Gender;
 
 import com.whereslist.api.shared.validation.annotation.ValidDateOfBirth;

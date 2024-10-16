@@ -1,8 +1,8 @@
 package com.whereslist.api.place.boundary;
 
 import com.whereslist.api.address.boundary.AddressRequestDTO;
-import com.whereslist.api.closedDays.ClosedDayRequestDTO;
-import com.whereslist.api.openingHour.OpeningHourRequestDTO;
+import com.whereslist.api.closedDays.boundary.ClosedDayRequestDTO;
+import com.whereslist.api.openingHour.boundary.OpeningHourRequestDTO;
 
 import java.util.List;
 

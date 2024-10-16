@@ -1,6 +1,6 @@
 package com.whereslist.api.person.boundary;
 
-import com.whereslist.api.alias.AliasNameRequestDTO;
+import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

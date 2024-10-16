@@ -1,8 +1,10 @@
 package com.whereslist.api.state;
 
-import com.whereslist.api.country.Country;
-import com.whereslist.api.country.CountryRepository;
+import com.whereslist.api.country.entity.Country;
+import com.whereslist.api.country.control.CountryRepository;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
+import com.whereslist.api.state.control.StateRepository;
+import com.whereslist.api.state.entity.State;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.lang.NonNull;

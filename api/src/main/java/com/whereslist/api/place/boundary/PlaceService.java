@@ -1,12 +1,11 @@
 package com.whereslist.api.place.boundary;
 
 import com.whereslist.api.address.entity.Address;
-import com.whereslist.api.category.Category;
-import com.whereslist.api.city.City;
-import com.whereslist.api.closedDays.ClosedDay;
-import com.whereslist.api.openingHour.OpeningHour;
+import com.whereslist.api.category.entity.Category;
+import com.whereslist.api.city.entity.City;
+import com.whereslist.api.closedDays.entity.ClosedDay;
+import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.place.entity.Place;
-import org.springframework.lang.NonNull;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,7 +14,7 @@ public interface PlaceService {
 
     PlaceResponseDTO findByAliasName(String aliasName);
 
-    Optional<Place> findById(@NonNull Long placeId);
+    Optional<Place> findById(Long placeId);
 
     boolean isOpen(Long placeId);
 
@@ -33,6 +32,6 @@ public interface PlaceService {
 
     void create(PlaceCreateRequestDTO placeCreateRequestDTO);
 
-    boolean delete(@NonNull Long placeId);
+    boolean delete(Long placeId);
 
 }

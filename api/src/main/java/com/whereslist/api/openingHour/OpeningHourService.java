@@ -1,5 +1,9 @@
 package com.whereslist.api.openingHour;
 
+import com.whereslist.api.openingHour.boundary.OpeningHourRequestDTO;
+import com.whereslist.api.openingHour.control.OpeningHourRepository;
+import com.whereslist.api.openingHour.control.OpeningHourRequestMapper;
+import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.place.entity.Place;
 import com.whereslist.api.place.control.PlaceRepository;
 import com.whereslist.api.shared.exception.RecordNotFoundException;

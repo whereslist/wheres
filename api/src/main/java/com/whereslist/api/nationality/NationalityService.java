@@ -1,5 +1,7 @@
 package com.whereslist.api.nationality;
 
+import com.whereslist.api.nationality.control.NationalityRepository;
+import com.whereslist.api.nationality.entity.Nationality;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

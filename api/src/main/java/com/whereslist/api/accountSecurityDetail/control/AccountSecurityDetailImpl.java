@@ -6,7 +6,7 @@ import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailRe
 import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailResponseDTO;
 import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailService;
 import com.whereslist.api.accountSecurityDetail.entity.AccountSecurityDetail;
-import com.whereslist.api.nationality.Nationality;
+import com.whereslist.api.nationality.entity.Nationality;
 import com.whereslist.api.nationality.NationalityService;
 import com.whereslist.api.shared.enumerator.Gender;
 import com.whereslist.api.shared.exception.AccountNotFoundException;

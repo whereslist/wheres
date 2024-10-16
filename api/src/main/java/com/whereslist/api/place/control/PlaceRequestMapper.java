@@ -1,10 +1,10 @@
 package com.whereslist.api.place.control;
 
 import com.whereslist.api.address.entity.Address;
-import com.whereslist.api.alias.Alias;
-import com.whereslist.api.category.Category;
-import com.whereslist.api.closedDays.ClosedDay;
-import com.whereslist.api.openingHour.OpeningHour;
+import com.whereslist.api.alias.entity.Alias;
+import com.whereslist.api.category.entity.Category;
+import com.whereslist.api.closedDays.entity.ClosedDay;
+import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.elasticsearch.place.PlaceDocument;
 import com.whereslist.api.place.boundary.PlaceCreateRequestDTO;
 import com.whereslist.api.place.entity.Place;

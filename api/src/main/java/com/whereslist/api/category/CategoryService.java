@@ -1,5 +1,7 @@
 package com.whereslist.api.category;
 
+import com.whereslist.api.category.control.CategoryRepository;
+import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.categoryDivision.Division;
 import com.whereslist.api.categoryDivision.DivisionService;
 import com.whereslist.api.shared.exception.RecordNotFoundException;

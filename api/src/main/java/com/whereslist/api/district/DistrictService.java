@@ -1,7 +1,9 @@
 package com.whereslist.api.district;
 
-import com.whereslist.api.city.City;
-import com.whereslist.api.city.CityRepository;
+import com.whereslist.api.city.entity.City;
+import com.whereslist.api.city.control.CityRepository;
+import com.whereslist.api.district.control.DistrictRepository;
+import com.whereslist.api.district.entity.District;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;

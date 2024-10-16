@@ -1,6 +1,6 @@
 package com.whereslist.api.address.entity;
 
-import com.whereslist.api.addressLine.AddressLine;
+import com.whereslist.api.addressLine.entity.AddressLine;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

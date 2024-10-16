@@ -1,8 +1,10 @@
 package com.whereslist.api.city;
 
+import com.whereslist.api.city.control.CityRepository;
+import com.whereslist.api.city.entity.City;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
-import com.whereslist.api.state.State;
-import com.whereslist.api.state.StateRepository;
+import com.whereslist.api.state.entity.State;
+import com.whereslist.api.state.control.StateRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.lang.NonNull;
