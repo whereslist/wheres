@@ -7,11 +7,75 @@ Wheres - List
 </h1>
 
 ## Português-BR
+
+### Sobre
+
+O Wheres é um site de lugares, pessoas, eventos, serviços, produtos, atividades e muito mais, com o objetivo de facilitar a localização do endereço, forma de contato e outras informações, permitir a troca de informações e notícias em tempo real e conectar pessoas a seus interesses.
+
+### Objetivos
+Fornecer um repositório de diferentes entidades, pesquisado fundamentalmente por nome, apelido, categoria, horário de funcionamento e localidade e outros filtros e conectar pessoas a essas entidades.
+
 ### Status do projeto
-MVP1 em progresso.
+MVP1 em progresso. [Ir para milestone do MVP1](https://github.com/WheresList/wheres-list/milestone/1)
 
 ### Este repositório
 Neste repositório, você encontrará a versão atual do projeto List do Wheres (Ondes) no código e a documentação das histórias de usuário na forma de issues.
+
+### Tecnologias
+
+#### Backend
+
+| Nome                             | Versão   | Uso                           | Configuração   |
+| -------------------------------- | -------- | ----------------------------- | -------------- |
+| **Java**                         | 21 (LTS) | Linguagem                     | Site oficial   |
+| **Spring Boot**                  | 3.3.2    | Framework web                 | Automática     |
+| **Maven**                        | 3.9.9    | Dependências                  | Site oficial   |
+| **MySQL**                        | 8.1.0    | Banco de dados relacional     | Automática     |
+| **Redis**                        | 7.2.2    | Banco de dados cache          | Automática     |
+| **Elasticsearch**                | 8.0      | Banco de dados não-relacional | Automática     |
+| **H2**                           | -        | Banco de dados de desenvolvimento | Automática |
+| **Lombok**                       | -        | Código boilerplate            | Automática     |
+| **Open API Swagger**             | -        | Documentação                  | Automática     |
+| **Jakarta Persistence API (JPA)**| -        | Conexão com banco de dados    | Automática     |
+| **Jakarta Bean Validation**      | -        | Validação das requisições     | Automática     |
+| **Jackson**                      | -        | Controle do JSON              | Automática     |
+| **AWS**                          | -        | Nuvem                         | -              |
+| **Docker**                       | -        | Imagem, container             | Site oficial   |
+
+#### Frontend:
+
+| Nome                 | Versão                      | Uso                           | Configuração                        |
+| -------------------- | --------------------------- | ----------------------------- | ----------------------------------- |
+| **Angular**          | 18.2.8 (Latest)             | Framework web                 | Automática                          |
+| **Angular Material** | Mesma que versão do Angular | Biblioteca                    | Automática                          |
+| **TypeScript**       | 5.4 ou superior             | Linguagem                     | Automática                          |
+| **nvm**              | Latest                      | Gerenciador de versões do Node | [nvm GitHub](https://github.com/nvm-sh/nvm) |
+| **Node**             | v18.19.0 até v20.18.0 (LTS) | Somente para ter o npm        | **Pelo nvm** ou [Site oficial](https://nodejs.org) |
+| **npm**              | Compatível com Node         | Gerenciador de pacotes        | Automático com nvm*                 |
+| **HTML**             | 5                           | Estrutura                     | Automática                          |
+| **CSS**              | 3                           | Estilo                        | Automática                          |
+| **SCSS**             | -                           | Estilo                        | Automática                          |
+
+
+#### Rotas principais:
+
+**Documentação da API:**
+http://localhost:8080/swagger-ui/index.html
+
+**API:**
+http://localhost:8080/api
+
+**Banco de desenvolvimento:**
+http://localhost:8080/h2-console
+
+**Elasticsearch:**
+https://localhost:9200
+
+**Kibana (não utilizado ainda):**
+http://localhost:5601
+
+**Frontend:**
+http://localhost:4200
 
 ### Como subir o backend (Linux OS) 
 
@@ -112,15 +176,14 @@ account/
 │
 ├── control/
 │   ├── AccountServiceImpl.java         # Implementação do serviço de conta
-│   ├── AccountRepository.java          # Repositório para acesso a dados de conta
-│   └── UserDetailService.java          # Serviço para gerenciar detalhes do usuário
+│   └── AccountRepository.java          # Repositório para acesso a dados de conta
 │
 └── entity/
     ├── Account.java                    # Classe que representa a entidade Account
     └── Role.java                       # Enum que representa os papéis do usuário
 ```
 
-#### Estrutura de Pacotes do frontend: Nxjs
+#### Estrutura de Pacotes do frontend: RxJs
 
 A estrutura de pacotes está organizada por funcionalidade, onde cada funcionalidade (feature) tem seus componentes agrupados em três camadas: Data Access, Feature e UI.
 
