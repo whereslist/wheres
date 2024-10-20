@@ -22,6 +22,7 @@ import org.springframework.security.web.header.writers.ClearSiteDataHeaderWriter
 import org.springframework.security.web.session.HttpSessionEventPublisher;
 import org.springframework.session.FindByIndexNameSessionRepository;
 import org.springframework.session.Session;
+import org.springframework.session.data.redis.config.annotation.web.http.EnableRedisIndexedHttpSession;
 import org.springframework.session.security.SpringSessionBackedSessionRegistry;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -33,13 +34,14 @@ import java.util.List;
 @Configuration
 @EnableMethodSecurity
 @EnableWebSecurity
+@EnableRedisIndexedHttpSession
 public class SecurityConfig<S extends Session> {
-
-    private static final String[] SWAGGER_WHITELIST = {"/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/swagger-resources"};
-    private static final String[] WHITELIST = {"/h2-console/**"};
 
     private final FindByIndexNameSessionRepository<S> sessionRepository;
     private final CustomUserDetailsService customUserDetailsService;
+
+    private static final String[] SWAGGER_WHITELIST = {"/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/swagger-resources"};
+    private static final String[] WHITELIST = {"/h2-console/**"};
 
     public SecurityConfig(FindByIndexNameSessionRepository<S> sessionRepository,
                           CustomUserDetailsService customUserDetailsService) {
@@ -76,6 +78,8 @@ public class SecurityConfig<S extends Session> {
                         .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED).maximumSessions(2)
                         .maxSessionsPreventsLogin(false).expiredUrl("/api/public/authentication/login?expired")
                         .sessionRegistry(sessionRegistry()))
+                .securityContext((securityContext) -> securityContext
+                    .requireExplicitSave(false))
                 .logout(logout -> logout
                         .addLogoutHandler(clearSiteData)
                         .deleteCookies("SESSION")

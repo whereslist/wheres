@@ -1,11 +1,10 @@
-package com.whereslist.api.district;
+package com.whereslist.api.district.control;
 
-import com.whereslist.api.city.entity.City;
 import com.whereslist.api.city.control.CityRepository;
-import com.whereslist.api.district.control.DistrictRepository;
+import com.whereslist.api.city.entity.City;
+import com.whereslist.api.district.boundary.DistrictService;
 import com.whereslist.api.district.entity.District;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
@@ -13,16 +12,18 @@ import java.util.List;
 
 @Validated
 @Service
-public class DistrictService {
+public class DistrictServiceImpl implements DistrictService {
+
     private final DistrictRepository districtRepository;
     private final CityRepository cityRepository;
 
-    public DistrictService(DistrictRepository districtRepository, CityRepository cityRepository) {
+    public DistrictServiceImpl(DistrictRepository districtRepository, CityRepository cityRepository) {
         this.districtRepository = districtRepository;
         this.cityRepository = cityRepository;
     }
 
-    public List<District> listByCity(@NonNull Long cityId) {
+    @Override
+    public List<District> listByCity(Long cityId) {
         City city = cityRepository.findById(cityId).orElseThrow(() -> new RecordNotFoundException(cityId));
         return districtRepository.findByCity(city);
     }

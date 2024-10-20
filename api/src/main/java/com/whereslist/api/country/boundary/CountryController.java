@@ -1,7 +1,6 @@
 package com.whereslist.api.country.boundary;
 
 import com.whereslist.api.country.entity.Country;
-import com.whereslist.api.country.CountryService;
 import com.whereslist.api.country.control.CountryResponseMapper;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.validation.constraints.NotNull;

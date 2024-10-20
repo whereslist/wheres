@@ -22,8 +22,8 @@ import org.springframework.validation.annotation.Validated;
 
 import java.util.Collection;
 
-@Validated
 @Service
+@Validated
 public class AccountAuthServiceImpl implements AccountAuthService {
 
     private static final String SECURITY_DETAIL = "ACCOUNT_SECURITY_DETAIL";

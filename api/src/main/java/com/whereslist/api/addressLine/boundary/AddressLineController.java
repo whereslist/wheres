@@ -1,6 +1,5 @@
 package com.whereslist.api.addressLine.boundary;
 
-import com.whereslist.api.addressLine.AddressLineService;
 import com.whereslist.api.addressLine.entity.AddressLine;
 import com.whereslist.api.postalCode.boundary.PostalCodeRequestDTO;
 import org.springframework.http.ResponseEntity;

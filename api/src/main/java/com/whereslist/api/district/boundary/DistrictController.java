@@ -1,7 +1,6 @@
 package com.whereslist.api.district.boundary;
 
 import com.whereslist.api.district.control.DistrictResponseMapper;
-import com.whereslist.api.district.DistrictService;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import org.springframework.lang.NonNull;

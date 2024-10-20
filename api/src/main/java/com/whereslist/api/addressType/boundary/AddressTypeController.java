@@ -1,6 +1,5 @@
 package com.whereslist.api.addressType.boundary;
 
-import com.whereslist.api.addressType.AddressTypeService;
 import com.whereslist.api.addressType.control.AddressTypeResponseMapper;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.web.bind.annotation.*;

@@ -1,7 +1,6 @@
 package com.whereslist.api.nationality.boundary;
 
 import com.whereslist.api.nationality.control.NationalityResponseMapper;
-import com.whereslist.api.nationality.NationalityService;
 import com.whereslist.api.nationality.entity.Nationality;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

@@ -1,7 +1,7 @@
 package com.whereslist.api.postalCode;
 
 import com.whereslist.api.country.entity.Country;
-import com.whereslist.api.country.CountryService;
+import com.whereslist.api.country.boundary.CountryService;
 import com.whereslist.api.postalCode.boundary.PostalCodeRequestDTO;
 import com.whereslist.api.postalCode.control.PostalCodeRepository;
 import com.whereslist.api.postalCode.control.postalCodeRequestMapper;

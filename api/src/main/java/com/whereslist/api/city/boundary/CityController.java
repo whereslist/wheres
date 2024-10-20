@@ -1,7 +1,6 @@
 package com.whereslist.api.city.boundary;
 
 import com.whereslist.api.city.control.CityResponseMapper;
-import com.whereslist.api.city.CityService;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

@@ -1,8 +1,7 @@
-package com.whereslist.api.alias;
+package com.whereslist.api.alias.control;
 
 import com.whereslist.api.alias.boundary.AliasRequestDTO;
-import com.whereslist.api.alias.control.AliasRepository;
-import com.whereslist.api.alias.control.AliasRequestMapper;
+import com.whereslist.api.alias.boundary.AliasService;
 import com.whereslist.api.alias.entity.Alias;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
@@ -12,25 +11,29 @@ import org.springframework.validation.annotation.Validated;
 
 @Service
 @Validated
-public class AliasService {
+public class AliasServiceImpl implements AliasService {
+
     private final AliasRepository aliasRepository;
     private final AliasRequestMapper aliasRequestMapper;
 
-    public AliasService(AliasRepository aliasRepository, AliasRequestMapper aliasRequestMapper) {
+    public AliasServiceImpl(AliasRepository aliasRepository, AliasRequestMapper aliasRequestMapper) {
         this.aliasRepository = aliasRepository;
         this.aliasRequestMapper = aliasRequestMapper;
     }
 
+    @Override
     public boolean isAliasNameExists(String aliasName) {
         return aliasRepository.findByAliasName(aliasName).isPresent();
     }
 
+    @Override
     public String getAliasType(String aliasName) {
         Alias alias = aliasRepository.findByAliasName(aliasName)
                 .orElseThrow(() -> new ElementNotFoundException(aliasName));
         return alias.getAliasType().getValue();
     }
 
+    @Override
     @Transactional
     public Alias create(AliasRequestDTO aliasRequestDTO) {
         if (isAliasNameExists(aliasRequestDTO.aliasName())) {

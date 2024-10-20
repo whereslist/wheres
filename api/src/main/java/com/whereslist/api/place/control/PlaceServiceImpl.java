@@ -7,7 +7,7 @@ import com.whereslist.api.address.boundary.AddressService;
 import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.alias.entity.Alias;
 import com.whereslist.api.alias.boundary.AliasRequestDTO;
-import com.whereslist.api.alias.AliasService;
+import com.whereslist.api.alias.boundary.AliasService;
 import com.whereslist.api.alias.entity.AliasType;
 import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.category.CategoryService;

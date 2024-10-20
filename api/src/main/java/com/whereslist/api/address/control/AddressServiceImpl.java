@@ -4,7 +4,7 @@ import com.whereslist.api.address.boundary.AddressRequestDTO;
 import com.whereslist.api.address.boundary.AddressService;
 import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.addressLine.entity.AddressLine;
-import com.whereslist.api.addressLine.AddressLineService;
+import com.whereslist.api.addressLine.boundary.AddressLineService;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -14,8 +14,8 @@ import org.springframework.validation.annotation.Validated;
 
 import java.util.Optional;
 
-@Validated
 @Service
+@Validated
 public class AddressServiceImpl implements AddressService {
 
     private final AddressRepository addressRepository;

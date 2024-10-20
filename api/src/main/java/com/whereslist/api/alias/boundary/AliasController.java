@@ -1,6 +1,5 @@
 package com.whereslist.api.alias.boundary;
 
-import com.whereslist.api.alias.AliasService;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
