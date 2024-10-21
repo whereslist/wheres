@@ -16,7 +16,7 @@ public class SwaggerConfig {
     @Bean
     public GroupedOpenApi allApi() {
         return GroupedOpenApi.builder()
-                .group("all-apis")
+                .group("all")
                 .displayName("All APIs")
                 .pathsToMatch("/**")
                 .build();
@@ -25,9 +25,27 @@ public class SwaggerConfig {
     @Bean
     public GroupedOpenApi publicApi() {
         return GroupedOpenApi.builder()
-                .group("public-apis")
+                .group("public")
                 .displayName("Public APIs")
                 .pathsToMatch("/api/public/**")
+                .build();
+    }
+
+    @Bean
+    public GroupedOpenApi protectedApi() {
+        return GroupedOpenApi.builder()
+                .group("protected")
+                .displayName("Protected APIs")
+                .pathsToMatch("/api/protected/**")
+                .build();
+    }
+
+    @Bean
+    public GroupedOpenApi privateApi() {
+        return GroupedOpenApi.builder()
+                .group("private")
+                .displayName("Private APIs")
+                .pathsToMatch("/api/private/**")
                 .build();
     }
 

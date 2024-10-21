@@ -6,10 +6,11 @@ import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailRe
 import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailResponseDTO;
 import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailService;
 import com.whereslist.api.accountSecurityDetail.entity.AccountSecurityDetail;
-import com.whereslist.api.nationality.entity.Nationality;
 import com.whereslist.api.nationality.boundary.NationalityService;
+import com.whereslist.api.nationality.entity.Nationality;
 import com.whereslist.api.shared.enumerator.Gender;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
+import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -54,7 +55,7 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
 
     @Override
     @Transactional
-    public void updateCountryIDNumber(String countryIDNumber) {
+    public void updateCountryIDNumber(HttpSession session, String countryIDNumber) {
 
         Account account = getCurrentAccount();
 
@@ -62,11 +63,12 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
         accountSecurityDetail.setCountryIDNumber(countryIDNumber);
 
         accountSecurityDetailRepository.save(accountSecurityDetail);
+        accountService.refreshUserDetail(session, account.getUsername());
     }
 
     @Override
     @Transactional
-    public void updateDateOfBirth(LocalDate dateOfBirth) {
+    public void updateDateOfBirth(HttpSession session, LocalDate dateOfBirth) {
 
         Account account = getCurrentAccount();
 
@@ -74,11 +76,12 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
         accountSecurityDetail.setDateOfBirth(dateOfBirth);
 
         accountSecurityDetailRepository.save(accountSecurityDetail);
+        accountService.refreshUserDetail(session, account.getUsername());
     }
 
     @Override
     @Transactional
-    public void updateGender(String gender) {
+    public void updateGender(HttpSession session, String gender) {
 
         Account account = getCurrentAccount();
 
@@ -86,11 +89,12 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
         accountSecurityDetail.setGender(Gender.convertValue(gender));
 
         accountSecurityDetailRepository.save(accountSecurityDetail);
+        accountService.refreshUserDetail(session, account.getUsername());
     }
 
     @Override
     @Transactional
-    public void updateNationality(Long nationalityId) {
+    public void updateNationality(HttpSession session, Long nationalityId) {
 
         Account account = getCurrentAccount();
 
@@ -100,11 +104,12 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
         accountSecurityDetail.setNationality(nationality);
 
         accountSecurityDetailRepository.save(accountSecurityDetail);
+        accountService.refreshUserDetail(session, account.getUsername());
     }
 
     @Override
     @Transactional
-    public void updatePinCode(String pinCode) {
+    public void updatePinCode(HttpSession session, String pinCode) {
 
         Account account = getCurrentAccount();
 
@@ -112,6 +117,7 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
         accountSecurityDetail.setPinCode(passwordEncoder.encode(pinCode));
 
         accountSecurityDetailRepository.save(accountSecurityDetail);
+        accountService.refreshUserDetail(session, account.getUsername());
     }
 
     private Account getCurrentAccount() {

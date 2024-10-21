@@ -1,19 +1,21 @@
 package com.whereslist.api.accountSecurityDetail.boundary;
 
+import jakarta.servlet.http.HttpSession;
+
 import java.time.LocalDate;
 
 public interface AccountSecurityDetailService {
 
     boolean questionsValidation(AccountSecurityDetailRequestDTO request, AccountSecurityDetailResponseDTO response);
 
-    void updateCountryIDNumber(String countryIDNumber);
+    void updateCountryIDNumber(HttpSession session, String countryIDNumber);
 
-    void updateDateOfBirth(LocalDate dateOfBirth);
+    void updateDateOfBirth(HttpSession session, LocalDate dateOfBirth);
 
-    void updateGender(String gender);
+    void updateGender(HttpSession session, String gender);
 
-    void updateNationality(Long nationalityId);
+    void updateNationality(HttpSession session, Long nationalityId);
 
-    void updatePinCode(String pinCode);
+    void updatePinCode(HttpSession session, String pinCode);
 
 }

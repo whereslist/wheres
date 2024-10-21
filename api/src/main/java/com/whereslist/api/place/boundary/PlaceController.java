@@ -12,6 +12,7 @@ import jakarta.validation.constraints.Positive;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.lang.NonNull;
+import org.springframework.security.access.prepost.PostAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -83,6 +84,7 @@ public class PlaceController {
         return ResponseEntity.ok(category);
     }
 
+    @PostAuthorize("hasRole('PLACE_OWNER') or returnObject.statusCodeValue == 201")
     @PostMapping("/auth/places")
     public ResponseEntity<Void> create(@RequestBody @Valid PlaceCreateRequestDTO placeCreateRequestDTO) {
         placeService.create(placeCreateRequestDTO);

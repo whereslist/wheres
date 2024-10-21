@@ -3,12 +3,11 @@ package com.whereslist.api.address.control;
 import com.whereslist.api.address.boundary.AddressRequestDTO;
 import com.whereslist.api.address.boundary.AddressService;
 import com.whereslist.api.address.entity.Address;
-import com.whereslist.api.addressLine.entity.AddressLine;
 import com.whereslist.api.addressLine.boundary.AddressLineService;
+import com.whereslist.api.addressLine.entity.AddressLine;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
@@ -30,12 +29,12 @@ public class AddressServiceImpl implements AddressService {
     }
 
     @Override
-    public Page<Address> listPageable(@NonNull Pageable pageable) {
+    public Page<Address> listPageable(Pageable pageable) {
         return addressRepository.findAll(pageable);
     }
 
     @Override
-    public Optional<Address> findById(@NonNull Long addressId) {
+    public Optional<Address> findById(Long addressId) {
         return addressRepository.findById(addressId);
     }
 
@@ -61,7 +60,7 @@ public class AddressServiceImpl implements AddressService {
     */
 
     @Override
-    public void delete(@NonNull Long addressId) {
+    public void delete(Long addressId) {
         Address address = addressRepository.findById(addressId)
                 .orElseThrow(() -> new RecordNotFoundException(addressId));
         addressRepository.delete(address);

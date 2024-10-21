@@ -6,8 +6,8 @@ import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.place.control.PlaceRepository;
 import com.whereslist.api.place.entity.Place;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.List;

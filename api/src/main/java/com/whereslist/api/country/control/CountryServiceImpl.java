@@ -4,7 +4,6 @@ import com.whereslist.api.country.boundary.CountryService;
 import com.whereslist.api.country.entity.Country;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
@@ -22,7 +21,7 @@ public class CountryServiceImpl implements CountryService {
     }
 
     @Override
-    public Page<Country> listPageable(@NonNull Pageable pageable) {
+    public Page<Country> listPageable(Pageable pageable) {
         return countryRepository.findAll(pageable);
     }
 
@@ -37,7 +36,7 @@ public class CountryServiceImpl implements CountryService {
     }
 
     @Override
-    public Optional<Country> findById(@NonNull Long id) {
+    public Optional<Country> findById(Long id) {
         return countryRepository.findById(id);
     }
 }

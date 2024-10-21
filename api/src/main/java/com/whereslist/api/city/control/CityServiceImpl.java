@@ -7,7 +7,6 @@ import com.whereslist.api.state.control.StateRepository;
 import com.whereslist.api.state.entity.State;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
@@ -27,7 +26,7 @@ public class CityServiceImpl implements CityService {
     }
 
     @Override
-    public Page<City> listPageable(@NonNull Pageable pageable) {
+    public Page<City> listPageable(Pageable pageable) {
         return cityRepository.findAll(pageable);
     }
 
@@ -42,19 +41,19 @@ public class CityServiceImpl implements CityService {
     }
 
     @Override
-    public List<City> listByState(@NonNull Long stateId) {
+    public List<City> listByState(Long stateId) {
         State state = stateRepository.findById(stateId).orElseThrow(() -> new RecordNotFoundException(stateId));
         return cityRepository.findByState(state);
     }
 
     @Override
-    public List<City> listByStateAndLanguage(@NonNull Long stateId, String languageCode) {
+    public List<City> listByStateAndLanguage(Long stateId, String languageCode) {
         State state = stateRepository.findById(stateId).orElseThrow(() -> new RecordNotFoundException(stateId));
         return cityRepository.findByStateAndTextTranslationsLanguageLanguageCode(state, languageCode);
     }
 
     @Override
-    public Optional<City> findById(@NonNull Long cityId) {
+    public Optional<City> findById(Long cityId) {
         return cityRepository.findById(cityId);
     }
 }

@@ -55,7 +55,7 @@ public class AccountPreference implements Serializable {
      * The language of the account holder.
      */
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "language_id", referencedColumnName = "id", nullable = false)
+    @JoinColumn(name = "language_id", referencedColumnName = "language_id", nullable = false)
     private Language language;
 
 }
