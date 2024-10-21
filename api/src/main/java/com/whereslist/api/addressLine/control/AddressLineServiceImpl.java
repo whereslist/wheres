@@ -5,7 +5,7 @@ import com.whereslist.api.addressLine.boundary.AddressLineService;
 import com.whereslist.api.addressLine.entity.AddressLine;
 import com.whereslist.api.district.control.DistrictRepository;
 import com.whereslist.api.district.entity.District;
-import com.whereslist.api.postalCode.PostalCodeService;
+import com.whereslist.api.postalCode.boundary.PostalCodeService;
 import com.whereslist.api.postalCode.boundary.PostalCodeRequestDTO;
 import com.whereslist.api.postalCode.entity.PostalCode;
 import com.whereslist.api.shared.exception.RecordNotFoundException;

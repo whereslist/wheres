@@ -1,6 +1,5 @@
 package com.whereslist.api.openingHour.boundary;
 
-import com.whereslist.api.openingHour.OpeningHourService;
 import com.whereslist.api.openingHour.entity.OpeningHour;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

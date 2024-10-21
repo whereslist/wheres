@@ -1,6 +1,5 @@
 package com.whereslist.api.placeOwner.boundary;
 
-import com.whereslist.api.placeOwner.PlaceOwnerService;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 

@@ -1,4 +1,4 @@
-package com.whereslist.api.service;
+package com.whereslist.api.service.entity;
 
 import com.whereslist.api.shared.model.Price;
 import jakarta.persistence.*;

@@ -21,7 +21,7 @@ import lombok.ToString;
 import org.hibernate.validator.constraints.Length;
 
 /**
- * A simplified and redundant form of address.
+ * A simplified form of address.
  *
  * @author Pedro Lucas
  * @since 1.0

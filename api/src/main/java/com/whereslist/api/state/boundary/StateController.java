@@ -2,7 +2,6 @@ package com.whereslist.api.state.boundary;
 
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import com.whereslist.api.state.control.StateResponseMapper;
-import com.whereslist.api.state.StateService;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +13,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/public")
 public class StateController {
+
     private final StateService stateService;
     private final StateResponseMapper stateMapper;
 

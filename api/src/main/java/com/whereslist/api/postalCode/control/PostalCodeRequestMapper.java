@@ -6,7 +6,7 @@ import com.whereslist.api.postalCode.entity.PostalCode;
 import org.springframework.stereotype.Component;
 
 @Component
-public class postalCodeRequestMapper {
+public class PostalCodeRequestMapper {
 	
 	public PostalCodeRequestDTO toDTO(PostalCode postalCode) {
 		if (postalCode == null) {

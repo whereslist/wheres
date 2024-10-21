@@ -6,7 +6,7 @@ import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.alias.entity.Alias;
 import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.placeOwner.entity.PlaceOwner;
-import com.whereslist.api.service.Service;
+import com.whereslist.api.service.entity.Service;
 import com.whereslist.api.shared.exception.*;
 import com.whereslist.api.shared.model.Information;
 import com.whereslist.api.shared.model.PhoneNumber;
@@ -77,11 +77,10 @@ public final class Place {
     private String description;
 
     /**
-     * The address of the place.
+     * (Optional) The address of the place.
      */
     @JoinColumn(name = "address_id")
-    @NotNull(message = "The address cannot be null")
-    @OneToOne(cascade = CascadeType.ALL, optional = false, orphanRemoval = true)
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @Valid
     private Address address;
 

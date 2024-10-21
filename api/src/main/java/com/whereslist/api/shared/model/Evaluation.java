@@ -1,7 +1,7 @@
 package com.whereslist.api.shared.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.whereslist.api.review.Review;
+import com.whereslist.api.review.entity.Review;
 import com.whereslist.api.shared.enumerator.PriceRange;
 import com.whereslist.api.shared.exception.ArgumentNullException;
 import com.whereslist.api.shared.exception.CollectionEmptyException;

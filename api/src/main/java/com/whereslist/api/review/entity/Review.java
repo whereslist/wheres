@@ -1,4 +1,4 @@
-package com.whereslist.api.review;
+package com.whereslist.api.review.entity;
 
 import com.whereslist.api.shared.enumerator.PriceRange;
 import jakarta.persistence.*;

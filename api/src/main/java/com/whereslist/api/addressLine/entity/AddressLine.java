@@ -51,7 +51,7 @@ public class AddressLine {
     /**
      * (Optional) The postal code.
      */
-    @OneToOne(optional = true)
+    @OneToOne
     @Valid
     private PostalCode postalCode;
 

@@ -13,6 +13,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/public/nationalities")
 public class NationalityController {
+
 	private final NationalityService nationalityService;
 	private final NationalityResponseMapper nationalityResponseMapper;
 

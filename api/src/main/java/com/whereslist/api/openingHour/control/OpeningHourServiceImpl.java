@@ -1,13 +1,11 @@
-package com.whereslist.api.openingHour;
+package com.whereslist.api.openingHour.control;
 
 import com.whereslist.api.openingHour.boundary.OpeningHourRequestDTO;
-import com.whereslist.api.openingHour.control.OpeningHourRepository;
-import com.whereslist.api.openingHour.control.OpeningHourRequestMapper;
+import com.whereslist.api.openingHour.boundary.OpeningHourService;
 import com.whereslist.api.openingHour.entity.OpeningHour;
-import com.whereslist.api.place.entity.Place;
 import com.whereslist.api.place.control.PlaceRepository;
+import com.whereslist.api.place.entity.Place;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -17,28 +15,33 @@ import java.util.Optional;
 
 @Validated
 @Service
-public class OpeningHourService {
+public class OpeningHourServiceImpl implements OpeningHourService {
+
     private final OpeningHourRepository openingHourRepository;
     private final OpeningHourRequestMapper openingHourRequestMapper;
     private final PlaceRepository placeRepository;
 
-    public OpeningHourService(OpeningHourRepository openingHourRepository,
-                              OpeningHourRequestMapper openingHourRequestMapper, PlaceRepository placeRepository) {
+    public OpeningHourServiceImpl(OpeningHourRepository openingHourRepository,
+                                  OpeningHourRequestMapper openingHourRequestMapper,
+                                  PlaceRepository placeRepository) {
         this.openingHourRepository = openingHourRepository;
         this.openingHourRequestMapper = openingHourRequestMapper;
         this.placeRepository = placeRepository;
     }
 
-    public List<OpeningHour> listForPlace(@NonNull Long placeId) {
+    @Override
+    public List<OpeningHour> listForPlace(Long placeId) {
         Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
 
         return place.getInformation().getWeeklyOpeningHours().getOpeningHours();
     }
 
-    public Optional<OpeningHour> findById(@NonNull Long id) {
+    @Override
+    public Optional<OpeningHour> findById(Long id) {
         return openingHourRepository.findById(id);
     }
 
+    @Override
     @Transactional
     public OpeningHour create(OpeningHourRequestDTO openingHourRequestDTO) {
         OpeningHour openingHour = openingHourRequestMapper.toOpeningHour(openingHourRequestDTO);
@@ -46,8 +49,9 @@ public class OpeningHourService {
         return openingHourRepository.save(openingHour);
     }
 
+    @Override
     @Transactional
-    public OpeningHour createForPlace(@NonNull Long placeId, OpeningHour openingHour) {
+    public OpeningHour createForPlace(Long placeId, OpeningHour openingHour) {
 
         Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
 
@@ -56,7 +60,9 @@ public class OpeningHourService {
         return openingHourRepository.save(openingHour);
     }
 
-    public OpeningHour update(@NonNull Long openingHourId, OpeningHour updatedOpeningHour) {
+    @Override
+    @Transactional
+    public OpeningHour update(Long openingHourId, OpeningHour updatedOpeningHour) {
 
         OpeningHour openingHour = openingHourRepository.findById(openingHourId)
                 .orElseThrow(() -> new RecordNotFoundException(openingHourId));
@@ -68,7 +74,9 @@ public class OpeningHourService {
         return openingHourRepository.save(openingHour);
     }
 
-    public void deleteForPlace(@NonNull Long openingHourId, @NonNull Long placeId) {
+    @Override
+    @Transactional
+    public void deleteForPlace(Long openingHourId, Long placeId) {
 
         Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
 
@@ -79,4 +87,5 @@ public class OpeningHourService {
 
         openingHourRepository.delete(openingHour);
     }
+
 }

@@ -1,15 +1,11 @@
 package com.whereslist.api.accountSecurityDetail.entity;
 
-import java.io.Serial;
-import java.io.Serializable;
-import java.time.LocalDate;
-
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.entity.Account;
+import com.whereslist.api.country.entity.Country;
 import com.whereslist.api.nationality.entity.Nationality;
 import com.whereslist.api.shared.enumerator.Gender;
-
 import com.whereslist.api.shared.validation.annotation.ValidDateOfBirth;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -26,7 +22,16 @@ import jakarta.persistence.Table;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+
+import java.io.Serial;
+import java.io.Serializable;
+import java.time.LocalDate;
 
 /**
  * @author Pedro Lucas
@@ -65,10 +70,10 @@ public final class AccountSecurityDetail implements Serializable {
 
     /**
      * The country of residence of the account holder.
-     @ManyToOne(fetch = FetchType.LAZY)
-     @JoinColumn(name="country_of_residence_id", nullable = false)
-     private Country countryOfResidence;
      */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "country_of_residence_id")
+    private Country countryOfResidence;
 
     /**
      * The ID number in the country of residence of the account holder.

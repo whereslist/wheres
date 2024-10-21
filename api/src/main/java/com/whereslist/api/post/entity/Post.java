@@ -1,4 +1,4 @@
-package com.whereslist.api.post;
+package com.whereslist.api.post.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
