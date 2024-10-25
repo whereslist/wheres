@@ -10,9 +10,9 @@ public interface NationalityService {
 
     Page<Nationality> listPageable(Pageable pageable);
 
-    List<Nationality> list();
+    List<NationalityResponseDTO> list();
 
-    List<Nationality> listByLanguage(String languageCode);
+    List<NationalityResponseDTO> listByLanguage();
 
     Nationality findById(Long id);
 

@@ -14,9 +14,9 @@ import java.util.Optional;
 
 /**
  * Represents the text to be translated.
- * 
- * @since 1.0
+ *
  * @author Pedro Lucas
+ * @since 1.0
  */
 @Entity
 @Table(name = "texts")
@@ -28,37 +28,43 @@ import java.util.Optional;
 @ToString(of = "id")
 public final class Text implements Serializable {
 
-	@Serial
-	private static final long serialVersionUID = 701250980332247154L;
+    @Serial
+    private static final long serialVersionUID = 701250980332247154L;
 
-	/** The unique identifier of the text. */
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    /**
+     * The unique identifier of the text.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	/** The translations of the text. */
-	@JsonIgnore
-	@OneToMany(cascade = CascadeType.ALL, mappedBy = "text", fetch = FetchType.LAZY, orphanRemoval = true)
-	private List<Translation> translations = new ArrayList<>();
+    /**
+     * The translations of the text.
+     */
+    @JsonIgnore
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "text", fetch = FetchType.LAZY, orphanRemoval = true)
+    private List<Translation> translations = new ArrayList<>();
 
-	public String getTextTranslated(String name) {
-		return Optional.ofNullable(getTranslation()).orElse(name);
-	}
+    public String getTextTranslated(String name) {
+        return Optional.ofNullable(getTranslation()).orElse(name);
+    }
 
-	public String getTranslation() {
+    private String getTranslation() {
 
-		String lang = LocaleContextHolder.getLocale().getLanguage();
+        String lang = LocaleContextHolder.getLocale().getLanguage();
+        String country = LocaleContextHolder.getLocale().getCountry();
+        String localeFull = lang + "-" + country;
 
-		if (lang.equals("en")) {
-			return null;
-		}
+        if (localeFull.equals("en-US")) {
+            return null;
+        }
 
-		for (Translation translation : this.translations) {
-			if (translation.getLanguage().getLanguageCode().equals(lang)) {
-				return translation.getName();
-			}
-		}
-		return null;
-	}
+        for (Translation translation : this.translations) {
+            if (translation.getLanguage().getLanguageCode().equals(localeFull)) {
+                return translation.getName();
+            }
+        }
+        return null;
+    }
 
 }

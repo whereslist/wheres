@@ -20,6 +20,9 @@ import lombok.Setter;
 import lombok.ToString;
 import org.hibernate.validator.constraints.Length;
 
+import java.io.Serial;
+import java.io.Serializable;
+
 /**
  * The country where a resource is located.
  *
@@ -34,7 +37,10 @@ import org.hibernate.validator.constraints.Length;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public final class Country {
+public final class Country implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 7301874205880331744L;
 
     /**
      * The unique identifier of the country.

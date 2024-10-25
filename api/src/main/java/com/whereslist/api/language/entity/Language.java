@@ -5,7 +5,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotEmpty;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 import org.hibernate.validator.constraints.Length;
 
 /**
@@ -26,12 +31,11 @@ import org.hibernate.validator.constraints.Length;
 public final class Language {
 
     /**
-     * The language code in accordance with ISO 639-1, e.g. "en" is English.
+     * The language code in accordance with BCP 47 (Best Current Practice), that use ISO 639-1 with ISO 3166-1 Alpha-2,
+     * e.g. "en-US" is American English.
      */
-    @Column(length = 2, name = "language_id", nullable = false)
+    @Column(length = 5, name = "language_id", nullable = false)
     @Id
-    @Length(min = 2, max = 2)
-    @NotEmpty(message = "The language code cannot be empty")
     private String languageCode;
 
     /**

@@ -1,12 +1,15 @@
 package com.whereslist.api.nationality.boundary;
 
-import com.whereslist.api.nationality.control.NationalityResponseMapper;
 import com.whereslist.api.nationality.entity.Nationality;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import org.springframework.http.ResponseEntity;
 import org.springframework.lang.NonNull;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
@@ -15,31 +18,19 @@ import java.util.List;
 public class NationalityController {
 
 	private final NationalityService nationalityService;
-	private final NationalityResponseMapper nationalityResponseMapper;
 
-	public NationalityController(NationalityService nationalityService,
-			NationalityResponseMapper nationalityResponseMapper) {
+	public NationalityController(NationalityService nationalityService) {
 		this.nationalityService = nationalityService;
-		this.nationalityResponseMapper = nationalityResponseMapper;
 	}
 
 	@GetMapping
-	public @ResponseBody List<NationalityResponseDTO> list() {
-		return nationalityService.list().stream().map(nationalityResponseMapper::toDTO).toList();
+	public @ResponseBody List<NationalityResponseDTO> listByLanguage() {
+		return nationalityService.listByLanguage();
 	}
 
 	@GetMapping("/{nationalityId}")
 	public ResponseEntity<Nationality> findById(@PathVariable @NotNull @Positive @NonNull Long nationalityId) {
 		Nationality nationality = nationalityService.findById(nationalityId);
 		return ResponseEntity.ok(nationality);
-	}
-
-	@GetMapping("/lang/{languageCode}")
-	public @ResponseBody List<NationalityResponseDTO> listByLanguage(@PathVariable @NotNull String languageCode,
-			@RequestParam(value = "lang", required = false) String langParam) {
-		if (langParam != null) {
-			throw new IllegalArgumentException("Request was not well informed.");
-		}
-		return nationalityService.listByLanguage(languageCode).stream().map(nationalityResponseMapper::toDTO).toList();
 	}
 }
