@@ -7,6 +7,7 @@ import {filter} from 'rxjs/operators';
   providedIn: 'root'
 })
 export class NavigationService {
+
   private previousUrl: string = '';
   private router = inject(Router);
   private location = inject(Location);

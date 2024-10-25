@@ -1,5 +1,5 @@
 import {Component, OnInit, inject} from '@angular/core';
-import {FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import {FormControl, FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
 import {MatCheckboxModule} from '@angular/material/checkbox';
@@ -58,6 +58,7 @@ export class NewPlaceComponent implements OnInit {
   openingHours: OpeningHourRequest[] = [];
   closedDays: ClosedDayRequest[] = [];
   categoryId!: number;
+  noPhoneControl: FormControl = new FormControl(false);
   newPlaceForm!: FormGroup;
   private placeService = inject(PlaceService);
   private navigationService = inject(NavigationService);
@@ -111,6 +112,12 @@ export class NewPlaceComponent implements OnInit {
     this.newPlaceForm.patchValue({
       closedDays: closedDays
     });
+  }
+
+  onNoPhoneCheckChange() {
+    if (this.noPhoneControl.value) {
+      this.newPlaceForm.get('phoneNumber')?.reset();
+    }
   }
 
   onSubmit(): void {

@@ -22,11 +22,14 @@ import { DistrictService } from '../../data-access/district.service';
   styleUrl: './district-form.component.css'
 })
 export class DistrictFormComponent implements OnInit, OnChanges {
+
   @Output() districtIdSubmit = new EventEmitter<number>();
   @Input() cityId!: number;
+
   districtForm!: FormGroup;
   filteredDistricts: Observable<DistrictResponse[]> = new Observable<DistrictResponse[]>();
   districts: DistrictResponse[] = [];
+
   private districtService = inject(DistrictService);
 
   constructor(private formBuilder: NonNullableFormBuilder) {

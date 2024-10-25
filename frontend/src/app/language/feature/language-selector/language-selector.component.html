@@ -1,0 +1,7 @@
+<select (change)="changeLanguage($event)" class="language-select">
+  @for (language of languages; track language) {
+    <option [value]="language.languageCode">
+      {{ language.languageName }}
+    </option>
+  }
+</select>

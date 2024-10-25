@@ -1,13 +1,13 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIcon } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { CityFormComponent } from 'src/app/cities/feature/city-form/city-form.component';
-import { CountryFormComponent } from 'src/app/countries/feature/country-form/country-form.component';
-import { DistrictFormComponent } from 'src/app/districts/feature/district-form/district-form.component';
-import { StateFormComponent } from 'src/app/states/feature/state-form/state-form.component';
-import { AddressRequest } from '../../data-access/model/address-request';
+import {Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatInputModule} from '@angular/material/input';
+import {CityFormComponent} from 'src/app/cities/feature/city-form/city-form.component';
+import {CountryFormComponent} from 'src/app/countries/feature/country-form/country-form.component';
+import {DistrictFormComponent} from 'src/app/districts/feature/district-form/district-form.component';
+import {StateFormComponent} from 'src/app/states/feature/state-form/state-form.component';
+import {AddressRequest} from '../../data-access/model/address-request';
+import {MatIconModule} from "@angular/material/icon";
 
 @Component({
   selector: 'address-form',
@@ -20,7 +20,7 @@ import { AddressRequest } from '../../data-access/model/address-request';
     StateFormComponent,
     CityFormComponent,
     DistrictFormComponent,
-    MatIcon
+    MatIconModule
   ],
   templateUrl: './address-form.component.html',
   styleUrl: './address-form.component.css'
@@ -28,6 +28,7 @@ import { AddressRequest } from '../../data-access/model/address-request';
 export class AddressFormComponent implements OnInit {
 
   @Output() addressSubmit = new EventEmitter<AddressRequest>();
+
   address!: AddressRequest;
   cityId!: number;
   stateId!: number;
@@ -35,7 +36,8 @@ export class AddressFormComponent implements OnInit {
 
   addressForm!: FormGroup;
 
-  constructor(private formBuilder: FormBuilder) { }
+  constructor(private formBuilder: FormBuilder) {
+  }
 
   ngOnInit(): void {
     this.addressForm = this.formBuilder.group({
@@ -56,6 +58,7 @@ export class AddressFormComponent implements OnInit {
     });
 
     this.addressForm.get('addressLineRequestDTO.postalCodeRequestDTO.countryId')?.valueChanges.subscribe(value => {
+      this.countryId = value;
       console.log('Country ID changed:', value);
     });
 

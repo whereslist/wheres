@@ -70,28 +70,33 @@
             <td>
               <mat-label>
                 <h4>Telefone (opcional)</h4>
+                <div class="hint">
+                  Insira um telefone para as pessoas poderem entrar em contato com o seu lugar (opcional).
+                </div>
               </mat-label>
-              <div class="hint">
-                Insira um telefone para as pessoas poderem entrar em contato com o seu lugar (opcional).
-              </div>
             </td>
           </tr>
+          @if(!noPhoneControl.value){
+            <tr>
+              <td>
+                <div class="phone-inputs">
+                  <mat-form-field appearance="outline" class="phone-code">
+                    <mat-label>Código do País</mat-label>
+                    <span matTextPrefix>+</span>
+                    <input matInput minlength="1" maxlength="4" formControlName="countryCode">
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="phone-number">
+                    <mat-label>Telefone</mat-label>
+                    <input type="tel" matInput minlength="1" maxlength="15"
+                           placeholder="Exemplo: 555-555-5555" formControlName="phoneNumber">
+                    <mat-icon matIconSuffix>phone</mat-icon>
+                  </mat-form-field>
+                </div>
+              </td>
+            </tr>
+          }
           <tr>
-            <td>
-              <div class="phone-inputs">
-                <mat-form-field appearance="outline" class="phone-code">
-                  <mat-label>Código do País</mat-label>
-                  <span matTextPrefix>+</span>
-                  <input matInput minlength="1" maxlength="4" formControlName="countryCode">
-                </mat-form-field>
-                <mat-form-field appearance="outline" class="phone-number">
-                  <mat-label>Telefone</mat-label>
-                  <input type="tel" matInput minlength="1" maxlength="15"
-                         placeholder="Exemplo: 555-555-5555" formControlName="phoneNumber">
-                  <mat-icon matIconSuffix>phone</mat-icon>
-                </mat-form-field>
-              </div>
-            </td>
+            <mat-checkbox [formControl]="noPhoneControl" (change)="onNoPhoneCheckChange()">O lugar não tem telefone</mat-checkbox>
           </tr>
           <!--Place types-->
           <tr>

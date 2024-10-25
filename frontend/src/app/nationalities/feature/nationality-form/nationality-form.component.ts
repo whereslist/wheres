@@ -1,11 +1,10 @@
-import { Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
-import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { NationalityResponse } from '../../../core/data-access/model/nationality-response';
-import { NationalityService } from '../../data-access/nationality.service';
-import { AccountService } from 'src/app/accounts/data-access/account.service';
-import { AccountSecurityDetailService } from 'src/app/accounts/data-access/account-secury-detail.service';
-import { MatFormFieldAppearance, MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
+import {Component, EventEmitter, inject, Input, OnInit, Output} from '@angular/core';
+import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import {NationalityResponse} from '../../../core/data-access/model/nationality-response';
+import {NationalityService} from '../../data-access/nationality.service';
+import {MatFormFieldAppearance, MatFormFieldModule} from '@angular/material/form-field';
+import {MatInputModule} from '@angular/material/input';
+import {SharedLanguageService} from "../../../shared/data-access/shared-language.service";
 
 @Component({
   selector: 'nationality-form',
@@ -20,13 +19,17 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './nationality-form.component.css'
 })
 export class NationalityFormComponent implements OnInit {
+
   @Input() appearance: MatFormFieldAppearance = 'outline';
   @Output() nationalityIdSubmit = new EventEmitter<number>();
+
   nationalities: NationalityResponse[] = [];
   form!: FormGroup;
-  private nationalityService = inject(NationalityService);
 
-  constructor(private formBuilder: NonNullableFormBuilder, private accountService: AccountService, private accountSecurityDetailService: AccountSecurityDetailService) {
+  private nationalityService = inject(NationalityService);
+  private sharedLanguageService = inject(SharedLanguageService);
+
+  constructor(private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
       nationalityId: ['', Validators.required]
     });
@@ -37,9 +40,17 @@ export class NationalityFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
+    this.loadNationalities();
+
+    this.sharedLanguageService.getLanguageChange().subscribe(() => {
+      this.loadNationalities();
+    });
+  }
+
+  private loadNationalities() {
     this.nationalityService.list().subscribe(data => {
       this.nationalities = data;
     });
   }
-
 }
