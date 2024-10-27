@@ -4,6 +4,7 @@
   align-items: center;
   width: 100%;
   height: 7%;
+  margin-bottom: 0.5%;
 }
 
 .left-container,
@@ -20,6 +21,10 @@
   display: flex;
   justify-content: right;
   align-items: center;
+}
+
+.footer-link {
+  margin-right: 10%;
 }
 
 language-selector {

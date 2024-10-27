@@ -5,6 +5,7 @@ import {NationalityService} from '../../data-access/nationality.service';
 import {MatFormFieldAppearance, MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {SharedLanguageService} from "../../../shared/data-access/shared-language.service";
+import {debounceTime, distinctUntilChanged} from "rxjs";
 
 @Component({
   selector: 'nationality-form',
@@ -43,9 +44,13 @@ export class NationalityFormComponent implements OnInit {
 
     this.loadNationalities();
 
-    this.sharedLanguageService.getLanguageChange().subscribe(() => {
+    this.sharedLanguageService.getLanguageChange().pipe(
+      debounceTime(300),
+      distinctUntilChanged()
+    ).subscribe(() => {
       this.loadNationalities();
     });
+
   }
 
   private loadNationalities() {
