@@ -1,6 +1,7 @@
 package com.whereslist.api.text.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.whereslist.api.shared.util.LocaleUtil;
 import com.whereslist.api.translation.entity.Translation;
 import jakarta.persistence.*;
 import lombok.*;
@@ -42,7 +43,7 @@ public final class Text implements Serializable {
      * The translations of the text.
      */
     @JsonIgnore
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "text", fetch = FetchType.LAZY, orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "text", fetch = FetchType.EAGER, orphanRemoval = true)
     private List<Translation> translations = new ArrayList<>();
 
     public String getTextTranslated(String name) {
@@ -51,11 +52,10 @@ public final class Text implements Serializable {
 
     private String getTranslation() {
 
-        String lang = LocaleContextHolder.getLocale().getLanguage();
-        String country = LocaleContextHolder.getLocale().getCountry();
-        String localeFull = lang + "-" + country;
+        String localeFull = LocaleUtil.getLocaleFull();
+        String defaultLocale = LocaleUtil.DEFAULT_LOCALE;
 
-        if (localeFull.equals("en-US")) {
+        if (localeFull.equals(defaultLocale)) {
             return null;
         }
 

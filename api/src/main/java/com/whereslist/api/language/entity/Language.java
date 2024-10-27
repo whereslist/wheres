@@ -13,6 +13,9 @@ import lombok.Setter;
 import lombok.ToString;
 import org.hibernate.validator.constraints.Length;
 
+import java.io.Serial;
+import java.io.Serializable;
+
 /**
  * Represents all languages supported by the application. Each language is
  * assigned a two-letter abbreviation (ISO 639-1).
@@ -28,11 +31,13 @@ import org.hibernate.validator.constraints.Length;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "languageCode")
 @ToString(of = {"languageCode", "languageName"})
-public final class Language {
+public final class Language implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 4085002787332550456L;
 
     /**
-     * The language code in accordance with BCP 47 (Best Current Practice), that use ISO 639-1 with ISO 3166-1 Alpha-2,
-     * e.g. "en-US" is American English.
+     * The language code in accordance with BCP 47 (Best Current Practice), e.g. "en-US" is American English.
      */
     @Column(length = 5, name = "language_id", nullable = false)
     @Id

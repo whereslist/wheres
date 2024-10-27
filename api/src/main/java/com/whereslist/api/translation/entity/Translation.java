@@ -18,6 +18,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.io.Serial;
+import java.io.Serializable;
+
 /**
  * Represents a translation of a text.
  *
@@ -32,7 +35,10 @@ import lombok.ToString;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public final class Translation {
+public final class Translation implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = -7104782830191603009L;
 
     /**
      * The unique identifier of the translation.
