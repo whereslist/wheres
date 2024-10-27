@@ -179,6 +179,11 @@ public class AccountServiceImpl implements AccountService {
         this.accountAuthService.refreshUserDetail(session, username);
     }
 
+    @Override
+    public void refreshAuthority(Account account){
+        this.accountAuthService.refreshAuthority(account);
+    }
+
     private Account getCurrentAccount() {
         return this.getAccount().orElseThrow(AccountNotFoundException::new);
     }

@@ -5,26 +5,27 @@ import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.account.entity.Role;
 import com.whereslist.api.address.boundary.AddressService;
 import com.whereslist.api.address.entity.Address;
-import com.whereslist.api.alias.entity.Alias;
 import com.whereslist.api.alias.boundary.AliasRequestDTO;
 import com.whereslist.api.alias.boundary.AliasService;
+import com.whereslist.api.alias.entity.Alias;
 import com.whereslist.api.alias.entity.AliasType;
-import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.category.CategoryService;
+import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.city.entity.City;
-import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.closedDays.control.ClosedDayRequestMapper;
+import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.elasticsearch.place.PlaceElasticsearchRepository;
-import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.openingHour.boundary.OpeningHourService;
+import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.place.boundary.PlaceCreateRequestDTO;
 import com.whereslist.api.place.boundary.PlaceResponseDTO;
 import com.whereslist.api.place.boundary.PlaceService;
 import com.whereslist.api.place.entity.Place;
-import com.whereslist.api.placeOwner.entity.PlaceOwner;
 import com.whereslist.api.placeOwner.boundary.PlaceOwnerService;
+import com.whereslist.api.placeOwner.entity.PlaceOwner;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
+import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -121,7 +122,10 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public List<Place> getPlacesOfPlaceOwner() {
         Account account = getCurrentAccount();
-        return placeRepository.findAllByPlaceOwner_Account_Id(account.getId());
+        System.out.println(account.getRoles());
+        List<Place> places = placeRepository.findAllByPlaceOwner_Account_Id(account.getId());
+        System.out.println(places);
+        return places;
     }
 
     @Override
@@ -182,8 +186,8 @@ public class PlaceServiceImpl implements PlaceService {
             account.getRoles().add(Role.ROLE_PLACE_OWNER);
             PlaceOwner newPlaceOwner = new PlaceOwner();
             accountService.save(account);
+            accountService.refreshAuthority(account);
             newPlaceOwner.setAccount(account);
-
             place.setPlaceOwner(newPlaceOwner);
         }
 

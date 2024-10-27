@@ -37,11 +37,11 @@ import java.util.List;
 @EnableRedisIndexedHttpSession
 public class SecurityConfig<S extends Session> {
 
-    private final FindByIndexNameSessionRepository<S> sessionRepository;
-    private final CustomUserDetailsService customUserDetailsService;
-
     private static final String[] SWAGGER_WHITELIST = {"/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/swagger-resources"};
     private static final String[] WHITELIST = {"/h2-console/**"};
+
+    private final FindByIndexNameSessionRepository<S> sessionRepository;
+    private final CustomUserDetailsService customUserDetailsService;
 
     public SecurityConfig(FindByIndexNameSessionRepository<S> sessionRepository,
                           CustomUserDetailsService customUserDetailsService) {

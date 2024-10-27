@@ -1,6 +1,7 @@
 package com.whereslist.api.accountAuth.boundary;
 
 import com.whereslist.api.account.boundary.LoginRequestDTO;
+import com.whereslist.api.account.entity.Account;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -26,5 +27,7 @@ public interface AccountAuthService {
     void logoutAllSessions(HttpServletRequest request, HttpServletResponse response, Authentication authentication);
 
     void refreshUserDetail(HttpSession session, String username);
+
+    void refreshAuthority(Account account);
 
 }

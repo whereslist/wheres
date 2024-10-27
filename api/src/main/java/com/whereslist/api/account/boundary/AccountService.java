@@ -33,4 +33,6 @@ public interface AccountService {
     void delete(HttpServletRequest request, HttpServletResponse response, Authentication authentication);
 
     void refreshUserDetail(HttpSession session, String username);
+
+    void refreshAuthority(Account account);
 }

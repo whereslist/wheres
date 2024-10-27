@@ -2,6 +2,9 @@ package com.whereslist.api.accountAuth.control;
 
 import com.whereslist.api.account.boundary.CustomUserDetailsService;
 import com.whereslist.api.account.boundary.LoginRequestDTO;
+import com.whereslist.api.account.boundary.UserDetail;
+import com.whereslist.api.account.entity.Account;
+import com.whereslist.api.account.entity.Role;
 import com.whereslist.api.accountAuth.boundary.AccountAuthService;
 import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailResponseDTO;
 import jakarta.servlet.http.HttpServletRequest;
@@ -10,17 +13,23 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
-import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.session.FindByIndexNameSessionRepository;
 import org.springframework.session.Session;
 import org.springframework.session.data.redis.RedisIndexedSessionRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.Collection;
+import java.util.HashSet;
+import java.util.Map;
+
+import static org.springframework.security.web.context.HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY;
 
 @Service
 @Validated
@@ -31,13 +40,16 @@ public class AccountAuthServiceImpl implements AccountAuthService {
     private final CustomUserDetailsService customUserDetailsService;
     private final AuthenticationManager authenticationManager;
     private final RedisIndexedSessionRepository redisIndexedSessionRepository;
+    public final FindByIndexNameSessionRepository sessionRepository;
 
     public AccountAuthServiceImpl(CustomUserDetailsService customUserDetailsService,
                                   AuthenticationManager authenticationManager,
-                                  RedisIndexedSessionRepository redisIndexedSessionRepository) {
+                                  RedisIndexedSessionRepository redisIndexedSessionRepository,
+                                  FindByIndexNameSessionRepository sessionRepository) {
         this.customUserDetailsService = customUserDetailsService;
         this.authenticationManager = authenticationManager;
         this.redisIndexedSessionRepository = redisIndexedSessionRepository;
+        this.sessionRepository = sessionRepository;
     }
 
     @Override
@@ -108,7 +120,7 @@ public class AccountAuthServiceImpl implements AccountAuthService {
         securityContext.setAuthentication(authentication);
 
         HttpSession session = request.getSession(true);
-        session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, securityContext);
+        session.setAttribute(SPRING_SECURITY_CONTEXT_KEY, securityContext);
     }
 
     @Override
@@ -137,7 +149,34 @@ public class AccountAuthServiceImpl implements AccountAuthService {
         SecurityContext securityContext = SecurityContextHolder.getContext();
         securityContext.setAuthentication(authentication);
 
-        session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, securityContext);
+        session.setAttribute(SPRING_SECURITY_CONTEXT_KEY, securityContext);
+    }
+
+    @Override
+    public void refreshAuthority(Account account) {
+        Map<String, Session> map =
+                ((FindByIndexNameSessionRepository<Session>) sessionRepository)
+                        .findByPrincipalName(account.getUsername());
+        for (Session session : map.values()) {
+            if (!session.isExpired()) {
+                SecurityContext securityContext = session.getAttribute(SPRING_SECURITY_CONTEXT_KEY);
+                Authentication authentication = securityContext.getAuthentication();
+                if (authentication instanceof UsernamePasswordAuthenticationToken) {
+                    Collection<GrantedAuthority> authorities = new HashSet<>(authentication.getAuthorities());
+                    for (Role role : account.getRoles()) {
+                        authorities.add(new SimpleGrantedAuthority(role.name()));
+                    }
+                    UserDetails updatedUserDetails = customUserDetailsService.loadUserByUsername(account.getUsername());
+                    if (updatedUserDetails instanceof UserDetail) {
+                        securityContext
+                                .setAuthentication(new UsernamePasswordAuthenticationToken(updatedUserDetails, authentication
+                                        .getCredentials(), authorities));
+                        session.setAttribute(SPRING_SECURITY_CONTEXT_KEY, securityContext);
+                        sessionRepository.save(session);
+                    }
+                }
+            }
+        }
     }
 
     private void logout(HttpServletRequest request, HttpServletResponse response, Authentication authentication) {

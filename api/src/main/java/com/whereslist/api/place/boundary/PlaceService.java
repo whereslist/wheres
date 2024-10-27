@@ -6,6 +6,7 @@ import com.whereslist.api.city.entity.City;
 import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.place.entity.Place;
+import jakarta.servlet.http.HttpSession;
 
 import java.util.List;
 import java.util.Optional;
