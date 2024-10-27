@@ -63,7 +63,7 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
         accountSecurityDetail.setCountryIDNumber(countryIDNumber);
 
         accountSecurityDetailRepository.save(accountSecurityDetail);
-        accountService.refreshUserDetail(session, account.getUsername());
+        accountService.refreshUserDetail(account.getUsername());
     }
 
     @Override
@@ -76,7 +76,7 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
         accountSecurityDetail.setDateOfBirth(dateOfBirth);
 
         accountSecurityDetailRepository.save(accountSecurityDetail);
-        accountService.refreshUserDetail(session, account.getUsername());
+        accountService.refreshUserDetail(account.getUsername());
     }
 
     @Override
@@ -89,7 +89,7 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
         accountSecurityDetail.setGender(Gender.convertValue(gender));
 
         accountSecurityDetailRepository.save(accountSecurityDetail);
-        accountService.refreshUserDetail(session, account.getUsername());
+        accountService.refreshUserDetail(account.getUsername());
     }
 
     @Override
@@ -104,7 +104,7 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
         accountSecurityDetail.setNationality(nationality);
 
         accountSecurityDetailRepository.save(accountSecurityDetail);
-        accountService.refreshUserDetail(session, account.getUsername());
+        accountService.refreshUserDetail(account.getUsername());
     }
 
     @Override
@@ -117,7 +117,7 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
         accountSecurityDetail.setPinCode(passwordEncoder.encode(pinCode));
 
         accountSecurityDetailRepository.save(accountSecurityDetail);
-        accountService.refreshUserDetail(session, account.getUsername());
+        accountService.refreshUserDetail(account.getUsername());
     }
 
     private Account getCurrentAccount() {

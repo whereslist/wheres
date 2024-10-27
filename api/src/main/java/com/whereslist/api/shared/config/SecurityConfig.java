@@ -75,8 +75,9 @@ public class SecurityConfig<S extends Session> {
                 .sessionManagement(session -> session
                         .sessionFixation().migrateSession()
                         .invalidSessionUrl("/api/public/authentication/login?invalid")
-                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED).maximumSessions(2)
-                        .maxSessionsPreventsLogin(false).expiredUrl("/api/public/authentication/login?expired")
+                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED).maximumSessions(5)
+                        .maxSessionsPreventsLogin(true)
+                        .expiredUrl("/api/public/authentication/login?expired")
                         .sessionRegistry(sessionRegistry()))
                 .securityContext((securityContext) -> securityContext
                         .requireExplicitSave(false))

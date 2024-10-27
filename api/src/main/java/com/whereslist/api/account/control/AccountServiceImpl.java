@@ -6,14 +6,15 @@ import com.whereslist.api.account.boundary.PasswordRequestDTO;
 import com.whereslist.api.account.boundary.UserDetail;
 import com.whereslist.api.account.boundary.UsernameRequestDTO;
 import com.whereslist.api.account.entity.Account;
+import com.whereslist.api.account.entity.Role;
 import com.whereslist.api.accountAuth.boundary.AccountAuthService;
-import com.whereslist.api.alias.entity.Alias;
 import com.whereslist.api.alias.boundary.AliasRequestDTO;
 import com.whereslist.api.alias.boundary.AliasService;
+import com.whereslist.api.alias.entity.Alias;
 import com.whereslist.api.alias.entity.AliasType;
 import com.whereslist.api.elasticsearch.person.PersonElasticsearchRepository;
-import com.whereslist.api.nationality.entity.Nationality;
 import com.whereslist.api.nationality.boundary.NationalityService;
+import com.whereslist.api.nationality.entity.Nationality;
 import com.whereslist.api.person.control.PersonRequestMapper;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
@@ -101,12 +102,6 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     @Transactional
-    public void save(Account account) {
-        accountRepository.save(account);
-    }
-
-    @Override
-    @Transactional
     public void updateUsername(HttpSession session,
                                UsernameRequestDTO usernameRequestDTO) {
 
@@ -119,7 +114,7 @@ public class AccountServiceImpl implements AccountService {
         account.setUsername(usernameRequestDTO.username());
 
         accountRepository.save(account);
-        accountAuthService.refreshUserDetail(session, account.getUsername());
+        accountAuthService.refreshUserDetail(account.getUsername());
     }
 
     @Override
@@ -138,7 +133,16 @@ public class AccountServiceImpl implements AccountService {
 
         account.setPassword(passwordEncoder.encode(passwordRequestDTO.password()));
         accountRepository.save(account);
-        accountAuthService.refreshUserDetail(session, account.getUsername());
+        accountAuthService.refreshUserDetail(account.getUsername());
+    }
+
+    @Override
+    @Transactional
+    public void updateRole(Account account, Role role) {
+        if (!account.getRoles().contains(role)) {
+            account.getRoles().add(role);
+            accountRepository.save(account);
+        }
     }
 
     @Override
@@ -161,7 +165,7 @@ public class AccountServiceImpl implements AccountService {
         });
 
         accountRepository.save(account);
-        accountAuthService.refreshUserDetail(session, account.getUsername());
+        accountAuthService.refreshUserDetail(account.getUsername());
     }
 
     @Override
@@ -175,13 +179,8 @@ public class AccountServiceImpl implements AccountService {
     }
 
     @Override
-    public void refreshUserDetail(HttpSession session, String username) {
-        this.accountAuthService.refreshUserDetail(session, username);
-    }
-
-    @Override
-    public void refreshAuthority(Account account){
-        this.accountAuthService.refreshAuthority(account);
+    public void refreshUserDetail(String username) {
+        this.accountAuthService.refreshUserDetail(username);
     }
 
     private Account getCurrentAccount() {

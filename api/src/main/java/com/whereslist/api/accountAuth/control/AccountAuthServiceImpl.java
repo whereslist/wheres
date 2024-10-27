@@ -3,8 +3,6 @@ package com.whereslist.api.accountAuth.control;
 import com.whereslist.api.account.boundary.CustomUserDetailsService;
 import com.whereslist.api.account.boundary.LoginRequestDTO;
 import com.whereslist.api.account.boundary.UserDetail;
-import com.whereslist.api.account.entity.Account;
-import com.whereslist.api.account.entity.Role;
 import com.whereslist.api.accountAuth.boundary.AccountAuthService;
 import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailResponseDTO;
 import jakarta.servlet.http.HttpServletRequest;
@@ -13,8 +11,6 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -26,7 +22,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.Map;
 
 import static org.springframework.security.web.context.HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY;
@@ -136,44 +131,27 @@ public class AccountAuthServiceImpl implements AccountAuthService {
     }
 
     @Override
-    public void refreshUserDetail(HttpSession session, String username) {
+    public void refreshUserDetail(String username) {
 
-        UserDetails updatedUserDetails = customUserDetailsService.loadUserByUsername(username);
+        Map<String, Session> map = ((FindByIndexNameSessionRepository<Session>) sessionRepository)
+                .findByPrincipalName(username);
 
-        Authentication authentication = new UsernamePasswordAuthenticationToken(
-                updatedUserDetails,
-                updatedUserDetails.getPassword(),
-                updatedUserDetails.getAuthorities()
-        );
-
-        SecurityContext securityContext = SecurityContextHolder.getContext();
-        securityContext.setAuthentication(authentication);
-
-        session.setAttribute(SPRING_SECURITY_CONTEXT_KEY, securityContext);
-    }
-
-    @Override
-    public void refreshAuthority(Account account) {
-        Map<String, Session> map =
-                ((FindByIndexNameSessionRepository<Session>) sessionRepository)
-                        .findByPrincipalName(account.getUsername());
         for (Session session : map.values()) {
             if (!session.isExpired()) {
-                SecurityContext securityContext = session.getAttribute(SPRING_SECURITY_CONTEXT_KEY);
-                Authentication authentication = securityContext.getAuthentication();
-                if (authentication instanceof UsernamePasswordAuthenticationToken) {
-                    Collection<GrantedAuthority> authorities = new HashSet<>(authentication.getAuthorities());
-                    for (Role role : account.getRoles()) {
-                        authorities.add(new SimpleGrantedAuthority(role.name()));
-                    }
-                    UserDetails updatedUserDetails = customUserDetailsService.loadUserByUsername(account.getUsername());
-                    if (updatedUserDetails instanceof UserDetail) {
-                        securityContext
-                                .setAuthentication(new UsernamePasswordAuthenticationToken(updatedUserDetails, authentication
-                                        .getCredentials(), authorities));
-                        session.setAttribute(SPRING_SECURITY_CONTEXT_KEY, securityContext);
-                        sessionRepository.save(session);
-                    }
+
+                UserDetails updatedUserDetails = customUserDetailsService.loadUserByUsername(username);
+                if (updatedUserDetails instanceof UserDetail) {
+                    Authentication authentication = new UsernamePasswordAuthenticationToken(
+                            updatedUserDetails,
+                            updatedUserDetails.getPassword(),
+                            updatedUserDetails.getAuthorities()
+                    );
+
+                    SecurityContext securityContext = SecurityContextHolder.getContext();
+                    securityContext.setAuthentication(authentication);
+
+                    session.setAttribute(SPRING_SECURITY_CONTEXT_KEY, securityContext);
+                    sessionRepository.save(session);
                 }
             }
         }

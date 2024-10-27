@@ -61,7 +61,7 @@ public class PersonServiceImpl implements PersonService {
         person.setName(name);
         Person personUpdated = personRepository.save(person);
         personElasticsearchService.savePerson(personUpdated);
-        accountService.refreshUserDetail(session, getCurrentAccount().getUsername());
+        accountService.refreshUserDetail(getCurrentAccount().getUsername());
     }
 
     @Override
@@ -71,7 +71,7 @@ public class PersonServiceImpl implements PersonService {
         person.setDescription(description);
         Person personUpdated = personRepository.save(person);
         personElasticsearchService.savePerson(personUpdated);
-        accountService.refreshUserDetail(session, getCurrentAccount().getUsername());
+        accountService.refreshUserDetail(getCurrentAccount().getUsername());
     }
 
     @Override
@@ -88,7 +88,7 @@ public class PersonServiceImpl implements PersonService {
         person.getAlias().setAliasName(aliasName);
         Person personUpdated = personRepository.save(person);
         personElasticsearchService.savePerson(personUpdated);
-        accountService.refreshUserDetail(session, getCurrentAccount().getUsername());
+        accountService.refreshUserDetail(getCurrentAccount().getUsername());
     }
 
     private Account getCurrentAccount() {

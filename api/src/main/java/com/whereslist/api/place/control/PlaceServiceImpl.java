@@ -25,7 +25,6 @@ import com.whereslist.api.placeOwner.boundary.PlaceOwnerService;
 import com.whereslist.api.placeOwner.entity.PlaceOwner;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
-import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -122,10 +121,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public List<Place> getPlacesOfPlaceOwner() {
         Account account = getCurrentAccount();
-        System.out.println(account.getRoles());
-        List<Place> places = placeRepository.findAllByPlaceOwner_Account_Id(account.getId());
-        System.out.println(places);
-        return places;
+        return placeRepository.findAllByPlaceOwner_Account_Id(account.getId());
     }
 
     @Override
@@ -183,10 +179,9 @@ public class PlaceServiceImpl implements PlaceService {
         if (placeOwner.isPresent()) {
             place.setPlaceOwner(placeOwner.get());
         } else {
-            account.getRoles().add(Role.ROLE_PLACE_OWNER);
+            accountService.updateRole(account, Role.ROLE_PLACE_OWNER);
             PlaceOwner newPlaceOwner = new PlaceOwner();
-            accountService.save(account);
-            accountService.refreshAuthority(account);
+            accountService.refreshUserDetail(account.getUsername());
             newPlaceOwner.setAccount(account);
             place.setPlaceOwner(newPlaceOwner);
         }
