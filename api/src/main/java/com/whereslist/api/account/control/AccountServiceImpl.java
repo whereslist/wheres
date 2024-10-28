@@ -108,11 +108,11 @@ public class AccountServiceImpl implements AccountService {
         if (findAccountByUsername(usernameRequestDTO.username()).isPresent()) {
             throw new ElementAlreadyPresentException(usernameRequestDTO.username());
         }
-
+        String username = account.getUsername();
         account.setUsername(usernameRequestDTO.username());
 
         accountRepository.save(account);
-        accountAuthService.refreshUserDetail(account.getUsername());
+        accountAuthService.refreshUserDetail(username);
     }
 
     @Override

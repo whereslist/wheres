@@ -133,23 +133,26 @@ public class AccountAuthServiceImpl implements AccountAuthService {
     @Override
     public void refreshUserDetail(String username) {
 
+        String currentUsername = username;
+
+        if (!username.equals(getUsername())) {
+            currentUsername = getUsername();
+        }
+
         Map<String, Session> map = ((FindByIndexNameSessionRepository<Session>) sessionRepository)
                 .findByPrincipalName(username);
 
         for (Session session : map.values()) {
             if (!session.isExpired()) {
-
-                UserDetails updatedUserDetails = customUserDetailsService.loadUserByUsername(username);
+                UserDetails updatedUserDetails = customUserDetailsService.loadUserByUsername(currentUsername);
                 if (updatedUserDetails instanceof UserDetail) {
                     Authentication authentication = new UsernamePasswordAuthenticationToken(
                             updatedUserDetails,
                             updatedUserDetails.getPassword(),
                             updatedUserDetails.getAuthorities()
                     );
-
                     SecurityContext securityContext = SecurityContextHolder.getContext();
                     securityContext.setAuthentication(authentication);
-
                     session.setAttribute(SPRING_SECURITY_CONTEXT_KEY, securityContext);
                     sessionRepository.save(session);
                 }
