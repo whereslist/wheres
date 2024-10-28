@@ -1,12 +1,10 @@
 <div class="horizontal-container">
-  <div>
-    <h2>
-      <button (click)="goToPreviousPage()" mat-icon-button aria-label="Voltar">
-        <mat-icon>arrow_back</mat-icon>
-      </button>
-      {{ pages[currentPageIndex] }} - Passo {{ currentPageIndex + 1 }} de {{ this.pages.length }}
-    </h2>
-  </div>
+  <h2>
+    <button (click)="goToPreviousPage()" mat-icon-button aria-label="Voltar">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    {{ pages[currentPageIndex] }} - Passo {{ currentPageIndex + 1 }} de {{ this.pages.length }}
+  </h2>
   <p>Preencha as informações abaixo.</p>
   <div class="margin-container">
     <form [formGroup]="newPlaceForm">
@@ -76,7 +74,7 @@
               </mat-label>
             </td>
           </tr>
-          @if(!noPhoneControl.value){
+          @if (!noPhoneControl.value) {
             <tr>
               <td>
                 <div class="phone-inputs">
@@ -96,7 +94,8 @@
             </tr>
           }
           <tr>
-            <mat-checkbox [formControl]="noPhoneControl" (change)="onNoPhoneCheckChange()">O lugar não tem telefone</mat-checkbox>
+            <mat-checkbox [formControl]="noPhoneControl" (change)="onNoPhoneCheckChange()">O lugar não tem telefone
+            </mat-checkbox>
           </tr>
           <!--Place types-->
           <tr>

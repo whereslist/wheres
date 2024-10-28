@@ -60,6 +60,7 @@ export class NewPlaceComponent implements OnInit {
   categoryId!: number;
   noPhoneControl: FormControl = new FormControl(false);
   newPlaceForm!: FormGroup;
+
   private placeService = inject(PlaceService);
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
@@ -125,7 +126,7 @@ export class NewPlaceComponent implements OnInit {
       {
         next: () => {
           this._snackBar.open('Lugar criado com sucesso!', 'Ok');
-          this.router.navigate(['/my-creations']);
+          this.navigationService.navigate('/my-creations');
         },
         error: (error) => {
           this._snackBar.open('Falha ao criar um lugar.', 'Fechar');

@@ -13,6 +13,7 @@ import {AccountService} from 'src/app/accounts/data-access/account.service';
 import {AccountRequest} from 'src/app/accounts/data-access/model/account-request';
 import {NationalityFormComponent} from 'src/app/nationalities/feature/nationality-form/nationality-form.component';
 import {MatSnackBar} from '@angular/material/snack-bar';
+import {NavigationService} from "../../../shared/data-access/navigation.service";
 
 @Component({
   selector: 'register',
@@ -36,14 +37,15 @@ import {MatSnackBar} from '@angular/material/snack-bar';
 export class RegisterComponent {
 
   private accountService = inject(AccountService);
+  private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
 
   form!: FormGroup;
   hidePassword = true;
   hidePinCode = true;
-  showFirstPage = true; // firstName, lastName, date of birth, gender
-  showSecondPage = false; // alias, nationality, country id number
-  showThirdPage = false; // username, password, pin code, agrees
+
+  currentPageIndex: number = 0;
+  pages: string[] = ['Cadastrar uma conta pessoal', 'Informações pessoais', 'Informações de login e recuperação'];
 
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
@@ -90,22 +92,24 @@ export class RegisterComponent {
       });
   }
 
-  goFirstPage() {
-    this.showFirstPage = true;
-    this.showSecondPage = false;
-    this.showSecondPage = false;
+  toGoBack(): void {
+    return this.navigationService.back();
   }
 
-  goSecondPage() {
-    this.showFirstPage = false;
-    this.showSecondPage = true;
-    this.showThirdPage = false;
+  goToPage(index: number) {
+    if (index >= 0 && index < this.pages.length) {
+      this.currentPageIndex = index;
+    } else {
+      this.toGoBack();
+    }
   }
 
-  goThirdPage() {
-    this.showFirstPage = false;
-    this.showSecondPage = false;
-    this.showThirdPage = true;
+  goToNextPage() {
+    this.goToPage(this.currentPageIndex + 1);
+  }
+
+  goToPreviousPage() {
+    this.goToPage(this.currentPageIndex - 1);
   }
 
 }
