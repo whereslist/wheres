@@ -56,7 +56,7 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     @Transactional
-    public void updatePublicName(HttpSession session, String name) {
+    public void updatePublicName(String name) {
         Person person = getCurrentAccount().getPerson();
         person.setName(name);
         Person personUpdated = personRepository.save(person);
@@ -66,7 +66,7 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     @Transactional
-    public void updateDescription(HttpSession session, String description) {
+    public void updateDescription(String description) {
         Person person = getCurrentAccount().getPerson();
         person.setDescription(description);
         Person personUpdated = personRepository.save(person);
@@ -76,7 +76,7 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     @Transactional
-    public void updateAlias(HttpSession session, AliasNameRequestDTO aliasNameRequestDTO) {
+    public void updateAlias(AliasNameRequestDTO aliasNameRequestDTO) {
 
         String aliasName = aliasNameRequestDTO.aliasName();
 

@@ -4,8 +4,6 @@ import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.account.entity.Role;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
-import jakarta.validation.constraints.NotBlank;
 import org.springframework.security.core.Authentication;
 
 import java.util.Map;
@@ -21,15 +19,15 @@ public interface AccountService {
 
     void create(AccountRequestDTO accountRequestDTO);
 
-    void updateUsername(HttpSession session, UsernameRequestDTO usernameRequestDTO);
+    void updateUsername(UsernameRequestDTO usernameRequestDTO);
 
     void changePassword(String username, PasswordRequestDTO passwordRequestDTO);
 
-    void updatePassword(HttpSession session, PasswordRequestDTO passwordRequestDTO);
+    void updatePassword(PasswordRequestDTO passwordRequestDTO);
 
     void updateRole(Account account, Role role);
 
-    void updateBasicInformation(HttpSession session, Map<String, Object> updates);
+    void updateBasicInformation(Map<String, Object> updates);
 
     void delete(HttpServletRequest request, HttpServletResponse response, Authentication authentication);
 

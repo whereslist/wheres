@@ -15,7 +15,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -98,9 +105,9 @@ public class AccountController {
     }
 
     @PatchMapping("/auth/accounts/current/patch-username")
-    public ResponseEntity<Void> patchUsername(HttpSession session, @RequestBody @Valid UsernameRequestDTO usernameRequestDTO) {
+    public ResponseEntity<Void> patchUsername(@RequestBody @Valid UsernameRequestDTO usernameRequestDTO) {
         try {
-            accountService.updateUsername(session, usernameRequestDTO);
+            accountService.updateUsername(usernameRequestDTO);
             return ResponseEntity.ok().build();
         } catch (RecordNotFoundException e) {
             return ResponseEntity.notFound().build();
@@ -110,9 +117,9 @@ public class AccountController {
     }
 
     @PatchMapping("/auth/accounts/current/patch-password")
-    public ResponseEntity<Void> patchPassword(HttpSession session, @RequestBody @Valid PasswordRequestDTO passwordRequestDTO) {
+    public ResponseEntity<Void> patchPassword(@RequestBody @Valid PasswordRequestDTO passwordRequestDTO) {
         try {
-            accountService.updatePassword(session, passwordRequestDTO);
+            accountService.updatePassword(passwordRequestDTO);
             return ResponseEntity.ok().build();
         } catch (RecordNotFoundException e) {
             return ResponseEntity.notFound().build();
@@ -120,9 +127,9 @@ public class AccountController {
     }
 
     @PatchMapping("/auth/accounts/current/patch-basic-information")
-    public ResponseEntity<Void> patchBasicInformation(HttpSession session, @RequestBody Map<String, Object> updates) {
+    public ResponseEntity<Void> patchBasicInformation(@RequestBody Map<String, Object> updates) {
         try {
-            accountService.updateBasicInformation(session, updates);
+            accountService.updateBasicInformation(updates);
             return ResponseEntity.ok().build();
         } catch (RecordNotFoundException e) {
             return ResponseEntity.notFound().build();

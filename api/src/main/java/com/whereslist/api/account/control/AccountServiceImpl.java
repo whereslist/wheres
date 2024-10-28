@@ -22,7 +22,6 @@ import com.whereslist.api.shared.exception.ElementNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -102,8 +101,7 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     @Transactional
-    public void updateUsername(HttpSession session,
-                               UsernameRequestDTO usernameRequestDTO) {
+    public void updateUsername(UsernameRequestDTO usernameRequestDTO) {
 
         Account account = getCurrentAccount();
 
@@ -127,7 +125,7 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     @Transactional
-    public void updatePassword(HttpSession session, PasswordRequestDTO passwordRequestDTO) {
+    public void updatePassword(PasswordRequestDTO passwordRequestDTO) {
 
         Account account = getCurrentAccount();
 
@@ -147,7 +145,7 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     @Transactional
-    public void updateBasicInformation(HttpSession session, Map<String, Object> updates) {
+    public void updateBasicInformation(Map<String, Object> updates) {
 
         Account account = getCurrentAccount();
 

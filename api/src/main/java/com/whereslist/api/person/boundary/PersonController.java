@@ -1,7 +1,6 @@
 package com.whereslist.api.person.boundary;
 
 import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
-import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.ResponseEntity;
@@ -38,20 +37,20 @@ public class PersonController {
     }
 
     @PatchMapping("/auth/persons/patch-public-name")
-    public ResponseEntity<Void> patchPublicName(HttpSession session, @RequestBody @Valid String publicName) {
-        personService.updatePublicName(session, publicName);
+    public ResponseEntity<Void> patchPublicName(@RequestBody @Valid String publicName) {
+        personService.updatePublicName(publicName);
         return ResponseEntity.ok().build();
     }
 
     @PatchMapping("/auth/persons/patch-description")
-    public ResponseEntity<Void> patchDescription(HttpSession session, @RequestBody @Valid String description) {
-        personService.updateDescription(session, description);
+    public ResponseEntity<Void> patchDescription(@RequestBody @Valid String description) {
+        personService.updateDescription(description);
         return ResponseEntity.ok().build();
     }
 
     @PatchMapping("/auth/persons/patch-alias")
-    public ResponseEntity<Void> patchAliasName(HttpSession session, @RequestBody @Valid AliasNameRequestDTO aliasNameRequestDTO) {
-        personService.updateAlias(session, aliasNameRequestDTO);
+    public ResponseEntity<Void> patchAliasName(@RequestBody @Valid AliasNameRequestDTO aliasNameRequestDTO) {
+        personService.updateAlias(aliasNameRequestDTO);
         return ResponseEntity.ok().build();
     }
 

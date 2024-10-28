@@ -46,9 +46,9 @@ public class AccountSecurityDetailController {
     }
 
     @PatchMapping("/auth/account-security-details/patch-country-id-number")
-    public ResponseEntity<Void> patchCountryIDNumber(HttpSession session, @RequestBody CountryIDNumberDTO countryIDnumberDTO) {
+    public ResponseEntity<Void> patchCountryIDNumber(@RequestBody CountryIDNumberDTO countryIDnumberDTO) {
         try {
-            accountSecurityDetailService.updateCountryIDNumber(session, countryIDnumberDTO.countryIDNumber());
+            accountSecurityDetailService.updateCountryIDNumber(countryIDnumberDTO.countryIDNumber());
             return ResponseEntity.ok().build();
         } catch (RecordNotFoundException e) {
             return ResponseEntity.notFound().build();
@@ -56,9 +56,9 @@ public class AccountSecurityDetailController {
     }
 
     @PatchMapping("/auth/account-security-details/patch-date-of-birth")
-    public ResponseEntity<Void> patchDateOfBirth(HttpSession session, @RequestBody @Valid DateOfBirthRequestDTO dateOfBirthRequestDTO) {
+    public ResponseEntity<Void> patchDateOfBirth(@RequestBody @Valid DateOfBirthRequestDTO dateOfBirthRequestDTO) {
         try {
-            accountSecurityDetailService.updateDateOfBirth(session, dateOfBirthRequestDTO.dateOfBirth());
+            accountSecurityDetailService.updateDateOfBirth(dateOfBirthRequestDTO.dateOfBirth());
             return ResponseEntity.ok().build();
         } catch (RecordNotFoundException e) {
             return ResponseEntity.notFound().build();
@@ -66,9 +66,9 @@ public class AccountSecurityDetailController {
     }
 
     @PatchMapping("/auth/account-security-details/patch-gender")
-    public ResponseEntity<Void> patchGender(HttpSession session, @RequestBody GenderRequestDTO genderRequestDTO) {
+    public ResponseEntity<Void> patchGender(@RequestBody GenderRequestDTO genderRequestDTO) {
         try {
-            accountSecurityDetailService.updateGender(session, genderRequestDTO.gender());
+            accountSecurityDetailService.updateGender(genderRequestDTO.gender());
             return ResponseEntity.ok().build();
         } catch (RecordNotFoundException e) {
             return ResponseEntity.notFound().build();
@@ -76,10 +76,9 @@ public class AccountSecurityDetailController {
     }
 
     @PatchMapping("/auth/account-security-details/patch-nationality")
-    public ResponseEntity<Void> patchNationality(HttpSession session, @RequestBody NationalityRequestDTO nationalityRequestDTO) {
+    public ResponseEntity<Void> patchNationality(@RequestBody NationalityRequestDTO nationalityRequestDTO) {
         try {
-            Long nationalityId = Long.parseLong(nationalityRequestDTO.nationalityId());
-            accountSecurityDetailService.updateNationality(session, nationalityId);
+            accountSecurityDetailService.updateNationality( nationalityRequestDTO.nationalityId());
             return ResponseEntity.ok().build();
         } catch (RecordNotFoundException e) {
             return ResponseEntity.notFound().build();
@@ -87,9 +86,9 @@ public class AccountSecurityDetailController {
     }
 
     @PatchMapping("/auth/account-security-details/patch-pin-code")
-    public ResponseEntity<Void> patchPinCode(HttpSession session, @RequestBody @Valid PinCodeRequestDTO pinCodeRequestDTO) {
+    public ResponseEntity<Void> patchPinCode(@RequestBody @Valid PinCodeRequestDTO pinCodeRequestDTO) {
         try {
-            accountSecurityDetailService.updatePinCode(session, pinCodeRequestDTO.pinCode());
+            accountSecurityDetailService.updatePinCode(pinCodeRequestDTO.pinCode());
             return ResponseEntity.ok().build();
         } catch (RecordNotFoundException e) {
             return ResponseEntity.notFound().build();

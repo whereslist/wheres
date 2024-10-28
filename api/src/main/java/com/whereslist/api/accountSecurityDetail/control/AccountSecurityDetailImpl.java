@@ -10,7 +10,6 @@ import com.whereslist.api.nationality.boundary.NationalityService;
 import com.whereslist.api.nationality.entity.Nationality;
 import com.whereslist.api.shared.enumerator.Gender;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
-import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -55,7 +54,7 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
 
     @Override
     @Transactional
-    public void updateCountryIDNumber(HttpSession session, String countryIDNumber) {
+    public void updateCountryIDNumber(String countryIDNumber) {
 
         Account account = getCurrentAccount();
 
@@ -68,7 +67,7 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
 
     @Override
     @Transactional
-    public void updateDateOfBirth(HttpSession session, LocalDate dateOfBirth) {
+    public void updateDateOfBirth(LocalDate dateOfBirth) {
 
         Account account = getCurrentAccount();
 
@@ -81,7 +80,7 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
 
     @Override
     @Transactional
-    public void updateGender(HttpSession session, String gender) {
+    public void updateGender(String gender) {
 
         Account account = getCurrentAccount();
 
@@ -94,7 +93,7 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
 
     @Override
     @Transactional
-    public void updateNationality(HttpSession session, Long nationalityId) {
+    public void updateNationality(Long nationalityId) {
 
         Account account = getCurrentAccount();
 
@@ -109,7 +108,7 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
 
     @Override
     @Transactional
-    public void updatePinCode(HttpSession session, String pinCode) {
+    public void updatePinCode(String pinCode) {
 
         Account account = getCurrentAccount();
 
