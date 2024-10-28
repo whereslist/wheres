@@ -1,4 +1,4 @@
 export interface NationalityResponse {
-    id: string;
+    id: number;
     name: string;
 }

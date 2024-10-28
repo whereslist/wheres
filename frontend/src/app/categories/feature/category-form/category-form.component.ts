@@ -22,11 +22,14 @@ import { CategoryService } from '../../data-access/category.service';
   styleUrl: './category-form.component.css'
 })
 export class CategoryFormComponent implements OnInit {
+
   @Input() categoryId?: number;
   @Output() categoryIdSubmit = new EventEmitter<number>();
+
   categoryForm!: FormGroup;
   filteredCategories: Observable<CategoryResponse[]> = new Observable<CategoryResponse[]>();
   categories: CategoryResponse[] = [];
+
   private categoryService = inject(CategoryService);
 
   constructor(private formBuilder: NonNullableFormBuilder) {

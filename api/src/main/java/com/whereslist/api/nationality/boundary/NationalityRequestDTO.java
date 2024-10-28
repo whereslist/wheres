@@ -1,5 +1,5 @@
 package com.whereslist.api.nationality.boundary;
 
-public record NationalityRequestDTO(String nationalityId) {
+public record NationalityRequestDTO(Long nationalityId) {
 
 }

@@ -5,6 +5,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatRadioModule} from '@angular/material/radio';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {NationalityFormComponent} from 'src/app/nationalities/feature/nationality-form/nationality-form.component';
+import {MatSnackBar} from "@angular/material/snack-bar";
 
 @Component({
   selector: 'update-nationality',
@@ -19,6 +20,8 @@ import {NationalityFormComponent} from 'src/app/nationalities/feature/nationalit
   styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdateNationalityComponent {
+
+  private _snackBar = inject(MatSnackBar);
   private navigationService = inject(NavigationService);
   private selectedNationalityId: number | null = null;
 
@@ -26,14 +29,16 @@ export class UpdateNationalityComponent {
   }
 
   onSave(): void {
+
     if (this.selectedNationalityId !== null) {
-      this.accountSecurityDetailService.patchNationality(this.selectedNationalityId.toString()).subscribe(
+
+      this.accountSecurityDetailService.patchNationality(this.selectedNationalityId).subscribe(
         {
           next: () => {
-            console.log("OK");
+            this._snackBar.open('Nacionalidade atualizada com sucesso.', 'Ok');
           },
-          error: (error) => {
-            console.log(error)
+          error: () => {
+            this._snackBar.open('Erro ao atualizar nacionalidade.', 'Fechar');
           }
         });
     }

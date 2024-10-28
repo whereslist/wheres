@@ -21,6 +21,7 @@ import {debounceTime, distinctUntilChanged} from "rxjs";
 })
 export class NationalityFormComponent implements OnInit {
 
+  @Input() nationalityId?: number;
   @Input() appearance: MatFormFieldAppearance = 'outline';
   @Output() nationalityIdSubmit = new EventEmitter<number>();
 
@@ -50,12 +51,18 @@ export class NationalityFormComponent implements OnInit {
     ).subscribe(() => {
       this.loadNationalities();
     });
-
   }
 
   private loadNationalities() {
     this.nationalityService.list().subscribe(data => {
       this.nationalities = data;
+
+      if (this.nationalityId) {
+        const initialNationality = this.nationalities.find(nationality => nationality.id === this.nationalityId);
+        if (initialNationality) {
+          this.form.get('nationalityId')!.setValue(initialNationality.id);
+        }
+      }
     });
   }
 }
