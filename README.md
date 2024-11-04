@@ -76,22 +76,49 @@ http://localhost:5601
 **Frontend:**
 http://localhost:4200
 
-### Como subir o backend (Linux OS) 
+### Como subir o backend pela primeira vez (Linux OS) 
 
 Você também pode seguir estes mesmos passos para Windows usando o WSL.
 
 Leia atentamente:
 
-1. Primeiro, interrompa qualquer processo que esteja usando os portos 8080 e 6379. Depois vá para a pasta `wheres-list/api` e rode o comando: `docker-compose up --build`. Isto irá gerar uma imagem do MySQL e do Redis.
+1. Primeiro, interrompa qualquer processo que esteja usando os portos 8080, 6379, 5601, 9200 e 4200. Depois vá para a pasta `wheres-list/api` e digite o comando: `docker-compose up -d --build`. Isto irá gerar uma imagem do MySQL e do Redis.
    
-Observação: Após gerar as imagens do bancos, sempre que você precisar iniciar o projeto novamente, só precisa usar `docker-compose up`;
+Observação: Após gerar as imagens dos bancos, sempre que você precisar iniciar o projeto novamente, só precisa usar `docker-compose up -d`;
 
-2. Abra outro terminal e rode: `mvn clean install`. Isso irá instalar todas as dependências do backend pela primeira vez.
+2. Após gerar as imagens no docker e com ele ainda rodando, será necessário copiar os certificados do Elasticsearch para a pasta do Java. Para isso, ainda na raiz `wheres-list/api`, digite o comando:
 
-3. Após instalar todas as dependências, pode ser que o servidor tenha sido encerrado. Se este for o caso, no mesmo terminal rode o comando: `mvn clean spring-boot:run`. Isso irá iniciar o servidor backend.
+```shell
+docker cp api_es01_1:/usr/share/elasticsearch/config/certs/ca/ca.crt src/main/resources/
+```
+
+2. Abra outro terminal, se necessário, e digite:
+
+```shell
+mvn clean install
+```
+
+3. Isso irá instalar todas as dependências do backend pela primeira vez.
+
+4. Após instalar todas as dependências, pode ser que o servidor tenha sido encerrado. Se este for o caso, no mesmo terminal digite o comando:
+
+```shell
+mvn clean spring-boot:run
+```
+
+Isso irá iniciar o servidor backend.
 
 Pronto, o servidor já está rodando.
 
+### Como subir o backend nas próximas vezes (Linux OS) 
+
+Para subir o backend nas pŕoximas vezes, basta iniciar as imagens no docker pelo Docker Desktop e, na pasta  `wheres-list/api` do terminal, digitar o comando:
+
+```shell
+mvn clean spring-boot:run
+```
+
+Apenas garanta que você não tenha nenhum serviço usando os portos 8080, 6379, 5601, 9200 e 4200. 
 ### Como subir o frontend (Linux OS) 
 
 Para subir o frontend, em outro terminal vá para a pasta `wheres-list/frontend` e:
