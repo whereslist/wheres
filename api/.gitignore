@@ -4,6 +4,9 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+### Cert ###
+src/main/resources/ca.crt
+
 ### STS ###
 .apt_generated
 .classpath
