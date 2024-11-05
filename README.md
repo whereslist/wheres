@@ -45,11 +45,11 @@ Neste repositório, você encontrará a versão atual do projeto List do Wheres 
 
 | Nome                 | Versão                      | Uso                           | Configuração                        |
 | -------------------- | --------------------------- | ----------------------------- | ----------------------------------- |
-| **Angular**          | 18.2.8 (Latest)             | Framework web                 | Automática                          |
+| **Angular**          | 18.2.8 (Última)             | Framework web                 | Automática                          |
 | **Angular Material** | Mesma que versão do Angular | Biblioteca                    | Automática                          |
 | **TypeScript**       | 5.4 ou superior             | Linguagem                     | Automática                          |
-| **nvm**              | Latest                      | Gerenciador de versões do Node | [nvm GitHub](https://github.com/nvm-sh/nvm) |
-| **Node**             | v18.19.0 até v20.18.0 (LTS) | Somente para ter o npm        | Pelo nvm ou [Site oficial](https://nodejs.org) |
+| **nvm**              | Última                      | Gerenciador de versões do Node | [nvm GitHub](https://github.com/nvm-sh/nvm) |
+| **Node**             | v18.19.0 até  LTS           | Somente para ter o npm        | Pelo nvm ou [Site oficial](https://nodejs.org) |
 | **npm**              | Compatível com Node         | Gerenciador de pacotes        | Automático com nvm                 |
 | **HTML**             | 5                           | Estrutura                     | Automática                          |
 | **CSS**              | 3                           | Estilo                        | Automática                          |
