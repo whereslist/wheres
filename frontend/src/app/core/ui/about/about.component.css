@@ -1,5 +1,5 @@
 .about-container {
-    background: linear-gradient(120deg, #4a90e2 70%, #f99c57);
+    background: linear-gradient(160deg, #4a90e2 40%, #f99c57);
     height: 100vh;
     display: flex;
     align-items: center;
@@ -10,7 +10,6 @@
     flex: 2;
     text-align: center;
 }
-
 
 .content {
     flex: 1;
@@ -33,7 +32,6 @@
     margin: 10px;
     width: 120px;
     text-align: center;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s, box-shadow 0.3s;
 }
 

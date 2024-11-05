@@ -1,11 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
+import {MatButtonModule} from "@angular/material/button";
+import {MatIconModule} from "@angular/material/icon";
 
 @Component({
   selector: 'about',
   standalone: true,
-  imports: [WheresLogoComponent, RouterLink],
+  imports: [
+    MatButtonModule,
+    MatIconModule,
+    WheresLogoComponent,
+    RouterLink],
   templateUrl: './about.component.html',
   styleUrl: './about.component.css'
 })
