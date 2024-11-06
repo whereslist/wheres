@@ -1,7 +1,7 @@
 
 <h1 align="center">
  
-<img src="img/WHERESlogo.png" alt="WheresInc" width="100%">
+<img src="doc/img/WHERESlogo.png" alt="WheresInc" width="100%">
 
 Wheres - List
 </h1>
@@ -55,6 +55,7 @@ Neste repositório, você encontrará a versão atual do projeto List do Wheres 
 | **CSS**              | 3                           | Estilo                        | Automática                          |
 | **SCSS**             | -                           | Estilo                        | Automática                          |
 
+Para dúvidas de instalação de alguma das tecnologias, consulte [Setup](doc/setup.md).
 
 #### Rotas principais:
 
@@ -148,7 +149,7 @@ Clean Architecture é um conceito arquitetônico criado por Robert C. Martin (Un
 
 A Clean Architecture é frequentemente representada por círculos concêntricos, onde cada camada tem uma responsabilidade específica. A estrutura típica é a seguinte:
 
-<img src="img/clean_architecture.jpg" alt="clean architecture" width="100%">
+<img src="doc/img/clean_architecture.jpg" alt="clean architecture" width="100%">
 
 #### Camadas
 
