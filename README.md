@@ -1,7 +1,7 @@
 
 <h1 align="center">
  
-<img src="doc/img/WHERESlogo.png" alt="WheresInc" width="100%">
+<img src="https://github.com/user-attachments/assets/b50ed1d8-8452-46fd-8384-da34b09d3bba" alt="WHERESlogo" width="50%"/>
 
 Wheres - List
 </h1>
@@ -24,22 +24,22 @@ Neste repositório, você encontrará a versão atual do projeto List do Wheres 
 
 #### Backend
 
-| Nome                             | Versão   | Uso                           | Configuração   |
-| -------------------------------- | -------- | ----------------------------- | -------------- |
-| **Java**                         | 21 (LTS) | Linguagem                     | Site oficial   |
-| **Spring Boot**                  | 3.3.2    | Framework web                 | Automática     |
-| **Maven**                        | 3.9.9    | Dependências                  | Site oficial   |
-| **MySQL**                        | 8.1.0    | Banco de dados relacional     | Automática     |
-| **Redis**                        | 7.2.2    | Banco de dados cache          | Automática     |
-| **Elasticsearch**                | 8.0      | Banco de dados não-relacional | Automática     |
-| **H2**                           | -        | Banco de dados de desenvolvimento | Automática |
-| **Lombok**                       | -        | Código boilerplate            | Automática     |
-| **Open API Swagger**             | -        | Documentação                  | Automática     |
-| **Jakarta Persistence API (JPA)**| -        | Conexão com banco de dados    | Automática     |
-| **Jakarta Bean Validation**      | -        | Validação das requisições     | Automática     |
-| **Jackson**                      | -        | Controle do JSON              | Automática     |
-| **AWS**                          | -        | Nuvem                         | -              |
-| **Docker**                       | -        | Imagem, container             | Site oficial   |
+| Nome                             | Versão   | Uso                           | Configuração                             |
+| -------------------------------- | -------- | ----------------------------- | ---------------------------------------- |
+| **Java**                         | 21 (LTS) | Linguagem                     | [Setup](doc/setup.md)                    |
+| **Spring Boot**                  | 3.3.2    | Framework web                 | Automática                               |
+| **Maven**                        | 3.9.9    | Dependências                  | [Setup](doc/setup.md)                    |
+| **MySQL**                        | 8.1.0    | Banco de dados relacional     | Automática                               |
+| **Redis**                        | 7.2.2    | Banco de dados cache          | Automática                               |
+| **Elasticsearch**                | 8.0      | Banco de dados não-relacional | Automática                               |
+| **H2**                           | -        | Banco de dados de desenvolvimento | Automática                           |
+| **Lombok**                       | -        | Código boilerplate            | Automática                               |
+| **Open API Swagger**             | -        | Documentação                  | Automática                               |
+| **Jakarta Persistence API (JPA)**| -        | Conexão com banco de dados    | Automática                               |
+| **Jakarta Bean Validation**      | -        | Validação das requisições     | Automática                               |
+| **Jackson**                      | -        | Controle do JSON              | Automática                               |
+| **AWS**                          | -        | Nuvem                         | -                                        |
+| **Docker**                       | -        | Imagem, container             | [Site oficial](https://docs.docker.com/desktop/)   |
 
 #### Frontend:
 
@@ -48,8 +48,8 @@ Neste repositório, você encontrará a versão atual do projeto List do Wheres 
 | **Angular**          | 18.2.8 (Última)             | Framework web                 | Automática                          |
 | **Angular Material** | Mesma que versão do Angular | Biblioteca                    | Automática                          |
 | **TypeScript**       | 5.4 ou superior             | Linguagem                     | Automática                          |
-| **nvm**              | Última                      | Gerenciador de versões do Node | [nvm GitHub](https://github.com/nvm-sh/nvm) |
-| **Node**             | v18.19.0 até  LTS           | Somente para ter o npm        | Pelo nvm ou [Site oficial](https://nodejs.org) |
+| **nvm**              | Última                      | Gerenciador de versões do Node | [nvm](https://github.com/nvm-sh/nvm) |
+| **Node**             | v18.19.0 até  LTS           | Somente para ter o npm        | **Pelo nvm** ou [Site oficial](https://nodejs.org) |
 | **npm**              | Compatível com Node         | Gerenciador de pacotes        | Automático com nvm                 |
 | **HTML**             | 5                           | Estrutura                     | Automática                          |
 | **CSS**              | 3                           | Estilo                        | Automática                          |
