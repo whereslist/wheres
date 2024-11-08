@@ -8,4 +8,5 @@ import org.springframework.validation.annotation.Validated;
 @Service
 @Profile("prod")
 public class S3StorageServiceImpl {
+
 }

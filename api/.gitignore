@@ -7,6 +7,9 @@ target/
 ### Cert ###
 src/main/resources/ca.crt
 
+### Local development files ###
+/local/**
+
 ### STS ###
 .apt_generated
 .classpath

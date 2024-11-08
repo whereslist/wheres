@@ -66,7 +66,6 @@ public final class Place {
      * (Optional) The photo of the place.
      */
     @Column(name = "photo_url")
-    @URL(message = "The photo URL must be a valid URL")
     private String photoUrl;
 
     /**

@@ -6,7 +6,7 @@ import com.whereslist.api.city.entity.City;
 import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.place.entity.Place;
-import jakarta.servlet.http.HttpSession;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.Optional;
@@ -32,6 +32,8 @@ public interface PlaceService {
     Category getCategoryByPlaceId(Long placeId);
 
     void create(PlaceCreateRequestDTO placeCreateRequestDTO);
+
+    void uploadPhoto(Long placeId, MultipartFile file);
 
     boolean delete(Long placeId);
 

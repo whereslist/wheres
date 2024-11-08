@@ -142,6 +142,12 @@ public class ControllerAdvice {
         return elementAlreadyPresentException.getMessage();
     }
 
+    @ExceptionHandler(IllegalStateException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleIllegalStateException(IllegalStateException illegalStateException){
+        return illegalStateException.getMessage();
+    }
+
     @ExceptionHandler(UnsatisfiedDependencyException.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String handleUnsatisfiedDependency(UnsatisfiedDependencyException unsatisfiedDependencyException) {

@@ -25,9 +25,11 @@ import com.whereslist.api.placeOwner.boundary.PlaceOwnerService;
 import com.whereslist.api.placeOwner.entity.PlaceOwner;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
+import com.whereslist.api.upload.boundary.StorageService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.DayOfWeek;
 import java.time.LocalTime;
@@ -49,6 +51,7 @@ public class PlaceServiceImpl implements PlaceService {
     private final OpeningHourService openingHourService;
     private final AccountService accountService;
     private final PlaceOwnerService placeOwnerService;
+    private final StorageService storageService;
     private final ClosedDayRequestMapper closedDayRequestMapper;
     private final PlaceRequestMapper placeRequestMapper;
     private final PlaceResponseMapper placeResponseMapper;
@@ -61,6 +64,7 @@ public class PlaceServiceImpl implements PlaceService {
                             OpeningHourService openingHourService,
                             AccountService accountService,
                             PlaceOwnerService placeOwnerService,
+                            StorageService storageService,
                             ClosedDayRequestMapper closedDayRequestMapper,
                             PlaceRequestMapper placeRequestMapper,
                             PlaceResponseMapper placeResponseMapper) {
@@ -72,6 +76,7 @@ public class PlaceServiceImpl implements PlaceService {
         this.openingHourService = openingHourService;
         this.accountService = accountService;
         this.placeOwnerService = placeOwnerService;
+        this.storageService = storageService;
         this.closedDayRequestMapper = closedDayRequestMapper;
         this.placeRequestMapper = placeRequestMapper;
         this.placeResponseMapper = placeResponseMapper;
@@ -174,20 +179,30 @@ public class PlaceServiceImpl implements PlaceService {
 
         Place place = placeRequestMapper.toPlace(placeCreateRequestDTO, alias, address, category, openingHours, closedDays);
 
-        Optional<PlaceOwner> placeOwner = placeOwnerService.findPlaceOwnerByAccount(account);
-
-        if (placeOwner.isPresent()) {
-            place.setPlaceOwner(placeOwner.get());
-        } else {
-            accountService.updateRole(account, Role.ROLE_PLACE_OWNER);
-            PlaceOwner newPlaceOwner = new PlaceOwner();
-            accountService.refreshUserDetail(account.getUsername());
-            newPlaceOwner.setAccount(account);
-            place.setPlaceOwner(newPlaceOwner);
-        }
+        placeOwnerService.findPlaceOwnerByAccount(account).ifPresentOrElse(
+                place::setPlaceOwner, () ->
+                {
+                    accountService.updateRole(account, Role.ROLE_PLACE_OWNER);
+                    PlaceOwner newPlaceOwner = new PlaceOwner();
+                    accountService.refreshUserDetail(account.getUsername());
+                    newPlaceOwner.setAccount(account);
+                    place.setPlaceOwner(newPlaceOwner);
+                }
+        );
 
         Place newPlace = placeRepository.save(place);
         placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(newPlace));
+    }
+
+    @Override
+    @Transactional
+    public void uploadPhoto(Long placeId, MultipartFile file){
+        String fileName = storageService.uploadFile(file);
+
+        placeRepository.findById(placeId).ifPresent(place -> {
+            place.setPhotoUrl(fileName);
+            placeRepository.save(place);
+        });
     }
 
     @Override
