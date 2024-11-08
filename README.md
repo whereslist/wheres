@@ -1,7 +1,7 @@
 
 <h1 align="center">
  
-<img src="https://github.com/user-attachments/assets/b50ed1d8-8452-46fd-8384-da34b09d3bba" alt="WHERESlogo" width="50%"/>
+<img src="doc/img/WHERES.png" alt="Wheres" width="100%">
 
 Wheres - List
 </h1>
