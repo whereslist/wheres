@@ -27,6 +27,7 @@ import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import com.whereslist.api.upload.boundary.StorageService;
 import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.multipart.MultipartFile;
@@ -42,7 +43,6 @@ import java.util.Optional;
 @Validated
 @Service
 public class PlaceServiceImpl implements PlaceService {
-
     private final PlaceRepository placeRepository;
     private final PlaceElasticsearchRepository placeElasticsearchRepository;
     private final AliasService aliasService;
@@ -155,6 +155,12 @@ public class PlaceServiceImpl implements PlaceService {
     }
 
     @Override
+    public String getPhotoUrlByPlaceId(Long placeId) {
+        String photoUrl = placeRepository.findPhotoUrlByPlaceId(placeId);
+        return storageService.load(photoUrl);
+    }
+
+    @Override
     @Transactional
     public void create(PlaceCreateRequestDTO placeCreateRequestDTO) {
 
@@ -196,7 +202,7 @@ public class PlaceServiceImpl implements PlaceService {
 
     @Override
     @Transactional
-    public void uploadPhoto(Long placeId, MultipartFile file){
+    public void uploadPhoto(Long placeId, MultipartFile file) {
         String fileName = storageService.uploadFile(file);
 
         placeRepository.findById(placeId).ifPresent(place -> {

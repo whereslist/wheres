@@ -2,6 +2,7 @@ package com.whereslist.api.upload.control;
 
 import com.whereslist.api.shared.util.FileUtil;
 import com.whereslist.api.upload.boundary.StorageService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -20,26 +21,33 @@ public class LocalStorageServiceImpl implements StorageService {
 
     private final Path rootLocation = Paths.get("local/uploads");
 
+    @Value("${file.upload.base-url}")
+    private String baseUrl;
+
     public LocalStorageServiceImpl() {
         init();
     }
 
     @Override
     public String uploadFile(MultipartFile file) {
-        System.out.println(file.getOriginalFilename());
         try {
             String generatedFileName = FileUtil.generateFileName(Objects.requireNonNull(file.getOriginalFilename()));
-            System.out.println(generatedFileName);
+
             Path destinationFilePath = rootLocation.resolve(generatedFileName);
 
             Files.createDirectories(destinationFilePath.getParent());
 
             Files.copy(file.getInputStream(), destinationFilePath);
 
-            return destinationFilePath.toString();
+            return generatedFileName;
         } catch (Exception e) {
             throw new IllegalArgumentException("Failed to store file");
         }
+    }
+
+    @Override
+    public String load(String fileName) {
+        return baseUrl + fileName;
     }
 
     private void init() {

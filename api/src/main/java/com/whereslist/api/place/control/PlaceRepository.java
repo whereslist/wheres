@@ -31,6 +31,9 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
     @Query("SELECT p.category FROM Place p WHERE p.id = :placeId")
     Category findCategoryByPlaceId(@Param("placeId") Long placeId);
 
+    @Query("SELECT p.photoUrl FROM Place p WHERE p.id = :placeId")
+    String findPhotoUrlByPlaceId(@Param("placeId") Long placeId);
+
     @Query("SELECT cd FROM Place p JOIN p.information.weeklyClosedDays wcd JOIN wcd.closedDays cd WHERE p.id = :placeId AND cd.dayOfWeek = :dayOfWeek")
     Optional<ClosedDay> findClosedDayByPlaceIdAndDayOfWeek(@Param("placeId") Long placeId, @Param("dayOfWeek") int dayOfWeek);
 

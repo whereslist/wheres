@@ -31,6 +31,8 @@ public interface PlaceService {
 
     Category getCategoryByPlaceId(Long placeId);
 
+    String getPhotoUrlByPlaceId(Long placeId);
+
     void create(PlaceCreateRequestDTO placeCreateRequestDTO);
 
     void uploadPhoto(Long placeId, MultipartFile file);
