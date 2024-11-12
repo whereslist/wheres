@@ -10,7 +10,7 @@ import {MatDividerModule} from '@angular/material/divider';
 import {MatTabsModule} from '@angular/material/tabs';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
-import {CommonModule, Location} from '@angular/common';
+import {CommonModule, Location, NgOptimizedImage} from '@angular/common';
 import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 import {PanelButtonComponent} from "../../../shared/ui/panel-button/panel-button.component";
@@ -30,7 +30,8 @@ import {PanelContentComponent} from "../../../shared/ui/panel-content/panel-cont
     MatIconModule,
     MatButtonModule,
     PanelButtonComponent,
-    PanelContentComponent
+    PanelContentComponent,
+    NgOptimizedImage
   ],
   templateUrl: './person-profile.component.html',
   styleUrl: './person-profile.component.css'
@@ -46,6 +47,7 @@ export class PersonProfileComponent implements OnInit {
   formPerson!: FormGroup;
   panelList = ['agenda', 'anuncios', 'atividades', 'eventos', 'produtos', 'servicos'];
   activePanel: string | null = null;
+  photoUrl!: string;
 
   constructor(
     private route: ActivatedRoute,
@@ -54,6 +56,7 @@ export class PersonProfileComponent implements OnInit {
     this.formPerson = this.formBuilder.group({
       id: ['', Validators.required],
       name: ['', Validators.required],
+      photoUrl: [''],
       aliasName: ['', Validators.required],
       description: ['']
     })
@@ -84,6 +87,7 @@ export class PersonProfileComponent implements OnInit {
         this.formPerson.patchValue({
           id: data.id,
           name: data.name,
+          photoUrl: data.photoUrl,
           aliasName: data.aliasName,
           description: data.description
         });
@@ -92,6 +96,7 @@ export class PersonProfileComponent implements OnInit {
       },
       error: error => this.handleError(error)
     });
+
   }
 
   private loadPersonByAliasName(aliasName: string): void {

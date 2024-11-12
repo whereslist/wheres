@@ -47,11 +47,13 @@
 
 .person-image {
   position: relative;
+  width: 250px;
+  height: 250px;
 }
 
 .person-image img {
-  width: 250px;
-  height: 250px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   border-radius: 7px;
   filter: brightness(1);

@@ -19,7 +19,9 @@
         <div class="person-body">
           <p>{{ person.description }}</p>
           <div class="person-image">
-            <img src="../../../../assets/images/tow_mater.webp">
+            @if(photoUrl){
+              <img [ngSrc]="photoUrl" fill alt="personPhoto">
+            }
           </div>
         </div>
       </div>

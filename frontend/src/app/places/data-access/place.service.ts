@@ -20,6 +20,10 @@ export class PlaceService {
         return this.httpClient.get<CategoryResponse>(`${this.url}/auth/places/${placeId}/category`);
     }
 
+    getPhotoUrlByPlaceId(placeId: string): Observable<string> {
+      return this.httpClient.get<string>(`${this.url}/public/places/${placeId}/photo-url`, { responseType: 'text' as 'json' });
+    }
+
     findByAliasName(aliasName: string): Observable<any> {
         return this.httpClient.get<any>(`${this.url}/public/places/by-alias/${aliasName}`);
     }
