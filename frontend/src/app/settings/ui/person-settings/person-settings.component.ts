@@ -9,6 +9,7 @@ import {RouterLink} from '@angular/router';
 import {PersonResponse} from '../../../persons/data-access/person-response';
 import {PersonService} from '../../../persons/data-access/person.service';
 import {DatePipe} from '@angular/common';
+import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
 
 @Component({
   selector: 'person-settings',
@@ -22,7 +23,8 @@ import {DatePipe} from '@angular/common';
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    DatePipe
+    DatePipe,
+    AvatarComponent
   ],
   templateUrl: './person-settings.component.html',
   styleUrl: './person-settings.component.css'
@@ -40,23 +42,32 @@ export class PersonSettingsComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
     this.formPerson = this.formBuilder.group({
       name: ['', Validators.required],
+      photoUrl: [''],
       description: ['']
     });
+
     this.personService.getCurrentPerson().subscribe(data => {
       this.person = data;
+
       this.formPerson.patchValue({
         name: data.name,
+        photoUrl: data.photoUrl,
         description: data.description
       });
+
     });
   }
 
+  // TODO tornar componente separado de upload de foto
   triggerFileInput() {
     this.fileInput.nativeElement.click();
   }
 
+  // TODO configurar envio de foto do frontend para o backend
+  // TODO tornar componente separado de upload de foto
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {

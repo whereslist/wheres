@@ -15,6 +15,7 @@ import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 import {PanelButtonComponent} from "../../../shared/ui/panel-button/panel-button.component";
 import {PanelContentComponent} from "../../../shared/ui/panel-content/panel-content.component";
+import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
 
 @Component({
   selector: 'person-profile',
@@ -31,7 +32,8 @@ import {PanelContentComponent} from "../../../shared/ui/panel-content/panel-cont
     MatButtonModule,
     PanelButtonComponent,
     PanelContentComponent,
-    NgOptimizedImage
+    NgOptimizedImage,
+    AvatarComponent
   ],
   templateUrl: './person-profile.component.html',
   styleUrl: './person-profile.component.css'

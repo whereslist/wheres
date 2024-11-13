@@ -1,0 +1,9 @@
+<div class="avatar-container">
+  @if (photoUrl) {
+    <img [ngSrc]="photoUrl" fill alt="personPhoto">
+  } @else {
+    <div class="default-avatar" [ngStyle]="{'background-color': backgroundColor}">
+      {{ getEmoji(user?.name) }}
+    </div>
+  }
+</div>

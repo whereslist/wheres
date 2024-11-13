@@ -6,10 +6,9 @@
     <!--Photo-->
     <div class="input-group">
       <!--Photo imagem-->
-      <div class="image-container">
-        <img class="rounded-image" src="../../../../assets/images/welcome.png" (click)="triggerFileInput()">
+      <div class="image-container" (click)="triggerFileInput()">
+        <avatar [photoUrl]="person.photoUrl"></avatar>
         <div class="edit-icon">
-          <!-- Substitua pelo ícone de edição desejado -->
           <mat-icon matSuffix>edit</mat-icon>
         </div>
       </div>
@@ -29,7 +28,6 @@
       {{ person.description }}
       <a routerLink="/settings/my-profile/update-description">Alterar descrição</a>
     </p>
-
 
     <!--Alias name-->
     <h4>Apelido</h4>
