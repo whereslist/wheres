@@ -13,12 +13,11 @@ import {NgOptimizedImage, NgStyle} from "@angular/common";
 })
 export class AvatarComponent {
 
-  @Input() photoUrl?: string;
-
-  user = {
-    name: 'John Doe',
-    photoUrl: null
-  };
+  @Input() name: string = '';
+  @Input() photoUrl?: string = '';
+  @Input() width: string = '250px';
+  @Input() height: string = '250px';
+  @Input() borderRadius: string = '10px';
 
   emojiMap: { [key: string]: string } = {
     A: '🐶', B: '🐱', C: '🦊', D: '🐻', E: '🐯', F: '🐸',

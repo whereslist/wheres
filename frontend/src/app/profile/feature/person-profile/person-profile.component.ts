@@ -49,7 +49,6 @@ export class PersonProfileComponent implements OnInit {
   formPerson!: FormGroup;
   panelList = ['agenda', 'anuncios', 'atividades', 'eventos', 'produtos', 'servicos'];
   activePanel: string | null = null;
-  photoUrl!: string;
 
   constructor(
     private route: ActivatedRoute,
