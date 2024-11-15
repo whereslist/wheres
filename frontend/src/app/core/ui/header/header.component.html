@@ -32,13 +32,21 @@
         -->
         @if (!isLoggedIn) {
           @if (mustShowRegisterLink()) {
-            <button mat-flat-button routerLink="/register">Criar conta</button>
+            <button mat-flat-button routerLink="/register">Cadastrar</button>
           }
           @if (mustShowLoginLink()) {
             <button mat-flat-button routerLink="/login">Entrar</button>
           }
         } @else if (isLoggedIn) {
-          <button mat-flat-button [matMenuTriggerFor]="menu">Minha conta</button>
+          <button mat-icon-button [matMenuTriggerFor]="menu" class="icon-button-small">
+            <avatar
+              [name]="pedro"
+              [photoUrl]="photo"
+              width="30px"
+              height="30px"
+              borderRadius="50%"
+            ></avatar>
+          </button>
           <mat-menu #menu="matMenu">
             <button mat-menu-item routerLink="/profile">Meu perfil</button>
             @if (mustShowSettingsLink()) {
@@ -58,3 +66,4 @@
     </div>
   }
 </mat-toolbar>
+<mat-divider></mat-divider>

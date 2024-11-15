@@ -12,6 +12,7 @@ import {AuthService} from "../../data-access/auth.service";
 import {MatIconModule} from "@angular/material/icon";
 import {ThemeService} from "../../../shared/data-access/theme.service";
 import {MatSlideToggleModule} from "@angular/material/slide-toggle";
+import {AvatarComponent} from "../avatar/avatar.component";
 
 @Component({
   selector: 'wheres-header',
@@ -29,7 +30,8 @@ import {MatSlideToggleModule} from "@angular/material/slide-toggle";
     MatMenuModule,
     MatDividerModule,
     MatIconModule,
-    MatSlideToggleModule
+    MatSlideToggleModule,
+    AvatarComponent
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
@@ -43,6 +45,8 @@ export class HeaderComponent implements OnInit {
   isLoggedIn: boolean = false;
   isLoading = false;
   currentRoute: string = '';
+  pedro = 'pedro'; // TODO passar o nome via input
+  photo = undefined; // TODO passar a foto via input
 
   constructor(private router: Router,
               private route: ActivatedRoute) { }

@@ -52,25 +52,3 @@ mat-toolbar{
   --background-color: pink;
   margin: auto;
 }
-
-.avatar-button {
-  all: unset;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  cursor: pointer;
-  overflow: hidden;
-}
-
-.avatar-button:hover,
-.avatar-button:focus {
-  outline: none;
-  box-shadow: none;
-}
-
-.avatar-button img,
-.avatar-button .default-avatar {
-  border-radius: 50%;
-}
-

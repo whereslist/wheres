@@ -2,7 +2,6 @@
 html,
 body {
   height: 100%;
-  --background-color: #FFFAFA;
 }
 
 img {
@@ -78,3 +77,55 @@ body {
   font-size: 14px;
   color: #777;
 }
+
+button[mat-icon-button] {
+  --large-size-button: 80px;
+  --large-size-icon: 48px;
+
+  &.icon-button-large {
+    width: var(--large-size-button);
+    height: var(--large-size-button);
+    line-height: var(--large-size-button);
+  }
+
+  &.icon-button-large .mat-icon {
+    font-size: var(--large-size-icon);
+    width: var(--large-size-icon);
+    height: var(--large-size-icon);
+    line-height: var(--large-size-icon);
+  }
+
+  &.icon-button-large .mat-button-ripple {
+    font-size: inherit;
+    width: inherit;
+    height: inherit;
+    line-height: inherit;
+  }
+
+  --small-size-button: 24px;
+  --small-size-icon: 18px;
+
+  &.icon-button-small {
+    width: var(--small-size-button);
+    height: var(--small-size-button);
+    line-height: var(--small-size-button);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &.icon-button-small .mat-icon {
+    font-size: var(--small-size-icon);
+    width: var(--small-size-icon);
+    height: var(--small-size-icon);
+    line-height: var(--small-size-icon);
+  }
+
+  &.icon-button-small .mat-button-ripple {
+    font-size: inherit;
+    width: inherit;
+    height: inherit;
+    line-height: inherit;
+  }
+}
+

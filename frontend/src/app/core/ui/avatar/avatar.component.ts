@@ -19,6 +19,8 @@ export class AvatarComponent {
   @Input() height: string = '250px';
   @Input() borderRadius: string = '10px';
 
+  private fontSize: string = '144px';
+
   emojiMap: { [key: string]: string } = {
     A: '🐶', B: '🐱', C: '🦊', D: '🐻', E: '🐯', F: '🐸',
     G: '🐵', H: '🐼', I: '🐧', J: '🥚', K: '🐰', L: '🦁',
@@ -31,6 +33,14 @@ export class AvatarComponent {
     if (!name) return '🌟';
     const firstLetter = name.charAt(0).toUpperCase();
     return this.emojiMap[firstLetter as keyof typeof this.emojiMap] || '🌟';
+  }
+
+  getFontSize(): string {
+    if(this.borderRadius == '50%'){
+      return '30px';
+    } else {
+      return this.fontSize;
+    }
   }
 
   backgroundColor = '#00f074';
