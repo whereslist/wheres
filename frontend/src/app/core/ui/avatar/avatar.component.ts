@@ -21,6 +21,7 @@ export class AvatarComponent {
 
   private fontSize: string = '144px';
 
+  // TODO criar categoria de emojis
   emojiMap: { [key: string]: string } = {
     A: '🐶', B: '🐱', C: '🦊', D: '🐻', E: '🐯', F: '🐸',
     G: '🐵', H: '🐼', I: '🐧', J: '🥚', K: '🐰', L: '🦁',
@@ -29,19 +30,31 @@ export class AvatarComponent {
     Y: '🦉', Z: '🐞'
   };
 
+  // TODO criar categoria de cores
+  backgroundColor = '#00f074';
+
+  // TODO Usar algoritmo para selecionar o emoji
   getEmoji(name: string | undefined): string {
     if (!name) return '🌟';
     const firstLetter = name.charAt(0).toUpperCase();
     return this.emojiMap[firstLetter as keyof typeof this.emojiMap] || '🌟';
   }
 
+  // TODO usar algoritmo para selecionar a cor
+  getBackgroundColor(): string {
+    if (this.borderRadius == '50%') {
+      return 'white';
+    } else {
+      return this.backgroundColor;
+    }
+  }
+
   getFontSize(): string {
-    if(this.borderRadius == '50%'){
-      return '30px';
+    if (this.borderRadius == '50%') {
+      return '18px';
     } else {
       return this.fontSize;
     }
   }
 
-  backgroundColor = '#00f074';
 }

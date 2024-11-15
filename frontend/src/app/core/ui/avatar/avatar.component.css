@@ -1,6 +1,11 @@
 .avatar-container {
   position: relative;
   overflow: hidden;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avatar-container[style*="border-radius: 50%"] {
+  border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .avatar-container img,
@@ -27,5 +32,4 @@
 
 .default-avatar {
   font-size: 144px;
-  color: white;
 }
