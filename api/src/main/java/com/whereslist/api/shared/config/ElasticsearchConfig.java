@@ -25,7 +25,7 @@ public class ElasticsearchConfig extends ElasticsearchConfiguration {
     }
 
     private static SSLContext buildSSLContext() {
-        try (InputStream caCertStream = ElasticsearchConfig.class.getResourceAsStream("/ca.crt")) {
+        try (InputStream caCertStream = ElasticsearchConfig.class.getResourceAsStream("/certificates/ca.crt")) {
             if (caCertStream == null) {
                 throw new FileNotFoundException("Certificate file not found in classpath");
             }
