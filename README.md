@@ -90,7 +90,7 @@ Observação: Após gerar as imagens dos bancos, sempre que você precisar inici
 2. Após gerar as imagens no docker e com ele ainda rodando, será necessário copiar os certificados do Elasticsearch para a pasta do Java. Para isso, ainda na raiz `wheres-list/api`, digite o comando:
 
 ```shell
-docker cp api_es01_1:/usr/share/elasticsearch/config/certs/ca/ca.crt src/main/resources/certificates/
+docker cp api_es01_1:/usr/share/elasticsearch/config/certs/ca/ca.crt src/main/resources/certificates
 ```
 
 2. Abra outro terminal, se necessário, e digite:
