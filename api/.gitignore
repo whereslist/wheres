@@ -5,7 +5,7 @@ target/
 !**/src/test/**/target/
 
 ### Cert ###
-src/main/resources/ca.crt
+src/main/resources/certificates/ca.crt
 
 ### Local development files ###
 /local/**
