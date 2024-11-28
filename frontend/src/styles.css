@@ -102,7 +102,7 @@ button[mat-icon-button] {
     line-height: inherit;
   }
 
-  --small-size-button: 40px;
+  --small-size-button: 50px;
   --small-size-icon: 24px;
 
   &.icon-button-small {
