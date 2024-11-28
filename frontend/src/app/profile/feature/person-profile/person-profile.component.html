@@ -2,24 +2,22 @@
   @if (person) {
     <section class="person-container">
       <div class="person-info">
-        <div class="person-header">
-
+        <header class="person-header">
           <h2>
             <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
               <mat-icon>arrow_back</mat-icon>
             </button>
             {{ person.name }}
           </h2>
-
           <button class="follow-button" mat-stroked-button>Seguir</button>
-        </div>
+        </header>
 
         <span class="person-alias">&amp;{{ person.aliasName }}</span>
+        <p class="person-description">{{ person.description }}</p>
+      </div>
 
-        <div class="person-body">
-          <p>{{ person.description }}</p>
-          <avatar [name]="person.name" [photoUrl]="person.photoUrl"></avatar>
-        </div>
+      <div class="person-body">
+        <avatar [name]="person.name" [photoUrl]="person.photoUrl"></avatar>
       </div>
     </section>
 

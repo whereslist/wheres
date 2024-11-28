@@ -9,7 +9,7 @@ export const authGuard: CanActivateFn = (route, state) => {
   return inject(AuthService).isAuth().pipe(
     map(isAuth => {
       if (isAuth) {
-        window.location.href = '/';
+        window.location.href = '/feed';
         return false;
       }
       return true;

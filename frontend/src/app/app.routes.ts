@@ -15,9 +15,11 @@ import {ProfileComponent} from './profile/feature/profile/profile.component';
 import {AboutComponent} from './core/ui/about/about.component';
 import {PersonProfileComponent} from './profile/feature/person-profile/person-profile.component';
 import {SearchOverviewComponent} from "./search/feature/search-overview/search-overview.component";
+import {FeedComponent} from "./core/feature/feed/feed.component";
 
 export const APP_ROUTES: Routes = [
   { path: 'search', title: 'Search', component: SearchOverviewComponent },
+  { path: 'feed', title: 'Feed', component: FeedComponent},
   { path: 'categories', title: 'Categories', component: CategoryComponent },
 	{ path: 'login', title: 'Login', component: LoginComponent, canActivate: [authGuard] },
 	{ path: 'register', title: 'Register', component: RegisterComponent, canActivate: [authGuard] },
@@ -31,6 +33,6 @@ export const APP_ROUTES: Routes = [
 	{ path: 'profile', title: 'Profile', component: PersonProfileComponent, canActivate: [loggedInGuard] },
 	{ path: 'page-not-found', title: 'Page not found', component: PageNotFoundComponent },
 	{ path: ':aliasName', title: 'Profile', component: ProfileComponent },
-	{ path: '', title: 'Wheres', component: HomeComponent },
+	{ path: '', title: 'Wheres', component: HomeComponent, canActivate: [authGuard] },
 	{ path: '**', title: 'Page not found', component: PageNotFoundComponent }
 ];

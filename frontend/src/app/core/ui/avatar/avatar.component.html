@@ -7,7 +7,7 @@
   }"
 >
   @if (photoUrl) {
-    <img [ngSrc]="photoUrl" fill alt=name>
+    <img [ngSrc]="photoUrl" fill alt="{{name}}">
   } @else {
     <div class="default-avatar" [ngStyle]="{
     'font-size': getFontSize(),

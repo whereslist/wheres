@@ -44,6 +44,9 @@ mat-toolbar{
   font-size: large;
   margin: auto;
   text-decoration: none;
+  --color: #f99c57;
+  color: #4B4B4B;
+  --font-weight: bold;
 }
 
 .search-input {

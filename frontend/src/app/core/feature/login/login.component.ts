@@ -44,7 +44,7 @@ export class LoginComponent {
     this.authService.login(this.formLogin.value as LoginRequest).subscribe(
       {
         next: () => {
-          window.location.href = '/';
+          window.location.href = '/feed';
         },
         error: (error) => { this._snackBar.open('Falha no login. Verifique suas informações.', 'Fechar'); }
       });
