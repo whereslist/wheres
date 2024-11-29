@@ -1,4 +1,4 @@
-package com.whereslist.api.categorySection;
+package com.whereslist.api.categorySection.control;
 
 import com.whereslist.api.categorySection.boundary.CategorySectionResponseDTO;
 import com.whereslist.api.categorySection.boundary.CategorySectionService;

@@ -1,4 +1,4 @@
-package com.whereslist.api.categorySection;
+package com.whereslist.api.categorySection.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.text.entity.Text;
