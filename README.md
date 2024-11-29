@@ -27,7 +27,8 @@ Neste repositório, você encontrará a versão atual do projeto List do Wheres 
 
 | Nome                             | Versão   | Uso                           | Configuração                                        |
 | -------------------------------- | -------- | ----------------------------- | --------------------------------------------------- |
-| **Maven**                        | 3.9.9    | Dependências                  | [Setup](doc/setup.md)                               |
+| **Java**                         | 21 (LTS) | Linguagem de Programação      | [Setup](docs/setup.md)                              |
+| **Maven**                        | 3.9.9    | Dependências                  | [Setup](docs/setup.md)                              |
 | **Docker**                       | Última   | Container                     | [Site oficial](https://docs.docker.com/desktop/)    |
 
 #### Frontend:
