@@ -15,7 +15,7 @@ public interface CategoryDivisionRepository extends JpaRepository<CategoryDivisi
     List<CategoryDivision> findByLanguageCodeForTextTranslations(@Param("languageCode") String languageCode);
 
     @Query("SELECT cd FROM CategoryDivision cd " + "JOIN cd.categorySection s " + "JOIN cd.text t " + "JOIN t.translations tr "
-            + "WHERE s = :section AND tr.language.languageCode = :languageCode")
+            + "WHERE s = :categorySection AND tr.language.languageCode = :languageCode")
     List<CategoryDivision> findByCategorySectionAndLanguageCodeForTextTranslations(@Param("categorySection") CategorySection categorySection, @Param("languageCode") String languageCode);
 
 }

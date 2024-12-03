@@ -13,6 +13,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/public")
 public class CategoryController {
+
     private final CategoryService categoryService;
     private final CategoryMapper categoryMapper;
 
