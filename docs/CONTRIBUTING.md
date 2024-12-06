@@ -32,7 +32,7 @@ Utilize os templates específicos para cada tipo de issue:
 Siga o padrão:
 
 ```
-<tipo>: <descrição breve>
+<tipo>(#<numero da issue>): <descrição breve>
 ```
 
 ### Tipos de Commits
@@ -44,11 +44,15 @@ Siga o padrão:
 - **refactor**: Alterações que melhoram o código sem adicionar funcionalidades ou corrigir bugs.
 - **test**: Adição ou correção de testes.
 - **chore**: Atualizações de tarefas de build ou ferramentas auxiliares.
+- **perf**: Usado para mudanças que melhoram o desempenho.
+- **ci**: Usado para alterações na configuração de integração contínua (Continuous Integration).
+- **build**: Usado para mudanças que afetam o processo de build ou dependências.
+- **revert**: Usado para reverter um commit anterior.
 
 ### Exemplos
 
-- `feat: adicionar validação de email no formulário de cadastro`
-- `fix: corrigir erro de null pointer no módulo de autenticação`
+- `feat(#42): adiciona validação de email no formulário de cadastro`
+- `fix(#144): corrigi erro de null pointer no módulo de autenticação`
 
 ## Pull Requests
 
@@ -60,21 +64,25 @@ Siga o padrão:
   - **Por que foi feito**: Explique a motivação por trás das mudanças.
   - **Como testar**: Instruções para testar as alterações.
 
+Exemplo:
+
+- `feat(#42): adiciona validação de email no formulário de cadastro`
+
 ## Estrutura de Branches
 
 Use o seguinte padrão para nomear branches:
 
 ```
-<numero_da_issue>-<descricao-kebab-case>
+<tipo>/<numero_da_issue>-<descricao-kebab-case>
 ```
 
 ### Exemplo
 
 - Para a issue **#3 Cria documento de BPMN**:
 
-  ```
-  3-cria-documento-de-bpmn
-  ```
+```
+docs/3-cria-documento-de-bpmn
+```
 
 ## Comentários no Código
 
