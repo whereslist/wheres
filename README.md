@@ -27,8 +27,8 @@ Neste repositório, você encontrará a versão atual do projeto List do Wheres 
 
 | Nome                             | Versão   | Uso                           | Configuração                                        |
 | -------------------------------- | -------- | ----------------------------- | --------------------------------------------------- |
-| **Java**                         | 21 (LTS) | Linguagem de Programação      | [Setup](docs/setup.md)                              |
-| **Maven**                        | 3.9.9    | Dependências                  | [Setup](docs/setup.md)                              |
+| **Java**                         | 21 (LTS) | Linguagem de Programação      | [Setup](docs/SETUP.md)                              |
+| **Maven**                        | 3.9.9    | Dependências                  | [Setup](docs/SETUP.md)                              |
 | **Docker**                       | Última   | Container                     | [Site oficial](https://docs.docker.com/desktop/)    |
 
 #### Frontend:
@@ -40,9 +40,9 @@ Neste repositório, você encontrará a versão atual do projeto List do Wheres 
 | **npm**                          | Compatível com Node| Gerenciador de pacotes            | Automático com nvm                                 |
 
 
-- Para dúvidas de instalação de alguma das dependências, consulte [Setup](docs/setup.md).
-- Para dúvidas da arquitetura, consulte [Arquitetura](docs/architecture.md)
-- Para dúvidas de padrões, consulte [Padrões](docs/patterns.md)
+- Para dúvidas de instalação de alguma das dependências, consulte [Setup](docs/SETUP.md).
+- Para dúvidas da arquitetura, consulte [Arquitetura](docs/ARCHITECTURE.md.md)
+- Para dúvidas de padrões, consulte [Padrões](docs/PATTERN.md)
 
 #### Rotas principais:
 
@@ -131,3 +131,5 @@ npm run start
 ```
 
 ### Políticas do Projeto
+
+- Para ver como contribuir, consulte [O guia de contribuição](docs/CONTRIBUTING.md)
