@@ -10,10 +10,10 @@
     <img [ngSrc]="photoUrl" fill alt="{{name}}">
   } @else {
     <div class="default-avatar" [ngStyle]="{
-    'font-size': getFontSize(),
-    'background-color': getBackgroundColor()
+    'font-size': computedFontSize,
+    'background-color': '#f99c57'
     }">
-      {{ getEmoji(name) }}
+      {{ firstLetter }}
     </div>
   }
 </div>

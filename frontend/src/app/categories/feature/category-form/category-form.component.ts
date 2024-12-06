@@ -5,7 +5,7 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Observable, map, startWith } from 'rxjs';
-import { CategoryResponse } from 'src/app/core/data-access/model/category-response';
+import { CategoryResponse } from '../../model/category-response';
 import { CategoryService } from '../../data-access/category.service';
 
 @Component({

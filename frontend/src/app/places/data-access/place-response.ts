@@ -1,4 +1,4 @@
-import { CategoryResponse } from "src/app/core/data-access/model/category-response";
+import { CategoryResponse } from "../../categories/model/category-response";
 import { AliasResponse } from "src/app/shared/data-access/model/alias";
 
 export interface PlaceResponse{

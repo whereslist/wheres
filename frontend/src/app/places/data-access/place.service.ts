@@ -4,7 +4,7 @@ import { environment } from 'src/environments/environment';
 import { PlaceRequest } from './place-request';
 import { Observable } from 'rxjs';
 import { PlaceResponse } from './place-response';
-import { CategoryResponse } from 'src/app/core/data-access/model/category-response';
+import { CategoryResponse } from '../../categories/model/category-response';
 
 @Injectable({ providedIn: 'root' })
 export class PlaceService {
