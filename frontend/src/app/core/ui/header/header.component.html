@@ -4,7 +4,7 @@
       <!-- Left container -->
       <div class="left-container">
         @if (mustShowTitle()) {
-          <a href="/" (click)="goToHome()" class="title">WHERES</a>
+          <a (click)="goToHome()" class="title">WHERES</a>
         }
       </div>
       <!-- Input container -->
@@ -31,20 +31,22 @@
         -->
         @if (!isLoggedIn) {
           @if (mustShowRegisterLink()) {
-            <button mat-flat-button routerLink="/register">Cadastrar</button>
+            <button color="accent" mat-flat-button routerLink="/register">Cadastrar</button>
           }
           @if (mustShowLoginLink()) {
             <button mat-flat-button routerLink="/login">Entrar</button>
           }
         } @else if (isLoggedIn) {
           <button mat-icon-button [matMenuTriggerFor]="menu" class="icon-button-small">
-            <avatar
-              [name]="pedro"
-              [photoUrl]="photo"
-              width="40px"
-              height="40px"
-              borderRadius="50%"
-            ></avatar>
+            @if(user){
+              <avatar
+                [name]="user.name"
+                [photoUrl]="user.photoUrl"
+                width="40px"
+                height="40px"
+                borderRadius="50%"
+              ></avatar>
+            }
           </button>
           <mat-menu #menu="matMenu">
             <button mat-menu-item routerLink="/profile">Meu perfil</button>

@@ -52,6 +52,12 @@ public class AccountController {
                 .orElseThrow(() -> new RecordNotFoundException("User"));
     }
 
+    @GetMapping("/auth/accounts/current-user")
+    public UserAccountResponseDTO getCurrentUserAccount() {
+        return accountService.getAccount().map(accountResponseMapper::toUserAccountDTO)
+                .orElseThrow(() -> new RecordNotFoundException("User"));
+    }
+
     @GetMapping("/public/accounts/{username}")
     public boolean isUsernameExists(@PathVariable @NotBlank String username) {
         return accountService.findAccountByUsername(username).isPresent();

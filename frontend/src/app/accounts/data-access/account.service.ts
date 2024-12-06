@@ -1,4 +1,4 @@
-import { HttpClient } from "@angular/common/http";
+import {HttpClient} from "@angular/common/http";
 import {AccountRequest} from "./model/account-request";
 import {Observable} from "rxjs";
 import {environment} from "src/environments/environment";
@@ -6,6 +6,7 @@ import {inject, Injectable} from "@angular/core";
 import {AccountBasicInformation} from "./model/account-basic-information";
 import {UsernameRequest} from "../../core/data-access/model/username-request";
 import {PasswordRequest} from "../../core/data-access/model/password-request";
+import {UserAccountResponse} from "./model/user-account-response";
 
 @Injectable({providedIn: 'root'})
 export class AccountService {
@@ -17,6 +18,10 @@ export class AccountService {
     return this.httpClient.get<any>(`${this.url}/auth/accounts/current`);
   }
 
+  getUserAccount(): Observable<UserAccountResponse> {
+    return this.httpClient.get<UserAccountResponse>(`${this.url}/auth/accounts/current-user`);
+  }
+
   isUsernameExists(username: string): Observable<boolean> {
     return this.httpClient.get<boolean>(`${this.url}/public/accounts/${username}`);
   }
@@ -26,7 +31,7 @@ export class AccountService {
   }
 
   findAccountSecurityDetailsByUsername(username: string): Observable<any> {
-    return this.httpClient.post<{ redirectUrl: string }>(`${this.url}/public/accounts/find-security-detail`, { username });
+    return this.httpClient.post<{ redirectUrl: string }>(`${this.url}/public/accounts/find-security-detail`, {username});
   }
 
   changePassword(record: PasswordRequest): Observable<any> {

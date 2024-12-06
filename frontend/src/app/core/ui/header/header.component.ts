@@ -1,10 +1,10 @@
 import {Component, inject, OnInit} from '@angular/core';
-import { MatToolbarModule } from '@angular/material/toolbar';
+import {MatToolbarModule} from '@angular/material/toolbar';
 
-import { CommonModule } from '@angular/common';
+import {CommonModule} from '@angular/common';
 import {ActivatedRoute, NavigationEnd, Router, RouterLink} from '@angular/router';
-import { SearchInputComponent } from '../../../search/feature/search-input/search-input.component';
-import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
+import {SearchInputComponent} from '../../../search/feature/search-input/search-input.component';
+import {WheresLogoComponent} from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
 import {MatButton, MatButtonModule} from "@angular/material/button";
 import {MatDivider, MatDividerModule} from "@angular/material/divider";
 import {MatMenuItem, MatMenuModule} from "@angular/material/menu";
@@ -13,6 +13,9 @@ import {MatIconModule} from "@angular/material/icon";
 import {ThemeService} from "../../../shared/data-access/theme.service";
 import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 import {AvatarComponent} from "../avatar/avatar.component";
+import {SharedAccountService} from "../../../shared/data-access/shared-account.service";
+import {NavigationService} from "../../../shared/data-access/navigation.service";
+import {UserAccountResponse} from "../../../accounts/data-access/model/user-account-response";
 
 @Component({
   selector: 'wheres-header',
@@ -39,27 +42,29 @@ import {AvatarComponent} from "../avatar/avatar.component";
 export class HeaderComponent implements OnInit {
 
   private authService = inject(AuthService);
+  private sharedAccountService = inject(SharedAccountService);
+  private navigationService = inject(NavigationService);
   themeService: ThemeService = inject(ThemeService);
 
   query!: string;
   isLoggedIn: boolean = false;
   isLoading = false;
   currentRoute: string = '';
-  pedro = 'pedro'; // TODO passar o nome via input
-  photo = undefined; // TODO passar a foto via input
+  user: UserAccountResponse | null = null;
 
   constructor(private router: Router,
-              private route: ActivatedRoute) { }
+              private route: ActivatedRoute) {
+  }
 
   ngOnInit(): void {
 
     this.currentRoute = this.router.url;
 
-    this.authService.isAuth().subscribe(isAuth => {
+    this.sharedAccountService.user$.subscribe(user => {
+      this.user = user;
       this.isLoading = true;
-      this.isLoggedIn = isAuth;
+      this.isLoggedIn = !!user;
     });
-
 
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
@@ -69,7 +74,7 @@ export class HeaderComponent implements OnInit {
     })
 
     this.route.queryParams.subscribe(params => {
-      if(params){
+      if (params) {
         this.query = params['q'];
       }
     });
@@ -91,7 +96,11 @@ export class HeaderComponent implements OnInit {
   }
 
   goToHome(): void {
-    window.location.href = '/';
+    if (this.isLoggedIn) {
+      this.navigationService.navigate('/feed');
+    } else {
+      this.navigationService.navigate('/');
+    }
   }
 
   mustShowLoginLink(): boolean {
@@ -116,6 +125,7 @@ export class HeaderComponent implements OnInit {
 
   logout(): void {
     this.authService.logout().subscribe(() => {
+      this.sharedAccountService.clearAccount();
       localStorage.clear();
       window.location.href = '/login';
     });

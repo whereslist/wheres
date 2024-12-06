@@ -1,14 +1,11 @@
 package com.whereslist.api.category.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.whereslist.api.categoryDivision.Division;
-import com.whereslist.api.place.entity.Place;
+import com.whereslist.api.categoryDivision.entity.CategoryDivision;
 import com.whereslist.api.text.entity.Text;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import lombok.*;
-
-import java.util.List;
 
 /**
  * The category of the resource, with section, division, group and a specific
@@ -25,8 +22,7 @@ import java.util.List;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public final class
-Category {
+public final class Category {
 
     /**
      * The unique identifier of the category.
@@ -50,19 +46,12 @@ Category {
     private Text text;
 
     /**
-     * The establishments of the category.
-     */
-    @JsonIgnore
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "category", fetch = FetchType.LAZY, orphanRemoval = true)
-    private List<Place> places;
-
-    /**
      * The division of the category.
      */
-    @JoinColumn(name = "division_id")
-    @OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false, orphanRemoval = true)
+    @JoinColumn(name = "category_division_id")
+    @ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false)
     @Valid
-    private Division division;
+    private CategoryDivision categoryDivision;
 
     public String getName() {
         return this.text.getTextTranslated(name);

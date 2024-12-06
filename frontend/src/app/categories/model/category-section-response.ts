@@ -1,4 +1,4 @@
-export interface CategoryDivisionResponse {
+export interface CategorySectionResponse {
   id: number;
   name: string;
 }

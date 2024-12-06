@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {NgOptimizedImage, NgStyle} from "@angular/common";
 
 @Component({
@@ -11,7 +11,7 @@ import {NgOptimizedImage, NgStyle} from "@angular/common";
   templateUrl: './avatar.component.html',
   styleUrl: './avatar.component.css'
 })
-export class AvatarComponent {
+export class AvatarComponent implements OnInit {
 
   @Input() name: string = '';
   @Input() photoUrl?: string = '';
@@ -19,34 +19,19 @@ export class AvatarComponent {
   @Input() height: string = '250px';
   @Input() borderRadius: string = '10px';
 
+  public firstLetter: string = '';
+  public computedFontSize: string = '';
+
   private fontSize: string = '144px';
 
-  // TODO criar categoria de emojis
-  emojiMap: { [key: string]: string } = {
-    A: '🐶', B: '🐱', C: '🦊', D: '🐻', E: '🐯', F: '🐸',
-    G: '🐵', H: '🐼', I: '🐧', J: '🥚', K: '🐰', L: '🦁',
-    M: '🐮', N: '🐷', O: '🐴', P: '🐺', Q: '🐦', R: '🐤',
-    S: '🐍', T: '🐢', U: '🦄', V: '🐙', W: '🐳', X: '🐋',
-    Y: '🦉', Z: '🐞'
-  };
-
-  // TODO criar categoria de cores
-  backgroundColor = '#00f074';
-
-  // TODO Usar algoritmo para selecionar o emoji
-  getEmoji(name: string | undefined): string {
-    if (!name) return '🌟';
-    const firstLetter = name.charAt(0).toUpperCase();
-    return this.emojiMap[firstLetter as keyof typeof this.emojiMap] || '🌟';
+  ngOnInit(): void {
+    this.firstLetter = this.getFirstLetter(this.name);
+    this.computedFontSize = this.getFontSize();
   }
 
-  // TODO usar algoritmo para selecionar a cor
-  getBackgroundColor(): string {
-    if (this.borderRadius == '50%') {
-      return 'white';
-    } else {
-      return this.backgroundColor;
-    }
+  getFirstLetter(name: string | undefined): string {
+    if (!name) return '';
+    return name.charAt(0).toUpperCase();
   }
 
   getFontSize(): string {

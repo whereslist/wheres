@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
 import {HeaderComponent} from './core/ui/header/header.component';
 import {NavbarComponent} from './core/ui/navbar/navbar.component';
@@ -8,6 +8,9 @@ import {FooterComponent} from './core/ui/footer/footer.component';
 import {CategoryComponent} from './categories/feature/category/category.component';
 import {CommonModule} from "@angular/common";
 import {NavigationService} from "./shared/data-access/navigation.service";
+import {AuthService} from "./core/data-access/auth.service";
+import {SharedAccountService} from "./shared/data-access/shared-account.service";
+import {AccountService} from "./accounts/data-access/account.service";
 
 @Component({
   selector: 'app-root',
@@ -25,9 +28,22 @@ import {NavigationService} from "./shared/data-access/navigation.service";
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
 
+  private accountService = inject(AccountService);
+  private authService = inject(AuthService);
+  private sharedAccountService = inject(SharedAccountService);
   private navigationService = inject(NavigationService);
+
+  ngOnInit(): void {
+    this.authService.isAuth().subscribe(isAuthenticated => {
+      if (isAuthenticated) {
+        this.accountService.getUserAccount().subscribe(user => {
+          this.sharedAccountService.setAccount(user);
+        });
+      }
+    });
+  }
 
   mustShowHeader(): boolean {
     const prohibitedRoutes = ['/about'];

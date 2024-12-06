@@ -1,19 +1,20 @@
-import { Injectable } from "@angular/core";
-import { BehaviorSubject } from "rxjs";
-import { AccountResponse } from "src/app/accounts/data-access/model/account-response";
+import {Injectable} from "@angular/core";
+import {BehaviorSubject, Observable} from "rxjs";
+import {UserAccountResponse} from "../../accounts/data-access/model/user-account-response";
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
 export class SharedAccountService {
-    private accountSubject = new BehaviorSubject<AccountResponse | null>(null);
-    account$ = this.accountSubject.asObservable();
 
-    setAccount(account: AccountResponse) {
-        this.accountSubject.next(account);
-    }
+  private userSubject = new BehaviorSubject<any | null>(null);
+  public user$: Observable<any | null> = this.userSubject.asObservable();
 
-    clearAccount() {
-        this.accountSubject.next(null);
-    }
+  setAccount(account: UserAccountResponse) {
+    this.userSubject.next(account);
+  }
+
+  clearAccount() {
+    this.userSubject.next(null);
+  }
 }

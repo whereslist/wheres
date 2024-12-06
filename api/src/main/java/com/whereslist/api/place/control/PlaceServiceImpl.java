@@ -43,6 +43,7 @@ import java.util.Optional;
 @Validated
 @Service
 public class PlaceServiceImpl implements PlaceService {
+
     private final PlaceRepository placeRepository;
     private final PlaceElasticsearchRepository placeElasticsearchRepository;
     private final AliasService aliasService;

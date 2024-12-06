@@ -15,18 +15,4 @@ public class CategoryMapper {
 		return new CategoryDTO(category.getId(), category.getName());
 	}
 
-	public Category toCategory(CategoryDTO categoryDTO) {
-		if (categoryDTO == null) {
-			return null;
-		}
-		Category category = new Category();
-		if (categoryDTO.id() != null) {
-			category.setId(categoryDTO.id());
-		}
-		if (categoryDTO.name() != null) {
-			category.setName(categoryDTO.name());
-		}
-		return category;
-	}
-
 }
