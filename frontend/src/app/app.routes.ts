@@ -19,7 +19,7 @@ import {FeedComponent} from "./core/feature/feed/feed.component";
 export const APP_ROUTES: Routes = [
   {path: 'search', title: 'Search', component: SearchOverviewComponent, canActivate: [authGuard]},
   {path: 'feed', title: 'Feed', component: FeedComponent, canActivate: [authGuard]},
-  {path: 'categories', title: 'Categories', component: CategoryComponent},
+  {path: 'categories', title: 'Categories', component: CategoryComponent, canActivate: [authGuard]},
   {
     path: 'login',
     title: 'Login',
@@ -87,8 +87,8 @@ export const APP_ROUTES: Routes = [
     canActivate: [authGuard],
     data: {isLoggedInRequired: true}
   },
-  {path: 'page-not-found', title: 'Page not found', component: PageNotFoundComponent},
-  {path: ':aliasName', title: 'Profile', component: ProfileComponent},
+  {path: 'page-not-found', title: 'Page not found', component: PageNotFoundComponent, canActivate: [authGuard]},
+  {path: ':aliasName', title: 'Profile', component: ProfileComponent, canActivate: [authGuard]},
   {path: '', title: 'Wheres', component: HomeComponent, canActivate: [authGuard], data: {isLoggedInRequired: false}},
-  {path: '**', title: 'Page not found', component: PageNotFoundComponent}
+  {path: '**', title: 'Page not found', component: PageNotFoundComponent, canActivate: [authGuard]}
 ];
