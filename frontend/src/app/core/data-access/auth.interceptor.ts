@@ -11,7 +11,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(req).pipe(
     catchError((error) => {
-      if ((error.status === 401 || error.status === 403) && !sharedAccountService.user$) {
+      if ((error.status === 403 && !sharedAccountService.user$) || error.status === 401) {
         sharedAccountService.clearAccount();
         navigationService.navigate('/login');
       }
