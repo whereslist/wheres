@@ -68,7 +68,7 @@ export class RegisterComponent {
       {
         next: () => {
           this._snackBar.open('Conta criada com sucesso.', 'Ok');
-          this.router.navigate(['/login']);
+          this.navigationService.navigate('/login');
         },
         error: () => {
           this._snackBar.open('Falha ao criar uma conta.', 'Fechar');
