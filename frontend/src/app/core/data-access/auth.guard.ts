@@ -24,8 +24,6 @@ export const authGuard: CanActivateFn = (route, state) => {
             if (isLoggedInRequired || isPublic) {
               return true;
             } else {
-              console.log('isLoggedInRequired', isLoggedInRequired);
-              console.log('isPublic', isPublic);
               navigationService.navigate('/feed');
               return false;
             }
