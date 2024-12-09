@@ -17,60 +17,66 @@ import {SearchOverviewComponent} from "./search/feature/search-overview/search-o
 import {FeedComponent} from "./core/feature/feed/feed.component";
 
 export const APP_ROUTES: Routes = [
-  {path: 'search', title: 'Search', component: SearchOverviewComponent, canActivate: [authGuard]},
-  {path: 'feed', title: 'Feed', component: FeedComponent, canActivate: [authGuard]},
-  {path: 'categories', title: 'Categories', component: CategoryComponent, canActivate: [authGuard]},
+  {
+    path: 'search',
+    title: 'Search',
+    component: SearchOverviewComponent,
+    canActivate: [authGuard],
+    data: {isPublic: true}
+  },
+  {
+    path: 'feed',
+    title: 'Feed',
+    component: FeedComponent,
+    canActivate: [authGuard],
+    data: {isLoggedInRequired: true}
+  },
+  {
+    path: 'categories',
+    title: 'Categories',
+    component: CategoryComponent,
+    canActivate: [authGuard],
+    data: {isPublic: true}
+  },
   {
     path: 'login',
     title: 'Login',
     component: LoginComponent,
     canActivate: [authGuard],
-    data: {isLoggedInRequired: false}
   },
   {
     path: 'register',
     title: 'Register',
     component: RegisterComponent,
     canActivate: [authGuard],
-    data: {isLoggedInRequired: false}
   },
   {
     path: 'find-account',
     title: 'Find account',
     component: FindAccountComponent,
     canActivate: [authGuard],
-    data: {isLoggedInRequired: false}
   },
   {
     path: 'about',
     title: 'About',
     component: AboutComponent,
     canActivate: [authGuard],
-    data: {isLoggedInRequired: false}
   },
   {
     path: 'questions-validation',
     title: 'Questions validation',
     component: QuestionsValidationComponent,
     canActivate: [authGuard, securityDetailGuard],
-    data: {isLoggedInRequired: false}
   },
   {
     path: 'change-password',
     title: 'Change password',
     component: ChangePasswordComponent,
     canActivate: [authGuard, securityDetailGuard],
-    data: {isLoggedInRequired: false}
   },
   {
     path: 'my-creations',
     loadChildren: () => import('./creations/creations.routes').then(r => r.CREATION_ROUTES),
-    canActivateChild: [authGuard],
-    data: {isLoggedInRequired: true}
-  },
-  {
-    path: 'settings',
-    loadChildren: () => import('./settings/settings.routes').then(r => r.SETTINGS_ROUTES),
     canActivateChild: [authGuard],
     data: {isLoggedInRequired: true}
   },
@@ -81,14 +87,42 @@ export const APP_ROUTES: Routes = [
     data: {isLoggedInRequired: true}
   },
   {
+    path: 'settings',
+    loadChildren: () => import('./settings/settings.routes').then(r => r.SETTINGS_ROUTES),
+    canActivateChild: [authGuard],
+    data: {isLoggedInRequired: true}
+  },
+  {
     path: 'profile',
     title: 'Profile',
     component: PersonProfileComponent,
     canActivate: [authGuard],
     data: {isLoggedInRequired: true}
   },
-  {path: 'page-not-found', title: 'Page not found', component: PageNotFoundComponent, canActivate: [authGuard]},
-  {path: ':aliasName', title: 'Profile', component: ProfileComponent, canActivate: [authGuard]},
-  {path: '', title: 'Wheres', component: HomeComponent, canActivate: [authGuard], data: {isLoggedInRequired: false}},
-  {path: '**', title: 'Page not found', component: PageNotFoundComponent, canActivate: [authGuard]}
+  {
+    path: 'page-not-found',
+    title: 'Page not found',
+    component: PageNotFoundComponent,
+    canActivate: [authGuard]
+  },
+  {
+    path: ':aliasName',
+    title: 'Profile',
+    component: ProfileComponent,
+    canActivate: [authGuard],
+    data: {isPublic: true}
+  },
+  {
+    path: '',
+    title: 'Wheres',
+    component: HomeComponent,
+    canActivate: [authGuard],
+  },
+  {
+    path: '**',
+    title: 'Page not found',
+    component: PageNotFoundComponent,
+    canActivate: [authGuard],
+    data: {isPublic: true}
+  }
 ];

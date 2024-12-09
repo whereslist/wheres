@@ -11,6 +11,7 @@ import com.whereslist.api.shared.exception.RecordNotFoundException;
 import com.whereslist.api.shared.exception.ValidationDetail;
 import com.whereslist.api.shared.exception.ValidationErrorResponse;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.beans.BeanInstantiationException;
 import org.springframework.beans.factory.BeanCreationException;
@@ -22,6 +23,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.validation.FieldError;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -59,9 +61,26 @@ public class ControllerAdvice {
      * @return the message.
      */
     @ExceptionHandler(AuthenticationException.class)
-    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
     public String handleAuthenticationException(AuthenticationException authenticationException) {
         return authenticationException.getMessage();
+    }
+
+    /**
+     * Handle the Spring Framework HttpRequestMethodNotSupportedException.
+     *
+     * @param httpRequestMethodNotSupportedException the exception.
+     * @param response                               the http response.
+     * @return the message.
+     */
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public String handleExceptions(HttpRequestMethodNotSupportedException httpRequestMethodNotSupportedException, HttpServletResponse response) {
+        if (response.getStatus() == HttpServletResponse.SC_UNAUTHORIZED) {
+            response.setHeader("WWW-Authenticate", "");
+        }
+
+        return httpRequestMethodNotSupportedException.getMessage();
     }
 
     /**
@@ -144,7 +163,7 @@ public class ControllerAdvice {
 
     @ExceptionHandler(IllegalStateException.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public String handleIllegalStateException(IllegalStateException illegalStateException){
+    public String handleIllegalStateException(IllegalStateException illegalStateException) {
         return illegalStateException.getMessage();
     }
 

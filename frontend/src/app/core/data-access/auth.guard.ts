@@ -1,17 +1,18 @@
 import {inject} from '@angular/core';
 import {CanActivateFn} from '@angular/router';
 import {AuthService} from './auth.service';
-import {Router} from '@angular/router';
 import {map, switchMap, of} from 'rxjs';
 import {AccountService} from "../../accounts/data-access/account.service";
 import {SharedAccountService} from "../../shared/data-access/shared-account.service";
+import {NavigationService} from "../../shared/data-access/navigation.service";
 
 export const authGuard: CanActivateFn = (route, state) => {
-  const isLoggedInRequired = route.data?.['isLoggedInRequired'] ?? true;
+  const isLoggedInRequired = route.data?.['isLoggedInRequired'] ?? false;
+  const isPublic = route.data?.['isPublic'] ?? false;
   const authService = inject(AuthService);
   const accountService = inject(AccountService);
+  const navigationService = inject(NavigationService);
   const sharedAccountService = inject(SharedAccountService);
-  const router = inject(Router);
 
   return authService.isAuth().pipe(
     switchMap(isAuth => {
@@ -20,12 +21,14 @@ export const authGuard: CanActivateFn = (route, state) => {
           map(user => {
             sharedAccountService.setAccount(user);
 
-            if (!isLoggedInRequired) {
-              window.location.href = '/feed';
+            if (isLoggedInRequired || isPublic) {
+              return true;
+            } else {
+              console.log('isLoggedInRequired', isLoggedInRequired);
+              console.log('isPublic', isPublic);
+              navigationService.navigate('/feed');
               return false;
             }
-
-            return true;
           })
         );
       } else {
@@ -33,7 +36,7 @@ export const authGuard: CanActivateFn = (route, state) => {
         localStorage.clear();
 
         if (isLoggedInRequired) {
-          window.location.href = '/login';
+          navigationService.navigate('/login');
           return of(false);
         }
 

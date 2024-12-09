@@ -68,7 +68,7 @@ public class AccountController {
         try {
             accountService.create(accountCreateRequestDTO);
         } catch (Exception exception) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
         return ResponseEntity.ok().build();
     }

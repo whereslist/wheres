@@ -10,9 +10,9 @@ export const SETTINGS_ROUTES: Routes = [
     component: SettingsDetailComponent,
     children: [
       {path: '', redirectTo: 'my-account', pathMatch: 'full'},
-      {path: 'my-account', children: ACCOUNT_SETTINGS_ROUTES},
-      {path: 'my-profile', children: PERSON_SETTINGS_ROUTES},
-      {path: 'my-security', children: SECURITY_INFO_SETTINGS_ROUTES}
+      {path: 'my-account', children: ACCOUNT_SETTINGS_ROUTES, data: {isLoggedInRequired: true}},
+      {path: 'my-profile', children: PERSON_SETTINGS_ROUTES, data: {isLoggedInRequired: true}},
+      {path: 'my-security', children: SECURITY_INFO_SETTINGS_ROUTES, data: {isLoggedInRequired: true}}
     ]
   }
 ];
