@@ -1,5 +1,8 @@
 package com.whereslist.api.account.entity;
 
+import java.util.Arrays;
+import java.util.Optional;
+
 /**
  * Enum representing the different roles a user can have in the application.
  * These roles are used to manage access control and permissions.
@@ -23,23 +26,23 @@ public enum Role {
     /**
      * Represents a place manager who assists the place owner in managing place-related resources.
      */
-    ROLE_PLACE_MANAGER("place_manager"),
+    ROLE_PLACE_EDITOR("place_editor"),
     /**
-     * Represents an event organizer responsible for organizing events.
+     * Represents an event owner responsible for organizing events.
      */
-    ROLE_EVENT_ORGANIZER("event_organizer"),
+    ROLE_EVENT_OWNER("event_owner"),
     /**
      * Represents an event manager who assists the event organizer in managing events.
      */
-    ROLE_EVENT_MANAGER("event_manager"),
+    ROLE_EVENT_EDITOR("event_editor"),
     /**
      * Represents a product seller responsible for selling products.
      */
-    ROLE_PRODUCT_SELLER("product_seller"),
+    ROLE_PRODUCT_OWNER("product_owner"),
     /**
      * Represents a service provider who offers services.
      */
-    ROLE_SERVICE_PROVIDER("service_provider");
+    ROLE_SERVICE_OWNER("service_owner");
 
     private final String value;
 
@@ -49,6 +52,16 @@ public enum Role {
 
     public String getValue() {
         return value;
+    }
+
+    public static Role convertValue(String value) {
+        if (value == null) {
+            return null;
+        }
+        return Arrays.stream(values())
+                .filter(role -> role.getValue().equalsIgnoreCase(value))
+                .findFirst()
+                .orElse(null);
     }
 
 }

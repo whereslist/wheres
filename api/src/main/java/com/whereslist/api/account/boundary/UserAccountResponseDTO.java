@@ -1,4 +1,6 @@
 package com.whereslist.api.account.boundary;
 
-public record UserAccountResponseDTO(String name, String photoUrl, String aliasName) {
+import java.util.Set;
+
+public record UserAccountResponseDTO(String name, String photoUrl, String aliasName, Set<String> roles) {
 }

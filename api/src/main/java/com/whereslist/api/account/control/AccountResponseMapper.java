@@ -3,7 +3,11 @@ package com.whereslist.api.account.control;
 import com.whereslist.api.account.boundary.AccountResponseDTO;
 import com.whereslist.api.account.boundary.UserAccountResponseDTO;
 import com.whereslist.api.account.entity.Account;
+import com.whereslist.api.account.entity.Role;
 import org.springframework.stereotype.Component;
+
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Component
 public class AccountResponseMapper {
@@ -21,13 +25,29 @@ public class AccountResponseMapper {
                 account.isEnabled());
     }
 
+    /**
+     * Converts an Account entity into a UserAccountResponseDTO.
+     *
+     * @param account The Account entity to be converted.
+     * @return A UserAccountResponseDTO containing the relevant data.
+     */
     public UserAccountResponseDTO toUserAccountDTO(Account account) {
         if (account == null) {
             return null;
         }
-        return new UserAccountResponseDTO(account.getPerson().getName(),
-                account.getPerson().getPhotoUrl(),
-                account.getPerson().getAlias().getAliasName());
+
+        String name = account.getPerson() != null ? account.getPerson().getName() : null;
+        String photoUrl = account.getPerson() != null ? account.getPerson().getPhotoUrl() : null;
+        String aliasName = (account.getPerson() != null && account.getPerson().getAlias() != null) ?
+                account.getPerson().getAlias().getAliasName() : null;
+
+        Set<String> roleNames = account.getRoles()
+                .stream()
+                .map(Role::getValue)
+                .collect(Collectors.toSet());
+
+        return new UserAccountResponseDTO(name, photoUrl, aliasName, roleNames);
     }
+
 
 }
