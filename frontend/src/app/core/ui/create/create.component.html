@@ -1,21 +1,21 @@
 <div class="horizontal-container">
-    <h1>Criar no Wheres</h1>
-    <p>Crie algo no Wheres.</p>
-    <div class="margin-container">
-        <form [formGroup]="formBusiness">
-            <mat-radio-group class="radio-group" aria-label="Select an option" formControlName="business">
-                <mat-radio-button class="radio-button" value="1">Criar um lugar (comercial ou não
-                    comercial)</mat-radio-button>
-                <mat-radio-button class="radio-button" value="2">Criar um evento</mat-radio-button>
-                <mat-radio-button class="radio-button" value="3">Criar um serviço</mat-radio-button>
-                <mat-radio-button class="radio-button" value="4">Criar um produto</mat-radio-button>
-                <mat-radio-button class="radio-button" value="5">Criar um anúncio (Ex: contrata-se,
-                    procura-se)</mat-radio-button>
-            </mat-radio-group>
-            <button mat-raised-button color="warn" (click)="onClick()" aria-label="click">
-                Continuar
-                <mat-icon>arrow_forward</mat-icon>
-            </button>
-        </form>
-    </div>
+  <h1>Comece a Criar no Wheres</h1>
+  <p>Compartilhe algo com o mundo para que outras pessoas possam descobrir e interagir facilmente.</p>
+  <div class="margin-container">
+    <form [formGroup]="formBusiness">
+      <mat-radio-group class="radio-group" aria-label="Select an option" formControlName="business">
+        <mat-radio-button class="radio-button" value="1">Lugar comercial ou não comercial</mat-radio-button>
+        <mat-radio-button class="radio-button" value="2">Evento</mat-radio-button>
+        <mat-radio-button class="radio-button" value="3">Serviço</mat-radio-button>
+        <mat-radio-button class="radio-button" value="4">Produto</mat-radio-button>
+        <mat-radio-button class="radio-button" value="5">Anúncio (Ex: contrata-se,
+          procura-se)
+        </mat-radio-button>
+      </mat-radio-group>
+      <button mat-raised-button color="warn" (click)="onClick()" aria-label="click">
+        Continuar
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </form>
+  </div>
 </div>
