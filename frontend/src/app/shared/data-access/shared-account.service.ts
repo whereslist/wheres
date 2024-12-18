@@ -17,4 +17,13 @@ export class SharedAccountService {
   clearAccount() {
     this.userSubject.next(null);
   }
+
+  hasRole(role: string): boolean {
+    const user = this.userSubject.value;
+    if (user && user.roles) {
+      return user.roles.includes(role);
+    }
+    return false;
+  }
+
 }

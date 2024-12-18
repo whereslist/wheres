@@ -1,8 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { Router, RouterLink, RouterModule } from '@angular/router';
+import { RouterLink, RouterModule } from '@angular/router';
+import {Role} from "../../../shared/data-access/model/role";
+import {NavigationService} from "../../../shared/data-access/navigation.service";
+import {SharedRoleService} from "../../../shared/data-access/shared-role.service";
+import {Observable} from "rxjs";
 
 @Component({
   selector: 'creation-detail',
@@ -17,12 +21,25 @@ import { Router, RouterLink, RouterModule } from '@angular/router';
   templateUrl: './creation-detail.component.html',
   styleUrl: './creation-detail.component.css'
 })
-export class CreationDetailComponent {
+export class CreationDetailComponent implements OnInit{
 
-  constructor(private router: Router) { }
-  
+  private sharedRoleService = inject(SharedRoleService);
+  private navigationService = inject(NavigationService);
+
+  hasRolePlaceOwner$!: Observable<boolean>;
+  hasRoleEventOwner$!: Observable<boolean>;
+
+
+  noCreations: boolean = false;
+
+  ngOnInit(): void {
+    this.hasRolePlaceOwner$ = this.sharedRoleService.hasRole(Role.ROLE_PLACE_OWNER);
+    this.hasRoleEventOwner$ = this.sharedRoleService.hasRole(Role.ROLE_EVENT_OWNER);
+    this.noCreations = !this.hasRolePlaceOwner$ && !this.hasRoleEventOwner$;
+  }
+
   navigateToCreate() {
-    this.router.navigate(['/create']);
+    this.navigationService.navigate('/create');
   }
 
 }
