@@ -37,8 +37,14 @@
             <button mat-flat-button routerLink="/login">Entrar</button>
           }
         } @else if (isLoggedIn) {
+          <button mat-icon-button [matMenuTriggerFor]="apps" class="icon-button-small">
+            <mat-icon fontSet="material-icons-outlined">apps_outlined</mat-icon>
+          </button>
+          <button mat-icon-button class="icon-button-small">
+            <mat-icon fontSet="material-icons-outlined">notifications</mat-icon>
+          </button>
           <button mat-icon-button [matMenuTriggerFor]="menu" class="icon-button-small">
-            @if(user){
+            @if (user) {
               <avatar
                 [name]="user.name"
                 [photoUrl]="user.photoUrl"
@@ -48,6 +54,28 @@
               ></avatar>
             }
           </button>
+          <mat-menu #apps="matMenu">
+            <button mat-menu-item routerLink="/create/new-place">
+              <mat-icon fontSet="material-icons-outlined">location_on</mat-icon>
+              Lugar
+            </button>
+            <button mat-menu-item routerLink="/create/new-event">
+              <mat-icon fontSet="material-icons-outlined">event_available</mat-icon>
+              Evento
+            </button>
+            <button mat-menu-item routerLink="/create/new-service">
+              <mat-icon fontSet="material-icons-outlined">build</mat-icon>
+              Serviço
+            </button>
+            <button mat-menu-item routerLink="/create/new-product">
+              <mat-icon fontSet="material-icons-outlined">local_offer</mat-icon>
+              Produto
+            </button>
+            <button mat-menu-item routerLink="/create/new-adv">
+              <mat-icon fontSet="material-icons-outlined">post_add</mat-icon>
+              Anúncio
+            </button>
+          </mat-menu>
           <mat-menu #menu="matMenu">
             <button mat-menu-item routerLink="/profile">Meu perfil</button>
             @if (mustShowSettingsLink()) {
@@ -55,9 +83,6 @@
             }
             @if (mustShowMyCreationsLink()) {
               <button mat-menu-item routerLink="/my-creations">Gerenciar criações</button>
-            }
-            @if (mustShowCreateLink()) {
-              <button mat-menu-item routerLink="/create">Criar</button>
             }
             <mat-divider></mat-divider>
             <button mat-menu-item (click)="logout()">Sair</button>

@@ -18,16 +18,15 @@ mat-toolbar{
   flex-grow: 1;
   text-align: center;
   width: 100%;
-  --background-color: red;
 }
 
 .right-container {
   display: flex;
-  justify-content: space-evenly;
+  justify-content: flex-start;
   align-items: center;
   min-width: 20%;
   max-width: 50%;
-  --background-color: green;
+  gap: 25px;
 }
 
 .left-container {
