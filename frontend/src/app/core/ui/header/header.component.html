@@ -37,13 +37,18 @@
             <button mat-flat-button routerLink="/login">Entrar</button>
           }
         } @else if (isLoggedIn) {
-          <button mat-icon-button [matMenuTriggerFor]="apps" class="icon-button-small">
-            <mat-icon fontSet="material-icons-outlined">apps_outlined</mat-icon>
+          <button mat-icon-button [matMenuTriggerFor]="apps" class="icon-button-small"
+                  matTooltip="Gerencie suas criações">
+            <mat-icon fontSet="material-icons-outlined">apps</mat-icon>
           </button>
-          <button mat-icon-button class="icon-button-small">
+          <button mat-icon-button [matMenuTriggerFor]="notifications" class="icon-button-small"
+                  matTooltip="Notificações">
             <mat-icon fontSet="material-icons-outlined">notifications</mat-icon>
           </button>
-          <button mat-icon-button [matMenuTriggerFor]="menu" class="icon-button-small">
+          <mat-menu #notifications="matMenu">
+            <p>Você ainda não tem notificações :(</p>
+          </mat-menu>
+          <button mat-icon-button [matMenuTriggerFor]="menu" class="icon-button-small" matTooltip="Perfil">
             @if (user) {
               <avatar
                 [name]="user.name"
@@ -57,23 +62,23 @@
           <mat-menu #apps="matMenu">
             <button mat-menu-item routerLink="/create/new-place">
               <mat-icon fontSet="material-icons-outlined">location_on</mat-icon>
-              Lugar
+              Meus lugares
             </button>
             <button mat-menu-item routerLink="/create/new-event">
               <mat-icon fontSet="material-icons-outlined">event_available</mat-icon>
-              Evento
+              Meus eventos
             </button>
             <button mat-menu-item routerLink="/create/new-service">
               <mat-icon fontSet="material-icons-outlined">build</mat-icon>
-              Serviço
+              Meus serviços
             </button>
             <button mat-menu-item routerLink="/create/new-product">
               <mat-icon fontSet="material-icons-outlined">local_offer</mat-icon>
-              Produto
+              Meus produtos
             </button>
             <button mat-menu-item routerLink="/create/new-adv">
               <mat-icon fontSet="material-icons-outlined">post_add</mat-icon>
-              Anúncio
+              Meus anúncios
             </button>
           </mat-menu>
           <mat-menu #menu="matMenu">

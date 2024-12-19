@@ -16,6 +16,7 @@ import {AvatarComponent} from "../avatar/avatar.component";
 import {SharedAccountService} from "../../../shared/data-access/shared-account.service";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 import {UserAccountResponse} from "../../../accounts/data-access/model/user-account-response";
+import {MatTooltipModule} from "@angular/material/tooltip";
 
 @Component({
   selector: 'wheres-header',
@@ -33,6 +34,7 @@ import {UserAccountResponse} from "../../../accounts/data-access/model/user-acco
     MatMenuModule,
     MatDividerModule,
     MatIconModule,
+    MatTooltipModule,
     MatSlideToggleModule,
     AvatarComponent
   ],

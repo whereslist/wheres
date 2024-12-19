@@ -29,6 +29,16 @@ mat-toolbar{
   gap: 25px;
 }
 
+.icon-with-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-with-text span {
+  font-size: 18px;
+}
+
 .left-container {
   display: flex;
   justify-content: space-evenly;
