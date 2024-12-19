@@ -37,10 +37,12 @@
             <button mat-flat-button routerLink="/login">Entrar</button>
           }
         } @else if (isLoggedIn) {
+          <!--
           <button mat-icon-button [matMenuTriggerFor]="apps" class="icon-button-small"
                   matTooltip="Gerencie suas criações">
             <mat-icon fontSet="material-icons-outlined">apps</mat-icon>
           </button>
+          -->
           <button mat-icon-button [matMenuTriggerFor]="notifications" class="icon-button-small"
                   matTooltip="Notificações">
             <mat-icon fontSet="material-icons-outlined">notifications</mat-icon>

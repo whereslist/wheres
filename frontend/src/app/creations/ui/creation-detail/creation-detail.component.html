@@ -6,7 +6,9 @@
   <p>Gerencie suas criações.</p>
   <div class="margin-container">
     <div class="cards-container">
-      @if (!noCreations) {
+      @if (!isCreations) {
+        <p>Você ainda não tem nenhuma criação.</p>
+      } @else {
         @if (hasRolePlaceOwner$ | async) {
           <mat-card appearance="outlined" routerLink="/my-creations/places" class="card">
             <mat-card-content>
@@ -43,42 +45,6 @@
             </mat-card-content>
           </mat-card>
         }
-        <!--
-        <mat-card appearance="outlined" class="card">
-            <mat-card-content>
-                <mat-card-header>
-                    <mat-card-title-group>
-                        <mat-card-title>
-                            <h2>Meus serviços</h2>
-                        </mat-card-title>
-                        <mat-card-subtitle>
-                            <p>
-                                Visualizar seus serviços
-                            </p>
-                        </mat-card-subtitle>
-                    </mat-card-title-group>
-                </mat-card-header>
-            </mat-card-content>
-        </mat-card>
-        <mat-card appearance="outlined"class="card">
-            <mat-card-content>
-                <mat-card-header>
-                    <mat-card-title-group>
-                        <mat-card-title>
-                            <h2>Meus produtos</h2>
-                        </mat-card-title>
-                        <mat-card-subtitle>
-                            <p>
-                                Visualizar seus produtos
-                            </p>
-                        </mat-card-subtitle>
-                    </mat-card-title-group>
-                </mat-card-header>
-            </mat-card-content>
-        </mat-card>
-        -->
-      } @else {
-        <p>Você ainda não tem nenhuma criação.</p>
       }
     </div>
   </div>

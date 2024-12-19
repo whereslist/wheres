@@ -1,12 +1,12 @@
-import { CommonModule } from '@angular/common';
+import {CommonModule} from '@angular/common';
 import {Component, inject, OnInit} from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { RouterLink, RouterModule } from '@angular/router';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCardModule} from '@angular/material/card';
+import {RouterLink, RouterModule} from '@angular/router';
 import {Role} from "../../../shared/data-access/model/role";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 import {SharedRoleService} from "../../../shared/data-access/shared-role.service";
-import {Observable} from "rxjs";
+import {combineLatest, Observable} from "rxjs";
 
 @Component({
   selector: 'creation-detail',
@@ -21,21 +21,23 @@ import {Observable} from "rxjs";
   templateUrl: './creation-detail.component.html',
   styleUrl: './creation-detail.component.css'
 })
-export class CreationDetailComponent implements OnInit{
+export class CreationDetailComponent implements OnInit {
 
   private sharedRoleService = inject(SharedRoleService);
   private navigationService = inject(NavigationService);
 
   hasRolePlaceOwner$!: Observable<boolean>;
   hasRoleEventOwner$!: Observable<boolean>;
-
-
-  noCreations: boolean = false;
+  isCreations: boolean = false;
 
   ngOnInit(): void {
     this.hasRolePlaceOwner$ = this.sharedRoleService.hasRole(Role.ROLE_PLACE_OWNER);
     this.hasRoleEventOwner$ = this.sharedRoleService.hasRole(Role.ROLE_EVENT_OWNER);
-    this.noCreations = !this.hasRolePlaceOwner$ && !this.hasRoleEventOwner$;
+    combineLatest([this.hasRolePlaceOwner$, this.hasRoleEventOwner$]).subscribe(
+      ([hasPlaceOwner, hasEventOwner]) => {
+        this.isCreations = hasPlaceOwner || hasEventOwner;
+      }
+    );
   }
 
   navigateToCreate() {
