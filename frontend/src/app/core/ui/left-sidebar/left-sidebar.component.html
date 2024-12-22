@@ -1,34 +1,64 @@
 <div class="left-sidebar-container">
-	<!-- 
-	<div class="links-content">
-		<section>
-			<button mat-flat-button>
-				<div class="text">
-					Conteúdo
-				</div>
-			</button>
-		</section>
-		<section>
-			<button mat-flat-button>
-				<div class="text">
-					Lugares
-				</div>
-			</button>
-		</section>
-		<section>
-			<button mat-flat-button>
-				<div class="text">
-					Produtos
-				</div>
-			</button>
-		</section>
-		<section>
-			<button mat-flat-button>
-				<div class="text">
-					Serviços
-				</div>
-			</button>
-		</section>
-	</div>
-	-->
+  @if (isLoggedIn) {
+    <!--Home-->
+    <button-link
+      link="/feed"
+      icon="home"
+      text="Início">
+    </button-link>
+    <!--Notifications-->
+    <button-link
+      link="/notifications"
+      icon="notifications"
+      text="Notificações"
+      badge="1"
+    >
+    </button-link>
+    <!--Messages-->
+    <button-link
+      link="/messages"
+      icon="mail"
+      text="Mensagens"
+      badge="12"
+    >
+    </button-link>
+    <!--Persons-->
+    <button-link
+      link="/persons"
+      icon="people"
+      text="Pessoas">
+    </button-link>
+  }
+  <!--Places-->
+  <button-link
+    link="/places"
+    icon="location_on"
+    text="Lugares">
+  </button-link>
+  <!--Events-->
+  <button-link
+    link="/events"
+    icon="event"
+    text="Eventos">
+  </button-link>
+  <!--Products-->
+  <button-link
+    link="/products"
+    icon="shopping_bag"
+    text="Produtos">
+  </button-link>
+  <!--Services-->
+  <button-link
+    link="/services"
+    icon="star_outline"
+    text="Serviços">
+  </button-link>
+  @if (isLoggedIn) {
+    <!--Profile-->
+    <button-link
+      link="/profile"
+      icon="person"
+      text="Perfil">
+    </button-link>
+  }
 </div>

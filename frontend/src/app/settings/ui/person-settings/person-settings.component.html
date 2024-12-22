@@ -5,14 +5,13 @@
 
     <!--Photo-->
     <div class="input-group">
-      <!--Photo imagem-->
-      <div class="image-container" (click)="triggerFileInput()">
+      <!--Photo image-->
+      <div class="image-container" (click)="openActionsSheet()">
         <avatar [name]="person.name" [photoUrl]="person.photoUrl"></avatar>
-        <div class="edit-icon">
-          <mat-icon matSuffix>edit</mat-icon>
+        <div class="edit-icon" >
+          <mat-icon>photo_camera</mat-icon>
         </div>
       </div>
-      <input hidden (change)="onFileSelected($event)" #fileInput type="file">
     </div>
 
     <!--Name-->

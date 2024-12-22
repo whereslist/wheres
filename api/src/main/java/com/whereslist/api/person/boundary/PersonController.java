@@ -3,13 +3,12 @@ package com.whereslist.api.person.boundary;
 import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.lang.NonNull;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api")
@@ -52,6 +51,12 @@ public class PersonController {
     public ResponseEntity<Void> patchAliasName(@RequestBody @Valid AliasNameRequestDTO aliasNameRequestDTO) {
         personService.updateAlias(aliasNameRequestDTO);
         return ResponseEntity.ok().build();
+    }
+
+    @PatchMapping("/protected/persons/{personId}/upload-photo")
+    public ResponseEntity<String> uploadPhoto(@PathVariable @NotNull @Positive @NonNull Long personId, @RequestParam("file") MultipartFile file) {
+        String photoUrl = personService.uploadPhoto(personId, file);
+        return ResponseEntity.ok(photoUrl);
     }
 
 }

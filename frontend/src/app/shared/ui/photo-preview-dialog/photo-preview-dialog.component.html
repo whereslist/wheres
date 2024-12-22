@@ -1,0 +1,8 @@
+<h1 mat-dialog-title>Pré-visualização da Foto</h1>
+<div mat-dialog-content>
+  <img [src]="data.photoUrl" alt="Foto Selecionada" class="preview-image"/>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="onConfirm()">Enviar</button>
+</div>

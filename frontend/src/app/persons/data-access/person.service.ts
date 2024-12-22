@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import {HttpClient} from '@angular/common/http';
 import {inject, Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
 import {environment} from 'src/environments/environment';
@@ -33,6 +33,16 @@ export class PersonService {
 
   patchAliasName(record: string): Observable<void> {
     return this.httpClient.patch<void>(`${this.url}/auth/persons/patch-alias`, record);
+  }
+
+  uploadPhoto(personId: number, file: File) {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.httpClient.patch<string>(
+      `${this.url}/protected/persons/${personId}/upload-photo`,
+      formData,
+      {responseType: 'text' as 'json'}
+    );
   }
 
 }

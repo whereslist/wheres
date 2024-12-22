@@ -4,6 +4,7 @@ import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * Service interface for managing person-related operations.
@@ -65,4 +66,6 @@ public interface PersonService {
      * @throws ElementAlreadyPresentException if the alias name already exists.
      */
     void updateAlias(AliasNameRequestDTO aliasNameRequestDTO);
+
+    String uploadPhoto(Long personId, MultipartFile file);
 }

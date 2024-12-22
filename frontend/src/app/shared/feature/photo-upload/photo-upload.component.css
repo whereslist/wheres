@@ -1,0 +1,40 @@
+.photo-upload-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.split-button {
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+  width: 150px;
+  text-align: center;
+}
+
+.split-button button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.split-button-top {
+  background-color: #3f51b5;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.split-button-bottom {
+  background-color: #f44336;
+  padding: 10px;
+}
+
+.split-button button:hover {
+  opacity: 0.9;
+}

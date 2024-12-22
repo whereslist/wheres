@@ -5,8 +5,8 @@
   <navbar></navbar>
 }
 @if (mustShowSidebar()) {
-  <left-sidebar></left-sidebar>
-  <right-sidebar></right-sidebar>
+  <left-sidebar [isLoggedIn]="isLoggedIn"></left-sidebar>
+  <right-sidebar [isLoggedIn]="isLoggedIn"></right-sidebar>
 }
 <router-outlet></router-outlet>
 @if (mustShowFooter()) {

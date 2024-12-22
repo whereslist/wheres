@@ -11,10 +11,11 @@ import com.whereslist.api.person.entity.Person;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
-import jakarta.servlet.http.HttpSession;
+import com.whereslist.api.upload.boundary.StorageService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @Validated
@@ -22,15 +23,18 @@ public class PersonServiceImpl implements PersonService {
 
     private final PersonRepository personRepository;
     private final AccountService accountService;
+    private final StorageService storageService;
     private final PersonResponseMapper personResponseMapper;
     private final PersonElasticsearchService personElasticsearchService;
 
     public PersonServiceImpl(PersonRepository personRepository,
                              AccountService accountService,
+                             StorageService storageService,
                              PersonResponseMapper personResponseMapper,
                              PersonElasticsearchService personElasticsearchService) {
         this.personRepository = personRepository;
         this.accountService = accountService;
+        this.storageService = storageService;
         this.personResponseMapper = personResponseMapper;
         this.personElasticsearchService = personElasticsearchService;
     }
@@ -91,7 +95,21 @@ public class PersonServiceImpl implements PersonService {
         accountService.refreshUserDetail(getCurrentAccount().getUsername());
     }
 
+    @Override
+    @Transactional
+    public String uploadPhoto(Long personId, MultipartFile file) {
+        String fileName = storageService.uploadFile(file);
+
+        personRepository.findById(personId).ifPresent(person -> {
+            person.setPhotoUrl(fileName);
+            personRepository.save(person);
+        });
+        accountService.refreshUserDetail(getCurrentAccount().getUsername());
+        return storageService.load(fileName);
+    }
+
     private Account getCurrentAccount() {
         return accountService.getAccount().orElseThrow(AccountNotFoundException::new);
     }
+
 }

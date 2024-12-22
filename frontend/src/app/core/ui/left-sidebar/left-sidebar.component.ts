@@ -1,17 +1,17 @@
-import { Component } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { RouterLink } from '@angular/router';
+import {Component, Input} from '@angular/core';
+import {ButtonLinkComponent} from "../../../shared/ui/button-link/button-link.component";
 
 @Component({
   selector: 'left-sidebar',
   standalone: true,
   imports: [
-    MatButtonModule,
-    RouterLink
+    ButtonLinkComponent
   ],
   templateUrl: './left-sidebar.component.html',
   styleUrl: './left-sidebar.component.css'
 })
-export class LeftSidebarComponent {
+export class LeftSidebarComponent{
+
+  @Input() isLoggedIn!: boolean;
 
 }

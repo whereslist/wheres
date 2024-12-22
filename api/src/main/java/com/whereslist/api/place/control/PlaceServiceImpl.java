@@ -203,13 +203,14 @@ public class PlaceServiceImpl implements PlaceService {
 
     @Override
     @Transactional
-    public void uploadPhoto(Long placeId, MultipartFile file) {
+    public String uploadPhoto(Long placeId, MultipartFile file) {
         String fileName = storageService.uploadFile(file);
 
         placeRepository.findById(placeId).ifPresent(place -> {
             place.setPhotoUrl(fileName);
             placeRepository.save(place);
         });
+        return storageService.load(fileName);
     }
 
     @Override

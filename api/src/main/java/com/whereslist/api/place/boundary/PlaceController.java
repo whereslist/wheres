@@ -94,16 +94,16 @@ public class PlaceController {
         return ResponseEntity.ok(photoUrl);
     }
 
+    @PatchMapping("/protected/places/{placeId}/upload-photo")
+    public ResponseEntity<String> uploadPhoto(@PathVariable @NotNull @Positive @NonNull Long placeId, @RequestParam("file") MultipartFile file) {
+        String photoUrl = placeService.uploadPhoto(placeId, file);
+        return ResponseEntity.ok(photoUrl);
+    }
+
     @PostMapping("/auth/places")
     public ResponseEntity<Void> create(@RequestBody @Valid PlaceCreateRequestDTO placeCreateRequestDTO) {
         placeService.create(placeCreateRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).build();
-    }
-
-    @PostMapping("/protected/places/{placeId}/upload-photo")
-    public ResponseEntity<Void> uploadPhoto(@PathVariable @NotNull @Positive @NonNull Long placeId, @RequestParam("file") MultipartFile file) {
-        placeService.uploadPhoto(placeId, file);
-        return ResponseEntity.ok().build();
     }
 
     @DeleteMapping("/private/places/{placeId}")

@@ -1,0 +1,20 @@
+<mat-nav-list>
+  <a mat-list-item (click)="fileInput.click()">
+    <input
+      hidden
+      type="file"
+      (change)="onFileSelected($event)"
+      #fileInput
+    />
+    <span matListItemTitle>
+      <mat-icon>photo_camera</mat-icon>
+      Enviar
+    </span>
+  </a>
+  <a mat-list-item (click)="removePhoto()">
+    <span matListItemTitle>
+      <mat-icon>delete</mat-icon>
+      Remover
+    </span>
+  </a>
+</mat-nav-list>

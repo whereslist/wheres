@@ -9,7 +9,6 @@ mat-toolbar{
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  --background-color: blue;
 }
 
 .input-container {
@@ -22,21 +21,10 @@ mat-toolbar{
 
 .right-container {
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-evenly;
   align-items: center;
   min-width: 20%;
   max-width: 50%;
-  gap: 25px;
-}
-
-.icon-with-text {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.icon-with-text span {
-  font-size: 18px;
 }
 
 .left-container {
@@ -45,7 +33,6 @@ mat-toolbar{
   align-items: center;
   min-width: 20%;
   max-width: 50%;
-  --background-color: green;
 }
 
 .title {
@@ -55,12 +42,11 @@ mat-toolbar{
   text-decoration: none;
   --color: #f99c57;
   color: #4B4B4B;
-  --font-weight: bold;
+  cursor: pointer;
 }
 
 .search-input {
   width: 100%;
   max-width: 600px;
-  --background-color: pink;
   margin: auto;
 }

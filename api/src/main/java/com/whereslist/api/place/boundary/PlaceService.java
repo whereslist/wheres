@@ -35,7 +35,7 @@ public interface PlaceService {
 
     void create(PlaceCreateRequestDTO placeCreateRequestDTO);
 
-    void uploadPhoto(Long placeId, MultipartFile file);
+    String uploadPhoto(Long placeId, MultipartFile file);
 
     boolean delete(Long placeId);
 

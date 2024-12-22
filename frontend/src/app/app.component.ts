@@ -8,6 +8,7 @@ import {FooterComponent} from './core/ui/footer/footer.component';
 import {CategoryComponent} from './categories/feature/category/category.component';
 import {CommonModule} from "@angular/common";
 import {NavigationService} from "./shared/data-access/navigation.service";
+import {SharedAccountService} from "./shared/data-access/shared-account.service";
 
 @Component({
   selector: 'app-root',
@@ -25,9 +26,20 @@ import {NavigationService} from "./shared/data-access/navigation.service";
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
 
+  private sharedAccountService = inject(SharedAccountService);
   private navigationService = inject(NavigationService);
+
+  isLoggedIn: boolean = false;
+  isLoading = false;
+
+  ngOnInit() {
+    this.sharedAccountService.user$.subscribe(user => {
+      this.isLoading = true;
+      this.isLoggedIn = !!user;
+    });
+  }
 
   mustShowHeader(): boolean {
     const prohibitedRoutes = ['/about'];
@@ -40,7 +52,7 @@ export class AppComponent {
   }
 
   mustShowSidebar(): boolean {
-    const prohibitedRoutes = ['/login', '/register', '/categories', '/about'];
+    const prohibitedRoutes = ['/login', '/register', '/categories', '/about', '/settings', '/create', '/my-creations', '/search', '/page-not-found'];
     return !prohibitedRoutes.some(route => this.navigationService.url().startsWith(route));
   }
 

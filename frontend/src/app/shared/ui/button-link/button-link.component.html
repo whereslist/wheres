@@ -1,0 +1,10 @@
+<button mat-flat-button [routerLink]="link" class="button-link">
+  <div class="icon-with-text">
+    <mat-icon [fontSet]="iconFontSet">{{ icon }}</mat-icon>
+    @if (badge.trim()) {
+      <span matBadge="{{ badge }}">{{ text }}</span>
+    } @else {
+      <span>{{ text }}</span>
+    }
+  </div>
+</button>
