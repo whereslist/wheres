@@ -99,7 +99,7 @@ public class PersonServiceImpl implements PersonService {
     @Transactional
     public String uploadPhoto(Long personId, MultipartFile file) {
 
-        if (file == null || file.isEmpty() || "removed".equals(file.getOriginalFilename())) {
+        if (!storageService.isFileValid(file)) {
             return removePhoto(personId);
         }
 

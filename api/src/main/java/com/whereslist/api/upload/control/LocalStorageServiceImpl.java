@@ -46,6 +46,11 @@ public class LocalStorageServiceImpl implements StorageService {
     }
 
     @Override
+    public boolean isFileValid(MultipartFile file) {
+        return file != null && !file.isEmpty() && !"removed".equals(file.getOriginalFilename());
+    }
+
+    @Override
     public String load(String fileName) {
         return baseUrl + fileName;
     }

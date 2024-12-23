@@ -27,7 +27,6 @@ import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import com.whereslist.api.upload.boundary.StorageService;
 import jakarta.transaction.Transactional;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.multipart.MultipartFile;
@@ -205,7 +204,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Transactional
     public String uploadPhoto(Long placeId, MultipartFile file) {
 
-        if (file == null || file.isEmpty() || "removed".equals(file.getOriginalFilename())) {
+        if (!storageService.isFileValid(file)) {
             return removePhoto(placeId);
         }
 
