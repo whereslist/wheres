@@ -1,6 +1,7 @@
 package com.whereslist.api.shared.config;
 
 import com.whereslist.api.account.boundary.CustomUserDetailsService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
@@ -39,6 +40,8 @@ public class SecurityConfig<S extends Session> {
 
     private static final String[] SWAGGER_WHITELIST = {"/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/swagger-resources"};
     private static final String[] WHITELIST = {"/h2-console/**"};
+    @Value("${file.upload.path}")
+    private String path;
 
     private final FindByIndexNameSessionRepository<S> sessionRepository;
     private final CustomUserDetailsService customUserDetailsService;
@@ -70,6 +73,7 @@ public class SecurityConfig<S extends Session> {
                         .requestMatchers("/api/private/services/**").hasRole("SERVICE_ORGANIZER")
                         .requestMatchers("/api/auth/**").hasRole("USER")
                         .requestMatchers("/api/public/**").permitAll()
+                        .requestMatchers(path + "**").permitAll()
                         .anyRequest().authenticated())
                 .userDetailsService(customUserDetailsService)
                 .sessionManagement(session -> session

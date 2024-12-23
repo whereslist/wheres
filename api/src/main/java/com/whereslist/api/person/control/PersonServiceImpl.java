@@ -98,6 +98,11 @@ public class PersonServiceImpl implements PersonService {
     @Override
     @Transactional
     public String uploadPhoto(Long personId, MultipartFile file) {
+
+        if (file == null || file.isEmpty() || "removed".equals(file.getOriginalFilename())) {
+            return removePhoto(personId);
+        }
+
         String fileName = storageService.uploadFile(file);
 
         personRepository.findById(personId).ifPresent(person -> {
@@ -106,6 +111,17 @@ public class PersonServiceImpl implements PersonService {
         });
         accountService.refreshUserDetail(getCurrentAccount().getUsername());
         return storageService.load(fileName);
+    }
+
+    @Override
+    @Transactional
+    public String removePhoto(Long personId) {
+        personRepository.findById(personId).ifPresent(person -> {
+            person.setPhotoUrl(null);
+            personRepository.save(person);
+        });
+        accountService.refreshUserDetail(getCurrentAccount().getUsername());
+        return null;
     }
 
     private Account getCurrentAccount() {

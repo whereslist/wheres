@@ -1,6 +1,7 @@
 package com.whereslist.api.person.boundary;
 
 import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
+import com.whereslist.api.shared.validation.annotation.ValidImageFile;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -54,7 +55,7 @@ public class PersonController {
     }
 
     @PatchMapping("/protected/persons/{personId}/upload-photo")
-    public ResponseEntity<String> uploadPhoto(@PathVariable @NotNull @Positive @NonNull Long personId, @RequestParam("file") MultipartFile file) {
+    public ResponseEntity<String> uploadPhoto(@PathVariable @NotNull @Positive @NonNull Long personId, @RequestParam("file") @ValidImageFile MultipartFile file) {
         String photoUrl = personService.uploadPhoto(personId, file);
         return ResponseEntity.ok(photoUrl);
     }

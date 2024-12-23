@@ -204,6 +204,11 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     @Transactional
     public String uploadPhoto(Long placeId, MultipartFile file) {
+
+        if (file == null || file.isEmpty() || "removed".equals(file.getOriginalFilename())) {
+            return removePhoto(placeId);
+        }
+
         String fileName = storageService.uploadFile(file);
 
         placeRepository.findById(placeId).ifPresent(place -> {
@@ -211,6 +216,16 @@ public class PlaceServiceImpl implements PlaceService {
             placeRepository.save(place);
         });
         return storageService.load(fileName);
+    }
+
+    @Override
+    @Transactional
+    public String removePhoto(Long personId) {
+        placeRepository.findById(personId).ifPresent(person -> {
+            person.setPhotoUrl(null);
+            placeRepository.save(person);
+        });
+        return null;
     }
 
     @Override

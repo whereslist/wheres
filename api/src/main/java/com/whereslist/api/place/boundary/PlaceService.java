@@ -37,6 +37,8 @@ public interface PlaceService {
 
     String uploadPhoto(Long placeId, MultipartFile file);
 
+    String removePhoto(Long placeId);
+
     boolean delete(Long placeId);
 
 }

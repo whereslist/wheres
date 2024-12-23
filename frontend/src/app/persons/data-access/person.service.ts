@@ -35,9 +35,13 @@ export class PersonService {
     return this.httpClient.patch<void>(`${this.url}/auth/persons/patch-alias`, record);
   }
 
-  uploadPhoto(personId: number, file: File) {
+  uploadPhoto(personId: number, file: File | null) {
     const formData = new FormData();
-    formData.append('file', file);
+    if (file) {
+      formData.append('file', file);
+    } else {
+      formData.append('file', new Blob(), 'removed');
+    }
     return this.httpClient.patch<string>(
       `${this.url}/protected/persons/${personId}/upload-photo`,
       formData,

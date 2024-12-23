@@ -3,17 +3,18 @@
     <input
       hidden
       type="file"
+      accept="image/*"
       (change)="onFileSelected($event)"
       #fileInput
     />
     <span matListItemTitle>
-      <mat-icon>photo_camera</mat-icon>
-      Enviar
+      <mat-icon fontSet="material-icons-outlined">photo_camera_front</mat-icon>
+      Carregar de arquivos
     </span>
   </a>
   <a mat-list-item (click)="removePhoto()">
     <span matListItemTitle>
-      <mat-icon>delete</mat-icon>
+      <mat-icon fontSet="material-icons-outlined">delete</mat-icon>
       Remover
     </span>
   </a>

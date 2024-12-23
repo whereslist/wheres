@@ -62,7 +62,7 @@ export class PhotoUploadComponent {
     }
   }
 
-  uploadPhoto(file: File): void {
+  uploadPhoto(file: File | null): void {
     const service = this.entityType === 'person' ? this.personService : this.placeService;
 
     service.uploadPhoto(this.entityId, file).subscribe({
@@ -77,7 +77,7 @@ export class PhotoUploadComponent {
   }
 
   removePhoto(): void {
-    // TODO ignore it now
+    this.uploadPhoto(null);
   }
 
 }

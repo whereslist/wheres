@@ -68,4 +68,6 @@ public interface PersonService {
     void updateAlias(AliasNameRequestDTO aliasNameRequestDTO);
 
     String uploadPhoto(Long personId, MultipartFile file);
+
+    String removePhoto(Long personId);
 }

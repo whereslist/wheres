@@ -37,10 +37,18 @@ export class PlaceService {
     return this.httpClient.post<PlaceRequest>(`${this.url}/auth/places`, record);
   }
 
-  uploadPhoto(placeId: number, file: File) {
+  uploadPhoto(placeId: number, file: File | null) {
     const formData = new FormData();
-    formData.append('file', file);
-    return this.httpClient.patch<string>(`${this.url}/protected/places/${placeId}/upload-photo`, formData, {responseType: 'text' as 'json'});
+    if (file) {
+      formData.append('file', file);
+    } else {
+      formData.append('file', new Blob(), 'removed');
+    }
+    return this.httpClient.patch<string>(
+      `${this.url}/protected/places/${placeId}/upload-photo`,
+      formData,
+      {responseType: 'text' as 'json'}
+    );
   }
 
 }
