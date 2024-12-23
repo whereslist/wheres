@@ -5,6 +5,7 @@ import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.place.entity.Place;
+import com.whereslist.api.shared.validation.annotation.ValidImageFile;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -88,14 +89,14 @@ public class PlaceController {
     @GetMapping("/public/places/{placeId}/photo-url")
     public ResponseEntity<String> getPhotoUrl(@PathVariable Long placeId) {
         String photoUrl = placeService.getPhotoUrlByPlaceId(placeId);
-        if(photoUrl == null) {
+        if (photoUrl == null) {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(photoUrl);
     }
 
     @PatchMapping("/protected/places/{placeId}/upload-photo")
-    public ResponseEntity<String> uploadPhoto(@PathVariable @NotNull @Positive @NonNull Long placeId, @RequestParam("file") MultipartFile file) {
+    public ResponseEntity<String> uploadPhoto(@PathVariable @NotNull @Positive @NonNull Long placeId, @RequestParam("file") @ValidImageFile MultipartFile file) {
         String photoUrl = placeService.uploadPhoto(placeId, file);
         return ResponseEntity.ok(photoUrl);
     }
