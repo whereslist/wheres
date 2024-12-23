@@ -220,10 +220,10 @@ public class PlaceServiceImpl implements PlaceService {
 
     @Override
     @Transactional
-    public String removePhoto(Long personId) {
-        placeRepository.findById(personId).ifPresent(person -> {
-            person.setPhotoUrl(null);
-            placeRepository.save(person);
+    public String removePhoto(Long placeId) {
+        placeRepository.findById(placeId).ifPresent(place -> {
+            place.setPhotoUrl(null);
+            placeRepository.save(place);
         });
         return null;
     }
