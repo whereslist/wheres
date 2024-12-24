@@ -1,8 +1,7 @@
 package com.whereslist.api.person.control;
 
-import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.account.boundary.AccountService;
-import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
+import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.elasticsearch.person.PersonElasticsearchService;
 import com.whereslist.api.person.boundary.PersonProfileResponseDTO;
 import com.whereslist.api.person.boundary.PersonResponseDTO;
@@ -80,9 +79,7 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     @Transactional
-    public void updateAlias(AliasNameRequestDTO aliasNameRequestDTO) {
-
-        String aliasName = aliasNameRequestDTO.aliasName();
+    public void updateAlias(String aliasName) {
 
         if (isAliasNameExists(aliasName)) {
             throw new ElementAlreadyPresentException(aliasName);

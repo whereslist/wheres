@@ -1,26 +1,10 @@
-<div class="horizontal-container">
-    <h2>
-        <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
-            <mat-icon>arrow_back</mat-icon>
-        </button>
-        Atualizar apelido
-    </h2>
-    <p>Apelido é a informação pública usada para as pessoas te encontrarem no Wheres.</p>
-    <div class="margin-container">
-        <form [formGroup]="form">
-            <!--Alias-->
-            <div class="input-group">
-                <mat-form-field appearance="outline" class="full-width">
-                    <mat-label>Apelido</mat-label>
-                    <span matTextPrefix>&amp;</span>
-                    <input matInput [type]="'text'" formControlName="aliasName">
-                    <mat-icon matSuffix>edit</mat-icon>
-                </mat-form-field>
-            </div>
-        </form>
-        <h5>Ao salvar, você será encontrado pelo seu novo apelido.</h5>
-        <div class="button">
-            <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
-        </div>
-    </div>
-</div>
+<update-form
+  [title]="'Atualizar apelido'"
+  [description]="'Apelido é a informação pública usada para as pessoas te encontrarem no Wheres.'"
+  [footer]="'Ao salvar, você será encontrado pelo seu novo apelido.'"
+  [fields]="[
+    { name: 'aliasName', type: 'text', label: 'Apelido'}
+  ]"
+  [fetchData]="fetchData"
+  [saveData]="saveData">
+</update-form>

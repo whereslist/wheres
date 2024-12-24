@@ -1,6 +1,5 @@
 package com.whereslist.api.person.boundary;
 
-import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
@@ -61,11 +60,11 @@ public interface PersonService {
      * Updates the alias name of the current person associated with the authenticated account.
      * If the alias name already exists, an exception is thrown.
      *
-     * @param aliasNameRequestDTO the new alias name for the person.
+     * @param aliasName the new alias name for the person.
      * @throws AccountNotFoundException       if no account is found for the current user.
      * @throws ElementAlreadyPresentException if the alias name already exists.
      */
-    void updateAlias(AliasNameRequestDTO aliasNameRequestDTO);
+    void updateAlias(String aliasName);
 
     String uploadPhoto(Long personId, MultipartFile file);
 

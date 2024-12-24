@@ -1,6 +1,6 @@
 package com.whereslist.api.person.boundary;
 
-import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
+import com.whereslist.api.shared.validation.annotation.ValidAlias;
 import com.whereslist.api.shared.validation.annotation.ValidImageFile;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -49,8 +49,8 @@ public class PersonController {
     }
 
     @PatchMapping("/auth/persons/patch-alias")
-    public ResponseEntity<Void> patchAliasName(@RequestBody @Valid AliasNameRequestDTO aliasNameRequestDTO) {
-        personService.updateAlias(aliasNameRequestDTO);
+    public ResponseEntity<Void> patchAliasName(@RequestBody @ValidAlias String aliasName) {
+        personService.updateAlias(aliasName);
         return ResponseEntity.ok().build();
     }
 
