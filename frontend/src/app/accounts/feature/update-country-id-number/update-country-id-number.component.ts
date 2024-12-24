@@ -26,7 +26,6 @@ export class UpdateCountryIdNumberComponent implements OnInit {
   countryIDNumber!: string;
   form!: FormGroup;
 
-
   constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService, private accountSecurityDetailService: AccountSecurityDetailService) {
     this.form = this.formBuilder.group({
       countryIDNumber: ['', Validators.required]

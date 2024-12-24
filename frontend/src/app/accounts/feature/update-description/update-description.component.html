@@ -1,34 +1,10 @@
-<div class="horizontal-container">
-
-  <h2>
-    <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    Atualizar descrição
-  </h2>
-
-  <p>Descrição é a descrição no seu perfil pessoal público no Wheres.</p>
-
-  <div class="margin-container">
-    @if (person) {
-      <form [formGroup]="form">
-        <div class="input-group">
-
-          <!--Description-->
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Descrição</mat-label>
-            <input matInput [type]="'text'" formControlName="description">
-            <mat-icon matSuffix>edit</mat-icon>
-          </mat-form-field>
-
-        </div>
-      </form>
-
-      <h5>Ao salvar, sua descrição será atualizada para a nova descrição.</h5>
-
-      <div class="button">
-        <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
-      </div>
-    }
-  </div>
-</div>
+<update-form
+  [title]="'Atualizar descrição'"
+  [description]="'Descrição é a descrição no seu perfil pessoal público no Wheres.'"
+  [footer]="'Ao salvar, sua descrição será atualizada para a nova descrição.'"
+  [fields]="[
+    { name: 'description', type: 'text', label: 'Descrição'}
+  ]"
+  [fetchData]="fetchData"
+  [saveData]="saveData">
+</update-form>

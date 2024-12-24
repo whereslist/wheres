@@ -10,6 +10,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {PersonService} from 'src/app/persons/data-access/person.service';
 import {Location} from '@angular/common';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
+import {MatSnackBar} from "@angular/material/snack-bar";
 
 @Component({
   selector: 'update-alias',
@@ -27,10 +28,13 @@ import {NavigationService} from 'src/app/shared/data-access/navigation.service';
   styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdateAliasComponent implements OnInit {
-  personAlias!: string;
-  form!: FormGroup;
+
   private personService = inject(PersonService);
   private navigationService = inject(NavigationService);
+  private _snackBar = inject(MatSnackBar);
+
+  personAlias!: string;
+  form!: FormGroup;
 
   constructor(private router: Router, private location: Location, private formBuilder: NonNullableFormBuilder) {
     this.form = this.formBuilder.group({
@@ -51,10 +55,10 @@ export class UpdateAliasComponent implements OnInit {
     this.personService.patchAliasName(this.form.value).subscribe(
       {
         next: () => {
-          console.log("ok");
+          this._snackBar.open('Apelido atualizado com sucesso.', 'Ok');
         },
-        error: (error) => {
-          console.log(error)
+        error: () => {
+          this._snackBar.open('Erro ao atualizar apelido.', 'Fechar');
         }
       });
   }
