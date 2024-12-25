@@ -31,7 +31,9 @@ export class AccountService {
   }
 
   findAccountSecurityDetailsByUsername(username: string): Observable<any> {
-    return this.httpClient.post<{ redirectUrl: string }>(`${this.url}/public/accounts/find-security-detail`, {username});
+    return this.httpClient.post<{
+      redirectUrl: string
+    }>(`${this.url}/public/accounts/find-security-detail`, {username});
   }
 
   changePassword(record: PasswordRequest): Observable<any> {
@@ -39,7 +41,7 @@ export class AccountService {
   }
 
   patchUsername(record: UsernameRequest): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-username`, record);
+    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-username`, {username: record});
   }
 
   patchPassword(record: PasswordRequest): Observable<void> {

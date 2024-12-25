@@ -1,0 +1,9 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  @for (field of fields; track field.name) {
+    <form-field
+      [field]="field"
+      [control]="form.get(field.name)"
+      [formGroup]="form">
+    </form-field>
+  }
+</form>

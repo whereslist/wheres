@@ -7,33 +7,14 @@
   </h2>
   <p>{{ description }}</p>
   <div class="margin-container">
-    <form [formGroup]="form">
-      @for (field of fields; track field) {
-        <ng-container>
-          <div class="input-group">
-            @if (field.type !== 'radio') {
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>{{ field.label }}</mat-label>
-                <input matInput [type]="field.type" [formControlName]="field.name">
-                <mat-icon matSuffix>edit</mat-icon>
-              </mat-form-field>
-            }
-            @if (field.type === 'radio') {
-              <mat-radio-group formControlName="{{ field.name }}">
-                @for (option of field.options; track option) {
-                  <mat-radio-button [value]="option.value">
-                    {{ option.label }}
-                  </mat-radio-button>
-                }
-              </mat-radio-group>
-            }
-          </div>
-        </ng-container>
-      }
-    </form>
+    <dynamic-form
+      [fields]="fields"
+      [initialData]="data"
+      (formSubmit)="onFormSubmit($event)">
+    </dynamic-form>
     <h5>{{ footer }}</h5>
     <div class="button">
-      <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
+      <button type="submit" mat-raised-button color="warn" (click)="submitForm()">Salvar</button>
     </div>
   </div>
 </div>

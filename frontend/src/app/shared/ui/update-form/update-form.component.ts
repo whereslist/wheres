@@ -1,6 +1,6 @@
-import {Component, inject, Input, OnInit} from '@angular/core';
+import {Component, inject, Input, OnInit, ViewChild} from '@angular/core';
 import {MatButtonModule} from "@angular/material/button";
-import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
+import {FormGroup, FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {MatFormFieldModule} from "@angular/material/form-field";
 import {MatInputModule} from "@angular/material/input";
 import {MatRadioModule} from "@angular/material/radio";
@@ -8,6 +8,8 @@ import {MatIconModule} from "@angular/material/icon";
 import {Observable} from "rxjs";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {NavigationService} from "../../data-access/navigation.service";
+import {DynamicFormComponent} from "../form/dynamic-form/dynamic-form.component";
+import {FormField} from "../../data-access/model/form-field";
 
 @Component({
   selector: 'update-form',
@@ -20,53 +22,58 @@ import {NavigationService} from "../../data-access/navigation.service";
     MatInputModule,
     MatRadioModule,
     MatIconModule,
+    DynamicFormComponent,
   ],
   templateUrl: './update-form.component.html',
   styleUrl: './update-form.component.css'
 })
 export class UpdateFormComponent implements OnInit {
+
   @Input() title!: string;
   @Input() description!: string;
   @Input() footer!: string;
-  @Input() fields!: { name: string; type: string; label: string; options?: { value: string; label: string }[] }[];
+  @Input() fields!: FormField[];
   @Input() fetchData!: () => Observable<any>;
   @Input() saveData!: (data: any) => Observable<any>;
 
-  private _snackBar = inject(MatSnackBar);
+  @ViewChild(DynamicFormComponent) dynamicForm!: DynamicFormComponent;
+
   private navigationService = inject(NavigationService);
+  private _snackBar = inject(MatSnackBar);
 
-  form!: FormGroup;
-
-  constructor(private formBuilder: FormBuilder) {
-  }
+  public data: any;
 
   ngOnInit(): void {
-    const controls = this.fields.reduce((acc, field) => {
-      acc[field.name] = ['', Validators.required];
-      return acc;
-    }, {} as { [key: string]: any });
-
-    this.form = this.formBuilder.group(controls);
-
-    this.fetchData().subscribe((data) => {
-      this.form.patchValue(data);
-    });
+    this.fetchData().subscribe(data => this.data = data);
   }
 
-  onSave(): void {
-    if (this.form.untouched) {
+  submitForm(): void {
+    this.dynamicForm.onSubmit();
+  }
+
+  onFormSubmit(form: FormGroup): void {
+    const currentValue = form.getRawValue();
+    if (form.untouched || this.areValuesEqual(currentValue, this.data)) {
       this._snackBar.open('Igual.', 'Fechar');
       return;
     }
 
-    this.saveData(this.form.value).subscribe({
-      next: () => this._snackBar.open('Atualizado com sucesso.', 'Ok'),
-      error: () => this._snackBar.open('Erro ao atualizar.', 'Fechar'),
+    this.saveData(form.getRawValue()).subscribe({
+      next: () => {
+        this._snackBar.open('Salvo com sucesso.', 'Ok');
+        form.markAsPristine();
+        this.data = currentValue;
+      },
+      error: () => this._snackBar.open('Erro ao salvar.', 'Fechar'),
     });
   }
 
   toGoBack(): void {
     this.navigationService.back();
   }
-}
 
+  private areValuesEqual(currentValue: any, initialData: any): boolean {
+    return JSON.stringify(currentValue) === JSON.stringify(initialData);
+  }
+
+}

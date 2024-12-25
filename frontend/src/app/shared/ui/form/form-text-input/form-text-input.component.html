@@ -1,0 +1,10 @@
+<mat-form-field appearance="outline" class="full-width" [formGroup]="formGroup">
+  <mat-label>{{ label }}</mat-label>
+  <input
+    matInput
+    [type]="'text'"
+    [formControlName]="name">
+  @if (icon) {
+    <mat-icon matSuffix>{{ icon }}</mat-icon>
+  }
+</mat-form-field>

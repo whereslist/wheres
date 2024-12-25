@@ -43,7 +43,7 @@ public class PersonController {
     }
 
     @PatchMapping("/auth/persons/patch-description")
-    public ResponseEntity<Void> patchDescription(@RequestBody @Valid String description) {
+    public ResponseEntity<Void> patchDescription(@RequestBody(required = false) String description) {
         personService.updateDescription(description);
         return ResponseEntity.ok().build();
     }

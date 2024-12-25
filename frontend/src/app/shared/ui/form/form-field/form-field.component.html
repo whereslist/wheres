@@ -1,0 +1,23 @@
+<ng-container>
+  <div class="input-group">
+    @switch (field.type) {
+      @case ('text') {
+        <form-text-input
+          [formGroup]="formGroup"
+          [name]="field.name"
+          [label]="field.label"
+          [icon]="field.icon">
+        </form-text-input>
+      }
+      @case ('radio') {
+        <form-radio-group
+          [formGroup]="formGroup"
+          [name]="field.name"
+          [options]="field.options || []">
+        </form-radio-group>
+      }
+      @default {
+      }
+    }
+  </div>
+</ng-container>
