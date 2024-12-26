@@ -1,10 +1,5 @@
 <update-form
-  [title]="'Atualizar apelido'"
-  [description]="'Apelido é a informação pública usada para as pessoas te encontrarem no Wheres.'"
-  [footer]="'Ao salvar, você será encontrado pelo seu novo apelido.'"
-  [fields]="[
-    { name: 'aliasName', type: 'text', label: 'Apelido', icon: 'edit'}
-  ]"
+  [formConfig]="formConfig"
   [fetchData]="fetchData"
   [saveData]="saveData">
 </update-form>

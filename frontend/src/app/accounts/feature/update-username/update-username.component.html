@@ -1,10 +1,5 @@
 <update-form
-  [title]="'Atualizar nome de usuário'"
-  [description]="'Nome de usuário é a informação secreta usada para entrar no Wheres.'"
-  [footer]="'Ao salvar, você usará o seu novo nome de usuário para entrar no Wheres.'"
-  [fields]="[
-    { name: 'username', type: 'text', label: 'Nome de usuário', icon: 'edit'}
-  ]"
+  [formConfig]="formConfig"
   [fetchData]="fetchData"
   [saveData]="saveData">
 </update-form>

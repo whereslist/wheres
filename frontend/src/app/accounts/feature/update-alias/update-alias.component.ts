@@ -1,6 +1,7 @@
 import {Component, inject} from '@angular/core';
 import {PersonService} from 'src/app/persons/data-access/person.service';
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
+import {FormConfig} from "../../../shared/data-access/model/form-config";
 
 @Component({
   selector: 'update-alias',
@@ -15,6 +16,16 @@ export class UpdateAliasComponent {
 
   private personService = inject(PersonService);
 
+  formConfig: FormConfig = {
+    page: {
+      title: 'Atualizar apelido',
+      description: 'Apelido é a informação pública usada para as pessoas te encontrarem no Wheres.',
+      footer: 'Ao salvar, você será encontrado pelo seu novo apelido.'
+    },
+    fields: [
+      {name: 'aliasName', type: 'text', label: 'Apelido', icon: 'edit'}
+    ]
+  };
   fetchData = () => this.personService.getCurrentPerson();
   saveData = (data: any) => this.personService.patchAliasName(data.aliasName);
 }

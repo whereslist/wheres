@@ -1,14 +1,5 @@
 <update-form
-  [title]="'Atualizar gênero'"
-  [description]="'Gênero da sua conta no Wheres.'"
-  [footer]="'Ao salvar, você usará seu gênero para confirmar sua identidade.'"
-  [fields]="[
-    { name: 'gender', type: 'radio', label: 'Selecione um gênero', options: [
-      { value: 'N', label: 'Não informado' },
-      { value: 'M', label: 'Masculino' },
-      { value: 'F', label: 'Feminino' }
-    ] }
-  ]"
-  [fetchData]="fetchGenderData"
-  [saveData]="saveGenderData">
+  [formConfig]="formConfig"
+  [fetchData]="fetchData"
+  [saveData]="saveData">
 </update-form>

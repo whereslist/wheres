@@ -3,16 +3,16 @@
     <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
       <mat-icon>arrow_back</mat-icon>
     </button>
-    {{ title }}
+    {{ formConfig.page.title }}
   </h2>
-  <p>{{ description }}</p>
+  <p>{{ formConfig.page.description }}</p>
   <div class="margin-container">
     <dynamic-form
-      [fields]="fields"
+      [fields]="formConfig.fields"
       [initialData]="data"
       (formSubmit)="onFormSubmit($event)">
     </dynamic-form>
-    <h5>{{ footer }}</h5>
+    <h5>{{ formConfig.page.footer }}</h5>
     <div class="button">
       <button type="submit" mat-raised-button color="warn" (click)="submitForm()">Salvar</button>
     </div>

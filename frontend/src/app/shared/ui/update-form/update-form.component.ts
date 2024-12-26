@@ -1,26 +1,20 @@
 import {Component, inject, Input, OnInit, ViewChild} from '@angular/core';
 import {MatButtonModule} from "@angular/material/button";
-import {FormGroup, FormsModule, ReactiveFormsModule} from "@angular/forms";
-import {MatFormFieldModule} from "@angular/material/form-field";
-import {MatInputModule} from "@angular/material/input";
-import {MatRadioModule} from "@angular/material/radio";
+import {FormGroup} from "@angular/forms";
 import {MatIconModule} from "@angular/material/icon";
 import {Observable} from "rxjs";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {NavigationService} from "../../data-access/navigation.service";
 import {DynamicFormComponent} from "../form/dynamic-form/dynamic-form.component";
 import {FormField} from "../../data-access/model/form-field";
+import {PageConfig} from "../../data-access/model/page-config";
+import {FormConfig} from "../../data-access/model/form-config";
 
 @Component({
   selector: 'update-form',
   standalone: true,
   imports: [
     MatButtonModule,
-    ReactiveFormsModule,
-    FormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatRadioModule,
     MatIconModule,
     DynamicFormComponent,
   ],
@@ -29,10 +23,7 @@ import {FormField} from "../../data-access/model/form-field";
 })
 export class UpdateFormComponent implements OnInit {
 
-  @Input() title!: string;
-  @Input() description!: string;
-  @Input() footer!: string;
-  @Input() fields!: FormField[];
+  @Input() formConfig!: FormConfig;
   @Input() fetchData!: () => Observable<any>;
   @Input() saveData!: (data: any) => Observable<any>;
 

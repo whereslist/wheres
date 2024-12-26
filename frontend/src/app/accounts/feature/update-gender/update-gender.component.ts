@@ -2,6 +2,7 @@ import {Component, inject} from '@angular/core';
 import {AccountService} from '../../data-access/account.service';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
+import {FormConfig} from "../../../shared/data-access/model/form-config";
 
 @Component({
   selector: 'update-gender',
@@ -17,8 +18,24 @@ export class UpdateGenderComponent {
   private accountService: AccountService = inject(AccountService);
   private accountSecurityDetailService: AccountSecurityDetailService = inject(AccountSecurityDetailService);
 
-  fetchGenderData = () => this.accountService.getAccount();
-  saveGenderData = (data: any) => this.accountSecurityDetailService.patchGender(data);
+  formConfig: FormConfig = {
+    page: {
+      title: 'Atualizar gênero',
+      description: 'Gênero da sua conta no Wheres.',
+      footer: 'Ao salvar, você usará seu gênero para confirmar sua identidade.'
+    },
+    fields: [
+      {
+        name: 'gender', type: 'radio', label: 'Selecione um gênero', options: [
+          {value: 'N', label: 'Não informado'},
+          {value: 'M', label: 'Masculino'},
+          {value: 'F', label: 'Feminino'}
+        ]
+      }
+    ]
+  };
+  fetchData = () => this.accountService.getAccount();
+  saveData = (data: any) => this.accountSecurityDetailService.patchGender(data);
 
 }
 
