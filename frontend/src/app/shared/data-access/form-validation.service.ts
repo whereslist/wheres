@@ -76,6 +76,16 @@ export class FormValidationService {
       return customMessages?.['pattern'] || 'Invalid format.';
     }
 
+    if (field?.hasError('fieldsMismatch') && field.errors) {
+      return customMessages?.['matchField'] || 'The fields do not match.';
+    }
+
+    if (field?.hasError('passwordStrength') && field.errors) {
+      return customMessages?.['passwordStrength'] || 'Weak password.';
+    }
+
+    console.log(field['errors']);
+
     return field['errors'] ? 'Error' : '';
 
   }

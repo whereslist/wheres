@@ -45,7 +45,7 @@ export class AccountService {
   }
 
   patchPassword(record: PasswordRequest): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-password`, record);
+    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-password`, {password: record});
   }
 
   patchBasicInformation(record: AccountBasicInformation): Observable<AccountBasicInformation> {

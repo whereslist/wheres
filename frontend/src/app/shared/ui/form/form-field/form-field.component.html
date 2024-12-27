@@ -4,9 +4,7 @@
       @case ('text') {
         <form-text-input
           [formGroup]="formGroup"
-          [name]="field.name"
-          [label]="field.label"
-          [icon]="field.icon">
+          [field]="field">
         </form-text-input>
       }
       @case ('radio') {

@@ -6,8 +6,6 @@ import {Observable} from "rxjs";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {NavigationService} from "../../data-access/navigation.service";
 import {DynamicFormComponent} from "../form/dynamic-form/dynamic-form.component";
-import {FormField} from "../../data-access/model/form-field";
-import {PageConfig} from "../../data-access/model/page-config";
 import {FormConfig} from "../../data-access/model/form-config";
 
 @Component({
@@ -24,7 +22,7 @@ import {FormConfig} from "../../data-access/model/form-config";
 export class UpdateFormComponent implements OnInit {
 
   @Input() formConfig!: FormConfig;
-  @Input() fetchData!: () => Observable<any>;
+  @Input() fetchData?: () => Observable<any>;
   @Input() saveData!: (data: any) => Observable<any>;
 
   @ViewChild(DynamicFormComponent) dynamicForm!: DynamicFormComponent;
@@ -35,7 +33,9 @@ export class UpdateFormComponent implements OnInit {
   public data: any;
 
   ngOnInit(): void {
-    this.fetchData().subscribe(data => this.data = data);
+    if (this.fetchData) {
+      this.fetchData().subscribe(data => this.data = data);
+    }
   }
 
   submitForm(): void {

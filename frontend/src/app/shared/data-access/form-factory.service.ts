@@ -1,19 +1,50 @@
 import {Injectable} from "@angular/core";
-import {FormBuilder, FormGroup} from "@angular/forms";
+import {AbstractControl, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators} from "@angular/forms";
 import {FormField} from "./model/form-field";
+import {ValidatorConfig} from "./model/validator-config";
+import {Subscription} from "rxjs";
+import {CustomValidators} from "./custom-validators";
 
-@Injectable({providedIn: 'root'})
+@Injectable({
+  providedIn: 'root'
+})
 export class FormFactoryService {
-
   constructor(private formBuilder: FormBuilder) {
   }
 
   createForm(fields: FormField[]): FormGroup {
     const controls = fields.reduce((acc, field) => {
-      acc[field.name] = [field.defaultValue || '', field.validators || []];
+      acc[field.name] = [
+        field.defaultValue || '',
+        this.mapValidators(field.validators || [])
+      ];
       return acc;
     }, {} as { [key: string]: any });
 
     return this.formBuilder.group(controls);
   }
+
+  private mapValidators(validatorConfigs: ValidatorConfig[]): ValidatorFn[] {
+    return validatorConfigs.map(config => {
+      switch (config.type) {
+        case 'required':
+          return Validators.required;
+        case 'minLength':
+          return Validators.minLength(config.value);
+        case 'maxLength':
+          return Validators.maxLength(config.value);
+        case 'pattern':
+          return Validators.pattern(config.value);
+        case 'email':
+          return Validators.email;
+        case 'matchField':
+          return CustomValidators.matchFields(config.matchWith!);
+        case 'passwordStrength':
+          return CustomValidators.passwordStrength();
+        default:
+          throw new Error(`Validator type "${config.type}" is not supported.`);
+      }
+    });
+  }
+
 }

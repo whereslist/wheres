@@ -23,7 +23,9 @@ export class UpdateDescriptionComponent {
       footer: 'Ao salvar, sua descrição será atualizada para a nova descrição.'
     },
     fields: [
-      {name: 'description', type: 'text', label: 'Descrição'}
+      {
+        name: 'description', type: 'text', label: 'Descrição', icon: 'edit'
+      }
     ]
   };
   fetchData = () => this.personService.getCurrentPerson();
