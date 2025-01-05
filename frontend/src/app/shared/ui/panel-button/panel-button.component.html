@@ -5,7 +5,7 @@
       (click)="selectPanel(panel)"
       [ngClass]="{'button-panel active': activePanel === panel}"
       mat-flat-button>
-      {{ panel | titlecase }}
+      <b>{{ panel | titlecase }}</b>
     </button>
   }
 </section>

@@ -1,4 +1,4 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {PersonService} from '../../../persons/data-access/person.service';
 import {PersonResponse} from '../../../persons/data-access/person-response';

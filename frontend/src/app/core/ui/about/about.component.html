@@ -1,39 +1,72 @@
 <div class="about-container">
-  <!--Wheres logo-->
-  <div class="logo-container">
-    <wheres-logo [fontSize]="'100px'"></wheres-logo>
-  </div>
-  <!-- Content -->
-  <div class="content">
-    <h1>Encontre eventos, lugares e conecte-se com pessoas.</h1>
-    <div>
-      <h2>Já tem uma conta? 🌊</h2>
-      <button mat-fab extended style="background-color: white" routerLink="/login">
-        <h3 style="color: #4a90e2">Entrar</h3>
-      </button>
-      <span> Ou </span>
-      <button mat-fab extended style="background-color: #4a90e2" routerLink="/register">
-        <h3 style="color: white">Criar conta pessoal</h3>
-      </button>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="logo-container">
+      <wheres-logo [fontSize]="'100px'" [wave]="true"></wheres-logo>
     </div>
-    <!--Features-->
-    <div class="features">
-      <div class="feature-card">
-        <span class="emoji">🎉</span>
-        <h2>Eventos</h2>
+    <div class="content">
+      <h1>Encontre eventos, lugares e conecte-se com pessoas.</h1>
+      <div>
+        <h2>Já tem uma conta? 🌊</h2>
+        <button mat-fab extended style="background-color: white" routerLink="/login">
+          <h3 style="color: #4a90e2">Entrar</h3>
+        </button>
+        <span> Ou </span>
+        <button mat-fab extended style="background-color: #4a90e2" routerLink="/register">
+          <h3 style="color: white">Criar conta pessoal</h3>
+        </button>
       </div>
-      <div class="feature-card">
-        <span class="emoji">🏝️</span>
-        <h2>Lugares</h2>
-      </div>
-      <div class="feature-card">
-        <span class="emoji">✌️</span>
-        <h2>Pessoas</h2>
-      </div>
-      <div class="feature-card">
-        <span class="emoji">{{ currentEmoji }}</span>
-        <h2>{{ currentDescription }}</h2>
+      <div class="features">
+        <div *ngFor="let feature of features; let i = index"
+             class="feature-card"
+             (click)="scrollToSection(i)">
+          <span class="emoji">{{ feature.emoji }}</span>
+          <h2>{{ feature.title }}</h2>
+        </div>
+        <div class="feature-card"
+             (click)="scrollToSection(3)">
+          <span class="emoji">{{ dynamicFeature.current.emoji }}</span>
+          <h2>{{ dynamicFeature.current.description }}</h2>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- Feature Sections -->
+  <section *ngFor="let feature of features; let i = index"
+           #featureSection
+           class="explanation-section fade-in">
+    <div class="emoji-content">
+      <span class="large-emoji">{{ feature.emoji }}</span>
+    </div>
+    <div class="text-content">
+      <h1>{{ feature.title }}</h1>
+      <h2>{{ feature.description }}</h2>
+      <div class="examples">
+        <div *ngFor="let example of feature.examples" class="example-item">
+          <h3>{{ example }}</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Feature Section -->
+  <section #featureSection
+           class="explanation-section fade-in">
+    <div class="emoji-content">
+      <div class="emoji-grid">
+        <span *ngFor="let emoji of dynamicFeature.emojis.slice(0, 9)" class="grid-emoji">
+          {{ emoji }}
+        </span>
+      </div>
+    </div>
+    <div class="text-content">
+      <h1>Muito mais para descobrir</h1>
+      <div class="examples">
+        <div *ngFor="let example of dynamicFeature.examples" class="example-item">
+          <h3>{{ example }}</h3>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>

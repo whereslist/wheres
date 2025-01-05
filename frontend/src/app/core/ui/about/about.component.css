@@ -1,11 +1,22 @@
+/* Original styles for the hero section and cards */
 .about-container {
+  position: relative;
+  width: 100%;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.hero-section {
   background: linear-gradient(160deg, #4a90e2 40%, #f99c57);
-  height: 100%;
+  height: 100vh;
   width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-evenly;
   align-items: center;
+  scroll-snap-align: start;
+  padding: 20px;
 }
 
 .logo-container {
@@ -21,6 +32,7 @@
   padding-right: 50px;
 }
 
+/* Original feature cards styles */
 .features {
   display: flex;
   justify-content: space-around;
@@ -59,42 +71,131 @@
   margin: 0;
 }
 
+/* New styles for fullscreen sections */
 .explanation-section {
-  height: 100%;
+  height: 100vh;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 15%;
+  scroll-snap-align: start;
+  padding: 0 10%;
   box-sizing: border-box;
+  position: relative;
+  background: linear-gradient(20deg, #4a90e2 40%, #f99c57);
+}
+
+.explanation-section:nth-child(odd) {
+  background: linear-gradient(180deg, #4a90e2 40%, #f99c57);
 }
 
 .emoji-content {
-  position: relative;
-  flex: 2;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.8s ease;
 }
 
 .text-content {
   flex: 1;
+  padding: 0 50px;
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 0.8s ease;
 }
 
-.text-content h2 {
-  font-size: 1.5em;
-  padding: 10px 0;
+.explanation-section.visible .emoji-content,
+.explanation-section.visible .text-content {
+  opacity: 1;
+  transform: translateX(0);
 }
 
-.text-content p {
-  font-size: 1.4em;
-  margin: 0;
+.large-emoji {
+  font-size: 8em;
+  animation: float 3s ease-in-out infinite;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.example-item {
+  background: rgb(255, 255, 255);
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.example-item:hover {
+  transform: translateY(-5px);
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.grid-emoji {
+  font-size: 3em;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Intersection Observer animation classes */
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
 }
 
 @media (max-width: 768px) {
   .about-container {
+    scroll-snap-type: y proximity;
+  }
+
+  .hero-section {
     flex-direction: column;
     text-align: center;
   }
 
   .logo-container,
   .content {
+    flex: none;
+    width: 100%;
     text-align: center;
+    padding: 20px;
+  }
+
+  .explanation-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .text-content {
+    padding: 30px 0;
+  }
+
+  .examples {
+    grid-template-columns: 1fr;
   }
 }

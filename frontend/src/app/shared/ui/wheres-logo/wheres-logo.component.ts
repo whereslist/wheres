@@ -9,4 +9,5 @@ import { Component, Input } from '@angular/core';
 })
 export class WheresLogoComponent {
   @Input() fontSize: string = 'inherit';
+  @Input() wave: boolean = false;
 }

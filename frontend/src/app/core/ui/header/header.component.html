@@ -19,7 +19,7 @@
       <div class="right-container">
         @if (!isLoggedIn) {
           @if (mustShowRegisterLink()) {
-            <button color="accent" mat-flat-button routerLink="/register">Cadastrar</button>
+            <button mat-flat-button routerLink="/register">Cadastrar</button>
           }
           @if (mustShowLoginLink()) {
             <button mat-flat-button routerLink="/login">Entrar</button>
@@ -34,16 +34,16 @@
             <p>Você ainda não tem mensagens :(</p>
           </mat-menu>
           -->
-          <!-- Notifications
-          <button mat-icon-button [matMenuTriggerFor]="notifications" class="icon-button-small"
-                  matTooltip="Notificações">
-            <mat-icon fontSet="material-icons-outlined">notifications</mat-icon>
-          </button>
-          <mat-menu #notifications="matMenu">
-            <p>Você ainda não tem notificações :(</p>
-          </mat-menu>
-          -->
-          <!--Profile-->
+            <!-- Notifications
+            <button mat-icon-button [matMenuTriggerFor]="notifications" class="icon-button-small"
+                    matTooltip="Notificações">
+              <mat-icon fontSet="material-icons-outlined">notifications</mat-icon>
+            </button>
+            <mat-menu #notifications="matMenu">
+              <p>Você ainda não tem notificações :(</p>
+            </mat-menu>
+            -->
+            <!--Profile-->
           <button mat-icon-button [matMenuTriggerFor]="menu" class="icon-button-small" matTooltip="Perfil">
             @if (user) {
               <avatar
@@ -56,15 +56,27 @@
             }
           </button>
           <mat-menu #menu="matMenu">
-            <button mat-menu-item routerLink="/profile">Meu perfil</button>
+            <button mat-menu-item routerLink="/profile">
+              <mat-icon fontSet="material-icons-outlined">account_circle</mat-icon>
+              Meu perfil
+            </button>
             @if (mustShowSettingsLink()) {
-              <button mat-menu-item routerLink="/settings">Configurações</button>
+              <button mat-menu-item routerLink="/settings">
+                <mat-icon fontSet="material-icons-outlined">settings</mat-icon>
+                Configurações
+              </button>
             }
             @if (mustShowMyCreationsLink()) {
-              <button mat-menu-item routerLink="/my-creations">Gerenciar criações</button>
+              <button mat-menu-item routerLink="/my-creations">
+                <mat-icon fontSet="material-icons-outlined">manage_accounts</mat-icon>
+                Gerenciar criações
+              </button>
             }
             <mat-divider></mat-divider>
-            <button mat-menu-item (click)="logout()">Sair</button>
+            <button mat-menu-item (click)="logout()">
+              Sair
+              <mat-icon fontSet="material-icons-outlined">logout</mat-icon>
+            </button>
           </mat-menu>
           <!--
           <button mat-icon-button [matMenuTriggerFor]="apps" class="icon-button-small"
