@@ -1,18 +1,21 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { AliasService } from '../../../core/data-access/alias.service';
-import { ActivatedRoute } from '@angular/router';
-import { PersonProfileComponent } from '../person-profile/person-profile.component';
-import { PlaceProfileComponent } from '../place-profile/place-profile.component';
+import {Component, OnInit, inject} from '@angular/core';
+import {AliasService} from '../../../core/data-access/alias.service';
+import {ActivatedRoute} from '@angular/router';
+import {PersonProfileComponent} from '../person-profile/person-profile.component';
+import {PlaceProfileComponent} from '../place-profile/place-profile.component';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 
 @Component({
-  selector: 'profile',
+  selector: 'profile-operator',
   standalone: true,
-  imports: [PersonProfileComponent, PlaceProfileComponent],
-  templateUrl: './profile.component.html',
-  styleUrl: './profile.component.css'
+  imports: [
+    PersonProfileComponent,
+    PlaceProfileComponent
+  ],
+  templateUrl: './profile-operator.component.html',
+  styleUrl: './profile-operator.component.css'
 })
-export class ProfileComponent implements OnInit {
+export class ProfileOperatorComponent implements OnInit {
 
   private aliasService = inject(AliasService);
   private navigationService = inject(NavigationService)
@@ -29,7 +32,7 @@ export class ProfileComponent implements OnInit {
         next: data => {
           this.aliasType = data
         },
-        error: error => {
+        error: () => {
           this.navigationService.navigate('/page-not-found');
         }
       });

@@ -10,7 +10,7 @@
 .hero-section {
   background: linear-gradient(160deg, #4a90e2 40%, #f99c57);
   height: 100vh;
-  width: 100%;
+  width: 100vw;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-evenly;

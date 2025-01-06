@@ -40,12 +40,13 @@
       <span class="large-emoji">{{ feature.emoji }}</span>
     </div>
     <div class="text-content">
-      <h1>{{ feature.title }}</h1>
-      <h2>{{ feature.description }}</h2>
+      <h1>{{ feature.description }}</h1>
       <div class="examples">
-        <div *ngFor="let example of feature.examples" class="example-item">
-          <h3>{{ example }}</h3>
-        </div>
+        @for (example of feature.examples; track example) {
+          <div class="example-item">
+            <h3>{{ example }}</h3>
+          </div>
+        }
       </div>
     </div>
   </section>
@@ -55,17 +56,21 @@
            class="explanation-section fade-in">
     <div class="emoji-content">
       <div class="emoji-grid">
-        <span *ngFor="let emoji of dynamicFeature.emojis.slice(0, 9)" class="grid-emoji">
+        @for (emoji of dynamicFeature.emojis.slice(0, 9); track emoji) {
+          <span class="grid-emoji">
           {{ emoji }}
         </span>
+        }
       </div>
     </div>
     <div class="text-content">
       <h1>Muito mais para descobrir</h1>
       <div class="examples">
-        <div *ngFor="let example of dynamicFeature.examples" class="example-item">
-          <h3>{{ example }}</h3>
-        </div>
+        @for (example of dynamicFeature.examples; track example) {
+          <div class="example-item">
+            <h3>{{ example }}</h3>
+          </div>
+        }
       </div>
     </div>
   </section>

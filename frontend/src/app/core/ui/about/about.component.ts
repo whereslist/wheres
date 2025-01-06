@@ -30,7 +30,7 @@ export class AboutComponent implements OnInit, OnDestroy, AfterViewInit {
 
   features: Feature[] = [
     {
-      emoji: '🎉',
+      emoji: '🪩',
       title: 'Eventos',
       description: 'Descubra eventos incríveis próximos a você e conecte-se com pessoas que compartilham seus interesses.',
       examples: ['Festas', 'Shows', 'Encontros', 'Workshops']

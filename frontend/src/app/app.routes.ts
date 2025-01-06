@@ -10,7 +10,7 @@ import {RegisterComponent} from './core/feature/register/register.component';
 import {securityDetailGuard} from './core/data-access/security-detail.guard';
 import {QuestionsValidationComponent} from './core/feature/questions-validation/questions-validation.component';
 import {ChangePasswordComponent} from './core/feature/change-password/change-password.component';
-import {ProfileComponent} from './profile/feature/profile/profile.component';
+import {ProfileOperatorComponent} from './profile/feature/profile-operator/profile-operator.component';
 import {AboutComponent} from './core/ui/about/about.component';
 import {PersonProfileComponent} from './profile/feature/person-profile/person-profile.component';
 import {SearchOverviewComponent} from "./search/feature/search-overview/search-overview.component";
@@ -108,7 +108,7 @@ export const APP_ROUTES: Routes = [
   {
     path: ':aliasName',
     title: 'Profile',
-    component: ProfileComponent,
+    component: ProfileOperatorComponent,
     canActivate: [authGuard],
     data: {isPublic: true}
   },
