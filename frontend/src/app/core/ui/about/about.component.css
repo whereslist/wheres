@@ -5,6 +5,7 @@
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
+  background: linear-gradient(20deg, #4a90e2 40%, #f99c57);
 }
 
 .hero-section {
@@ -16,7 +17,7 @@
   justify-content: space-evenly;
   align-items: center;
   scroll-snap-align: start;
-  padding: 20px;
+
 }
 
 .logo-container {
@@ -28,8 +29,8 @@
 .content {
   position: relative;
   flex: 1;
-  padding-left: 30px;
-  padding-right: 50px;
+  padding-inline: 20px;
+  padding-top: 50px;
 }
 
 /* Original feature cards styles */

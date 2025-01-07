@@ -58,7 +58,7 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'about',
-    title: 'About',
+    title: 'Wheres',
     component: AboutComponent,
     canActivate: [authGuard],
   },
