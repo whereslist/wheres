@@ -1,24 +1,27 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {MatButtonModule} from "@angular/material/button";
+import {MatExpansionModule} from "@angular/material/expansion";
 import {CommonModule} from "@angular/common";
 
 @Component({
-  selector: 'panel-button',
+  selector: 'profile-panel',
   standalone: true,
   imports: [
     CommonModule,
+    MatExpansionModule,
     MatButtonModule
   ],
-  templateUrl: './panel-button.component.html',
-  styleUrl: './panel-button.component.css'
+  templateUrl: './profile-panel.component.html',
+  styleUrl: './profile-panel.component.css'
 })
-export class PanelButtonComponent {
-
-  @Input() activePanel: string | null = null;
+export class ProfilePanelsComponent {
   @Input() panels: string[] = [];
+  @Input() activePanel: string | null = null;
   @Output() panelSelected = new EventEmitter<string>();
 
-  selectPanel(panel: string) {
+  panelOpenState = false;
+
+  onPanelSelected(panel: string) {
     this.panelSelected.emit(panel);
   }
 }

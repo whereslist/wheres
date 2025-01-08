@@ -1,0 +1,42 @@
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 20px;
+  max-width: 100%;
+}
+
+.profile-info {
+  flex: 1;
+  padding-right: 20px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+  }
+}
+
+.follow-button {
+  border: none;
+  background-color: rgb(242, 242, 242);
+}
+
+.profile-alias {
+  font-size: 18px;
+  color: #777;
+  display: block;
+}
+
+.profile-description {
+  font-size: 16px;
+}
+
+.profile-body {
+  align-self: flex-end;
+}

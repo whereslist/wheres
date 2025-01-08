@@ -19,8 +19,6 @@ export class PlaceProfileComponent implements OnInit {
   private placeService = inject(PlaceService);
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
-  private locationService = inject(Location);
-
   place!: PlaceResponse;
   form!: FormGroup;
   aliasName: string | null = null;

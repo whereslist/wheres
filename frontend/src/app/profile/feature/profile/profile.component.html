@@ -1,0 +1,50 @@
+<div class="horizontal-container">
+  @if (data) {
+    <section class="profile-container">
+      <div class="profile-info">
+        <header class="profile-header">
+          <h2>
+            @if (config.showBackButton) {
+              <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
+                <mat-icon>arrow_back</mat-icon>
+              </button>
+            }
+            {{ data.name }}
+          </h2>
+          @if (config.showFollowButton) {
+            <button class="follow-button" mat-stroked-button>
+              <b>Seguir</b>
+            </button>
+          }
+          <ng-content select="[extraHeader]"></ng-content>
+        </header>
+
+        <span class="profile-alias">&amp;{{ data.aliasName }}</span>
+        @if (data.description) {
+          <p class="profile-description">{{ data.description }}</p>
+        }
+      </div>
+
+      <div class="profile-body">
+        <avatar [name]="data.name" [photoUrl]="data.photoUrl"></avatar>
+      </div>
+    </section>
+
+    @if (config.panels?.length) {
+      <profile-panel
+        [panels]="config.panels || []"
+        [activePanel]="activePanel"
+        (panelSelected)="onPanelSelected($event)">
+        <ng-content select="[panelContent]"></ng-content>
+      </profile-panel>
+    }
+
+    @if (config.showTabs) {
+      <profile-tab>
+        <ng-content select="[postsContent]"></ng-content>
+        <ng-content select="[responsesContent]"></ng-content>
+        <ng-content select="[sharedContent]"></ng-content>
+      </profile-tab>
+    }
+  }
+</div>

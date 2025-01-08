@@ -1,53 +1,13 @@
-<div class="horizontal-container">
-  @if (person) {
-    <section class="person-container">
-      <div class="person-info">
-        <header class="person-header">
-          <h2>
-            <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
-              <mat-icon>arrow_back</mat-icon>
-            </button>
-            {{ person.name }}
-          </h2>
-          <button class="follow-button" mat-stroked-button>Seguir</button>
-        </header>
-
-        <span class="person-alias">&amp;{{ person.aliasName }}</span>
-        <p class="person-description">{{ person.description }}</p>
-      </div>
-
-      <div class="person-body">
-        <avatar [name]="person.name" [photoUrl]="person.photoUrl"></avatar>
-      </div>
-    </section>
-
-    <panel-button
-      [activePanel]="activePanel"
-      [panels]="panelList"
-      (panelSelected)="onPanelSelected($event)">
-    </panel-button>
-
-    <panel-content
-      [activePanel]="activePanel"
-      [panels]="panelList">
-    </panel-content>
-
-    <!-- tab -->
-    <section>
-      <mat-tab-group animationDuration="0ms">
-        <mat-tab label="Postagens">
-          <mat-divider></mat-divider>
-          <p>Postagens</p>
-        </mat-tab>
-        <mat-tab label="Respostas">
-          <mat-divider></mat-divider>
-          <p>Respostas</p>
-        </mat-tab>
-        <mat-tab label="Compartilhado">
-          <mat-divider></mat-divider>
-          <p>Compartilhado</p>
-        </mat-tab>
-      </mat-tab-group>
-    </section>
-  }
-</div>
+<profile [fetchData]="fetchData" [loadByAliasName]="loadByAliasName" [config]="profileConfig">
+  <ng-container panelContent>
+  </ng-container>
+  <ng-container postsContent>
+    <p>Conteúdo das postagens</p>
+  </ng-container>
+  <ng-container responsesContent>
+    <p>Conteúdo das respostas</p>
+  </ng-container>
+  <ng-container sharedContent>
+    <p>Conteúdo compartilhado</p>
+  </ng-container>
+</profile>
