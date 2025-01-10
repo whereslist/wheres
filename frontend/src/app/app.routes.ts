@@ -12,7 +12,7 @@ import {QuestionsValidationComponent} from './core/feature/questions-validation/
 import {ChangePasswordComponent} from './core/feature/change-password/change-password.component';
 import {ProfileOperatorComponent} from './profile/feature/profile-operator/profile-operator.component';
 import {AboutComponent} from './core/ui/about/about.component';
-import {PersonProfileComponent} from './profile/feature/person-profile/person-profile.component';
+import {ProfilePersonComponent} from './profile/feature/profile-person/profile-person.component';
 import {SearchOverviewComponent} from "./search/feature/search-overview/search-overview.component";
 import {FeedComponent} from "./core/feature/feed/feed.component";
 
@@ -95,7 +95,7 @@ export const APP_ROUTES: Routes = [
   {
     path: 'profile',
     title: 'Profile',
-    component: PersonProfileComponent,
+    component: ProfilePersonComponent,
     canActivate: [authGuard],
     data: {isLoggedInRequired: true}
   },

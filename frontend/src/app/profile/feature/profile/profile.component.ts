@@ -6,17 +6,10 @@ import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
 import {ProfilePanelsComponent} from "../../ui/profile-panel/profile-panel.component";
 import {ProfileTabsComponent} from "../../ui/profile-tab/profile-tab.component";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {Observable} from "rxjs";
 import {Title} from "@angular/platform-browser";
 import {ActivatedRoute} from "@angular/router";
-
-interface ProfileConfig {
-  panels?: string[];
-  showTabs?: boolean;
-  extraHeaderContent?: any;
-  showBackButton?: boolean;
-  showFollowButton?: boolean;
-}
+import {ProfileData} from "../../data-access/profile-data";
+import {ProfileConfig} from "../../data-access/profile-config";
 
 @Component({
   selector: 'profile',
@@ -34,15 +27,8 @@ interface ProfileConfig {
 })
 export class ProfileComponent implements OnInit {
 
-  @Input() fetchData?: () => Observable<any>;
-  @Input() loadByAliasName?: (aliasName: string) => Observable<any>;
-
-  @Input() config: ProfileConfig = {
-    showBackButton: true,
-    showFollowButton: true,
-    showTabs: true,
-    panels: []
-  };
+  @Input() fetchData!: ProfileData;
+  @Input() config!: ProfileConfig;
 
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
@@ -73,29 +59,25 @@ export class ProfileComponent implements OnInit {
   }
 
   private handleLoadCurrent(): void {
-    if (this.fetchData) {
-      this.fetchData().subscribe({
-        next: data => {
-          this.handleData(data);
-          this.locationService.replaceState(`/${this.data.aliasName}`);
-        },
-        error: () => this.handleError()
-      });
-    }
+    this.fetchData.getCurrent().subscribe({
+      next: data => {
+        this.handleData(data);
+        this.locationService.replaceState(`/${this.data.aliasName}`);
+      },
+      error: () => this.handleError()
+    });
   }
 
   private handleLoadByAliasName(aliasName: string): void {
-    if (this.loadByAliasName) {
-      this.loadByAliasName(aliasName).subscribe({
-        next: data => this.handleData(data),
-        error: () => this.handleError()
-      });
-    }
+    this.fetchData.loadByAliasName(aliasName).subscribe({
+      next: data => this.handleData(data),
+      error: () => this.handleError()
+    });
   }
 
   private handleData(data: any): void {
     this.data = data;
-    this.titleService.setTitle(`${this.data.name} (&${this.data.aliasName}) / Wheres`);
+    this.titleService.setTitle(`${this.data.name} (&${this.data.aliasName}) ~ Wheres`);
   }
 
   private handleError(): void {

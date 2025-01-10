@@ -8,13 +8,13 @@ import {NavigationService} from "../../../shared/data-access/navigation.service"
 import {Location} from "@angular/common";
 
 @Component({
-  selector: 'place-profile',
+  selector: 'profile-place',
   standalone: true,
   imports: [],
-  templateUrl: './place-profile.component.html',
-  styleUrl: './place-profile.component.css'
+  templateUrl: './profile-place.component.html',
+  styleUrl: './profile-place.component.css'
 })
-export class PlaceProfileComponent implements OnInit {
+export class ProfilePlaceComponent implements OnInit {
 
   private placeService = inject(PlaceService);
   private titleService = inject(Title);

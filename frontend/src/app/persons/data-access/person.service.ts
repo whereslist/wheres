@@ -23,6 +23,18 @@ export class PersonService {
     return this.httpClient.get<boolean>(`${this.url}/public/persons/${aliasName}`);
   }
 
+  getPosts(aliasName: string): Observable<any[]> {
+    return this.httpClient.get<any>(`${this.url}/public/persons/${aliasName}/posts`);
+  }
+
+  getResponses(aliasName: string): Observable<any[]> {
+    return this.httpClient.get<any>(`${this.url}/public/persons/${aliasName}/responses`);
+  }
+
+  getShared(aliasName: string): Observable<any[]> {
+    return this.httpClient.get<any>(`${this.url}/public/persons/${aliasName}/shared`);
+  }
+
   patchPublicName(record: string): Observable<void> {
     return this.httpClient.patch<void>(`${this.url}/auth/persons/patch-public-name`, record);
   }

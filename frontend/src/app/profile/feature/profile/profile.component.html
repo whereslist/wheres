@@ -40,10 +40,7 @@
     }
 
     @if (config.showTabs) {
-      <profile-tab>
-        <ng-content select="[postsContent]"></ng-content>
-        <ng-content select="[responsesContent]"></ng-content>
-        <ng-content select="[sharedContent]"></ng-content>
+      <profile-tab [fetchData]="fetchData.posts">
       </profile-tab>
     }
   }

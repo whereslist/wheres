@@ -2,6 +2,8 @@ import {Component, Input} from '@angular/core';
 import {MatDividerModule} from "@angular/material/divider";
 import {MatTabsModule} from "@angular/material/tabs";
 import {CommonModule} from "@angular/common";
+import {ProfilePostListComponent} from "../../feature/profile-post-list/profile-post-list.component";
+import {Observable} from "rxjs";
 
 interface TabConfig {
   label: string;
@@ -14,15 +16,16 @@ interface TabConfig {
   imports: [
     CommonModule,
     MatTabsModule,
-    MatDividerModule
+    MatDividerModule,
+    ProfilePostListComponent
   ],
   templateUrl: './profile-tab.component.html',
   styleUrl: './profile-tab.component.css'
 })
 export class ProfileTabsComponent {
-  @Input() tabs: TabConfig[] = [
-    {label: 'Postagens', contentSelector: '[postsContent]'},
-    {label: 'Respostas', contentSelector: '[responsesContent]'},
-    {label: 'Compartilhado', contentSelector: '[sharedContent]'}
-  ];
+  @Input() fetchData!: {
+    getPosts: (aliasName: string) => Observable<any>;
+    getResponses: (aliasName: string) => Observable<any>;
+    getShared: (aliasName: string) => Observable<any>;
+  };
 }
