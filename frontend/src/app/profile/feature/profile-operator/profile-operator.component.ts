@@ -1,16 +1,16 @@
 import {Component, OnInit, inject} from '@angular/core';
 import {AliasService} from '../../../core/data-access/alias.service';
 import {ActivatedRoute} from '@angular/router';
-import {PersonProfileComponent} from '../person-profile/person-profile.component';
-import {PlaceProfileComponent} from '../place-profile/place-profile.component';
+import {ProfilePersonComponent} from '../profile-person/profile-person.component';
+import {ProfilePlaceComponent} from '../profile-place/profile-place.component';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 
 @Component({
   selector: 'profile-operator',
   standalone: true,
   imports: [
-    PersonProfileComponent,
-    PlaceProfileComponent
+    ProfilePersonComponent,
+    ProfilePlaceComponent
   ],
   templateUrl: './profile-operator.component.html',
   styleUrl: './profile-operator.component.css'

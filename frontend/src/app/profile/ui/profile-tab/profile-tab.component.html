@@ -1,0 +1,16 @@
+<section>
+  <mat-tab-group  animationDuration="0ms">
+    <mat-tab label="Postagens">
+      <profile-post-list
+        [fetchData]="fetchData.getPosts"/>
+    </mat-tab>
+    <mat-tab label="Respostas">
+      <profile-post-list
+        [fetchData]="fetchData.getResponses"/>
+    </mat-tab>
+    <mat-tab label="Compartilhado">
+      <profile-post-list
+        [fetchData]="fetchData.getShared"/>
+    </mat-tab>
+  </mat-tab-group>
+</section>

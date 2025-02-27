@@ -1,0 +1,28 @@
+<section class="panel-container">
+  @for (panel of panels; track panel) {
+    <button
+      class="button-panel"
+      (click)="onPanelSelected(panel)"
+      [ngClass]="{'button-panel active': activePanel === panel}"
+      mat-flat-button>
+      {{ panel | titlecase }}
+    </button>
+  }
+</section>
+
+<mat-accordion>
+  @for (panel of panels; track panel) {
+    @if (panel === activePanel) {
+      <mat-expansion-panel
+        [expanded]="true"
+        (opened)="panelOpenState = true"
+        (closed)="panelOpenState = false"
+      >
+        <mat-expansion-panel-header>
+          <mat-panel-title>{{ panel | titlecase }}</mat-panel-title>
+        </mat-expansion-panel-header>
+        <ng-content select="[panelContent]"></ng-content>
+      </mat-expansion-panel>
+    }
+  }
+</mat-accordion>

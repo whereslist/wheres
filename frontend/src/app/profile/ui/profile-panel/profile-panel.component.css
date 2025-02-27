@@ -15,3 +15,7 @@
 .button-panel.active {
   background-color: rgb(223, 223, 223);
 }
+
+mat-expansion-panel {
+  box-shadow: none !important;
+}
