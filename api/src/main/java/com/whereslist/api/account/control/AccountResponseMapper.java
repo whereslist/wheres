@@ -1,5 +1,6 @@
 package com.whereslist.api.account.control;
 
+import com.whereslist.api.account.boundary.AccountPreferenceDTO;
 import com.whereslist.api.account.boundary.AccountResponseDTO;
 import com.whereslist.api.account.boundary.UserAccountResponseDTO;
 import com.whereslist.api.account.entity.Account;
@@ -35,7 +36,7 @@ public class AccountResponseMapper {
      * @param account The Account entity to be converted.
      * @return A UserAccountResponseDTO containing the relevant data.
      */
-    public UserAccountResponseDTO toUserAccountDTO(Account account) {
+    public UserAccountResponseDTO toUserAccountDTO(Account account, AccountPreferenceDTO accountPreferenceDTO) {
         if (account == null) {
             return null;
         }
@@ -53,7 +54,7 @@ public class AccountResponseMapper {
                 .map(Role::getValue)
                 .collect(Collectors.toSet());
 
-        return new UserAccountResponseDTO(name, photoUrl, aliasName, roleNames);
+        return new UserAccountResponseDTO(name, photoUrl, aliasName, roleNames, accountPreferenceDTO);
     }
 
 

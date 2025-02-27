@@ -105,6 +105,9 @@ public final class Account implements Serializable {
     @OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true)
     private AccountSecurityDetail accountSecurityDetail;
 
+    /**
+     * The preference of the account.
+     */
     @OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true)
     private AccountPreference accountPreference;
 

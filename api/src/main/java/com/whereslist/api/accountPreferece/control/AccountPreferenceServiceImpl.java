@@ -29,6 +29,7 @@ public class AccountPreferenceServiceImpl implements AccountPreferenceService {
 
         accountPreference.setLanguage(language);
         accountPreferenceRepository.save(accountPreference);
+        accountService.refreshUserDetail(account.getUsername());
     }
 
     private Account getCurrentAccount() {

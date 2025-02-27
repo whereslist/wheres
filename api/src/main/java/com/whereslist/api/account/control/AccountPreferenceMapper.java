@@ -1,4 +1,18 @@
 package com.whereslist.api.account.control;
 
+import com.whereslist.api.account.boundary.AccountPreferenceDTO;
+import com.whereslist.api.accountPreferece.entity.AccountPreference;
+import org.springframework.stereotype.Component;
+
+@Component
 public class AccountPreferenceMapper {
+
+    public AccountPreferenceDTO toDTO(AccountPreference accountPreference) {
+        if (accountPreference == null) {
+            return null;
+        }
+        String languageCode = accountPreference.getLanguage() != null ? accountPreference.getLanguage().getLanguageCode() : null;
+        return new AccountPreferenceDTO(languageCode);
+    }
+
 }

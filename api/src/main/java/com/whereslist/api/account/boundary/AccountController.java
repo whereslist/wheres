@@ -1,5 +1,6 @@
 package com.whereslist.api.account.boundary;
 
+import com.whereslist.api.account.control.AccountPreferenceMapper;
 import com.whereslist.api.account.control.AccountResponseMapper;
 import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailResponseDTO;
 import com.whereslist.api.accountSecurityDetail.control.AccountSecurityDetailResponseMapper;
@@ -15,14 +16,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -36,13 +30,16 @@ public class AccountController {
 
     private final AccountService accountService;
     private final AccountResponseMapper accountResponseMapper;
+    private final AccountPreferenceMapper accountPreferenceMapper;
     private final AccountSecurityDetailResponseMapper accountSecurityDetailResponseMapper;
 
     public AccountController(AccountService accountService,
                              AccountResponseMapper accountResponseMapper,
+                             AccountPreferenceMapper accountPreferenceMapper,
                              AccountSecurityDetailResponseMapper accountSecurityDetailResponseMapper) {
         this.accountService = accountService;
         this.accountResponseMapper = accountResponseMapper;
+        this.accountPreferenceMapper = accountPreferenceMapper;
         this.accountSecurityDetailResponseMapper = accountSecurityDetailResponseMapper;
     }
 
@@ -54,7 +51,11 @@ public class AccountController {
 
     @GetMapping("/auth/accounts/current-user")
     public UserAccountResponseDTO getCurrentUserAccount() {
-        return accountService.getAccount().map(accountResponseMapper::toUserAccountDTO)
+        return accountService.getAccount()
+                .map(account -> {
+                    AccountPreferenceDTO accountPreferenceDTO = accountPreferenceMapper.toDTO(account.getAccountPreference());
+                    return accountResponseMapper.toUserAccountDTO(account, accountPreferenceDTO);
+                })
                 .orElseThrow(() -> new RecordNotFoundException("User"));
     }
 
