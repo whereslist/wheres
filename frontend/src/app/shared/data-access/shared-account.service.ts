@@ -8,7 +8,7 @@ import {UserAccountResponse} from "../../accounts/data-access/model/user-account
 export class SharedAccountService {
 
   private userSubject = new BehaviorSubject<any | null>(null);
-  public user$: Observable<any | null> = this.userSubject.asObservable();
+  public user$: Observable<UserAccountResponse | null> = this.userSubject.asObservable();
 
   setAccount(account: UserAccountResponse) {
     this.userSubject.next(account);

@@ -9,6 +9,7 @@ import {CategoryComponent} from './categories/feature/category/category.componen
 import {CommonModule} from "@angular/common";
 import {NavigationService} from "./shared/data-access/navigation.service";
 import {SharedAccountService} from "./shared/data-access/shared-account.service";
+import {LocalStorageService} from "./shared/data-access/local-storage.service";
 
 @Component({
   selector: 'app-root',
@@ -29,6 +30,7 @@ import {SharedAccountService} from "./shared/data-access/shared-account.service"
 export class AppComponent implements OnInit {
 
   private sharedAccountService = inject(SharedAccountService);
+  private localStorageService = inject(LocalStorageService);
   private navigationService = inject(NavigationService);
 
   isLoggedIn: boolean = false;
@@ -36,6 +38,9 @@ export class AppComponent implements OnInit {
 
   ngOnInit() {
     this.sharedAccountService.user$.subscribe(user => {
+      if (user?.accountPreference?.language != null) {
+        this.localStorageService.setItem('ws_lang', user.accountPreference.language);
+      }
       this.isLoading = true;
       this.isLoggedIn = !!user;
     });

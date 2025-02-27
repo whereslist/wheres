@@ -20,6 +20,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -35,6 +36,12 @@ import java.io.Serializable;
 @EqualsAndHashCode(of = "id")
 @ToString(of = "id")
 public class AccountPreference implements Serializable {
+
+    /**
+     * The serialVersionUID.
+     */
+    @Serial
+    private static final long serialVersionUID = 5644963879643415007L;
 
     /**
      * The unique identifier for the account preference.
@@ -55,7 +62,7 @@ public class AccountPreference implements Serializable {
      * The language of the account holder.
      */
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "language_id", referencedColumnName = "language_id", nullable = false)
+    @JoinColumn(name = "language_id", referencedColumnName = "language_id")
     private Language language;
 
 }

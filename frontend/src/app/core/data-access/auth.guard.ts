@@ -31,7 +31,6 @@ export const authGuard: CanActivateFn = (route, state) => {
         );
       } else {
         sharedAccountService.clearAccount();
-        localStorage.clear();
 
         if (isLoggedInRequired) {
           navigationService.navigate('/login');

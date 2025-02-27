@@ -3,6 +3,7 @@ package com.whereslist.api.account.control;
 import com.whereslist.api.account.boundary.AccountRequestDTO;
 import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.account.entity.Role;
+import com.whereslist.api.accountPreferece.entity.AccountPreference;
 import com.whereslist.api.accountSecurityDetail.entity.AccountSecurityDetail;
 import com.whereslist.api.alias.entity.Alias;
 import com.whereslist.api.nationality.entity.Nationality;
@@ -39,11 +40,14 @@ public final class AccountRequestMapper {
 
         Account account = new Account();
         AccountSecurityDetail accountSecurityDetail = new AccountSecurityDetail();
+        AccountPreference accountPreference = new AccountPreference();
         Person person = new Person();
 
         account.setAccountSecurityDetail(accountSecurityDetail);
+        account.setAccountPreference(accountPreference);
         account.setPerson(person);
         accountSecurityDetail.setAccount(account);
+        accountPreference.setAccount(account);
         person.setAccount(account);
 
         if (accountRequestDTO.username() != null) {

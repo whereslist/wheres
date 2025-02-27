@@ -30,18 +30,16 @@ export class LanguageSelectorComponent implements OnInit {
     this.languageService.listByLanguage().subscribe(data => {
       this.languages = data;
       if (storedLanguage) {
-        this.languages = this.languages.filter(lang => lang.languageCode === storedLanguage);
         this.selectedLanguage.setValue(storedLanguage);
       }
     });
   }
 
   changeLanguage(event: any) {
-    const selectedLanguage = event.target.value;
-
-    this.languageService.changeLanguage(selectedLanguage).subscribe(() => {
-      this.sharedLanguageService.changeLanguage(selectedLanguage);
-      this.localStorageService.setItem('ws_lang', selectedLanguage);
+    const selectedLang = event.target.value;
+    this.localStorageService.setItem('ws_lang', selectedLang);
+    this.languageService.changeLanguage(selectedLang).subscribe(() => {
+      this.sharedLanguageService.changeLanguage(selectedLang);
     });
   }
 

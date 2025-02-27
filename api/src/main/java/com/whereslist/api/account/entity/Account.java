@@ -1,6 +1,7 @@
 package com.whereslist.api.account.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.whereslist.api.accountPreferece.entity.AccountPreference;
 import com.whereslist.api.accountSecurityDetail.entity.AccountSecurityDetail;
 import com.whereslist.api.person.entity.Person;
 import com.whereslist.api.shared.validation.annotation.ValidPassword;
@@ -101,14 +102,17 @@ public final class Account implements Serializable {
     /**
      * The security information of the account.
      */
-    @OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true)
     private AccountSecurityDetail accountSecurityDetail;
+
+    @OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true)
+    private AccountPreference accountPreference;
 
     /**
      * The person of the account.
      */
     @JsonIgnore
-    @OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToOne(cascade = CascadeType.ALL, mappedBy = "account", optional = false, orphanRemoval = true)
     private Person person;
 
     /**
