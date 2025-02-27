@@ -9,8 +9,6 @@
   <right-sidebar [isLoggedIn]="isLoggedIn"></right-sidebar>
 }
 <router-outlet></router-outlet>
-@if (mustShowFooter()) {
-  <div class="footer">
-    <footer></footer>
-  </div>
-}
+<div class="footer">
+  <footer [isLoggedIn]="isLoggedIn"></footer>
+</div>

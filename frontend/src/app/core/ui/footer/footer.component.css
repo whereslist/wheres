@@ -22,8 +22,12 @@
   align-items: center;
 }
 
-.footer-margin {
+.footer-margin-right {
   margin-right: 10%;
+}
+
+.footer-margin-left{
+  margin-left: 10%;
 }
 
 language-selector {

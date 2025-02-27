@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, Input} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {LanguageSelectorComponent} from "../../../language/feature/language-selector/language-selector.component";
 
@@ -12,5 +12,7 @@ import {LanguageSelectorComponent} from "../../../language/feature/language-sele
   styleUrl: './footer.component.css'
 })
 export class FooterComponent {
+
+  @Input() isLoggedIn!: boolean;
 
 }
