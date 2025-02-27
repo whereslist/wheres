@@ -47,7 +47,7 @@ export class SearchOverviewComponent implements OnInit {
         return;
       }
 
-      this.titleService.setTitle(`${this.query} / Wheres`);
+      this.titleService.setTitle(`${this.query} ~ Wheres`);
 
       if (this.sharedResultService.hasResults()) {
         this.sharedResultService.results$.pipe(take(1)).subscribe((data) => {
@@ -65,7 +65,7 @@ export class SearchOverviewComponent implements OnInit {
   executeSearch(query: string) {
     this.searchService.autoSuggestionSearch(query, this.currentPage).subscribe(searchResponse => {
       this.searchResponse = searchResponse;
-      this.titleService.setTitle(`${query} / Wheres`);
+      this.titleService.setTitle(`${query} ~ Wheres`);
     });
   }
 
