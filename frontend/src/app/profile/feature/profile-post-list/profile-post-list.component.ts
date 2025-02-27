@@ -9,5 +9,5 @@ import {Observable} from "rxjs";
   styleUrl: './profile-post-list.component.css'
 })
 export class ProfilePostListComponent {
-  @Input() fetchData!: (aliasName: string) => Observable<any[]>;
+  @Input() fetchData!: (aliasName: string) => (Observable<any> | null);
 }

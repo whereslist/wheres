@@ -10,6 +10,7 @@ import {Title} from "@angular/platform-browser";
 import {ActivatedRoute} from "@angular/router";
 import {ProfileData} from "../../data-access/profile-data";
 import {ProfileConfig} from "../../data-access/profile-config";
+import {Panel} from "../../data-access/profile-panel.enum";
 
 @Component({
   selector: 'profile',
@@ -40,7 +41,7 @@ export class ProfileComponent implements OnInit {
     private route: ActivatedRoute) {
   }
 
-  activePanel: string | null = null;
+  activePanel: Panel | null = null;
 
   ngOnInit(): void {
     this.route.url.subscribe(urlSegments => {
@@ -59,13 +60,15 @@ export class ProfileComponent implements OnInit {
   }
 
   private handleLoadCurrent(): void {
-    this.fetchData.getCurrent().subscribe({
-      next: data => {
-        this.handleData(data);
-        this.locationService.replaceState(`/${this.data.aliasName}`);
-      },
-      error: () => this.handleError()
-    });
+    if (this.fetchData.getCurrent) {
+      this.fetchData.getCurrent().subscribe({
+        next: data => {
+          this.handleData(data);
+          this.locationService.replaceState(`/${this.data.aliasName}`);
+        },
+        error: () => this.handleError()
+      });
+    }
   }
 
   private handleLoadByAliasName(aliasName: string): void {
@@ -84,7 +87,7 @@ export class ProfileComponent implements OnInit {
     this.navigationService.navigate('/page-not-found');
   }
 
-  onPanelSelected(panel: string) {
+  onPanelSelected(panel: Panel) {
     this.activePanel = this.activePanel === panel ? null : panel;
   }
 

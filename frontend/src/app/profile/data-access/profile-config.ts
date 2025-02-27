@@ -1,5 +1,7 @@
+import {Panel} from "./profile-panel.enum";
+
 export interface ProfileConfig {
-  panels?: string[];
+  panels?: Panel[];
   showTabs?: boolean;
   extraHeaderContent?: any;
   showBackButton?: boolean;

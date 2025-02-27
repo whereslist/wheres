@@ -1,57 +1,37 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {FormGroup, NonNullableFormBuilder, Validators} from '@angular/forms';
-import {Title} from '@angular/platform-browser';
-import {ActivatedRoute} from '@angular/router';
+import {Component, inject} from '@angular/core';
 import {PlaceService} from '../../../places/data-access/place.service';
-import {PlaceResponse} from '../../../places/data-access/place-response';
-import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {Location} from "@angular/common";
+import {ProfileConfig} from "../../data-access/profile-config";
+import {ProfileData} from "../../data-access/profile-data";
+import {ProfileComponent} from "../profile/profile.component";
+import {Panel} from "../../data-access/profile-panel.enum";
 
 @Component({
   selector: 'profile-place',
   standalone: true,
-  imports: [],
+  imports: [
+    ProfileComponent
+  ],
   templateUrl: './profile-place.component.html',
   styleUrl: './profile-place.component.css'
 })
-export class ProfilePlaceComponent implements OnInit {
+export class ProfilePlaceComponent {
 
   private placeService = inject(PlaceService);
-  private titleService = inject(Title);
-  private navigationService = inject(NavigationService);
-  place!: PlaceResponse;
-  form!: FormGroup;
-  aliasName: string | null = null;
 
-  constructor(
-    private route: ActivatedRoute,
-    private formBuilder: NonNullableFormBuilder) {
+  profileConfig: ProfileConfig = {
+    panels: [Panel.Schedule, Panel.Announcement, Panel.Activity, Panel.Event, Panel.Product, Panel.Service],
+    showTabs: true,
+    showBackButton: true,
+    showFollowButton: true
+  };
 
-    this.form = this.formBuilder.group({
-      id: ['', Validators.required],
-      name: ['', Validators.required],
-      aliasName: ['', Validators.required],
-    })
-
+  fetchData: ProfileData = {
+    loadByAliasName: (aliasName: string) => this.placeService.findByAliasName(aliasName),
+    posts: {
+        getPosts: () => null,
+        getResponses: () => null,
+        getShared: () => null
+      },
   }
 
-  ngOnInit(): void {
-    this.route.params.subscribe(params => {
-      const aliasName = params['aliasName'];
-
-      this.placeService.findByAliasName(aliasName).subscribe({
-        next: data => {
-          this.place = data;
-          this.titleService.setTitle(`${this.place.name} (&${this.place.alias.aliasName}) / Wheres`);
-
-          this.form.patchValue({
-            id: data.id,
-            name: data.name,
-            aliasName: data.aliasName,
-          });
-        },
-        error: error => this.navigationService.navigate('/page-not-found')
-      });
-    });
-  }
 }
