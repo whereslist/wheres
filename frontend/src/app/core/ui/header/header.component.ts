@@ -128,7 +128,11 @@ export class HeaderComponent implements OnInit {
   logout(): void {
     this.authService.logout().subscribe(() => {
       this.sharedAccountService.clearAccount();
-      localStorage.clear();
+      Object.keys(localStorage).forEach(key => {
+        if (key !== 'ws_lang') {
+          localStorage.removeItem(key);
+        }
+      });
       window.location.href = '/login';
     });
   }

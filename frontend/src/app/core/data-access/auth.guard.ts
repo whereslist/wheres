@@ -31,7 +31,11 @@ export const authGuard: CanActivateFn = (route, state) => {
         );
       } else {
         sharedAccountService.clearAccount();
-
+        Object.keys(localStorage).forEach(key => {
+          if (key !== 'ws_lang') {
+            localStorage.removeItem(key);
+          }
+        });
         if (isLoggedInRequired) {
           navigationService.navigate('/login');
           return of(false);

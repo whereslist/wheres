@@ -26,7 +26,10 @@ export class LanguageSelectorComponent implements OnInit {
   private localStorageService = inject(LocalStorageService);
 
   ngOnInit() {
-    const storedLanguage = this.localStorageService.getItem('ws_lang');
+    let storedLanguage = this.localStorageService.getItem('ws_lang');
+    if (!storedLanguage) {
+      storedLanguage = navigator.languages ? navigator.languages[0] : navigator.language;
+    }
     this.languageService.listByLanguage().subscribe(data => {
       this.languages = data;
       if (storedLanguage) {
