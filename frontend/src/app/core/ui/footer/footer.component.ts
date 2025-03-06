@@ -1,5 +1,5 @@
 import {Component, Input} from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {LanguageSelectorComponent} from "../../../language/feature/language-selector/language-selector.component";
 
 @Component({
@@ -14,5 +14,14 @@ import {LanguageSelectorComponent} from "../../../language/feature/language-sele
 export class FooterComponent {
 
   @Input() isLoggedIn!: boolean;
+  currentRoute: string = '';
+
+  constructor(private router: Router) {
+    this.currentRoute = this.router.url;
+  }
+
+  mustShowAboutLink(): boolean {
+    return this.currentRoute !== '/' && this.currentRoute !== '/about';
+  }
 
 }

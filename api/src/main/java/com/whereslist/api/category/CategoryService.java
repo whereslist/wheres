@@ -24,6 +24,10 @@ public class CategoryService {
         this.divisionService = divisionService;
     }
 
+    public Category getByLanguageAndCategoryId(String languageCode, Long categoryId) {
+        return categoryRepository.findByTextTranslationsLanguageLanguageCodeAndCategoryId(languageCode, categoryId);
+    }
+
     public Page<Category> listPageable(@NonNull Pageable pageable) {
         return categoryRepository.findAll(pageable);
     }

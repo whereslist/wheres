@@ -22,7 +22,9 @@ export class ProfilePlaceComponent {
     panels: [Panel.Schedule, Panel.Announcement, Panel.Activity, Panel.Event, Panel.Product, Panel.Service],
     showTabs: true,
     showBackButton: true,
-    showFollowButton: true
+    showFollowButton: true,
+    showIsOpen: true,
+    showCategory: true
   };
 
   fetchData: ProfileData = {

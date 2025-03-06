@@ -25,6 +25,7 @@ import {AddressRequest} from 'src/app/addresses/data-access/model/address-reques
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {CategoryFormComponent} from "../../../categories/feature/category-form/category-form.component";
 import {MatSnackBar} from '@angular/material/snack-bar';
+import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-button.component";
 
 @Component({
   selector: 'new-place',
@@ -47,7 +48,8 @@ import {MatSnackBar} from '@angular/material/snack-bar';
     AddressFormComponent,
     RouterLink,
     AsyncPipe,
-    CategoryFormComponent
+    CategoryFormComponent,
+    GoBackButtonComponent
   ],
   templateUrl: './new-place.component.html',
   styleUrl: './new-place.component.css'
@@ -135,10 +137,6 @@ export class NewPlaceComponent implements OnInit {
     );
   }
 
-  toGoBack(): void {
-    return this.navigationService.back();
-  }
-
   goToPage(index: number) {
     if (index >= 0 && index < this.pages.length) {
       this.currentPageIndex = index;
@@ -153,5 +151,9 @@ export class NewPlaceComponent implements OnInit {
 
   goToPreviousPage() {
     this.goToPage(this.currentPageIndex - 1);
+  }
+
+  toGoBack(): void {
+    return this.navigationService.back();
   }
 }

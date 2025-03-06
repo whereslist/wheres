@@ -8,13 +8,22 @@
       <h1>Encontre eventos, lugares e conecte-se com pessoas.</h1>
       <div>
         <h2>Já tem uma conta? 🌊</h2>
-        <button mat-fab extended style="background-color: white" routerLink="/login">
-          <h3 style="color: #4a90e2">Entrar</h3>
-        </button>
-        <span> Ou </span>
-        <button mat-fab extended style="background-color: #4a90e2" routerLink="/register">
-          <h3 style="color: white">Criar conta pessoal</h3>
-        </button>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <button mat-fab extended style="background-color: white" routerLink="/login">
+            <h3 style="color: #4a90e2">Entrar</h3>
+          </button>
+          <span>Ou</span>
+          <button mat-fab extended style="background-color: #4a90e2" routerLink="/register">
+            <h3 style="color: white">Criar conta pessoal</h3>
+          </button>
+          <button mat-fab extended style="background-color: white" routerLink="/">
+            <h3 style="color: #f99c57">
+              <mat-icon>arrow_forward</mat-icon>
+              Continuar sem conta
+            </h3>
+          </button>
+        </div>
+
       </div>
       <div class="features">
         <div *ngFor="let feature of features; let i = index"

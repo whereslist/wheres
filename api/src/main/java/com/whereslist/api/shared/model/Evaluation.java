@@ -9,6 +9,10 @@ import com.whereslist.api.shared.exception.CollectionNullException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -28,11 +32,16 @@ import java.util.Map.Entry;
  * @since 1.0
  */
 @Embeddable
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public final class Evaluation {
 
     /**
      * (Optional) The reviews given by the clients.
      */
+    @Getter
     @JsonIgnore
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Review> reviews = new ArrayList<>();
@@ -48,25 +57,6 @@ public final class Evaluation {
      */
     @Column(length = 20)
     private String priceRange;
-
-    /**
-     * Constructs an empty review.
-     */
-    public Evaluation() {
-    }
-
-    /**
-     * Constructs a Review with the given parameters.
-     *
-     * @param reviews    The list of reviews given by clients.
-     * @param score      The average score of the reviews.
-     * @param priceRange The average price range of the reviews.
-     */
-    public Evaluation(List<Review> reviews, int score, String priceRange) {
-        this.reviews = reviews;
-        this.score = score;
-        this.priceRange = priceRange;
-    }
 
     /**
      * Updates the score to an integer average of the score.
@@ -101,16 +91,6 @@ public final class Evaluation {
         }
     }
 
-    public List<Review> getReviews() {
-        return reviews;
-    }
-
-    public void setReviews(List<Review> reviews) {
-        this.reviews = reviews;
-        updateScore();
-        updatePriceRange();
-    }
-
     public void addEvaluation(Review review) {
         if (review == null) {
             throw new ArgumentNullException("Review");
@@ -140,22 +120,6 @@ public final class Evaluation {
         this.reviews.remove(review);
         updateScore();
         updatePriceRange();
-    }
-
-    public int getScore() {
-        return score;
-    }
-
-    public void setScore(int score) {
-        this.score = score;
-    }
-
-    public String getPriceRange() {
-        return priceRange;
-    }
-
-    public void setPriceRange(String priceRange) {
-        this.priceRange = priceRange;
     }
 
 }

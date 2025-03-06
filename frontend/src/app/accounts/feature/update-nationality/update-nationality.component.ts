@@ -6,6 +6,7 @@ import {MatRadioModule} from '@angular/material/radio';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {NationalityFormComponent} from 'src/app/nationalities/feature/nationality-form/nationality-form.component';
 import {MatSnackBar} from "@angular/material/snack-bar";
+import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-button.component";
 
 @Component({
   selector: 'update-nationality',
@@ -14,7 +15,8 @@ import {MatSnackBar} from "@angular/material/snack-bar";
     MatButtonModule,
     MatRadioModule,
     MatIconModule,
-    NationalityFormComponent
+    NationalityFormComponent,
+    GoBackButtonComponent
   ],
   templateUrl: './update-nationality.component.html',
   styleUrls: ['../../ui/account-form.component.css']

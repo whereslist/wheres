@@ -5,8 +5,9 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatIconModule} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
-import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {MatSnackBar} from '@angular/material/snack-bar';
+import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-button.component";
+import {NavigationService} from "../../../shared/data-access/navigation.service";
 
 @Component({
   selector: 'update-pin-code',
@@ -17,15 +18,16 @@ import {MatSnackBar} from '@angular/material/snack-bar';
     FormsModule,
     MatFormFieldModule,
     MatInputModule,
-    MatIconModule
+    MatIconModule,
+    GoBackButtonComponent
   ],
   templateUrl: './update-pin-code.component.html',
   styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdatePinCodeComponent {
 
-  private navigationService = inject(NavigationService);
   private _snackbar = inject(MatSnackBar);
+  private navigationService = inject(NavigationService);
   private accountSecurityDetailService = inject(AccountSecurityDetailService);
 
   form!: FormGroup;

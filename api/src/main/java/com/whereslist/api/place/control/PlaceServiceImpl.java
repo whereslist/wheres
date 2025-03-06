@@ -25,6 +25,7 @@ import com.whereslist.api.placeOwner.boundary.PlaceOwnerService;
 import com.whereslist.api.placeOwner.entity.PlaceOwner;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
+import com.whereslist.api.shared.util.LocaleUtil;
 import com.whereslist.api.upload.boundary.StorageService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -84,8 +85,19 @@ public class PlaceServiceImpl implements PlaceService {
 
     @Override
     public PlaceResponseDTO findByAliasName(String aliasName) {
-        return placeRepository.findByAliasName(aliasName).map(placeResponseMapper::toDTO)
-                .orElseThrow(() -> new RecordNotFoundException(aliasName));
+
+        Place place = placeRepository.findByAliasName(aliasName).orElseThrow(() -> new RecordNotFoundException(aliasName));
+
+        String localeFull = LocaleUtil.getLocaleFull();
+        String defaultLocale = LocaleUtil.DEFAULT_LOCALE;
+
+        Category category = localeFull.equals(defaultLocale)
+                ? categoryService.findById(place.getCategory().getId())
+                : categoryService.getByLanguageAndCategoryId(localeFull, place.getCategory().getId());
+
+        boolean isOpen = isOpen(place.getId());
+
+        return placeResponseMapper.toDTO(place, category, isOpen);
     }
 
     @Override

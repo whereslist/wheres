@@ -7,6 +7,7 @@ import {PlaceResponse} from 'src/app/places/data-access/place-response';
 import {PlaceService} from 'src/app/places/data-access/place.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {SharedPlaceService} from 'src/app/shared/data-access/shared-place.service';
+import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-button.component";
 
 @Component({
   selector: 'my-places',
@@ -15,7 +16,8 @@ import {SharedPlaceService} from 'src/app/shared/data-access/shared-place.servic
     MatTableModule,
     MatButtonModule,
     MatIconModule,
-    RouterLink
+    RouterLink,
+    GoBackButtonComponent
   ],
   templateUrl: './my-places.component.html',
   styleUrl: './my-places.component.css'
@@ -42,10 +44,6 @@ export class MyPlacesComponent implements OnInit {
         this.isLoading = false;
       }
     });
-  }
-
-  toGoBack(): void {
-    return this.navigationService.back();
   }
 
   editPlace(placeResponse: PlaceResponse): void {

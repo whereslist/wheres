@@ -6,9 +6,10 @@
   </div>
   <div class="right-container">
     @if (!isLoggedIn) {
-      <a class="footer-margin-right" routerLink="/about">Sobre</a>
+      @if (mustShowAboutLink()) {
+        <a class="footer-margin-right" routerLink="/about">Sobre</a>
+      }
     } @else {
-      <a class="footer-margin-right" routerLink="/about-us">Sobre</a>
       <a class="footer-margin-right" routerLink="/create">Criar</a>
     }
   </div>

@@ -1,0 +1,7 @@
+<button class="follow-button" mat-stroked-button>
+  @if (isCurrentUser) {
+    <b (click)="navigateToSettings()">Editar</b>
+  } @else {
+    <b>Seguir</b>
+  }
+</button>

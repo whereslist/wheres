@@ -1,8 +1,8 @@
 export enum Panel {
-  Schedule = 'schedule',
-  Announcement = 'announcement',
-  Activity = 'activity',
-  Event = 'event',
-  Product = 'product',
-  Service = 'service'
+  Schedule = 'agenda',
+  Announcement = 'anúncio',
+  Activity = 'atividade',
+  Event = 'evento',
+  Product = 'produto',
+  Service = 'serviço'
 }

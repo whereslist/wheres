@@ -2,6 +2,7 @@ import {HttpClient} from '@angular/common/http';
 import {inject, Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
 import {environment} from 'src/environments/environment';
+import {PersonResponse} from "./person-response";
 
 @Injectable({
   providedIn: 'root'
@@ -15,8 +16,8 @@ export class PersonService {
     return this.httpClient.get<any>(`${this.url}/public/persons/by-alias/${aliasName}`);
   }
 
-  getCurrentPerson(): Observable<any> {
-    return this.httpClient.get<any>(`${this.url}/auth/persons/current`);
+  getCurrentPerson(): Observable<PersonResponse> {
+    return this.httpClient.get<PersonResponse>(`${this.url}/auth/persons/current`);
   }
 
   isAliasNameExists(aliasName: string): Observable<boolean> {

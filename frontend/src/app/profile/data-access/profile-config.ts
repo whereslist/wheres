@@ -6,4 +6,6 @@ export interface ProfileConfig {
   extraHeaderContent?: any;
   showBackButton?: boolean;
   showFollowButton?: boolean;
+  showIsOpen?:boolean;
+  showCategory?: boolean;
 }

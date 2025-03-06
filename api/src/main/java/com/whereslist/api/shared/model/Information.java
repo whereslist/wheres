@@ -4,6 +4,10 @@ import com.whereslist.api.closedDays.entity.WeeklyClosedDays;
 import com.whereslist.api.openingHour.entity.WeeklyOpeningHours;
 import jakarta.persistence.Embeddable;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 /**
  * Represents the information of the resource.
@@ -12,6 +16,10 @@ import jakarta.validation.Valid;
  * @author Pedro Lucas
  */
 @Embeddable
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public final class Information {
 
 	/** (Optional) The opening hours of the resource. */
@@ -21,34 +29,5 @@ public final class Information {
 	/** (Optional) The closed days of the resource. */
 	@Valid
 	private WeeklyClosedDays weeklyClosedDays = new WeeklyClosedDays();
-
-	/**
-	 * (Optional) The evaluation of the resource
-	 * 
-	 * @Valid private Evaluation evaluation;
-	 */
-	public Information() {
-	}
-
-	public Information(WeeklyOpeningHours weeklyOpeningHours) {
-		this.weeklyOpeningHours = weeklyOpeningHours;
-
-	}
-
-	public WeeklyOpeningHours getWeeklyOpeningHours() {
-		return weeklyOpeningHours;
-	}
-
-	public void setWeeklyOpeningHours(WeeklyOpeningHours weeklyOpeningHours) {
-		this.weeklyOpeningHours = weeklyOpeningHours;
-	}
-
-	public WeeklyClosedDays getWeeklyClosedDays() {
-		return weeklyClosedDays;
-	}
-
-	public void setWeeklyClosedDays(WeeklyClosedDays weeklyClosedDays) {
-		this.weeklyClosedDays = weeklyClosedDays;
-	}
 
 }

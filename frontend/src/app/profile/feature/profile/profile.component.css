@@ -22,11 +22,6 @@
   }
 }
 
-.follow-button {
-  border: none;
-  background-color: rgb(242, 242, 242);
-}
-
 .profile-alias {
   font-size: 18px;
   color: #777;
@@ -35,6 +30,11 @@
 
 .profile-description {
   font-size: 16px;
+}
+
+.profile-category {
+  font-size: 18px;
+  color: #777;
 }
 
 .profile-body {

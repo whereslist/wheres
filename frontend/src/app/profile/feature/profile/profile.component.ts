@@ -1,7 +1,5 @@
 import {Component, inject, Input, OnInit} from '@angular/core';
-import {MatIconModule} from "@angular/material/icon";
 import {CommonModule, Location} from "@angular/common";
-import {MatButtonModule} from "@angular/material/button";
 import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
 import {ProfilePanelsComponent} from "../../ui/profile-panel/profile-panel.component";
 import {ProfileTabsComponent} from "../../ui/profile-tab/profile-tab.component";
@@ -11,17 +9,22 @@ import {ActivatedRoute} from "@angular/router";
 import {ProfileData} from "../../data-access/profile-data";
 import {ProfileConfig} from "../../data-access/profile-config";
 import {Panel} from "../../data-access/profile-panel.enum";
+import {IsOpenComponent} from "../../../opening-hour/ui/is-open/is-open.component";
+import {FollowButtonComponent} from "../../ui/follow-button/follow-button.component";
+import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-button.component";
+import {SharedAccountService} from "../../../shared/data-access/shared-account.service";
 
 @Component({
   selector: 'profile',
   standalone: true,
   imports: [
     CommonModule,
-    MatButtonModule,
-    MatIconModule,
+    FollowButtonComponent,
+    IsOpenComponent,
     AvatarComponent,
     ProfilePanelsComponent,
-    ProfileTabsComponent
+    ProfileTabsComponent,
+    GoBackButtonComponent
   ],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css'
@@ -31,28 +34,35 @@ export class ProfileComponent implements OnInit {
   @Input() fetchData!: ProfileData;
   @Input() config!: ProfileConfig;
 
+  private sharedAccountService = inject(SharedAccountService);
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
   private locationService = inject(Location);
 
+  public isCurrentUser: boolean = false;
   public data: any;
+  public activePanel: Panel | null = null;
 
   constructor(
     private route: ActivatedRoute) {
   }
-
-  activePanel: Panel | null = null;
 
   ngOnInit(): void {
     this.route.url.subscribe(urlSegments => {
       const path = urlSegments.map(segment => segment.path).join('/');
       if (path === 'profile') {
         this.handleLoadCurrent();
+        this.isCurrentUser = true;
       } else {
         this.route.params.subscribe(params => {
           const aliasName = params['aliasName'];
           if (aliasName) {
             this.handleLoadByAliasName(aliasName);
+            this.sharedAccountService.user$.subscribe(user => {
+              if (user) {
+                this.isCurrentUser = user.aliasName === aliasName;
+              }
+            });
           }
         });
       }
@@ -91,7 +101,4 @@ export class ProfileComponent implements OnInit {
     this.activePanel = this.activePanel === panel ? null : panel;
   }
 
-  toGoBack(): void {
-    return this.navigationService.back();
-  }
 }

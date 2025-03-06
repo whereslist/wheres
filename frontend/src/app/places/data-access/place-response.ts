@@ -11,4 +11,5 @@ export interface PlaceResponse{
     residence: boolean;
     publicSpace: boolean;
     category: CategoryResponse;
+    isOpen: boolean;
 }

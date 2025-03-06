@@ -17,13 +17,20 @@ public class PersonResponseMapper {
         if (person == null) {
             return null;
         }
+
         String photoUrl = null;
         if (person.getPhotoUrl() != null) {
             photoUrl = baseUrl + person.getPhotoUrl();
         }
 
-        return new PersonResponseDTO(person.getId(), person.getName(), photoUrl, person.getAlias().getAliasName(),
-                person.getDescription(), person.getCreatedAt(), person.getExpiresAt());
+        return new PersonResponseDTO(
+                person.getId(),
+                person.getName(),
+                photoUrl,
+                person.getAlias().getAliasName(),
+                person.getDescription(),
+                person.getCreatedAt(),
+                person.getExpiresAt());
     }
 
     public PersonProfileResponseDTO toPersonProfileDTO(Person person) {
@@ -31,13 +38,18 @@ public class PersonResponseMapper {
         if (person == null) {
             return null;
         }
+
         String photoUrl = null;
         if (person.getPhotoUrl() != null) {
             photoUrl = baseUrl + person.getPhotoUrl();
         }
 
-        return new PersonProfileResponseDTO(person.getName(), photoUrl, person.getAlias().getAliasName(),
-                person.getDescription(), person.getCreatedAt());
+        return new PersonProfileResponseDTO(
+                person.getName(),
+                photoUrl,
+                person.getAlias().getAliasName(),
+                person.getDescription(),
+                person.getCreatedAt());
     }
 
 }

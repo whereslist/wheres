@@ -22,4 +22,8 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
             + "WHERE d = :division AND tr.language.languageCode = :languageCode")
     List<Category> findByDivisionAndTextTranslationsLanguageLanguageCode(@Param("division") CategoryDivision division,
                                                                          @Param("languageCode") String languageCode);
+
+    @Query("SELECT c FROM Category c " + "JOIN c.text t " + "JOIN t.translations tr "
+            + "WHERE tr.language.languageCode = :languageCode AND c.id = :categoryId")
+    Category findByTextTranslationsLanguageLanguageCodeAndCategoryId(@Param("languageCode") String languageCode, @Param("categoryId") Long categoryId);
 }
