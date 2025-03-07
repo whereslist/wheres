@@ -38,5 +38,15 @@
 }
 
 .profile-body {
-  align-self: flex-end;
+  display: flex;
+  align-items: start; /* Alinha os itens na mesma linha */
+  justify-content: space-between; /* Deixa os elementos nos extremos */
+  width: 100%; /* Garante que ocupe toda a largura disponível */
+  margin-top: 10px;
 }
+
+.info-container {
+  display: flex;
+  align-items: flex-start; /* Alinha o conteúdo ao início */
+}
+

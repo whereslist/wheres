@@ -13,6 +13,7 @@ import {IsOpenComponent} from "../../../opening-hour/ui/is-open/is-open.componen
 import {FollowButtonComponent} from "../../ui/follow-button/follow-button.component";
 import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-button.component";
 import {SharedAccountService} from "../../../shared/data-access/shared-account.service";
+import {OpeningHourListComponent} from "../../../opening-hour/ui/opening-hour-list/opening-hour-list.component";
 
 @Component({
   selector: 'profile',
@@ -24,7 +25,8 @@ import {SharedAccountService} from "../../../shared/data-access/shared-account.s
     AvatarComponent,
     ProfilePanelsComponent,
     ProfileTabsComponent,
-    GoBackButtonComponent
+    GoBackButtonComponent,
+    OpeningHourListComponent
   ],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css'

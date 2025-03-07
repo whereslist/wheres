@@ -129,3 +129,6 @@ button[mat-icon-button] {
   }
 }
 
+.mat-mdc-dialog-surface {
+  border-radius: 20px !important;
+}

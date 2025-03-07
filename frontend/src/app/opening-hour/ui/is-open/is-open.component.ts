@@ -1,7 +1,9 @@
-import {Component, Input} from '@angular/core';
+import {Component, inject, Input} from '@angular/core';
 import {MatChipsModule} from "@angular/material/chips";
 import {OpeningHourListComponent} from "../opening-hour-list/opening-hour-list.component";
 import {MatTooltipModule} from "@angular/material/tooltip";
+import {MatDialog} from "@angular/material/dialog";
+import {NgStyle} from "@angular/common";
 
 @Component({
   selector: 'is-open',
@@ -9,7 +11,8 @@ import {MatTooltipModule} from "@angular/material/tooltip";
   imports: [
     MatChipsModule,
     MatTooltipModule,
-    OpeningHourListComponent
+    OpeningHourListComponent,
+    NgStyle
   ],
   templateUrl: './is-open.component.html',
   styleUrl: './is-open.component.css'
@@ -17,4 +20,10 @@ import {MatTooltipModule} from "@angular/material/tooltip";
 export class IsOpenComponent {
 
   @Input() isOpen!: boolean;
+
+  readonly dialog = inject(MatDialog);
+
+  openDialog() {
+    this.dialog.open(OpeningHourListComponent);
+  }
 }

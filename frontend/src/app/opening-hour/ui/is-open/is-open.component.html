@@ -1,7 +1,7 @@
-<mat-chip-set matTooltip="Ver horário de funcionamento" aria-label="is open">
-  <mat-chip>
-    <b [style.color]="isOpen ? '#57c15c' : '#ff5232'"  class="is-open">
+<mat-chip-set matTooltip="Clique para ver o horário de funcionamento" aria-label="is open">
+  <mat-chip (click)="openDialog()" [ngStyle]="{'background-color': '#F2F2F2'}">
+    <div [style.color]="isOpen ? '#57c15c' : '#DC362EFF'" class="is-open">
       {{ isOpen ? 'Aberto' : 'Fechado' }}
-    </b>
+    </div>
   </mat-chip>
 </mat-chip-set>
