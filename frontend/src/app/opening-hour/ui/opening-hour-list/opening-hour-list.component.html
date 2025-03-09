@@ -1,24 +1,15 @@
-<h2 mat-dialog-title class="dialog-title">
-  <mat-icon>schedule</mat-icon>
-  Horário de funcionamento
-</h2>
-<mat-dialog-content class="dialog-content">
-  <div class="opening-hour-list">
-    <ul>
-      <li *ngFor="let day of openingHours">
+<div class="opening-hour-list">
+  <ul>
+    <li *ngFor="let day of formattedOpeningHours">
         <span class="day">
           {{ day.day }}
         </span>
-        <div class="hours" *ngIf="day.hours.length; else closed">
-          <div *ngFor="let hour of day.hours">{{ hour }}</div>
-        </div>
-        <ng-template #closed>
-          <span>Fechado</span>
-        </ng-template>
-      </li>
-    </ul>
-  </div>
-</mat-dialog-content>
-<mat-dialog-actions align="end">
-  <button mat-button mat-dialog-close class="close-button">Fechar</button>
-</mat-dialog-actions>
+      <div class="hours" *ngIf="day.hours.length; else closed">
+        <div *ngFor="let hour of day.hours">{{ hour }}</div>
+      </div>
+      <ng-template #closed>
+        <span>Fechado</span>
+      </ng-template>
+    </li>
+  </ul>
+</div>

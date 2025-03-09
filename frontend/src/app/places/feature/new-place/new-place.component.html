@@ -1,6 +1,8 @@
 <div class="horizontal-container">
   <h2>
-    <go-back-button></go-back-button>
+    <button (click)="goToPreviousPage()" mat-icon-button aria-label="Voltar">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
     {{ pages[currentPageIndex] }} - Passo {{ currentPageIndex + 1 }} de {{ this.pages.length }}
   </h2>
   <p>Preencha as informações abaixo.</p>

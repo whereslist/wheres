@@ -1,0 +1,10 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon>schedule</mat-icon>
+  Horário de funcionamento
+</h2>
+<mat-dialog-content class="dialog-content">
+  <opening-hour-list [openingHoursByDay]="this.data.openingHoursByDay"></opening-hour-list>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close class="close-button">Fechar</button>
+</mat-dialog-actions>

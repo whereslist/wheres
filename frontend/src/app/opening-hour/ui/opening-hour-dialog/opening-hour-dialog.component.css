@@ -1,0 +1,16 @@
+.dialog-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.dialog-content {
+  width: 350px;
+  color: #4B4B4B;
+}
+
+.close-button {
+  color: #4a90e2;
+  font-weight: bold;
+  border-radius: 20px !important;
+}

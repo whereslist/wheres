@@ -16,6 +16,8 @@ import com.whereslist.api.closedDays.control.ClosedDayRequestMapper;
 import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.elasticsearch.place.PlaceElasticsearchRepository;
 import com.whereslist.api.openingHour.boundary.OpeningHourService;
+import com.whereslist.api.openingHour.boundary.OpeningHoursByDayResponseDTO;
+import com.whereslist.api.openingHour.control.OpeningHourResponseMapper;
 import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.place.boundary.PlaceCreateRequestDTO;
 import com.whereslist.api.place.boundary.PlaceResponseDTO;
@@ -56,6 +58,7 @@ public class PlaceServiceImpl implements PlaceService {
     private final ClosedDayRequestMapper closedDayRequestMapper;
     private final PlaceRequestMapper placeRequestMapper;
     private final PlaceResponseMapper placeResponseMapper;
+    private final OpeningHourResponseMapper openingHourResponseMapper;
 
     public PlaceServiceImpl(PlaceRepository placeRepository,
                             PlaceElasticsearchRepository placeElasticsearchRepository,
@@ -68,7 +71,8 @@ public class PlaceServiceImpl implements PlaceService {
                             StorageService storageService,
                             ClosedDayRequestMapper closedDayRequestMapper,
                             PlaceRequestMapper placeRequestMapper,
-                            PlaceResponseMapper placeResponseMapper) {
+                            PlaceResponseMapper placeResponseMapper,
+                            OpeningHourResponseMapper openingHourResponseMapper) {
         this.placeRepository = placeRepository;
         this.placeElasticsearchRepository = placeElasticsearchRepository;
         this.aliasService = aliasService;
@@ -81,12 +85,14 @@ public class PlaceServiceImpl implements PlaceService {
         this.closedDayRequestMapper = closedDayRequestMapper;
         this.placeRequestMapper = placeRequestMapper;
         this.placeResponseMapper = placeResponseMapper;
+        this.openingHourResponseMapper = openingHourResponseMapper;
     }
 
     @Override
     public PlaceResponseDTO findByAliasName(String aliasName) {
 
-        Place place = placeRepository.findByAliasName(aliasName).orElseThrow(() -> new RecordNotFoundException(aliasName));
+        Place place = placeRepository.findByAliasName(aliasName).orElseThrow(() ->
+                new RecordNotFoundException(aliasName));
 
         String localeFull = LocaleUtil.getLocaleFull();
         String defaultLocale = LocaleUtil.DEFAULT_LOCALE;
@@ -97,7 +103,10 @@ public class PlaceServiceImpl implements PlaceService {
 
         boolean isOpen = isOpen(place.getId());
 
-        return placeResponseMapper.toDTO(place, category, isOpen);
+        OpeningHoursByDayResponseDTO openingHoursByDayResponseDTO = openingHourResponseMapper.
+                toDTO(place.getInformation().getWeeklyClosedDays(), place.getInformation().getWeeklyOpeningHours());
+
+        return placeResponseMapper.toDTO(place, category, isOpen, openingHoursByDayResponseDTO);
     }
 
     @Override

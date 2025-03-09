@@ -10,7 +10,7 @@
             {{ data.name }}
           </h2>
           @if (config.showIsOpen) {
-            <is-open [isOpen]="data.isOpen"></is-open>
+            <is-open [isOpen]="data.isOpen" [openingHoursByDay]="data.openingHoursByDay"></is-open>
           }
           @if (config.showFollowButton) {
             <follow-button [isCurrentUser]="isCurrentUser"></follow-button>

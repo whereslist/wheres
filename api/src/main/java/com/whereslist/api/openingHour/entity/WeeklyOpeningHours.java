@@ -5,6 +5,7 @@ import jakarta.persistence.CascadeType;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
+import lombok.*;
 
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -19,6 +20,12 @@ import java.util.List;
  * @since 1.0
  */
 @Embeddable
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode
+@ToString
 public final class WeeklyOpeningHours {
 
     /**
@@ -26,29 +33,6 @@ public final class WeeklyOpeningHours {
      */
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<OpeningHour> openingHours = new ArrayList<>();
-
-    /**
-     * Constructs an empty Schedule with no opening hours.
-     */
-    public WeeklyOpeningHours() {
-    }
-
-    /**
-     * Constructs a WeeklyOpeningHours with the provided list of opening hours.
-     *
-     * @param openingHours The list of opening hours for the schedule.
-     */
-    public WeeklyOpeningHours(List<OpeningHour> openingHours) {
-        this.openingHours = openingHours;
-    }
-
-    public List<OpeningHour> getOpeningHours() {
-        return openingHours;
-    }
-
-    public void setOpeningHours(List<OpeningHour> openingHours) {
-        this.openingHours = openingHours;
-    }
 
     /**
      * Adds the opening hours for a specific day of the week.
@@ -98,7 +82,7 @@ public final class WeeklyOpeningHours {
                 LocalTime openingTime = currentOpeningHour.getOpeningTime();
                 LocalTime closingTime = currentOpeningHour.getClosingTime();
 
-                /**
+                /*
                  * E.g. Opening time = 08:00 == Opening time added = 08:00 and/or Closing time =
                  * 12:00 == Closing time add == 12:00.
                  */
@@ -106,7 +90,7 @@ public final class WeeklyOpeningHours {
                     throw new IllegalArgumentException(
                             "The opening time or closing time entered cannot be equals the existing opening or closing times.");
                 }
-                /**
+                /*
                  * E.g. Opening time = 08:00 < Opening time added = 10:00 < Closing time =
                  * 12:00.
                  */
@@ -114,14 +98,14 @@ public final class WeeklyOpeningHours {
                     throw new IllegalArgumentException(
                             "The opening time entered cannot be between the existing opening and closing times.");
                 }
-                /**
+                /*
                  * E.g. Opening time = 8:00 < Closing time added = 10:00 < Closing time = 12:00
                  */
                 if (newClosingTime.isAfter(openingTime) && newClosingTime.isBefore(closingTime)) {
                     throw new IllegalArgumentException(
                             "The closing time entered cannot be between the existing opening and closing times.");
                 }
-                /**
+                /*
                  * E.g. Opening time added = 6:00 < Opening Time = 08:00 < Closing time = 12:00
                  * < Closing time added = 13:00
                  */

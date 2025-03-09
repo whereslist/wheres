@@ -4,10 +4,7 @@ import com.whereslist.api.closedDays.entity.WeeklyClosedDays;
 import com.whereslist.api.openingHour.entity.WeeklyOpeningHours;
 import jakarta.persistence.Embeddable;
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 /**
  * Represents the information of the resource.
@@ -20,6 +17,8 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@EqualsAndHashCode
+@ToString
 public final class Information {
 
 	/** (Optional) The opening hours of the resource. */

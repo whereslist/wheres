@@ -1,15 +1,3 @@
-
-.dialog-title {
-  font-size: 1.5rem;
-  font-weight: bold;
-  text-align: center;
-}
-
-.dialog-content {
-  width: 350px;
-  color: #4B4B4B;
-}
-
 .opening-hour-list ul {
   list-style-type: none;
   padding: 0;
@@ -25,10 +13,4 @@
 }
 .hours {
   font-size: 16px;
-}
-
-.close-button {
-  color: #4a90e2;
-  font-weight: bold;
-  border-radius: 20px !important;
 }
