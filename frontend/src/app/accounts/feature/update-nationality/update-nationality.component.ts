@@ -3,7 +3,6 @@ import {AccountSecurityDetailService} from '../../data-access/account-secury-det
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 import {MatRadioModule} from '@angular/material/radio';
-import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {NationalityFormComponent} from 'src/app/nationalities/feature/nationality-form/nationality-form.component';
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-button.component";
@@ -24,7 +23,6 @@ import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-b
 export class UpdateNationalityComponent {
 
   private _snackBar = inject(MatSnackBar);
-  private navigationService = inject(NavigationService);
   private selectedNationalityId: number | null = null;
 
   constructor(private accountSecurityDetailService: AccountSecurityDetailService) {
@@ -48,10 +46,6 @@ export class UpdateNationalityComponent {
 
   onNationalityChange(nationalityId: number): void {
     this.selectedNationalityId = nationalityId;
-  }
-
-  toGoBack(): void {
-    return this.navigationService.back();
   }
 
 }

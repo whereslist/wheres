@@ -1,9 +1,9 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { OpeningHourRequest } from '../../data-access/model/opening-hour-request';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { OpeningHourFormComponent } from '../../ui/opening-hour-form/opening-hour-form.component';
-import { ClosedDayRequest } from '../../data-access/model/closed-day-request';
+import {Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {OpeningHourRequest} from '../../data-access/model/opening-hour-request';
+import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import {OpeningHourFormComponent} from '../../ui/opening-hour-form/opening-hour-form.component';
+import {ClosedDayRequest} from '../../data-access/model/closed-day-request';
 
 @Component({
   selector: 'weekly-opening-hour',
@@ -54,7 +54,7 @@ export class WeeklyOpeningHourComponent implements OnInit {
     this.closedDays = [];
     for (const day in this.closedDaysForm.controls) {
       if (this.closedDaysForm.get(day)?.value) {
-        this.closedDays.push({ dayOfWeek: this.daysMap[day] });
+        this.closedDays.push({dayOfWeek: this.daysMap[day]});
       }
     }
     this.closedDaysSubmit.emit(this.closedDays);

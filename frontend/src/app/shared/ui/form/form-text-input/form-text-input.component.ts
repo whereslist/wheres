@@ -1,6 +1,6 @@
-import {Component, Input, OnInit, Optional} from '@angular/core';
+import {Component, Input} from '@angular/core';
 import {MatInputModule} from "@angular/material/input";
-import {AbstractControl, ControlContainer, FormGroup, ReactiveFormsModule} from "@angular/forms";
+import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {MatIconModule} from "@angular/material/icon";
 import {FormErrorComponent} from "../form-error/form-error.component";
 import {FormField} from "../../../data-access/model/form-field";
