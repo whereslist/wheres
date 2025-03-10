@@ -1,0 +1,18 @@
+<mat-form-field appearance="outline" class="full-width" [formGroup]="formGroup">
+  <input
+    matInput
+    [type]="'text'"
+    [formControlName]="field.name"
+    [matAutocomplete]="auto"
+    [placeholder]="field.placeholder!">
+  <mat-autocomplete
+    autoActiveFirstOption
+    #auto="matAutocomplete"
+    [displayWith]="displayItem"
+    (optionSelected)="onItemSubmit($event)">
+    @for (item of filteredItems | async; track item) {
+      <mat-option [value]="item">{{ item.name }}</mat-option>
+    }
+  </mat-autocomplete>
+</mat-form-field>
+

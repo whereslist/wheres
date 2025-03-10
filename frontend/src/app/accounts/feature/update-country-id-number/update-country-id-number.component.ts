@@ -33,7 +33,7 @@ export class UpdateCountryIdNumberComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.accountService.getAccount().subscribe(data => {
+    this.accountService.getAccountDetails().subscribe(data => {
       this.countryIDNumber = data.countryIDNumber;
       this.form.patchValue({
         countryIDNumber: data.countryIDNumber

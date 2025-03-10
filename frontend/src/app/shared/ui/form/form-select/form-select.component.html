@@ -1,1 +1,12 @@
-<p>form-select works!</p>
+<mat-form-field appearance="outline" class="full-width" [formGroup]="formGroup">
+  <mat-label>{{ field.label }}</mat-label>
+  <select
+    matNativeControl
+    required
+    [formControlName]="field.name">
+    <option value="" disabled selected>Selecione</option>
+    @for (item of items; track item) {
+      <option [value]="item.id">{{ item.name }}</option>
+    }
+  </select>
+</mat-form-field>

@@ -5,7 +5,7 @@ import com.whereslist.api.accountPreferece.entity.AccountPreference;
 import org.springframework.stereotype.Component;
 
 @Component
-public class AccountPreferenceMapper {
+public class AccountPreferenceResponseMapper {
 
     public AccountPreferenceDTO toDTO(AccountPreference accountPreference) {
         if (accountPreference == null) {

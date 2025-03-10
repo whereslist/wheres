@@ -1,10 +1,6 @@
 package com.whereslist.api.account.control;
 
-import com.whereslist.api.account.boundary.AccountRequestDTO;
-import com.whereslist.api.account.boundary.AccountService;
-import com.whereslist.api.account.boundary.PasswordRequestDTO;
-import com.whereslist.api.account.boundary.UserDetail;
-import com.whereslist.api.account.boundary.UsernameRequestDTO;
+import com.whereslist.api.account.boundary.*;
 import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.account.entity.Role;
 import com.whereslist.api.accountAuth.boundary.AccountAuthService;
@@ -13,7 +9,9 @@ import com.whereslist.api.alias.boundary.AliasService;
 import com.whereslist.api.alias.entity.Alias;
 import com.whereslist.api.alias.entity.AliasType;
 import com.whereslist.api.elasticsearch.person.PersonElasticsearchRepository;
+import com.whereslist.api.nationality.boundary.NationalityResponseDTO;
 import com.whereslist.api.nationality.boundary.NationalityService;
+import com.whereslist.api.nationality.control.NationalityResponseMapper;
 import com.whereslist.api.nationality.entity.Nationality;
 import com.whereslist.api.person.control.PersonRequestMapper;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
@@ -41,26 +39,34 @@ public class AccountServiceImpl implements AccountService {
     private final AliasService aliasService;
     private final NationalityService nationalityService;
     private final AccountRequestMapper accountCreateRequestMapper;
+    private final AccountResponseMapper accountResponseMapper;
+    private final AccountPreferenceResponseMapper accountPreferenceMapper;
     private final PasswordEncoder passwordEncoder;
     private final PersonElasticsearchRepository personElasticsearchRepository;
     private final PersonRequestMapper personRequestMapper;
+    private final NationalityResponseMapper nationalityResponseMapper;
 
     public AccountServiceImpl(AccountRepository accountRepository,
                               AccountAuthService accountAuthService,
                               AliasService aliasService,
                               NationalityService nationalityService,
                               AccountRequestMapper accountCreateRequestMapper,
+                              AccountResponseMapper accountResponseMapper,
+                              AccountPreferenceResponseMapper accountPreferenceResponseMapper,
                               PasswordEncoder passwordEncoder,
                               PersonElasticsearchRepository personElasticsearchRepository,
-                              PersonRequestMapper personRequestMapper) {
+                              PersonRequestMapper personRequestMapper, NationalityResponseMapper nationalityResponseMapper) {
         this.accountRepository = accountRepository;
         this.accountAuthService = accountAuthService;
         this.aliasService = aliasService;
         this.nationalityService = nationalityService;
         this.accountCreateRequestMapper = accountCreateRequestMapper;
+        this.accountResponseMapper = accountResponseMapper;
+        this.accountPreferenceMapper = accountPreferenceResponseMapper;
         this.passwordEncoder = passwordEncoder;
         this.personElasticsearchRepository = personElasticsearchRepository;
         this.personRequestMapper = personRequestMapper;
+        this.nationalityResponseMapper = nationalityResponseMapper;
     }
 
     @Override
@@ -78,8 +84,19 @@ public class AccountServiceImpl implements AccountService {
     }
 
     @Override
-    public Long getId() {
-        return getCurrentAccount().getId();
+    public AccountResponseDTO getAccountDetails() {
+        return getAccount().map(account -> {
+            NationalityResponseDTO nationality = nationalityResponseMapper.toDTO(account.getAccountSecurityDetail().getNationality());
+            return accountResponseMapper.toDTO(account, nationality);
+        }).orElseThrow(() -> new RecordNotFoundException("User"));
+    }
+
+    @Override
+    public UserAccountResponseDTO getUserAccountDetails() {
+        return getAccount().map(account -> {
+            AccountPreferenceDTO accountPreferenceDTO = accountPreferenceMapper.toDTO(account.getAccountPreference());
+            return accountResponseMapper.toUserAccountDTO(account, accountPreferenceDTO);
+        }).orElseThrow(() -> new RecordNotFoundException("User"));
     }
 
     @Override

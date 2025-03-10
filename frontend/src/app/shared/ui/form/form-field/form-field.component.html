@@ -14,6 +14,18 @@
           [options]="field.options || []">
         </form-radio-group>
       }
+      @case('autocomplete'){
+        <form-autocomplete
+          [formGroup]="formGroup"
+          [field]="field">
+        </form-autocomplete>
+      }
+      @case('select'){
+        <form-select
+          [formGroup]="formGroup"
+          [field]="field">
+        </form-select>
+      }
       @default {
       }
     }

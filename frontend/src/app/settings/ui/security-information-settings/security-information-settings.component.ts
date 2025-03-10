@@ -34,7 +34,7 @@ export class SecurityInformationSettingsComponent implements OnInit {
   private readonly accountService: AccountService = inject(AccountService);
 
   ngOnInit(): void {
-    this.accountService.getAccount().subscribe(data => {
+    this.accountService.getAccountDetails().subscribe(data => {
       this.accountSecurityDetail = data;
     });
   }

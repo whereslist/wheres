@@ -14,8 +14,10 @@
     <!--nationality-->
     <h4>Nacionalidade</h4>
     <p>
-      {{ accountSecurityDetail.nationality }}
-      <a routerLink="/settings/my-security/update-nationality">
+      {{ accountSecurityDetail.nationality.name }}
+      <a
+        [routerLink]="['/settings/my-security/update-nationality']"
+        [state]="{ data: accountSecurityDetail.nationality.id }">
         Atualizar nacionalidade
       </a>
     </p>
@@ -38,7 +40,9 @@
       } @else if (accountSecurityDetail.gender == 'F') {
         Feminino
       }
-      <a routerLink="/settings/my-security/update-gender">
+      <a
+        [routerLink]="['/settings/my-security/update-gender']"
+        [state]="{ data: accountSecurityDetail.gender }">
         Atualizar gênero
       </a>
     </p>

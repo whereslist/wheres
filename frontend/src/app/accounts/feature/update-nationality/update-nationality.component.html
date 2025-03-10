@@ -1,18 +1,5 @@
-<div class="horizontal-container">
-  <h2>
-    <go-back-button></go-back-button>
-    Atualizar nacionalidade
-  </h2>
-  <p>Nacionalidade é a informação pessoal usada para confirmar sua identidade no Wheres.
-  </p>
-  <div class="margin-container">
-    <!--select nationality-->
-    <div class="input-group">
-      <nationality-form [nationalityId]="1" (nationalityIdSubmit)="onNationalityChange($event)"></nationality-form>
-    </div>
-    <h5>Ao salvar, você usará a nacionalidade atualizada para confirmar sua identidade.</h5>
-    <div class="button">
-      <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
-    </div>
-  </div>
-</div>
+<update-form
+  [formConfig]="formConfig"
+  [fetchData]="fetchData"
+  [saveData]="saveData">
+</update-form>

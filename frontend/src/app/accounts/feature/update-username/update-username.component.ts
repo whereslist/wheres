@@ -27,7 +27,7 @@ export class UpdateUsernameComponent {
       {name: 'username', type: 'text', label: 'Nome de usuário', icon: 'edit'}
     ]
   };
-  fetchData = () => this.accountService.getAccount();
+  fetchData = () => this.accountService.getAccountDetails();
   saveData = (data: any) => this.accountService.patchUsername(data.username);
 
 }

@@ -3,6 +3,8 @@ import {FormTextInputComponent} from "../form-text-input/form-text-input.compone
 import {FormRadioGroupComponent} from "../form-radio-group/form-radio-group.component";
 import {AbstractControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {FormField} from "../../../data-access/model/form-field";
+import {FormAutocompleteComponent} from "../form-autocomplete/form-autocomplete.component";
+import {FormSelectComponent} from "../form-select/form-select.component";
 
 @Component({
   selector: 'form-field',
@@ -10,6 +12,8 @@ import {FormField} from "../../../data-access/model/form-field";
   imports: [
     FormTextInputComponent,
     FormRadioGroupComponent,
+    FormSelectComponent,
+    FormAutocompleteComponent,
     ReactiveFormsModule
   ],
   templateUrl: './form-field.component.html',

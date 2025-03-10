@@ -1,8 +1,8 @@
-import {Component, inject} from '@angular/core';
-import {AccountService} from '../../data-access/account.service';
+import {Component, inject, OnInit} from '@angular/core';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'update-gender',
@@ -13,10 +13,21 @@ import {FormConfig} from "../../../shared/data-access/model/form-config";
   templateUrl: './update-gender.component.html',
   styleUrl: './update-gender.component.css'
 })
-export class UpdateGenderComponent {
+export class UpdateGenderComponent implements OnInit {
 
-  private accountService: AccountService = inject(AccountService);
   private accountSecurityDetailService: AccountSecurityDetailService = inject(AccountSecurityDetailService);
+
+  public data: any;
+  public fetchData: any;
+
+  constructor(private router: Router) {
+  }
+
+  ngOnInit() {
+    const nav = this.router.getCurrentNavigation();
+    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
+    this.fetchData = {'gender': this.data};
+  }
 
   formConfig: FormConfig = {
     page: {
@@ -34,7 +45,6 @@ export class UpdateGenderComponent {
       }
     ]
   };
-  fetchData = () => this.accountService.getAccount();
   saveData = (data: any) => this.accountSecurityDetailService.patchGender(data);
 
 }

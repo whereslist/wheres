@@ -42,9 +42,7 @@ export class NationalityFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
     this.loadNationalities();
-
     this.sharedLanguageService.getLanguageChange().pipe(
       debounceTime(300),
       distinctUntilChanged()
@@ -56,13 +54,6 @@ export class NationalityFormComponent implements OnInit {
   private loadNationalities() {
     this.nationalityService.list().subscribe(data => {
       this.nationalities = data;
-
-      if (this.nationalityId) {
-        const initialNationality = this.nationalities.find(nationality => nationality.id === this.nationalityId);
-        if (initialNationality) {
-          this.form.get('nationalityId')!.setValue(initialNationality.id);
-        }
-      }
     });
   }
 }

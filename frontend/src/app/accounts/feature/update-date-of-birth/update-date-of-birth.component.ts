@@ -40,7 +40,7 @@ export class UpdateDateOfBirthComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.accountService.getAccount().subscribe(data => {
+    this.accountService.getAccountDetails().subscribe(data => {
       this.dateOfBirth = data.dateOfBirth;
       this.form.patchValue({
         dateOfBirth: data.dateOfBirth

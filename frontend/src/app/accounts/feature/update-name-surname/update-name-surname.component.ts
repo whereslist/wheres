@@ -41,7 +41,7 @@ export class UpdateNameSurnameComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.accountService.getAccount().subscribe(data => {
+    this.accountService.getAccountDetails().subscribe(data => {
 
       this.firstName = data.firstName;
       this.lastName = data.lastName;

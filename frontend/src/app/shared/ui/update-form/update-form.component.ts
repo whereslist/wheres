@@ -22,7 +22,7 @@ import {FormConfig} from "../../data-access/model/form-config";
 export class UpdateFormComponent implements OnInit {
 
   @Input() formConfig!: FormConfig;
-  @Input() fetchData?: () => Observable<any>;
+  @Input() fetchData!: (() => Observable<any>) | any;
   @Input() saveData!: (data: any) => Observable<any>;
 
   @ViewChild(DynamicFormComponent) dynamicForm!: DynamicFormComponent;
@@ -33,8 +33,10 @@ export class UpdateFormComponent implements OnInit {
   public data: any;
 
   ngOnInit(): void {
-    if (this.fetchData) {
-      this.fetchData().subscribe(data => this.data = data);
+    if (typeof this.fetchData === 'function') {
+      this.fetchData().subscribe((data: any) => this.data = data);
+    } else {
+      this.data = this.fetchData;
     }
   }
 

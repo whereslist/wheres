@@ -1,11 +1,13 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 import {MatRadioModule} from '@angular/material/radio';
-import {NationalityFormComponent} from 'src/app/nationalities/feature/nationality-form/nationality-form.component';
-import {MatSnackBar} from "@angular/material/snack-bar";
-import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-button.component";
+import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
+import {FormConfig} from "../../../shared/data-access/model/form-config";
+import {NationalityService} from "../../../nationalities/data-access/nationality.service";
+import {SharedLanguageService} from "../../../shared/data-access/shared-language.service";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'update-nationality',
@@ -14,38 +16,45 @@ import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-b
     MatButtonModule,
     MatRadioModule,
     MatIconModule,
-    NationalityFormComponent,
-    GoBackButtonComponent
+    UpdateFormComponent
   ],
   templateUrl: './update-nationality.component.html',
-  styleUrls: ['../../ui/account-form.component.css']
 })
-export class UpdateNationalityComponent {
+export class UpdateNationalityComponent implements OnInit {
 
-  private _snackBar = inject(MatSnackBar);
-  private selectedNationalityId: number | null = null;
+  private accountSecurityDetailService: AccountSecurityDetailService = inject(AccountSecurityDetailService);
+  private nationalityService = inject(NationalityService);
+  private sharedLanguageService = inject(SharedLanguageService);
+  private data!: any;
+  public fetchData: any;
 
-  constructor(private accountSecurityDetailService: AccountSecurityDetailService) {
+  constructor(private router: Router) {
   }
 
-  onSave(): void {
-
-    if (this.selectedNationalityId !== null) {
-
-      this.accountSecurityDetailService.patchNationality(this.selectedNationalityId).subscribe(
-        {
-          next: () => {
-            this._snackBar.open('Nacionalidade atualizada com sucesso.', 'Ok');
-          },
-          error: () => {
-            this._snackBar.open('Erro ao atualizar nacionalidade.', 'Fechar');
-          }
-        });
-    }
+  ngOnInit() {
+    const nav = this.router.getCurrentNavigation();
+    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
+    this.fetchData = {'nationalityId': this.data};
   }
 
-  onNationalityChange(nationalityId: number): void {
-    this.selectedNationalityId = nationalityId;
-  }
+  formConfig: FormConfig = {
+    page: {
+      title: 'Atualizar nacionalidade',
+      description: 'Nacionalidade é a informação pessoal usada para confirmar sua identidade no Wheres.',
+      footer: 'Ao salvar, você usará a nacionalidade atualizada para confirmar sua identidade.'
+    },
+    fields: [
+      {
+        name: 'nationalityId',
+        validators: [
+          {type: 'required'}
+        ],
+        type: 'select',
+        label: 'Selecione sua nacionalidade',
+        items: () => this.nationalityService.list()
+      }
+    ]
+  };
+  saveData = (data: any) => this.accountSecurityDetailService.patchNationality(data);
 
 }

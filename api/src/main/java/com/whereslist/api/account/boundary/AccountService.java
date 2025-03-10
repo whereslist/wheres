@@ -15,7 +15,9 @@ public interface AccountService {
 
     Optional<Account> getAccount();
 
-    Long getId();
+    AccountResponseDTO getAccountDetails();
+
+    UserAccountResponseDTO getUserAccountDetails();
 
     void create(AccountRequestDTO accountRequestDTO);
 

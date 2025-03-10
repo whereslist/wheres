@@ -1,8 +1,7 @@
 import {Injectable} from "@angular/core";
-import {AbstractControl, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators} from "@angular/forms";
+import {FormBuilder, FormGroup, ValidatorFn, Validators} from "@angular/forms";
 import {FormField} from "./model/form-field";
 import {ValidatorConfig} from "./model/validator-config";
-import {Subscription} from "rxjs";
 import {CustomValidators} from "./custom-validators";
 
 @Injectable({

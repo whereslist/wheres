@@ -5,6 +5,7 @@ import com.whereslist.api.account.boundary.AccountResponseDTO;
 import com.whereslist.api.account.boundary.UserAccountResponseDTO;
 import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.account.entity.Role;
+import com.whereslist.api.nationality.boundary.NationalityResponseDTO;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -17,7 +18,7 @@ public class AccountResponseMapper {
     @Value("${file.upload.base-url}")
     private String baseUrl;
 
-    public AccountResponseDTO toDTO(Account account) {
+    public AccountResponseDTO toDTO(Account account, NationalityResponseDTO nationalityResponseDTO) {
 
         if (account == null) {
             return null;
@@ -26,7 +27,7 @@ public class AccountResponseMapper {
         return new AccountResponseDTO(account.getUsername(), account.getFirstName(), account.getLastName(),
                 account.getAccountSecurityDetail().getCountryIDNumber(), account.getAccountSecurityDetail().getDateOfBirth(),
                 account.getAccountSecurityDetail().getGender().getValue(),
-                account.getAccountSecurityDetail().getNationality().getName(),
+                nationalityResponseDTO,
                 account.isEnabled());
     }
 

@@ -39,9 +39,6 @@ export class UpdatePasswordComponent {
     ]
   };
 
-  hidePassword = true;
-  hideConfirmPassword = true;
-
   saveData = (data: any) => this.accountService.patchPassword(data.password);
 
 }

@@ -1,7 +1,5 @@
 package com.whereslist.api.account.boundary;
 
-import com.whereslist.api.account.control.AccountPreferenceMapper;
-import com.whereslist.api.account.control.AccountResponseMapper;
 import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailResponseDTO;
 import com.whereslist.api.accountSecurityDetail.control.AccountSecurityDetailResponseMapper;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
@@ -29,34 +27,22 @@ public class AccountController {
     private static final String SECURITY_DETAIL = "ACCOUNT_SECURITY_DETAIL";
 
     private final AccountService accountService;
-    private final AccountResponseMapper accountResponseMapper;
-    private final AccountPreferenceMapper accountPreferenceMapper;
     private final AccountSecurityDetailResponseMapper accountSecurityDetailResponseMapper;
 
     public AccountController(AccountService accountService,
-                             AccountResponseMapper accountResponseMapper,
-                             AccountPreferenceMapper accountPreferenceMapper,
                              AccountSecurityDetailResponseMapper accountSecurityDetailResponseMapper) {
         this.accountService = accountService;
-        this.accountResponseMapper = accountResponseMapper;
-        this.accountPreferenceMapper = accountPreferenceMapper;
         this.accountSecurityDetailResponseMapper = accountSecurityDetailResponseMapper;
     }
 
     @GetMapping("/auth/accounts/current")
-    public AccountResponseDTO getAccount() {
-        return accountService.getAccount().map(accountResponseMapper::toDTO)
-                .orElseThrow(() -> new RecordNotFoundException("User"));
+    public AccountResponseDTO getCurrentAccountDetails() {
+        return accountService.getAccountDetails();
     }
 
     @GetMapping("/auth/accounts/current-user")
     public UserAccountResponseDTO getCurrentUserAccount() {
-        return accountService.getAccount()
-                .map(account -> {
-                    AccountPreferenceDTO accountPreferenceDTO = accountPreferenceMapper.toDTO(account.getAccountPreference());
-                    return accountResponseMapper.toUserAccountDTO(account, accountPreferenceDTO);
-                })
-                .orElseThrow(() -> new RecordNotFoundException("User"));
+        return accountService.getUserAccountDetails();
     }
 
     @GetMapping("/public/accounts/{username}")

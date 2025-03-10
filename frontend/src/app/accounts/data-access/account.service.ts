@@ -14,7 +14,7 @@ export class AccountService {
   private readonly url = environment.BASE_URL;
   private readonly httpClient: HttpClient = inject(HttpClient);
 
-  getAccount(): Observable<any> {
+  getAccountDetails(): Observable<any> {
     return this.httpClient.get<any>(`${this.url}/auth/accounts/current`);
   }
 

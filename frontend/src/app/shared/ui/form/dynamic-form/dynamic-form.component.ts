@@ -30,7 +30,7 @@ import {FormFactoryService} from "../../../data-access/form-factory.service";
 export class DynamicFormComponent implements OnInit, OnChanges {
 
   @Input() fields: FormField[] = [];
-  @Input() initialData?: any;
+  @Input() initialData!: any;
   @Output() formSubmit = new EventEmitter<any>();
 
   private formValidationService: FormValidationService = inject(FormValidationService);
@@ -47,8 +47,10 @@ export class DynamicFormComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['initialData'] && changes['initialData'].currentValue) {
-      this.form.patchValue(this.initialData, {emitEvent: false});
-      this.cdr.detectChanges();
+      setTimeout(() => {
+        this.form.patchValue(this.initialData, {emitEvent: false});
+        this.cdr.detectChanges();
+      });
     }
   }
 

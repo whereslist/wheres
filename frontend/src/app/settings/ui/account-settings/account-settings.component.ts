@@ -19,7 +19,7 @@ export class AccountSettingsComponent implements OnInit {
   account!: AccountResponse;
 
   ngOnInit(): void {
-    this.accountService.getAccount().subscribe(data => {
+    this.accountService.getAccountDetails().subscribe(data => {
       this.account = data;
     });
   }
