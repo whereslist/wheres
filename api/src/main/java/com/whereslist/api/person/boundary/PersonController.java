@@ -1,6 +1,6 @@
 package com.whereslist.api.person.boundary;
 
-import com.whereslist.api.shared.validation.annotation.ValidAlias;
+import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
 import com.whereslist.api.shared.validation.annotation.ValidImageFile;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -37,20 +37,20 @@ public class PersonController {
     }
 
     @PatchMapping("/auth/persons/patch-public-name")
-    public ResponseEntity<Void> patchPublicName(@RequestBody @Valid String publicName) {
-        personService.updatePublicName(publicName);
+    public ResponseEntity<Void> patchPublicName(@RequestBody(required = false) @Valid NameRequestDTO nameRequestDTO) {
+        personService.updatePublicName(nameRequestDTO.name());
         return ResponseEntity.ok().build();
     }
 
     @PatchMapping("/auth/persons/patch-description")
-    public ResponseEntity<Void> patchDescription(@RequestBody(required = false) String description) {
-        personService.updateDescription(description);
+    public ResponseEntity<Void> patchDescription(@RequestBody(required = false) DescriptionRequestDTO descriptionRequestDTO) {
+        personService.updateDescription(descriptionRequestDTO.description());
         return ResponseEntity.ok().build();
     }
 
     @PatchMapping("/auth/persons/patch-alias")
-    public ResponseEntity<Void> patchAliasName(@RequestBody @ValidAlias String aliasName) {
-        personService.updateAlias(aliasName);
+    public ResponseEntity<Void> patchAliasName(@RequestBody(required = false) @Valid AliasNameRequestDTO aliasNameRequestDTO) {
+        personService.updateAlias(aliasNameRequestDTO.aliasName());
         return ResponseEntity.ok().build();
     }
 

@@ -22,23 +22,25 @@ export class UpdatePasswordComponent {
     },
     fields: [
       {
-        name: 'password', type: 'text', label: 'Nova senha', icon: 'edit',
+        name: 'password', type: 'password', label: 'Nova senha', appearance: 'outline',
         validators: [
           {type: 'required'},
           {type: 'passwordStrength'},
-        ]
+        ],
+        icon: 'edit',
       },
       {
-        name: 'confirmPassword', type: 'text', label: 'Confirme a nova senha', icon: 'edit',
+        name: 'confirmPassword', type: 'password', label: 'Confirme a nova senha', appearance: 'outline',
         validators: [
           {type: 'required'},
           {type: 'passwordStrength'},
           {type: 'matchField', matchWith: 'password', message: 'As senhas não coincidem'}
-        ]
+        ],
+        icon: 'edit',
       }
     ]
   };
 
-  saveData = (data: any) => this.accountService.patchPassword(data.password);
+  saveData = (data: any) => this.accountService.patchPassword(data);
 
 }

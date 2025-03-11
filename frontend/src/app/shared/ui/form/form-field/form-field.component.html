@@ -7,6 +7,18 @@
           [field]="field">
         </form-text-input>
       }
+      @case ('date') {
+        <form-text-input
+          [formGroup]="formGroup"
+          [field]="field">
+        </form-text-input>
+      }
+      @case ('password') {
+        <form-password
+          [formGroup]="formGroup"
+          [field]="field">
+        </form-password>
+      }
       @case ('radio') {
         <form-radio-group
           [formGroup]="formGroup"
@@ -14,13 +26,13 @@
           [options]="field.options || []">
         </form-radio-group>
       }
-      @case('autocomplete'){
+      @case ('autocomplete') {
         <form-autocomplete
           [formGroup]="formGroup"
           [field]="field">
         </form-autocomplete>
       }
-      @case('select'){
+      @case ('select') {
         <form-select
           [formGroup]="formGroup"
           [field]="field">

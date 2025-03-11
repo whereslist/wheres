@@ -1,72 +1,35 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import {MatButtonModule} from '@angular/material/button';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatIconModule} from '@angular/material/icon';
-import {MatInputModule} from '@angular/material/input';
+import {Component, inject} from '@angular/core';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
 import {AccountService} from '../../data-access/account.service';
-import {NavigationService} from 'src/app/shared/data-access/navigation.service';
-import {MatSnackBar} from "@angular/material/snack-bar";
+import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
+import {FormConfig} from "../../../shared/data-access/model/form-config";
 
 @Component({
   selector: 'app-update-date-of-birth',
   standalone: true,
   imports: [
-    MatButtonModule,
-    ReactiveFormsModule,
-    FormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatIconModule
+    UpdateFormComponent
   ],
   templateUrl: './update-date-of-birth.component.html',
   styleUrls: ['../../ui/account-form.component.css']
 })
-export class UpdateDateOfBirthComponent implements OnInit {
+export class UpdateDateOfBirthComponent {
 
-  private _snackBar = inject(MatSnackBar);
-  private navigationService = inject(NavigationService);
   private accountService = inject(AccountService);
   private accountSecurityDetailService = inject(AccountSecurityDetailService);
 
-  dateOfBirth!: string;
-  form!: FormGroup;
-
-  constructor(private formBuilder: NonNullableFormBuilder) {
-    this.form = this.formBuilder.group({
-      dateOfBirth: ['', Validators.required]
-    });
-  }
-
-  ngOnInit(): void {
-    this.accountService.getAccountDetails().subscribe(data => {
-      this.dateOfBirth = data.dateOfBirth;
-      this.form.patchValue({
-        dateOfBirth: data.dateOfBirth
-      });
-    });
-  }
-
-  onSave(): void {
-
-    if (this.dateOfBirth == this.form.value.dateOfBirth) {
-      this._snackBar.open('Data de nascimento igual.', 'Fechar');
-      return;
-    }
-
-    this.accountSecurityDetailService.patchDateOfBirth(this.form.value).subscribe(
+  formConfig: FormConfig = {
+    page: {
+      title: 'Atualizar data de nascimento',
+      description: 'Data de nascimento é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
+      footer: 'Ao salvar, você usará a nova data de nascimento para confirmar sua identidade ou recuperar sua conta.'
+    },
+    fields: [
       {
-        next: () => {
-          this._snackBar.open('Data de nascimento atualizado com sucesso.', 'Ok');
-        },
-        error: () => {
-          this._snackBar.open('Erro ao atualizar data de nascimento.', 'Fechar');
-        }
-      });
-  }
-
-  toGoBack(): void {
-    return this.navigationService.back();
-  }
+        name: 'dateOfBirth', type: 'date', label: 'Data de nascimento', appearance: 'outline', icon: 'edit'
+      }
+    ]
+  };
+  fetchData = () => this.accountService.getAccountDetails();
+  saveData = (data: any) => this.accountSecurityDetailService.patchDateOfBirth(data);
 }

@@ -24,10 +24,10 @@ export class UpdateDescriptionComponent {
     },
     fields: [
       {
-        name: 'description', type: 'text', label: 'Descrição', icon: 'edit'
+        name: 'description', type: 'text', label: 'Descrição', appearance: 'outline', icon: 'edit'
       }
     ]
   };
   fetchData = () => this.personService.getCurrentPerson();
-  saveData = (data: any) => this.personService.patchDescription(data.description);
+  saveData = (data: any) => this.personService.patchDescription(data);
 }

@@ -1,65 +1,40 @@
 import {Component, inject} from '@angular/core';
-import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import {MatButtonModule} from '@angular/material/button';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatIconModule} from '@angular/material/icon';
-import {MatInputModule} from '@angular/material/input';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
-import {MatSnackBar} from '@angular/material/snack-bar';
-import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-button.component";
-import {NavigationService} from "../../../shared/data-access/navigation.service";
+import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
+import {FormConfig} from "../../../shared/data-access/model/form-config";
 
 @Component({
   selector: 'update-pin-code',
   standalone: true,
   imports: [
-    MatButtonModule,
-    ReactiveFormsModule,
-    FormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatIconModule,
-    GoBackButtonComponent
+    UpdateFormComponent
   ],
   templateUrl: './update-pin-code.component.html',
   styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdatePinCodeComponent {
 
-  private _snackbar = inject(MatSnackBar);
-  private navigationService = inject(NavigationService);
   private accountSecurityDetailService = inject(AccountSecurityDetailService);
 
-  form!: FormGroup;
-  hidePinCode = true;
-
-  constructor(private formBuilder: NonNullableFormBuilder) {
-    this.form = this.formBuilder.group({
-      pinCode: ['', Validators.required]
-    });
-  }
-
-  onSave(): void {
-
-    if (this.form.value.pinCode == '') {
-      this._snackbar.open('Código de quatro dígitos não pode ser vazio.', 'Fechar');
-      return;
-    }
-
-    this.accountSecurityDetailService.patchPinCode(this.form.value).subscribe(
+  formConfig: FormConfig = {
+    page: {
+      title: 'Atualizar código de quatro dígitos',
+      description: 'Pin code é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
+      footer: 'Ao salvar, você usará o novo código para confirmar sua identidade ou recuperar sua conta.'
+    },
+    fields: [
       {
-        next: () => {
-          this._snackbar.open('Código de quatro dígitos salvo com sucesso.', 'Ok');
-          this.toGoBack();
-        },
-        error: () => {
-          this._snackbar.open('Erro ao salvar pin code.', 'Fechar');
-        }
-      });
-  }
+        name: 'pinCode', type: 'password', label: 'Novo código de quatro dígitos', appearance: 'outline',
+        validators: [
+          {type: 'required'},
+          {type: 'minLength', value: 4},
+          {type: 'maxLength', value: 4},
+          {type: 'pattern', value: '[0-9]{4}', message: 'O código deve conter apenas números'}
+        ],
+        icon: 'edit',
+      }
+    ]
+  };
 
-  toGoBack(): void {
-    return this.navigationService.back();
-  }
-
+  saveData = (data: any) => this.accountSecurityDetailService.patchPinCode(data);
 }

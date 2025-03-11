@@ -26,12 +26,13 @@ public class AccountSecurityDetailController {
     }
 
     @PostMapping("/public/account-security-details/questions-validation")
-    public String questionsValidation(HttpSession session, @RequestBody @Valid AccountSecurityDetailRequestDTO accountSecurityDetailRequestDTO) {
+    public String questionsValidation(HttpSession session, @RequestBody(required = false) @Valid AccountSecurityDetailRequestDTO accountSecurityDetailRequestDTO) {
 
         AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = (AccountSecurityDetailResponseDTO) session
                 .getAttribute(SECURITY_DETAIL);
 
         if (accountSecurityDetailResponseDTO == null) {
+
             throw new ArgumentNullException("Response");
         }
 
@@ -46,7 +47,7 @@ public class AccountSecurityDetailController {
     }
 
     @PatchMapping("/auth/account-security-details/patch-country-id-number")
-    public ResponseEntity<Void> patchCountryIDNumber(@RequestBody CountryIDNumberDTO countryIDnumberDTO) {
+    public ResponseEntity<Void> patchCountryIDNumber(@RequestBody(required = false) CountryIDNumberDTO countryIDnumberDTO) {
         try {
             accountSecurityDetailService.updateCountryIDNumber(countryIDnumberDTO.countryIDNumber());
             return ResponseEntity.ok().build();
@@ -56,7 +57,7 @@ public class AccountSecurityDetailController {
     }
 
     @PatchMapping("/auth/account-security-details/patch-date-of-birth")
-    public ResponseEntity<Void> patchDateOfBirth(@RequestBody @Valid DateOfBirthRequestDTO dateOfBirthRequestDTO) {
+    public ResponseEntity<Void> patchDateOfBirth(@RequestBody(required = false) @Valid DateOfBirthRequestDTO dateOfBirthRequestDTO) {
         try {
             accountSecurityDetailService.updateDateOfBirth(dateOfBirthRequestDTO.dateOfBirth());
             return ResponseEntity.ok().build();
@@ -66,7 +67,7 @@ public class AccountSecurityDetailController {
     }
 
     @PatchMapping("/auth/account-security-details/patch-gender")
-    public ResponseEntity<Void> patchGender(@RequestBody GenderRequestDTO genderRequestDTO) {
+    public ResponseEntity<Void> patchGender(@RequestBody(required = false) GenderRequestDTO genderRequestDTO) {
         try {
             accountSecurityDetailService.updateGender(genderRequestDTO.gender());
             return ResponseEntity.ok().build();
@@ -76,7 +77,7 @@ public class AccountSecurityDetailController {
     }
 
     @PatchMapping("/auth/account-security-details/patch-nationality")
-    public ResponseEntity<Void> patchNationality(@RequestBody NationalityRequestDTO nationalityRequestDTO) {
+    public ResponseEntity<Void> patchNationality(@RequestBody(required = false) NationalityRequestDTO nationalityRequestDTO) {
         try {
             accountSecurityDetailService.updateNationality( nationalityRequestDTO.nationalityId());
             return ResponseEntity.ok().build();
@@ -86,7 +87,7 @@ public class AccountSecurityDetailController {
     }
 
     @PatchMapping("/auth/account-security-details/patch-pin-code")
-    public ResponseEntity<Void> patchPinCode(@RequestBody @Valid PinCodeRequestDTO pinCodeRequestDTO) {
+    public ResponseEntity<Void> patchPinCode(@RequestBody(required = false) @Valid PinCodeRequestDTO pinCodeRequestDTO) {
         try {
             accountSecurityDetailService.updatePinCode(pinCodeRequestDTO.pinCode());
             return ResponseEntity.ok().build();

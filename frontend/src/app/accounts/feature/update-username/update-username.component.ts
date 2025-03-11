@@ -24,10 +24,10 @@ export class UpdateUsernameComponent {
       footer: 'Ao salvar, você usará o seu novo nome de usuário para entrar no Wheres.'
     },
     fields: [
-      {name: 'username', type: 'text', label: 'Nome de usuário', icon: 'edit'}
+      {name: 'username', type: 'text', label: 'Nome de usuário', appearance: 'outline', icon: 'edit'}
     ]
   };
   fetchData = () => this.accountService.getAccountDetails();
-  saveData = (data: any) => this.accountService.patchUsername(data.username);
+  saveData = (data: any) => this.accountService.patchUsername(data);
 
 }

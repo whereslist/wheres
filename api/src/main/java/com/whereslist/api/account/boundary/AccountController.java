@@ -51,7 +51,7 @@ public class AccountController {
     }
 
     @PostMapping("/public/accounts")
-    public ResponseEntity<Void> create(@RequestBody AccountRequestDTO accountCreateRequestDTO) {
+    public ResponseEntity<Void> create(@RequestBody(required = false) @Valid AccountRequestDTO accountCreateRequestDTO) {
         try {
             accountService.create(accountCreateRequestDTO);
         } catch (Exception exception) {
@@ -61,7 +61,7 @@ public class AccountController {
     }
 
     @PostMapping("/public/accounts/find-security-detail")
-    public ResponseEntity<?> findSecurityDetailsByUsername(@RequestBody UsernameRequestDTO username, HttpServletRequest request) {
+    public ResponseEntity<?> findSecurityDetailsByUsername(@RequestBody(required = false) @Valid UsernameRequestDTO username, HttpServletRequest request) {
         HttpSession session = request.getSession(false);
 
         if (session == null) {
@@ -84,7 +84,7 @@ public class AccountController {
     }
 
     @PostMapping("/public/accounts/change-password")
-    public ResponseEntity<Void> changePassword(HttpSession session, @RequestBody @Valid PasswordRequestDTO password) {
+    public ResponseEntity<Void> changePassword(HttpSession session, @RequestBody(required = false) @Valid PasswordRequestDTO password) {
 
         AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = (AccountSecurityDetailResponseDTO) session
                 .getAttribute(SECURITY_DETAIL);
@@ -98,7 +98,7 @@ public class AccountController {
     }
 
     @PatchMapping("/auth/accounts/current/patch-username")
-    public ResponseEntity<Void> patchUsername(@RequestBody @Valid UsernameRequestDTO usernameRequestDTO) {
+    public ResponseEntity<Void> patchUsername(@RequestBody(required = false) @Valid UsernameRequestDTO usernameRequestDTO) {
         try {
             accountService.updateUsername(usernameRequestDTO);
             return ResponseEntity.ok().build();
@@ -110,7 +110,7 @@ public class AccountController {
     }
 
     @PatchMapping("/auth/accounts/current/patch-password")
-    public ResponseEntity<Void> patchPassword(@RequestBody @Valid PasswordRequestDTO passwordRequestDTO) {
+    public ResponseEntity<Void> patchPassword(@RequestBody(required = false) @Valid PasswordRequestDTO passwordRequestDTO) {
         try {
             accountService.updatePassword(passwordRequestDTO);
             return ResponseEntity.ok().build();
@@ -120,7 +120,7 @@ public class AccountController {
     }
 
     @PatchMapping("/auth/accounts/current/patch-basic-information")
-    public ResponseEntity<Void> patchBasicInformation(@RequestBody Map<String, Object> updates) {
+    public ResponseEntity<Void> patchBasicInformation(@RequestBody(required = false) Map<String, Object> updates) {
         try {
             accountService.updateBasicInformation(updates);
             return ResponseEntity.ok().build();

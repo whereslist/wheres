@@ -41,11 +41,11 @@ export class AccountService {
   }
 
   patchUsername(record: UsernameRequest): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-username`, {username: record});
+    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-username`, record);
   }
 
   patchPassword(record: PasswordRequest): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-password`, {password: record});
+    return this.httpClient.patch<void>(`${this.url}/auth/accounts/current/patch-password`, record);
   }
 
   patchBasicInformation(record: AccountBasicInformation): Observable<AccountBasicInformation> {

@@ -1,9 +1,16 @@
-<mat-form-field appearance="outline" class="full-width" [formGroup]="formGroup">
+<mat-form-field [appearance]=field.appearance! class="full-width" [formGroup]="formGroup">
   <mat-label>{{ field.label }}</mat-label>
+  @if (field.textPrefix) {
+    <span matTextPrefix>{{ field.textPrefix }}</span>
+  }
   <input
     matInput
-    [type]="'text'"
+    #input
+    [type]="field.type!"
     [formControlName]="field.name">
+  @if (field.hint) {
+    <mat-hint align="end">{{ input.value.length }}</mat-hint>
+  }
   @if (field.icon) {
     <mat-icon matSuffix>{{ field.icon }}</mat-icon>
   }

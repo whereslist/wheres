@@ -5,12 +5,14 @@ import {AbstractControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {FormField} from "../../../data-access/model/form-field";
 import {FormAutocompleteComponent} from "../form-autocomplete/form-autocomplete.component";
 import {FormSelectComponent} from "../form-select/form-select.component";
+import {FormPasswordComponent} from "../form-password/form-password.component";
 
 @Component({
   selector: 'form-field',
   standalone: true,
   imports: [
     FormTextInputComponent,
+    FormPasswordComponent,
     FormRadioGroupComponent,
     FormSelectComponent,
     FormAutocompleteComponent,

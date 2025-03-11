@@ -1,15 +1,17 @@
 import {ValidatorConfig} from "./validator-config";
 import {FieldOption} from "./field-option";
 import {Observable} from "rxjs";
-import {FieldSelected} from "./field.item";
 
-export interface FormField{
+export interface FormField {
   name: string;
-  type: 'text' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio';
+  type: 'text' | 'date' | 'password' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio';
   label: string;
+  appearance?: 'outline' | 'fill';
   validators?: ValidatorConfig[];
   items?: () => Observable<any>;
   options?: FieldOption[];
+  textPrefix?: string;
+  hint?: string;
   icon?: string;
   placeholder?: string;
   defaultValue?: any;
