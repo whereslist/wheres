@@ -26,7 +26,11 @@ export class UpdateDateOfBirthComponent {
     },
     fields: [
       {
-        name: 'dateOfBirth', type: 'date', label: 'Data de nascimento', appearance: 'outline', icon: 'edit'
+        name: 'dateOfBirth', type: 'date', label: 'Data de nascimento', appearance: 'outline',
+        validators: [
+          {type: 'required'}
+        ],
+        icon: 'edit'
       }
     ]
   };

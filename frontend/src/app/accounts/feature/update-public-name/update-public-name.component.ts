@@ -23,7 +23,13 @@ export class UpdatePublicNameComponent {
       footer: 'Ao salvar, seu nome será atualizado para o novo nome.'
     },
     fields: [
-      {name: 'name', type: 'text', label: 'Nome público', appearance: 'outline', icon: 'edit'}
+      {
+        name: 'name', type: 'text', label: 'Nome público', appearance: 'outline',
+        validators: [
+          {type: 'required'}
+        ],
+        icon: 'edit'
+      }
     ]
   };
   fetchData = () => this.personService.getCurrentPerson();

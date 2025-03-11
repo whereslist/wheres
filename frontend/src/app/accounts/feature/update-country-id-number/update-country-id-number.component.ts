@@ -26,7 +26,11 @@ export class UpdateCountryIdNumberComponent {
     },
     fields: [
       {
-        name: 'countryIDNumber', type: 'text', label: 'Número de identificação', appearance: 'outline', icon: 'edit'
+        name: 'countryIDNumber', type: 'text', label: 'Número de identificação', appearance: 'outline',
+        validators: [
+          {type: 'required'}
+        ],
+        icon: 'edit'
       }
     ]
   };

@@ -23,7 +23,13 @@ export class UpdateAliasComponent {
       footer: 'Ao salvar, você será encontrado pelo seu novo apelido.'
     },
     fields: [
-      {name: 'aliasName', type: 'text', label: 'Apelido', appearance: 'outline', textPrefix: '&', icon: 'edit'}
+      {
+        name: 'aliasName', type: 'text', label: 'Apelido', appearance: 'outline',
+        validators: [
+          {type: 'required'}
+        ],
+        textPrefix: '&', icon: 'edit'
+      }
     ]
   };
   fetchData = () => this.personService.getCurrentPerson();

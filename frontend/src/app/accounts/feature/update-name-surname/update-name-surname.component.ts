@@ -23,8 +23,20 @@ export class UpdateNameSurnameComponent {
       footer: 'Ao salvar, seu nome e sobrenome da sua conta serão atualizados.'
     },
     fields: [
-      {name: 'firstName', type: 'text', label: 'Nome', appearance: 'outline', icon: 'edit'},
-      {name: 'lastName', type: 'text', label: 'Sobrenome', appearance: 'outline', icon: 'edit'}
+      {
+        name: 'firstName', type: 'text', label: 'Nome', appearance: 'outline',
+        validators: [
+          {type: 'required'}
+        ],
+        icon: 'edit'
+      },
+      {
+        name: 'lastName', type: 'text', label: 'Sobrenome', appearance: 'outline',
+        validators: [
+          {type: 'required'}
+        ],
+        icon: 'edit'
+      }
     ]
   };
   fetchData = () => this.accountService.getAccountDetails();

@@ -41,7 +41,10 @@ export class UpdateGenderComponent implements OnInit {
           {value: 'N', label: 'Não informado'},
           {value: 'M', label: 'Masculino'},
           {value: 'F', label: 'Feminino'}
-        ]
+        ],
+        validators: [
+          {type: 'required'}
+        ],
       }
     ]
   };
