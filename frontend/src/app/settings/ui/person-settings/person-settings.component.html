@@ -5,49 +5,51 @@
 
     <!--Photo-->
     <div class="input-group">
-      <!--Photo image-->
       <div class="image-container" (click)="openActionsSheet()">
         <avatar [name]="person.name" [photoUrl]="person.photoUrl"></avatar>
-        <div class="edit-icon" >
+        <div class="edit-icon">
           <mat-icon>photo_camera</mat-icon>
         </div>
       </div>
     </div>
 
-    <!--Name-->
     <h4>Nome público</h4>
     <p>
       {{ person.name }}
-      <a routerLink="/settings/my-profile/update-name">Alterar nome</a>
+      <a [routerLink]="['/settings/my-profile/update-name']"
+         [state]="{data: {name: person.name}}">
+        Alterar nome
+      </a>
     </p>
 
-    <!--Description-->
     <h4>Descrição</h4>
     <p>
       {{ person.description }}
-      <a routerLink="/settings/my-profile/update-description">Alterar descrição</a>
+      <a [routerLink]="['/settings/my-profile/update-description']"
+         [state]="{data:{description: person.description}}">
+        Alterar descrição
+      </a>
     </p>
 
-    <!--Alias name-->
     <h4>Apelido</h4>
     <p>
       &amp;{{ person.aliasName }}
-      <a routerLink="/settings/my-profile/update-alias">Alterar apelido</a>
+      <a [routerLink]="['/settings/my-profile/update-alias']"
+         [state]="{data:{aliasName: person.aliasName}}">
+        Alterar apelido
+      </a>
     </p>
 
     <h4>Outras informações</h4>
 
-    <!--createdAt-->
-    <div class="input-group">
-      <mat-label>Conta criada em</mat-label>
+    <p>
+      Conta criada em:
       {{ person.createdAt | date: 'dd/MM/yyyy' }}
-    </div>
+    </p>
 
-    <!--expiresAt-->
-    <div class="input-group">
-      <mat-label>Expira em</mat-label>
+    <p>
+      Expira em:
       {{ person.expiresAt | date: 'dd/MM/yyyy' }}
-    </div>
-
+    </p>
   }
 </div>

@@ -1,8 +1,8 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
-import {AccountService} from "../../data-access/account.service";
 import {AccountSecurityDetailService} from "../../data-access/account-secury-detail.service";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-update-country-id-number',
@@ -13,10 +13,19 @@ import {AccountSecurityDetailService} from "../../data-access/account-secury-det
   templateUrl: './update-country-id-number.component.html',
   styleUrls: ['../../ui/account-form.component.css']
 })
-export class UpdateCountryIdNumberComponent {
+export class UpdateCountryIdNumberComponent implements OnInit {
 
-  private accountService = inject(AccountService);
   private accountSecurityDetailService = inject(AccountSecurityDetailService);
+  private router = inject(Router);
+
+  public data: any;
+  public fetchData: any;
+
+  ngOnInit() {
+    const nav = this.router.getCurrentNavigation();
+    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
+    this.fetchData = this.data;
+  }
 
   formConfig: FormConfig = {
     page: {
@@ -34,6 +43,5 @@ export class UpdateCountryIdNumberComponent {
       }
     ]
   };
-  fetchData = () => this.accountService.getAccountDetails();
   saveData = (data: any) => this.accountSecurityDetailService.patchCountryIDNumber(data);
 }

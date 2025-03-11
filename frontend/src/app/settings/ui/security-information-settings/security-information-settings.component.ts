@@ -1,12 +1,6 @@
 import {Component, inject, OnInit} from '@angular/core';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {RouterLink} from '@angular/router';
 import {AccountService} from '../../../accounts/data-access/account.service';
-import {MatIconModule} from '@angular/material/icon';
-import {MatRadioModule} from '@angular/material/radio';
-import {MatInputModule} from '@angular/material/input';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatButtonModule} from '@angular/material/button';
 import {DatePipe} from '@angular/common';
 import {AccountSecurityDetail} from '../../../accounts/data-access/model/account-security-detail';
 
@@ -15,13 +9,6 @@ import {AccountSecurityDetail} from '../../../accounts/data-access/model/account
   standalone: true,
   imports: [
     RouterLink,
-    MatButtonModule,
-    ReactiveFormsModule,
-    FormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatRadioModule,
-    MatIconModule,
     DatePipe
   ],
   templateUrl: './security-information-settings.component.html',
@@ -29,9 +16,9 @@ import {AccountSecurityDetail} from '../../../accounts/data-access/model/account
 })
 export class SecurityInformationSettingsComponent implements OnInit {
 
-  accountSecurityDetail!: AccountSecurityDetail;
-
   private readonly accountService: AccountService = inject(AccountService);
+
+  public accountSecurityDetail!: AccountSecurityDetail;
 
   ngOnInit(): void {
     this.accountService.getAccountDetails().subscribe(data => {

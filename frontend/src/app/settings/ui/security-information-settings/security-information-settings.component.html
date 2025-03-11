@@ -2,31 +2,30 @@
 
   @if (accountSecurityDetail) {
 
-    <!--countryIDNumber-->
     <h4>Número de identificação do País</h4>
     <p>
       {{ hideString(accountSecurityDetail.countryIDNumber) }}
-      <a routerLink="/settings/my-security/update-country-id-number">
+      <a [routerLink]="['/settings/my-security/update-country-id-number']"
+         [state]="{ data: {countryIDNumber: accountSecurityDetail.countryIDNumber} }">
         Atualizar número de identificação do País
       </a>
     </p>
 
-    <!--nationality-->
     <h4>Nacionalidade</h4>
     <p>
       {{ accountSecurityDetail.nationality.name }}
       <a
         [routerLink]="['/settings/my-security/update-nationality']"
-        [state]="{ data: accountSecurityDetail.nationality.id }">
+        [state]="{ data: {nationalityId: accountSecurityDetail.nationality.id }}">
         Atualizar nacionalidade
       </a>
     </p>
 
-    <!--dateOfBirth-->
     <h4>Data de nascimento</h4>
     <p>
       {{ accountSecurityDetail.dateOfBirth | date: 'dd/MM/yyyy' }}
-      <a routerLink="/settings/my-security/update-date-of-birth">
+      <a [routerLink]="['/settings/my-security/update-date-of-birth']"
+         [state]="{ data: {dateOfBirth: accountSecurityDetail.dateOfBirth} }">
         Atualizar data de nascimento
       </a>
     </p>
@@ -42,12 +41,11 @@
       }
       <a
         [routerLink]="['/settings/my-security/update-gender']"
-        [state]="{ data: accountSecurityDetail.gender }">
+        [state]="{ data: {gender: accountSecurityDetail.gender} }">
         Atualizar gênero
       </a>
     </p>
 
-    <!--pinCode-->
     <h4>Pin code</h4>
     <a routerLink="/settings/my-security/update-pin-code">
       Atualizar código de quatro dígitos (pin code)

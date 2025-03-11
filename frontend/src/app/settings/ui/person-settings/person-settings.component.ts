@@ -1,10 +1,6 @@
 import {Component, inject, OnInit} from '@angular/core';
-import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import {MatButtonModule} from '@angular/material/button';
-import {MatCardModule} from '@angular/material/card';
-import {MatFormFieldModule} from '@angular/material/form-field';
+import {FormGroup, NonNullableFormBuilder} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
-import {MatInputModule} from '@angular/material/input';
 import {RouterLink} from '@angular/router';
 import {PersonResponse} from '../../../persons/data-access/person-response';
 import {PersonService} from '../../../persons/data-access/person.service';
@@ -18,13 +14,7 @@ import {MatBottomSheet} from "@angular/material/bottom-sheet";
   standalone: true,
   imports: [
     RouterLink,
-    MatCardModule,
-    MatButtonModule,
-    ReactiveFormsModule,
-    FormsModule,
-    MatFormFieldModule,
     MatIconModule,
-    MatInputModule,
     DatePipe,
     AvatarComponent,
     PhotoUploadComponent
@@ -46,17 +36,13 @@ export class PersonSettingsComponent implements OnInit {
   ngOnInit(): void {
 
     this.formPerson = this.formBuilder.group({
-      name: ['', Validators.required],
       photoUrl: [''],
-      description: ['']
     });
 
     this.personService.getCurrentPerson().subscribe(data => {
       this.person = data;
       this.formPerson.patchValue({
-        name: data.name,
         photoUrl: data.photoUrl,
-        description: data.description
       });
     });
   }

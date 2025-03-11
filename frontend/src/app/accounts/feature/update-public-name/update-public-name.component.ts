@@ -1,7 +1,8 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {PersonService} from "../../../persons/data-access/person.service";
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'update-public-name',
@@ -12,9 +13,19 @@ import {FormConfig} from "../../../shared/data-access/model/form-config";
   templateUrl: './update-public-name.component.html',
   styleUrl: './update-public-name.component.css'
 })
-export class UpdatePublicNameComponent {
+export class UpdatePublicNameComponent implements OnInit {
 
   private personService = inject(PersonService);
+  private router = inject(Router);
+
+  public data: any;
+  public fetchData: any;
+
+  ngOnInit() {
+    const nav = this.router.getCurrentNavigation();
+    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
+    this.fetchData = this.data;
+  }
 
   formConfig: FormConfig = {
     page: {
@@ -32,7 +43,6 @@ export class UpdatePublicNameComponent {
       }
     ]
   };
-  fetchData = () => this.personService.getCurrentPerson();
   saveData = (data: any) => this.personService.patchPublicName(data);
 
 }

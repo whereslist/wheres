@@ -1,7 +1,8 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {PersonService} from 'src/app/persons/data-access/person.service';
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'update-alias',
@@ -12,9 +13,19 @@ import {FormConfig} from "../../../shared/data-access/model/form-config";
   templateUrl: './update-alias.component.html',
   styleUrls: ['../../ui/account-form.component.css']
 })
-export class UpdateAliasComponent {
+export class UpdateAliasComponent implements OnInit {
 
   private personService = inject(PersonService);
+  private router = inject(Router);
+
+  public data: any;
+  public fetchData: any;
+
+  ngOnInit() {
+    const nav = this.router.getCurrentNavigation();
+    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
+    this.fetchData = this.data;
+  }
 
   formConfig: FormConfig = {
     page: {
@@ -32,6 +43,5 @@ export class UpdateAliasComponent {
       }
     ]
   };
-  fetchData = () => this.personService.getCurrentPerson();
   saveData = (data: any) => this.personService.patchAliasName(data);
 }

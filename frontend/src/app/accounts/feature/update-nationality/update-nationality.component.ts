@@ -17,16 +17,15 @@ export class UpdateNationalityComponent implements OnInit {
 
   private accountSecurityDetailService: AccountSecurityDetailService = inject(AccountSecurityDetailService);
   private nationalityService = inject(NationalityService);
+  private router = inject(Router);
+
   private data!: any;
   public fetchData: any;
-
-  constructor(private router: Router) {
-  }
 
   ngOnInit() {
     const nav = this.router.getCurrentNavigation();
     this.data = nav?.extras.state?.['data'] || history.state?.['data'];
-    this.fetchData = {'nationalityId': this.data};
+    this.fetchData = this.data;
   }
 
   formConfig: FormConfig = {

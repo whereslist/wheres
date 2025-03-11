@@ -16,17 +16,15 @@ import {Router} from "@angular/router";
 export class UpdateGenderComponent implements OnInit {
 
   private accountSecurityDetailService: AccountSecurityDetailService = inject(AccountSecurityDetailService);
+  private router = inject(Router);
 
   public data: any;
   public fetchData: any;
 
-  constructor(private router: Router) {
-  }
-
   ngOnInit() {
     const nav = this.router.getCurrentNavigation();
     this.data = nav?.extras.state?.['data'] || history.state?.['data'];
-    this.fetchData = {'gender': this.data};
+    this.fetchData = this.data;
   }
 
   formConfig: FormConfig = {
