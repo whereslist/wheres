@@ -1,65 +1,35 @@
-import {Component, OnInit, inject} from '@angular/core';
-import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import {MatButtonModule} from '@angular/material/button';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatIconModule} from '@angular/material/icon';
-import {MatInputModule} from '@angular/material/input';
-import {MatRadioModule} from '@angular/material/radio';
-import {Router} from '@angular/router';
-import {AccountService} from '../../data-access/account.service';
-import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
-import {NavigationService} from 'src/app/shared/data-access/navigation.service';
-import {MatSnackBar} from "@angular/material/snack-bar";
+import {Component, inject} from '@angular/core';
+import {FormConfig} from "../../../shared/data-access/model/form-config";
+import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
+import {AccountService} from "../../data-access/account.service";
+import {AccountSecurityDetailService} from "../../data-access/account-secury-detail.service";
 
 @Component({
   selector: 'app-update-country-id-number',
   standalone: true,
-  imports: [MatButtonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatIconModule],
+  imports: [
+    UpdateFormComponent
+  ],
   templateUrl: './update-country-id-number.component.html',
   styleUrls: ['../../ui/account-form.component.css']
 })
-export class UpdateCountryIdNumberComponent implements OnInit {
+export class UpdateCountryIdNumberComponent {
 
-  private _snackBar = inject(MatSnackBar);
-  private navigationService = inject(NavigationService);
+  private accountService = inject(AccountService);
+  private accountSecurityDetailService = inject(AccountSecurityDetailService);
 
-  countryIDNumber!: string;
-  form!: FormGroup;
-
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder, private accountService: AccountService, private accountSecurityDetailService: AccountSecurityDetailService) {
-    this.form = this.formBuilder.group({
-      countryIDNumber: ['', Validators.required]
-    });
-  }
-
-  ngOnInit(): void {
-    this.accountService.getAccountDetails().subscribe(data => {
-      this.countryIDNumber = data.countryIDNumber;
-      this.form.patchValue({
-        countryIDNumber: data.countryIDNumber
-      });
-    });
-  }
-
-  onSave(): void {
-
-    if (this.countryIDNumber == this.form.value.countryIDNumber) {
-      this._snackBar.open('Número de identificação igual.', 'Fechar');
-      return;
-    }
-
-    this.accountSecurityDetailService.patchCountryIDNumber(this.form.value).subscribe(
+  formConfig: FormConfig = {
+    page: {
+      title: 'Atualizar número de identificação',
+      description: 'Número de identificação do País é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
+      footer: 'Ao salvar, você usará o novo número para confirmar sua identidade ou recuperar sua conta.'
+    },
+    fields: [
       {
-        next: () => {
-          this._snackBar.open('Número de identificação atualizado com sucesso.', 'Ok');
-        },
-        error: () => {
-          this._snackBar.open('Erro ao atualizar número de identificação.', 'Fechar');
-        }
-      });
-  }
-
-  toGoBack(): void {
-    return this.navigationService.back();
-  }
+        name: 'countryIDNumber', type: 'text', label: 'Número de identificação', appearance: 'outline', icon: 'edit'
+      }
+    ]
+  };
+  fetchData = () => this.accountService.getAccountDetails();
+  saveData = (data: any) => this.accountSecurityDetailService.patchCountryIDNumber(data);
 }

@@ -1,33 +1,5 @@
-<div class="horizontal-container">
-
-  <h2>
-    <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    Atualizar número de identificação
-  </h2>
-
-  <p>Número de identificação do País é a informação secreta usada para recuperar sua conta e confirmar sua identidade
-    no Wheres.</p>
-
-  <div class="margin-container">
-    <form [formGroup]="form">
-      <!--password-->
-      <div class="input-group">
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Número de identificação</mat-label>
-          <input matInput [type]="'text'" formControlName="countryIDNumber">
-          <mat-icon matSuffix>edit</mat-icon>
-        </mat-form-field>
-      </div>
-
-    </form>
-
-    <h5>Ao salvar, você usará o novo número para confirmar sua identidade ou recuperar sua conta.</h5>
-
-    <div class="button">
-      <button type="submit" mat-raised-button color="warn" (click)="onSave()">Salvar</button>
-    </div>
-
-  </div>
-</div>
+<update-form
+  [formConfig]="formConfig"
+  [fetchData]="fetchData"
+  [saveData]="saveData">
+</update-form>
