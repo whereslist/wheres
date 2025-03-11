@@ -26,7 +26,8 @@ export class IsOpenComponent {
 
   openDialog() {
     this.dialog.open(OpeningHourDialogComponent, {
-      data: { openingHoursByDay: this.openingHoursByDay }
+      data: { openingHoursByDay: this.openingHoursByDay },
+      backdropClass: 'mat-dialog-container'
     });
   }
 }
