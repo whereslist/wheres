@@ -3,6 +3,7 @@ import {AccountSecurityDetailService} from '../../data-access/account-secury-det
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {Router} from "@angular/router";
+import {PageConfig} from "../../../shared/data-access/model/page-config";
 
 @Component({
   selector: 'app-update-date-of-birth',
@@ -27,12 +28,13 @@ export class UpdateDateOfBirthComponent implements OnInit {
     this.fetchData = this.data;
   }
 
+  pageConfig: PageConfig = {
+    title: 'Atualizar data de nascimento',
+    description: 'Data de nascimento é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
+    footer: 'Ao salvar, você usará a nova data de nascimento para confirmar sua identidade ou recuperar sua conta.'
+  };
+
   formConfig: FormConfig = {
-    page: {
-      title: 'Atualizar data de nascimento',
-      description: 'Data de nascimento é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
-      footer: 'Ao salvar, você usará a nova data de nascimento para confirmar sua identidade ou recuperar sua conta.'
-    },
     fields: [
       {
         name: 'dateOfBirth', type: 'date', label: 'Data de nascimento', appearance: 'outline',

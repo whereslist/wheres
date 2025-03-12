@@ -1,4 +1,4 @@
-<mat-form-field appearance="outline" class="full-width" [formGroup]="formGroup">
+<mat-form-field [appearance]="field.appearance!" class="full-width" [formGroup]="formGroup">
   <input
     matInput
     [type]="'text'"
@@ -8,8 +8,8 @@
   <mat-autocomplete
     autoActiveFirstOption
     #auto="matAutocomplete"
-    [displayWith]="displayItem"
-    (optionSelected)="onItemSubmit($event)">
+    [displayWith]="displayFn"
+    (optionSelected)="onOptionSelected($event)">
     @for (item of filteredItems | async; track item) {
       <mat-option [value]="item">{{ item.name }}</mat-option>
     }

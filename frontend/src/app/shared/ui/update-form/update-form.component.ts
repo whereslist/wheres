@@ -1,34 +1,26 @@
-import {Component, inject, Input, OnInit, ViewChild} from '@angular/core';
-import {MatButtonModule} from "@angular/material/button";
-import {FormGroup} from "@angular/forms";
-import {MatIconModule} from "@angular/material/icon";
+import {Component, Input, OnInit} from '@angular/core';
 import {Observable} from "rxjs";
-import {MatSnackBar} from "@angular/material/snack-bar";
-import {NavigationService} from "../../data-access/navigation.service";
 import {DynamicFormComponent} from "../form/dynamic-form/dynamic-form.component";
 import {FormConfig} from "../../data-access/model/form-config";
+import {GoBackButtonComponent} from "../go-back-button/go-back-button.component";
+import {PageConfig} from "../../data-access/model/page-config";
 
 @Component({
   selector: 'update-form',
   standalone: true,
   imports: [
-    MatButtonModule,
-    MatIconModule,
     DynamicFormComponent,
+    GoBackButtonComponent,
   ],
   templateUrl: './update-form.component.html',
   styleUrl: './update-form.component.css'
 })
 export class UpdateFormComponent implements OnInit {
 
+  @Input() pageConfig!: PageConfig;
   @Input() formConfig!: FormConfig;
   @Input() fetchData!: (() => Observable<any>) | any;
   @Input() saveData!: (data: any) => Observable<any>;
-
-  @ViewChild(DynamicFormComponent) dynamicForm!: DynamicFormComponent;
-
-  private navigationService = inject(NavigationService);
-  private _snackBar = inject(MatSnackBar);
 
   public data: any;
 
@@ -38,35 +30,6 @@ export class UpdateFormComponent implements OnInit {
     } else {
       this.data = this.fetchData;
     }
-  }
-
-  submitForm(): void {
-    this.dynamicForm.onSubmit();
-  }
-
-  onFormSubmit(form: FormGroup): void {
-    const currentValue = form.getRawValue();
-    if (form.untouched || this.areValuesEqual(currentValue, this.data)) {
-      this._snackBar.open('Igual.', 'Fechar');
-      return;
-    }
-
-    this.saveData(form.getRawValue()).subscribe({
-      next: () => {
-        this._snackBar.open('Salvo com sucesso.', 'Ok');
-        form.markAsPristine();
-        this.data = currentValue;
-      },
-      error: () => this._snackBar.open('Erro ao salvar.', 'Fechar'),
-    });
-  }
-
-  toGoBack(): void {
-    this.navigationService.back();
-  }
-
-  private areValuesEqual(currentValue: any, initialData: any): boolean {
-    return JSON.stringify(currentValue) === JSON.stringify(initialData);
   }
 
 }

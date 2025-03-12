@@ -4,6 +4,7 @@ import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.co
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {NationalityService} from "../../../nationalities/data-access/nationality.service";
 import {Router} from "@angular/router";
+import {PageConfig} from "../../../shared/data-access/model/page-config";
 
 @Component({
   selector: 'update-nationality',
@@ -28,12 +29,13 @@ export class UpdateNationalityComponent implements OnInit {
     this.fetchData = this.data;
   }
 
+  pageConfig: PageConfig = {
+    title: 'Atualizar nacionalidade',
+    description: 'Nacionalidade é a informação pessoal usada para confirmar sua identidade no Wheres.',
+    footer: 'Ao salvar, você usará a nacionalidade atualizada para confirmar sua identidade.'
+  };
+
   formConfig: FormConfig = {
-    page: {
-      title: 'Atualizar nacionalidade',
-      description: 'Nacionalidade é a informação pessoal usada para confirmar sua identidade no Wheres.',
-      footer: 'Ao salvar, você usará a nacionalidade atualizada para confirmar sua identidade.'
-    },
     fields: [
       {
         name: 'nationalityId',

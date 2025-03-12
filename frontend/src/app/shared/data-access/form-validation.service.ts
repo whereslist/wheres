@@ -84,8 +84,6 @@ export class FormValidationService {
       return customMessages?.['passwordStrength'] || 'Weak password.';
     }
 
-    console.log(field['errors']);
-
     return field['errors'] ? 'Error' : '';
 
   }

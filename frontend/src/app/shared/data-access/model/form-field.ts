@@ -8,7 +8,7 @@ export interface FormField {
   label: string;
   appearance?: 'outline' | 'fill';
   validators?: ValidatorConfig[];
-  items?: () => Observable<any>;
+  items?: (() => Observable<any>) | any[];
   options?: FieldOption[];
   textPrefix?: string;
   hint?: string;

@@ -4,6 +4,7 @@ import {AccountService} from '../../data-access/account.service';
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {Router} from "@angular/router";
+import {PageConfig} from "../../../shared/data-access/model/page-config";
 
 @Component({
   selector: 'update-username',
@@ -28,12 +29,13 @@ export class UpdateUsernameComponent implements OnInit {
     this.fetchData = this.data;
   }
 
+  pageConfig: PageConfig = {
+    title: 'Atualizar nome de usuário',
+    description: 'Nome de usuário é a informação secreta usada para entrar no Wheres.',
+    footer: 'Ao salvar, você usará o seu novo nome de usuário para entrar no Wheres.'
+  };
+
   formConfig: FormConfig = {
-    page: {
-      title: 'Atualizar nome de usuário',
-      description: 'Nome de usuário é a informação secreta usada para entrar no Wheres.',
-      footer: 'Ao salvar, você usará o seu novo nome de usuário para entrar no Wheres.'
-    },
     fields: [
       {
         name: 'username', type: 'text', label: 'Nome de usuário', appearance: 'outline',

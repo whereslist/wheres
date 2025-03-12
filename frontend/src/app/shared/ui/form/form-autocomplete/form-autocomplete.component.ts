@@ -37,15 +37,18 @@ export class FormAutocompleteComponent implements OnInit {
 
   private _filter(value: string): any[] {
     const filterValue = value.toLowerCase();
+    if (this.field.items instanceof Array) {
+      this.items = this.field.items;
+    }
     return this.items.filter(item => item['name'].toLowerCase().includes(filterValue));
   }
 
-  displayItem(data: any): string {
+  displayFn(data: any): string {
     return data && data.name ? data.name : '';
   }
 
-  onItemSubmit(event: any): void {
+  onOptionSelected(event: any): void {
     const item = event.option.value;
-    //this.formGroup.get(this.field.selectedId)!.setValue(item.id);
+    this.formGroup.get(this.field.name)!.setValue(item.id);
   }
 }

@@ -3,6 +3,7 @@ import {PersonService} from "../../../persons/data-access/person.service";
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {Router} from "@angular/router";
+import {PageConfig} from "../../../shared/data-access/model/page-config";
 
 @Component({
   selector: 'update-public-name',
@@ -27,12 +28,13 @@ export class UpdatePublicNameComponent implements OnInit {
     this.fetchData = this.data;
   }
 
+  pageConfig: PageConfig = {
+    title: 'Atualizar nome',
+    description: 'Nome público é o nome no seu perfil pessoal público no Wheres.',
+    footer: 'Ao salvar, seu nome será atualizado para o novo nome.'
+  };
+
   formConfig: FormConfig = {
-    page: {
-      title: 'Atualizar nome',
-      description: 'Nome público é o nome no seu perfil pessoal público no Wheres.',
-      footer: 'Ao salvar, seu nome será atualizado para o novo nome.'
-    },
     fields: [
       {
         name: 'name', type: 'text', label: 'Nome público', appearance: 'outline',

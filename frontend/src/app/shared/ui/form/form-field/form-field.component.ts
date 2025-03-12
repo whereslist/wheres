@@ -24,5 +24,5 @@ import {FormPasswordComponent} from "../form-password/form-password.component";
 export class FormFieldComponent {
   @Input() field!: FormField;
   @Input() formGroup!: FormGroup;
-  @Input() control!: AbstractControl | null;
+  @Input() control?: AbstractControl | null;
 }

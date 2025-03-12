@@ -3,6 +3,7 @@ import {PersonService} from 'src/app/persons/data-access/person.service';
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {Router} from "@angular/router";
+import {PageConfig} from "../../../shared/data-access/model/page-config";
 
 @Component({
   selector: 'update-alias',
@@ -10,8 +11,7 @@ import {Router} from "@angular/router";
   imports: [
     UpdateFormComponent
   ],
-  templateUrl: './update-alias.component.html',
-  styleUrls: ['../../ui/account-form.component.css']
+  templateUrl: './update-alias.component.html'
 })
 export class UpdateAliasComponent implements OnInit {
 
@@ -27,12 +27,13 @@ export class UpdateAliasComponent implements OnInit {
     this.fetchData = this.data;
   }
 
+  pageConfig: PageConfig = {
+    title: 'Atualizar apelido',
+    description: 'Apelido é a informação pública usada para as pessoas te encontrarem no Wheres.',
+    footer: 'Ao salvar, você será encontrado pelo seu novo apelido.'
+  };
+
   formConfig: FormConfig = {
-    page: {
-      title: 'Atualizar apelido',
-      description: 'Apelido é a informação pública usada para as pessoas te encontrarem no Wheres.',
-      footer: 'Ao salvar, você será encontrado pelo seu novo apelido.'
-    },
     fields: [
       {
         name: 'aliasName', type: 'text', label: 'Apelido', appearance: 'outline',

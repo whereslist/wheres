@@ -3,6 +3,7 @@ import {AccountSecurityDetailService} from '../../data-access/account-secury-det
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {Router} from "@angular/router";
+import {PageConfig} from "../../../shared/data-access/model/page-config";
 
 @Component({
   selector: 'update-gender',
@@ -27,12 +28,13 @@ export class UpdateGenderComponent implements OnInit {
     this.fetchData = this.data;
   }
 
+  pageConfig: PageConfig = {
+    title: 'Atualizar gênero',
+    description: 'Gênero da sua conta no Wheres.',
+    footer: 'Ao salvar, você usará seu gênero para confirmar sua identidade.'
+  };
+
   formConfig: FormConfig = {
-    page: {
-      title: 'Atualizar gênero',
-      description: 'Gênero da sua conta no Wheres.',
-      footer: 'Ao salvar, você usará seu gênero para confirmar sua identidade.'
-    },
     fields: [
       {
         name: 'gender', type: 'radio', label: 'Selecione um gênero', options: [

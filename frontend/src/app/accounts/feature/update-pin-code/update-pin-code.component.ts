@@ -2,6 +2,7 @@ import {Component, inject} from '@angular/core';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
+import {PageConfig} from "../../../shared/data-access/model/page-config";
 
 @Component({
   selector: 'update-pin-code',
@@ -16,12 +17,13 @@ export class UpdatePinCodeComponent {
 
   private accountSecurityDetailService = inject(AccountSecurityDetailService);
 
+  pageConfig: PageConfig = {
+    title: 'Atualizar código de quatro dígitos',
+    description: 'Pin code é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
+    footer: 'Ao salvar, você usará o novo código para confirmar sua identidade ou recuperar sua conta.'
+  };
+
   formConfig: FormConfig = {
-    page: {
-      title: 'Atualizar código de quatro dígitos',
-      description: 'Pin code é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
-      footer: 'Ao salvar, você usará o novo código para confirmar sua identidade ou recuperar sua conta.'
-    },
     fields: [
       {
         name: 'pinCode', type: 'password', label: 'Novo código de quatro dígitos', appearance: 'outline',

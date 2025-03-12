@@ -3,6 +3,7 @@ import {AccountService} from "../../data-access/account.service";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {Router} from "@angular/router";
+import {PageConfig} from "../../../shared/data-access/model/page-config";
 
 @Component({
   selector: 'update-name-surname',
@@ -27,12 +28,13 @@ export class UpdateNameSurnameComponent implements OnInit {
     this.fetchData = this.data;
   }
 
+  pageConfig: PageConfig = {
+    title: 'Atualizar nome e sobrenome',
+    description: 'Nome e sobrenome da sua conta do Wheres.',
+    footer: 'Ao salvar, seu nome e sobrenome da sua conta serão atualizados.'
+  };
+
   formConfig: FormConfig = {
-    page: {
-      title: 'Atualizar nome e sobrenome',
-      description: 'Nome e sobrenome da sua conta do Wheres.',
-      footer: 'Ao salvar, seu nome e sobrenome da sua conta serão atualizados.'
-    },
     fields: [
       {
         name: 'firstName', type: 'text', label: 'Nome', appearance: 'outline',

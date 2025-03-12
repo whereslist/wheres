@@ -34,7 +34,9 @@ export class FormSelectComponent implements OnInit {
   }
 
   private fetchItems(): void {
-    if (this.field.items) {
+    if (this.field.items instanceof Array) {
+      this.items = this.field.items;
+    } else if (typeof this.field.items === 'function') {
       this.field.items().subscribe(data => {
         this.items = data;
       });

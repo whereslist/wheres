@@ -3,6 +3,7 @@ import {PersonService} from "../../../persons/data-access/person.service";
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {Router} from "@angular/router";
+import {PageConfig} from "../../../shared/data-access/model/page-config";
 
 @Component({
   selector: 'update-description',
@@ -27,12 +28,13 @@ export class UpdateDescriptionComponent implements OnInit {
     this.fetchData = this.data;
   }
 
+  pageConfig: PageConfig = {
+    title: 'Atualizar descrição',
+    description: 'Descrição é a descrição no seu perfil pessoal público no Wheres.',
+    footer: 'Ao salvar, sua descrição será atualizada para a nova descrição.'
+  };
+
   formConfig: FormConfig = {
-    page: {
-      title: 'Atualizar descrição',
-      description: 'Descrição é a descrição no seu perfil pessoal público no Wheres.',
-      footer: 'Ao salvar, sua descrição será atualizada para a nova descrição.'
-    },
     fields: [
       {
         name: 'description', type: 'text', label: 'Descrição', appearance: 'outline', icon: 'edit'

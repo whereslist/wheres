@@ -1,20 +1,15 @@
 <div class="horizontal-container">
   <h2>
-    <button (click)="toGoBack()" mat-icon-button aria-label="Voltar">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    {{ formConfig.page.title }}
+    <go-back-button></go-back-button>
+    {{ pageConfig.title }}
   </h2>
-  <p>{{ formConfig.page.description }}</p>
+  <p>{{ pageConfig.description }}</p>
   <div class="margin-container">
     <dynamic-form
-      [fields]="formConfig.fields"
+      [formConfig]="formConfig"
       [initialData]="data"
-      (formSubmit)="onFormSubmit($event)">
+      [saveData]="saveData">
     </dynamic-form>
-    <h5>{{ formConfig.page.footer }}</h5>
-    <div class="button">
-      <button type="submit" mat-raised-button color="warn" (click)="submitForm()">Salvar</button>
-    </div>
+    <h4>{{ pageConfig.footer }}</h4>
   </div>
 </div>

@@ -2,6 +2,7 @@ import {Component, inject} from '@angular/core';
 import {AccountService} from '../../data-access/account.service';
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
+import {PageConfig} from "../../../shared/data-access/model/page-config";
 
 @Component({
   selector: 'app-update-password',
@@ -14,12 +15,13 @@ export class UpdatePasswordComponent {
 
   private accountService = inject(AccountService);
 
+  pageConfig: PageConfig = {
+    title: 'Atualizar senha',
+    description: 'Senha é a informação secreta usada para entrar no Wheres.',
+    footer: 'Ao salvar, você usará a sua nova senha para entrar no Wheres.'
+  };
+
   formConfig: FormConfig = {
-    page: {
-      title: 'Atualizar senha',
-      description: 'Senha é a informação secreta usada para entrar no Wheres.',
-      footer: 'Ao salvar, você usará a sua nova senha para entrar no Wheres.'
-    },
     fields: [
       {
         name: 'password', type: 'password', label: 'Nova senha', appearance: 'outline',
