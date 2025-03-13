@@ -16,39 +16,35 @@ import {PageConfig} from "../../../shared/data-access/model/page-config";
 })
 export class UpdateGenderComponent implements OnInit {
 
-  private accountSecurityDetailService: AccountSecurityDetailService = inject(AccountSecurityDetailService);
-  private router = inject(Router);
-
-  public data: any;
-  public fetchData: any;
-
-  ngOnInit() {
-    const nav = this.router.getCurrentNavigation();
-    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
-    this.fetchData = this.data;
-  }
-
-  pageConfig: PageConfig = {
+  public formConfig!: FormConfig;
+  public pageConfig: PageConfig = {
     title: 'Atualizar gênero',
     description: 'Gênero da sua conta no Wheres.',
     footer: 'Ao salvar, você usará seu gênero para confirmar sua identidade.'
   };
 
-  formConfig: FormConfig = {
-    fields: [
-      {
-        name: 'gender', type: 'radio', label: 'Selecione um gênero', options: [
-          {value: 'N', label: 'Não informado'},
-          {value: 'M', label: 'Masculino'},
-          {value: 'F', label: 'Feminino'}
-        ],
-        validators: [
-          {type: 'required'}
-        ],
-      }
-    ]
-  };
-  saveData = (data: any) => this.accountSecurityDetailService.patchGender(data);
+  private accountSecurityDetailService: AccountSecurityDetailService = inject(AccountSecurityDetailService);
+  private router = inject(Router);
+
+  ngOnInit() {
+    const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
+    this.formConfig = {
+      fields: [
+        {
+          name: 'gender', type: 'radio', label: 'Selecione um gênero', options: [
+            {value: 'N', label: 'Não informado'},
+            {value: 'M', label: 'Masculino'},
+            {value: 'F', label: 'Feminino'}
+          ],
+          validators: [
+            {type: 'required'}
+          ],
+        }
+      ],
+      saveData: (data: any) => this.accountSecurityDetailService.patchGender(data),
+      fetchData: data
+    };
+  }
 
 }
 

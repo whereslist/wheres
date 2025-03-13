@@ -4,7 +4,6 @@ import {FormFieldComponent} from "../form-field/form-field.component";
 import {MatButton} from "@angular/material/button";
 import {FormValidationService} from "../../../data-access/form-validation.service";
 import {FormFactoryService} from "../../../data-access/form-factory.service";
-import {Observable} from "rxjs";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {FormConfig} from "../../../data-access/model/form-config";
 
@@ -23,8 +22,6 @@ export class DynamicFormComponent implements OnInit, OnChanges {
 
   @Input() formConfig!: FormConfig;
   @Input() initialData!: any;
-  @Input() saveData!: (data: any) => Observable<any>;
-
   private formValidationService: FormValidationService = inject(FormValidationService);
   private formFactoryService: FormFactoryService = inject(FormFactoryService);
   private _snackBar = inject(MatSnackBar);
@@ -58,11 +55,10 @@ export class DynamicFormComponent implements OnInit, OnChanges {
         this._snackBar.open('Igual.', 'Fechar');
         return;
       }
-      this.saveData(this.form.getRawValue()).subscribe({
+      this.formConfig.saveData(this.form.getRawValue()).subscribe({
         next: () => {
           this._snackBar.open('Salvo com sucesso.', 'Ok');
           this.form.markAsPristine();
-          this.initialData = currentValue;
         },
         error: () => this._snackBar.open('Erro ao salvar.', 'Fechar'),
       });

@@ -16,34 +16,31 @@ import {PageConfig} from "../../../shared/data-access/model/page-config";
 })
 export class UpdateDateOfBirthComponent implements OnInit {
 
-  private accountSecurityDetailService = inject(AccountSecurityDetailService);
-  private router = inject(Router);
-
-  public data: any;
-  public fetchData: any;
-
-  ngOnInit() {
-    const nav = this.router.getCurrentNavigation();
-    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
-    this.fetchData = this.data;
-  }
-
-  pageConfig: PageConfig = {
+  public formConfig!: FormConfig;
+  public pageConfig: PageConfig = {
     title: 'Atualizar data de nascimento',
     description: 'Data de nascimento é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
     footer: 'Ao salvar, você usará a nova data de nascimento para confirmar sua identidade ou recuperar sua conta.'
   };
 
-  formConfig: FormConfig = {
-    fields: [
-      {
-        name: 'dateOfBirth', type: 'date', label: 'Data de nascimento', appearance: 'outline',
-        validators: [
-          {type: 'required'}
-        ],
-        icon: 'edit'
-      }
-    ]
-  };
-  saveData = (data: any) => this.accountSecurityDetailService.patchDateOfBirth(data);
+  private accountSecurityDetailService = inject(AccountSecurityDetailService);
+  private router = inject(Router);
+
+  ngOnInit() {
+    const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
+    this.formConfig = {
+      fields: [
+        {
+          name: 'dateOfBirth', type: 'date', label: 'Data de nascimento', appearance: 'outline',
+          validators: [
+            {type: 'required'}
+          ],
+          icon: 'edit'
+        }
+      ],
+      saveData: (data: any) => this.accountSecurityDetailService.patchDateOfBirth(data),
+      fetchData: data
+    };
+  }
+
 }

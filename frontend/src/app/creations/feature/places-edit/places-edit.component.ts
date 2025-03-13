@@ -1,24 +1,26 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { MatExpansionModule } from '@angular/material/expansion';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatTableModule } from '@angular/material/table';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { PlaceResponse } from 'src/app/places/data-access/place-response';
-import { PlaceService } from 'src/app/places/data-access/place.service';
-import { NavigationService } from 'src/app/shared/data-access/navigation.service';
-import { SharedPlaceService } from 'src/app/shared/data-access/shared-place.service';
-import { CategoryFormComponent } from 'src/app/categories/feature/category-form/category-form.component';
+import {Component, inject, OnInit} from '@angular/core';
+import {FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatSlideToggleModule} from '@angular/material/slide-toggle';
+import {MatExpansionModule} from '@angular/material/expansion';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatIconModule} from '@angular/material/icon';
+import {MatInputModule} from '@angular/material/input';
+import {MatTableModule} from '@angular/material/table';
+import {ActivatedRoute, RouterLink} from '@angular/router';
+import {PlaceResponse} from 'src/app/places/data-access/place-response';
+import {PlaceService} from 'src/app/places/data-access/place.service';
+import {NavigationService} from 'src/app/shared/data-access/navigation.service';
+import {SharedPlaceService} from 'src/app/shared/data-access/shared-place.service';
+import {CategoryFormComponent} from 'src/app/categories/feature/category-form/category-form.component';
+import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 
 @Component({
   selector: 'places-edit',
   standalone: true,
   imports: [
+    UpdateFormComponent,
     MatTableModule,
     MatExpansionModule,
     MatIconModule,

@@ -16,35 +16,31 @@ import {PageConfig} from "../../../shared/data-access/model/page-config";
 })
 export class UpdatePublicNameComponent implements OnInit {
 
-  private personService = inject(PersonService);
-  private router = inject(Router);
-
-  public data: any;
-  public fetchData: any;
-
-  ngOnInit() {
-    const nav = this.router.getCurrentNavigation();
-    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
-    this.fetchData = this.data;
-  }
-
-  pageConfig: PageConfig = {
+  public formConfig!: FormConfig;
+  public readonly pageConfig: PageConfig = {
     title: 'Atualizar nome',
     description: 'Nome público é o nome no seu perfil pessoal público no Wheres.',
     footer: 'Ao salvar, seu nome será atualizado para o novo nome.'
   };
 
-  formConfig: FormConfig = {
-    fields: [
-      {
-        name: 'name', type: 'text', label: 'Nome público', appearance: 'outline',
-        validators: [
-          {type: 'required'}
-        ],
-        icon: 'edit'
-      }
-    ]
-  };
-  saveData = (data: any) => this.personService.patchPublicName(data);
+  private personService = inject(PersonService);
+  private router = inject(Router);
+
+  ngOnInit() {
+    const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
+    this.formConfig = {
+      fields: [
+        {
+          name: 'name', type: 'text', label: 'Nome público', appearance: 'outline',
+          validators: [
+            {type: 'required'}
+          ],
+          icon: 'edit'
+        }
+      ],
+      saveData: (data: any) => this.personService.patchPublicName(data),
+      fetchData: data
+    };
+  }
 
 }

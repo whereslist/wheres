@@ -12,40 +12,35 @@ import {PageConfig} from "../../../shared/data-access/model/page-config";
   imports: [
     UpdateFormComponent
   ],
-  templateUrl: './update-username.component.html',
-  styleUrls: ['../../ui/account-form.component.css']
+  templateUrl: './update-username.component.html'
 })
 export class UpdateUsernameComponent implements OnInit {
 
-  private accountService = inject(AccountService);
-  private router = inject(Router);
-
-  public data: any;
-  public fetchData: any;
-
-  ngOnInit() {
-    const nav = this.router.getCurrentNavigation();
-    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
-    this.fetchData = this.data;
-  }
-
-  pageConfig: PageConfig = {
+  public formConfig!: FormConfig;
+  public readonly pageConfig: PageConfig = {
     title: 'Atualizar nome de usuário',
     description: 'Nome de usuário é a informação secreta usada para entrar no Wheres.',
     footer: 'Ao salvar, você usará o seu novo nome de usuário para entrar no Wheres.'
   };
 
-  formConfig: FormConfig = {
-    fields: [
-      {
-        name: 'username', type: 'text', label: 'Nome de usuário', appearance: 'outline',
-        validators: [
-          {type: 'required'}
-        ],
-        icon: 'edit'
-      }
-    ]
-  };
-  saveData = (data: any) => this.accountService.patchUsername(data);
+  private accountService = inject(AccountService);
+  private router = inject(Router);
+
+  ngOnInit() {
+    const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
+    this.formConfig = {
+      fields: [
+        {
+          name: 'username', type: 'text', label: 'Nome de usuário', appearance: 'outline',
+          validators: [
+            {type: 'required'}
+          ],
+          icon: 'edit'
+        }
+      ],
+      saveData: (data: any) => this.accountService.patchUsername(data),
+      fetchData: data
+    };
+  }
 
 }

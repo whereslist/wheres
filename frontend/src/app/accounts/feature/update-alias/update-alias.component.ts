@@ -15,34 +15,32 @@ import {PageConfig} from "../../../shared/data-access/model/page-config";
 })
 export class UpdateAliasComponent implements OnInit {
 
-  private personService = inject(PersonService);
-  private router = inject(Router);
-
-  public data: any;
-  public fetchData: any;
-
-  ngOnInit() {
-    const nav = this.router.getCurrentNavigation();
-    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
-    this.fetchData = this.data;
-  }
-
-  pageConfig: PageConfig = {
+  public formConfig!: FormConfig;
+  public pageConfig: PageConfig = {
     title: 'Atualizar apelido',
     description: 'Apelido é a informação pública usada para as pessoas te encontrarem no Wheres.',
     footer: 'Ao salvar, você será encontrado pelo seu novo apelido.'
   };
 
-  formConfig: FormConfig = {
-    fields: [
-      {
-        name: 'aliasName', type: 'text', label: 'Apelido', appearance: 'outline',
-        validators: [
-          {type: 'required'}
-        ],
-        textPrefix: '&', icon: 'edit'
-      }
-    ]
-  };
-  saveData = (data: any) => this.personService.patchAliasName(data);
+  private personService = inject(PersonService);
+  private router = inject(Router);
+
+  ngOnInit() {
+    const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
+    console.log('data', data);
+    this.formConfig = {
+      fields: [
+        {
+          name: 'aliasName', type: 'text', label: 'Apelido', appearance: 'outline',
+          validators: [
+            {type: 'required'}
+          ],
+          textPrefix: '&', icon: 'edit'
+        }
+      ],
+      saveData: (data: any) => this.personService.patchAliasName(data),
+      fetchData: data
+    };
+  }
+
 }

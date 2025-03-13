@@ -16,34 +16,31 @@ import {PageConfig} from "../../../shared/data-access/model/page-config";
 })
 export class UpdateCountryIdNumberComponent implements OnInit {
 
-  private accountSecurityDetailService = inject(AccountSecurityDetailService);
-  private router = inject(Router);
-
-  public data: any;
-  public fetchData: any;
-
-  ngOnInit() {
-    const nav = this.router.getCurrentNavigation();
-    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
-    this.fetchData = this.data;
-  }
-
-  pageConfig: PageConfig = {
+  public formConfig!: FormConfig;
+  public pageConfig: PageConfig = {
     title: 'Atualizar número de identificação',
     description: 'Número de identificação do País é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
     footer: 'Ao salvar, você usará o novo número para confirmar sua identidade ou recuperar sua conta.'
   };
 
-  formConfig: FormConfig = {
-    fields: [
-      {
-        name: 'countryIDNumber', type: 'text', label: 'Número de identificação', appearance: 'outline',
-        validators: [
-          {type: 'required'}
-        ],
-        icon: 'edit'
-      }
-    ]
-  };
-  saveData = (data: any) => this.accountSecurityDetailService.patchCountryIDNumber(data);
+  private accountSecurityDetailService = inject(AccountSecurityDetailService);
+  private router = inject(Router);
+
+  ngOnInit() {
+    const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
+    this.formConfig = {
+      fields: [
+        {
+          name: 'countryIDNumber', type: 'text', label: 'Número de identificação', appearance: 'outline',
+          validators: [
+            {type: 'required'}
+          ],
+          icon: 'edit'
+        }
+      ],
+      saveData: (data: any) => this.accountSecurityDetailService.patchCountryIDNumber(data),
+      fetchData: data
+    };
+  }
+
 }

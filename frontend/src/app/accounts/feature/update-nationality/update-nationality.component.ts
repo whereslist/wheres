@@ -16,38 +16,34 @@ import {PageConfig} from "../../../shared/data-access/model/page-config";
 })
 export class UpdateNationalityComponent implements OnInit {
 
-  private accountSecurityDetailService: AccountSecurityDetailService = inject(AccountSecurityDetailService);
-  private nationalityService = inject(NationalityService);
-  private router = inject(Router);
-
-  private data!: any;
-  public fetchData: any;
-
-  ngOnInit() {
-    const nav = this.router.getCurrentNavigation();
-    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
-    this.fetchData = this.data;
-  }
-
-  pageConfig: PageConfig = {
+  public formConfig!: FormConfig;
+  public pageConfig: PageConfig = {
     title: 'Atualizar nacionalidade',
     description: 'Nacionalidade é a informação pessoal usada para confirmar sua identidade no Wheres.',
     footer: 'Ao salvar, você usará a nacionalidade atualizada para confirmar sua identidade.'
   };
 
-  formConfig: FormConfig = {
-    fields: [
-      {
-        name: 'nationalityId',
-        validators: [
-          {type: 'required'}
-        ],
-        type: 'select',
-        label: 'Selecione sua nacionalidade',
-        items: () => this.nationalityService.list()
-      }
-    ]
-  };
-  saveData = (data: any) => this.accountSecurityDetailService.patchNationality(data);
+  private accountSecurityDetailService: AccountSecurityDetailService = inject(AccountSecurityDetailService);
+  private nationalityService = inject(NationalityService);
+  private router = inject(Router);
+
+  ngOnInit() {
+    const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
+    this.formConfig = {
+      fields: [
+        {
+          name: 'nationalityId',
+          validators: [
+            {type: 'required'}
+          ],
+          type: 'select',
+          label: 'Selecione sua nacionalidade',
+          items: () => this.nationalityService.list()
+        }
+      ],
+      saveData: (data: any) => this.accountSecurityDetailService.patchNationality(data),
+      fetchData: data
+    };
+  }
 
 }

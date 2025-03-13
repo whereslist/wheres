@@ -16,30 +16,26 @@ import {PageConfig} from "../../../shared/data-access/model/page-config";
 })
 export class UpdateDescriptionComponent implements OnInit {
 
-  private personService = inject(PersonService);
-  private router = inject(Router);
-
-  public data: any;
-  public fetchData: any;
-
-  ngOnInit() {
-    const nav = this.router.getCurrentNavigation();
-    this.data = nav?.extras.state?.['data'] || history.state?.['data'];
-    this.fetchData = this.data;
-  }
-
-  pageConfig: PageConfig = {
+  public formConfig!: FormConfig;
+  public pageConfig: PageConfig = {
     title: 'Atualizar descrição',
     description: 'Descrição é a descrição no seu perfil pessoal público no Wheres.',
     footer: 'Ao salvar, sua descrição será atualizada para a nova descrição.'
   };
 
-  formConfig: FormConfig = {
-    fields: [
-      {
-        name: 'description', type: 'text', label: 'Descrição', appearance: 'outline', icon: 'edit'
-      }
-    ]
-  };
-  saveData = (data: any) => this.personService.patchDescription(data);
+  private personService = inject(PersonService);
+  private router = inject(Router);
+
+  ngOnInit() {
+    const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
+    this.formConfig = {
+      fields: [
+        {
+          name: 'description', type: 'text', label: 'Descrição', appearance: 'outline', icon: 'edit'
+        }
+      ],
+      saveData: (data: any) => this.personService.patchDescription(data),
+      fetchData: data
+    };
+  }
 }

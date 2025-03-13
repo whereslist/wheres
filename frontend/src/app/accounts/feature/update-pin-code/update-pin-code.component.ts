@@ -15,15 +15,13 @@ import {PageConfig} from "../../../shared/data-access/model/page-config";
 })
 export class UpdatePinCodeComponent {
 
-  private accountSecurityDetailService = inject(AccountSecurityDetailService);
-
-  pageConfig: PageConfig = {
+  public readonly pageConfig: PageConfig = {
     title: 'Atualizar código de quatro dígitos',
     description: 'Pin code é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
     footer: 'Ao salvar, você usará o novo código para confirmar sua identidade ou recuperar sua conta.'
   };
 
-  formConfig: FormConfig = {
+  public readonly formConfig: FormConfig = {
     fields: [
       {
         name: 'pinCode', type: 'password', label: 'Novo código de quatro dígitos', appearance: 'outline',
@@ -35,8 +33,10 @@ export class UpdatePinCodeComponent {
         ],
         icon: 'edit',
       }
-    ]
+    ],
+    saveData: (data: any) => this.accountSecurityDetailService.patchPinCode(data)
   };
 
-  saveData = (data: any) => this.accountSecurityDetailService.patchPinCode(data);
+  private accountSecurityDetailService = inject(AccountSecurityDetailService);
+
 }

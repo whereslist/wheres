@@ -1,5 +1,4 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {Observable} from "rxjs";
 import {DynamicFormComponent} from "../form/dynamic-form/dynamic-form.component";
 import {FormConfig} from "../../data-access/model/form-config";
 import {GoBackButtonComponent} from "../go-back-button/go-back-button.component";
@@ -19,16 +18,14 @@ export class UpdateFormComponent implements OnInit {
 
   @Input() pageConfig!: PageConfig;
   @Input() formConfig!: FormConfig;
-  @Input() fetchData!: (() => Observable<any>) | any;
-  @Input() saveData!: (data: any) => Observable<any>;
 
-  public data: any;
+  public initialData?: any;
 
   ngOnInit(): void {
-    if (typeof this.fetchData === 'function') {
-      this.fetchData().subscribe((data: any) => this.data = data);
+    if (typeof this.formConfig?.fetchData === 'function') {
+      this.formConfig?.fetchData().subscribe((data: any) => this.initialData = data);
     } else {
-      this.data = this.fetchData;
+      this.initialData = this.formConfig?.fetchData;
     }
   }
 
