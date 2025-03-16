@@ -26,6 +26,7 @@ import com.whereslist.api.place.entity.Place;
 import com.whereslist.api.placeOwner.boundary.PlaceOwnerService;
 import com.whereslist.api.placeOwner.entity.PlaceOwner;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
+import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import com.whereslist.api.shared.util.LocaleUtil;
 import com.whereslist.api.upload.boundary.StorageService;
@@ -110,6 +111,11 @@ public class PlaceServiceImpl implements PlaceService {
     }
 
     @Override
+    public boolean isAliasNameExists(String aliasName) {
+        return placeRepository.findByAliasName(aliasName).isPresent();
+    }
+
+    @Override
     public Optional<Place> findById(Long placeId) {
         return placeRepository.findById(placeId);
     }
@@ -145,7 +151,7 @@ public class PlaceServiceImpl implements PlaceService {
     }
 
     @Override
-    public List<Place> getPlacesOfPlaceOwner() {
+    public List<Place> getPlacesByPlaceOwner() {
         Account account = getCurrentAccount();
         return placeRepository.findAllByPlaceOwner_Account_Id(account.getId());
     }
@@ -219,6 +225,21 @@ public class PlaceServiceImpl implements PlaceService {
 
         Place newPlace = placeRepository.save(place);
         placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(newPlace));
+    }
+
+    @Override
+    @Transactional
+    public void updateAlias(Long placeId, String aliasName) {
+
+        if (isAliasNameExists(aliasName)) {
+            throw new ElementAlreadyPresentException(aliasName);
+        }
+
+        Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
+
+        place.getAlias().setAliasName(aliasName);
+        Place placeUpdated = placeRepository.save(place);
+        placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(placeUpdated));
     }
 
     @Override

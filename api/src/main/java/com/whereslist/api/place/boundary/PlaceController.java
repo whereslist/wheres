@@ -1,6 +1,7 @@
 package com.whereslist.api.place.boundary;
 
 import com.whereslist.api.address.entity.Address;
+import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
 import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.openingHour.entity.OpeningHour;
@@ -45,8 +46,8 @@ public class PlaceController {
     }
 
     @GetMapping("/private/places")
-    public List<Place> getPlacesOfPlaceOwner() {
-        return placeService.getPlacesOfPlaceOwner();
+    public List<Place> getPlacesByPlaceOwner() {
+        return placeService.getPlacesByPlaceOwner();
     }
 
     @GetMapping("/auth/places/{placeId}/opening-hours")
@@ -92,6 +93,12 @@ public class PlaceController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(photoUrl);
+    }
+
+    @PatchMapping("/auth/places/{placeId}/patch-alias")
+    public ResponseEntity<Void> patchAliasName(@PathVariable @NotNull @Positive @NonNull Long placeId, @RequestBody(required = false) @Valid AliasNameRequestDTO aliasNameRequestDTO) {
+        placeService.updateAlias(placeId, aliasNameRequestDTO.aliasName());
+        return ResponseEntity.ok().build();
     }
 
     @PatchMapping("/protected/places/{placeId}/upload-photo")

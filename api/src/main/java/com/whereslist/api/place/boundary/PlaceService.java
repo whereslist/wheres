@@ -15,11 +15,13 @@ public interface PlaceService {
 
     PlaceResponseDTO findByAliasName(String aliasName);
 
+    boolean isAliasNameExists(String aliasName);
+
     Optional<Place> findById(Long placeId);
 
     boolean isOpen(Long placeId);
 
-    List<Place> getPlacesOfPlaceOwner();
+    List<Place> getPlacesByPlaceOwner();
 
     List<OpeningHour> getOpeningHoursByPlaceId(Long placeId);
 
@@ -34,6 +36,8 @@ public interface PlaceService {
     String getPhotoUrlByPlaceId(Long placeId);
 
     void create(PlaceCreateRequestDTO placeCreateRequestDTO);
+
+    void updateAlias(Long placeId, String aliasName);
 
     String uploadPhoto(Long placeId, MultipartFile file);
 
