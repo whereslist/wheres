@@ -18,6 +18,7 @@ export class UpdateNationalityComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig: PageConfig = {
+    type: 'form',
     title: 'Atualizar nacionalidade',
     description: 'Nacionalidade é a informação pessoal usada para confirmar sua identidade no Wheres.',
     footer: 'Ao salvar, você usará a nacionalidade atualizada para confirmar sua identidade.'

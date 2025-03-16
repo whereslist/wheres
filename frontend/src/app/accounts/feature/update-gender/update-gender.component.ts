@@ -18,6 +18,7 @@ export class UpdateGenderComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig: PageConfig = {
+    type: 'form',
     title: 'Atualizar gênero',
     description: 'Gênero da sua conta no Wheres.',
     footer: 'Ao salvar, você usará seu gênero para confirmar sua identidade.'

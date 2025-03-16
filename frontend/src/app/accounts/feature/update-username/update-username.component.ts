@@ -18,6 +18,7 @@ export class UpdateUsernameComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public readonly pageConfig: PageConfig = {
+    type: 'form',
     title: 'Atualizar nome de usuário',
     description: 'Nome de usuário é a informação secreta usada para entrar no Wheres.',
     footer: 'Ao salvar, você usará o seu novo nome de usuário para entrar no Wheres.'

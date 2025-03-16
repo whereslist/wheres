@@ -3,6 +3,7 @@ import {DynamicFormComponent} from "../form/dynamic-form/dynamic-form.component"
 import {FormConfig} from "../../data-access/model/form-config";
 import {GoBackButtonComponent} from "../go-back-button/go-back-button.component";
 import {PageConfig} from "../../data-access/model/page-config";
+import {AccordionFormComponent} from "../accordion-form/accordion-form.component";
 
 @Component({
   selector: 'update-form',
@@ -10,6 +11,7 @@ import {PageConfig} from "../../data-access/model/page-config";
   imports: [
     DynamicFormComponent,
     GoBackButtonComponent,
+    AccordionFormComponent,
   ],
   templateUrl: './update-form.component.html',
   styleUrl: './update-form.component.css'

@@ -18,6 +18,7 @@ export class UpdateDateOfBirthComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig: PageConfig = {
+    type: 'form',
     title: 'Atualizar data de nascimento',
     description: 'Data de nascimento é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
     footer: 'Ao salvar, você usará a nova data de nascimento para confirmar sua identidade ou recuperar sua conta.'

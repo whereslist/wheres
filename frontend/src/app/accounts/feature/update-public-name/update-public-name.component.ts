@@ -18,6 +18,7 @@ export class UpdatePublicNameComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public readonly pageConfig: PageConfig = {
+    type: 'form',
     title: 'Atualizar nome',
     description: 'Nome público é o nome no seu perfil pessoal público no Wheres.',
     footer: 'Ao salvar, seu nome será atualizado para o novo nome.'

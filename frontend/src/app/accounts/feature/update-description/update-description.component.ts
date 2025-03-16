@@ -18,6 +18,7 @@ export class UpdateDescriptionComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig: PageConfig = {
+    type: 'form',
     title: 'Atualizar descrição',
     description: 'Descrição é a descrição no seu perfil pessoal público no Wheres.',
     footer: 'Ao salvar, sua descrição será atualizada para a nova descrição.'

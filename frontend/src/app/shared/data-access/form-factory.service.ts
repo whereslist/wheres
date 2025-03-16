@@ -11,7 +11,12 @@ export class FormFactoryService {
   constructor(private formBuilder: FormBuilder) {
   }
 
-  createForm(fields: FormField[]): FormGroup {
+  createForm(fields: FormField | FormField[]): FormGroup {
+
+    if (!Array.isArray(fields)) {
+      fields = [fields];
+    }
+
     const controls = fields.reduce((acc, field) => {
       acc[field.name] = [
         field.defaultValue || '',

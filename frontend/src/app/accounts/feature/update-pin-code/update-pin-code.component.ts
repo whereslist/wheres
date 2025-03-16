@@ -16,6 +16,7 @@ import {PageConfig} from "../../../shared/data-access/model/page-config";
 export class UpdatePinCodeComponent {
 
   public readonly pageConfig: PageConfig = {
+    type: 'form',
     title: 'Atualizar código de quatro dígitos',
     description: 'Pin code é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
     footer: 'Ao salvar, você usará o novo código para confirmar sua identidade ou recuperar sua conta.'

@@ -5,7 +5,8 @@ import {MatButton} from "@angular/material/button";
 import {FormValidationService} from "../../../data-access/form-validation.service";
 import {FormFactoryService} from "../../../data-access/form-factory.service";
 import {MatSnackBar} from "@angular/material/snack-bar";
-import {FormConfig} from "../../../data-access/model/form-config";
+import {FormField} from "../../../data-access/model/form-field";
+import {Observable} from "rxjs";
 
 @Component({
   selector: 'dynamic-form',
@@ -20,8 +21,12 @@ import {FormConfig} from "../../../data-access/model/form-config";
 })
 export class DynamicFormComponent implements OnInit, OnChanges {
 
-  @Input() formConfig!: FormConfig;
-  @Input() initialData!: any;
+  @Input() fields!: FormField | FormField[];
+  @Input() saveData!: (data: any) => Observable<any>;
+  @Input() initialData?: any;
+
+  protected readonly Array = Array;
+
   private formValidationService: FormValidationService = inject(FormValidationService);
   private formFactoryService: FormFactoryService = inject(FormFactoryService);
   private _snackBar = inject(MatSnackBar);
@@ -37,25 +42,27 @@ export class DynamicFormComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['initialData'] && changes['initialData'].currentValue) {
-      setTimeout(() => {
-        this.form.patchValue(this.initialData, {emitEvent: false});
-        this.cdr.detectChanges();
-      });
+      if (this.initialData) {
+        setTimeout(() => {
+          this.form.patchValue(this.initialData, {emitEvent: false});
+          this.cdr.detectChanges();
+        });
+      }
     }
   }
 
   private initForm(): void {
-    this.form = this.formFactoryService.createForm(this.formConfig.fields);
+    this.form = this.formFactoryService.createForm(this.fields);
   }
 
   onSubmit(): void {
     if (this.form.valid) {
       const currentValue = this.form.getRawValue();
-      if (this.form.untouched || this.areValuesEqual(currentValue, this.initialData)) {
+      if (this.form.untouched || this.initialData && this.areValuesEqual(currentValue, this.initialData)) {
         this._snackBar.open('Igual.', 'Fechar');
         return;
       }
-      this.formConfig.saveData(this.form.getRawValue()).subscribe({
+      this.saveData(this.form.getRawValue()).subscribe({
         next: () => {
           this._snackBar.open('Salvo com sucesso.', 'Ok');
           this.form.markAsPristine();

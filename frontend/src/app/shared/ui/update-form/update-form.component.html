@@ -5,10 +5,18 @@
   </h2>
   <p>{{ pageConfig.description }}</p>
   <div class="margin-container">
-    <dynamic-form
-      [formConfig]="formConfig"
-      [initialData]="initialData">
-    </dynamic-form>
+    @if (pageConfig.type == 'form') {
+      <dynamic-form
+        [fields]="formConfig.fields"
+        [saveData]="formConfig.saveData"
+        [initialData]="initialData">
+      </dynamic-form>
+    } @else if (pageConfig.type == 'accordion') {
+      <accordion-form
+        [formConfig]="formConfig"
+        [initialData]="initialData">
+      </accordion-form>
+    }
     <h4>{{ pageConfig.footer }}</h4>
   </div>
 </div>

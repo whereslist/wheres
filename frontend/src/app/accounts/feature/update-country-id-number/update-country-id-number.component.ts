@@ -18,6 +18,7 @@ export class UpdateCountryIdNumberComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig: PageConfig = {
+    type: 'form',
     title: 'Atualizar número de identificação',
     description: 'Número de identificação do País é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
     footer: 'Ao salvar, você usará o novo número para confirmar sua identidade ou recuperar sua conta.'

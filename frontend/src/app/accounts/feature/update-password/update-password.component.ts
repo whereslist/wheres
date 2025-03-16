@@ -14,6 +14,7 @@ import {FormConfig} from "../../../shared/data-access/model/form-config";
 export class UpdatePasswordComponent {
 
   public readonly pageConfig: PageConfig = {
+    type: 'form',
     title: 'Atualizar senha',
     description: 'Senha é a informação secreta usada para entrar no Wheres.',
     footer: 'Ao salvar, você usará a sua nova senha para entrar no Wheres.'

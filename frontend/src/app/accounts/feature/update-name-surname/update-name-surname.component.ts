@@ -18,6 +18,7 @@ export class UpdateNameSurnameComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public readonly pageConfig: PageConfig = {
+    type: 'form',
     title: 'Atualizar nome e sobrenome',
     description: 'Nome e sobrenome da sua conta do Wheres.',
     footer: 'Ao salvar, seu nome e sobrenome da sua conta serão atualizados.'
