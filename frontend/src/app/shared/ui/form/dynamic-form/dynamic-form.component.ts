@@ -1,12 +1,12 @@
-import {ChangeDetectorRef, Component, inject, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core';
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {FormFieldComponent} from "../form-field/form-field.component";
 import {MatButton} from "@angular/material/button";
+import {ChangeDetectorRef, Component, inject, Input, OnChanges, OnInit, SimpleChanges} from "@angular/core";
+import {forkJoin, Observable} from "rxjs";
+import {FormField} from "../../../data-access/model/form-field";
 import {FormValidationService} from "../../../data-access/form-validation.service";
 import {FormFactoryService} from "../../../data-access/form-factory.service";
 import {MatSnackBar} from "@angular/material/snack-bar";
-import {FormField} from "../../../data-access/model/form-field";
-import {forkJoin, map, Observable, of} from "rxjs";
 
 @Component({
   selector: 'dynamic-form',
@@ -30,11 +30,9 @@ export class DynamicFormComponent implements OnInit, OnChanges {
   private formValidationService: FormValidationService = inject(FormValidationService);
   private formFactoryService: FormFactoryService = inject(FormFactoryService);
   private _snackBar = inject(MatSnackBar);
+  private cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
 
   public form!: FormGroup;
-
-  constructor(private cdr: ChangeDetectorRef) {
-  }
 
   ngOnInit(): void {
     this.initForm();
@@ -45,14 +43,7 @@ export class DynamicFormComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['initialData'] && changes['initialData'].currentValue) {
-      if (this.initialData) {
-        setTimeout(() => {
-          this.form.patchValue(this.initialData, {emitEvent: false});
-          this.cdr.detectChanges();
-        });
-      } else {
-        this.fetchInitialFieldData();
-      }
+      this.handleInitialDataChange();
     }
   }
 
@@ -61,64 +52,73 @@ export class DynamicFormComponent implements OnInit, OnChanges {
   }
 
   private fetchInitialFieldData(): void {
-
-    const fetchObservables = (Array.isArray(this.fields) ? this.fields : [this.fields]).map(field => {
-      if (field.fetchData) {
-        if (typeof field.fetchData === 'function') {
-          return field.fetchData().pipe(
-            map(data => ({[field.name]: data}))
-          );
-        } else {
-          return of({[field.name]: field.fetchData});
-        }
-      }
-      return of({});
-    });
-
+    const fetchObservables = this.formFactoryService.createFetchObservables(this.fields);
     forkJoin(fetchObservables).subscribe((results: Array<{ [key: string]: any }>) => {
-      const initialData = results.reduce((acc, result) => ({ ...acc, ...result }), {});
-      this.form.patchValue(initialData, { emitEvent: false });
-      this.cdr.detectChanges();
+      this.patchFormWithInitialData(results);
     });
+  }
 
+  private patchFormWithInitialData(results: Array<{ [key: string]: any }>): void {
+    const initialData = results.reduce((acc, result) => ({...acc, ...result}), {});
+    this.form.patchValue(initialData, {emitEvent: false});
+    this.cdr.detectChanges();
+  }
+
+  private handleInitialDataChange(): void {
+    if (this.initialData) {
+      setTimeout(() => {
+        this.form.patchValue(this.initialData, {emitEvent: false});
+        this.cdr.detectChanges();
+      });
+    } else {
+      this.fetchInitialFieldData();
+    }
   }
 
   onSubmit(): void {
     if (this.form.valid) {
-      const currentValue = this.form.getRawValue();
-
-      if (this.form.untouched || (this.initialData && this.areValuesEqual(currentValue, this.initialData))) {
-        this._snackBar.open('Igual.', 'Fechar');
-        return;
-      }
-
-      if (this.saveData) {
-        this.saveData(currentValue).subscribe({
-          next: () => {
-            this._snackBar.open('Salvo com sucesso.', 'Ok');
-            this.form.markAsPristine();
-          },
-          error: () => this._snackBar.open('Erro ao salvar.', 'Fechar'),
-        });
-      } else {
-        const saveObservables = (Array.isArray(this.fields) ? this.fields : [this.fields]).map(field => {
-          if (field.saveData) {
-            return field.saveData(currentValue[field.name]);
-          }
-          return of(null);
-        });
-
-        forkJoin(saveObservables).subscribe({
-          next: () => {
-            this._snackBar.open('Salvo com sucesso.', 'Ok');
-            this.form.markAsPristine();
-          },
-          error: () => this._snackBar.open('Erro ao salvar.', 'Fechar'),
-        });
-      }
+      this.handleFormSubmission();
     } else {
       this.formValidationService.validateAllFormFields(this.form);
     }
+  }
+
+  private handleFormSubmission(): void {
+    const currentValue = this.form.getRawValue();
+    if (this.isFormUnchanged(currentValue)) {
+      this._snackBar.open('Igual.', 'Fechar');
+      return;
+    }
+
+    if (this.saveData) {
+      this.saveData(currentValue).subscribe({
+        next: () => this.onSaveSuccess(),
+        error: () => this.onSaveError(),
+      });
+    } else {
+      this.saveFieldData(currentValue);
+    }
+  }
+
+  private isFormUnchanged(currentValue: any): boolean {
+    return this.form.untouched || (this.initialData && this.areValuesEqual(currentValue, this.initialData));
+  }
+
+  private saveFieldData(currentValue: any): void {
+    const saveObservables = this.formFactoryService.createSaveObservables(this.fields, currentValue);
+    forkJoin(saveObservables).subscribe({
+      next: () => this.onSaveSuccess(),
+      error: () => this.onSaveError(),
+    });
+  }
+
+  private onSaveSuccess(): void {
+    this._snackBar.open('Salvo com sucesso.', 'Ok');
+    this.form.markAsPristine();
+  }
+
+  private onSaveError(): void {
+    this._snackBar.open('Erro ao salvar.', 'Fechar');
   }
 
   private areValuesEqual(currentValue: any, initialData: any): boolean {

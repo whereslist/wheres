@@ -3,6 +3,7 @@ import {FormBuilder, FormGroup, ValidatorFn, Validators} from "@angular/forms";
 import {FormField} from "./model/form-field";
 import {ValidatorConfig} from "./model/validator-config";
 import {CustomValidators} from "./custom-validators";
+import {map, Observable, of} from "rxjs";
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,7 @@ export class FormFactoryService {
   constructor(private formBuilder: FormBuilder) {
   }
 
-  createForm(fields: FormField | FormField[]): FormGroup {
+  public createForm(fields: FormField | FormField[]): FormGroup {
 
     if (!Array.isArray(fields)) {
       fields = [fields];
@@ -26,6 +27,28 @@ export class FormFactoryService {
     }, {} as { [key: string]: any });
 
     return this.formBuilder.group(controls);
+  }
+
+  public createFetchObservables(fields: FormField | FormField[]): Observable<{ [key: string]: any }>[] {
+    return (Array.isArray(fields) ? fields : [fields]).map(field => {
+      if (field.fetchData) {
+        if (typeof field.fetchData === 'function') {
+          return field.fetchData().pipe(map(data => ({[field.name]: data})));
+        } else {
+          return of({[field.name]: field.fetchData});
+        }
+      }
+      return of({});
+    });
+  }
+
+  public createSaveObservables(fields: FormField | FormField[], currentValue: any): Observable<any>[] {
+    return (Array.isArray(fields) ? fields : [fields]).map(field => {
+      if (field.saveData) {
+        return field.saveData(currentValue[field.name]);
+      }
+      return of(null);
+    });
   }
 
   private mapValidators(validatorConfigs: ValidatorConfig[]): ValidatorFn[] {
