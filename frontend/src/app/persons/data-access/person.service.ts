@@ -45,6 +45,7 @@ export class PersonService {
   }
 
   patchAliasName(record: string): Observable<void> {
+    console.log(record);
     return this.httpClient.patch<void>(`${this.url}/auth/persons/patch-alias`, record);
   }
 

@@ -5,22 +5,22 @@
   </h2>
   <p>Gerencie seus lugares.</p>
   <div class="margin-container">
-    @if(placeResponse.length > 0){
-    <mat-table [dataSource]="placeResponse">
-      <ng-container matColumnDef="name">
-        <mat-header-cell mat-header-cell *matHeaderCellDef>
-          <h4>Nome</h4>
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <a (click)="editPlace(element)">{{element.name}} (&{{element.alias.aliasName}})</a>
-        </mat-cell>
-      </ng-container>
+    @if (placeResponse.length > 0) {
+      <mat-table [dataSource]="placeResponse">
+        <ng-container matColumnDef="name">
+          <mat-header-cell mat-header-cell *matHeaderCellDef>
+            <h4>Nome</h4>
+          </mat-header-cell>
+          <mat-cell mat-cell *matCellDef="let element">
+            <a (click)="editPlace(element)">{{ element.name }} (&{{ element.alias.aliasName }})</a>
+          </mat-cell>
+        </ng-container>
 
-      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-      <mat-row matRipple *matRowDef="let row; columns: displayedColumns;"></mat-row>
-    </mat-table>
-    }@else if(!isLoading) {
-    Você não tem nenhum lugar cadastrado.
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row matRipple *matRowDef="let row; columns: displayedColumns;"></mat-row>
+      </mat-table>
+    } @else if (!isLoading) {
+      Você não tem nenhum lugar cadastrado.
     }
   </div>
 </div>

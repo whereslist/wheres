@@ -6,7 +6,7 @@ import {FormValidationService} from "../../../data-access/form-validation.servic
 import {FormFactoryService} from "../../../data-access/form-factory.service";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {FormField} from "../../../data-access/model/form-field";
-import {Observable} from "rxjs";
+import {forkJoin, map, Observable, of} from "rxjs";
 
 @Component({
   selector: 'dynamic-form',
@@ -17,7 +17,7 @@ import {Observable} from "rxjs";
     MatButton
   ],
   templateUrl: './dynamic-form.component.html',
-  styleUrl: './dynamic-form.component.css'
+  styleUrls: ['./dynamic-form.component.css']
 })
 export class DynamicFormComponent implements OnInit, OnChanges {
 
@@ -38,6 +38,9 @@ export class DynamicFormComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.initForm();
+    if (!this.initialData) {
+      this.fetchInitialFieldData();
+    }
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -47,6 +50,8 @@ export class DynamicFormComponent implements OnInit, OnChanges {
           this.form.patchValue(this.initialData, {emitEvent: false});
           this.cdr.detectChanges();
         });
+      } else {
+        this.fetchInitialFieldData();
       }
     }
   }
@@ -55,20 +60,62 @@ export class DynamicFormComponent implements OnInit, OnChanges {
     this.form = this.formFactoryService.createForm(this.fields);
   }
 
+  private fetchInitialFieldData(): void {
+
+    const fetchObservables = (Array.isArray(this.fields) ? this.fields : [this.fields]).map(field => {
+      if (field.fetchData) {
+        if (typeof field.fetchData === 'function') {
+          return field.fetchData().pipe(
+            map(data => ({[field.name]: data}))
+          );
+        } else {
+          return of({[field.name]: field.fetchData});
+        }
+      }
+      return of({});
+    });
+
+    forkJoin(fetchObservables).subscribe((results: Array<{ [key: string]: any }>) => {
+      const initialData = results.reduce((acc, result) => ({ ...acc, ...result }), {});
+      this.form.patchValue(initialData, { emitEvent: false });
+      this.cdr.detectChanges();
+    });
+
+  }
+
   onSubmit(): void {
     if (this.form.valid) {
       const currentValue = this.form.getRawValue();
-      if (this.form.untouched || this.initialData && this.areValuesEqual(currentValue, this.initialData)) {
+
+      if (this.form.untouched || (this.initialData && this.areValuesEqual(currentValue, this.initialData))) {
         this._snackBar.open('Igual.', 'Fechar');
         return;
       }
-      this.saveData(this.form.getRawValue()).subscribe({
-        next: () => {
-          this._snackBar.open('Salvo com sucesso.', 'Ok');
-          this.form.markAsPristine();
-        },
-        error: () => this._snackBar.open('Erro ao salvar.', 'Fechar'),
-      });
+
+      if (this.saveData) {
+        this.saveData(currentValue).subscribe({
+          next: () => {
+            this._snackBar.open('Salvo com sucesso.', 'Ok');
+            this.form.markAsPristine();
+          },
+          error: () => this._snackBar.open('Erro ao salvar.', 'Fechar'),
+        });
+      } else {
+        const saveObservables = (Array.isArray(this.fields) ? this.fields : [this.fields]).map(field => {
+          if (field.saveData) {
+            return field.saveData(currentValue[field.name]);
+          }
+          return of(null);
+        });
+
+        forkJoin(saveObservables).subscribe({
+          next: () => {
+            this._snackBar.open('Salvo com sucesso.', 'Ok');
+            this.form.markAsPristine();
+          },
+          error: () => this._snackBar.open('Erro ao salvar.', 'Fechar'),
+        });
+      }
     } else {
       this.formValidationService.validateAllFormFields(this.form);
     }

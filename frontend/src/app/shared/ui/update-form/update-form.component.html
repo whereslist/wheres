@@ -3,12 +3,14 @@
     <go-back-button></go-back-button>
     {{ pageConfig.title }}
   </h2>
-  <p>{{ pageConfig.description }}</p>
+  @if(pageConfig.description){
+    <p>{{ pageConfig.description }}</p>
+  }
   <div class="margin-container">
     @if (pageConfig.type == 'form') {
       <dynamic-form
         [fields]="formConfig.fields"
-        [saveData]="formConfig.saveData"
+        [saveData]="formConfig.saveData!"
         [initialData]="initialData">
       </dynamic-form>
     } @else if (pageConfig.type == 'accordion') {
@@ -17,6 +19,8 @@
         [initialData]="initialData">
       </accordion-form>
     }
-    <h4>{{ pageConfig.footer }}</h4>
+    @if(pageConfig.footer){
+      <h4>{{ pageConfig.footer }}</h4>
+    }
   </div>
 </div>

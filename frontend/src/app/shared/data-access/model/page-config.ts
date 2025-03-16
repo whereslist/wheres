@@ -5,4 +5,5 @@ export class PageConfig {
   description?: string;
   footer?: string;
   body?: string;
-};
+  emptyMessage?: string;
+}

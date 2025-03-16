@@ -6,8 +6,9 @@ import {RouterLink} from '@angular/router';
 import {PlaceResponse} from 'src/app/places/data-access/place-response';
 import {PlaceService} from 'src/app/places/data-access/place.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
-import {SharedPlaceService} from 'src/app/shared/data-access/shared-place.service';
 import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-button.component";
+import {MatRipple} from "@angular/material/core";
+import {SelectionPlaceService} from "../../../places/data-access/selection-place.service";
 
 @Component({
   selector: 'my-places',
@@ -17,7 +18,8 @@ import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-b
     MatButtonModule,
     MatIconModule,
     RouterLink,
-    GoBackButtonComponent
+    GoBackButtonComponent,
+    MatRipple
   ],
   templateUrl: './my-places.component.html',
   styleUrl: './my-places.component.css'
@@ -27,7 +29,7 @@ export class MyPlacesComponent implements OnInit {
   placeResponse: PlaceResponse[] = [];
   isLoading = true;
   private navigationService = inject(NavigationService);
-  private sharedPlaceService = inject(SharedPlaceService);
+  private selectionPlaceService = inject(SelectionPlaceService);
   private placeService = inject(PlaceService);
 
   constructor() {
@@ -47,7 +49,7 @@ export class MyPlacesComponent implements OnInit {
   }
 
   editPlace(placeResponse: PlaceResponse): void {
-    this.sharedPlaceService.setPlace(placeResponse);
+    this.selectionPlaceService.setItem(placeResponse);
     this.navigationService.navigate('/my-creations/places', placeResponse.id);
   }
 

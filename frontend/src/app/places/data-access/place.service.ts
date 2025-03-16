@@ -37,6 +37,16 @@ export class PlaceService {
     return this.httpClient.post<PlaceRequest>(`${this.url}/auth/places`, record);
   }
 
+  patchName(data: any): Observable<any> {
+    const placeId  = data.placeId;
+    return this.httpClient.patch<any>(`${this.url}/auth/places/${placeId}/patch-name`, data);
+  }
+
+  patchAliasName(data: any): Observable<any> {
+    const placeId  = data.placeId;
+    return this.httpClient.patch<any>(`${this.url}/auth/places/${placeId}/patch-alias`, data);
+  }
+
   uploadPhoto(placeId: number, file: File | null) {
     const formData = new FormData();
     if (file) {

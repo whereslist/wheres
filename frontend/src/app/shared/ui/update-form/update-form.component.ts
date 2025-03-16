@@ -24,10 +24,12 @@ export class UpdateFormComponent implements OnInit {
   public initialData?: any;
 
   ngOnInit(): void {
-    if (typeof this.formConfig?.fetchData === 'function') {
-      this.formConfig?.fetchData().subscribe((data: any) => this.initialData = data);
-    } else {
-      this.initialData = this.formConfig?.fetchData;
+    if(this.formConfig?.fetchData) {
+      if (typeof this.formConfig?.fetchData === 'function') {
+        this.formConfig?.fetchData().subscribe((data: any) => this.initialData = data);
+      } else {
+        this.initialData = this.formConfig?.fetchData;
+      }
     }
   }
 
