@@ -129,6 +129,10 @@ button[mat-icon-button] {
   }
 }
 
+mat-expansion-panel {
+  box-shadow: none !important;
+}
+
 .mat-mdc-dialog-surface {
   border-radius: 20px !important;
 }

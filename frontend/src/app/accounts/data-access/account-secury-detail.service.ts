@@ -27,7 +27,7 @@ export class AccountSecurityDetailService {
   }
 
   patchNationality(record: number): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/account-security-details/patch-nationality`, { nationalityId: record });
+    return this.httpClient.patch<void>(`${this.url}/auth/account-security-details/patch-nationality`, record);
   }
 
   patchPinCode(record: string): Observable<void> {

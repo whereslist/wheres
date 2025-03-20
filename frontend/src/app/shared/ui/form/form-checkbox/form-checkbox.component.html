@@ -1,1 +1,9 @@
-<p>form-checkbox works!</p>
+<div [formGroup]="formGroup">
+  @for (field of field.fields; track field.name) {
+    <p>
+      <mat-checkbox [formControlName]="field.name">
+        {{ field.label }}
+      </mat-checkbox>
+    </p>
+  }
+</div>

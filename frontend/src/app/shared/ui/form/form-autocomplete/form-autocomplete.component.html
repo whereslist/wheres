@@ -10,7 +10,7 @@
     #auto="matAutocomplete"
     [displayWith]="displayFn"
     (optionSelected)="onOptionSelected($event)">
-    @for (item of filteredItems | async; track item) {
+    @for (item of filteredItems | async; track item.id) {
       <mat-option [value]="item">{{ item.name }}</mat-option>
     }
   </mat-autocomplete>

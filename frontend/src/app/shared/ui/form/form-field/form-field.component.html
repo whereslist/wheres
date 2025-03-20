@@ -22,7 +22,7 @@
       @case ('radio') {
         <form-radio-group
           [formGroup]="formGroup"
-          [name]="field.name"
+          [field]="field"
           [options]="field.options || []">
         </form-radio-group>
       }
@@ -37,6 +37,12 @@
           [formGroup]="formGroup"
           [field]="field">
         </form-select>
+      }
+      @case ('checkbox') {
+        <form-checkbox
+          [formGroup]="formGroup"
+          [field]="field">
+        </form-checkbox>
       }
       @default {
       }

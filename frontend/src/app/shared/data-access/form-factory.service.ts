@@ -9,6 +9,7 @@ import {map, Observable, of} from "rxjs";
   providedIn: 'root'
 })
 export class FormFactoryService {
+
   constructor(private formBuilder: FormBuilder) {
   }
 
@@ -19,10 +20,19 @@ export class FormFactoryService {
     }
 
     const controls = fields.reduce((acc, field) => {
-      acc[field.name] = [
-        field.defaultValue || '',
-        this.mapValidators(field.validators || [])
-      ];
+      if (field.type === 'checkbox' && field.fields) {
+        field.fields.forEach(subField => {
+          acc[subField.name] = [
+            subField.defaultValue || '',
+            this.mapValidators(subField.validators || [])
+          ];
+        });
+      } else {
+        acc[field.name] = [
+          field.defaultValue || '',
+          this.mapValidators(field.validators || [])
+        ];
+      }
       return acc;
     }, {} as { [key: string]: any });
 
@@ -30,25 +40,46 @@ export class FormFactoryService {
   }
 
   public createFetchObservables(fields: FormField | FormField[]): Observable<{ [key: string]: any }>[] {
-    return (Array.isArray(fields) ? fields : [fields]).map(field => {
+    const observables: Observable<{ [key: string]: any }>[] = [];
+
+    (Array.isArray(fields) ? fields : [fields]).forEach(field => {
       if (field.fetchData) {
         if (typeof field.fetchData === 'function') {
-          return field.fetchData().pipe(map(data => ({[field.name]: data})));
+          observables.push(field.fetchData().pipe(map(data => ({[field.name]: data}))));
         } else {
-          return of({[field.name]: field.fetchData});
+          observables.push(of({[field.name]: field.fetchData}));
         }
       }
-      return of({});
+
+      if (field.fields) {
+        observables.push(...this.createFetchObservables(field.fields));
+      }
     });
+
+    return observables;
   }
 
   public createSaveObservables(fields: FormField | FormField[], currentValue: any): Observable<any>[] {
-    return (Array.isArray(fields) ? fields : [fields]).map(field => {
+    const observables: Observable<any>[] = [];
+
+    (Array.isArray(fields) ? fields : [fields]).forEach(field => {
       if (field.saveData) {
-        return field.saveData(currentValue[field.name]);
+        let value = currentValue[field.name];
+        if (field.fields) {
+          value = field.fields.reduce((acc: { [key: string]: any }, subField) => {
+            acc[subField.name] = currentValue[subField.name];
+            return acc;
+          }, {});
+        }
+        observables.push(field.saveData(value));
       }
-      return of(null);
+
+      if (field.fields) {
+        observables.push(...this.createSaveObservables(field.fields, currentValue));
+      }
     });
+
+    return observables;
   }
 
   private mapValidators(validatorConfigs: ValidatorConfig[]): ValidatorFn[] {

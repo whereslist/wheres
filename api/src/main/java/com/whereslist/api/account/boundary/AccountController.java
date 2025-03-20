@@ -46,7 +46,7 @@ public class AccountController {
     }
 
     @GetMapping("/public/accounts/{username}")
-    public boolean isUsernameExists(@PathVariable @NotBlank String username) {
+    public boolean isUsernameExists(@PathVariable(required = false) @NotBlank String username) {
         return accountService.findAccountByUsername(username).isPresent();
     }
 
@@ -61,7 +61,8 @@ public class AccountController {
     }
 
     @PostMapping("/public/accounts/find-security-detail")
-    public ResponseEntity<?> findSecurityDetailsByUsername(@RequestBody(required = false) @Valid UsernameRequestDTO username, HttpServletRequest request) {
+    public ResponseEntity<?> findSecurityDetailsByUsername(@RequestBody(required = false) @Valid UsernameRequestDTO username,
+                                                           HttpServletRequest request) {
         HttpSession session = request.getSession(false);
 
         if (session == null) {
@@ -84,7 +85,8 @@ public class AccountController {
     }
 
     @PostMapping("/public/accounts/change-password")
-    public ResponseEntity<Void> changePassword(HttpSession session, @RequestBody(required = false) @Valid PasswordRequestDTO password) {
+    public ResponseEntity<Void> changePassword(HttpSession session,
+                                               @RequestBody(required = false) @Valid PasswordRequestDTO password) {
 
         AccountSecurityDetailResponseDTO accountSecurityDetailResponseDTO = (AccountSecurityDetailResponseDTO) session
                 .getAttribute(SECURITY_DETAIL);

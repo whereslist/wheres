@@ -2,7 +2,6 @@
   @for (field of (Array.isArray(fields) ? fields : [fields]); track field.name) {
     <form-field
       [field]="field"
-      [control]="form.get(field.name)"
       [formGroup]="form">
     </form-field>
   }

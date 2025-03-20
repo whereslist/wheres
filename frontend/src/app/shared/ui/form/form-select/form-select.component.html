@@ -1,11 +1,11 @@
-<mat-form-field appearance="outline" class="full-width" [formGroup]="formGroup">
+<mat-form-field [appearance]="field.appearance!" class="full-width" [formGroup]="formGroup">
   <mat-label>{{ field.label }}</mat-label>
   <select
     matNativeControl
     required
     [formControlName]="field.name">
     <option value="" disabled selected>Selecione</option>
-    @for (item of items; track item) {
+    @for (item of items; track item.id) {
       <option [value]="item.id">{{ item.name }}</option>
     }
   </select>

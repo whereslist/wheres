@@ -37,7 +37,13 @@ public interface PlaceService {
 
     void create(PlaceCreateRequestDTO placeCreateRequestDTO);
 
+    void updateName(Long placeId, String name);
+
     void updateAlias(Long placeId, String aliasName);
+
+    void updateFilter(Long placeId, FilterRequestDTO filterRequestDTO);
+
+    void updateCategory(Long placeId, Long categoryId);
 
     String uploadPhoto(Long placeId, MultipartFile file);
 

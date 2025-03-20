@@ -6,6 +6,7 @@ export interface FormField {
   name: string;
   type: 'text' | 'date' | 'password' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio';
   label: string;
+  value?: string;
   appearance?: 'outline' | 'fill';
   validators?: ValidatorConfig[];
   items?: (() => Observable<any>) | any[];
@@ -17,4 +18,5 @@ export interface FormField {
   defaultValue?: any;
   fetchData?: (() => Observable<any>) | any;
   saveData?: (data: any) => Observable<any>
+  fields?: FormField[];
 }

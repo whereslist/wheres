@@ -1,11 +1,12 @@
 import {Component, Input} from '@angular/core';
 import {FormTextInputComponent} from "../form-text-input/form-text-input.component";
 import {FormRadioGroupComponent} from "../form-radio-group/form-radio-group.component";
-import {AbstractControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
+import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {FormField} from "../../../data-access/model/form-field";
 import {FormAutocompleteComponent} from "../form-autocomplete/form-autocomplete.component";
 import {FormSelectComponent} from "../form-select/form-select.component";
 import {FormPasswordComponent} from "../form-password/form-password.component";
+import {FormCheckboxComponent} from "../form-checkbox/form-checkbox.component";
 
 @Component({
   selector: 'form-field',
@@ -16,7 +17,8 @@ import {FormPasswordComponent} from "../form-password/form-password.component";
     FormRadioGroupComponent,
     FormSelectComponent,
     FormAutocompleteComponent,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    FormCheckboxComponent
   ],
   templateUrl: './form-field.component.html',
   styleUrl: './form-field.component.css'
@@ -24,5 +26,4 @@ import {FormPasswordComponent} from "../form-password/form-password.component";
 export class FormFieldComponent {
   @Input() field!: FormField;
   @Input() formGroup!: FormGroup;
-  @Input() control?: AbstractControl | null;
 }

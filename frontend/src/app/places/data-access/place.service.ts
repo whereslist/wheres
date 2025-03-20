@@ -8,6 +8,7 @@ import {CategoryResponse} from '../../categories/model/category-response';
 
 @Injectable({providedIn: 'root'})
 export class PlaceService {
+
   private url = environment.BASE_URL;
 
   constructor(private httpClient: HttpClient) {
@@ -38,13 +39,27 @@ export class PlaceService {
   }
 
   patchName(data: any): Observable<any> {
-    const placeId  = data.placeId;
+    const placeId = data.placeId;
     return this.httpClient.patch<any>(`${this.url}/auth/places/${placeId}/patch-name`, data);
   }
 
   patchAliasName(data: any): Observable<any> {
-    const placeId  = data.placeId;
+    const placeId = data.placeId;
     return this.httpClient.patch<any>(`${this.url}/auth/places/${placeId}/patch-alias`, data);
+  }
+
+  patchFilter(data: any): Observable<any> {
+    const placeId = data.placeId;
+    return this.httpClient.patch<any>(`${this.url}/auth/places/${placeId}/patch-filter`, data);
+  }
+
+  patchCategory(data: any): Observable<any> {
+    const placeId = data.placeId;
+    const categoryId = data.id;
+    return this.httpClient.patch<any>(`${this.url}/auth/places/${placeId}/patch-category`, {
+      placeId: placeId,
+      categoryId: categoryId
+    });
   }
 
   uploadPhoto(placeId: number, file: File | null) {

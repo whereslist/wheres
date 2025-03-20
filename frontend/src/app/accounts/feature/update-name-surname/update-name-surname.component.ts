@@ -11,8 +11,7 @@ import {PageConfig} from "../../../shared/data-access/model/page-config";
   imports: [
     UpdateFormComponent
   ],
-  templateUrl: './update-name-surname.component.html',
-  styleUrls: ['../../ui/account-form.component.css']
+  templateUrl: './update-name-surname.component.html'
 })
 export class UpdateNameSurnameComponent implements OnInit {
 

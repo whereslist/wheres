@@ -37,6 +37,7 @@ export class UpdateNationalityComponent implements OnInit {
           validators: [
             {type: 'required'}
           ],
+          appearance: 'outline',
           type: 'select',
           label: 'Selecione sua nacionalidade',
           items: () => this.nationalityService.list()

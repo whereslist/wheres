@@ -25,15 +25,15 @@ import {SelectionPlaceService} from "../../../places/data-access/selection-place
   styleUrl: './my-places.component.css'
 })
 export class MyPlacesComponent implements OnInit {
-  displayedColumns: string[] = ['name'];
-  placeResponse: PlaceResponse[] = [];
-  isLoading = true;
+
+  public displayedColumns: string[] = ['name'];
+  public placeResponse: PlaceResponse[] = [];
+  public isLoading = true;
+
   private navigationService = inject(NavigationService);
   private selectionPlaceService = inject(SelectionPlaceService);
   private placeService = inject(PlaceService);
 
-  constructor() {
-  }
 
   ngOnInit(): void {
     this.placeService.getPlacesByPlaceOwner().subscribe({
@@ -41,8 +41,7 @@ export class MyPlacesComponent implements OnInit {
         this.placeResponse = places;
         this.isLoading = false;
       },
-      error: (err) => {
-        console.error('Error fetching places:', err);
+      error: () => {
         this.isLoading = false;
       }
     });
@@ -50,7 +49,8 @@ export class MyPlacesComponent implements OnInit {
 
   editPlace(placeResponse: PlaceResponse): void {
     this.selectionPlaceService.setItem(placeResponse);
-    this.navigationService.navigate('/my-creations/places', placeResponse.id);
+    const aliasName = placeResponse.alias.aliasName;
+    this.navigationService.navigate('/my-creations/places', aliasName);
   }
 
 }

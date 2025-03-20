@@ -322,16 +322,23 @@ WHERE id = 1;
 
 -- Categoria: Category
 INSERT INTO categories (id, name, category_division_id)
-VALUES (1, 'Agriculture', 1);
+VALUES (1, 'Agriculture', 1),
+       (2, 'Water', 1);
 
 -- Texto relacionado à categoria (Category Text)
 INSERT INTO texts (id)
-VALUES (36);
+VALUES (36),
+       (37);
 
 -- Inserir traduções para o português a partir de text_id = 8
 INSERT INTO translations (id, text_id, name, language_id)
-VALUES (36, 36, 'Agricultura', 'pt-BR');
+VALUES (36, 36, 'Agricultura', 'pt-BR'),
+       (37, 37, 'Água', 'pt-BR');
 
 UPDATE categories
 SET text_id = 36
 WHERE id = 1;
+
+UPDATE categories
+SET text_id = 37
+WHERE id = 2;

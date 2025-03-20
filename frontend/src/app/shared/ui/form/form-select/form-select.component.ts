@@ -24,9 +24,9 @@ export class FormSelectComponent implements OnInit {
   @Input() formGroup!: FormGroup;
   @Input() field!: FormField;
 
-  private sharedLanguageService = inject(SharedLanguageService);
-
   public items: any[] = [];
+
+  private sharedLanguageService = inject(SharedLanguageService);
 
   ngOnInit(): void {
     this.fetchItems();

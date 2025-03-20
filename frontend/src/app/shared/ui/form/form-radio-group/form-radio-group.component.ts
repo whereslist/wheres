@@ -1,6 +1,7 @@
-import {Component, Input, OnInit, Optional} from '@angular/core';
+import {Component, Input} from '@angular/core';
 import {MatRadioModule} from "@angular/material/radio";
-import {AbstractControl, ControlContainer, FormGroup, ReactiveFormsModule} from "@angular/forms";
+import {FormGroup, ReactiveFormsModule} from "@angular/forms";
+import {FormField} from "../../../data-access/model/form-field";
 
 @Component({
   selector: 'form-radio-group',
@@ -12,19 +13,9 @@ import {AbstractControl, ControlContainer, FormGroup, ReactiveFormsModule} from 
   templateUrl: './form-radio-group.component.html',
   styleUrl: './form-radio-group.component.css'
 })
-export class FormRadioGroupComponent implements OnInit {
+export class FormRadioGroupComponent  {
   @Input() formGroup!: FormGroup;
-  @Input() name!: string;
+  @Input() field!: FormField;
   @Input() options: { value: any; label: string }[] = [];
 
-  control: AbstractControl | null = null;
-
-  constructor(@Optional() private controlContainer: ControlContainer) {
-  }
-
-  ngOnInit() {
-    if (this.controlContainer.control && this.name) {
-      this.control = this.controlContainer.control?.get(this.name) || null;
-    }
-  }
 }

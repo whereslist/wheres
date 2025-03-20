@@ -1,5 +1,5 @@
 <div [formGroup]="formGroup">
-  <mat-radio-group [formControlName]="name">
+  <mat-radio-group [formControlName]="field.name">
     @for (option of options; track option.value) {
       <mat-radio-button [value]="option.value">
         {{ option.label }}

@@ -6,6 +6,7 @@ import {SelectionPlaceService} from '../../../places/data-access/selection-place
 import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {PageConfig} from "../../../shared/data-access/model/page-config";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
+import {CategoryService} from "../../../categories/data-access/category.service";
 
 @Component({
   selector: 'places-edit',
@@ -20,10 +21,10 @@ export class PlacesEditComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig!: PageConfig;
-
-  placeResponse: PlaceResponse | null = null;
+  public placeResponse: PlaceResponse | null = null;
 
   private placeService = inject(PlaceService);
+  private categoryService = inject(CategoryService);
   private selectionPlaceService = inject(SelectionPlaceService);
 
   constructor(private route: ActivatedRoute) {
@@ -35,10 +36,9 @@ export class PlacesEditComponent implements OnInit {
 
     if (!this.placeResponse) {
       this.route.paramMap.subscribe(params => {
-        const placeId = params.get('id');
-        if (placeId) {
-          this.placeService.findById(placeId).subscribe(place => {
-            console.log('place', place);
+        const param = params.get('id');
+        if (param) {
+          this.placeService.findByAliasName(param).subscribe(place => {
             this.placeResponse = place;
           });
         }
@@ -83,10 +83,65 @@ export class PlacesEditComponent implements OnInit {
             aliasName: data
           }),
           fetchData: this.placeResponse?.alias.aliasName
-        }
+        },
+        {
+          name: 'characteristics',
+          type: 'checkbox',
+          label: 'Características',
+          fields: [
+            {
+              name: 'isCommercial',
+              type: 'checkbox',
+              label: 'É um lugar comercial',
+              fetchData: this.placeResponse?.commercial
+            },
+            {
+              name: 'isMobile',
+              type: 'checkbox',
+              label: 'É um lugar móvel',
+              fetchData: this.placeResponse?.mobile
+            },
+            {
+              name: 'isNature',
+              type: 'checkbox',
+              label: 'É um lugar natural',
+              fetchData: this.placeResponse?.nature
+            },
+            {
+              name: 'isResidence',
+              type: 'checkbox',
+              label: 'É uma residência',
+              fetchData: this.placeResponse?.residence
+            },
+            {
+              name: 'isPublicSpace',
+              type: 'checkbox',
+              label: 'É um lugar público',
+              fetchData: this.placeResponse?.publicSpace
+            }
+          ],
+          saveData: (data: any) => this.placeService.patchFilter({
+            placeId: this.placeResponse?.id!,
+            ...data
+          })
+        },
+        {
+          name: 'categoryId',
+          type: 'autocomplete',
+          label: 'Categoria',
+          placeholder: 'Selecione uma categoria*',
+          items: () => this.categoryService.list(),
+          appearance: 'outline',
+          validators: [
+            {type: 'required'}
+          ],
+          saveData: (data: any) => this.placeService.patchCategory({
+            placeId: this.placeResponse?.id!,
+            ...data
+          }),
+          fetchData: this.placeResponse?.category
+        },
       ]
     };
-
   }
-
 }

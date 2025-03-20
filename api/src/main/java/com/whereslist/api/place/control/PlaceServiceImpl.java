@@ -19,6 +19,7 @@ import com.whereslist.api.openingHour.boundary.OpeningHourService;
 import com.whereslist.api.openingHour.boundary.OpeningHoursByDayResponseDTO;
 import com.whereslist.api.openingHour.control.OpeningHourResponseMapper;
 import com.whereslist.api.openingHour.entity.OpeningHour;
+import com.whereslist.api.place.boundary.FilterRequestDTO;
 import com.whereslist.api.place.boundary.PlaceCreateRequestDTO;
 import com.whereslist.api.place.boundary.PlaceResponseDTO;
 import com.whereslist.api.place.boundary.PlaceService;
@@ -229,6 +230,15 @@ public class PlaceServiceImpl implements PlaceService {
 
     @Override
     @Transactional
+    public void updateName(Long placeId, String name) {
+        Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
+        place.setName(name);
+        Place placeUpdated = placeRepository.save(place);
+        placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(placeUpdated));
+    }
+
+    @Override
+    @Transactional
     public void updateAlias(Long placeId, String aliasName) {
 
         if (isAliasNameExists(aliasName)) {
@@ -238,6 +248,31 @@ public class PlaceServiceImpl implements PlaceService {
         Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
 
         place.getAlias().setAliasName(aliasName);
+        Place placeUpdated = placeRepository.save(place);
+        placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(placeUpdated));
+    }
+
+    @Override
+    @Transactional
+    public void updateFilter(Long placeId, FilterRequestDTO filterRequestDTO) {
+        Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
+
+        place.getFilter().setCommercial(filterRequestDTO.isCommercial());
+        place.getFilter().setMobile(filterRequestDTO.isMobile());
+        place.getFilter().setNature(filterRequestDTO.isNature());
+        place.getFilter().setResidence(filterRequestDTO.isResidence());
+        place.getFilter().setPublicSpace(filterRequestDTO.isPublicSpace());
+
+        Place placeUpdated = placeRepository.save(place);
+        placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(placeUpdated));
+    }
+
+    @Override
+    @Transactional
+    public void updateCategory(Long placeId, Long categoryId) {
+        Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
+        Category category = categoryService.findById(categoryId);
+        place.setCategory(category);
         Place placeUpdated = placeRepository.save(place);
         placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(placeUpdated));
     }
