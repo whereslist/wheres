@@ -2,7 +2,8 @@
   @for (field of (Array.isArray(fields) ? fields : [fields]); track field.name) {
     <form-field
       [field]="field"
-      [formGroup]="form">
+      [formGroup]="form"
+      (photoSelected)="onPhotoSelected($event)">
     </form-field>
   }
   <div class="button">

@@ -1,12 +1,12 @@
 import {Component, Inject} from '@angular/core';
 import {
   MAT_DIALOG_DATA,
-  MatDialogActions, MatDialogClose,
+  MatDialogActions,
+  MatDialogClose,
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle
 } from "@angular/material/dialog";
-import {NgOptimizedImage} from "@angular/common";
 import {MatButtonModule} from "@angular/material/button";
 
 @Component({
@@ -17,7 +17,6 @@ import {MatButtonModule} from "@angular/material/button";
     MatDialogTitle,
     MatDialogContent,
     MatDialogActions,
-    NgOptimizedImage,
     MatDialogClose
   ],
   templateUrl: './photo-preview-dialog.component.html',

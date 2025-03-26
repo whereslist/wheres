@@ -17,7 +17,11 @@ import java.io.Serializable;
  * @since 1.0
  */
 @Entity
-@Table(name = "aliases", uniqueConstraints = {@UniqueConstraint(columnNames = {"aliasName"})})
+@Table(
+        name = "aliases",
+        indexes = @Index(name = "idx_alias_name", columnList = "aliasName"),
+        uniqueConstraints = {@UniqueConstraint(columnNames = {"aliasName"})}
+)
 @Getter
 @Setter
 @AllArgsConstructor

@@ -1,0 +1,14 @@
+<div class="photo-container">
+  <avatar
+    [name]="'foto'"
+    [photoUrl]="photoUrl!"
+    [height]="'150px'"
+    [width]="'150px'"
+    borderRadius="49%"
+  ></avatar>
+  <input
+    type="file"
+    accept="image/*"
+    (change)="onFileSelected($event)"
+  >
+</div>

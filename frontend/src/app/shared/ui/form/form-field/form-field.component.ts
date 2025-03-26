@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {FormTextInputComponent} from "../form-text-input/form-text-input.component";
 import {FormRadioGroupComponent} from "../form-radio-group/form-radio-group.component";
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
@@ -7,6 +7,7 @@ import {FormAutocompleteComponent} from "../form-autocomplete/form-autocomplete.
 import {FormSelectComponent} from "../form-select/form-select.component";
 import {FormPasswordComponent} from "../form-password/form-password.component";
 import {FormCheckboxComponent} from "../form-checkbox/form-checkbox.component";
+import {FormPhotoComponent} from "../form-photo/form-photo.component";
 
 @Component({
   selector: 'form-field',
@@ -17,6 +18,7 @@ import {FormCheckboxComponent} from "../form-checkbox/form-checkbox.component";
     FormRadioGroupComponent,
     FormSelectComponent,
     FormAutocompleteComponent,
+    FormPhotoComponent,
     ReactiveFormsModule,
     FormCheckboxComponent
   ],
@@ -26,4 +28,9 @@ import {FormCheckboxComponent} from "../form-checkbox/form-checkbox.component";
 export class FormFieldComponent {
   @Input() field!: FormField;
   @Input() formGroup!: FormGroup;
+  @Output() photoSelected = new EventEmitter<File | null>();
+
+  public onPhotoSelected(file: File | null): void {
+    this.photoSelected.emit(file);
+  }
 }

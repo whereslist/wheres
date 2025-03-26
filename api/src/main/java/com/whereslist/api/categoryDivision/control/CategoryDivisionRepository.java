@@ -5,9 +5,11 @@ import com.whereslist.api.categorySection.entity.CategorySection;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+@Repository
 public interface CategoryDivisionRepository extends JpaRepository<CategoryDivision, Long> {
 
     @Query("SELECT cd FROM CategoryDivision cd " + "JOIN cd.text t " + "JOIN t.translations tr "

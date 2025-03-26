@@ -4,7 +4,7 @@ import {Observable} from "rxjs";
 
 export interface FormField {
   name: string;
-  type: 'text' | 'date' | 'password' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio';
+  type: 'text' | 'date' | 'password' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio' | 'photo';
   label: string;
   value?: string;
   appearance?: 'outline' | 'fill';

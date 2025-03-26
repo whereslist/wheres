@@ -71,6 +71,9 @@ export class FormFactoryService {
             return acc;
           }, {});
         }
+        if (currentValue instanceof FormData) {
+          value = currentValue;
+        }
         observables.push(field.saveData(value));
       }
 

@@ -3,13 +3,17 @@ package com.whereslist.api.place.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.whereslist.api.address.entity.Address;
+import com.whereslist.api.addressLine.entity.AddressLine;
 import com.whereslist.api.alias.entity.Alias;
 import com.whereslist.api.category.entity.Category;
+import com.whereslist.api.city.entity.City;
+import com.whereslist.api.district.entity.District;
 import com.whereslist.api.placeOwner.entity.PlaceOwner;
 import com.whereslist.api.service.entity.Service;
 import com.whereslist.api.shared.exception.*;
 import com.whereslist.api.shared.model.Information;
 import com.whereslist.api.shared.model.PhoneNumber;
+import com.whereslist.api.timezone.entity.TimeZone;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -18,6 +22,7 @@ import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -118,6 +123,17 @@ public final class Place {
      */
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     private Set<Service> services;
+
+    public boolean isOpen() {
+        return Optional.ofNullable(this.getAddress())
+                .map(Address::getAddressLine)
+                .map(AddressLine::getDistrict)
+                .map(District::getCity)
+                .map(City::getTimeZone)
+                .map(TimeZone::getName)
+                .map(timezoneName -> this.getInformation().isOpen(timezoneName))
+                .orElse(false);
+    }
 
     /**
      * Adds a new service to the place.

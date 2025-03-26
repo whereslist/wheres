@@ -44,6 +44,13 @@
           [field]="field">
         </form-checkbox>
       }
+      @case ('photo') {
+        <form-photo
+          [formGroup]="formGroup"
+          [field]="field"
+          (photoSelected)="onPhotoSelected($event)">
+        </form-photo>
+      }
       @default {
       }
     }

@@ -15,13 +15,13 @@ export class OpeningHourListComponent {
   @Input() openingHoursByDay: any;
 
   daysOfWeek = [
+    'domingo',
     'segunda-feira',
     'terça-feira',
     'quarta-feira',
     'quinta-feira',
     'sexta-feira',
-    'sábado',
-    'domingo'
+    'sábado'
   ];
 
   get formattedOpeningHours() {

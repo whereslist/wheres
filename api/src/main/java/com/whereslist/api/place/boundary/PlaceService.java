@@ -19,35 +19,35 @@ public interface PlaceService {
 
     Optional<Place> findById(Long placeId);
 
-    boolean isOpen(Long placeId);
+    boolean isOpen(String aliasName);
 
-    List<Place> getPlacesByPlaceOwner();
+    List<PlaceResponseDTO> getPlacesByPlaceOwner();
 
-    List<OpeningHour> getOpeningHoursByPlaceId(Long placeId);
+    List<OpeningHour> getOpeningHoursByPlace(String aliasName);
 
-    List<ClosedDay> getClosedDaysByPlaceId(Long placeId);
+    List<ClosedDay> getClosedDaysByPlace(String aliasName);
 
-    Optional<City> findCityByPlaceId(Long placeId);
+    City findCityByPlace(String aliasName);
 
-    Address getAddressByPlaceId(Long placeId);
+    Address getAddressByPlace(String aliasName);
 
-    Category getCategoryByPlaceId(Long placeId);
+    Category getCategoryByPlace(String aliasName);
 
-    String getPhotoUrlByPlaceId(Long placeId);
+    String getPhotoUrlByPlace(String aliasName);
 
     void create(PlaceCreateRequestDTO placeCreateRequestDTO);
 
-    void updateName(Long placeId, String name);
+    void updateName(String aliasName, String name);
 
-    void updateAlias(Long placeId, String aliasName);
+    void updateAlias(String aliasName, String aliasNameUpdated);
 
-    void updateFilter(Long placeId, FilterRequestDTO filterRequestDTO);
+    void updateFilter(String aliasName, FilterRequestDTO filterRequestDTO);
 
-    void updateCategory(Long placeId, Long categoryId);
+    void updateCategory(String aliasName, Long categoryId);
 
-    String uploadPhoto(Long placeId, MultipartFile file);
+    String uploadPhoto(String aliasName, MultipartFile file);
 
-    String removePhoto(Long placeId);
+    String removePhoto(String aliasName);
 
     boolean delete(Long placeId);
 

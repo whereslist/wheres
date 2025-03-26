@@ -20,7 +20,7 @@
 
         <span class="profile-alias">&amp;{{ data.aliasName }}</span>
         @if (config.showCategory) {
-          <span class="profile-category">{{ data.category }}</span>
+          <span class="profile-category">{{ data.category.name }}</span>
         }
         @if (data.description) {
           <p class="profile-description">{{ data.description }}</p>

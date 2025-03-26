@@ -40,14 +40,14 @@ public class PlaceController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/public/places/{placeId}/is-open")
-    public boolean getIsOpen(@PathVariable(required = false) @NotNull @Positive @NonNull Long placeId) {
-        return placeService.isOpen(placeId);
+    @GetMapping("/public/places/{aliasName}/is-open")
+    public boolean getIsOpen(@PathVariable @NotBlank String aliasName) {
+        return placeService.isOpen(aliasName);
     }
 
-    @GetMapping("/public/places/{placeId}/photo-url")
-    public ResponseEntity<String> getPhotoUrl(@PathVariable(required = false) @NotNull @Positive @NonNull Long placeId) {
-        String photoUrl = placeService.getPhotoUrlByPlaceId(placeId);
+    @GetMapping("/public/places/{aliasName}/photo-url")
+    public ResponseEntity<String> getPhotoUrl(@PathVariable @NotBlank String aliasName) {
+        String photoUrl = placeService.getPhotoUrlByPlace(aliasName);
         if (photoUrl == null) {
             return ResponseEntity.notFound().build();
         }
@@ -55,78 +55,78 @@ public class PlaceController {
     }
 
     @GetMapping("/private/places")
-    public List<Place> getPlacesByPlaceOwner() {
+    public List<PlaceResponseDTO> getPlacesByPlaceOwner() {
         return placeService.getPlacesByPlaceOwner();
     }
 
-    @GetMapping("/auth/places/{placeId}/opening-hours")
-    public ResponseEntity<List<OpeningHour>> getOpeningHours(@PathVariable(required = false) @NotNull @Positive @NonNull Long placeId) {
-        List<OpeningHour> openingHours = placeService.getOpeningHoursByPlaceId(placeId);
+    @GetMapping("/auth/places/{aliasName}/opening-hours")
+    public ResponseEntity<List<OpeningHour>> getOpeningHours(@PathVariable @NotBlank String aliasName) {
+        List<OpeningHour> openingHours = placeService.getOpeningHoursByPlace(aliasName);
         if (openingHours == null) {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(openingHours);
     }
 
-    @GetMapping("/auth/places/{placeId}/closed-days")
-    public ResponseEntity<List<ClosedDay>> getClosedDays(@PathVariable(required = false) @NotNull @Positive @NonNull Long placeId) {
-        List<ClosedDay> closedDays = placeService.getClosedDaysByPlaceId(placeId);
+    @GetMapping("/auth/places/{aliasName}/closed-days")
+    public ResponseEntity<List<ClosedDay>> getClosedDays(@PathVariable @NotBlank String aliasName) {
+        List<ClosedDay> closedDays = placeService.getClosedDaysByPlace(aliasName);
         if (closedDays == null) {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(closedDays);
     }
 
-    @GetMapping("/auth/places/{placeId}/address")
-    public ResponseEntity<Address> getAddress(@PathVariable(required = false) @NotNull @Positive @NonNull Long placeId) {
-        Address address = placeService.getAddressByPlaceId(placeId);
+    @GetMapping("/auth/places/{aliasName}/address")
+    public ResponseEntity<Address> getAddress(@PathVariable @NotBlank String aliasName) {
+        Address address = placeService.getAddressByPlace(aliasName);
         if (address == null) {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(address);
     }
 
-    @GetMapping("/auth/places/{placeId}/category")
-    public ResponseEntity<Category> getCategory(@PathVariable(required = false) @NotNull @Positive @NonNull Long placeId) {
-        Category category = placeService.getCategoryByPlaceId(placeId);
+    @GetMapping("/auth/places/{aliasName}/category")
+    public ResponseEntity<Category> getCategory(@PathVariable @NotBlank String aliasName) {
+        Category category = placeService.getCategoryByPlace(aliasName);
         if (category == null) {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(category);
     }
 
-    @PatchMapping("/auth/places/{placeId}/patch-name")
-    public ResponseEntity<Void> patchName(@PathVariable(required = false) @NotNull @Positive @NonNull Long placeId,
+    @PatchMapping("/auth/places/{aliasName}/patch-name")
+    public ResponseEntity<Void> patchName(@PathVariable @NotBlank String aliasName,
                                           @RequestBody(required = false) @Valid NameRequestDTO nameRequestDTO) {
-        placeService.updateName(placeId, nameRequestDTO.name());
+        placeService.updateName(aliasName, nameRequestDTO.name());
         return ResponseEntity.ok().build();
     }
 
-    @PatchMapping("/auth/places/{placeId}/patch-alias")
-    public ResponseEntity<Void> patchAliasName(@PathVariable(required = false) @NotNull @Positive @NonNull Long placeId,
+    @PatchMapping("/auth/places/{aliasName}/patch-alias")
+    public ResponseEntity<Void> patchAliasName(@PathVariable @NotBlank String aliasName,
                                                @RequestBody(required = false) @Valid AliasNameRequestDTO aliasNameRequestDTO) {
-        placeService.updateAlias(placeId, aliasNameRequestDTO.aliasName());
+        placeService.updateAlias(aliasName, aliasNameRequestDTO.aliasName());
         return ResponseEntity.ok().build();
     }
 
-    @PatchMapping("/auth/places/{placeId}/patch-filter")
-    public ResponseEntity<Void> patchFilter(@PathVariable(required = false) @NotNull @Positive @NonNull Long placeId,
+    @PatchMapping("/auth/places/{aliasName}/patch-filter")
+    public ResponseEntity<Void> patchFilter(@PathVariable @NotBlank String aliasName,
                                             @RequestBody(required = false) @Valid FilterRequestDTO filterRequestDTO) {
-        placeService.updateFilter(placeId, filterRequestDTO);
+        placeService.updateFilter(aliasName, filterRequestDTO);
         return ResponseEntity.ok().build();
     }
 
-    @PatchMapping("/auth/places/{placeId}/patch-category")
-    public ResponseEntity<Void> patchCategory(@PathVariable(required = false) @NotNull @Positive @NonNull Long placeId,
+    @PatchMapping("/auth/places/{aliasName}/patch-category")
+    public ResponseEntity<Void> patchCategory(@PathVariable @NotBlank String aliasName,
                                               @RequestBody(required = false) @Valid CategoryRequestDTO categoryRequestDTO) {
-        placeService.updateCategory(placeId, categoryRequestDTO.categoryId());
+        placeService.updateCategory(aliasName, categoryRequestDTO.categoryId());
         return ResponseEntity.ok().build();
     }
 
-    @PatchMapping("/protected/places/{placeId}/upload-photo")
-    public ResponseEntity<String> uploadPhoto(@PathVariable(required = false) @NotNull @Positive @NonNull Long placeId,
+    @PatchMapping("/protected/places/{aliasName}/upload-photo")
+    public ResponseEntity<String> uploadPhoto(@PathVariable @NotBlank String aliasName,
                                               @RequestParam("file") @ValidImageFile MultipartFile file) {
-        String photoUrl = placeService.uploadPhoto(placeId, file);
+        String photoUrl = placeService.uploadPhoto(aliasName, file);
         return ResponseEntity.ok(photoUrl);
     }
 

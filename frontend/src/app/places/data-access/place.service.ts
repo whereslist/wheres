@@ -18,20 +18,16 @@ export class PlaceService {
     return this.httpClient.get<any>(`${this.url}/private/places`)
   }
 
-  getCategoryByPlaceId(placeId: string): Observable<CategoryResponse> {
-    return this.httpClient.get<CategoryResponse>(`${this.url}/auth/places/${placeId}/category`);
+  getCategoryByPlace(aliasName: string): Observable<CategoryResponse> {
+    return this.httpClient.get<CategoryResponse>(`${this.url}/auth/places/${aliasName}/category`);
   }
 
-  getPhotoUrlByPlaceId(placeId: string): Observable<string> {
-    return this.httpClient.get<string>(`${this.url}/public/places/${placeId}/photo-url`, {responseType: 'text' as 'json'});
+  getPhotoUrlByPlace(aliasName: string): Observable<string> {
+    return this.httpClient.get<string>(`${this.url}/public/places/${aliasName}/photo-url`, {responseType: 'text' as 'json'});
   }
 
   findByAliasName(aliasName: string): Observable<any> {
     return this.httpClient.get<any>(`${this.url}/public/places/by-alias/${aliasName}`);
-  }
-
-  findById(placeId: string): Observable<PlaceResponse> {
-    return this.httpClient.get<PlaceResponse>(`${this.url}/public/places/${placeId}`);
   }
 
   create(record: PlaceRequest): Observable<PlaceRequest> {
@@ -39,39 +35,37 @@ export class PlaceService {
   }
 
   patchName(data: any): Observable<any> {
-    const placeId = data.placeId;
-    return this.httpClient.patch<any>(`${this.url}/auth/places/${placeId}/patch-name`, data);
+    const aliasName = data.aliasName;
+    return this.httpClient.patch<any>(`${this.url}/auth/places/${aliasName}/patch-name`, data);
   }
 
   patchAliasName(data: any): Observable<any> {
-    const placeId = data.placeId;
-    return this.httpClient.patch<any>(`${this.url}/auth/places/${placeId}/patch-alias`, data);
+    const aliasName = data.aliasNameCurrent;
+    return this.httpClient.patch<any>(`${this.url}/auth/places/${aliasName}/patch-alias`, data);
   }
 
   patchFilter(data: any): Observable<any> {
-    const placeId = data.placeId;
-    return this.httpClient.patch<any>(`${this.url}/auth/places/${placeId}/patch-filter`, data);
+    const aliasName = data.aliasName;
+    return this.httpClient.patch<any>(`${this.url}/auth/places/${aliasName}/patch-filter`, data);
   }
 
   patchCategory(data: any): Observable<any> {
-    const placeId = data.placeId;
+    const aliasName = data.aliasName;
     const categoryId = data.id;
-    return this.httpClient.patch<any>(`${this.url}/auth/places/${placeId}/patch-category`, {
-      placeId: placeId,
+    return this.httpClient.patch<any>(`${this.url}/auth/places/${aliasName}/patch-category`, {
+      aliasName: aliasName,
       categoryId: categoryId
     });
   }
 
-  uploadPhoto(placeId: number, file: File | null) {
-    const formData = new FormData();
-    if (file) {
-      formData.append('file', file);
-    } else {
-      formData.append('file', new Blob(), 'removed');
-    }
+  uploadPhoto(data: any) {
+    const aliasName = data.aliasName;
+    const file = data.file as File | null;
+
+    //console.log('formData', formData);
     return this.httpClient.patch<string>(
-      `${this.url}/protected/places/${placeId}/upload-photo`,
-      formData,
+      `${this.url}/protected/places/${aliasName}/upload-photo`,
+      file,
       {responseType: 'text' as 'json'}
     );
   }

@@ -27,7 +27,9 @@ export class UpdateAliasComponent implements OnInit {
   private router = inject(Router);
 
   ngOnInit() {
+
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
+
     this.formConfig = {
       fields: [
         {

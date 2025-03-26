@@ -1,6 +1,6 @@
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {FormFieldComponent} from "../form-field/form-field.component";
-import {MatButton} from "@angular/material/button";
+import {MatButtonModule} from "@angular/material/button";
 import {ChangeDetectorRef, Component, inject, Input, OnChanges, OnInit, SimpleChanges} from "@angular/core";
 import {forkJoin, Observable} from "rxjs";
 import {FormField} from "../../../data-access/model/form-field";
@@ -14,7 +14,7 @@ import {MatSnackBar} from "@angular/material/snack-bar";
   imports: [
     ReactiveFormsModule,
     FormFieldComponent,
-    MatButton
+    MatButtonModule
   ],
   templateUrl: './dynamic-form.component.html',
   styleUrls: ['./dynamic-form.component.css']
@@ -31,7 +31,7 @@ export class DynamicFormComponent implements OnInit, OnChanges {
   private formFactoryService: FormFactoryService = inject(FormFactoryService);
   private _snackBar = inject(MatSnackBar);
   private cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
-
+  private selectedPhoto: File | null = null;
   public form!: FormGroup;
 
   ngOnInit(): void {
@@ -44,6 +44,14 @@ export class DynamicFormComponent implements OnInit, OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['initialData'] && changes['initialData'].currentValue) {
       this.handleInitialDataChange();
+    }
+  }
+
+  public onSubmit(): void {
+    if (this.form.valid) {
+      this.handleFormSubmission();
+    } else {
+      this.formValidationService.validateAllFormFields(this.form);
     }
   }
 
@@ -75,28 +83,36 @@ export class DynamicFormComponent implements OnInit, OnChanges {
     }
   }
 
-  onSubmit(): void {
-    if (this.form.valid) {
-      this.handleFormSubmission();
-    } else {
-      this.formValidationService.validateAllFormFields(this.form);
-    }
-  }
-
   private handleFormSubmission(): void {
     const currentValue = this.form.getRawValue();
-    if (this.isFormUnchanged(currentValue)) {
-      this._snackBar.open('Igual.', 'Fechar');
-      return;
+    let payload: any;
+
+    const isPhotoField = Array.isArray(this.fields)
+      ? this.fields.some(field => field.type === 'photo')
+      : this.fields.type === 'photo';
+
+    if (isPhotoField && this.selectedPhoto) {
+      const formData = new FormData();
+      Object.keys(currentValue || {}).forEach((key) => {
+        formData.append(key, currentValue[key]);
+      });
+      formData.append('file', this.selectedPhoto);
+      payload = formData;
+    } else {
+      if (this.isFormUnchanged(currentValue)) {
+        this._snackBar.open('Igual.', 'Fechar');
+        return;
+      }
+      payload = currentValue;
     }
 
     if (this.saveData) {
-      this.saveData(currentValue).subscribe({
+      this.saveData(payload).subscribe({
         next: () => this.onSaveSuccess(),
         error: () => this.onSaveError(),
       });
     } else {
-      this.saveFieldData(currentValue);
+      this.saveFieldData(payload);
     }
   }
 
@@ -104,8 +120,8 @@ export class DynamicFormComponent implements OnInit, OnChanges {
     return this.form.untouched || (this.initialData && this.areValuesEqual(currentValue, this.initialData));
   }
 
-  private saveFieldData(currentValue: any): void {
-    const saveObservables = this.formFactoryService.createSaveObservables(this.fields, currentValue);
+  private saveFieldData(value: any): void {
+    const saveObservables = this.formFactoryService.createSaveObservables(this.fields, value);
     forkJoin(saveObservables).subscribe({
       next: () => this.onSaveSuccess(),
       error: () => this.onSaveError(),
@@ -122,6 +138,11 @@ export class DynamicFormComponent implements OnInit, OnChanges {
   }
 
   private areValuesEqual(currentValue: any, initialData: any): boolean {
-    return JSON.stringify(currentValue) === JSON.stringify(initialData);
+    return Object.entries(currentValue).every(([key, value]) => initialData[key] === value);
   }
+
+  public onPhotoSelected(file: File | null): void {
+    this.selectedPhoto = file;
+  }
+
 }

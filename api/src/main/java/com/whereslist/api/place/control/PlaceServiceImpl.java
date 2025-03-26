@@ -7,16 +7,14 @@ import com.whereslist.api.address.boundary.AddressService;
 import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.alias.boundary.AliasRequestDTO;
 import com.whereslist.api.alias.boundary.AliasService;
-import com.whereslist.api.alias.entity.Alias;
 import com.whereslist.api.alias.entity.AliasType;
-import com.whereslist.api.category.CategoryService;
+import com.whereslist.api.category.control.CategoryServiceImpl;
 import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.city.entity.City;
 import com.whereslist.api.closedDays.control.ClosedDayRequestMapper;
 import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.elasticsearch.place.PlaceElasticsearchRepository;
 import com.whereslist.api.openingHour.boundary.OpeningHourService;
-import com.whereslist.api.openingHour.boundary.OpeningHoursByDayResponseDTO;
 import com.whereslist.api.openingHour.control.OpeningHourResponseMapper;
 import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.place.boundary.FilterRequestDTO;
@@ -29,17 +27,12 @@ import com.whereslist.api.placeOwner.entity.PlaceOwner;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
-import com.whereslist.api.shared.util.LocaleUtil;
 import com.whereslist.api.upload.boundary.StorageService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.time.DayOfWeek;
-import java.time.LocalTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -52,7 +45,7 @@ public class PlaceServiceImpl implements PlaceService {
     private final PlaceElasticsearchRepository placeElasticsearchRepository;
     private final AliasService aliasService;
     private final AddressService addressService;
-    private final CategoryService categoryService;
+    private final CategoryServiceImpl categoryServiceImpl;
     private final OpeningHourService openingHourService;
     private final AccountService accountService;
     private final PlaceOwnerService placeOwnerService;
@@ -66,7 +59,7 @@ public class PlaceServiceImpl implements PlaceService {
                             PlaceElasticsearchRepository placeElasticsearchRepository,
                             AliasService aliasService,
                             AddressService addressService,
-                            CategoryService categoryService,
+                            CategoryServiceImpl categoryServiceImpl,
                             OpeningHourService openingHourService,
                             AccountService accountService,
                             PlaceOwnerService placeOwnerService,
@@ -79,7 +72,7 @@ public class PlaceServiceImpl implements PlaceService {
         this.placeElasticsearchRepository = placeElasticsearchRepository;
         this.aliasService = aliasService;
         this.addressService = addressService;
-        this.categoryService = categoryService;
+        this.categoryServiceImpl = categoryServiceImpl;
         this.openingHourService = openingHourService;
         this.accountService = accountService;
         this.placeOwnerService = placeOwnerService;
@@ -93,22 +86,11 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public PlaceResponseDTO findByAliasName(String aliasName) {
 
-        Place place = placeRepository.findByAliasName(aliasName).orElseThrow(() ->
-                new RecordNotFoundException(aliasName));
-
-        String localeFull = LocaleUtil.getLocaleFull();
-        String defaultLocale = LocaleUtil.DEFAULT_LOCALE;
-
-        Category category = localeFull.equals(defaultLocale)
-                ? categoryService.findById(place.getCategory().getId())
-                : categoryService.getByLanguageAndCategoryId(localeFull, place.getCategory().getId());
-
-        boolean isOpen = isOpen(place.getId());
-
-        OpeningHoursByDayResponseDTO openingHoursByDayResponseDTO = openingHourResponseMapper.
+        var place = getPlaceByAliasName(aliasName);
+        var openingHoursByDayResponseDTO = openingHourResponseMapper.
                 toDTO(place.getInformation().getWeeklyClosedDays(), place.getInformation().getWeeklyOpeningHours());
 
-        return placeResponseMapper.toDTO(place, category, isOpen, openingHoursByDayResponseDTO);
+        return placeResponseMapper.toDTO(place, openingHoursByDayResponseDTO);
     }
 
     @Override
@@ -122,69 +104,60 @@ public class PlaceServiceImpl implements PlaceService {
     }
 
     @Override
-    public boolean isOpen(Long placeId) {
-        Optional<City> optionalCity = placeRepository.findCityByPlaceId(placeId);
+    public boolean isOpen(String aliasName) {
+        var place = getPlaceByAliasName(aliasName);
+        return Optional.ofNullable(place)
+                .map(Place::isOpen)
+                .orElse(false);
+    }
 
-        if (optionalCity.isPresent()) {
-
-            String timeZone = optionalCity.get().getTimeZone().getName();
-            ZonedDateTime nowInPlaceTimezone = ZonedDateTime.now(ZoneId.of(timeZone));
-            DayOfWeek dayOfWeek = nowInPlaceTimezone.getDayOfWeek();
-
-            Optional<ClosedDay> optionalClosedDay = placeRepository.findClosedDayByPlaceIdAndDayOfWeek(placeId, dayOfWeek.getValue());
-
-            if (optionalClosedDay.isPresent()) {
-                return false;
-            }
-
-            Optional<OpeningHour> optionalOpeningHour = placeRepository.findOpeningHourByPlaceIdAndDayOfWeek(placeId, dayOfWeek.getValue());
-            if (optionalOpeningHour.isPresent()) {
-                OpeningHour openingHour = optionalOpeningHour.get();
-
-                LocalTime openingTime = openingHour.getOpeningTime();
-                LocalTime closingTime = openingHour.getClosingTime();
-                LocalTime nowLocalTime = nowInPlaceTimezone.toLocalTime();
-                return nowLocalTime.isAfter(openingTime) && nowLocalTime.isBefore(closingTime);
-            }
+    @Override
+    public List<PlaceResponseDTO> getPlacesByPlaceOwner() {
+        var account = getCurrentAccount();
+        var places = placeRepository.findAllByPlaceOwner_Account_Id(account.getId());
+        var placeResponseDTOs = new ArrayList<PlaceResponseDTO>();
+        for (var place : places) {
+            var openingHoursByDayResponseDTO = openingHourResponseMapper
+                    .toDTO(place.getInformation().getWeeklyClosedDays(), place.getInformation().getWeeklyOpeningHours());
+            placeResponseDTOs.add(placeResponseMapper.toDTO(place, openingHoursByDayResponseDTO));
         }
-
-        return false;
+        return placeResponseDTOs;
     }
 
     @Override
-    public List<Place> getPlacesByPlaceOwner() {
-        Account account = getCurrentAccount();
-        return placeRepository.findAllByPlaceOwner_Account_Id(account.getId());
+    public List<OpeningHour> getOpeningHoursByPlace(String aliasName) {
+        var place = getPlaceByAliasName(aliasName);
+        return place.getInformation().getWeeklyOpeningHours().getOpeningHours();
     }
 
     @Override
-    public List<OpeningHour> getOpeningHoursByPlaceId(Long placeId) {
-        return placeRepository.findOpeningHoursByPlaceId(placeId);
+    public List<ClosedDay> getClosedDaysByPlace(String aliasName) {
+        var place = getPlaceByAliasName(aliasName);
+        return place.getInformation().getWeeklyClosedDays().getClosedDays();
     }
 
     @Override
-    public List<ClosedDay> getClosedDaysByPlaceId(Long placeId) {
-        return placeRepository.findClosedDaysByPlaceId(placeId);
+    public City findCityByPlace(String aliasName) {
+        var place = getPlaceByAliasName(aliasName);
+        return place.getAddress().getAddressLine().getDistrict().getCity();
     }
 
     @Override
-    public Optional<City> findCityByPlaceId(Long placeId) {
-        return placeRepository.findCityByPlaceId(placeId);
+    public Address getAddressByPlace(String aliasName) {
+        var place = getPlaceByAliasName(aliasName);
+        return place.getAddress();
     }
 
     @Override
-    public Address getAddressByPlaceId(Long placeId) {
-        return placeRepository.findAddressByPlaceId(placeId);
+    public Category getCategoryByPlace(String aliasName) {
+        var place = getPlaceByAliasName(aliasName);
+        return place.getCategory();
     }
 
     @Override
-    public Category getCategoryByPlaceId(Long placeId) {
-        return placeRepository.findCategoryByPlaceId(placeId);
-    }
-
-    @Override
-    public String getPhotoUrlByPlaceId(Long placeId) {
-        String photoUrl = placeRepository.findPhotoUrlByPlaceId(placeId);
+    public String getPhotoUrlByPlace(String aliasName) {
+        var place = getPlaceByAliasName(aliasName);
+        var photoUrl = place.getPhotoUrl();
         return storageService.load(photoUrl);
     }
 
@@ -192,70 +165,70 @@ public class PlaceServiceImpl implements PlaceService {
     @Transactional
     public void create(PlaceCreateRequestDTO placeCreateRequestDTO) {
 
-        Account account = getCurrentAccount();
+        var account = getCurrentAccount();
 
-        Alias alias = aliasService
+        var alias = aliasService
                 .create(new AliasRequestDTO(placeCreateRequestDTO.placeAlias(), AliasType.PLACE.getValue()));
 
-        Address address = addressService.create(placeCreateRequestDTO.address());
+        var address = addressService.create(placeCreateRequestDTO.address());
 
-        Category category = categoryService.findById(placeCreateRequestDTO.categoryId());
+        var category = categoryServiceImpl.findById(placeCreateRequestDTO.categoryId());
 
-        List<OpeningHour> openingHours = placeCreateRequestDTO.openingHours() != null
+        var openingHours = placeCreateRequestDTO.openingHours() != null
                 ? placeCreateRequestDTO.openingHours().stream()
                 .map(openingHourService::create).toList()
-                : new ArrayList<>(1);
+                : new ArrayList<OpeningHour>(1);
 
-        List<ClosedDay> closedDays = placeCreateRequestDTO.closedDays() != null
+        var closedDays = placeCreateRequestDTO.closedDays() != null
                 ? placeCreateRequestDTO.closedDays().stream()
                 .map(closedDayRequestMapper::toClosedDay).toList()
-                : new ArrayList<>(1);
+                : new ArrayList<ClosedDay>(1);
 
-        Place place = placeRequestMapper.toPlace(placeCreateRequestDTO, alias, address, category, openingHours, closedDays);
+        var place = placeRequestMapper.toPlace(placeCreateRequestDTO, alias, address, category, openingHours, closedDays);
 
-        placeOwnerService.findPlaceOwnerByAccount(account).ifPresentOrElse(
-                place::setPlaceOwner, () ->
-                {
-                    accountService.updateRole(account, Role.ROLE_PLACE_OWNER);
-                    PlaceOwner newPlaceOwner = new PlaceOwner();
-                    accountService.refreshUserDetail(account.getUsername());
-                    newPlaceOwner.setAccount(account);
-                    place.setPlaceOwner(newPlaceOwner);
-                }
-        );
+        placeOwnerService.findPlaceOwnerByAccount(account)
+                .ifPresentOrElse(
+                        place::setPlaceOwner, () -> {
+                            accountService.updateRole(account, Role.ROLE_PLACE_OWNER);
+                            var newPlaceOwner = new PlaceOwner();
+                            accountService.refreshUserDetail(account.getUsername());
+                            newPlaceOwner.setAccount(account);
+                            place.setPlaceOwner(newPlaceOwner);
+                        }
+                );
 
-        Place newPlace = placeRepository.save(place);
+        var newPlace = placeRepository.save(place);
         placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(newPlace));
     }
 
     @Override
     @Transactional
-    public void updateName(Long placeId, String name) {
-        Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
+    public void updateName(String aliasName, String name) {
+        var place = getPlaceByAliasName(aliasName);
         place.setName(name);
-        Place placeUpdated = placeRepository.save(place);
+        var placeUpdated = placeRepository.save(place);
         placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(placeUpdated));
     }
 
     @Override
     @Transactional
-    public void updateAlias(Long placeId, String aliasName) {
+    public void updateAlias(String aliasName, String aliasNameUpdated) {
 
-        if (isAliasNameExists(aliasName)) {
-            throw new ElementAlreadyPresentException(aliasName);
+        if (isAliasNameExists(aliasNameUpdated)) {
+            throw new ElementAlreadyPresentException(aliasNameUpdated);
         }
 
-        Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
+        var place = getPlaceByAliasName(aliasName);
 
-        place.getAlias().setAliasName(aliasName);
-        Place placeUpdated = placeRepository.save(place);
+        place.getAlias().setAliasName(aliasNameUpdated);
+        var placeUpdated = placeRepository.save(place);
         placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(placeUpdated));
     }
 
     @Override
     @Transactional
-    public void updateFilter(Long placeId, FilterRequestDTO filterRequestDTO) {
-        Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
+    public void updateFilter(String aliasName, FilterRequestDTO filterRequestDTO) {
+        var place = getPlaceByAliasName(aliasName);
 
         place.getFilter().setCommercial(filterRequestDTO.isCommercial());
         place.getFilter().setMobile(filterRequestDTO.isMobile());
@@ -263,44 +236,45 @@ public class PlaceServiceImpl implements PlaceService {
         place.getFilter().setResidence(filterRequestDTO.isResidence());
         place.getFilter().setPublicSpace(filterRequestDTO.isPublicSpace());
 
-        Place placeUpdated = placeRepository.save(place);
+        var placeUpdated = placeRepository.save(place);
         placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(placeUpdated));
     }
 
     @Override
     @Transactional
-    public void updateCategory(Long placeId, Long categoryId) {
-        Place place = placeRepository.findById(placeId).orElseThrow(() -> new RecordNotFoundException(placeId));
-        Category category = categoryService.findById(categoryId);
+    public void updateCategory(String aliasName, Long categoryId) {
+        var place = getPlaceByAliasName(aliasName);
+        var category = categoryServiceImpl.findById(categoryId);
         place.setCategory(category);
-        Place placeUpdated = placeRepository.save(place);
+        var placeUpdated = placeRepository.save(place);
         placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(placeUpdated));
     }
 
     @Override
     @Transactional
-    public String uploadPhoto(Long placeId, MultipartFile file) {
+    public String uploadPhoto(String aliasName, MultipartFile file) {
 
         if (!storageService.isFileValid(file)) {
-            return removePhoto(placeId);
+            return removePhoto(aliasName);
         }
 
-        String fileName = storageService.uploadFile(file);
+        var fileName = storageService.uploadFile(file);
+        var place = getPlaceByAliasName(aliasName);
 
-        placeRepository.findById(placeId).ifPresent(place -> {
-            place.setPhotoUrl(fileName);
-            placeRepository.save(place);
-        });
+        place.setPhotoUrl(fileName);
+        placeRepository.save(place);
+
         return storageService.load(fileName);
     }
 
     @Override
     @Transactional
-    public String removePhoto(Long placeId) {
-        placeRepository.findById(placeId).ifPresent(place -> {
-            place.setPhotoUrl(null);
-            placeRepository.save(place);
-        });
+    public String removePhoto(String aliasName) {
+        var place = getPlaceByAliasName(aliasName);
+
+        place.setPhotoUrl(null);
+        placeRepository.save(place);
+
         return null;
     }
 
@@ -308,15 +282,20 @@ public class PlaceServiceImpl implements PlaceService {
     @Transactional
     public boolean delete(Long placeId) {
 
-        Account account = getCurrentAccount();
+        var account = getCurrentAccount();
 
-        Optional<Place> optionalPlace = placeRepository.findByIdAndPlaceOwner_Account_Id(placeId, account.getId());
+        var optionalPlace = placeRepository.findByIdAndPlaceOwner_Account_Id(placeId, account.getId());
         if (optionalPlace.isPresent()) {
             placeRepository.deleteById(placeId);
             placeElasticsearchRepository.deleteById(placeId);
             return true;
         }
         return false;
+    }
+
+    private Place getPlaceByAliasName(String aliasName) {
+        return placeRepository.findByAliasName(aliasName).orElseThrow(() ->
+                new RecordNotFoundException(aliasName));
     }
 
     private Account getCurrentAccount() {

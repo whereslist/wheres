@@ -11,19 +11,13 @@ import java.util.List;
 
 @Repository
 public interface CategoryRepository extends JpaRepository<Category, Long> {
-    @Query("SELECT c FROM Category c WHERE c.categoryDivision = :division")
-    List<Category> findByDivision(CategoryDivision division);
 
     @Query("SELECT c FROM Category c " + "JOIN c.text t " + "JOIN t.translations tr "
             + "WHERE tr.language.languageCode = :languageCode")
-    List<Category> findByTextTranslationsLanguageLanguageCode(@Param("languageCode") String languageCode);
+    List<Category> findByLanguageCodeForTextTranslations(@Param("languageCode") String languageCode);
 
     @Query("SELECT c FROM Category c " + "JOIN c.categoryDivision d " + "JOIN c.text t " + "JOIN t.translations tr "
             + "WHERE d = :division AND tr.language.languageCode = :languageCode")
-    List<Category> findByDivisionAndTextTranslationsLanguageLanguageCode(@Param("division") CategoryDivision division,
-                                                                         @Param("languageCode") String languageCode);
-
-    @Query("SELECT c FROM Category c " + "JOIN c.text t " + "JOIN t.translations tr "
-            + "WHERE tr.language.languageCode = :languageCode AND c.id = :categoryId")
-    Category findByTextTranslationsLanguageLanguageCodeAndCategoryId(@Param("languageCode") String languageCode, @Param("categoryId") Long categoryId);
+    List<Category> findByDivisionAndLanguageCodeForTextTranslations(@Param("division") CategoryDivision division,
+                                                                    @Param("languageCode") String languageCode);
 }

@@ -3,7 +3,7 @@
     <go-back-button></go-back-button>
     {{ pageConfig.title }}
   </h2>
-  @if(pageConfig.description){
+  @if (pageConfig.description) {
     <p>{{ pageConfig.description }}</p>
   }
   <div class="margin-container">
@@ -19,7 +19,7 @@
         [initialData]="initialData">
       </accordion-form>
     }
-    @if(pageConfig.footer){
+    @if (pageConfig.footer) {
       <h4>{{ pageConfig.footer }}</h4>
     }
   </div>

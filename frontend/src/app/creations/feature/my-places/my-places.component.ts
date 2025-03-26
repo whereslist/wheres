@@ -39,6 +39,7 @@ export class MyPlacesComponent implements OnInit {
     this.placeService.getPlacesByPlaceOwner().subscribe({
       next: (places: PlaceResponse[]) => {
         this.placeResponse = places;
+        console.log('this.placeResponse', this.placeResponse);
         this.isLoading = false;
       },
       error: () => {
@@ -49,7 +50,7 @@ export class MyPlacesComponent implements OnInit {
 
   editPlace(placeResponse: PlaceResponse): void {
     this.selectionPlaceService.setItem(placeResponse);
-    const aliasName = placeResponse.alias.aliasName;
+    const aliasName = placeResponse.aliasName;
     this.navigationService.navigate('/my-creations/places', aliasName);
   }
 

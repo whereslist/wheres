@@ -1,5 +1,7 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, inject, Input, OnInit} from '@angular/core';
 import {NgOptimizedImage, NgStyle} from "@angular/common";
+import {MatBottomSheet} from "@angular/material/bottom-sheet";
+import {PhotoUploadComponent} from "../../../shared/feature/photo-upload/photo-upload.component";
 
 @Component({
   selector: 'avatar',
@@ -15,6 +17,7 @@ export class AvatarComponent implements OnInit {
 
   @Input() name: string = '';
   @Input() photoUrl?: string = '';
+  @Input() mode?: string = 'view';
   @Input() width: string = '250px';
   @Input() height: string = '250px';
   @Input() borderRadius: string = '10px';
@@ -23,18 +26,20 @@ export class AvatarComponent implements OnInit {
   public computedFontSize: string = '';
 
   private fontSize: string = '144px';
+  private bottomSheet: MatBottomSheet = inject(MatBottomSheet);
+
 
   ngOnInit(): void {
     this.firstLetter = this.getFirstLetter(this.name);
     this.computedFontSize = this.getFontSize();
   }
 
-  getFirstLetter(name: string | undefined): string {
+  public getFirstLetter(name: string | undefined): string {
     if (!name) return '';
     return name.charAt(0).toUpperCase();
   }
 
-  getFontSize(): string {
+  public getFontSize(): string {
     if (this.borderRadius == '50%') {
       return '18px';
     } else {

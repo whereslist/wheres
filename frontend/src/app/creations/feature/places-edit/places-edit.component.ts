@@ -1,5 +1,4 @@
 import {Component, inject, OnInit} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
 import {PlaceResponse} from 'src/app/places/data-access/place-response';
 import {PlaceService} from 'src/app/places/data-access/place.service';
 import {SelectionPlaceService} from '../../../places/data-access/selection-place.service';
@@ -7,6 +6,7 @@ import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.co
 import {PageConfig} from "../../../shared/data-access/model/page-config";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {CategoryService} from "../../../categories/data-access/category.service";
+import {NavigationService} from "../../../shared/data-access/navigation.service";
 
 @Component({
   selector: 'places-edit',
@@ -26,33 +26,34 @@ export class PlacesEditComponent implements OnInit {
   private placeService = inject(PlaceService);
   private categoryService = inject(CategoryService);
   private selectionPlaceService = inject(SelectionPlaceService);
-
-  constructor(private route: ActivatedRoute) {
-  }
+  private navigationService = inject(NavigationService);
 
   ngOnInit(): void {
 
     this.placeResponse = this.selectionPlaceService.getItem();
 
     if (!this.placeResponse) {
-      this.route.paramMap.subscribe(params => {
-        const param = params.get('id');
-        if (param) {
-          this.placeService.findByAliasName(param).subscribe(place => {
-            this.placeResponse = place;
-          });
-        }
-      });
+      this.navigationService.back();
     }
 
     this.pageConfig = {
       type: 'accordion',
-      title: this.placeResponse?.name || 'Lugar',
+      title: this.placeResponse?.name || '',
       description: 'Edite o seu lugar.'
     };
 
     this.formConfig = {
       fields: [
+        {
+          name: 'photoUrl',
+          type: 'photo',
+          label: 'Foto',
+          saveData: (data: any) => this.placeService.uploadPhoto({
+            aliasName: this.placeResponse?.aliasName,
+            file: data
+          }),
+          fetchData: this.placeResponse?.photoUrl
+        },
         {
           name: 'name',
           type: 'text',
@@ -63,7 +64,7 @@ export class PlacesEditComponent implements OnInit {
           ],
           icon: 'edit',
           saveData: (data: any) => this.placeService.patchName({
-            placeId: this.placeResponse?.id!,
+            aliasName: this.placeResponse?.aliasName,
             name: data
           }),
           fetchData: this.placeResponse?.name
@@ -79,10 +80,10 @@ export class PlacesEditComponent implements OnInit {
           textPrefix: '&',
           icon: 'edit',
           saveData: (data: any) => this.placeService.patchAliasName({
-            placeId: this.placeResponse?.id!,
+            aliasNameCurrent: this.placeResponse?.aliasName,
             aliasName: data
           }),
-          fetchData: this.placeResponse?.alias.aliasName
+          fetchData: this.placeResponse?.aliasName
         },
         {
           name: 'characteristics',
@@ -93,35 +94,35 @@ export class PlacesEditComponent implements OnInit {
               name: 'isCommercial',
               type: 'checkbox',
               label: 'É um lugar comercial',
-              fetchData: this.placeResponse?.commercial
+              fetchData: this.placeResponse?.isCommercial
             },
             {
               name: 'isMobile',
               type: 'checkbox',
               label: 'É um lugar móvel',
-              fetchData: this.placeResponse?.mobile
+              fetchData: this.placeResponse?.isMobile
             },
             {
               name: 'isNature',
               type: 'checkbox',
               label: 'É um lugar natural',
-              fetchData: this.placeResponse?.nature
+              fetchData: this.placeResponse?.isNature
             },
             {
               name: 'isResidence',
               type: 'checkbox',
               label: 'É uma residência',
-              fetchData: this.placeResponse?.residence
+              fetchData: this.placeResponse?.isResidence
             },
             {
               name: 'isPublicSpace',
               type: 'checkbox',
               label: 'É um lugar público',
-              fetchData: this.placeResponse?.publicSpace
+              fetchData: this.placeResponse?.isPublicSpace
             }
           ],
           saveData: (data: any) => this.placeService.patchFilter({
-            placeId: this.placeResponse?.id!,
+            aliasName: this.placeResponse?.aliasName,
             ...data
           })
         },
@@ -136,7 +137,7 @@ export class PlacesEditComponent implements OnInit {
             {type: 'required'}
           ],
           saveData: (data: any) => this.placeService.patchCategory({
-            placeId: this.placeResponse?.id!,
+            aliasName: this.placeResponse?.aliasName,
             ...data
           }),
           fetchData: this.placeResponse?.category

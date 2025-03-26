@@ -12,7 +12,7 @@
             <h4>Nome</h4>
           </mat-header-cell>
           <mat-cell mat-cell *matCellDef="let element">
-            <a (click)="editPlace(element)">{{ element.name }} (&{{ element.alias.aliasName }})</a>
+            <a (click)="editPlace(element)">{{ element.name }} (&{{ element.aliasName }})</a>
           </mat-cell>
         </ng-container>
 

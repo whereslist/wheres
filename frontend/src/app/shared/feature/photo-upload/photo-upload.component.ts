@@ -23,13 +23,13 @@ import {MatDialog} from "@angular/material/dialog";
 })
 export class PhotoUploadComponent {
 
+  public entityType: string;
+  public entityId: number;
+
   private personService: PersonService = inject(PersonService);
   private placeService: PlaceService = inject(PlaceService);
   private _snackBar = inject(MatSnackBar);
   private dialog = inject(MatDialog);
-
-  entityType: string;
-  entityId: number;
 
   constructor(
     private bottomSheetRef: MatBottomSheetRef<PhotoUploadComponent>,
@@ -39,9 +39,9 @@ export class PhotoUploadComponent {
   }
 
   onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const selectedFile = input.files[0];
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (file) {
+      const selectedFile = file
       const reader = new FileReader();
 
       reader.onload = () => {
