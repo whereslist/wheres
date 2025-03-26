@@ -45,19 +45,16 @@ export class PersonService {
   }
 
   patchAliasName(record: string): Observable<void> {
-    console.log(record);
     return this.httpClient.patch<void>(`${this.url}/auth/persons/patch-alias`, record);
   }
 
   uploadPhoto(personId: number, file: File | null) {
-    console.log('file', file);
     const formData = new FormData();
     if (file) {
       formData.append('file', file);
     } else {
       formData.append('file', new Blob(), 'removed');
     }
-    console.log('formData', formData);
     return this.httpClient.patch<string>(
       `${this.url}/protected/persons/${personId}/upload-photo`,
       formData,

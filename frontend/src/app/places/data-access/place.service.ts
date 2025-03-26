@@ -3,7 +3,6 @@ import {Injectable} from '@angular/core';
 import {environment} from 'src/environments/environment';
 import {PlaceRequest} from './place-request';
 import {Observable} from 'rxjs';
-import {PlaceResponse} from './place-response';
 import {CategoryResponse} from '../../categories/model/category-response';
 
 @Injectable({providedIn: 'root'})
@@ -19,11 +18,11 @@ export class PlaceService {
   }
 
   getCategoryByPlace(aliasName: string): Observable<CategoryResponse> {
-    return this.httpClient.get<CategoryResponse>(`${this.url}/auth/places/${aliasName}/category`);
+    return this.httpClient.get<CategoryResponse>(`${this.url}/protected/places/${aliasName}/category`);
   }
 
   getPhotoUrlByPlace(aliasName: string): Observable<string> {
-    return this.httpClient.get<string>(`${this.url}/public/places/${aliasName}/photo-url`, {responseType: 'text' as 'json'});
+    return this.httpClient.get<string>(`${this.url}/protected/places/${aliasName}/photo-url`, {responseType: 'text' as 'json'});
   }
 
   findByAliasName(aliasName: string): Observable<any> {
@@ -36,23 +35,23 @@ export class PlaceService {
 
   patchName(data: any): Observable<any> {
     const aliasName = data.aliasName;
-    return this.httpClient.patch<any>(`${this.url}/auth/places/${aliasName}/patch-name`, data);
+    return this.httpClient.patch<any>(`${this.url}/protected/places/${aliasName}/patch-name`, data);
   }
 
   patchAliasName(data: any): Observable<any> {
     const aliasName = data.aliasNameCurrent;
-    return this.httpClient.patch<any>(`${this.url}/auth/places/${aliasName}/patch-alias`, data);
+    return this.httpClient.patch<any>(`${this.url}/protected/places/${aliasName}/patch-alias`, data);
   }
 
   patchFilter(data: any): Observable<any> {
     const aliasName = data.aliasName;
-    return this.httpClient.patch<any>(`${this.url}/auth/places/${aliasName}/patch-filter`, data);
+    return this.httpClient.patch<any>(`${this.url}/protected/places/${aliasName}/patch-filter`, data);
   }
 
   patchCategory(data: any): Observable<any> {
     const aliasName = data.aliasName;
     const categoryId = data.id;
-    return this.httpClient.patch<any>(`${this.url}/auth/places/${aliasName}/patch-category`, {
+    return this.httpClient.patch<any>(`${this.url}/protected/places/${aliasName}/patch-category`, {
       aliasName: aliasName,
       categoryId: categoryId
     });
@@ -62,7 +61,6 @@ export class PlaceService {
     const aliasName = data.aliasName;
     const file = data.file as File | null;
 
-    //console.log('formData', formData);
     return this.httpClient.patch<string>(
       `${this.url}/protected/places/${aliasName}/upload-photo`,
       file,

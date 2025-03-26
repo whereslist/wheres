@@ -2,22 +2,17 @@ package com.whereslist.api.place.boundary;
 
 import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.category.entity.Category;
-import com.whereslist.api.city.entity.City;
 import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.openingHour.entity.OpeningHour;
-import com.whereslist.api.place.entity.Place;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface PlaceService {
 
     PlaceResponseDTO findByAliasName(String aliasName);
 
     boolean isAliasNameExists(String aliasName);
-
-    Optional<Place> findById(Long placeId);
 
     boolean isOpen(String aliasName);
 
@@ -26,8 +21,6 @@ public interface PlaceService {
     List<OpeningHour> getOpeningHoursByPlace(String aliasName);
 
     List<ClosedDay> getClosedDaysByPlace(String aliasName);
-
-    City findCityByPlace(String aliasName);
 
     Address getAddressByPlace(String aliasName);
 

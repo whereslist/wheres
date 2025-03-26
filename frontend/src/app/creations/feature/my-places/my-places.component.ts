@@ -34,12 +34,10 @@ export class MyPlacesComponent implements OnInit {
   private selectionPlaceService = inject(SelectionPlaceService);
   private placeService = inject(PlaceService);
 
-
   ngOnInit(): void {
     this.placeService.getPlacesByPlaceOwner().subscribe({
       next: (places: PlaceResponse[]) => {
         this.placeResponse = places;
-        console.log('this.placeResponse', this.placeResponse);
         this.isLoading = false;
       },
       error: () => {

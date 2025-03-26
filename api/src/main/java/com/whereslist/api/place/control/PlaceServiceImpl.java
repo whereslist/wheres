@@ -99,11 +99,6 @@ public class PlaceServiceImpl implements PlaceService {
     }
 
     @Override
-    public Optional<Place> findById(Long placeId) {
-        return placeRepository.findById(placeId);
-    }
-
-    @Override
     public boolean isOpen(String aliasName) {
         var place = getPlaceByAliasName(aliasName);
         return Optional.ofNullable(place)
@@ -134,12 +129,6 @@ public class PlaceServiceImpl implements PlaceService {
     public List<ClosedDay> getClosedDaysByPlace(String aliasName) {
         var place = getPlaceByAliasName(aliasName);
         return place.getInformation().getWeeklyClosedDays().getClosedDays();
-    }
-
-    @Override
-    public City findCityByPlace(String aliasName) {
-        var place = getPlaceByAliasName(aliasName);
-        return place.getAddress().getAddressLine().getDistrict().getCity();
     }
 
     @Override
