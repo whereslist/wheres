@@ -54,7 +54,7 @@ export class PersonSettingsComponent implements OnInit {
 
   openActionsSheet(): void {
     const bottomSheetRef = this.bottomSheet.open(PhotoUploadComponent, {
-      data: {entityType: 'person', entityId: this.person.id},
+      data: {entityType: 'person', aliasName: this.person.aliasName},
     });
 
     bottomSheetRef.afterDismissed().subscribe((newPhotoUrl) => {

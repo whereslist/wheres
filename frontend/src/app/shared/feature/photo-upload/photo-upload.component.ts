@@ -24,7 +24,7 @@ import {MatDialog} from "@angular/material/dialog";
 export class PhotoUploadComponent {
 
   public entityType: string;
-  public entityId: number;
+  public aliasName: string;
 
   private personService: PersonService = inject(PersonService);
   private placeService: PlaceService = inject(PlaceService);
@@ -33,9 +33,9 @@ export class PhotoUploadComponent {
 
   constructor(
     private bottomSheetRef: MatBottomSheetRef<PhotoUploadComponent>,
-    @Inject(MAT_BOTTOM_SHEET_DATA) public data: { entityType: string; entityId: number }) {
+    @Inject(MAT_BOTTOM_SHEET_DATA) public data: { entityType: string; aliasName: string }) {
     this.entityType = data.entityType;
-    this.entityId = data.entityId;
+    this.aliasName = data.aliasName;
   }
 
   onFileSelected(event: Event): void {
@@ -65,7 +65,7 @@ export class PhotoUploadComponent {
   uploadPhoto(file: File | null): void {
     const service = this.entityType === 'person' ? this.personService : this.placeService;
 
-    service.uploadPhoto(this.entityId, file).subscribe({
+    service.uploadPhoto(this.aliasName, file).subscribe({
       next: (newPhotoUrl) => {
         this._snackBar.open('Foto atualizada com sucesso.', 'Ok');
         this.bottomSheetRef.dismiss(newPhotoUrl);

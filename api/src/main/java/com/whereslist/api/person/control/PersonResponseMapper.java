@@ -24,7 +24,6 @@ public class PersonResponseMapper {
         }
 
         return new PersonResponseDTO(
-                person.getId(),
                 person.getName(),
                 photoUrl,
                 person.getAlias().getAliasName(),
