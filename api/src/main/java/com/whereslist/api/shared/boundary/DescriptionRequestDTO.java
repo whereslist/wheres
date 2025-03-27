@@ -1,3 +1,3 @@
-package com.whereslist.api.person.boundary;
+package com.whereslist.api.shared.boundary;
 
 public record DescriptionRequestDTO(String description) {}

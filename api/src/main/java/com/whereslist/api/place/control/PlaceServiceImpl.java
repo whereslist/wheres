@@ -199,6 +199,14 @@ public class PlaceServiceImpl implements PlaceService {
     }
 
     @Override
+    public void updateDescription(String aliasName, String description) {
+        var place = getPlaceByAliasName(aliasName);
+        place.setDescription(description);
+        var placeUpdated = placeRepository.save(place);
+        placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(placeUpdated));
+    }
+
+    @Override
     @Transactional
     public void updateAlias(String aliasName, String aliasNameUpdated) {
 
@@ -268,6 +276,11 @@ public class PlaceServiceImpl implements PlaceService {
 
     @Override
     @Transactional
+    public boolean delete(String aliasName) {
+        return false;
+    }
+
+
     public boolean delete(Long placeId) {
 
         var account = getCurrentAccount();

@@ -1,4 +1,4 @@
-package com.whereslist.api.place.boundary;
+package com.whereslist.api.shared.boundary;
 
 public record NameRequestDTO(String name) {
 }

@@ -1,6 +1,8 @@
 package com.whereslist.api.person.boundary;
 
 import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
+import com.whereslist.api.shared.boundary.DescriptionRequestDTO;
+import com.whereslist.api.shared.boundary.NameRequestDTO;
 import com.whereslist.api.shared.validation.annotation.ValidImageFile;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

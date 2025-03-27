@@ -5,14 +5,13 @@ import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
 import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.openingHour.entity.OpeningHour;
+import com.whereslist.api.shared.boundary.DescriptionRequestDTO;
+import com.whereslist.api.shared.boundary.NameRequestDTO;
 import com.whereslist.api.shared.validation.annotation.ValidImageFile;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -95,6 +94,13 @@ public class PlaceController {
         return ResponseEntity.ok().build();
     }
 
+    @PatchMapping("/protected/places/{aliasName}/patch-description")
+    public ResponseEntity<Void> patchDescription(@PathVariable @NotBlank String aliasName,
+                                                 @RequestBody(required = false) @Valid DescriptionRequestDTO descriptionRequestDTO) {
+        placeService.updateDescription(aliasName, descriptionRequestDTO.description());
+        return ResponseEntity.ok().build();
+    }
+
     @PatchMapping("/protected/places/{aliasName}/patch-alias")
     public ResponseEntity<Void> patchAliasName(@PathVariable @NotBlank String aliasName,
                                                @RequestBody(required = false) @Valid AliasNameRequestDTO aliasNameRequestDTO) {
@@ -129,9 +135,9 @@ public class PlaceController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    @DeleteMapping("/private/places/{placeId}")
-    public ResponseEntity<Void> delete(@PathVariable(required = false) @NotNull @Positive @NonNull Long placeId) {
-        if (placeService.delete(placeId)) {
+    @DeleteMapping("/private/places/{aliasName}")
+    public ResponseEntity<Void> delete(@PathVariable @NotBlank String aliasName) {
+        if (placeService.delete(aliasName)) {
             return ResponseEntity.noContent().build();
         }
         return ResponseEntity.notFound().build();
