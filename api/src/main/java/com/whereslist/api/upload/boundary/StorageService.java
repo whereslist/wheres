@@ -6,8 +6,9 @@ public interface StorageService {
 
     String uploadFile(MultipartFile file);
 
-    boolean isFileValid(MultipartFile file);
+    boolean isInvalidFile(MultipartFile file);
 
     String load(String filename);
 
+    void deleteFile(String filename);
 }

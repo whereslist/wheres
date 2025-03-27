@@ -6,8 +6,6 @@ import com.whereslist.api.elasticsearch.person.PersonElasticsearchService;
 import com.whereslist.api.person.boundary.PersonProfileResponseDTO;
 import com.whereslist.api.person.boundary.PersonResponseDTO;
 import com.whereslist.api.person.boundary.PersonService;
-import com.whereslist.api.person.entity.Person;
-import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;
 import com.whereslist.api.upload.boundary.StorageService;
@@ -40,8 +38,8 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     public PersonResponseDTO getCurrentPerson() {
-        Account account = getCurrentAccount();
-        Person person = account.getPerson();
+        var account = getCurrentAccount();
+        var person = account.getPerson();
         return personResponseMapper.toPersonDTO(person);
     }
 
@@ -59,70 +57,78 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     @Transactional
-    public void updatePublicName(String name) {
-        Person person = getCurrentAccount().getPerson();
+    public void updateName(String aliasName, String name) {
+        var person = getCurrentAccount().getPerson();
         person.setName(name);
-        Person personUpdated = personRepository.save(person);
+        var personUpdated = personRepository.save(person);
         personElasticsearchService.savePerson(personUpdated);
         accountService.refreshUserDetail(getCurrentAccount().getUsername());
     }
 
     @Override
     @Transactional
-    public void updateDescription(String description) {
-        Person person = getCurrentAccount().getPerson();
+    public void updateDescription(String aliasName, String description) {
+        var person = getCurrentAccount().getPerson();
         person.setDescription(description);
-        Person personUpdated = personRepository.save(person);
+        var personUpdated = personRepository.save(person);
         personElasticsearchService.savePerson(personUpdated);
         accountService.refreshUserDetail(getCurrentAccount().getUsername());
     }
 
     @Override
     @Transactional
-    public void updateAlias(String aliasName) {
+    public void updateAlias(String aliasName, String aliasNameUpdated) {
 
-        if (isAliasNameExists(aliasName)) {
-            throw new ElementAlreadyPresentException(aliasName);
+        if (isAliasNameExists(aliasNameUpdated)) {
+            throw new ElementAlreadyPresentException(aliasNameUpdated);
         }
 
-        Person person = getCurrentAccount().getPerson();
-        person.getAlias().setAliasName(aliasName);
-        Person personUpdated = personRepository.save(person);
+        var person = getCurrentAccount().getPerson();
+        person.getAlias().setAliasName(aliasNameUpdated);
+        var personUpdated = personRepository.save(person);
         personElasticsearchService.savePerson(personUpdated);
         accountService.refreshUserDetail(getCurrentAccount().getUsername());
     }
 
     @Override
     @Transactional
-    public String uploadPhoto(Long personId, MultipartFile file) {
+    public String uploadPhoto(String aliasName, MultipartFile file) {
 
-        if (!storageService.isFileValid(file)) {
-            return removePhoto(personId);
+        if (storageService.isInvalidFile(file)) {
+            return removePhoto(aliasName);
         }
 
-        String fileName = storageService.uploadFile(file);
+        var account = getCurrentAccount();
+        var person = account.getPerson();
+        var fileName = storageService.uploadFile(file);
 
-        personRepository.findById(personId).ifPresent(person -> {
-            person.setPhotoUrl(fileName);
-            personRepository.save(person);
-        });
-        accountService.refreshUserDetail(getCurrentAccount().getUsername());
+        person.setPhotoUrl(fileName);
+        personRepository.save(person);
+
+        accountService.refreshUserDetail(account.getUsername());
         return storageService.load(fileName);
     }
 
     @Override
     @Transactional
-    public String removePhoto(Long personId) {
-        personRepository.findById(personId).ifPresent(person -> {
-            person.setPhotoUrl(null);
-            personRepository.save(person);
-        });
-        accountService.refreshUserDetail(getCurrentAccount().getUsername());
+    public String removePhoto(String aliasName) {
+
+        var account = getCurrentAccount();
+        var person = account.getPerson();
+
+        if (person.getPhotoUrl() != null) {
+            storageService.deleteFile(person.getPhotoUrl());
+        }
+
+        person.setPhotoUrl(null);
+        personRepository.save(person);
+
+        accountService.refreshUserDetail(account.getUsername());
         return null;
     }
 
     private Account getCurrentAccount() {
-        return accountService.getAccount().orElseThrow(AccountNotFoundException::new);
+        return accountService.getAccount().orElseThrow(RecordNotFoundException::new);
     }
 
 }

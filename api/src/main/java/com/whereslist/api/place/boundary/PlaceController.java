@@ -7,6 +7,7 @@ import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.openingHour.entity.OpeningHour;
 import com.whereslist.api.shared.boundary.DescriptionRequestDTO;
 import com.whereslist.api.shared.boundary.NameRequestDTO;
+import com.whereslist.api.shared.util.ResponseEntityUtil;
 import com.whereslist.api.shared.validation.annotation.ValidImageFile;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -39,11 +40,7 @@ public class PlaceController {
 
     @GetMapping("/protected/places/{aliasName}/photo-url")
     public ResponseEntity<String> getPhotoUrl(@PathVariable @NotBlank String aliasName) {
-        String photoUrl = placeService.getPhotoUrlByPlace(aliasName);
-        if (photoUrl == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(photoUrl);
+        return ResponseEntityUtil.createResponse(() -> placeService.getPhotoUrlByPlace(aliasName));
     }
 
     @GetMapping("/private/places")
@@ -53,38 +50,22 @@ public class PlaceController {
 
     @GetMapping("/protected/places/{aliasName}/opening-hours")
     public ResponseEntity<List<OpeningHour>> getOpeningHours(@PathVariable @NotBlank String aliasName) {
-        List<OpeningHour> openingHours = placeService.getOpeningHoursByPlace(aliasName);
-        if (openingHours == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(openingHours);
+        return ResponseEntityUtil.createResponse(() -> placeService.getOpeningHoursByPlace(aliasName));
     }
 
     @GetMapping("/protected/places/{aliasName}/closed-days")
     public ResponseEntity<List<ClosedDay>> getClosedDays(@PathVariable @NotBlank String aliasName) {
-        List<ClosedDay> closedDays = placeService.getClosedDaysByPlace(aliasName);
-        if (closedDays == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(closedDays);
+        return ResponseEntityUtil.createResponse(() -> placeService.getClosedDaysByPlace(aliasName));
     }
 
     @GetMapping("/protected/places/{aliasName}/address")
     public ResponseEntity<Address> getAddress(@PathVariable @NotBlank String aliasName) {
-        Address address = placeService.getAddressByPlace(aliasName);
-        if (address == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(address);
+        return ResponseEntityUtil.createResponse(() -> placeService.getAddressByPlace(aliasName));
     }
 
     @GetMapping("/protected/places/{aliasName}/category")
     public ResponseEntity<Category> getCategory(@PathVariable @NotBlank String aliasName) {
-        Category category = placeService.getCategoryByPlace(aliasName);
-        if (category == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(category);
+        return ResponseEntityUtil.createResponse(() -> placeService.getCategoryByPlace(aliasName));
     }
 
     @PatchMapping("/protected/places/{aliasName}/patch-name")

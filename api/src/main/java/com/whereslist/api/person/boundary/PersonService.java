@@ -1,9 +1,7 @@
 package com.whereslist.api.person.boundary;
 
+import com.whereslist.api.shared.boundary.BaseProfileService;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
-import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
-import com.whereslist.api.shared.exception.RecordNotFoundException;
-import org.springframework.web.multipart.MultipartFile;
 
 /**
  * Service interface for managing person-related operations.
@@ -13,7 +11,7 @@ import org.springframework.web.multipart.MultipartFile;
  * @author Pedro Lucas
  * @since 1.0
  */
-public interface PersonService {
+public interface PersonService extends BaseProfileService<PersonProfileResponseDTO> {
 
     /**
      * Retrieves the current person associated with the authenticated account.
@@ -22,51 +20,4 @@ public interface PersonService {
      * @throws AccountNotFoundException if no account is found for the current user.
      */
     PersonResponseDTO getCurrentPerson();
-
-    /**
-     * Finds a person by their alias name.
-     *
-     * @param aliasName the alias name of the person to be retrieved.
-     * @return a {@link PersonProfileResponseDTO} containing the person's details if found.
-     * @throws RecordNotFoundException if no person is found with the given alias name.
-     */
-    PersonProfileResponseDTO findByAliasName(String aliasName);
-
-    /**
-     * Checks if a person with the given alias name exists.
-     *
-     * @param aliasName the alias name to check for existence.
-     * @return true if a person with the alias name exists, false otherwise.
-     */
-    boolean isAliasNameExists(String aliasName);
-
-    /**
-     * Updates the public name of the current person associated with the authenticated account.
-     *
-     * @param name the new public name for the person.
-     * @throws AccountNotFoundException if no account is found for the current user.
-     */
-    void updatePublicName(String name);
-
-    /**
-     * Updates the description of the current person associated with the authenticated account.
-     *
-     * @param description the new description for the person.
-     * @throws AccountNotFoundException if no account is found for the current user.
-     */
-    void updateDescription(String description);
-
-    /**
-     * Updates the alias name of the current person associated with the authenticated account.
-     * If the alias name already exists, an exception is thrown.
-     *
-     * @param aliasName the new alias name for the person.
-     * @throws AccountNotFoundException       if no account is found for the current user.
-     * @throws ElementAlreadyPresentException if the alias name already exists.
-     */
-    void updateAlias(String aliasName);
-
-    String uploadPhoto(Long personId, MultipartFile file);
-
-    String removePhoto(Long personId);
 }

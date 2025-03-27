@@ -4,9 +4,7 @@ import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.openingHour.entity.OpeningHour;
-import com.whereslist.api.place.entity.Place;
 import com.whereslist.api.shared.boundary.BaseProfileService;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -32,4 +30,5 @@ public interface PlaceService extends BaseProfileService<PlaceResponseDTO> {
 
     void updateCategory(String aliasName, Long categoryId);
 
+    boolean delete(String aliasName);
 }

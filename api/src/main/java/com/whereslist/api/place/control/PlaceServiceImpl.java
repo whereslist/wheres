@@ -8,7 +8,7 @@ import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.alias.boundary.AliasRequestDTO;
 import com.whereslist.api.alias.boundary.AliasService;
 import com.whereslist.api.alias.entity.AliasType;
-import com.whereslist.api.category.control.CategoryServiceImpl;
+import com.whereslist.api.category.boundary.CategoryService;
 import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.closedDays.control.ClosedDayRequestMapper;
 import com.whereslist.api.closedDays.entity.ClosedDay;
@@ -44,7 +44,7 @@ public class PlaceServiceImpl implements PlaceService {
     private final PlaceElasticsearchRepository placeElasticsearchRepository;
     private final AliasService aliasService;
     private final AddressService addressService;
-    private final CategoryServiceImpl categoryServiceImpl;
+    private final CategoryService categoryService;
     private final OpeningHourService openingHourService;
     private final AccountService accountService;
     private final PlaceOwnerService placeOwnerService;
@@ -58,7 +58,7 @@ public class PlaceServiceImpl implements PlaceService {
                             PlaceElasticsearchRepository placeElasticsearchRepository,
                             AliasService aliasService,
                             AddressService addressService,
-                            CategoryServiceImpl categoryServiceImpl,
+                            CategoryService categoryService,
                             OpeningHourService openingHourService,
                             AccountService accountService,
                             PlaceOwnerService placeOwnerService,
@@ -71,7 +71,7 @@ public class PlaceServiceImpl implements PlaceService {
         this.placeElasticsearchRepository = placeElasticsearchRepository;
         this.aliasService = aliasService;
         this.addressService = addressService;
-        this.categoryServiceImpl = categoryServiceImpl;
+        this.categoryService = categoryService;
         this.openingHourService = openingHourService;
         this.accountService = accountService;
         this.placeOwnerService = placeOwnerService;
@@ -160,7 +160,7 @@ public class PlaceServiceImpl implements PlaceService {
 
         var address = addressService.create(placeCreateRequestDTO.address());
 
-        var category = categoryServiceImpl.findById(placeCreateRequestDTO.categoryId());
+        var category = categoryService.findById(placeCreateRequestDTO.categoryId());
 
         var openingHours = placeCreateRequestDTO.openingHours() != null
                 ? placeCreateRequestDTO.openingHours().stream()
@@ -240,7 +240,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Transactional
     public void updateCategory(String aliasName, Long categoryId) {
         var place = getPlaceByAliasName(aliasName);
-        var category = categoryServiceImpl.findById(categoryId);
+        var category = categoryService.findById(categoryId);
         place.setCategory(category);
         var placeUpdated = placeRepository.save(place);
         placeElasticsearchRepository.save(this.placeRequestMapper.toPlaceDocument(placeUpdated));
@@ -250,7 +250,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Transactional
     public String uploadPhoto(String aliasName, MultipartFile file) {
 
-        if (!storageService.isFileValid(file)) {
+        if (storageService.isInvalidFile(file)) {
             return removePhoto(aliasName);
         }
 
@@ -267,6 +267,10 @@ public class PlaceServiceImpl implements PlaceService {
     @Transactional
     public String removePhoto(String aliasName) {
         var place = getPlaceByAliasName(aliasName);
+
+        if (place.getPhotoUrl() != null) {
+            storageService.deleteFile(place.getPhotoUrl());
+        }
 
         place.setPhotoUrl(null);
         placeRepository.save(place);

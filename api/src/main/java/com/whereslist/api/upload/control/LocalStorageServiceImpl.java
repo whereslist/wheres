@@ -46,13 +46,23 @@ public class LocalStorageServiceImpl implements StorageService {
     }
 
     @Override
-    public boolean isFileValid(MultipartFile file) {
-        return file != null && !file.isEmpty() && !"removed".equals(file.getOriginalFilename());
+    public boolean isInvalidFile(MultipartFile file) {
+        return file == null || file.isEmpty() || "removed".equals(file.getOriginalFilename());
     }
 
     @Override
     public String load(String fileName) {
         return baseUrl + fileName;
+    }
+
+    @Override
+    public void deleteFile(String fileName) {
+        try {
+            Path filePath = rootLocation.resolve(fileName);
+            Files.deleteIfExists(filePath);
+        } catch (IOException e) {
+            throw new IllegalArgumentException("Failed to delete file");
+        }
     }
 
     private void init() {
