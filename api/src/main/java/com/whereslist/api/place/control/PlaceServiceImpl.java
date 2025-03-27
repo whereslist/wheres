@@ -10,7 +10,6 @@ import com.whereslist.api.alias.boundary.AliasService;
 import com.whereslist.api.alias.entity.AliasType;
 import com.whereslist.api.category.control.CategoryServiceImpl;
 import com.whereslist.api.category.entity.Category;
-import com.whereslist.api.city.entity.City;
 import com.whereslist.api.closedDays.control.ClosedDayRequestMapper;
 import com.whereslist.api.closedDays.entity.ClosedDay;
 import com.whereslist.api.elasticsearch.place.PlaceElasticsearchRepository;

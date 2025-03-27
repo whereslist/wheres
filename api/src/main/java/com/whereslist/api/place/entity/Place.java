@@ -4,23 +4,22 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.whereslist.api.address.entity.Address;
 import com.whereslist.api.addressLine.entity.AddressLine;
-import com.whereslist.api.alias.entity.Alias;
 import com.whereslist.api.category.entity.Category;
 import com.whereslist.api.city.entity.City;
 import com.whereslist.api.district.entity.District;
 import com.whereslist.api.placeOwner.entity.PlaceOwner;
 import com.whereslist.api.service.entity.Service;
 import com.whereslist.api.shared.exception.*;
+import com.whereslist.api.shared.model.BaseProfile;
 import com.whereslist.api.shared.model.Information;
 import com.whereslist.api.shared.model.PhoneNumber;
 import com.whereslist.api.timezone.entity.TimeZone;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
-import org.hibernate.validator.constraints.Length;
 
+import java.io.Serial;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
@@ -32,52 +31,21 @@ import java.util.Set;
  * @since 1.0
  */
 @Entity
-@Table(indexes = @Index(name = "idx_name", columnList = "name"), name = "places")
+@Table(name = "places", indexes = @Index(name = "idx_name", columnList = "name"))
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@EqualsAndHashCode(of = "id")
-@ToString(of = {"id", "name"})
-public final class Place {
+@EqualsAndHashCode(callSuper = true)
+@ToString(callSuper = true)
+public final class Place extends BaseProfile {
 
-    /**
-     * The unique identifier of the place.
-     */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Serial
+    private static final long serialVersionUID = -8713574154798481798L;
 
     @ManyToOne(cascade = CascadeType.PERSIST, optional = false)
     @JsonIgnore
     private PlaceOwner placeOwner;
-
-    /**
-     * The alias of the place.
-     */
-    @OneToOne(cascade = CascadeType.ALL)
-    private Alias alias;
-
-    /**
-     * The name of the place.
-     */
-    @Column(length = 60, nullable = false)
-    @Length(min = 1, max = 60)
-    @NotBlank(message = "The name cannot be blank")
-    private String name;
-
-    /**
-     * (Optional) The photo of the place.
-     */
-    @Column(name = "photo_url")
-    private String photoUrl;
-
-    /**
-     * (Optional) The optional description of the place.
-     */
-    @Column(length = 120)
-    @Length(max = 120)
-    private String description;
 
     /**
      * (Optional) The address of the place.
@@ -91,7 +59,6 @@ public final class Place {
      * (Optional) The phone number of the place.
      */
     @Embedded
-    // @Valid
     private PhoneNumber phoneNumber = new PhoneNumber();
 
     /**
