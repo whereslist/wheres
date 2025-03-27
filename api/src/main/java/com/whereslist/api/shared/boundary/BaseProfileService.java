@@ -16,14 +16,6 @@ public interface BaseProfileService<T> {
     T findByAliasName(String aliasName);
 
     /**
-     * Checks if an entity with the given alias name exists.
-     *
-     * @param aliasName the alias name to check for existence.
-     * @return true if an entity with the alias name exists, false otherwise.
-     */
-    boolean isAliasNameExists(String aliasName);
-
-    /**
      * Updates the name of the entity.
      *
      * @param name the new name for the entity.

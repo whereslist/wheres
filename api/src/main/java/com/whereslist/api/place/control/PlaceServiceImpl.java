@@ -93,11 +93,6 @@ public class PlaceServiceImpl implements PlaceService {
     }
 
     @Override
-    public boolean isAliasNameExists(String aliasName) {
-        return placeRepository.findByAliasName(aliasName).isPresent();
-    }
-
-    @Override
     public boolean isOpen(String aliasName) {
         var place = getPlaceByAliasName(aliasName);
         return Optional.ofNullable(place)
@@ -210,7 +205,9 @@ public class PlaceServiceImpl implements PlaceService {
     @Transactional
     public void updateAlias(String aliasName, String aliasNameUpdated) {
 
-        if (isAliasNameExists(aliasNameUpdated)) {
+        var isAliasNameExists = aliasService.isAliasNameExists(aliasNameUpdated);
+
+        if (isAliasNameExists) {
             throw new ElementAlreadyPresentException(aliasNameUpdated);
         }
 

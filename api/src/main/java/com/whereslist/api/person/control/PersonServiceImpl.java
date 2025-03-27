@@ -51,11 +51,6 @@ public class PersonServiceImpl implements PersonService {
     }
 
     @Override
-    public boolean isAliasNameExists(String aliasName) {
-        return personRepository.findByAliasName(aliasName).isPresent();
-    }
-
-    @Override
     @Transactional
     public void updateName(String aliasName, String name) {
         var person = getCurrentAccount().getPerson();
@@ -79,7 +74,9 @@ public class PersonServiceImpl implements PersonService {
     @Transactional
     public void updateAlias(String aliasName, String aliasNameUpdated) {
 
-        if (isAliasNameExists(aliasNameUpdated)) {
+        var isAliasNameExists = personRepository.findByAliasName(aliasNameUpdated).isPresent();
+
+        if (isAliasNameExists) {
             throw new ElementAlreadyPresentException(aliasNameUpdated);
         }
 

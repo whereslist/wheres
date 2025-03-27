@@ -38,8 +38,16 @@ import java.util.List;
 @EnableRedisIndexedHttpSession
 public class SecurityConfig<S extends Session> {
 
-    private static final String[] SWAGGER_WHITELIST = {"/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/swagger-resources"};
-    private static final String[] WHITELIST = {"/h2-console/**"};
+    private static final String[] SWAGGER_WHITELIST = {
+            "/swagger-ui/**",
+            "/v3/api-docs/**",
+            "/swagger-resources/**",
+            "/swagger-resources"
+    };
+    private static final String[] WHITELIST = {
+            "/h2-console/**"
+    };
+
     @Value("${file.upload.path}")
     private String path;
 

@@ -16,10 +16,6 @@ export class PersonService {
     return this.httpClient.get<any>(`${this.url}/public/persons/by-alias/${aliasName}`);
   }
 
-  isAliasNameExists(aliasName: string): Observable<boolean> {
-    return this.httpClient.get<boolean>(`${this.url}/public/persons/${aliasName}`);
-  }
-
   getCurrentPerson(): Observable<PersonResponse> {
     return this.httpClient.get<PersonResponse>(`${this.url}/auth/persons/current`);
   }
