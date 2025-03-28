@@ -21,6 +21,8 @@ export class FormPhotoComponent implements OnInit {
   @Output() photoSelected = new EventEmitter<File | null>();
 
   public photoUrl: string | null = null;
+  public selectedFileName: string | undefined = undefined;
+  public selectedFileSize: number | undefined = undefined;
 
   private dialog = inject(MatDialog);
 
@@ -30,6 +32,8 @@ export class FormPhotoComponent implements OnInit {
 
   public onFileSelected(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0];
+    this.selectedFileName = file?.name;
+    this.selectedFileSize = file?.size;
     if (file) {
       const reader = new FileReader();
 
@@ -44,6 +48,19 @@ export class FormPhotoComponent implements OnInit {
 
       this.photoSelected.emit(file);
     }
+  }
+
+  public formatFileName(): string {
+    return this.selectedFileName ?
+      this.selectedFileName + " (" + this.getPhotoSize() + " MB)" : 'Nenhum arquivo selecionado';
+  }
+
+  private getPhotoSize(): string {
+    return this.selectedFileSize ? this.toMB(this.selectedFileSize) : '';
+  }
+
+  private toMB(bytes: number): string {
+    return (bytes / 1024 / 1024).toFixed(2);
   }
 
   public onFileRemoved(): void {

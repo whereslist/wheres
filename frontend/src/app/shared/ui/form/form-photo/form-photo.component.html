@@ -2,13 +2,29 @@
   <avatar
     [name]="'foto'"
     [photoUrl]="photoUrl!"
-    [height]="'150px'"
-    [width]="'150px'"
-    borderRadius="49%"
+    [height]="'170px'"
+    [width]="'170px'"
   ></avatar>
-  <input
-    type="file"
-    accept="image/*"
-    (change)="onFileSelected($event)"
-  >
+  <div class="file-input-container">
+    <input
+      hidden
+      id="file-input"
+      type="file"
+      accept="image/*"
+      (change)="onFileSelected($event)"
+      class="file-input"
+    >
+    <h4>Escolher imagem</h4>
+    <p>
+      Máximo 20 MB.
+    </p>
+    <span class="file-input-wrapper">
+      <label for="file-input" class="file-input-label">
+        Escolher...
+      </label>
+      <span class="file-name">
+        {{ formatFileName() }}
+      </span>
+    </span>
+  </div>
 </div>
