@@ -5,6 +5,7 @@ export interface PlaceResponse {
   name: string;
   photoUrl?: string;
   aliasName: string;
+  description: string;
   category: CategoryResponse;
   isOpen: boolean;
   isCommercial: boolean;

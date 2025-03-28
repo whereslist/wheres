@@ -70,6 +70,18 @@ export class PlacesEditComponent implements OnInit {
           fetchData: this.placeResponse?.name
         },
         {
+          name: 'description',
+          type: 'text',
+          label: 'Descrição',
+          appearance: 'outline',
+          icon: 'edit',
+          saveData: (data: any) => this.placeService.patchDescription({
+            aliasName: this.placeResponse?.aliasName,
+            description: data
+          }),
+          fetchData: this.placeResponse?.description
+        },
+        {
           name: 'aliasName',
           type: 'text',
           label: 'Apelido',

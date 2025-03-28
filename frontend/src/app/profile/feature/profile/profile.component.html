@@ -17,11 +17,10 @@
           }
           <ng-content select="[extraHeader]"></ng-content>
         </header>
-
-        <span class="profile-alias">&amp;{{ data.aliasName }}</span>
         @if (config.showCategory) {
           <span class="profile-category">{{ data.category.name }}</span>
         }
+        <span class="profile-alias">&amp;{{ data.aliasName }}</span>
         @if (data.description) {
           <p class="profile-description">{{ data.description }}</p>
         }

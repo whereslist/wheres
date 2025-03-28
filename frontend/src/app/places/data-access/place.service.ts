@@ -38,6 +38,11 @@ export class PlaceService {
     return this.httpClient.patch<any>(`${this.url}/protected/places/${aliasName}/patch-name`, data);
   }
 
+  patchDescription(data: any): Observable<any> {
+    const aliasName = data.aliasName;
+    return this.httpClient.patch<any>(`${this.url}/protected/places/${aliasName}/patch-description`, data);
+  }
+
   patchAliasName(data: any): Observable<any> {
     const aliasName = data.aliasNameCurrent;
     return this.httpClient.patch<any>(`${this.url}/protected/places/${aliasName}/patch-alias`, data);

@@ -29,10 +29,14 @@
 }
 
 .profile-description {
-  font-size: 16px;
+  font-size: 15px;
+  color: #262626;
+  line-height: 1.5;
+  word-break: break-word;
 }
 
 .profile-category {
+  font-style: italic;
   font-size: 18px;
   color: #777;
 }
