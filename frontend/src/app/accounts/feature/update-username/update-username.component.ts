@@ -1,16 +1,16 @@
 import {Component, inject, OnInit} from '@angular/core';
 
 import {AccountService} from '../../data-access/account.service';
-import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../shared/data-access/model/page-config";
+import {DynamicPageComponent} from "../../../shared/ui/dynamic-page/dynamic-page.component";
 
 @Component({
   selector: 'update-username',
   standalone: true,
   imports: [
-    UpdateFormComponent
+    DynamicPageComponent
   ],
   templateUrl: './update-username.component.html'
 })

@@ -1,15 +1,15 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
-import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../shared/data-access/model/page-config";
+import {DynamicPageComponent} from "../../../shared/ui/dynamic-page/dynamic-page.component";
 
 @Component({
   selector: 'update-gender',
   standalone: true,
   imports: [
-    UpdateFormComponent
+    DynamicPageComponent
   ],
   templateUrl: './update-gender.component.html',
   styleUrl: './update-gender.component.css'

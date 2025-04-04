@@ -1,16 +1,16 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
-import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {NationalityService} from "../../../nationalities/data-access/nationality.service";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../shared/data-access/model/page-config";
+import {DynamicPageComponent} from "../../../shared/ui/dynamic-page/dynamic-page.component";
 
 @Component({
   selector: 'update-nationality',
   standalone: true,
   imports: [
-    UpdateFormComponent
+    DynamicPageComponent
   ],
   templateUrl: './update-nationality.component.html',
 })

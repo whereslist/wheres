@@ -2,17 +2,17 @@ import {Component, inject, OnInit} from '@angular/core';
 import {PlaceResponse} from 'src/app/places/data-access/place-response';
 import {PlaceService} from 'src/app/places/data-access/place.service';
 import {SelectionPlaceService} from '../../../places/data-access/selection-place.service';
-import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {PageConfig} from "../../../shared/data-access/model/page-config";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
 import {CategoryService} from "../../../categories/data-access/category.service";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
+import {DynamicPageComponent} from "../../../shared/ui/dynamic-page/dynamic-page.component";
 
 @Component({
   selector: 'places-edit',
   standalone: true,
   imports: [
-    UpdateFormComponent
+    DynamicPageComponent
   ],
   templateUrl: './places-edit.component.html',
   styleUrl: './places-edit.component.css'

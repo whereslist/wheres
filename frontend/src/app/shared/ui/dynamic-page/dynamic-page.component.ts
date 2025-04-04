@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, Input, ViewChild, ViewContainerRef} from '@angular/core';
+import {AfterViewInit, Component, Input, OnInit, ViewChild, ViewContainerRef} from '@angular/core';
 import {getRegisteredPage} from "../registry/registry-page";
 import {FormConfig} from "../../data-access/model/form-config";
 import {PageConfig} from "../../data-access/model/page-config";
@@ -16,10 +16,12 @@ interface DynamicPageComponentInstance {
   templateUrl: './dynamic-page.component.html',
   styleUrl: './dynamic-page.component.css'
 })
-export class DynamicPageComponent implements AfterViewInit {
+export class DynamicPageComponent implements AfterViewInit, OnInit {
+
   @Input() pageConfig!: PageConfig;
   @Input() formConfig!: FormConfig;
-  @Input() initialData?: any;
+
+  initialData?: any;
 
   @ViewChild('pageContainer', {read: ViewContainerRef, static: true})
   pageContainer!: ViewContainerRef;
@@ -32,6 +34,16 @@ export class DynamicPageComponent implements AfterViewInit {
       instance.formConfig = this.formConfig;
       instance.pageConfig = this.pageConfig;
       instance.initialData = this.initialData;
+    }
+  }
+
+  ngOnInit(): void {
+    if (this.formConfig?.fetchData) {
+      if (typeof this.formConfig?.fetchData === 'function') {
+        this.formConfig?.fetchData().subscribe((data: any) => this.initialData = data);
+      } else {
+        this.initialData = this.formConfig?.fetchData;
+      }
     }
   }
 }

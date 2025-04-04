@@ -1,13 +1,13 @@
 import {Component, inject} from '@angular/core';
 import {AccountService} from '../../data-access/account.service';
-import {UpdateFormComponent} from "../../../shared/ui/update-form/update-form.component";
 import {PageConfig} from "../../../shared/data-access/model/page-config";
 import {FormConfig} from "../../../shared/data-access/model/form-config";
+import {DynamicPageComponent} from "../../../shared/ui/dynamic-page/dynamic-page.component";
 
 @Component({
   selector: 'app-update-password',
   standalone: true,
-  imports: [UpdateFormComponent],
+  imports: [DynamicPageComponent],
   templateUrl: './update-password.component.html',
   styleUrls: ['../../ui/account-form.component.css']
 })

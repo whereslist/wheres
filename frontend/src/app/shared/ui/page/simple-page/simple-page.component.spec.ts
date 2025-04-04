@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UpdateFormComponent } from './update-form.component';
+import { SimplePageComponent } from './simple-page.component';
 
-describe('UpdateFormComponent', () => {
-  let component: UpdateFormComponent;
-  let fixture: ComponentFixture<UpdateFormComponent>;
+describe('SimplePageComponent', () => {
+  let component: SimplePageComponent;
+  let fixture: ComponentFixture<SimplePageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UpdateFormComponent]
+      imports: [SimplePageComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(UpdateFormComponent);
+    fixture = TestBed.createComponent(SimplePageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
