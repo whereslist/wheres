@@ -3,7 +3,7 @@ import {MatCardModule} from '@angular/material/card';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatIconModule} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
-import {WheresLogoComponent} from '../../../shared/ui/wheres-logo/wheres-logo.component';
+import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import {MatButtonModule} from '@angular/material/button';
 import {FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 
@@ -55,7 +55,7 @@ export class LoginComponent {
         next: () => {
           window.location.href = '/feed';
         },
-        error: (error) => {
+        error: () => {
           this._snackBar.open('Falha no login. Verifique suas informações.', 'Fechar');
         }
       });

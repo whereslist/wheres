@@ -8,7 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, RouterLink } from '@angular/router';
 import { AccountService } from 'src/app/accounts/data-access/account.service';
-import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
+import { WheresLogoComponent } from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 
 @Component({
   selector: 'app-find-account',

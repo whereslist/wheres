@@ -9,15 +9,15 @@ import {NavigationService} from "../../../shared/data-access/navigation.service"
 import {DynamicPageComponent} from "../../../shared/ui/dynamic-page/dynamic-page.component";
 
 @Component({
-  selector: 'places-edit',
+  selector: 'update-place',
   standalone: true,
   imports: [
     DynamicPageComponent
   ],
-  templateUrl: './places-edit.component.html',
-  styleUrl: './places-edit.component.css'
+  templateUrl: './update-place.html',
+  styleUrl: './update-place.css'
 })
-export class PlacesEditComponent implements OnInit {
+export class UpdatePlace implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig!: PageConfig;

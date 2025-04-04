@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
-import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
+import { WheresLogoComponent } from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import { AccountSecurityDetail } from '../../../accounts/data-access/model/account-security-detail';
 import { AccountSecurityDetailService } from 'src/app/accounts/data-access/account-secury-detail.service';
 import { MatSnackBar } from '@angular/material/snack-bar';

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
+import { WheresLogoComponent } from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 
 @Component({
   selector: 'page-not-found',

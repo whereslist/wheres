@@ -36,7 +36,6 @@ export class CreateUpdateFormComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.initForm();
-    console.log('in', this.initialData);
     if (!this.initialData) {
       this.fetchInitialFieldData();
     }
@@ -54,6 +53,10 @@ export class CreateUpdateFormComponent implements OnInit, OnChanges {
     } else {
       this.formValidationService.validateAllFormFields(this.form);
     }
+  }
+
+  public onPhotoSelected(file: File | null): void {
+    this.selectedPhoto = file;
   }
 
   private initForm(): void {
@@ -140,10 +143,6 @@ export class CreateUpdateFormComponent implements OnInit, OnChanges {
 
   private areValuesEqual(currentValue: any, initialData: any): boolean {
     return Object.entries(currentValue).every(([key, value]) => initialData[key] === value);
-  }
-
-  public onPhotoSelected(file: File | null): void {
-    this.selectedPhoto = file;
   }
 
 }

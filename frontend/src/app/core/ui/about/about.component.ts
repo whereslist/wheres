@@ -1,6 +1,6 @@
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChildren} from '@angular/core';
 import {RouterLink} from '@angular/router';
-import {WheresLogoComponent} from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
+import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import {MatButtonModule} from "@angular/material/button";
 import {MatIconModule} from "@angular/material/icon";
 import {CommonModule} from '@angular/common';

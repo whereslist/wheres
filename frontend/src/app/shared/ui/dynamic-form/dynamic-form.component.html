@@ -1,10 +1,10 @@
 @switch (formType) {
   @case ('form') {
-    <create-update-form
+    <simple-page
       [fields]="formConfig.fields"
       [saveData]="formConfig.saveData!"
       [initialData]="initialData">
-    </create-update-form>
+    </simple-page>
   }
   @case ('accordion') {
     <accordion-page

@@ -15,7 +15,7 @@ import {OpeningHourFormComponent} from 'src/app/opening-hour/ui/opening-hour-for
 import {
   WeeklyOpeningHourComponent
 } from 'src/app/opening-hour/feature/weekly-opening-hour/weekly-opening-hour.component';
-import {WheresLogoComponent} from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
+import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import {OpeningHourRequest} from 'src/app/opening-hour/data-access/model/opening-hour-request';
 import {ClosedDayRequest} from 'src/app/opening-hour/data-access/model/closed-day-request';
 import {PlaceRequest} from '../../data-access/place-request';

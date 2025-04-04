@@ -8,7 +8,7 @@ import {MatInputModule} from '@angular/material/input';
 import {MatRadioModule} from '@angular/material/radio';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {Router, RouterLink} from '@angular/router';
-import {WheresLogoComponent} from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
+import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import {AccountService} from 'src/app/accounts/data-access/account.service';
 import {AccountRequest} from 'src/app/accounts/data-access/model/account-request';
 import {NationalityFormComponent} from 'src/app/nationalities/feature/nationality-form/nationality-form.component';

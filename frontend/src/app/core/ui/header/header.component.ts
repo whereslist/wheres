@@ -4,7 +4,7 @@ import {MatToolbarModule} from '@angular/material/toolbar';
 import {CommonModule} from '@angular/common';
 import {ActivatedRoute, NavigationEnd, Router, RouterLink} from '@angular/router';
 import {SearchInputComponent} from '../../../search/feature/search-input/search-input.component';
-import {WheresLogoComponent} from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
+import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import {MatButton, MatButtonModule} from "@angular/material/button";
 import {MatDivider, MatDividerModule} from "@angular/material/divider";
 import {MatMenuItem, MatMenuModule} from "@angular/material/menu";

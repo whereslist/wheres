@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
 import { SearchInputComponent } from '../../../search/feature/search-input/search-input.component';
-import { WheresLogoComponent } from 'src/app/shared/ui/wheres-logo/wheres-logo.component';
+import { WheresLogoComponent } from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import { RouterLink } from '@angular/router';
 
 @Component({
