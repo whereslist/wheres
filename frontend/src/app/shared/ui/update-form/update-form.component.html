@@ -1,26 +1,5 @@
-<div class="horizontal-container">
-  <h2>
-    <go-back-button></go-back-button>
-    {{ pageConfig.title }}
-  </h2>
-  @if (pageConfig.description) {
-    <p>{{ pageConfig.description }}</p>
-  }
-  <div class="margin-container">
-    @if (pageConfig.type == 'form') {
-      <dynamic-form
-        [fields]="formConfig.fields"
-        [saveData]="formConfig.saveData!"
-        [initialData]="initialData">
-      </dynamic-form>
-    } @else if (pageConfig.type == 'accordion') {
-      <accordion-form
-        [formConfig]="formConfig"
-        [initialData]="initialData">
-      </accordion-form>
-    }
-    @if (pageConfig.footer) {
-      <h4>{{ pageConfig.footer }}</h4>
-    }
-  </div>
-</div>
+<dynamic-page
+  [pageConfig]="pageConfig"
+  [formConfig]="formConfig"
+  [initialData]="initialData">
+</dynamic-page>

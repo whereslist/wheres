@@ -6,7 +6,7 @@ import {RouterLink} from '@angular/router';
 import {PlaceResponse} from 'src/app/places/data-access/place-response';
 import {PlaceService} from 'src/app/places/data-access/place.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
-import {GoBackButtonComponent} from "../../../shared/ui/go-back-button/go-back-button.component";
+import {GoBackButtonComponent} from "../../../shared/ui/button/go-back-button/go-back-button.component";
 import {MatRipple} from "@angular/material/core";
 import {SelectionPlaceService} from "../../../places/data-access/selection-place.service";
 

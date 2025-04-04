@@ -1,25 +1,25 @@
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
-import {FormFieldComponent} from "../form-field/form-field.component";
+import {FormFieldComponent} from "../form/form-field/form-field.component";
 import {MatButtonModule} from "@angular/material/button";
 import {ChangeDetectorRef, Component, inject, Input, OnChanges, OnInit, SimpleChanges} from "@angular/core";
 import {forkJoin, Observable} from "rxjs";
-import {FormField} from "../../../data-access/model/form-field";
-import {FormValidationService} from "../../../data-access/form-validation.service";
-import {FormFactoryService} from "../../../data-access/form-factory.service";
+import {FormField} from "../../data-access/model/form-field";
+import {FormValidationService} from "../../data-access/form-validation.service";
+import {FormFactoryService} from "../../data-access/form-factory.service";
 import {MatSnackBar} from "@angular/material/snack-bar";
 
 @Component({
-  selector: 'dynamic-form',
+  selector: 'create-update-form',
   standalone: true,
   imports: [
     ReactiveFormsModule,
     FormFieldComponent,
     MatButtonModule
   ],
-  templateUrl: './dynamic-form.component.html',
-  styleUrls: ['./dynamic-form.component.css']
+  templateUrl: './create-update-form.component.html',
+  styleUrls: ['./create-update-form.component.css']
 })
-export class DynamicFormComponent implements OnInit, OnChanges {
+export class CreateUpdateFormComponent implements OnInit, OnChanges {
 
   @Input() fields!: FormField | FormField[];
   @Input() saveData!: (data: any) => Observable<any>;
@@ -36,6 +36,7 @@ export class DynamicFormComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.initForm();
+    console.log('in', this.initialData);
     if (!this.initialData) {
       this.fetchInitialFieldData();
     }

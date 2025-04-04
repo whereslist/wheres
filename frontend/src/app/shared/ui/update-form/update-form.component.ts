@@ -1,17 +1,19 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {DynamicFormComponent} from "../form/dynamic-form/dynamic-form.component";
+import {CreateUpdateFormComponent} from "../create-update-form/create-update-form.component";
 import {FormConfig} from "../../data-access/model/form-config";
-import {GoBackButtonComponent} from "../go-back-button/go-back-button.component";
+import {GoBackButtonComponent} from "../button/go-back-button/go-back-button.component";
 import {PageConfig} from "../../data-access/model/page-config";
-import {AccordionFormComponent} from "../accordion-form/accordion-form.component";
+import {AccordionPageComponent} from "../page/accordion-page/accordion-page.component";
+import {DynamicPageComponent} from "../dynamic-page/dynamic-page.component";
 
 @Component({
   selector: 'update-form',
   standalone: true,
   imports: [
-    DynamicFormComponent,
+    CreateUpdateFormComponent,
     GoBackButtonComponent,
-    AccordionFormComponent,
+    AccordionPageComponent,
+    DynamicPageComponent,
   ],
   templateUrl: './update-form.component.html',
   styleUrl: './update-form.component.css'

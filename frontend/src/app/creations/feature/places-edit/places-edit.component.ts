@@ -37,12 +37,13 @@ export class PlacesEditComponent implements OnInit {
     }
 
     this.pageConfig = {
-      type: 'accordion',
+      type: 'form',
       title: this.placeResponse?.name || '',
       description: 'Edite o seu lugar.'
     };
 
     this.formConfig = {
+      type: 'accordion',
       fields: [
         {
           name: 'photoUrl',

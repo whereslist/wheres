@@ -30,6 +30,7 @@ export class UpdatePublicNameComponent implements OnInit {
   ngOnInit() {
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
     this.formConfig = {
+      type: 'form',
       fields: [
         {
           name: 'name', type: 'text', label: 'Nome público', appearance: 'outline',

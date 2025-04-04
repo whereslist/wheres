@@ -1,5 +1,5 @@
 import {Component, Input} from '@angular/core';
-import {ButtonLinkComponent} from "../../../shared/ui/button-link/button-link.component";
+import {ButtonLinkComponent} from "../../../shared/ui/button/button-link/button-link.component";
 
 @Component({
   selector: 'right-sidebar',

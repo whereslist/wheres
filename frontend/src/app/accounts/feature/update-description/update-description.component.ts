@@ -30,6 +30,7 @@ export class UpdateDescriptionComponent implements OnInit {
   ngOnInit() {
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
     this.formConfig = {
+      type: 'form',
       fields: [
         {
           name: 'description', type: 'text', label: 'Descrição', appearance: 'outline', icon: 'edit'

@@ -31,6 +31,7 @@ export class UpdateAliasComponent implements OnInit {
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
 
     this.formConfig = {
+      type: 'form',
       fields: [
         {
           name: 'aliasName', type: 'text', label: 'Apelido', appearance: 'outline',

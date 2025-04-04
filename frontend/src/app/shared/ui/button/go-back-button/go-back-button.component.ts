@@ -1,5 +1,5 @@
 import {Component, inject} from '@angular/core';
-import {NavigationService} from "../../data-access/navigation.service";
+import {NavigationService} from "../../../data-access/navigation.service";
 import {MatIconButton} from "@angular/material/button";
 import {MatIconModule} from "@angular/material/icon";
 

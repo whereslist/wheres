@@ -30,6 +30,7 @@ export class UpdateDateOfBirthComponent implements OnInit {
   ngOnInit() {
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
     this.formConfig = {
+      type: 'form',
       fields: [
         {
           name: 'dateOfBirth', type: 'date', label: 'Data de nascimento', appearance: 'outline',

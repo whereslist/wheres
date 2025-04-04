@@ -1,0 +1,18 @@
+@switch (formType) {
+  @case ('form') {
+    <create-update-form
+      [fields]="formConfig.fields"
+      [saveData]="formConfig.saveData!"
+      [initialData]="initialData">
+    </create-update-form>
+  }
+  @case ('accordion') {
+    <accordion-page
+      [fields]="formConfig.fields"
+      [saveData]="formConfig.saveData!"
+      [initialData]="initialData">
+    </accordion-page>
+  }
+  @default {
+  }
+}

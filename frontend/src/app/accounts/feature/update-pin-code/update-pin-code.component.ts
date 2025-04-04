@@ -23,6 +23,7 @@ export class UpdatePinCodeComponent {
   };
 
   public readonly formConfig: FormConfig = {
+    type: 'form',
     fields: [
       {
         name: 'pinCode', type: 'password', label: 'Novo código de quatro dígitos', appearance: 'outline',

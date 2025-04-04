@@ -20,6 +20,7 @@ export class UpdatePasswordComponent {
     footer: 'Ao salvar, você usará a sua nova senha para entrar no Wheres.'
   };
   public readonly formConfig: FormConfig = {
+    type: 'form',
     fields: [
       {
         name: 'password', type: 'password', label: 'Nova senha', appearance: 'outline',
