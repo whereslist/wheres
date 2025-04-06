@@ -18,7 +18,7 @@ export class UpdateNationalityComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig: PageConfig = {
-    type: 'form',
+    type: 'details',
     title: 'Atualizar nacionalidade',
     description: 'Nacionalidade é a informação pessoal usada para confirmar sua identidade no Wheres.',
     footer: 'Ao salvar, você usará a nacionalidade atualizada para confirmar sua identidade.'
@@ -31,7 +31,7 @@ export class UpdateNationalityComponent implements OnInit {
   ngOnInit() {
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
     this.formConfig = {
-      type: 'form',
+      type: 'simple-form',
       fields: [
         {
           name: 'nationalityId',

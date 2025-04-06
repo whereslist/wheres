@@ -18,7 +18,7 @@ export class UpdatePublicNameComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public readonly pageConfig: PageConfig = {
-    type: 'form',
+    type: 'details',
     title: 'Atualizar nome',
     description: 'Nome público é o nome no seu perfil pessoal público no Wheres.',
     footer: 'Ao salvar, seu nome será atualizado para o novo nome.'
@@ -30,7 +30,7 @@ export class UpdatePublicNameComponent implements OnInit {
   ngOnInit() {
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
     this.formConfig = {
-      type: 'form',
+      type: 'simple-form',
       fields: [
         {
           name: 'name', type: 'text', label: 'Nome público', appearance: 'outline',

@@ -14,13 +14,13 @@ import {DynamicPageComponent} from "../../../shared/ui/dynamic-page/dynamic-page
 export class UpdatePasswordComponent {
 
   public readonly pageConfig: PageConfig = {
-    type: 'form',
+    type: 'details',
     title: 'Atualizar senha',
     description: 'Senha é a informação secreta usada para entrar no Wheres.',
     footer: 'Ao salvar, você usará a sua nova senha para entrar no Wheres.'
   };
   public readonly formConfig: FormConfig = {
-    type: 'form',
+    type: 'simple-form',
     fields: [
       {
         name: 'password', type: 'password', label: 'Nova senha', appearance: 'outline',

@@ -17,7 +17,7 @@ export class UpdateAliasComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig: PageConfig = {
-    type: 'form',
+    type: 'details',
     title: 'Atualizar apelido',
     description: 'Apelido é a informação pública usada para as pessoas te encontrarem no Wheres.',
     footer: 'Ao salvar, você será encontrado pelo seu novo apelido.'
@@ -31,7 +31,7 @@ export class UpdateAliasComponent implements OnInit {
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
 
     this.formConfig = {
-      type: 'form',
+      type: 'simple-form',
       fields: [
         {
           name: 'aliasName', type: 'text', label: 'Apelido', appearance: 'outline',

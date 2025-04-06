@@ -31,8 +31,8 @@ export class DynamicPageComponent implements AfterViewInit, OnInit {
     if (component) {
       const componentRef = this.pageContainer.createComponent(component);
       const instance = componentRef.instance as DynamicPageComponentInstance;
-      instance.formConfig = this.formConfig;
       instance.pageConfig = this.pageConfig;
+      instance.formConfig = this.formConfig;
       instance.initialData = this.initialData;
     }
   }

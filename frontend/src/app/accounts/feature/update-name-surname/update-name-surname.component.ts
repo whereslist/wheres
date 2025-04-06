@@ -17,7 +17,7 @@ export class UpdateNameSurnameComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public readonly pageConfig: PageConfig = {
-    type: 'form',
+    type: 'details',
     title: 'Atualizar nome e sobrenome',
     description: 'Nome e sobrenome da sua conta do Wheres.',
     footer: 'Ao salvar, seu nome e sobrenome da sua conta serão atualizados.'
@@ -29,7 +29,7 @@ export class UpdateNameSurnameComponent implements OnInit {
   ngOnInit() {
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
     this.formConfig = {
-      type: 'form',
+      type: 'simple-form',
       fields: [
         {
           name: 'firstName', type: 'text', label: 'Nome', appearance: 'outline',

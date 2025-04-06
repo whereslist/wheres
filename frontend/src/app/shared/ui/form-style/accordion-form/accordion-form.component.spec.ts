@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AccordionPageComponent } from './accordion-page.component';
+import { AccordionFormComponent } from './accordion-form.component';
 
 describe('AccordionFormComponent', () => {
-  let component: AccordionPageComponent;
-  let fixture: ComponentFixture<AccordionPageComponent>;
+  let component: AccordionFormComponent;
+  let fixture: ComponentFixture<AccordionFormComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AccordionPageComponent]
+      imports: [AccordionFormComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(AccordionPageComponent);
+    fixture = TestBed.createComponent(AccordionFormComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

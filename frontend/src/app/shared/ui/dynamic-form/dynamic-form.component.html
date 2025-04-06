@@ -1,18 +1,1 @@
-@switch (formType) {
-  @case ('form') {
-    <simple-page
-      [fields]="formConfig.fields"
-      [saveData]="formConfig.saveData!"
-      [initialData]="initialData">
-    </simple-page>
-  }
-  @case ('accordion') {
-    <accordion-page
-      [fields]="formConfig.fields"
-      [saveData]="formConfig.saveData!"
-      [initialData]="initialData">
-    </accordion-page>
-  }
-  @default {
-  }
-}
+<ng-container #formContainer></ng-container>

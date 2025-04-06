@@ -18,7 +18,7 @@ export class UpdateDescriptionComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig: PageConfig = {
-    type: 'form',
+    type: 'details',
     title: 'Atualizar descrição',
     description: 'Descrição é a descrição no seu perfil pessoal público no Wheres.',
     footer: 'Ao salvar, sua descrição será atualizada para a nova descrição.'
@@ -30,7 +30,7 @@ export class UpdateDescriptionComponent implements OnInit {
   ngOnInit() {
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
     this.formConfig = {
-      type: 'form',
+      type: 'simple-form',
       fields: [
         {
           name: 'description', type: 'text', label: 'Descrição', appearance: 'outline', icon: 'edit'

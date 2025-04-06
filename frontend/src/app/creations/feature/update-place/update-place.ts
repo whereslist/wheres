@@ -37,13 +37,13 @@ export class UpdatePlace implements OnInit {
     }
 
     this.pageConfig = {
-      type: 'form',
+      type: 'details',
       title: this.placeResponse?.name || '',
       description: 'Edite o seu lugar.'
     };
 
     this.formConfig = {
-      type: 'accordion',
+      type: 'accordion-form',
       fields: [
         {
           name: 'photoUrl',

@@ -16,14 +16,14 @@ import {DynamicPageComponent} from "../../../shared/ui/dynamic-page/dynamic-page
 export class UpdatePinCodeComponent {
 
   public readonly pageConfig: PageConfig = {
-    type: 'form',
+    type: 'details',
     title: 'Atualizar código de quatro dígitos',
     description: 'Pin code é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
     footer: 'Ao salvar, você usará o novo código para confirmar sua identidade ou recuperar sua conta.'
   };
 
   public readonly formConfig: FormConfig = {
-    type: 'form',
+    type: 'simple-form',
     fields: [
       {
         name: 'pinCode', type: 'password', label: 'Novo código de quatro dígitos', appearance: 'outline',

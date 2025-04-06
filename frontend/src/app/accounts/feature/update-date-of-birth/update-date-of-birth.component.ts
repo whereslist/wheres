@@ -18,7 +18,7 @@ export class UpdateDateOfBirthComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig: PageConfig = {
-    type: 'form',
+    type: 'details',
     title: 'Atualizar data de nascimento',
     description: 'Data de nascimento é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
     footer: 'Ao salvar, você usará a nova data de nascimento para confirmar sua identidade ou recuperar sua conta.'
@@ -30,7 +30,7 @@ export class UpdateDateOfBirthComponent implements OnInit {
   ngOnInit() {
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
     this.formConfig = {
-      type: 'form',
+      type: 'simple-form',
       fields: [
         {
           name: 'dateOfBirth', type: 'date', label: 'Data de nascimento', appearance: 'outline',

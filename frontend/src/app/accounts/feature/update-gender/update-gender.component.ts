@@ -18,7 +18,7 @@ export class UpdateGenderComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig: PageConfig = {
-    type: 'form',
+    type: 'details',
     title: 'Atualizar gênero',
     description: 'Gênero da sua conta no Wheres.',
     footer: 'Ao salvar, você usará seu gênero para confirmar sua identidade.'
@@ -30,7 +30,7 @@ export class UpdateGenderComponent implements OnInit {
   ngOnInit() {
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
     this.formConfig = {
-      type: 'form',
+      type: 'simple-form',
       fields: [
         {
           name: 'gender', type: 'radio', label: 'Selecione um gênero', options: [

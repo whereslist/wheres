@@ -18,7 +18,7 @@ export class UpdateUsernameComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public readonly pageConfig: PageConfig = {
-    type: 'form',
+    type: 'details',
     title: 'Atualizar nome de usuário',
     description: 'Nome de usuário é a informação secreta usada para entrar no Wheres.',
     footer: 'Ao salvar, você usará o seu novo nome de usuário para entrar no Wheres.'
@@ -30,7 +30,7 @@ export class UpdateUsernameComponent implements OnInit {
   ngOnInit() {
     const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
     this.formConfig = {
-      type: 'form',
+      type: 'simple-form',
       fields: [
         {
           name: 'username', type: 'text', label: 'Nome de usuário', appearance: 'outline',
