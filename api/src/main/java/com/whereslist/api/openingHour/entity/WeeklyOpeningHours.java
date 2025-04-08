@@ -7,7 +7,6 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 import lombok.*;
 
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -61,8 +60,9 @@ public final class WeeklyOpeningHours {
         if (this.openingHours == null) {
             this.openingHours = new ArrayList<>();
         }
-        LocalTime newOpeningTime = openingHour.getOpeningTime();
-        LocalTime newClosingTime = openingHour.getClosingTime();
+        var newOpeningTime = openingHour.getOpeningTime();
+        var newClosingTime = openingHour.getClosingTime();
+
         if (newOpeningTime == null) {
             throw new ArgumentNullException("Opening time");
         }
@@ -75,12 +75,12 @@ public final class WeeklyOpeningHours {
         if (newOpeningTime.isAfter(newClosingTime)) {
             throw new IllegalArgumentException("Opening time cannot be later than closing hours.");
         }
-        for (OpeningHour currentOpeningHour : this.openingHours) {
+        for (var currentOpeningHour : this.openingHours) {
 
             if (currentOpeningHour.getDayOfWeek() == dayOfWeek) {
 
-                LocalTime openingTime = currentOpeningHour.getOpeningTime();
-                LocalTime closingTime = currentOpeningHour.getClosingTime();
+                var openingTime = currentOpeningHour.getOpeningTime();
+                var closingTime = currentOpeningHour.getClosingTime();
 
                 /*
                  * E.g. Opening time = 08:00 == Opening time added = 08:00 and/or Closing time =
