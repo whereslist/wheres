@@ -1,12 +1,9 @@
 import {Component, Input} from '@angular/core';
-import {CommonModule} from "@angular/common";
 
 @Component({
   selector: 'opening-hour-list',
   standalone: true,
-  imports: [
-    CommonModule
-  ],
+  imports: [],
   templateUrl: './opening-hour-list.component.html',
   styleUrl: './opening-hour-list.component.css'
 })
@@ -14,7 +11,7 @@ export class OpeningHourListComponent {
 
   @Input() openingHoursByDay: any;
 
-  daysOfWeek = [
+  public daysOfWeek = [
     'domingo',
     'segunda-feira',
     'terça-feira',
@@ -30,7 +27,7 @@ export class OpeningHourListComponent {
       const hours = this.openingHoursByDay?.[dayNumber]?.map(
         (hour: any) => `${hour.openingTime} - ${hour.closingTime}`
       ) || [];
-      return { day, hours };
+      return {day, hours};
     });
   }
 }

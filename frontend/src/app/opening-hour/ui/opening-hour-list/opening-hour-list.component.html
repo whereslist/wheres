@@ -1,15 +1,20 @@
 <div class="opening-hour-list">
   <ul>
-    <li *ngFor="let day of formattedOpeningHours">
+    @for (day of formattedOpeningHours; track day.day) {
+      <li>
         <span class="day">
           {{ day.day }}
         </span>
-      <div class="hours" *ngIf="day.hours.length; else closed">
-        <div *ngFor="let hour of day.hours">{{ hour }}</div>
-      </div>
-      <ng-template #closed>
-        <span>Fechado</span>
-      </ng-template>
-    </li>
+        @if (day.hours.length) {
+          <div class="hours">
+            @for (hour of day.hours; track hour) {
+              {{ hour }}
+            }
+          </div>
+        } @else {
+          <span>Fechado</span>
+        }
+      </li>
+    }
   </ul>
 </div>

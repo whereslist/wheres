@@ -27,12 +27,13 @@ export class CreateUpdateFormComponent implements OnInit, OnChanges {
 
   protected readonly Array = Array;
 
+  public form!: FormGroup;
+
   private formValidationService: FormValidationService = inject(FormValidationService);
   private formFactoryService: FormFactoryService = inject(FormFactoryService);
-  private _snackBar = inject(MatSnackBar);
+  private _snackBar: MatSnackBar = inject(MatSnackBar);
   private cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
   private selectedPhoto: File | null = null;
-  public form!: FormGroup;
 
   ngOnInit(): void {
     this.initForm();
@@ -60,7 +61,11 @@ export class CreateUpdateFormComponent implements OnInit, OnChanges {
   }
 
   private initForm(): void {
-    this.form = this.formFactoryService.createForm(this.fields);
+    this.form = this.createForm();
+  }
+
+  private createForm(): FormGroup {
+    return this.formFactoryService.createForm(this.fields);
   }
 
   private fetchInitialFieldData(): void {
@@ -70,8 +75,12 @@ export class CreateUpdateFormComponent implements OnInit, OnChanges {
     });
   }
 
+  private mergeResults(results: Array<{ [key: string]: any }>): any {
+    return results.reduce((acc, result) => ({...acc, ...result}), {});
+  }
+
   private patchFormWithInitialData(results: Array<{ [key: string]: any }>): void {
-    const initialData = results.reduce((acc, result) => ({...acc, ...result}), {});
+    const initialData = this.mergeResults(results);
     this.form.patchValue(initialData, {emitEvent: false});
     this.cdr.detectChanges();
   }
@@ -87,13 +96,15 @@ export class CreateUpdateFormComponent implements OnInit, OnChanges {
     }
   }
 
+  private isPhotoField(fields: FormField | FormField[]): boolean {
+    return Array.isArray(fields) ? fields.some(field => field.type === 'photo') : fields.type === 'photo';
+  }
+
   private handleFormSubmission(): void {
     const currentValue = this.form.getRawValue();
     let payload: any;
 
-    const isPhotoField = Array.isArray(this.fields)
-      ? this.fields.some(field => field.type === 'photo')
-      : this.fields.type === 'photo';
+    const isPhotoField = this.isPhotoField(this.fields);
 
     if (isPhotoField && this.selectedPhoto) {
       const formData = new FormData();

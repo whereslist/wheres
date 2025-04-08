@@ -1,0 +1,26 @@
+<form [formGroup]="closedDaysForm">
+  <table>
+    @for (day of days; track day) {
+      <tr>
+        <td><p>{{ dayLabels[day] }}</p></td>
+        <td>
+          @if (!closedDaysForm.get(day)?.value) {
+            <mat-form-field appearance="outline" class="opening-time">
+              <mat-label>Abre</mat-label>
+              <input type="time" matInput [formControlName]="day + '_open'">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="closing-time">
+              <mat-label>Fecha</mat-label>
+              <input type="time" matInput [formControlName]="day + '_close'">
+            </mat-form-field>
+          } @else {
+            <div class="closed-label">Fechado</div>
+          }
+        </td>
+        <td>
+          <mat-checkbox [formControlName]="day">Fechado</mat-checkbox>
+        </td>
+      </tr>
+    }
+  </table>
+</form>

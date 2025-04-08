@@ -4,7 +4,7 @@ import {Observable} from "rxjs";
 
 export interface FormField {
   name: string;
-  type: 'text' | 'date' | 'password' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio' | 'photo';
+  type: 'text' | 'date' | 'password' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio' | 'photo' | 'opening-hour';
   label: string;
   value?: string;
   appearance?: 'outline' | 'fill';
@@ -18,5 +18,7 @@ export interface FormField {
   defaultValue?: any;
   fetchData?: (() => Observable<any>) | any;
   saveData?: (data: any) => Observable<any>
+  onSuccess?: () => void;
+  onError?: (error: any) => void;
   fields?: FormField[];
 }

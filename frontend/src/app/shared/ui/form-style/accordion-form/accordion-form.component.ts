@@ -1,6 +1,5 @@
 import {Component, Input} from '@angular/core';
 import {MatExpansionModule} from "@angular/material/expansion";
-import {FormConfig} from "../../../data-access/model/form-config";
 import {CreateUpdateFormComponent} from "../../create-update-form/create-update-form.component";
 import {FormField} from "../../../data-access/model/form-field";
 import {Observable} from "rxjs";

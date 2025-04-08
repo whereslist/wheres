@@ -17,6 +17,7 @@ import {ClosedDayRequest} from '../../data-access/model/closed-day-request';
   styleUrl: './weekly-opening-hour.component.css'
 })
 export class WeeklyOpeningHourComponent implements OnInit {
+
   closedDaysForm!: FormGroup;
   openingHours: OpeningHourRequest[] = [];
   closedDays: ClosedDayRequest[] = [];
@@ -29,19 +30,22 @@ export class WeeklyOpeningHourComponent implements OnInit {
     friday: 6,
     saturday: 7
   };
-  @Output() weeklyOpeningHoursSubmit = new EventEmitter<OpeningHourRequest[]>(); // emite a lista de opening hours para o componente pai
-  @Output() closedDaysSubmit = new EventEmitter<{ dayOfWeek: number }[]>(); // emite closed days para o componente pai
+
+  @Output() weeklyOpeningHoursSubmit = new EventEmitter<OpeningHourRequest[]>();
+  @Output() closedDaysSubmit = new EventEmitter<{ dayOfWeek: number }[]>();
 
   constructor(private formBuilder: FormBuilder) {
-    this.closedDaysForm = this.formBuilder.group({
-      sunday: false,
-      monday: false,
-      tuesday: false,
-      wednesday: false,
-      thursday: false,
-      friday: false,
-      saturday: false
-    });
+    this.closedDaysForm = this.formBuilder.group(
+      {
+        sunday: false,
+        monday: false,
+        tuesday: false,
+        wednesday: false,
+        thursday: false,
+        friday: false,
+        saturday: false
+      }
+    );
   }
 
   ngOnInit(): void {
@@ -62,7 +66,6 @@ export class WeeklyOpeningHourComponent implements OnInit {
 
   onOpeningHourAdded(openingHourForm: FormGroup): void {
     if (openingHourForm.valid) {
-      console.log(openingHourForm.value.dayOfWeek);
       const openingHour: OpeningHourRequest = {
         dayOfWeek: openingHourForm.value.dayOfWeek,
         openingTime: openingHourForm.value.openingTime,

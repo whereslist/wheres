@@ -8,8 +8,10 @@ import {Observable} from "rxjs";
 
 interface DynamicFormComponentInstance {
   fields: FormField | FormField[];
-  saveData: (data: any) => Observable<any>;
+  saveData?: (data: any) => Observable<any>;
   initialData?: any;
+  onSuccess?: () => void;
+  onError?: (error: any) => void;
 }
 
 @Component({
@@ -36,7 +38,9 @@ export class DynamicFormComponent implements AfterViewInit {
       const componentRef = this.formContainer.createComponent(component);
       const instance = componentRef.instance as DynamicFormComponentInstance;
       instance.fields = this.formConfig.fields;
-      instance.saveData = this.formConfig.saveData!;
+      instance.saveData = this.formConfig.saveData;
+      instance.onError = this.formConfig.onError;
+      instance.onSuccess = this.formConfig.onSuccess;
       instance.initialData = this.initialData;
     }
   }

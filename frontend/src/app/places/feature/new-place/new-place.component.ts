@@ -1,4 +1,4 @@
-import {Component, OnInit, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {FormControl, FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
@@ -55,8 +55,6 @@ import {MatSnackBar} from '@angular/material/snack-bar';
 export class NewPlaceComponent implements OnInit {
 
   address!: AddressRequest;
-  openingHours: OpeningHourRequest[] = [];
-  closedDays: ClosedDayRequest[] = [];
   categoryId!: number;
   noPhoneControl: FormControl = new FormControl(false);
   newPlaceForm!: FormGroup;
