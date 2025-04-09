@@ -37,11 +37,6 @@ public final class Alias implements Serializable {
     private static final long serialVersionUID = -5274739887916532731L;
 
     /**
-     * The ampersand symbol of an alias.
-     */
-    private static final String AMPERSAND = "&";
-
-    /**
      * The unique identifier for the alias.
      */
     @Id
@@ -64,15 +59,5 @@ public final class Alias implements Serializable {
     @Enumerated(EnumType.ORDINAL)
     @JsonIgnore
     private AliasType aliasType;
-
-    /**
-     * Gets the alias name with the alias symbol, in this case, the ampersand.
-     *
-     * @return the alias name with the ampersand, e.g: &wheres.
-     */
-    @JsonIgnore
-    public String getAliasNameWithAmpersand() {
-        return AMPERSAND + this.aliasName;
-    }
 
 }

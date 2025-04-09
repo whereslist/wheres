@@ -1,13 +1,23 @@
 package com.whereslist.api.shared.model;
 
 import com.whereslist.api.alias.entity.Alias;
+import com.whereslist.api.post.entity.Post;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
 import java.io.Serializable;
+import java.util.HashSet;
+import java.util.Set;
 
+/**
+ * Represents a base profile entity in the system.
+ * This class serves as a base for other profile entities, providing common attributes and behaviors.
+ *
+ * @author Pedro Lucas
+ * @since 1.0
+ */
 @MappedSuperclass
 @Getter
 @Setter
@@ -50,4 +60,10 @@ public abstract class BaseProfile implements Serializable {
      */
     @Column(name = "photo_url")
     private String photoUrl;
+
+    /**
+     * (Optional) The posts of the entity.
+     */
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private Set<Post> posts = new HashSet<>();
 }

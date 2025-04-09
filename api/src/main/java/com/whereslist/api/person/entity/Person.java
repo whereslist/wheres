@@ -55,16 +55,12 @@ public final class Person extends BaseProfile {
     @FutureOrPresent(message = "The date of expiration must be in the future or present.")
     private LocalDate expiresAt;
 
+    /**
+     * The default constructor of the person with the date of creation and expiration.
+     */
     public Person() {
         this.createdAt = LocalDate.now();
         this.expiresAt = LocalDate.now().plusYears(6);
-    }
-
-    public void renewExpirationDate() {
-        LocalDate currentDate = LocalDate.now();
-        if (currentDate.isEqual(expiresAt) || currentDate.isAfter(expiresAt)) {
-            expiresAt = currentDate.plusYears(6);
-        }
     }
 
 }
