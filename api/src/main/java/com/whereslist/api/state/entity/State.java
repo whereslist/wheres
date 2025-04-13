@@ -46,11 +46,11 @@ public final class State {
 
 	/** */
 	@JsonIgnore
-	@OneToOne(cascade = CascadeType.PERSIST)
+	@OneToOne
 	private Text text;
 
 	/** The country of the state. */
-	@ManyToOne(cascade = CascadeType.PERSIST, optional = false)
+	@ManyToOne(optional = false)
 	@NotNull(message = "The country cannot be null")
 	@Valid
 	private Country country;

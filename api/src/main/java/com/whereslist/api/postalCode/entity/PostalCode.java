@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 @Entity
-@Table(name = "postal_codes", uniqueConstraints = { @UniqueConstraint(columnNames = { "code", "country_id" }) })
+@Table(name = "postal_codes", uniqueConstraints = {@UniqueConstraint(columnNames = {"code", "country_id"})})
 @Getter
 @Setter
 @AllArgsConstructor
@@ -17,18 +17,24 @@ import lombok.*;
 @ToString(of = {"id", "code"})
 public final class PostalCode {
 
-	/** The unique identifier of the postal code. */
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    /**
+     * The unique identifier of the postal code.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	/** The postal code. */
-	private String code;
+    /**
+     * The postal code.
+     */
+    private String code;
 
-	/** The country of the postal code. */
-	@JsonIgnore
-	@ManyToOne(cascade = CascadeType.PERSIST, optional = false)
-	@NotNull(message = "The country cannot be null")
-	@Valid
-	private Country country;
+    /**
+     * The country of the postal code.
+     */
+    @JsonIgnore
+    @ManyToOne(optional = false)
+    @NotNull(message = "The country cannot be null")
+    @Valid
+    private Country country;
 }

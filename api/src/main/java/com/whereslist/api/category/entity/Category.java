@@ -41,7 +41,7 @@ public final class Category {
      * The text of the category.
      */
     @JsonIgnore
-    @OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+    @OneToOne(fetch = FetchType.EAGER)
     @Valid
     private Text text;
 
@@ -49,7 +49,7 @@ public final class Category {
      * The division of the category.
      */
     @JoinColumn(name = "category_division_id")
-    @ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @Valid
     private CategoryDivision categoryDivision;
 

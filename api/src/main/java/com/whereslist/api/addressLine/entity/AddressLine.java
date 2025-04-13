@@ -43,7 +43,7 @@ public class AddressLine {
     /**
      * The district of the address.
      */
-    @ManyToOne(cascade = CascadeType.PERSIST, optional = false)
+    @ManyToOne(optional = false)
     @NotNull(message = "The district cannot be null")
     @Valid
     private District district;

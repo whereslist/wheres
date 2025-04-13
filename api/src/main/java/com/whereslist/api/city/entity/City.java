@@ -43,13 +43,15 @@ public final class City {
     @Getter(AccessLevel.NONE)
     private String name;
 
-    /** The text. */
+    /**
+     * The text.
+     */
     @JsonIgnore
-    @OneToOne(cascade = CascadeType.PERSIST)
+    @OneToOne
     private Text text;
 
     @JsonIgnore
-    @ManyToOne(cascade = CascadeType.PERSIST, optional = false)
+    @ManyToOne(optional = false)
     @NotNull
     @Valid
     private TimeZone timeZone;
@@ -57,7 +59,7 @@ public final class City {
     /**
      * The state of the city.
      */
-    @ManyToOne(cascade = CascadeType.PERSIST, optional = false)
+    @ManyToOne(optional = false)
     @NotNull(message = "The state cannot be null")
     @Valid
     private State state;

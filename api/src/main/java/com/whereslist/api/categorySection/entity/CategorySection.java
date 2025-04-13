@@ -38,7 +38,7 @@ public final class CategorySection {
      * The text of the section.
      */
     @JsonIgnore
-    @OneToOne(cascade = CascadeType.PERSIST)
+    @OneToOne
     private Text text;
 
     public String getName() {

@@ -38,7 +38,7 @@ public class AddressType {
     @Getter(AccessLevel.NONE)
     private String name;
 
-    @OneToOne(cascade = CascadeType.PERSIST)
+    @OneToOne
     private Text text;
 
     public String getName() {

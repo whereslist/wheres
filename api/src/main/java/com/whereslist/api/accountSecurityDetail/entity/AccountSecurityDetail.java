@@ -47,7 +47,7 @@ import java.time.LocalDate;
 public final class AccountSecurityDetail implements Serializable {
 
     /**
-     * The serialVersionUID.
+     * The serial version UID.
      */
     @Serial
     private static final long serialVersionUID = 3585858950258340583L;

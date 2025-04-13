@@ -1,9 +1,9 @@
-package com.whereslist.api.accountAuth.control;
+package com.whereslist.api.authentication.control;
 
 import com.whereslist.api.account.boundary.CustomUserDetailsService;
 import com.whereslist.api.account.boundary.LoginRequestDTO;
 import com.whereslist.api.account.boundary.UserDetail;
-import com.whereslist.api.accountAuth.boundary.AccountAuthService;
+import com.whereslist.api.authentication.boundary.AuthenticationService;
 import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailResponseDTO;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -28,7 +28,7 @@ import static org.springframework.security.web.context.HttpSessionSecurityContex
 
 @Service
 @Validated
-public class AccountAuthServiceImpl implements AccountAuthService {
+public class AuthenticationServiceImpl implements AuthenticationService {
 
     private static final String SECURITY_DETAIL = "ACCOUNT_SECURITY_DETAIL";
 
@@ -37,10 +37,10 @@ public class AccountAuthServiceImpl implements AccountAuthService {
     private final RedisIndexedSessionRepository redisIndexedSessionRepository;
     public final FindByIndexNameSessionRepository sessionRepository;
 
-    public AccountAuthServiceImpl(CustomUserDetailsService customUserDetailsService,
-                                  AuthenticationManager authenticationManager,
-                                  RedisIndexedSessionRepository redisIndexedSessionRepository,
-                                  FindByIndexNameSessionRepository sessionRepository) {
+    public AuthenticationServiceImpl(CustomUserDetailsService customUserDetailsService,
+                                     AuthenticationManager authenticationManager,
+                                     RedisIndexedSessionRepository redisIndexedSessionRepository,
+                                     FindByIndexNameSessionRepository sessionRepository) {
         this.customUserDetailsService = customUserDetailsService;
         this.authenticationManager = authenticationManager;
         this.redisIndexedSessionRepository = redisIndexedSessionRepository;

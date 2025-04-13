@@ -46,13 +46,13 @@ public final class District {
      * The text.
      */
     @JsonIgnore
-    @OneToOne(cascade = CascadeType.PERSIST)
+    @OneToOne
     private Text text;
 
     /**
      * The city of the district.
      */
-    @ManyToOne(cascade = CascadeType.PERSIST, optional = false)
+    @ManyToOne(optional = false)
     @NotNull(message = "The city cannot be null")
     @Valid
     private City city;

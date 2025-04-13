@@ -3,7 +3,7 @@ package com.whereslist.api.account.control;
 import com.whereslist.api.account.boundary.*;
 import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.account.entity.Role;
-import com.whereslist.api.accountAuth.boundary.AccountAuthService;
+import com.whereslist.api.authentication.boundary.AuthenticationService;
 import com.whereslist.api.alias.boundary.AliasRequestDTO;
 import com.whereslist.api.alias.boundary.AliasService;
 import com.whereslist.api.alias.entity.Alias;
@@ -35,7 +35,7 @@ import java.util.Optional;
 public class AccountServiceImpl implements AccountService {
 
     private final AccountRepository accountRepository;
-    private final AccountAuthService accountAuthService;
+    private final AuthenticationService authenticationService;
     private final AliasService aliasService;
     private final NationalityService nationalityService;
     private final AccountRequestMapper accountCreateRequestMapper;
@@ -47,7 +47,7 @@ public class AccountServiceImpl implements AccountService {
     private final NationalityResponseMapper nationalityResponseMapper;
 
     public AccountServiceImpl(AccountRepository accountRepository,
-                              AccountAuthService accountAuthService,
+                              AuthenticationService authenticationService,
                               AliasService aliasService,
                               NationalityService nationalityService,
                               AccountRequestMapper accountCreateRequestMapper,
@@ -57,7 +57,7 @@ public class AccountServiceImpl implements AccountService {
                               PersonElasticsearchRepository personElasticsearchRepository,
                               PersonRequestMapper personRequestMapper, NationalityResponseMapper nationalityResponseMapper) {
         this.accountRepository = accountRepository;
-        this.accountAuthService = accountAuthService;
+        this.authenticationService = authenticationService;
         this.aliasService = aliasService;
         this.nationalityService = nationalityService;
         this.accountCreateRequestMapper = accountCreateRequestMapper;
@@ -129,7 +129,7 @@ public class AccountServiceImpl implements AccountService {
         account.setUsername(usernameRequestDTO.username());
 
         accountRepository.save(account);
-        accountAuthService.refreshUserDetail(username);
+        authenticationService.refreshUserDetail(username);
     }
 
     @Override
@@ -148,7 +148,7 @@ public class AccountServiceImpl implements AccountService {
 
         account.setPassword(passwordEncoder.encode(passwordRequestDTO.password()));
         accountRepository.save(account);
-        accountAuthService.refreshUserDetail(account.getUsername());
+        authenticationService.refreshUserDetail(account.getUsername());
     }
 
     @Override
@@ -180,7 +180,7 @@ public class AccountServiceImpl implements AccountService {
         });
 
         accountRepository.save(account);
-        accountAuthService.refreshUserDetail(account.getUsername());
+        authenticationService.refreshUserDetail(account.getUsername());
     }
 
     @Override
@@ -190,12 +190,12 @@ public class AccountServiceImpl implements AccountService {
         Account account = getCurrentAccount();
 
         accountRepository.delete(account);
-        accountAuthService.logoutAllSessions(request, response, authentication);
+        authenticationService.logoutAllSessions(request, response, authentication);
     }
 
     @Override
     public void refreshUserDetail(String username) {
-        this.accountAuthService.refreshUserDetail(username);
+        this.authenticationService.refreshUserDetail(username);
     }
 
     private Account getCurrentAccount() {

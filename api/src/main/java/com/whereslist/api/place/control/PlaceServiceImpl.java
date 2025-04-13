@@ -281,20 +281,6 @@ public class PlaceServiceImpl implements PlaceService {
         return false;
     }
 
-
-    public boolean delete(Long placeId) {
-
-        var account = getCurrentAccount();
-
-        var optionalPlace = placeRepository.findByIdAndPlaceOwner_Account_Id(placeId, account.getId());
-        if (optionalPlace.isPresent()) {
-            placeRepository.deleteById(placeId);
-            placeElasticsearchRepository.deleteById(placeId);
-            return true;
-        }
-        return false;
-    }
-
     private Place getPlaceByAliasName(String aliasName) {
         return placeRepository.findByAliasName(aliasName).orElseThrow(() ->
                 new RecordNotFoundException(aliasName));

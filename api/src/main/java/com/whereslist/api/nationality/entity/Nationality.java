@@ -3,24 +3,10 @@ package com.whereslist.api.nationality.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.country.entity.Country;
 import com.whereslist.api.text.entity.Text;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
 import java.io.Serial;
@@ -64,12 +50,12 @@ public final class Nationality implements Serializable {
     /**
      * The country of the nationality.
      */
-    @ManyToOne(cascade = CascadeType.PERSIST)
+    @ManyToOne
     @Valid
     private Country country;
 
     @JsonIgnore
-    @OneToOne(cascade = CascadeType.PERSIST)
+    @OneToOne
     private Text text;
 
     public String getName() {

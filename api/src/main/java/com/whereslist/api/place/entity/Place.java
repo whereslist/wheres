@@ -46,7 +46,10 @@ public final class Place extends BaseProfile {
     /**
      * The place owner of the place.
      */
-    @ManyToOne(cascade = CascadeType.PERSIST, optional = false)
+    @ManyToOne(cascade = {
+            CascadeType.MERGE,
+            CascadeType.PERSIST
+    }, optional = false)
     @JsonIgnore
     private PlaceOwner placeOwner;
 

@@ -1,4 +1,4 @@
-package com.whereslist.api.accountAuth.boundary;
+package com.whereslist.api.authentication.boundary;
 
 import com.whereslist.api.account.boundary.LoginRequestDTO;
 import jakarta.servlet.http.HttpServletRequest;
@@ -9,7 +9,7 @@ import org.springframework.session.Session;
 
 import java.util.Collection;
 
-public interface AccountAuthService {
+public interface AuthenticationService {
 
     String getUsername();
 

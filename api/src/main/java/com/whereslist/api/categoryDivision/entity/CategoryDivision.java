@@ -39,14 +39,14 @@ public final class CategoryDivision {
      * The text of the division.
      */
     @JsonIgnore
-    @OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+    @OneToOne(fetch = FetchType.EAGER)
     private Text text;
 
     /**
      * The section of the division.
      */
     @JoinColumn(name = "category_section_id")
-    @ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private CategorySection categorySection;
 
     public String getName() {
