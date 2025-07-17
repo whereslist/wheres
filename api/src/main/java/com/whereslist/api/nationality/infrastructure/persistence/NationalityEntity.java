@@ -1,0 +1,60 @@
+package com.whereslist.api.nationality.infrastructure.persistence;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.whereslist.api.country.infrastructure.persistence.CountryEntity;
+import com.whereslist.api.translation.infrastructure.persistence.TextEntity;
+import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotEmpty;
+import lombok.*;
+import org.hibernate.validator.constraints.Length;
+
+import java.io.Serial;
+import java.io.Serializable;
+
+/**
+ * Represents all nationalities supported by the application.
+ *
+ * @author Pedro Lucas
+ * @since 1.0
+ */
+@Entity
+@Table(name = "nationalities")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = {"id", "name"})
+public final class NationalityEntity implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 8808867193740301436L;
+
+    /**
+     * The unique identifier of the nationality.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    /**
+     * The nationality.
+     */
+    @Column(length = 60, nullable = false)
+    @Length(min = 1, max = 60)
+    @NotEmpty(message = "The nationality name cannot be empty")
+    private String name;
+
+    /**
+     * The country of the nationality.
+     */
+    @ManyToOne
+    @Valid
+    private CountryEntity countryEntity;
+
+    @JsonIgnore
+    @OneToOne
+    private TextEntity textEntity;
+
+}

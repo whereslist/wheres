@@ -1,6 +1,6 @@
 package com.whereslist.api.language.boundary;
 
-import com.whereslist.api.language.entity.Language;
+import com.whereslist.api.language.entity.LanguageEntity;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -10,7 +10,7 @@ public interface LanguageService {
 
     List<LanguageResponseDTO> listByLanguage();
 
-    Language getLanguageByLanguageCode(String languageCode);
+    LanguageEntity getLanguageByLanguageCode(String languageCode);
 
     void changeLanguage(HttpServletRequest request, HttpServletResponse response, String lang);
 }

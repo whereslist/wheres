@@ -1,6 +1,6 @@
 package com.whereslist.api.accountSecurityDetail.boundary;
 
-import com.whereslist.api.nationality.boundary.NationalityRequestDTO;
+import com.whereslist.api.nationality.application.dto.NationalityRequestDTO;
 import com.whereslist.api.shared.exception.AccessForbiddenException;
 import com.whereslist.api.shared.exception.ArgumentNullException;
 import com.whereslist.api.shared.exception.RecordNotFoundException;

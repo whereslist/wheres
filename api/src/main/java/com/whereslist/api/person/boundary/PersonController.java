@@ -1,8 +1,8 @@
 package com.whereslist.api.person.boundary;
 
-import com.whereslist.api.alias.boundary.AliasNameRequestDTO;
-import com.whereslist.api.shared.boundary.DescriptionRequestDTO;
-import com.whereslist.api.shared.boundary.NameRequestDTO;
+import com.whereslist.api.alias.application.dto.AliasNameRequestDTO;
+import com.whereslist.api.shared.application.dto.DescriptionRequestDTO;
+import com.whereslist.api.shared.application.dto.NameRequestDTO;
 import com.whereslist.api.shared.validation.annotation.ValidImageFile;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -13,10 +13,9 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api")
 public class PersonController {
+    private final PersonRepository personService;
 
-    private final PersonService personService;
-
-    public PersonController(PersonService personService) {
+    public PersonController(PersonRepository personService) {
         this.personService = personService;
     }
 

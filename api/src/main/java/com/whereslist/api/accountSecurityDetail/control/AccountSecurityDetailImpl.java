@@ -6,8 +6,7 @@ import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailRe
 import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailResponseDTO;
 import com.whereslist.api.accountSecurityDetail.boundary.AccountSecurityDetailService;
 import com.whereslist.api.accountSecurityDetail.entity.AccountSecurityDetail;
-import com.whereslist.api.nationality.boundary.NationalityService;
-import com.whereslist.api.nationality.entity.Nationality;
+import com.whereslist.api.nationality.application.usecase.FindNationalityByIdUseCase;
 import com.whereslist.api.shared.enumerator.Gender;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import jakarta.transaction.Transactional;
@@ -22,17 +21,17 @@ import java.time.LocalDate;
 public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
 
     private final AccountSecurityDetailRepository accountSecurityDetailRepository;
-    private final NationalityService nationalityService;
+    private final FindNationalityByIdUseCase findNationalityByIdUseCase;
     private final AccountService accountService;
     private final PasswordEncoder passwordEncoder;
 
     public AccountSecurityDetailImpl(
             AccountSecurityDetailRepository accountSecurityDetailRepository,
-            NationalityService nationalityService,
+            FindNationalityByIdUseCase findNationalityByIdUseCase,
             PasswordEncoder passwordEncoder,
             AccountService accountService) {
         this.accountSecurityDetailRepository = accountSecurityDetailRepository;
-        this.nationalityService = nationalityService;
+        this.findNationalityByIdUseCase = findNationalityByIdUseCase;
         this.passwordEncoder = passwordEncoder;
         this.accountService = accountService;
     }
@@ -97,10 +96,10 @@ public class AccountSecurityDetailImpl implements AccountSecurityDetailService {
 
         Account account = getCurrentAccount();
 
-        Nationality nationality = nationalityService.findById(nationalityId);
+        var nationalityEntity = findNationalityByIdUseCase.execute(nationalityId);
 
         AccountSecurityDetail accountSecurityDetail = account.getAccountSecurityDetail();
-        accountSecurityDetail.setNationality(nationality);
+        accountSecurityDetail.setNationalityEntity(nationalityEntity);
 
         accountSecurityDetailRepository.save(accountSecurityDetail);
         accountService.refreshUserDetail(account.getUsername());

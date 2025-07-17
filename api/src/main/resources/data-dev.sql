@@ -35,8 +35,7 @@ VALUES (1),
        (33),
        (34),
        (35),
-       (36),
-       (37);
+       (36);
 
 -- Languages
 INSERT INTO languages (language_id, language_name)
@@ -79,9 +78,7 @@ VALUES (1, 1, 'Estados Unidos', 'pt-BR'),
        (32, 32, 'Finanças', 'pt-BR'),
        (33, 33, 'Transporte', 'pt-BR'),
        (34, 34, 'Turismo', 'pt-BR'),
-       (35, 35, 'Divisão', 'pt-BR'),
-       (36, 36, 'Agricultura', 'pt-BR'),
-       (37, 37, 'Água', 'pt-BR');
+       (35, 35, 'Divisão', 'pt-BR');
 
 -- Timezones
 INSERT INTO timezones (id, name)
@@ -111,7 +108,7 @@ INSERT INTO nationalities (id, name, country_id, text_id)
 VALUES (1, 'American', 1, 5);
 
 -- Sections
-INSERT INTO category_sections (id, name, text_id)
+INSERT INTO section_categories (id, name, text_id)
 VALUES (1, 'Agriculture', 6),
        (2, 'Water', 7),
        (3, 'Hospitality', 8),
@@ -142,11 +139,7 @@ VALUES (1, 'Agriculture', 6),
        (28, 'Transport', 33),
        (29, 'Tourism', 34);
 
--- Divisions
-INSERT INTO category_divisions (id, name, category_section_id, text_id)
-VALUES (1, 'Division', 1, 35);
-
 -- Categories
-INSERT INTO categories (id, name, category_division_id, text_id)
-VALUES (1, 'Agriculture', 1, 36),
-       (2, 'Water', 1, 37);
+INSERT INTO categories (id, name, section_category_id, text_id)
+VALUES (1, 'Agriculture', 1, 35),
+       (2, 'Water', 2, 36);

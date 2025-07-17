@@ -11,7 +11,7 @@ public class AccountPreferenceResponseMapper {
         if (accountPreference == null) {
             return null;
         }
-        String languageCode = accountPreference.getLanguage() != null ? accountPreference.getLanguage().getLanguageCode() : null;
+        String languageCode = accountPreference.getLanguageEntity() != null ? accountPreference.getLanguageEntity().getLanguageCode() : null;
         return new AccountPreferenceDTO(languageCode);
     }
 

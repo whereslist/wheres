@@ -1,7 +1,6 @@
 package com.whereslist.api.account.entity;
 
 import java.util.Arrays;
-import java.util.Optional;
 
 /**
  * Enum representing the different roles a user can have in the application.

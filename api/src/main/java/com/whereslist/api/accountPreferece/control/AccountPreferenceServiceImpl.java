@@ -4,7 +4,7 @@ import com.whereslist.api.account.boundary.AccountService;
 import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.accountPreferece.boundary.AccountPreferenceService;
 import com.whereslist.api.accountPreferece.entity.AccountPreference;
-import com.whereslist.api.language.entity.Language;
+import com.whereslist.api.language.entity.LanguageEntity;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -23,11 +23,11 @@ public class AccountPreferenceServiceImpl implements AccountPreferenceService {
     }
 
     @Override
-    public void updateLanguage(Language language) {
+    public void updateLanguage(LanguageEntity languageEntity) {
         Account account = getCurrentAccount();
         AccountPreference accountPreference = account.getAccountPreference();
 
-        accountPreference.setLanguage(language);
+        accountPreference.setLanguageEntity(languageEntity);
         accountPreferenceRepository.save(accountPreference);
         accountService.refreshUserDetail(account.getUsername());
     }

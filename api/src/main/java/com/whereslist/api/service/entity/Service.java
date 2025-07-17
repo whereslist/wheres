@@ -1,6 +1,6 @@
 package com.whereslist.api.service.entity;
 
-import com.whereslist.api.shared.model.Price;
+import com.whereslist.api.shared.infrastructure.persistence.Price;
 import jakarta.persistence.*;
 import lombok.*;
 

@@ -26,7 +26,7 @@ public class PersonResponseMapper {
         return new PersonResponseDTO(
                 person.getName(),
                 photoUrl,
-                person.getAlias().getAliasName(),
+                person.getAliasEntity().getAliasName(),
                 person.getDescription(),
                 person.getCreatedAt(),
                 person.getExpiresAt());
@@ -46,7 +46,7 @@ public class PersonResponseMapper {
         return new PersonProfileResponseDTO(
                 person.getName(),
                 photoUrl,
-                person.getAlias().getAliasName(),
+                person.getAliasEntity().getAliasName(),
                 person.getDescription(),
                 person.getCreatedAt());
     }

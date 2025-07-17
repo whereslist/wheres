@@ -1,10 +1,9 @@
 package com.whereslist.api.language.control;
 
-import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.accountPreferece.boundary.AccountPreferenceService;
 import com.whereslist.api.language.boundary.LanguageResponseDTO;
 import com.whereslist.api.language.boundary.LanguageService;
-import com.whereslist.api.language.entity.Language;
+import com.whereslist.api.language.entity.LanguageEntity;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Service;
@@ -39,15 +38,15 @@ public class LanguageServiceImpl implements LanguageService {
     }
 
     @Override
-    public Language getLanguageByLanguageCode(String languageCode){
+    public LanguageEntity getLanguageByLanguageCode(String languageCode){
         return this.languageRepository.findByLanguageCode(languageCode);
     }
 
     @Override
     public void changeLanguage(HttpServletRequest request, HttpServletResponse response, String lang){
-        Locale newLocale = Locale.forLanguageTag(lang);
-        Language language = this.getLanguageByLanguageCode(lang);
-        this.accountPreferenceService.updateLanguage(language);
+        var newLocale = Locale.forLanguageTag(lang);
+        var languageEntity = this.getLanguageByLanguageCode(lang);
+        this.accountPreferenceService.updateLanguage(languageEntity);
         localeResolver.setLocale(request, response, newLocale);
     }
 

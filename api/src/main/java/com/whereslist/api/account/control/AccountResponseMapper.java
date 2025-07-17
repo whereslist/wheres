@@ -5,7 +5,7 @@ import com.whereslist.api.account.boundary.AccountResponseDTO;
 import com.whereslist.api.account.boundary.UserAccountResponseDTO;
 import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.account.entity.Role;
-import com.whereslist.api.nationality.boundary.NationalityResponseDTO;
+import com.whereslist.api.nationality.application.dto.NationalityResponseDTO;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -47,8 +47,8 @@ public class AccountResponseMapper {
         if (account.getPerson() != null && account.getPerson().getPhotoUrl() != null) {
             photoUrl = baseUrl + account.getPerson().getPhotoUrl();
         }
-        String aliasName = (account.getPerson() != null && account.getPerson().getAlias() != null) ?
-                account.getPerson().getAlias().getAliasName() : null;
+        String aliasName = (account.getPerson() != null && account.getPerson().getAliasEntity() != null) ?
+                account.getPerson().getAliasEntity().getAliasName() : null;
 
         Set<String> roleNames = account.getRoles()
                 .stream()

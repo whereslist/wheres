@@ -11,10 +11,16 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @EnableJpaRepositories(
         excludeFilters = @ComponentScan.Filter(
-                type = FilterType.ASSIGNABLE_TYPE, classes = ElasticsearchRepository.class))
+                type = FilterType.ASSIGNABLE_TYPE,
+                classes = ElasticsearchRepository.class
+        )
+)
 @EnableElasticsearchRepositories(
         excludeFilters = @ComponentScan.Filter(
-                type = FilterType.ASSIGNABLE_TYPE, classes = JpaRepository.class))
+                type = FilterType.ASSIGNABLE_TYPE,
+                classes = JpaRepository.class
+        )
+)
 @SpringBootApplication
 public class WheresListApiApplication {
 

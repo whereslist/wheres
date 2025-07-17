@@ -1,0 +1,17 @@
+package com.whereslist.api.postalCode.infrastructure.persistence;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.Optional;
+
+public interface SpringDataPostalCodeRepository extends JpaRepository<PostalCodeEntity, Long> {
+    @Query(
+            "SELECT p FROM PostalCodeEntity p " +
+                    "JOIN p.countryEntity c " +
+                    "WHERE p.code = :code " +
+                    "AND c.id = :countryId"
+    )
+    Optional<PostalCodeEntity> findByCodeAndCountryId(@Param("code") String code, @Param("countryId") Long countryId);
+}

@@ -3,7 +3,7 @@ package com.whereslist.api.accountSecurityDetail.entity;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.entity.Account;
-import com.whereslist.api.nationality.entity.Nationality;
+import com.whereslist.api.nationality.infrastructure.persistence.NationalityEntity;
 import com.whereslist.api.shared.enumerator.Gender;
 import com.whereslist.api.shared.validation.annotation.ValidDateOfBirth;
 import jakarta.persistence.Column;
@@ -103,7 +103,7 @@ public final class AccountSecurityDetail implements Serializable {
      */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "nationality_id", referencedColumnName = "id", nullable = false)
-    private Nationality nationality;
+    private NationalityEntity nationalityEntity;
 
     /**
      * The pin code to confirm the account.

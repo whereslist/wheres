@@ -3,7 +3,7 @@ package com.whereslist.api.person.entity;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.entity.Account;
-import com.whereslist.api.shared.model.BaseProfile;
+import com.whereslist.api.shared.infrastructure.persistence.BaseProfileEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.FutureOrPresent;
@@ -21,7 +21,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
-public final class Person extends BaseProfile {
+public final class Person extends BaseProfileEntity {
 
     /**
      * The serial version UID.

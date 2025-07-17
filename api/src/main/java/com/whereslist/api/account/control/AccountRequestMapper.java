@@ -5,8 +5,8 @@ import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.account.entity.Role;
 import com.whereslist.api.accountPreferece.entity.AccountPreference;
 import com.whereslist.api.accountSecurityDetail.entity.AccountSecurityDetail;
-import com.whereslist.api.alias.entity.Alias;
-import com.whereslist.api.nationality.entity.Nationality;
+import com.whereslist.api.alias.infrastructure.persistence.AliasEntity;
+import com.whereslist.api.nationality.infrastructure.persistence.NationalityEntity;
 import com.whereslist.api.person.entity.Person;
 import com.whereslist.api.shared.enumerator.Gender;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -24,11 +24,11 @@ public final class AccountRequestMapper {
         return new AccountRequestDTO(true, account.getUsername(), account.getPassword(), account.getFirstName(),
                 account.getLastName(), account.getAccountSecurityDetail().getCountryIDNumber(),
                 account.getAccountSecurityDetail().getDateOfBirth(), account.getAccountSecurityDetail().getGender().getValue(),
-                account.getAccountSecurityDetail().getNationality().getId(), account.getAccountSecurityDetail().getPinCode(),
-                account.getPerson().getAlias().getAliasName());
+                account.getAccountSecurityDetail().getNationalityEntity().getId(), account.getAccountSecurityDetail().getPinCode(),
+                account.getPerson().getAliasEntity().getAliasName());
     }
 
-    public Account toAccount(AccountRequestDTO accountRequestDTO, Alias alias, Nationality nationality,
+    public Account toAccount(AccountRequestDTO accountRequestDTO, AliasEntity aliasEntity, NationalityEntity nationalityEntity,
                              PasswordEncoder passwordEncoder) {
         if (accountRequestDTO == null) {
             return null;
@@ -73,13 +73,13 @@ public final class AccountRequestMapper {
             account.getAccountSecurityDetail().setGender(Gender.convertValue(accountRequestDTO.gender()));
         }
         if (accountRequestDTO.nationalityId() != null) {
-            account.getAccountSecurityDetail().setNationality(nationality);
+            account.getAccountSecurityDetail().setNationalityEntity(nationalityEntity);
         }
         if (accountRequestDTO.pinCode() != null) {
             account.getAccountSecurityDetail().setPinCode(passwordEncoder.encode(accountRequestDTO.pinCode()));
         }
         if (accountRequestDTO.personAlias() != null) {
-            account.getPerson().setAlias(alias);
+            account.getPerson().setAliasEntity(aliasEntity);
         }
         account.setAccountNonExpired(true);
         account.setAccountNonLocked(true);

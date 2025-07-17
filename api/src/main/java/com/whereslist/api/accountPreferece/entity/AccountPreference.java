@@ -2,7 +2,7 @@ package com.whereslist.api.accountPreferece.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.whereslist.api.account.entity.Account;
-import com.whereslist.api.language.entity.Language;
+import com.whereslist.api.language.entity.LanguageEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -63,6 +63,6 @@ public class AccountPreference implements Serializable {
      */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "language_id", referencedColumnName = "language_id")
-    private Language language;
+    private LanguageEntity languageEntity;
 
 }

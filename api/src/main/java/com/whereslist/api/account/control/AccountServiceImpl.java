@@ -4,16 +4,14 @@ import com.whereslist.api.account.boundary.*;
 import com.whereslist.api.account.entity.Account;
 import com.whereslist.api.account.entity.Role;
 import com.whereslist.api.authentication.boundary.AuthenticationService;
-import com.whereslist.api.alias.boundary.AliasRequestDTO;
-import com.whereslist.api.alias.boundary.AliasService;
-import com.whereslist.api.alias.entity.Alias;
-import com.whereslist.api.alias.entity.AliasType;
-import com.whereslist.api.elasticsearch.person.PersonElasticsearchRepository;
-import com.whereslist.api.nationality.boundary.NationalityResponseDTO;
-import com.whereslist.api.nationality.boundary.NationalityService;
-import com.whereslist.api.nationality.control.NationalityResponseMapper;
-import com.whereslist.api.nationality.entity.Nationality;
+import com.whereslist.api.alias.application.dto.AliasRequestDTO;
+import com.whereslist.api.alias.domain.repository.AliasRepository;
+import com.whereslist.api.alias.infrastructure.persistence.AliasType;
+import com.whereslist.api.nationality.application.dto.NationalityResponseDTO;
+import com.whereslist.api.nationality.application.usecase.FindNationalityByIdUseCase;
+import com.whereslist.api.nationality.infrastructure.mapper.NationalityMapper;
 import com.whereslist.api.person.control.PersonRequestMapper;
+import com.whereslist.api.search.infrastructure.persistence.SpringDataPersonSearchRepository;
 import com.whereslist.api.shared.exception.AccountNotFoundException;
 import com.whereslist.api.shared.exception.ElementAlreadyPresentException;
 import com.whereslist.api.shared.exception.ElementNotFoundException;
@@ -36,37 +34,37 @@ public class AccountServiceImpl implements AccountService {
 
     private final AccountRepository accountRepository;
     private final AuthenticationService authenticationService;
-    private final AliasService aliasService;
-    private final NationalityService nationalityService;
+    private final AliasRepository aliasRepository;
+    private final FindNationalityByIdUseCase findNationalityByIdUseCase;
     private final AccountRequestMapper accountCreateRequestMapper;
     private final AccountResponseMapper accountResponseMapper;
     private final AccountPreferenceResponseMapper accountPreferenceMapper;
     private final PasswordEncoder passwordEncoder;
-    private final PersonElasticsearchRepository personElasticsearchRepository;
+    private final SpringDataPersonSearchRepository springDataPersonSearchRepository;
     private final PersonRequestMapper personRequestMapper;
-    private final NationalityResponseMapper nationalityResponseMapper;
+    private final NationalityMapper nationalityMapper;
 
     public AccountServiceImpl(AccountRepository accountRepository,
                               AuthenticationService authenticationService,
-                              AliasService aliasService,
-                              NationalityService nationalityService,
+                              AliasRepository aliasRepository,
+                              FindNationalityByIdUseCase findNationalityByIdUseCase,
                               AccountRequestMapper accountCreateRequestMapper,
                               AccountResponseMapper accountResponseMapper,
                               AccountPreferenceResponseMapper accountPreferenceResponseMapper,
                               PasswordEncoder passwordEncoder,
-                              PersonElasticsearchRepository personElasticsearchRepository,
-                              PersonRequestMapper personRequestMapper, NationalityResponseMapper nationalityResponseMapper) {
+                              SpringDataPersonSearchRepository springDataPersonSearchRepository,
+                              PersonRequestMapper personRequestMapper, NationalityMapper nationalityMapper) {
         this.accountRepository = accountRepository;
         this.authenticationService = authenticationService;
-        this.aliasService = aliasService;
-        this.nationalityService = nationalityService;
+        this.aliasRepository = aliasRepository;
+        this.findNationalityByIdUseCase = findNationalityByIdUseCase;
         this.accountCreateRequestMapper = accountCreateRequestMapper;
         this.accountResponseMapper = accountResponseMapper;
         this.accountPreferenceMapper = accountPreferenceResponseMapper;
         this.passwordEncoder = passwordEncoder;
-        this.personElasticsearchRepository = personElasticsearchRepository;
+        this.springDataPersonSearchRepository = springDataPersonSearchRepository;
         this.personRequestMapper = personRequestMapper;
-        this.nationalityResponseMapper = nationalityResponseMapper;
+        this.nationalityMapper = nationalityMapper;
     }
 
     @Override
@@ -86,7 +84,7 @@ public class AccountServiceImpl implements AccountService {
     @Override
     public AccountResponseDTO getAccountDetails() {
         return getAccount().map(account -> {
-            NationalityResponseDTO nationality = nationalityResponseMapper.toDTO(account.getAccountSecurityDetail().getNationality());
+            NationalityResponseDTO nationality = nationalityMapper.toDTO(account.getAccountSecurityDetail().getNationalityEntity());
             return accountResponseMapper.toDTO(account, nationality);
         }).orElseThrow(() -> new RecordNotFoundException("User"));
     }
@@ -102,30 +100,24 @@ public class AccountServiceImpl implements AccountService {
     @Override
     @Transactional
     public void create(AccountRequestDTO accountRequestDTO) {
-
-        Alias alias = this.aliasService.create(new AliasRequestDTO(accountRequestDTO.personAlias(),
+        var alias = this.aliasRepository.create(new AliasRequestDTO(accountRequestDTO.personAlias(),
                 AliasType.PERSON.getValue()));
-
-        Nationality nationality = this.nationalityService.findById(accountRequestDTO.nationalityId());
-
+        var nationality = findNationalityByIdUseCase.execute(accountRequestDTO.nationalityId());
         if (findAccountByUsername(accountRequestDTO.username()).isPresent()) {
             throw new ElementAlreadyPresentException(accountRequestDTO.username());
         }
-
         Account newAccount = this.accountRepository.save(this.accountCreateRequestMapper.toAccount(accountRequestDTO, alias, nationality, passwordEncoder));
-        this.personElasticsearchRepository.save(this.personRequestMapper.toPersonDocument(newAccount.getPerson()));
+        this.springDataPersonSearchRepository.save(this.personRequestMapper.toPersonDocument(newAccount.getPerson()));
     }
 
     @Override
     @Transactional
     public void updateUsername(UsernameRequestDTO usernameRequestDTO) {
-
-        Account account = getCurrentAccount();
-
+        var account = getCurrentAccount();
         if (findAccountByUsername(usernameRequestDTO.username()).isPresent()) {
             throw new ElementAlreadyPresentException(usernameRequestDTO.username());
         }
-        String username = account.getUsername();
+        var username = account.getUsername();
         account.setUsername(usernameRequestDTO.username());
 
         accountRepository.save(account);
@@ -135,7 +127,7 @@ public class AccountServiceImpl implements AccountService {
     @Override
     @Transactional
     public void changePassword(String username, PasswordRequestDTO passwordRequestDTO) {
-        Account account = findAccountByUsername(username).orElseThrow(() -> new RecordNotFoundException(username));
+        var account = findAccountByUsername(username).orElseThrow(() -> new RecordNotFoundException(username));
         account.setPassword(passwordEncoder.encode(passwordRequestDTO.password()));
         accountRepository.save(account);
     }
@@ -144,7 +136,7 @@ public class AccountServiceImpl implements AccountService {
     @Transactional
     public void updatePassword(PasswordRequestDTO passwordRequestDTO) {
 
-        Account account = getCurrentAccount();
+        var account = getCurrentAccount();
 
         account.setPassword(passwordEncoder.encode(passwordRequestDTO.password()));
         accountRepository.save(account);
@@ -164,7 +156,7 @@ public class AccountServiceImpl implements AccountService {
     @Transactional
     public void updateBasicInformation(Map<String, Object> updates) {
 
-        Account account = getCurrentAccount();
+        var account = getCurrentAccount();
 
         updates.forEach((key, value) -> {
             switch (key) {
@@ -187,7 +179,7 @@ public class AccountServiceImpl implements AccountService {
     @Transactional
     public void delete(HttpServletRequest request, HttpServletResponse response, Authentication authentication) {
 
-        Account account = getCurrentAccount();
+        var account = getCurrentAccount();
 
         accountRepository.delete(account);
         authenticationService.logoutAllSessions(request, response, authentication);

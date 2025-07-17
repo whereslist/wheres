@@ -1,6 +1,6 @@
 package com.whereslist.api.account.boundary;
 
-import com.whereslist.api.nationality.boundary.NationalityResponseDTO;
+import com.whereslist.api.nationality.application.dto.NationalityResponseDTO;
 
 import java.time.LocalDate;
 
