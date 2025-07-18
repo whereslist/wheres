@@ -15,17 +15,17 @@ import java.util.List;
 public interface SpringDataStateRepository extends JpaRepository<StateEntity, Long> {
     @Query(
             "SELECT s FROM StateEntity s "
-                    + "JOIN s.countryEntity c "
+                    + "JOIN FETCH s.countryEntity c "
                     + "WHERE c.id = :countryId"
     )
     List<StateEntity> findByCountryId(@Param("countryId") Long countryId);
 
     @Query(
             "SELECT s FROM StateEntity s "
-                    + "JOIN s.countryEntity c "
-                    + "JOIN s.textEntity t "
-                    + "JOIN t.translationEntities tr "
-                    + "JOIN tr.languageEntity l "
+                    + "JOIN FETCH s.countryEntity c "
+                    + "JOIN FETCH s.textEntity t "
+                    + "JOIN FETCH t.translationEntities tr "
+                    + "JOIN FETCH tr.languageEntity l "
                     + "WHERE c.id = :countryId AND l.languageCode = :languageCode"
     )
     List<StateEntity> findByCountryIdAndLanguageCode(@Param("countryId") Long countryId,

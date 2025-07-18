@@ -12,7 +12,7 @@ public interface SpringDataPlaceRepository extends JpaRepository<PlaceEntity, Lo
     @Query(
             "SELECT p "
                     + "FROM PlaceEntity p "
-                    + "JOIN p.aliasEntity a "
+                    + "JOIN FETCH p.aliasEntity a "
                     + "WHERE a.aliasName = :aliasName"
     )
     Optional<PlaceEntity> findByAliasName(@Param("aliasName") String aliasName);
@@ -20,16 +20,16 @@ public interface SpringDataPlaceRepository extends JpaRepository<PlaceEntity, Lo
     @Query(
             "SELECT p "
                     + "FROM PlaceEntity p "
-                    + "JOIN p.placeOwnerEntity po "
-                    + "JOIN po.account a "
+                    + "JOIN FETCH p.placeOwnerEntity po "
+                    + "JOIN FETCH po.account a "
                     + "WHERE p.id = :placeId and a.id = :accountId"
     )
     Optional<PlaceEntity> findByIdAndPlaceOwner_Account_Id(@Param("placeId") Long placeId, @Param("accountId") Long accountId);
 
     @Query(
             "SELECT p FROM PlaceEntity p "
-                    + "JOIN p.placeOwnerEntity po "
-                    + "JOIN po.account a "
+                    + "JOIN FETCH p.placeOwnerEntity po "
+                    + "JOIN FETCH po.account a "
                     + "WHERE a.id = :accountId"
     )
     List<PlaceEntity> findAllByPlaceOwner_Account_Id(@Param("accountId") Long accountId);

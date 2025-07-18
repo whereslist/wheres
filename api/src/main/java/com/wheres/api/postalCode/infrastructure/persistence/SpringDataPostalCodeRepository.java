@@ -9,7 +9,7 @@ import java.util.Optional;
 public interface SpringDataPostalCodeRepository extends JpaRepository<PostalCodeEntity, Long> {
     @Query(
             "SELECT p FROM PostalCodeEntity p " +
-                    "JOIN p.countryEntity c " +
+                    "JOIN FETCH p.countryEntity c " +
                     "WHERE p.code = :code " +
                     "AND c.id = :countryId"
     )

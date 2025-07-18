@@ -10,9 +10,9 @@ import java.util.List;
 public interface SpringDataSectionCategoryRepository extends JpaRepository<SectionCategoryEntity, Long> {
     @Query(
             "SELECT cs FROM SectionCategoryEntity cs "
-                    + "JOIN cs.textEntity t "
-                    + "JOIN t.translationEntities tr "
-                    + "JOIN tr.languageEntity l "
+                    + "JOIN FETCH cs.textEntity t "
+                    + "JOIN FETCH t.translationEntities tr "
+                    + "JOIN FETCH tr.languageEntity l "
                     + "WHERE l.languageCode = :languageCode"
     )
     List<SectionCategoryEntity> findByLanguageCode(@Param("languageCode") String languageCode);

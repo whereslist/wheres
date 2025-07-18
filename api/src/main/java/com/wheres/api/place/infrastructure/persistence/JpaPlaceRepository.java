@@ -142,16 +142,16 @@ public class JpaPlaceRepository implements PlaceRepository {
 
         var place = placeMapper.toPlace(placeCreateRequestDTO, alias, address, category, openingHours, closedDays);
 
-        placeOwnerRepository.findPlaceOwnerByAccount(account)
-                .ifPresentOrElse(
-                        place::setPlaceOwner, () -> {
-                            accountService.updateRole(account, Role.ROLE_PLACE_OWNER);
-                            var newPlaceOwner = new PlaceOwnerEntity();
-                            accountService.refreshUserDetail(account.getUsername());
-                            newPlaceOwner.setAccount(account);
-                            place.setPlaceOwner(newPlaceOwner);
-                        }
-                );
+        // placeOwnerRepository.findPlaceOwnerByAccount(account)
+        //        .ifPresentOrElse(
+        //                place::setPlaceOwner, () -> {
+        //                    accountService.updateRole(account, Role.ROLE_PLACE_OWNER);
+        //                    var newPlaceOwner = new PlaceOwnerEntity();
+        //                    accountService.refreshUserDetail(account.getUsername());
+        //                   newPlaceOwner.setAccount(account);
+        //                   place.setPlaceOwner(newPlaceOwner);
+        //               }
+        //       );
 
         var newPlace = springDataPlaceRepository.save(place);
     }

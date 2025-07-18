@@ -10,26 +10,26 @@ public interface SpringDataCategoryRepository extends JpaRepository<CategoryEnti
 
     @Query(
             "SELECT c FROM CategoryEntity c "
-                    + "JOIN c.sectionCategoryEntity s "
+                    + "JOIN FETCH c.sectionCategoryEntity s "
                     + "WHERE s.id = :sectionId"
     )
     List<CategoryEntity> findBySectionId(@Param("sectionId") Long sectionId);
 
     @Query(
             "SELECT c FROM CategoryEntity c "
-                    + "JOIN c.textEntity t "
-                    + "JOIN t.translationEntities tr "
-                    + "JOIN tr.languageEntity l "
+                    + "JOIN FETCH c.textEntity t "
+                    + "JOIN FETCH t.translationEntities tr "
+                    + "JOIN FETCH tr.languageEntity l "
                     + "WHERE l.languageCode = :languageCode"
     )
     List<CategoryEntity> findByLanguageCode(@Param("languageCode") String languageCode);
 
     @Query(
             "SELECT c FROM CategoryEntity c "
-                    + "JOIN c.sectionCategoryEntity s "
-                    + "JOIN c.textEntity t "
-                    + "JOIN t.translationEntities tr "
-                    + "JOIN tr.languageEntity l "
+                    + "JOIN FETCH c.sectionCategoryEntity s "
+                    + "JOIN FETCH c.textEntity t "
+                    + "JOIN FETCH t.translationEntities tr "
+                    + "JOIN FETCH tr.languageEntity l "
                     + "WHERE s = :sectionId AND l = :languageCode"
     )
     List<CategoryEntity> findBySectionIdAndLanguageCode(@Param("sectionId") Long sectionId,

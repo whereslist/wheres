@@ -9,9 +9,9 @@ import java.util.List;
 public interface SpringDataNationalityRepository extends JpaRepository<NationalityEntity, Long> {
     @Query(
             "SELECT n FROM NationalityEntity n "
-                    + "JOIN n.textEntity t "
-                    + "JOIN t.translationEntities tr "
-                    + "JOIN tr.languageEntity l "
+                    + "JOIN FETCH n.textEntity t "
+                    + "JOIN FETCH t.translationEntities tr "
+                    + "JOIN FETCH tr.languageEntity l "
                     + "WHERE l.languageCode = :languageCode"
     )
     List<NationalityEntity> findByLanguageCode(@Param("languageCode") String languageCode);

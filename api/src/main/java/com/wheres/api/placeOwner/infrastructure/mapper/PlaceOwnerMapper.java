@@ -1,43 +1,28 @@
 package com.wheres.api.placeOwner.infrastructure.mapper;
 
+import com.wheres.api.account.entity.Account;
 import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
 import com.wheres.api.placeOwner.infrastructure.persistence.PlaceOwnerEntity;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.Named;
 
-@Component
-public class PlaceOwnerMapper {
+@Mapper(componentModel ="spring")
+public interface PlaceOwnerMapper {
 
-    public static PlaceOwnerEntity toEntity(PlaceOwner placeOwner) {
-        if (placeOwner == null) {
+    @Mapping(source = "accountId", target = "account", qualifiedByName = "mapAccount")
+    PlaceOwnerEntity toEntity(PlaceOwner placeOwner);
+
+    @Mapping(source = "account.id", target = "accountId")
+    PlaceOwner toDomain(PlaceOwnerEntity entity);
+
+    @Named("mapAccount")
+    default Account mapAccount(Long accountId) {
+        if (accountId == null) {
             return null;
         }
-
-        var placeOwnerEntity = new PlaceOwnerEntity();
-
-        if (placeOwner.getId() != null) {
-            placeOwnerEntity.setId(placeOwner.getId());
-        }
-        if (placeOwner.getAccount() != null) {
-            placeOwnerEntity.setAccount(placeOwner.getAccount());
-        }
-
-        return placeOwnerEntity;
-    }
-
-    public static PlaceOwner toDomain(PlaceOwnerEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-
-        var placeOwner = new PlaceOwner();
-
-        if (entity.getId() != null) {
-            placeOwner.setId(entity.getId());
-        }
-        if (entity.getAccount() != null) {
-            placeOwner.setAccount(entity.getAccount());
-        }
-
-        return placeOwner;
+        Account account = new Account();
+        account.setId(accountId);
+        return account;
     }
 }

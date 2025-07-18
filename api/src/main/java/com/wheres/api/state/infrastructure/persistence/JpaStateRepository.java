@@ -11,16 +11,18 @@ import java.util.Optional;
 @Repository
 public class JpaStateRepository implements StateRepository {
     private final SpringDataStateRepository springDataStateRepository;
+    private final StateMapper stateMapper;
 
-    public JpaStateRepository(SpringDataStateRepository springDataStateRepository) {
+    public JpaStateRepository(SpringDataStateRepository springDataStateRepository, StateMapper stateMapper) {
         this.springDataStateRepository = springDataStateRepository;
+        this.stateMapper = stateMapper;
     }
 
     @Override
     public Optional<State> findById(Long id) {
         return springDataStateRepository
                 .findById(id)
-                .map(StateMapper::toDomain);
+                .map(stateMapper::toDomain);
     }
 
     @Override
@@ -28,7 +30,7 @@ public class JpaStateRepository implements StateRepository {
         return springDataStateRepository
                 .findByCountryId(countryId)
                 .stream()
-                .map(StateMapper::toDomain)
+                .map(stateMapper::toDomain)
                 .toList();
     }
 
@@ -37,7 +39,7 @@ public class JpaStateRepository implements StateRepository {
         return springDataStateRepository
                 .findByCountryIdAndLanguageCode(countryId, languageCode)
                 .stream()
-                .map(StateMapper::toDomain)
+                .map(stateMapper::toDomain)
                 .toList();
     }
 }

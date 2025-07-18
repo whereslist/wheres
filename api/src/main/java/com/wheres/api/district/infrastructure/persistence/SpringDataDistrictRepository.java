@@ -16,10 +16,10 @@ public interface SpringDataDistrictRepository extends JpaRepository<DistrictEnti
 
     @Query(
             "SELECT d FROM DistrictEntity d "
-                    + "JOIN d.cityEntity c "
-                    + "JOIN d.textEntity t "
-                    + "JOIN t.translationEntities tr "
-                    + "JOIN tr.languageEntity l "
+                    + "JOIN FETCH d.cityEntity c "
+                    + "JOIN FETCH d.textEntity t "
+                    + "JOIN FETCH t.translationEntities tr "
+                    + "JOIN FETCH tr.languageEntity l "
                     + "WHERE c = :cityId AND l.languageCode = :languageCode"
 
     )

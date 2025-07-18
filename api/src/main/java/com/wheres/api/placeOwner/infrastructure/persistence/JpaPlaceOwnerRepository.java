@@ -1,7 +1,5 @@
 package com.wheres.api.placeOwner.infrastructure.persistence;
 
-import com.wheres.api.account.entity.Account;
-import com.wheres.api.account.entity.Role;
 import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
 import com.wheres.api.placeOwner.domain.repository.PlaceOwnerRepository;
 import com.wheres.api.placeOwner.infrastructure.mapper.PlaceOwnerMapper;
@@ -12,30 +10,33 @@ import java.util.Optional;
 @Repository
 public class JpaPlaceOwnerRepository implements PlaceOwnerRepository {
     private final SpringDataPlaceOwnerRepository springDataPlaceOwnerRepository;
+    private final PlaceOwnerMapper placeOwnerMapper; // Injetar o Mapper
 
-    public JpaPlaceOwnerRepository(SpringDataPlaceOwnerRepository springDataPlaceOwnerRepository) {
+    public JpaPlaceOwnerRepository(SpringDataPlaceOwnerRepository springDataPlaceOwnerRepository,
+                                   PlaceOwnerMapper placeOwnerMapper) {
         this.springDataPlaceOwnerRepository = springDataPlaceOwnerRepository;
+        this.placeOwnerMapper = placeOwnerMapper;
     }
 
+    @Override
     public Optional<PlaceOwner> findById(Long ownerId) {
         return springDataPlaceOwnerRepository
                 .findById(ownerId)
-                .map(PlaceOwnerMapper::toDomain);
+                .map(placeOwnerMapper::toDomain);
     }
 
-    public Optional<PlaceOwner> findPlaceOwnerByAccount(Account account) {
+    @Override
+    public Optional<PlaceOwner> findByAccountId(Long accountId) {
         return springDataPlaceOwnerRepository
-                .findByAccount(account)
-                .map(PlaceOwnerMapper::toDomain);
+                .findByAccountId(accountId)
+                .map(placeOwnerMapper::toDomain);
     }
 
-    public PlaceOwner create(PlaceOwner placeOwner) {
-        if (placeOwner.getAccount().getRoles().contains(Role.ROLE_USER)) {
-            placeOwner.getAccount().getRoles().add(Role.ROLE_PLACE_OWNER);
-        }
-        var entity = PlaceOwnerMapper.toEntity(placeOwner);
+    @Override
+    public PlaceOwner save(PlaceOwner placeOwner) {
+        var entity = placeOwnerMapper.toEntity(placeOwner);
         var saved = springDataPlaceOwnerRepository.save(entity);
-        return PlaceOwnerMapper.toDomain(saved);
+        return placeOwnerMapper.toDomain(saved);
     }
 
 }

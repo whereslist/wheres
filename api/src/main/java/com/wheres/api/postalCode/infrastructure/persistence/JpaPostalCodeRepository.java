@@ -4,13 +4,11 @@ import com.wheres.api.postalCode.domain.entity.PostalCode;
 import com.wheres.api.postalCode.domain.repository.PostalCodeRepository;
 import com.wheres.api.postalCode.infrastructure.mapper.PostalCodeMapper;
 import jakarta.transaction.Transactional;
-import org.springframework.stereotype.Service;
-import org.springframework.validation.annotation.Validated;
+import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
-@Service
-@Validated
+@Repository
 public class JpaPostalCodeRepository implements PostalCodeRepository {
     private final SpringDataPostalCodeRepository springDataPostalCodeRepository;
     private final PostalCodeMapper postalCodeMapper;
