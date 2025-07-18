@@ -1,9 +1,11 @@
 package com.wheres.api.alias.domain.entity;
 
+import com.wheres.api.alias.domain.model.AliasType;
 import lombok.*;
 
 @Getter
 @Setter
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = {"id", "aliasName"})
@@ -11,5 +13,5 @@ import lombok.*;
 public class Alias {
     private Long id;
     private String aliasName;
-    private String aliasType;
+    private AliasType aliasType;
 }

@@ -8,14 +8,12 @@ import com.wheres.api.search.application.dto.DocumentResponseDTO;
 import com.wheres.api.search.application.dto.SearchResponseDTO;
 import com.wheres.api.search.domain.repository.SearchRepository;
 import com.wheres.api.shared.util.ElasticsearchUtil;
-import org.springframework.stereotype.Repository;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
-@Repository
 public class ElasticsearchSearchRepository implements SearchRepository {
 
     private static final int PAGE_SIZE = 15;

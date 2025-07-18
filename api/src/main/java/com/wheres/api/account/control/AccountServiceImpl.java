@@ -7,7 +7,7 @@ import com.wheres.api.account.entity.Role;
 import com.wheres.api.authentication.boundary.AuthenticationService;
 import com.wheres.api.alias.application.dto.AliasRequestDTO;
 import com.wheres.api.alias.domain.repository.AliasRepository;
-import com.wheres.api.alias.infrastructure.persistence.AliasType;
+import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.nationality.application.dto.NationalityResponseDTO;
 import com.wheres.api.nationality.application.usecase.FindNationalityByIdUseCase;
 import com.wheres.api.nationality.infrastructure.mapper.NationalityMapper;

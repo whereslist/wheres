@@ -5,7 +5,7 @@ import com.wheres.api.address.application.usecase.CreateAddressUseCase;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.application.usecase.CreateAliasUseCase;
 import com.wheres.api.alias.domain.entity.Alias;
-import com.wheres.api.alias.infrastructure.persistence.AliasType;
+import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.category.application.usecase.FindCategoryByIdUseCase;
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.openingHour.application.usecase.CreateOpeningHourUseCase;

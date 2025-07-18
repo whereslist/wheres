@@ -3,9 +3,7 @@ package com.wheres.api.search.infrastructure.persistence;
 import com.wheres.api.person.control.PersonRequestMapper;
 import com.wheres.api.person.entity.Person;
 import com.wheres.api.search.domain.repository.PersonSearchRepository;
-import org.springframework.stereotype.Repository;
 
-@Repository
 public class ElasticsearchPersonSearchRepository implements PersonSearchRepository {
 
     private final SpringDataPersonSearchRepository springDataPersonSearchRepository;

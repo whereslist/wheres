@@ -3,11 +3,9 @@ package com.wheres.api.category.infrastructure.persistence;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-@Repository
 public interface SpringDataCategoryRepository extends JpaRepository<CategoryEntity, Long> {
 
     @Query(
@@ -35,5 +33,5 @@ public interface SpringDataCategoryRepository extends JpaRepository<CategoryEnti
                     + "WHERE s = :sectionId AND l = :languageCode"
     )
     List<CategoryEntity> findBySectionIdAndLanguageCode(@Param("sectionId") Long sectionId,
-                                                                         @Param("languageCode") String languageCode);
+                                                        @Param("languageCode") String languageCode);
 }
