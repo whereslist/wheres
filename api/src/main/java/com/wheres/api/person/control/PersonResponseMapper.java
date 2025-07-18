@@ -1,0 +1,54 @@
+package com.wheres.api.person.control;
+
+import com.wheres.api.person.boundary.PersonProfileResponseDTO;
+import com.wheres.api.person.boundary.PersonResponseDTO;
+import com.wheres.api.person.entity.Person;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+@Component
+public class PersonResponseMapper {
+
+    @Value("${file.upload.base-url}")
+    private String baseUrl;
+
+    public PersonResponseDTO toPersonDTO(Person person) {
+
+        if (person == null) {
+            return null;
+        }
+
+        String photoUrl = null;
+        if (person.getPhotoUrl() != null) {
+            photoUrl = baseUrl + person.getPhotoUrl();
+        }
+
+        return new PersonResponseDTO(
+                person.getName(),
+                photoUrl,
+                person.getAliasEntity().getAliasName(),
+                person.getDescription(),
+                person.getCreatedAt(),
+                person.getExpiresAt());
+    }
+
+    public PersonProfileResponseDTO toPersonProfileDTO(Person person) {
+
+        if (person == null) {
+            return null;
+        }
+
+        String photoUrl = null;
+        if (person.getPhotoUrl() != null) {
+            photoUrl = baseUrl + person.getPhotoUrl();
+        }
+
+        return new PersonProfileResponseDTO(
+                person.getName(),
+                photoUrl,
+                person.getAliasEntity().getAliasName(),
+                person.getDescription(),
+                person.getCreatedAt());
+    }
+
+}
