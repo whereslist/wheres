@@ -1,7 +1,7 @@
 package com.wheres.api.search.domain.repository;
 
-import com.wheres.api.person.entity.Person;
+import com.wheres.api.person.infrastructure.persistence.PersonEntity;
 
 public interface PersonSearchRepository {
-    void save(Person person);
+    void save(PersonEntity personEntity);
 }

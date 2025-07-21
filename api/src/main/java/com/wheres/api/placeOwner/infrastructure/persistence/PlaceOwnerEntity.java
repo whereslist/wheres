@@ -1,7 +1,7 @@
 package com.wheres.api.placeOwner.infrastructure.persistence;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.wheres.api.account.entity.Account;
+import com.wheres.api.account.domain.Account;
 import jakarta.persistence.*;
 import lombok.*;
 

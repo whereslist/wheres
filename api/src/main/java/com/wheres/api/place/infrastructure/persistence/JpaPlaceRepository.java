@@ -1,8 +1,7 @@
 package com.wheres.api.place.infrastructure.persistence;
 
-import com.wheres.api.account.boundary.AccountService;
-import com.wheres.api.account.entity.Account;
-import com.wheres.api.account.entity.Role;
+import com.wheres.api.account.domain.repository.AccountRepository;
+import com.wheres.api.account.domain.Account;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.address.domain.repository.AddressRepository;
 import com.wheres.api.alias.domain.repository.AliasRepository;
@@ -18,12 +17,11 @@ import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.place.infrastructure.mapper.PlaceMapper;
 import com.wheres.api.placeOwner.domain.repository.PlaceOwnerRepository;
-import com.wheres.api.placeOwner.infrastructure.persistence.PlaceOwnerEntity;
 import com.wheres.api.search.infrastructure.persistence.SpringDataPlaceSearchRepository;
 import com.wheres.api.shared.exception.AccountNotFoundException;
 import com.wheres.api.shared.exception.ElementAlreadyPresentException;
 import com.wheres.api.shared.exception.RecordNotFoundException;
-import com.wheres.api.upload.boundary.StorageService;
+import com.wheres.api.upload.StorageService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -42,7 +40,7 @@ public class JpaPlaceRepository implements PlaceRepository {
     private final AddressRepository addressRepository;
     private final CategoryRepository categoryRepository;
     private final OpeningHourRepository openingHourRepository;
-    private final AccountService accountService;
+    private final AccountRepository accountRepository;
     private final PlaceOwnerRepository placeOwnerRepository;
     private final StorageService storageService;
     private final PlaceMapper placeMapper;
@@ -53,7 +51,7 @@ public class JpaPlaceRepository implements PlaceRepository {
                               AddressRepository addressRepository,
                               CategoryRepository categoryRepository,
                               OpeningHourRepository openingHourRepository,
-                              AccountService accountService,
+                              AccountRepository accountRepository,
                               PlaceOwnerRepository placeOwnerRepository,
                               StorageService storageService,
                               PlaceMapper placeMapper) {
@@ -63,7 +61,7 @@ public class JpaPlaceRepository implements PlaceRepository {
         this.addressRepository = addressRepository;
         this.categoryRepository = categoryRepository;
         this.openingHourRepository = openingHourRepository;
-        this.accountService = accountService;
+        this.accountRepository = accountRepository;
         this.placeOwnerRepository = placeOwnerRepository;
         this.storageService = storageService;
         this.placeMapper = placeMapper;
@@ -238,7 +236,7 @@ public class JpaPlaceRepository implements PlaceRepository {
     }
 
     private Account getCurrentAccount() {
-        return accountService.getAccount().orElseThrow(AccountNotFoundException::new);
+        return accountRepository.getAccount().orElseThrow(AccountNotFoundException::new);
     }
 
 }

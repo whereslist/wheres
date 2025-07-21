@@ -1,6 +1,6 @@
 package com.wheres.api.placeOwner.infrastructure.mapper;
 
-import com.wheres.api.account.entity.Account;
+import com.wheres.api.account.domain.Account;
 import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
 import com.wheres.api.placeOwner.infrastructure.persistence.PlaceOwnerEntity;
 import org.mapstruct.Mapper;

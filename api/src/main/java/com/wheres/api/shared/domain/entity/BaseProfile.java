@@ -1,7 +1,7 @@
 package com.wheres.api.shared.domain.entity;
 
 import com.wheres.api.alias.domain.entity.Alias;
-import com.wheres.api.post.entity.PostEntity;
+import com.wheres.api.post.PostEntity;
 import lombok.*;
 
 import java.util.HashSet;

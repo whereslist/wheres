@@ -1,6 +1,6 @@
 package com.wheres.api.shared.config;
 
-import com.wheres.api.account.boundary.CustomUserDetailsService;
+import com.wheres.api.account.infrastructure.persistence.SpringUserDetailsRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -52,12 +52,12 @@ public class SecurityConfig<S extends Session> {
     private String path;
 
     private final FindByIndexNameSessionRepository<S> sessionRepository;
-    private final CustomUserDetailsService customUserDetailsService;
+    private final SpringUserDetailsRepository springUserDetailsRepository;
 
     public SecurityConfig(FindByIndexNameSessionRepository<S> sessionRepository,
-                          CustomUserDetailsService customUserDetailsService) {
+                          SpringUserDetailsRepository springUserDetailsRepository) {
         this.sessionRepository = sessionRepository;
-        this.customUserDetailsService = customUserDetailsService;
+        this.springUserDetailsRepository = springUserDetailsRepository;
     }
 
     @Bean
@@ -83,7 +83,7 @@ public class SecurityConfig<S extends Session> {
                         .requestMatchers("/api/public/**").permitAll()
                         .requestMatchers(path + "**").permitAll()
                         .anyRequest().authenticated())
-                .userDetailsService(customUserDetailsService)
+                .userDetailsService(springUserDetailsRepository)
                 .sessionManagement(session -> session
                         .sessionFixation().migrateSession()
                         .invalidSessionUrl("/api/public/authentication/login?invalid")

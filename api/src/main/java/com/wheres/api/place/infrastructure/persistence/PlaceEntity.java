@@ -6,7 +6,7 @@ import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.category.infrastructure.persistence.CategoryEntity;
 import com.wheres.api.openingHour.infrastructure.persistence.WeeklyOpeningHoursEntity;
 import com.wheres.api.placeOwner.infrastructure.persistence.PlaceOwnerEntity;
-import com.wheres.api.service.entity.EntityServices;
+import com.wheres.api.service.EntityServices;
 import com.wheres.api.shared.infrastructure.persistence.BaseProfileEntity;
 import com.wheres.api.shared.infrastructure.persistence.PhoneNumberEntity;
 import jakarta.persistence.*;

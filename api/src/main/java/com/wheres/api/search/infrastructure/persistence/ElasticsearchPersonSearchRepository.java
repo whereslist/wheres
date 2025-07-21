@@ -1,7 +1,7 @@
 package com.wheres.api.search.infrastructure.persistence;
 
-import com.wheres.api.person.control.PersonRequestMapper;
-import com.wheres.api.person.entity.Person;
+import com.wheres.api.person.infrastructure.mapper.PersonRequestMapper;
+import com.wheres.api.person.infrastructure.persistence.PersonEntity;
 import com.wheres.api.search.domain.repository.PersonSearchRepository;
 
 public class ElasticsearchPersonSearchRepository implements PersonSearchRepository {
@@ -16,7 +16,7 @@ public class ElasticsearchPersonSearchRepository implements PersonSearchReposito
     }
 
     @Override
-    public void save(Person person) {
-        springDataPersonSearchRepository.save(personRequestMapper.toPersonDocument(person));
+    public void save(PersonEntity personEntity) {
+        springDataPersonSearchRepository.save(personRequestMapper.toPersonDocument(personEntity));
     }
 }

@@ -1,0 +1,23 @@
+package com.wheres.api.accountSecurityDetail.domain.entity;
+
+import com.wheres.api.nationality.domain.entity.Nationality;
+import com.wheres.api.shared.enumerator.Gender;
+import lombok.*;
+
+import java.time.LocalDate;
+
+@Getter
+@Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = {"id"})
+@ToString(of = {"id"})
+public class AccountSecurityDetail {
+    private Long id;
+    private String countryIDNumber;
+    private LocalDate dateOfBirth;
+    private Gender gender;
+    private Nationality nationality;
+    private String pinCode;
+}

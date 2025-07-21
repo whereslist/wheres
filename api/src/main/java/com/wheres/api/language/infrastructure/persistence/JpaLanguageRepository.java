@@ -1,6 +1,6 @@
 package com.wheres.api.language.infrastructure.persistence;
 
-import com.wheres.api.accountPreferece.boundary.AccountPreferenceService;
+import com.wheres.api.accountPreferece.domain.repository.AccountPreferenceRepository;
 import com.wheres.api.language.domain.entity.Language;
 import com.wheres.api.language.domain.repository.LanguageRepository;
 import com.wheres.api.language.infrastructure.mapper.LanguageMapper;
@@ -18,16 +18,16 @@ import java.util.Optional;
 public class JpaLanguageRepository implements LanguageRepository {
 
     private final SpringDataLanguageRepository springDataLanguageRepository;
-    private final AccountPreferenceService accountPreferenceService;
+    private final AccountPreferenceRepository accountPreferenceRepository;
     private final LanguageMapper languageMapper;
     private final LocaleResolver localeResolver;
 
     public JpaLanguageRepository(SpringDataLanguageRepository springDataLanguageRepository,
-                                 AccountPreferenceService accountPreferenceService,
+                                 AccountPreferenceRepository accountPreferenceRepository,
                                  LanguageMapper languageMapper,
                                  LocaleResolver localeResolver) {
         this.springDataLanguageRepository = springDataLanguageRepository;
-        this.accountPreferenceService = accountPreferenceService;
+        this.accountPreferenceRepository = accountPreferenceRepository;
         this.languageMapper = languageMapper;
         this.localeResolver = localeResolver;
     }
@@ -55,7 +55,7 @@ public class JpaLanguageRepository implements LanguageRepository {
                 .findByLanguageCode(lang)
                 .map(languageMapper::toDomain).orElseThrow(() -> new RecordNotFoundException(lang));
         var languageDomain = languageMapper.toEntity(languageEntity);
-        this.accountPreferenceService.updateLanguage(languageDomain);
+        this.accountPreferenceRepository.updateLanguage(languageDomain);
         localeResolver.setLocale(request, response, newLocale);
     }
 

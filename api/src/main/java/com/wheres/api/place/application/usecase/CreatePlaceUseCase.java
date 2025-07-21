@@ -1,6 +1,6 @@
 package com.wheres.api.place.application.usecase;
 
-import com.wheres.api.account.boundary.AccountService;
+import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.address.application.usecase.CreateAddressUseCase;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.application.usecase.CreateAliasUseCase;
@@ -23,20 +23,20 @@ public class CreatePlaceUseCase {
     private final CreateAddressUseCase createAddressUseCase;
     private final FindCategoryByIdUseCase findCategoryByIdUseCase;
     private final CreateOpeningHourUseCase createOpeningHourUseCase;
-    private final AccountService accountService;
+    private final AccountRepository accountRepository;
 
     public CreatePlaceUseCase(PlaceRepository placeRepository,
                               CreateAliasUseCase createAliasUseCase,
                               CreateAddressUseCase createAddressUseCase,
                               FindCategoryByIdUseCase findCategoryByIdUseCase,
                               CreateOpeningHourUseCase createOpeningHourUseCase,
-                              AccountService accountService) {
+                              AccountRepository accountRepository) {
         this.placeRepository = placeRepository;
         this.createAliasUseCase = createAliasUseCase;
         this.createAddressUseCase = createAddressUseCase;
         this.findCategoryByIdUseCase = findCategoryByIdUseCase;
         this.createOpeningHourUseCase = createOpeningHourUseCase;
-        this.accountService = accountService;
+        this.accountRepository = accountRepository;
     }
 
     public void execute(PlaceCreateRequestDTO placeCreateRequestDTO) {

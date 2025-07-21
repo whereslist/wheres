@@ -9,7 +9,7 @@ import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
 import com.wheres.api.shared.domain.entity.BaseProfile;
 import com.wheres.api.shared.domain.entity.PhoneNumber;
 import com.wheres.api.shared.domain.entity.WeeklyOpeningHours;
-import com.wheres.api.timezone.entity.TimeZone;
+import com.wheres.api.timezone.TimeZone;
 import lombok.*;
 
 import java.util.Optional;

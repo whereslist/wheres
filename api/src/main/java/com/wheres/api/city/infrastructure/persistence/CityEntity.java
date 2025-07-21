@@ -2,7 +2,7 @@ package com.wheres.api.city.infrastructure.persistence;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.state.infrastructure.persistence.StateEntity;
-import com.wheres.api.timezone.entity.TimeZone;
+import com.wheres.api.timezone.TimeZone;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;

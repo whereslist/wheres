@@ -1,7 +1,7 @@
 package com.wheres.api.shared.infrastructure.persistence;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.wheres.api.review.entity.Review;
+import com.wheres.api.review.Review;
 import com.wheres.api.shared.enumerator.PriceRange;
 import com.wheres.api.shared.exception.ArgumentNullException;
 import com.wheres.api.shared.exception.CollectionEmptyException;

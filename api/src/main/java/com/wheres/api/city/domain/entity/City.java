@@ -1,7 +1,7 @@
 package com.wheres.api.city.domain.entity;
 
 import com.wheres.api.state.domain.entity.State;
-import com.wheres.api.timezone.entity.TimeZone;
+import com.wheres.api.timezone.TimeZone;
 import com.wheres.api.text.domain.entity.Text;
 import lombok.*;
 
