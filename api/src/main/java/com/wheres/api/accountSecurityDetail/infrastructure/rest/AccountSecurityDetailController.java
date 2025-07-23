@@ -19,7 +19,7 @@ public class AccountSecurityDetailController {
         this.updateAccountSecurityDetailsUseCase = updateAccountSecurityDetailsUseCase;
     }
 
-    @PatchMapping
+    @PatchMapping("/auth/account-security-details/my-details")
     public ResponseEntity<Void> updateDetails(@RequestBody @Valid UpdateAccountSecurityDetailsDTO dto) {
         updateAccountSecurityDetailsUseCase.execute(dto);
         return ResponseEntity.ok().build();

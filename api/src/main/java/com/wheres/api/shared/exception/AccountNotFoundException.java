@@ -18,7 +18,7 @@ public class AccountNotFoundException extends RuntimeException {
     }
 
     /**
-     * Constructs a AccountNotFoundException with the message.
+     * Constructs an AccountNotFoundException with the message.
      *
      * @param message the message.
      */

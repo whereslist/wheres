@@ -3,6 +3,7 @@ package com.wheres.api.account.application.usecase;
 import com.wheres.api.account.application.dto.AccountRequestDTO;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.repository.AccountRepository;
+import com.wheres.api.accountSecurityDetail.domain.entity.AccountSecurityDetail;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.nationality.application.usecase.FindNationalityByIdUseCase;
@@ -35,7 +36,7 @@ public class CreateAccountUseCase {
         }
 
         String encodedPassword = passwordEncoder.encode(dto.password());
-        Account newAccount = new Account(dto.username(), encodedPassword, dto.firstName(), dto.lastName());
+        var newAccount = new Account(dto.username(), encodedPassword, dto.firstName(), dto.lastName());
 
         var alias = Alias.builder()
                 .aliasName(dto.personAlias())
@@ -49,7 +50,9 @@ public class CreateAccountUseCase {
         newAccount.setPerson(person);
 
         var nationality = findNationalityByIdUseCase.execute(dto.nationalityId());
-        AccountSecurityDetail securityDetail = new AccountSecurityDetail(nationality);
+        AccountSecurityDetail securityDetail = new AccountSecurityDetail();
+        securityDetail.setNationality(nationality);
+
         newAccount.setAccountSecurityDetail(securityDetail);
 
         accountRepository.save(newAccount);
