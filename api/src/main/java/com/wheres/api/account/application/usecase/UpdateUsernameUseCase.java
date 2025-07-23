@@ -1,7 +1,7 @@
 package com.wheres.api.account.application.usecase;
 
 import com.wheres.api.account.domain.repository.AccountRepository;
-import com.wheres.api.authentication.domain.repository.AuthenticationRepository;
+import com.wheres.api.authentication.application.usecase.RefreshUserDetailsInAllSessionsUseCase;
 import com.wheres.api.shared.exception.ElementAlreadyPresentException;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -10,16 +10,16 @@ import org.springframework.stereotype.Service;
 public class UpdateUsernameUseCase {
 
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
+    private final RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsInAllSessionsUseCase;
     private final AccountRepository accountRepository;
-    private final AuthenticationRepository authenticationRepository;
 
     public UpdateUsernameUseCase(
             GetCurrentAccountUseCase getCurrentAccountUseCase,
-            AccountRepository accountRepository,
-            AuthenticationRepository authenticationRepository) {
+            RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsInAllSessionsUseCase,
+            AccountRepository accountRepository) {
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
+        this.refreshUserDetailsInAllSessionsUseCase = refreshUserDetailsInAllSessionsUseCase;
         this.accountRepository = accountRepository;
-        this.authenticationRepository = authenticationRepository;
     }
 
     @Transactional
@@ -31,6 +31,6 @@ public class UpdateUsernameUseCase {
         var account = getCurrentAccountUseCase.execute();
         account.setUsername(newUsername);
         accountRepository.save(account);
-        authenticationRepository.refreshUserDetail(account.getUsername());
+        refreshUserDetailsInAllSessionsUseCase.execute(account.getUsername());
     }
 }

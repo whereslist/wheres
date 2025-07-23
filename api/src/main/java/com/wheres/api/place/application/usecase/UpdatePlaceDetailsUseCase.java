@@ -8,12 +8,12 @@ import org.springframework.validation.annotation.Validated;
 
 @Service
 @Validated
-public class UpdatePlaceNameUseCase {
+public class UpdatePlaceDetailsUseCase {
     private final PlaceRepository placeRepository;
     private final CreatePlaceDocumentUseCase createPlaceDocumentUseCase;
 
-    public UpdatePlaceNameUseCase(PlaceRepository placeRepository,
-                                  CreatePlaceDocumentUseCase createPlaceDocumentUseCase) {
+    public UpdatePlaceDetailsUseCase(PlaceRepository placeRepository,
+                                     CreatePlaceDocumentUseCase createPlaceDocumentUseCase) {
         this.placeRepository = placeRepository;
         this.createPlaceDocumentUseCase = createPlaceDocumentUseCase;
     }

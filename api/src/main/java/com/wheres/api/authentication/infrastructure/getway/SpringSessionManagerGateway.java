@@ -6,8 +6,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextImpl;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.session.FindByIndexNameSessionRepository;
 import org.springframework.session.Session;
+import org.springframework.session.data.redis.RedisIndexedSessionRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;
@@ -18,11 +18,11 @@ import static org.springframework.security.web.context.HttpSessionSecurityContex
 @Component
 public class SpringSessionManagerGateway implements SessionManagerGateway {
 
-    private final FindByIndexNameSessionRepository<? extends Session> sessionRepository;
+    private final RedisIndexedSessionRepository sessionRepository;
     private final SpringUserDetailsRepository userDetailsRepository;
 
     public SpringSessionManagerGateway(
-            FindByIndexNameSessionRepository<? extends Session> sessionRepository,
+            RedisIndexedSessionRepository sessionRepository,
             SpringUserDetailsRepository userDetailsRepository) {
         this.sessionRepository = sessionRepository;
         this.userDetailsRepository = userDetailsRepository;
@@ -44,7 +44,7 @@ public class SpringSessionManagerGateway implements SessionManagerGateway {
         );
         SecurityContextImpl newSecurityContext = new SecurityContextImpl(newAuthentication);
 
-        Map<String, ? extends Session> userSessions = sessionRepository.findByPrincipalName(username);
+        Map<String, RedisIndexedSessionRepository.RedisSession> userSessions = sessionRepository.findByPrincipalName(username);
         userSessions.values().forEach(session -> {
             if (!session.isExpired()) {
                 session.setAttribute(SPRING_SECURITY_CONTEXT_KEY, newSecurityContext);
@@ -57,4 +57,5 @@ public class SpringSessionManagerGateway implements SessionManagerGateway {
     public Collection<? extends Session> listAllUserSessions(String username) {
         return sessionRepository.findByPrincipalName(username).values();
     }
+
 }

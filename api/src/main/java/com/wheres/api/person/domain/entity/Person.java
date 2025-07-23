@@ -15,6 +15,7 @@ import java.time.LocalDate;
 public class Person {
     private Long id;
     private String name;
+    private String aliasName;
     private String photoUrl;
     private String description;
     private LocalDate createdAt;

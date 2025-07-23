@@ -1,13 +1,13 @@
 package com.wheres.api.person.infrastructure.rest;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
-import com.wheres.api.alias.application.dto.AliasNameRequestDTO;
 import com.wheres.api.person.application.dto.PersonProfileResponseDTO;
 import com.wheres.api.person.application.dto.PersonResponseDTO;
-import com.wheres.api.person.application.usecase.*;
+import com.wheres.api.person.application.dto.UpdatePersonDetailsRequestDTO;
+import com.wheres.api.person.application.usecase.FindPersonByAliasUseCase;
+import com.wheres.api.person.application.usecase.UpdatePersonDetailsUseCase;
+import com.wheres.api.person.application.usecase.UploadPersonPhotoUseCase;
 import com.wheres.api.person.infrastructure.presenter.PersonPresenter;
-import com.wheres.api.shared.application.dto.DescriptionRequestDTO;
-import com.wheres.api.shared.application.dto.NameRequestDTO;
 import com.wheres.api.shared.validation.annotation.ValidImageFile;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -17,27 +17,22 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api")
 public class PersonController {
+
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
     private final FindPersonByAliasUseCase findPersonByAliasUseCase;
-    private final UpdatePersonNameUseCase updatePersonNameUseCase;
-    private final UpdatePersonDescriptionUseCase updatePersonDescriptionUseCase;
-    private final UpdatePersonAliasUseCase updatePersonAliasUseCase;
+    private final UpdatePersonDetailsUseCase updatePersonDetailsUseCase;
     private final UploadPersonPhotoUseCase uploadPersonPhotoUseCase;
     private final PersonPresenter personPresenter;
 
     public PersonController(
             GetCurrentAccountUseCase getCurrentAccountUseCase,
             FindPersonByAliasUseCase findPersonByAliasUseCase,
-            UpdatePersonNameUseCase updatePersonNameUseCase,
-            UpdatePersonDescriptionUseCase updatePersonDescriptionUseCase,
-            UpdatePersonAliasUseCase updatePersonAliasUseCase,
+            UpdatePersonDetailsUseCase updatePersonDetailsUseCase,
             UploadPersonPhotoUseCase uploadPersonPhotoUseCase,
             PersonPresenter personPresenter) {
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
         this.findPersonByAliasUseCase = findPersonByAliasUseCase;
-        this.updatePersonNameUseCase = updatePersonNameUseCase;
-        this.updatePersonDescriptionUseCase = updatePersonDescriptionUseCase;
-        this.updatePersonAliasUseCase = updatePersonAliasUseCase;
+        this.updatePersonDetailsUseCase = updatePersonDetailsUseCase;
         this.uploadPersonPhotoUseCase = uploadPersonPhotoUseCase;
         this.personPresenter = personPresenter;
     }
@@ -57,21 +52,9 @@ public class PersonController {
         return ResponseEntity.ok(dto);
     }
 
-    @PatchMapping("/auth/persons/patch-public-name")
-    public ResponseEntity<Void> patchPublicName(@RequestBody @Valid NameRequestDTO nameRequestDTO) {
-        updatePersonNameUseCase.execute(nameRequestDTO.name());
-        return ResponseEntity.ok().build();
-    }
-
-    @PatchMapping("/auth/persons/patch-description")
-    public ResponseEntity<Void> patchDescription(@RequestBody DescriptionRequestDTO descriptionRequestDTO) {
-        updatePersonDescriptionUseCase.execute(descriptionRequestDTO.description());
-        return ResponseEntity.ok().build();
-    }
-
-    @PatchMapping("/auth/persons/patch-alias")
-    public ResponseEntity<Void> patchAliasName(@RequestBody @Valid AliasNameRequestDTO aliasNameRequestDTO) {
-        updatePersonAliasUseCase.execute(aliasNameRequestDTO.aliasName());
+    @PatchMapping("/auth/persons/current/details")
+    public ResponseEntity<Void> patchAccountDetails(@RequestBody @Valid UpdatePersonDetailsRequestDTO dto) {
+        updatePersonDetailsUseCase.execute(dto);
         return ResponseEntity.ok().build();
     }
 
