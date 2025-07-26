@@ -1,6 +1,6 @@
 package com.wheres.api.district.application.usecase;
 
-import com.wheres.api.district.application.dto.DistrictResponseDTO;
+import com.wheres.api.district.application.dto.DistrictDTO;
 import com.wheres.api.district.domain.entity.District;
 import com.wheres.api.district.domain.repository.DistrictRepository;
 import com.wheres.api.district.infrastructure.mapper.DistrictMapper;
@@ -29,7 +29,7 @@ public class ListDistrictByCityAndLanguageUseCase {
         return districtRepository.listByCityIdAndLanguageCode(cityId, languageCodeLocale);
     }
 
-    public List<DistrictResponseDTO> executeAsDto(Long cityId) {
+    public List<DistrictDTO> executeAsDto(Long cityId) {
         return this.execute(cityId)
                 .stream()
                 .map(DistrictMapper::toDTO)

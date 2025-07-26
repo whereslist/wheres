@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.account.infrastructure.persistence.AccountEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.post.PostEntity;
-import com.wheres.api.shared.infrastructure.persistence.ProfileEmbeddable;
+import com.wheres.api.shared.feature.infrastructure.persistence.ProfileEmbeddable;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.FutureOrPresent;
@@ -26,7 +26,7 @@ import java.util.Set;
 @AllArgsConstructor
 @EqualsAndHashCode(of = {"id"})
 @ToString(of = {"id"})
-public final class PersonEntity implements Serializable {
+public class PersonEntity implements Serializable {
 
     /**
      * The serial version UID.
@@ -43,7 +43,7 @@ public final class PersonEntity implements Serializable {
 
     /**
      * The profile of the entity.
-     * It contains the name, description, photo URL, and posts.
+     * It contains the name, description, photo URL.
      */
     @Embedded
     @Valid

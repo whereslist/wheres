@@ -1,39 +1,18 @@
 package com.wheres.api.place.domain.repository;
 
-import com.wheres.api.address.domain.entity.Address;
-import com.wheres.api.category.domain.entity.Category;
-import com.wheres.api.openingHour.domain.entity.ClosedDay;
-import com.wheres.api.openingHour.domain.entity.OpeningHour;
-import com.wheres.api.place.application.dto.FilterRequestDTO;
-import com.wheres.api.place.application.dto.PlaceCreateRequestDTO;
 import com.wheres.api.place.domain.entity.Place;
-import com.wheres.api.shared.domain.repository.BaseProfileRepository;
 
 import java.util.List;
+import java.util.Optional;
 
-public interface PlaceRepository extends BaseProfileRepository<Place> {
+public interface PlaceRepository {
+    Place save(Place place);
 
-    boolean isOpen(String aliasName);
+    Optional<Place> findById(Long id);
 
-    Place getPlaceByAliasName(String aliasName);
+    Optional<Place> findByAliasName(String aliasName);
 
-    List<Place> getPlacesByPlaceOwner();
+    List<Place> listByOwner(Long accountId);
 
-    List<OpeningHour> getOpeningHoursByPlace(String aliasName);
-
-    List<ClosedDay> getClosedDaysByPlace(String aliasName);
-
-    Address getAddressByPlace(String aliasName);
-
-    Category getCategoryByPlace(String aliasName);
-
-    String getPhotoUrlByPlace(String aliasName);
-
-    void save(PlaceCreateRequestDTO placeCreateRequestDTO);
-
-    void updateFilter(String aliasName, FilterRequestDTO filterRequestDTO);
-
-    void updateCategory(String aliasName, Category category);
-
-    boolean delete(String aliasName);
+    void delete(Place place);
 }

@@ -31,6 +31,7 @@ public class UploadPersonPhotoUseCase {
     public String execute(MultipartFile file) {
         var account = getCurrentAccountUseCase.execute();
         var person = account.getPerson();
+
         if (storageService.isInvalidFile(file)) {
             if (person.getPhotoUrl() != null && !person.getPhotoUrl().isBlank()) {
                 storageService.deleteFile(person.getPhotoUrl());

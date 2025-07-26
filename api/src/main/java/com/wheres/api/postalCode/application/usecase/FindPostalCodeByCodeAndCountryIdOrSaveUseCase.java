@@ -1,7 +1,7 @@
 package com.wheres.api.postalCode.application.usecase;
 
 import com.wheres.api.country.application.usecase.FindCountryByIdUseCase;
-import com.wheres.api.postalCode.application.dto.PostalCodeRequestDTO;
+import com.wheres.api.postalCode.application.dto.PostalCodeDTO;
 import com.wheres.api.postalCode.domain.entity.PostalCode;
 import com.wheres.api.postalCode.domain.repository.PostalCodeRepository;
 import org.springframework.stereotype.Service;
@@ -19,12 +19,12 @@ public class FindPostalCodeByCodeAndCountryIdOrSaveUseCase {
         this.findCountryByIdUseCase = findCountryByIdUseCase;
     }
 
-    public PostalCode execute(PostalCodeRequestDTO dto) {
+    public PostalCode execute(PostalCodeDTO dto) {
         return postalCodeRepository.findByCodeAndCountryId(dto.code(), dto.countryId())
                 .orElseGet(() -> createNewPostalCode(dto));
     }
 
-    private PostalCode createNewPostalCode(PostalCodeRequestDTO dto) {
+    private PostalCode createNewPostalCode(PostalCodeDTO dto) {
         var country = findCountryByIdUseCase.execute(dto.countryId());
 
         var newPostalCode = PostalCode.builder()

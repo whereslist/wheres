@@ -1,60 +1,26 @@
 package com.wheres.api.category.infrastructure.mapper;
 
-import com.wheres.api.category.application.dto.CategoryResponseDTO;
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.category.infrastructure.persistence.CategoryEntity;
 import com.wheres.api.sectionCategory.infrastructure.mapper.SectionCategoryMapper;
 import com.wheres.api.text.infrastructure.mapper.TextMapper;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
-@Component
-public class CategoryMapper {
+@Mapper(
+        componentModel = "spring",
+        uses = {
+                TextMapper.class,
+                SectionCategoryMapper.class
+        }
+)
+public interface CategoryMapper {
 
-    public static Category toDomain(CategoryEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-        var category = new Category();
-        if (entity.getId() != null) {
-            category.setId(entity.getId());
-        }
-        if (entity.getName() != null) {
-            category.setName(entity.getName());
-        }
-        if (entity.getTextEntity() != null) {
-            category.setText(TextMapper.toDomain(entity.getTextEntity()));
-        }
-        if (entity.getSectionCategoryEntity() != null) {
-            category.setSectionCategory(SectionCategoryMapper.toDomain(entity.getSectionCategoryEntity()));
-        }
-        return category;
-    }
+    @Mapping(source = "sectionCategoryEntity", target = "sectionCategory")
+    @Mapping(source = "textEntity", target = "text")
+    Category toDomain(CategoryEntity entity);
 
-    public static CategoryEntity toEntity(Category category) {
-        if (category == null) {
-            return null;
-        }
-        var entity = new CategoryEntity();
-        if (category.getId() != null) {
-            entity.setId(category.getId());
-        }
-        if (category.getName() != null) {
-            entity.setName(category.getName());
-        }
-        if (category.getText() != null) {
-            entity.setTextEntity(TextMapper.toEntity(category.getText()));
-        }
-        if (category.getSectionCategory() != null) {
-            entity.setSectionCategoryEntity(SectionCategoryMapper.toEntity(category.getSectionCategory()));
-        }
-        return entity;
-    }
-
-    public static CategoryResponseDTO toDTO(Category category) {
-        if (category == null) {
-            return null;
-        }
-        return new CategoryResponseDTO(category.getId(), category.getName());
-    }
-
+    @Mapping(source = "sectionCategory", target = "sectionCategoryEntity")
+    @Mapping(source = "text", target = "textEntity")
+    CategoryEntity toEntity(Category domain);
 }

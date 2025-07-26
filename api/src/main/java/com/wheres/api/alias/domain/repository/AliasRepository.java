@@ -7,6 +7,8 @@ import java.util.Optional;
 public interface AliasRepository {
     Optional<Alias> findByAliasName(String aliasName);
 
+    boolean existsByAliasName(String aliasName);
+
     Alias save(Alias alias);
 
 }

@@ -1,55 +1,137 @@
 package com.wheres.api.place.application.usecase;
 
+import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
+import com.wheres.api.account.domain.entity.Account;
+import com.wheres.api.account.domain.model.Role;
 import com.wheres.api.account.domain.repository.AccountRepository;
-import com.wheres.api.address.application.usecase.CreateAddressUseCase;
+import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.domain.entity.Address;
-import com.wheres.api.alias.application.usecase.CreateAliasUseCase;
+import com.wheres.api.alias.application.usecase.ValidateAliasUniquenessUseCase;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
+import com.wheres.api.authentication.application.usecase.RefreshUserDetailsInAllSessionsUseCase;
 import com.wheres.api.category.application.usecase.FindCategoryByIdUseCase;
 import com.wheres.api.category.domain.entity.Category;
-import com.wheres.api.openingHour.application.usecase.CreateOpeningHourUseCase;
-import com.wheres.api.openingHour.infrastructure.mapper.OpeningHourMapper;
-import com.wheres.api.place.application.dto.PlaceCreateRequestDTO;
+import com.wheres.api.openingHour.domain.entity.ClosedDay;
+import com.wheres.api.openingHour.domain.entity.OpeningHour;
+import com.wheres.api.place.application.dto.PlaceRequestDTO;
+import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.place.domain.model.PlaceFilter;
 import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.placeOwner.application.usecase.FindPlaceOwnerByAccountUseCase;
+import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
+import com.wheres.api.shared.feature.domain.entity.PhoneNumber;
+import com.wheres.api.shared.feature.domain.entity.Profile;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
-import org.springframework.validation.annotation.Validated;
 
 @Service
-@Validated
 public class CreatePlaceUseCase {
-    private final PlaceRepository placeRepository;
-    private final CreateAliasUseCase createAliasUseCase;
-    private final CreateAddressUseCase createAddressUseCase;
-    private final FindCategoryByIdUseCase findCategoryByIdUseCase;
-    private final CreateOpeningHourUseCase createOpeningHourUseCase;
-    private final AccountRepository accountRepository;
 
-    public CreatePlaceUseCase(PlaceRepository placeRepository,
-                              CreateAliasUseCase createAliasUseCase,
-                              CreateAddressUseCase createAddressUseCase,
-                              FindCategoryByIdUseCase findCategoryByIdUseCase,
-                              CreateOpeningHourUseCase createOpeningHourUseCase,
-                              AccountRepository accountRepository) {
+    private final PlaceRepository placeRepository;
+    private final FindPlaceOwnerByAccountUseCase findPlaceOwnerByAccountUseCase;
+    private final GetCurrentAccountUseCase getCurrentAccountUseCase;
+    private final ValidateAliasUniquenessUseCase validateAliasUniquenessUseCase;
+    private final FindCategoryByIdUseCase findCategoryByIdUseCase;
+    private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
+    private final AccountRepository accountRepository;
+    private final RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsUseCase;
+
+    public CreatePlaceUseCase(
+            PlaceRepository placeRepository,
+            FindPlaceOwnerByAccountUseCase findPlaceOwnerByAccountUseCase,
+            GetCurrentAccountUseCase getCurrentAccountUseCase,
+            ValidateAliasUniquenessUseCase validateAliasUniquenessUseCase,
+            FindCategoryByIdUseCase findCategoryByIdUseCase,
+            FindOrCreateAddressUseCase findOrCreateAddressUseCase,
+            AccountRepository accountRepository,
+            RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsUseCase) {
         this.placeRepository = placeRepository;
-        this.createAliasUseCase = createAliasUseCase;
-        this.createAddressUseCase = createAddressUseCase;
+        this.findPlaceOwnerByAccountUseCase = findPlaceOwnerByAccountUseCase;
+        this.getCurrentAccountUseCase = getCurrentAccountUseCase;
+        this.validateAliasUniquenessUseCase = validateAliasUniquenessUseCase;
         this.findCategoryByIdUseCase = findCategoryByIdUseCase;
-        this.createOpeningHourUseCase = createOpeningHourUseCase;
+        this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
         this.accountRepository = accountRepository;
+        this.refreshUserDetailsUseCase = refreshUserDetailsUseCase;
     }
 
-    public void execute(PlaceCreateRequestDTO placeCreateRequestDTO) {
+    @Transactional
+    public Place execute(PlaceRequestDTO dto) {
 
-        Alias alias = createAliasUseCase.execute(placeCreateRequestDTO.placeAlias(), AliasType.PLACE.getValue());
-        Address address = createAddressUseCase.execute(placeCreateRequestDTO.address());
-        Category category = findCategoryByIdUseCase.execute(placeCreateRequestDTO.categoryId());
-        var openingHours = placeCreateRequestDTO.openingHours() != null ?
-                placeCreateRequestDTO.openingHours()
-                        .stream()
-                        .map(op -> createOpeningHourUseCase.execute(OpeningHourMapper.toDomain(op)))
-                        .toList()
-                : null;
-        //placeRepository.save();
+        if (!dto.agrees()) {
+            return null;
+        }
+        validateAliasUniquenessUseCase.execute(dto.aliasName());
+
+        Account currentUser = getCurrentAccountUseCase.execute();
+        Category category = findCategoryByIdUseCase.execute(dto.categoryId());
+
+        PlaceOwner placeOwner = findPlaceOwnerByAccountUseCase.execute(currentUser)
+                .orElseGet(() -> {
+                            currentUser.addRole(Role.ROLE_PLACE_OWNER);
+                            accountRepository.save(currentUser);
+                            refreshUserDetailsUseCase.execute(currentUser.getUsername());
+                            return PlaceOwner.builder()
+                                    .accountId(currentUser.getId())
+                                    .build();
+                        }
+                );
+
+        Profile profile = Profile.builder()
+                .name(dto.name())
+                .description(dto.description())
+                .build();
+
+        Alias alias = Alias.builder()
+                .aliasName(dto.aliasName())
+                .aliasType(AliasType.PLACE)
+                .build();
+
+        Address address = findOrCreateAddressUseCase.execute(dto.address());
+
+        Place newPlace = Place.builder()
+                .profile(profile)
+                .alias(alias)
+                .category(category)
+                .address(address)
+                .placeOwner(placeOwner)
+                .build();
+
+        if (dto.phoneNumber() != null) {
+            PhoneNumber phoneNumber = PhoneNumber.builder()
+                    .countryCode(dto.phoneNumber().countryCode())
+                    .number(dto.phoneNumber().number())
+                    .build();
+            newPlace.setPhoneNumber(phoneNumber);
+        }
+
+        if (dto.placeFilter() != null) {
+            PlaceFilter placeFilter = PlaceFilter.builder()
+                    .isCommercial(dto.placeFilter().isCommercial())
+                    .isMobile(dto.placeFilter().isMobile())
+                    .isNature(dto.placeFilter().isNature())
+                    .isResidence(dto.placeFilter().isResidence())
+                    .isPublicSpace(dto.placeFilter().isPublicSpace())
+                    .build();
+            newPlace.setPlaceFilter(placeFilter);
+        }
+
+        if (dto.openingHours() != null) {
+            dto.openingHours().forEach(ohDto -> newPlace.addOpeningHour(
+                    ohDto.dayOfWeek(),
+                    OpeningHour.builder()
+                            .dayOfWeek(ohDto.dayOfWeek())
+                            .openingTime(ohDto.openingTime())
+                            .closingTime(ohDto.closingTime())
+                            .build())
+            );
+        }
+
+        if (dto.closedDays() != null) {
+            dto.closedDays().forEach(cd -> newPlace.addClosedDay(new ClosedDay(cd)));
+        }
+
+        return placeRepository.save(newPlace);
     }
 }

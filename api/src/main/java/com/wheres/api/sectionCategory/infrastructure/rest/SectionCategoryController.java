@@ -1,8 +1,9 @@
 package com.wheres.api.sectionCategory.infrastructure.rest;
 
-import com.wheres.api.sectionCategory.application.dto.SectionCategoryResponseDTO;
+import com.wheres.api.sectionCategory.application.dto.SectionCategoryDTO;
 import com.wheres.api.sectionCategory.application.usecase.FindSectionCategoryByIdUseCase;
 import com.wheres.api.sectionCategory.application.usecase.ListSectionCategoryByLanguageUseCase;
+import com.wheres.api.sectionCategory.infrastructure.presenter.SectionCategoryPresenter;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,23 +15,29 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/public/category-sections")
 public class SectionCategoryController {
-    private final ListSectionCategoryByLanguageUseCase listSectionCategoryRepository;
+    private final ListSectionCategoryByLanguageUseCase listSectionCategoryByLanguageUseCase;
     private final FindSectionCategoryByIdUseCase findSectionCategoryByIdUseCase;
+    private final SectionCategoryPresenter sectionCategoryPresenter;
 
-    public SectionCategoryController(ListSectionCategoryByLanguageUseCase listSectionCategoryRepository,
-                                     FindSectionCategoryByIdUseCase findSectionCategoryByIdUseCase) {
-        this.listSectionCategoryRepository = listSectionCategoryRepository;
+    public SectionCategoryController(ListSectionCategoryByLanguageUseCase listSectionCategoryByLanguageUseCase,
+                                     FindSectionCategoryByIdUseCase findSectionCategoryByIdUseCase,
+                                     SectionCategoryPresenter sectionCategoryPresenter) {
+        this.listSectionCategoryByLanguageUseCase = listSectionCategoryByLanguageUseCase;
         this.findSectionCategoryByIdUseCase = findSectionCategoryByIdUseCase;
+        this.sectionCategoryPresenter = sectionCategoryPresenter;
     }
 
     @GetMapping
-    public List<SectionCategoryResponseDTO> listByLanguage() {
-        return listSectionCategoryRepository.executeAsDto();
+    public ResponseEntity<List<SectionCategoryDTO>> listByLanguage() {
+        var sectionCategoriesDomain = listSectionCategoryByLanguageUseCase.execute();
+        var dto = sectionCategoryPresenter.toDTO(sectionCategoriesDomain);
+        return ResponseEntity.ok(dto);
     }
 
     @GetMapping("/{categorySectionId}")
-    public ResponseEntity<SectionCategoryResponseDTO> findById(@PathVariable Long categorySectionId) {
-        var dto = findSectionCategoryByIdUseCase.executeAsDTO(categorySectionId);
+    public ResponseEntity<SectionCategoryDTO> findById(@PathVariable Long categorySectionId) {
+        var domain = findSectionCategoryByIdUseCase.execute(categorySectionId);
+        var dto = sectionCategoryPresenter.toDTO(domain);
         return ResponseEntity.ok(dto);
     }
 }

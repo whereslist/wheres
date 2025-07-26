@@ -1,9 +1,7 @@
 package com.wheres.api.nationality.application.usecase;
 
-import com.wheres.api.nationality.application.dto.NationalityResponseDTO;
 import com.wheres.api.nationality.domain.entity.Nationality;
 import com.wheres.api.nationality.domain.repository.NationalityRepository;
-import com.wheres.api.nationality.infrastructure.mapper.NationalityMapper;
 import com.wheres.api.shared.util.LocaleUtil;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -29,10 +27,4 @@ public class ListNationalityByLanguageUseCase {
         return nationalityRepository.listByLanguageCode(languageCodeLocale);
     }
 
-    public List<NationalityResponseDTO> executeAsDTO() {
-        return execute()
-                .stream()
-                .map(NationalityMapper::toDTO)
-                .toList();
-    }
 }

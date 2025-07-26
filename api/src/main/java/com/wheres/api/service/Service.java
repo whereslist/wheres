@@ -1,6 +1,6 @@
 package com.wheres.api.service;
 
-import com.wheres.api.shared.infrastructure.persistence.Price;
+import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -31,5 +31,5 @@ public final class Service {
 
 	/** The price of the service. Can be null. */
 	@Embedded
-	private Price price;
+	private PriceEmbeddable priceEmbeddable;
 }

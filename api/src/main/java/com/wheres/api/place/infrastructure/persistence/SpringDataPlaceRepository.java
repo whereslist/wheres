@@ -10,27 +10,17 @@ import java.util.Optional;
 public interface SpringDataPlaceRepository extends JpaRepository<PlaceEntity, Long> {
 
     @Query(
-            "SELECT p "
-                    + "FROM PlaceEntity p "
+            "SELECT p FROM PlaceEntity p "
                     + "JOIN FETCH p.aliasEntity a "
                     + "WHERE a.aliasName = :aliasName"
     )
     Optional<PlaceEntity> findByAliasName(@Param("aliasName") String aliasName);
 
     @Query(
-            "SELECT p "
-                    + "FROM PlaceEntity p "
-                    + "JOIN FETCH p.placeOwnerEntity po "
-                    + "JOIN FETCH po.account a "
-                    + "WHERE p.id = :placeId and a.id = :accountId"
-    )
-    Optional<PlaceEntity> findByIdAndPlaceOwner_Account_Id(@Param("placeId") Long placeId, @Param("accountId") Long accountId);
-
-    @Query(
             "SELECT p FROM PlaceEntity p "
                     + "JOIN FETCH p.placeOwnerEntity po "
-                    + "JOIN FETCH po.account a "
+                    + "JOIN FETCH po.accountEntity a "
                     + "WHERE a.id = :accountId"
     )
-    List<PlaceEntity> findAllByPlaceOwner_Account_Id(@Param("accountId") Long accountId);
+    List<PlaceEntity> findAllByAccountId(@Param("accountId") Long accountId);
 }

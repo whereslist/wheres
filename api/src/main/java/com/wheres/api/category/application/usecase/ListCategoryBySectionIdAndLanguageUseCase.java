@@ -1,9 +1,7 @@
 package com.wheres.api.category.application.usecase;
 
-import com.wheres.api.category.application.dto.CategoryResponseDTO;
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.category.domain.repository.CategoryRepository;
-import com.wheres.api.category.infrastructure.mapper.CategoryMapper;
 import com.wheres.api.shared.util.LocaleUtil;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -29,10 +27,4 @@ public class ListCategoryBySectionIdAndLanguageUseCase {
         return categoryRepository.listBySectionIdAndLanguageCode(sectionId, languageCodeLocale);
     }
 
-    public List<CategoryResponseDTO> executeAsDto(Long sectionId) {
-        return this.execute(sectionId)
-                .stream()
-                .map(CategoryMapper::toDTO)
-                .toList();
-    }
 }

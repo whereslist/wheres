@@ -1,7 +1,7 @@
 package com.wheres.api.district.infrastructure.mapper;
 
 import com.wheres.api.city.infrastructure.mapper.CityMapper;
-import com.wheres.api.district.application.dto.DistrictResponseDTO;
+import com.wheres.api.district.application.dto.DistrictDTO;
 import com.wheres.api.district.domain.entity.District;
 import com.wheres.api.district.infrastructure.persistence.DistrictEntity;
 import com.wheres.api.text.infrastructure.mapper.TextMapper;
@@ -36,13 +36,13 @@ public class DistrictMapper {
         return district;
     }
 
-    public static DistrictResponseDTO toDTO(District district) {
+    public static DistrictDTO toDTO(District district) {
 
         if (district == null) {
             return null;
         }
 
-        return new DistrictResponseDTO(district.getId(), district.getName());
+        return new DistrictDTO(district.getId(), district.getName());
     }
 
 }

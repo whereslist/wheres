@@ -1,7 +1,7 @@
 package com.wheres.api.address.infrastructure.rest;
 
 import com.wheres.api.address.application.dto.AddressRequestDTO;
-import com.wheres.api.address.application.usecase.CreateAddressUseCase;
+import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.application.usecase.FindAddressByIdUseCase;
 import com.wheres.api.address.domain.entity.Address;
 import org.springframework.http.ResponseEntity;
@@ -10,18 +10,18 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api")
 public class AddressController {
-    private final CreateAddressUseCase createAddressUseCase;
+    private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
     private final FindAddressByIdUseCase findAddressByIdUseCase;
 
-    public AddressController(CreateAddressUseCase createAddressUseCase,
+    public AddressController(FindOrCreateAddressUseCase findOrCreateAddressUseCase,
                              FindAddressByIdUseCase findAddressByIdUseCase) {
-        this.createAddressUseCase = createAddressUseCase;
+        this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
         this.findAddressByIdUseCase = findAddressByIdUseCase;
     }
 
     @PostMapping("/auth/addresses")
     public ResponseEntity<Void> create(@RequestBody AddressRequestDTO dto) {
-        createAddressUseCase.execute(dto);
+        findOrCreateAddressUseCase.execute(dto);
         return ResponseEntity.status(201).build();
     }
 

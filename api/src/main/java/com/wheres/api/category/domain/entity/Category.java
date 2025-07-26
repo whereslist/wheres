@@ -5,7 +5,7 @@ import com.wheres.api.text.domain.entity.Text;
 import lombok.*;
 
 @Getter
-@Setter
+@Setter(AccessLevel.PRIVATE)
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")

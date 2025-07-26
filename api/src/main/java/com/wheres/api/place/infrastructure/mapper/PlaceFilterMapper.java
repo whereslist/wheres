@@ -1,35 +1,13 @@
 package com.wheres.api.place.infrastructure.mapper;
 
-import com.wheres.api.place.domain.entity.PlaceFilter;
-import com.wheres.api.place.infrastructure.persistence.PlaceFilterEntity;
-import org.springframework.stereotype.Component;
+import com.wheres.api.place.domain.model.PlaceFilter;
+import com.wheres.api.place.infrastructure.persistence.PlaceFilterEmbeddable;
+import org.mapstruct.Mapper;
 
-@Component
-public class PlaceFilterMapper {
+@Mapper(componentModel = "spring")
+public interface PlaceFilterMapper {
 
-    public static PlaceFilter toDomain(PlaceFilterEntity entity){
-        if (entity == null) {
-            return null;
-        }
-        var placeFilter = new PlaceFilter();
-        placeFilter.setCommercial(entity.isCommercial());
-        placeFilter.setMobile(entity.isMobile());
-        placeFilter.setNature(entity.isNature());
-        placeFilter.setResidence(entity.isResidence());
-        placeFilter.setPublicSpace(entity.isPublicSpace());
-        return placeFilter;
-    }
+    PlaceFilter toDomain(PlaceFilterEmbeddable entity);
 
-    public static PlaceFilterEntity toEntity(PlaceFilter placeFilter){
-        if (placeFilter == null) {
-            return null;
-        }
-        var placeFilterEntity = new PlaceFilterEntity();
-        placeFilterEntity.setCommercial(placeFilter.isCommercial());
-        placeFilterEntity.setMobile(placeFilter.isMobile());
-        placeFilterEntity.setNature(placeFilter.isNature());
-        placeFilterEntity.setResidence(placeFilter.isResidence());
-        placeFilterEntity.setPublicSpace(placeFilter.isPublicSpace());
-        return placeFilterEntity;
-    }
+    PlaceFilterEmbeddable toEntity(PlaceFilter domain);
 }

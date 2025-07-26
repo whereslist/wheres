@@ -1,6 +1,5 @@
 package com.wheres.api.search.infrastructure.persistence;
 
-import com.wheres.api.person.infrastructure.mapper.PersonRequestMapper;
 import com.wheres.api.person.infrastructure.persistence.PersonEntity;
 import com.wheres.api.search.domain.repository.PersonSearchRepository;
 

@@ -1,6 +1,6 @@
 package com.wheres.api.district.infrastructure.rest;
 
-import com.wheres.api.district.application.dto.DistrictResponseDTO;
+import com.wheres.api.district.application.dto.DistrictDTO;
 import com.wheres.api.district.application.usecase.ListDistrictByCityAndLanguageUseCase;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,7 +19,7 @@ public class DistrictController {
     }
 
     @GetMapping("/by-city/{cityId}")
-    List<DistrictResponseDTO> listByCityAndLanguage(@PathVariable Long cityId) {
+    List<DistrictDTO> listByCityAndLanguage(@PathVariable Long cityId) {
         return listDistrictByCityAndLanguageUseCase.executeAsDto(cityId);
     }
 

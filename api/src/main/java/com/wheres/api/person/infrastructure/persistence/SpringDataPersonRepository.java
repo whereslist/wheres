@@ -12,7 +12,7 @@ public interface SpringDataPersonRepository extends JpaRepository<PersonEntity, 
     Optional<PersonEntity> findByAliasName(String aliasName);
 
     @Query("SELECT p FROM PersonEntity p "
-            + "JOIN FETCH p.account a "
+            + "JOIN FETCH p.accountEntity a "
             + "WHERE a.id = :accountId")
     Optional<PersonEntity> findByAccountId(Long accountId);
 }
