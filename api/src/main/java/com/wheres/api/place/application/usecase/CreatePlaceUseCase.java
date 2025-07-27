@@ -16,6 +16,7 @@ import com.wheres.api.openingHour.domain.entity.ClosedDay;
 import com.wheres.api.openingHour.domain.entity.OpeningHour;
 import com.wheres.api.place.application.dto.PlaceRequestDTO;
 import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.place.domain.event.PlaceSavedEvent;
 import com.wheres.api.place.domain.model.PlaceFilter;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.placeOwner.application.usecase.FindPlaceOwnerByAccountUseCase;
@@ -23,6 +24,7 @@ import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
 import com.wheres.api.shared.feature.domain.entity.PhoneNumber;
 import com.wheres.api.shared.feature.domain.entity.Profile;
 import jakarta.transaction.Transactional;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -36,6 +38,7 @@ public class CreatePlaceUseCase {
     private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
     private final AccountRepository accountRepository;
     private final RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsUseCase;
+    private final ApplicationEventPublisher eventPublisher;
 
     public CreatePlaceUseCase(
             PlaceRepository placeRepository,
@@ -45,7 +48,8 @@ public class CreatePlaceUseCase {
             FindCategoryByIdUseCase findCategoryByIdUseCase,
             FindOrCreateAddressUseCase findOrCreateAddressUseCase,
             AccountRepository accountRepository,
-            RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsUseCase) {
+            RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsUseCase,
+            ApplicationEventPublisher eventPublisher) {
         this.placeRepository = placeRepository;
         this.findPlaceOwnerByAccountUseCase = findPlaceOwnerByAccountUseCase;
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
@@ -54,6 +58,7 @@ public class CreatePlaceUseCase {
         this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
         this.accountRepository = accountRepository;
         this.refreshUserDetailsUseCase = refreshUserDetailsUseCase;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -73,7 +78,7 @@ public class CreatePlaceUseCase {
                             accountRepository.save(currentUser);
                             refreshUserDetailsUseCase.execute(currentUser.getUsername());
                             return PlaceOwner.builder()
-                                    .accountId(currentUser.getId())
+                                    .account(currentUser)
                                     .build();
                         }
                 );
@@ -131,7 +136,7 @@ public class CreatePlaceUseCase {
         if (dto.closedDays() != null) {
             dto.closedDays().forEach(cd -> newPlace.addClosedDay(new ClosedDay(cd)));
         }
-
+        eventPublisher.publishEvent(new PlaceSavedEvent(newPlace));
         return placeRepository.save(newPlace);
     }
 }

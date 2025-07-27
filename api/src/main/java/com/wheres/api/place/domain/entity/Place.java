@@ -22,9 +22,9 @@ import java.util.Optional;
 
 @Getter
 @Setter
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
 public class Place {
     private Long id;
     private Profile profile;
@@ -66,6 +66,10 @@ public class Place {
 
     public void setAliasName(String aliasName) {
         this.alias.setAliasName(aliasName);
+    }
+
+    public Long getPlaceOwnerAccountId() {
+        return this.placeOwner.getAccount().getId();
     }
 
     public Long getCategoryId() {

@@ -1,29 +1,36 @@
 package com.wheres.api.person.infrastructure.mapper;
 
-import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
+import com.wheres.api.account.infrastructure.mapper.AccountMapper;
+import com.wheres.api.alias.infrastructure.mapper.AliasMapper;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.infrastructure.persistence.PersonEntity;
+import com.wheres.api.shared.feature.infrastructure.mapper.ProfileMapper;
+import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-@Mapper(componentModel = "spring")
+@Mapper(
+        componentModel = "spring",
+        uses = {
+                ProfileMapper.class,
+                AliasMapper.class,
+                AccountMapper.class
+        }
+)
 public interface PersonMapper {
 
-    @Mapping(source = "aliasEntity.id", target = "aliasId")
-    @Mapping(source = "aliasEntity.aliasName", target = "aliasName")
-    @Mapping(source = "account.id", target = "accountId")
+    /**
+     * Mapeia a entidade de persistência (PersonEntity) para a entidade de domínio (Person).
+     */
+    @Mapping(source = "aliasEntity", target = "alias")
+    @Mapping(source = "accountEntity", target = "account")
     Person toDomain(PersonEntity entity);
 
-    @Mapping(source = "aliasId", target = "aliasEntity")
-    @Mapping(source = "accountId", target = "account.id")
+    /**
+     * Mapeia a entidade de domínio (Person) para a entidade de persistência (PersonEntity).
+     *
+     * @InheritInverseConfiguration inverte os mappings de "toDomain", evitando duplicação.
+     */
+    @InheritInverseConfiguration
     PersonEntity toEntity(Person person);
-
-    default AliasEntity mapAlias(Long aliasId) {
-        if (aliasId == null) {
-            return null;
-        }
-        AliasEntity alias = new AliasEntity();
-        alias.setId(aliasId);
-        return alias;
-    }
 }

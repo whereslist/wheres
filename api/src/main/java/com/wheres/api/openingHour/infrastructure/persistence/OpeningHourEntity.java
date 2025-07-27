@@ -21,7 +21,7 @@ import java.time.LocalTime;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "dayOfWeek"})
-public final class OpeningHourEntity {
+public class OpeningHourEntity {
 
     /**
      * The unique identifier of the opening hour.

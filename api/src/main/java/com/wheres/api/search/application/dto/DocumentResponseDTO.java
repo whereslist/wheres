@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record DocumentResponseDTO(
         Long id,
-        String alias,
+        String aliasName,
         String name,
         String description) {
 }

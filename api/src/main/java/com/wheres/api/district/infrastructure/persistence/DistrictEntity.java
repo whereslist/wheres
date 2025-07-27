@@ -24,7 +24,7 @@ import org.hibernate.validator.constraints.Length;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public final class DistrictEntity {
+public class DistrictEntity {
 
     /**
      * The unique identifier of the district.

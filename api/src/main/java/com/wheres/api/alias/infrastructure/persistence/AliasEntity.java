@@ -29,7 +29,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "aliasName"})
-public final class AliasEntity implements Serializable {
+public class AliasEntity implements Serializable {
 
     /**
      * The serialVersionUID.

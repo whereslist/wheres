@@ -13,16 +13,19 @@ import java.util.Optional;
 @Service
 public class JpaDistrictRepository implements DistrictRepository {
     private final SpringDataDistrictRepository springDataDistrictRepository;
+    private final DistrictMapper districtMapper;
 
-    public JpaDistrictRepository(SpringDataDistrictRepository springDataDistrictRepository) {
+    public JpaDistrictRepository(SpringDataDistrictRepository springDataDistrictRepository,
+                                 DistrictMapper districtMapper) {
         this.springDataDistrictRepository = springDataDistrictRepository;
+        this.districtMapper = districtMapper;
     }
 
     @Override
     public Optional<District> findById(Long id) {
         return springDataDistrictRepository
                 .findById(id)
-                .map(DistrictMapper::toDomain);
+                .map(districtMapper::toDomain);
     }
 
     @Override
@@ -30,7 +33,7 @@ public class JpaDistrictRepository implements DistrictRepository {
         return springDataDistrictRepository
                 .findByCityId(cityId)
                 .stream()
-                .map(DistrictMapper::toDomain)
+                .map(districtMapper::toDomain)
                 .toList();
     }
 
@@ -39,7 +42,7 @@ public class JpaDistrictRepository implements DistrictRepository {
         return springDataDistrictRepository
                 .findByCityIdAndLanguageCode(cityId, languageCode)
                 .stream()
-                .map(DistrictMapper::toDomain)
+                .map(districtMapper::toDomain)
                 .toList();
     }
 }

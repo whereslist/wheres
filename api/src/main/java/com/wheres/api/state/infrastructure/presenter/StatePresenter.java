@@ -1,6 +1,6 @@
 package com.wheres.api.state.infrastructure.presenter;
 
-import com.wheres.api.state.application.dto.StateResponseDTO;
+import com.wheres.api.state.application.dto.StateDTO;
 import com.wheres.api.state.domain.entity.State;
 import org.springframework.stereotype.Component;
 
@@ -15,11 +15,11 @@ public class StatePresenter {
      * @param state The domain entity to be presented.
      * @return The corresponding DTO.
      */
-    public StateResponseDTO toDTO(State state) {
+    public StateDTO toDTO(State state) {
         if (state == null) {
             return null;
         }
-        return new StateResponseDTO(state.getId(), state.getName());
+        return new StateDTO(state.getId(), state.getName());
     }
 
     /**
@@ -28,7 +28,7 @@ public class StatePresenter {
      * @param states The list of domain entities to be presented.
      * @return The corresponding list of DTOs.
      */
-    public List<StateResponseDTO> toDTO(List<State> states) {
+    public List<StateDTO> toDTO(List<State> states) {
         if (states == null) {
             return List.of();
         }

@@ -31,7 +31,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "languageCode")
 @ToString(of = {"languageCode", "languageName"})
-public final class LanguageEntity implements Serializable {
+public class LanguageEntity implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 4085002787332550456L;

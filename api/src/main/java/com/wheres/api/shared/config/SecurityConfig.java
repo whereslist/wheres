@@ -21,8 +21,7 @@ import org.springframework.security.web.authentication.logout.HttpStatusReturnin
 import org.springframework.security.web.header.writers.ClearSiteDataHeaderWriter;
 import org.springframework.security.web.header.writers.ClearSiteDataHeaderWriter.Directive;
 import org.springframework.security.web.session.HttpSessionEventPublisher;
-import org.springframework.session.FindByIndexNameSessionRepository;
-import org.springframework.session.Session;
+import org.springframework.session.data.redis.RedisIndexedSessionRepository;
 import org.springframework.session.data.redis.config.annotation.web.http.EnableRedisIndexedHttpSession;
 import org.springframework.session.security.SpringSessionBackedSessionRegistry;
 import org.springframework.web.cors.CorsConfiguration;
@@ -36,7 +35,7 @@ import java.util.List;
 @EnableMethodSecurity
 @EnableWebSecurity
 @EnableRedisIndexedHttpSession
-public class SecurityConfig<S extends Session> {
+public class SecurityConfig {
 
     private static final String[] SWAGGER_WHITELIST = {
             "/swagger-ui/**",
@@ -51,17 +50,10 @@ public class SecurityConfig<S extends Session> {
     @Value("${file.upload.path}")
     private String path;
 
-    private final FindByIndexNameSessionRepository<S> sessionRepository;
-    private final SpringUserDetailsRepository springUserDetailsRepository;
-
-    public SecurityConfig(FindByIndexNameSessionRepository<S> sessionRepository,
-                          SpringUserDetailsRepository springUserDetailsRepository) {
-        this.sessionRepository = sessionRepository;
-        this.springUserDetailsRepository = springUserDetailsRepository;
-    }
-
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity,
+                                            SpringUserDetailsRepository springUserDetailsRepository,
+                                            SpringSessionBackedSessionRegistry<?> sessionRegistry) throws Exception {
 
         HeaderWriterLogoutHandler clearSiteData = new HeaderWriterLogoutHandler(
                 new ClearSiteDataHeaderWriter(Directive.ALL));
@@ -90,7 +82,7 @@ public class SecurityConfig<S extends Session> {
                         .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED).maximumSessions(5)
                         .maxSessionsPreventsLogin(true)
                         .expiredUrl("/api/public/authentication/login?expired")
-                        .sessionRegistry(sessionRegistry()))
+                        .sessionRegistry(sessionRegistry))
                 .securityContext((securityContext) -> securityContext
                         .requireExplicitSave(false))
                 .logout(logout -> logout
@@ -123,8 +115,8 @@ public class SecurityConfig<S extends Session> {
     }
 
     @Bean
-    SpringSessionBackedSessionRegistry<S> sessionRegistry() {
-        return new SpringSessionBackedSessionRegistry<>(this.sessionRepository);
+    SpringSessionBackedSessionRegistry<?> sessionRegistry(RedisIndexedSessionRepository sessionRepository) {
+        return new SpringSessionBackedSessionRegistry<>(sessionRepository);
     }
 
     @Bean

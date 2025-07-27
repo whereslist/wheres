@@ -1,6 +1,6 @@
 package com.wheres.api.account.application.dto;
 
-import com.wheres.api.accountPreferece.application.dto.AccountPreferenceResponseDTO;
+import com.wheres.api.accountPreferece.application.dto.AccountPreferenceDTO;
 
 import java.util.Set;
 
@@ -9,6 +9,6 @@ public record UserResponseDTO(
         String photoUrl,
         String aliasName,
         Set<String> roles,
-        AccountPreferenceResponseDTO accountPreference
+        AccountPreferenceDTO accountPreference
 ) {
 }

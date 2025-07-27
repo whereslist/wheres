@@ -2,6 +2,7 @@ package com.wheres.api.place.infrastructure.rest;
 
 import com.wheres.api.place.application.dto.PlaceProfileResponseDTO;
 import com.wheres.api.place.application.dto.PlaceRequestDTO;
+import com.wheres.api.place.application.dto.UpdatePlaceDetailsRequestDTO;
 import com.wheres.api.place.application.usecase.*;
 import com.wheres.api.place.infrastructure.presenter.PlacePresenter;
 import com.wheres.api.shared.validation.annotation.ValidImageFile;
@@ -60,8 +61,8 @@ public class PlaceController {
 
     @PatchMapping("/protected/places/{aliasName}/patch-name")
     public ResponseEntity<Void> patchPlaceDetails(@PathVariable(required = false) @NotBlank String aliasName,
-                                                  @RequestBody(required = false) @Valid NameRequestDTO nameRequestDTO) {
-        updatePlaceDetailsUseCase.execute(aliasName, nameRequestDTO.name());
+                                                  @RequestBody(required = false) @Valid UpdatePlaceDetailsRequestDTO dto) {
+        updatePlaceDetailsUseCase.execute(aliasName, dto);
         return ResponseEntity.ok().build();
     }
 

@@ -1,6 +1,6 @@
 package com.wheres.api.state.infrastructure.rest;
 
-import com.wheres.api.state.application.dto.StateResponseDTO;
+import com.wheres.api.state.application.dto.StateDTO;
 import com.wheres.api.state.application.usecase.FindStateByIdUseCase;
 import com.wheres.api.state.application.usecase.ListStateByCountryAndLanguageUseCase;
 import com.wheres.api.state.infrastructure.presenter.StatePresenter;
@@ -28,14 +28,14 @@ public class StateController {
     }
 
     @GetMapping("/by-country/{countryId}")
-    public ResponseEntity<List<StateResponseDTO>> listByCountryAndLanguage(@PathVariable Long countryId) {
+    public ResponseEntity<List<StateDTO>> listByCountryAndLanguage(@PathVariable Long countryId) {
         var statesDomain = listStateByLanguageAndCountryUseCase.execute(countryId);
         var dto = statePresenter.toDTO(statesDomain);
         return ResponseEntity.ok(dto);
     }
 
     @GetMapping("/{stateId}")
-    public ResponseEntity<StateResponseDTO> findById(@PathVariable Long stateId) {
+    public ResponseEntity<StateDTO> findById(@PathVariable Long stateId) {
         var stateDomain = findStateByIdUseCase.execute(stateId);
         var dto = statePresenter.toDTO(stateDomain);
         return ResponseEntity.ok(dto);

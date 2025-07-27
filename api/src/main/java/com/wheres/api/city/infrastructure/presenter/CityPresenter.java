@@ -1,6 +1,6 @@
 package com.wheres.api.city.infrastructure.presenter;
 
-import com.wheres.api.city.application.dto.CityResponseDTO;
+import com.wheres.api.city.application.dto.CityDTO;
 import com.wheres.api.city.domain.entity.City;
 import org.springframework.stereotype.Component;
 
@@ -15,11 +15,11 @@ public class CityPresenter {
      * @param city The domain entity to be presented.
      * @return The corresponding DTO.
      */
-    public CityResponseDTO toDTO(City city) {
+    public CityDTO toDTO(City city) {
         if (city == null) {
             return null;
         }
-        return new CityResponseDTO(city.getId(), city.getName());
+        return new CityDTO(city.getId(), city.getName());
     }
 
     /**
@@ -28,7 +28,7 @@ public class CityPresenter {
      * @param cities The list of domain entities to be presented.
      * @return The corresponding list of DTOs.
      */
-    public List<CityResponseDTO> toDTO(List<City> cities) {
+    public List<CityDTO> toDTO(List<City> cities) {
         if (cities == null) {
             return List.of();
         }

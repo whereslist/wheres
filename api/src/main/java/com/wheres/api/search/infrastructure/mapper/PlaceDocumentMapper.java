@@ -2,28 +2,20 @@ package com.wheres.api.search.infrastructure.mapper;
 
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.search.domain.entity.PlaceDocument;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
-@Component
-public class PlaceDocumentMapper {
+@Mapper(componentModel = "spring")
+public interface PlaceDocumentMapper {
 
-    public PlaceDocument toDocument(Place place) {
-        if (place == null) {
-            return null;
-        }
-        var placeDocument = new PlaceDocument();
-        if (place.getId() != null) {
-            placeDocument.setId(place.getId());
-        }
-        if (place.getAlias() != null && place.getAlias().getAliasName() != null) {
-            placeDocument.setAlias(place.getAlias().getAliasName());
-        }
-        if (place.getName() != null) {
-            placeDocument.setName(place.getName());
-        }
-        if (place.getDescription() != null) {
-            placeDocument.setDescription(place.getDescription());
-        }
-        return placeDocument;
-    }
+    /**
+     * Converts the domain entity Place to its search document representation.
+     *
+     * @param place The domain entity Place.
+     * @return The PlaceDocument ready to be indexed.
+     */
+    @Mapping(source = "profile.name", target = "name")
+    @Mapping(source = "profile.description", target = "description")
+    @Mapping(source = "alias.aliasName", target = "aliasName")
+    PlaceDocument toDocument(Place place);
 }

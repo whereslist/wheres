@@ -1,6 +1,6 @@
 package com.wheres.api.language.infrastructure.presenter;
 
-import com.wheres.api.language.application.dto.LanguageResponseDTO;
+import com.wheres.api.language.application.dto.LanguageDTO;
 import com.wheres.api.language.domain.entity.Language;
 import org.springframework.stereotype.Component;
 
@@ -15,11 +15,11 @@ public class LanguagePresenter {
      * @param language The domain entity to be presented.
      * @return The corresponding DTO.
      */
-    public LanguageResponseDTO toDTO(Language language) {
+    public LanguageDTO toDTO(Language language) {
         if (language == null) {
             return null;
         }
-        return new LanguageResponseDTO(language.getLanguageCode(), language.getLanguageName());
+        return new LanguageDTO(language.getLanguageCode(), language.getLanguageName());
     }
 
     /**
@@ -28,7 +28,7 @@ public class LanguagePresenter {
      * @param languages The list of domain entities to be presented.
      * @return The corresponding list of DTOs.
      */
-    public List<LanguageResponseDTO> toDTO(List<Language> languages) {
+    public List<LanguageDTO> toDTO(List<Language> languages) {
         if (languages == null) {
             return List.of();
         }

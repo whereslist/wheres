@@ -24,13 +24,13 @@ public class Account {
     private String firstName;
     private String lastName;
     private Set<Role> roles = new HashSet<>();
+    private Person person;
+    private AccountPreference accountPreference;
+    private AccountSecurityDetail accountSecurityDetail;
     private boolean isAccountNonExpired;
     private boolean isAccountNonLocked;
     private boolean isCredentialsNonExpired;
     private boolean isEnabled;
-    private Person person;
-    private AccountPreference accountPreference;
-    private AccountSecurityDetail accountSecurityDetail;
 
     public Account(String username, String encodedPassword, String firstName, String lastName) {
         if (username == null || username.isBlank()) {
@@ -63,5 +63,21 @@ public class Account {
 
     public void disableAccount() {
         this.isEnabled = false;
+    }
+
+    public Long getNationalityId() {
+        return accountSecurityDetail.getNationality().getId();
+    }
+
+    public String getNationalityName() {
+        return accountSecurityDetail.getNationality().getName();
+    }
+
+    public String getLanguageCode() {
+        return accountPreference.getLanguageCode();
+    }
+
+    public String getLanguageName() {
+        return accountPreference.getLanguageName();
     }
 }

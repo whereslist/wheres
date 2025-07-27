@@ -36,7 +36,7 @@ import java.util.Map.Entry;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public final class EvaluationEmbeddable {
+public class EvaluationEmbeddable {
 
     /**
      * (Optional) The reviews given by the clients.

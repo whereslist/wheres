@@ -31,7 +31,7 @@ import java.util.Set;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "firstName"})
-public final class AccountEntity implements Serializable {
+public class AccountEntity implements Serializable {
 
     /**
      * The serial version UID.

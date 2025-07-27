@@ -13,16 +13,19 @@ import java.util.Optional;
 @Service
 public class JpaCategoryRepository implements CategoryRepository {
     private final SpringDataCategoryRepository springDataCategoryRepository;
+    private final CategoryMapper categoryMapper;
 
-    public JpaCategoryRepository(SpringDataCategoryRepository springDataCategoryRepository) {
+    public JpaCategoryRepository(SpringDataCategoryRepository springDataCategoryRepository,
+                                 CategoryMapper categoryMapper) {
         this.springDataCategoryRepository = springDataCategoryRepository;
+        this.categoryMapper = categoryMapper;
     }
 
     @Override
     public Optional<Category> findById(Long id) {
         return springDataCategoryRepository
                 .findById(id)
-                .map(CategoryMapper::toDomain);
+                .map(categoryMapper::toDomain);
     }
 
     @Override
@@ -30,7 +33,7 @@ public class JpaCategoryRepository implements CategoryRepository {
         return springDataCategoryRepository
                 .findAll()
                 .stream()
-                .map(CategoryMapper::toDomain)
+                .map(categoryMapper::toDomain)
                 .toList();
     }
 
@@ -39,7 +42,7 @@ public class JpaCategoryRepository implements CategoryRepository {
         return springDataCategoryRepository
                 .findBySectionId(sectionId)
                 .stream()
-                .map(CategoryMapper::toDomain)
+                .map(categoryMapper::toDomain)
                 .toList();
     }
 
@@ -48,7 +51,7 @@ public class JpaCategoryRepository implements CategoryRepository {
         return springDataCategoryRepository
                 .findByLanguageCode(languageCode)
                 .stream()
-                .map(CategoryMapper::toDomain)
+                .map(categoryMapper::toDomain)
                 .toList();
     }
 
@@ -57,7 +60,7 @@ public class JpaCategoryRepository implements CategoryRepository {
         return springDataCategoryRepository
                 .findBySectionIdAndLanguageCode(sectionId, languageCode)
                 .stream()
-                .map(CategoryMapper::toDomain)
+                .map(categoryMapper::toDomain)
                 .toList();
     }
 }

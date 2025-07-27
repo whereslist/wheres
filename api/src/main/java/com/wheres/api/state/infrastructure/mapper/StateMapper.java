@@ -17,4 +17,7 @@ public interface StateMapper {
     @Mapping(source = "textEntity", target = "text")
     State toDomain(StateEntity entity);
 
+    @Mapping(source = "country", target = "countryEntity")
+    @Mapping(source = "text", target = "textEntity")
+    StateEntity toEntity(State domain);
 }

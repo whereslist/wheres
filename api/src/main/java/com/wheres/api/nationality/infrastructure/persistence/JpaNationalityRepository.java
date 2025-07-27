@@ -11,16 +11,19 @@ import java.util.Optional;
 @Repository
 public class JpaNationalityRepository implements NationalityRepository {
     private final SpringDataNationalityRepository springDataNationalityRepository;
+    private final NationalityMapper nationalityMapper;
 
-    public JpaNationalityRepository(SpringDataNationalityRepository springDataNationalityRepository) {
+    public JpaNationalityRepository(SpringDataNationalityRepository springDataNationalityRepository,
+                                    NationalityMapper nationalityMapper) {
         this.springDataNationalityRepository = springDataNationalityRepository;
+        this.nationalityMapper = nationalityMapper;
     }
 
     @Override
     public Optional<Nationality> findById(Long id) {
         return springDataNationalityRepository
                 .findById(id)
-                .map(NationalityMapper::toDomain);
+                .map(nationalityMapper::toDomain);
     }
 
     @Override
@@ -28,7 +31,7 @@ public class JpaNationalityRepository implements NationalityRepository {
         return springDataNationalityRepository
                 .findByLanguageCode(languageCode)
                 .stream()
-                .map(NationalityMapper::toDomain)
+                .map(nationalityMapper::toDomain)
                 .toList();
     }
 
@@ -37,7 +40,7 @@ public class JpaNationalityRepository implements NationalityRepository {
         return springDataNationalityRepository
                 .findAll()
                 .stream()
-                .map(NationalityMapper::toDomain)
+                .map(nationalityMapper::toDomain)
                 .toList();
     }
 

@@ -1,4 +1,4 @@
-package com.wheres.api.search.infrastructure.persistence;
+package com.wheres.api.search.infrastructure.gateway;
 
 import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import co.elastic.clients.elasticsearch._types.query_dsl.Query;
@@ -6,22 +6,23 @@ import co.elastic.clients.elasticsearch.core.SearchResponse;
 import co.elastic.clients.elasticsearch.core.search.Hit;
 import com.wheres.api.search.application.dto.DocumentResponseDTO;
 import com.wheres.api.search.application.dto.SearchResponseDTO;
-import com.wheres.api.search.domain.repository.SearchRepository;
+import com.wheres.api.search.domain.gateway.SearchGateway;
 import com.wheres.api.shared.util.ElasticsearchUtil;
+import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
-public class ElasticsearchSearchRepository implements SearchRepository {
+@Component
+public class ElasticsearchSearchGateway implements SearchGateway {
 
     private static final int PAGE_SIZE = 15;
     private static final List<String> DEFAULT_INDICES = List.of("persons", "places");
-
     private final ElasticsearchClient elasticsearchClient;
 
-    public ElasticsearchSearchRepository(ElasticsearchClient elasticsearchClient) {
+    public ElasticsearchSearchGateway(ElasticsearchClient elasticsearchClient) {
         this.elasticsearchClient = elasticsearchClient;
     }
 
@@ -58,7 +59,7 @@ public class ElasticsearchSearchRepository implements SearchRepository {
 
     private Supplier<Query> buildQuerySupplier(String query) {
         if (query.startsWith("&")) {
-            return ElasticsearchUtil.buildOptimizedMatchQuery(query, "alias");
+            return ElasticsearchUtil.buildOptimizedMatchQuery(query, "aliasName");
         } else {
             return ElasticsearchUtil.buildOptimizedMultiMatchQuery(query, "name", "description");
         }

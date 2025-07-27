@@ -1,6 +1,6 @@
 package com.wheres.api.country.infrastructure.presenter;
 
-import com.wheres.api.country.application.dto.CountryResponseDTO;
+import com.wheres.api.country.application.dto.CountryDTO;
 import com.wheres.api.country.domain.entity.Country;
 import org.springframework.stereotype.Component;
 
@@ -15,11 +15,11 @@ public class CountryPresenter {
      * @param country The domain entity to be presented.
      * @return The corresponding DTO.
      */
-    public CountryResponseDTO toDTO(Country country) {
+    public CountryDTO toDTO(Country country) {
         if (country == null) {
             return null;
         }
-        return new CountryResponseDTO(country.getId(), country.getName());
+        return new CountryDTO(country.getId(), country.getName());
     }
 
     /**
@@ -28,7 +28,7 @@ public class CountryPresenter {
      * @param countries The list of domain entities to be presented.
      * @return The corresponding list of DTOs.
      */
-    public List<CountryResponseDTO> toDTO(List<Country> countries) {
+    public List<CountryDTO> toDTO(List<Country> countries) {
         if (countries == null) {
             return List.of();
         }

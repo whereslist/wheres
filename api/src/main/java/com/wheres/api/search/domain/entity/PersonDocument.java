@@ -12,7 +12,7 @@ import org.springframework.data.elasticsearch.annotations.Document;
 @ToString(of = {"id", "name"})
 public class PersonDocument {
     private Long id;
-    private String alias;
+    private String aliasName;
     private String name;
     private String description;
 }

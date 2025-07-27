@@ -20,7 +20,7 @@ import lombok.*;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = "id")
-public final class Review {
+public class Review {
 
     /**
      * The unique identifier of the review.

@@ -29,10 +29,4 @@ public class ListDistrictByCityAndLanguageUseCase {
         return districtRepository.listByCityIdAndLanguageCode(cityId, languageCodeLocale);
     }
 
-    public List<DistrictDTO> executeAsDto(Long cityId) {
-        return this.execute(cityId)
-                .stream()
-                .map(DistrictMapper::toDTO)
-                .toList();
-    }
 }

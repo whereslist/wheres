@@ -15,7 +15,7 @@ import lombok.*;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "code"})
-public final class PostalCodeEntity {
+public class PostalCodeEntity {
 
     /**
      * The unique identifier of the postal code.

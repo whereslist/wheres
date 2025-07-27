@@ -5,7 +5,7 @@ import com.wheres.api.accountSecurityDetail.application.dto.AccountSecurityDetai
 import org.springframework.stereotype.Component;
 
 @Component
-public final class AccountSecurityDetailPresenter {
+public class AccountSecurityDetailPresenter {
 
     public AccountSecurityDetailResponseDTO toDTO(Account account) {
         if (account == null) {

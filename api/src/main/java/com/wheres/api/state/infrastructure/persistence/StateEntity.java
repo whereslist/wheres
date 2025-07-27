@@ -24,7 +24,7 @@ import org.hibernate.validator.constraints.Length;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public final class StateEntity {
+public class StateEntity {
 
     /**
      * The unique identifier of the state.

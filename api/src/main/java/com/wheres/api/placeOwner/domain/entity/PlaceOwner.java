@@ -1,5 +1,6 @@
 package com.wheres.api.placeOwner.domain.entity;
 
+import com.wheres.api.account.domain.entity.Account;
 import lombok.*;
 
 @Getter
@@ -11,5 +12,5 @@ import lombok.*;
 @ToString(of = "id")
 public class PlaceOwner {
     private Long id;
-    private Long accountId;
+    private Account account;
 }

@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.account.infrastructure.persistence.AccountEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
-import com.wheres.api.post.PostEntity;
 import com.wheres.api.shared.feature.infrastructure.persistence.ProfileEmbeddable;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
@@ -16,8 +15,6 @@ import lombok.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
 
 @Entity
 @Table(name = "persons", indexes = @Index(name = "idx_name", columnList = "name"))
@@ -82,12 +79,6 @@ public class PersonEntity implements Serializable {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     @FutureOrPresent(message = "The date of expiration must be in the future or present.")
     private LocalDate expiresAt;
-
-    /**
-     * (Optional) The posts of the entity.
-     */
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private Set<PostEntity> postEntities = new HashSet<>();
 
     /**
      * The default constructor of the person with the date of creation and expiration.

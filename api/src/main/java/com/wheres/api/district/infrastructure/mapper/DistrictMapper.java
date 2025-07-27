@@ -1,48 +1,26 @@
 package com.wheres.api.district.infrastructure.mapper;
 
 import com.wheres.api.city.infrastructure.mapper.CityMapper;
-import com.wheres.api.district.application.dto.DistrictDTO;
 import com.wheres.api.district.domain.entity.District;
 import com.wheres.api.district.infrastructure.persistence.DistrictEntity;
 import com.wheres.api.text.infrastructure.mapper.TextMapper;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
-@Component
-public class DistrictMapper {
-
-    public static District toDomain(DistrictEntity entity) {
-
-        if (entity == null) {
-            return null;
+@Mapper(
+        componentModel = "spring",
+        uses = {
+                CityMapper.class,
+                TextMapper.class
         }
+)
+public interface DistrictMapper {
 
-        var district = new District();
+    @Mapping(source = "cityEntity", target = "city")
+    @Mapping(source = "textEntity", target = "text")
+    District toDomain(DistrictEntity entity);
 
-        if (entity.getId() != null) {
-            district.setId(entity.getId());
-        }
-        if (entity.getTextEntity() != null) {
-            var text = TextMapper.toDomain(entity.getTextEntity());
-            district.setText(text);
-        }
-        if (entity.getName() != null) {
-            district.setName(entity.getName());
-        }
-        if (entity.getCityEntity() != null) {
-            var city = CityMapper.toDomain(entity.getCityEntity());
-            district.setCity(city);
-        }
-
-        return district;
-    }
-
-    public static DistrictDTO toDTO(District district) {
-
-        if (district == null) {
-            return null;
-        }
-
-        return new DistrictDTO(district.getId(), district.getName());
-    }
-
+    @Mapping(source = "city", target = "cityEntity")
+    @Mapping(source = "text", target = "textEntity")
+    DistrictEntity toEntity(District domain);
 }

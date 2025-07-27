@@ -1,6 +1,6 @@
 package com.wheres.api.country.application.dto;
 
-public record CountryResponseDTO(
+public record CountryDTO(
         Long id,
         String name
 ) {

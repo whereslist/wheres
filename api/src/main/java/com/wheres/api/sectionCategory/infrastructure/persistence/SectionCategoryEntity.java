@@ -19,7 +19,7 @@ import lombok.*;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public final class SectionCategoryEntity {
+public class SectionCategoryEntity {
 
     /**
      * The unique identifier of the section.

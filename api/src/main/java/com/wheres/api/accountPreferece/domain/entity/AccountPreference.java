@@ -13,4 +13,13 @@ import lombok.*;
 public class AccountPreference {
     private Long id;
     private Language language;
+
+    public String getLanguageCode() {
+        return language.getLanguageCode();
+    }
+
+    public String getLanguageName() {
+        return language.getLanguageName();
+    }
+
 }

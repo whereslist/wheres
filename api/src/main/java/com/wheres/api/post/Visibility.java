@@ -1,3 +1,4 @@
+/*
 package com.wheres.api.post;
 
 enum Visibility {
@@ -5,3 +6,4 @@ enum Visibility {
     PRIVATE,
     FOLLOWERS_ONLY
 }
+*/

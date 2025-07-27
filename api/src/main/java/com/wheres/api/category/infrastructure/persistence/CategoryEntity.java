@@ -22,7 +22,7 @@ import lombok.*;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public final class CategoryEntity {
+public class CategoryEntity {
 
     /**
      * The unique identifier of the category.

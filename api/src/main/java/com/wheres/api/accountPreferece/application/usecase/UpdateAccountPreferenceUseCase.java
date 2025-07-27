@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class UpdateAccountPreferenceUseCase {
+
     private final AccountRepository accountRepository;
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
     private final FindLanguageByLanguageCodeUseCase findLanguageByLanguageCodeUseCase;

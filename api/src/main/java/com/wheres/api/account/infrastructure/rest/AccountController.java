@@ -44,20 +44,20 @@ public class AccountController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    @GetMapping("/auth/accounts/current")
+    @GetMapping("/auth/accounts/me")
     public ResponseEntity<AccountResponseDTO> getCurrentAccount() {
         var account = getCurrentAccountUseCase.execute();
         var dto = accountPresenter.toAccountDTO(account);
         return ResponseEntity.ok(dto);
     }
 
-    @PatchMapping("/auth/accounts/current/details")
+    @PatchMapping("/auth/accounts/me/details")
     public ResponseEntity<Void> patchAccountDetails(@RequestBody @Valid UpdateAccountDetailsRequestDTO updateAccountDetailsRequestDTO) {
         updateAccountDetailsUseCase.execute(updateAccountDetailsRequestDTO);
         return ResponseEntity.ok().build();
     }
 
-    @PatchMapping("/auth/accounts/current/username")
+    @PatchMapping("/auth/accounts/me/username")
     public ResponseEntity<Void> patchUsername(@RequestBody @Valid UsernameRequestDTO usernameRequestDTO) {
         try {
             updateUsernameUseCase.execute(usernameRequestDTO.username());
@@ -67,14 +67,14 @@ public class AccountController {
         }
     }
 
-    @PatchMapping("/auth/accounts/current/password")
+    @PatchMapping("/auth/accounts/me/password")
     public ResponseEntity<Void> patchPassword(@RequestBody @Valid PasswordRequestDTO passwordRequestDTO) {
         updatePasswordUseCase.execute(passwordRequestDTO);
         return ResponseEntity.ok().build();
     }
 
-    @DeleteMapping("/auth/accounts/current")
-    public ResponseEntity<Void> deleteCurrentAccount() {
+    @DeleteMapping("/auth/accounts/me")
+    public ResponseEntity<Void> deleteAccount() {
         deleteCurrentAccountUseCase.execute();
         return ResponseEntity.noContent().build();
     }

@@ -1,6 +1,6 @@
 package com.wheres.api.city.infrastructure.rest;
 
-import com.wheres.api.city.application.dto.CityResponseDTO;
+import com.wheres.api.city.application.dto.CityDTO;
 import com.wheres.api.city.application.usecase.FindCityByIdUseCase;
 import com.wheres.api.city.application.usecase.ListCityByStateAndLanguageUseCase;
 import com.wheres.api.city.infrastructure.presenter.CityPresenter;
@@ -28,14 +28,14 @@ public class CityController {
     }
 
     @GetMapping("/by-state/{stateId}")
-    public ResponseEntity<List<CityResponseDTO>> listByStateAndLanguage(@PathVariable Long stateId) {
+    public ResponseEntity<List<CityDTO>> listByStateAndLanguage(@PathVariable Long stateId) {
         var citiesDomain = this.listCityByStateAndLanguageUseCase.execute(stateId);
         var dto = this.cityPresenter.toDTO(citiesDomain);
         return ResponseEntity.ok(dto);
     }
 
     @GetMapping("/{cityId}")
-    public ResponseEntity<CityResponseDTO> findById(@PathVariable Long cityId) {
+    public ResponseEntity<CityDTO> findById(@PathVariable Long cityId) {
         var cityDomain = this.findCityByIdUseCase.execute(cityId);
         var dto = this.cityPresenter.toDTO(cityDomain);
         return ResponseEntity.ok(dto);

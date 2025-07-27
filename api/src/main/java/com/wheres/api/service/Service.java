@@ -18,7 +18,7 @@ import lombok.*;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public final class Service {
+public class Service {
 
 	/** The unique identifier of the service. */
 	@Id

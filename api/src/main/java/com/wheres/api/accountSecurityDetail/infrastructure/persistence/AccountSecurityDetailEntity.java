@@ -28,7 +28,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = "id")
-public final class AccountSecurityDetailEntity implements Serializable {
+public class AccountSecurityDetailEntity implements Serializable {
 
     /**
      * The serial version UID.

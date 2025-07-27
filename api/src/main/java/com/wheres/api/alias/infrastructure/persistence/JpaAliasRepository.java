@@ -27,6 +27,11 @@ public class JpaAliasRepository implements AliasRepository {
     }
 
     @Override
+    public boolean existsByAliasName(String aliasName) {
+        return springDataAliasRepository.findByAliasName(aliasName).isPresent();
+    }
+
+    @Override
     @Transactional
     public Alias save(Alias alias) {
         var entity = aliasMapper.toEntity(alias);

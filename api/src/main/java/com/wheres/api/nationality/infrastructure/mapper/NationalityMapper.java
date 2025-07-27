@@ -1,43 +1,21 @@
 package com.wheres.api.nationality.infrastructure.mapper;
 
 import com.wheres.api.country.infrastructure.mapper.CountryMapper;
-import com.wheres.api.nationality.application.dto.NationalityResponseDTO;
 import com.wheres.api.nationality.domain.entity.Nationality;
 import com.wheres.api.nationality.infrastructure.persistence.NationalityEntity;
 import com.wheres.api.text.infrastructure.mapper.TextMapper;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
-@Component
-public class NationalityMapper {
+@Mapper(componentModel = "spring", uses = {TextMapper.class, CountryMapper.class})
+public interface NationalityMapper {
 
-    public static Nationality toDomain(NationalityEntity entity) {
-        if (entity == null) {
-            return null;
-        }
+    @Mapping(source = "textEntity", target = "text")
+    @Mapping(source = "countryEntity", target = "country")
+    Nationality toDomain(NationalityEntity entity);
 
-        var nationality = new Nationality();
-
-        if (entity.getId() != null) {
-            nationality.setId(entity.getId());
-        }
-        if (entity.getTextEntity() != null) {
-            var text = TextMapper.toDomain(entity.getTextEntity());
-            nationality.setText(text);
-        }
-        if (entity.getName() != null) {
-            nationality.setName(entity.getName());
-        }
-        if (entity.getCountryEntity() != null) {
-            nationality.setCountry(CountryMapper.toDomain(entity.getCountryEntity()));
-        }
-        return nationality;
-    }
-
-    public static NationalityResponseDTO toDTO(Nationality nationality) {
-        if (nationality == null) {
-            return null;
-        }
-        return new NationalityResponseDTO(nationality.getId(), nationality.getName());
-    }
+    @Mapping(source = "text", target = "textEntity")
+    @Mapping(source = "country", target = "countryEntity")
+    NationalityEntity toEntity(Nationality nationality);
 
 }

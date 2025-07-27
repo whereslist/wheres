@@ -17,6 +17,6 @@ public interface SectionCategoryMapper {
     @Mapping(source = "textEntity", target = "text")
     SectionCategory toDomain(SectionCategoryEntity entity);
 
-    @Mapping(source = "Text", target = "textEntity")
+    @Mapping(source = "text", target = "textEntity")
     SectionCategoryEntity toEntity(SectionCategory domain);
 }

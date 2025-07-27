@@ -24,7 +24,7 @@ import java.util.List;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = "id")
-public final class TextEntity implements Serializable {
+public class TextEntity implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 701250980332247154L;
@@ -42,7 +42,7 @@ public final class TextEntity implements Serializable {
     @JsonIgnore
     @OneToMany(
             cascade = CascadeType.ALL,
-            mappedBy = "text",
+            mappedBy = "textEntity",
             fetch = FetchType.EAGER,
             orphanRemoval = true
     )

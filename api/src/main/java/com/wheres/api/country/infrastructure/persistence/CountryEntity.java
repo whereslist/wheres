@@ -24,7 +24,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public final class CountryEntity implements Serializable {
+public class CountryEntity implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 7301874205880331744L;

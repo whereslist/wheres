@@ -4,6 +4,9 @@ import com.wheres.api.account.application.dto.AccountResponseDTO;
 import com.wheres.api.account.application.dto.UserResponseDTO;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.model.Role;
+import com.wheres.api.accountPreferece.application.dto.AccountPreferenceDTO;
+import com.wheres.api.language.application.dto.LanguageDTO;
+import com.wheres.api.nationality.application.dto.NationalityDTO;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -20,8 +23,8 @@ public class AccountPresenter {
         if (account == null) {
             return null;
         }
-        var person = account.getPerson();
-        String photoUrl = person != null && person.getPhotoUrl() != null ? baseUrl + person.getPhotoUrl() : null;
+        NationalityDTO nationalityDTO = new NationalityDTO(account.getNationalityId(), account.getNationalityName());
+
         return new AccountResponseDTO(
                 account.getUsername(),
                 account.getFirstName(),
@@ -29,7 +32,7 @@ public class AccountPresenter {
                 account.getAccountSecurityDetail().getCountryIDNumber(),
                 account.getAccountSecurityDetail().getDateOfBirth(),
                 account.getAccountSecurityDetail().getGender().getValue(),
-                photoUrl,
+                nationalityDTO,
                 account.isEnabled()
         );
     }
@@ -43,12 +46,22 @@ public class AccountPresenter {
         var photoUrl = person != null && person.getPhotoUrl() != null ? baseUrl + person.getPhotoUrl() : null;
         var aliasName = person != null && person.getAlias() != null ? person.getAlias().getAliasName() : null;
         Set<String> roleNames = account.getRoles().stream().map(Role::getValue).collect(Collectors.toSet());
+
+        LanguageDTO languageDTO = new LanguageDTO(
+                account.getLanguageCode(),
+                account.getLanguageName()
+        );
+
+        AccountPreferenceDTO accountPreferenceDTO = new AccountPreferenceDTO(
+                languageDTO
+        );
+
         return new UserResponseDTO(
                 name,
                 photoUrl,
                 aliasName,
                 roleNames,
-                account.getAccountPreference()
+                accountPreferenceDTO
         );
     }
 }

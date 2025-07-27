@@ -11,7 +11,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
-public final class AliasController {
+public class AliasController {
     private final FindAliasByNameUseCase findAliasByNameUseCase;
     private final CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase;
     private final AliasPresenter aliasPresenter;

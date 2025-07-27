@@ -1,6 +1,6 @@
 package com.wheres.api.address.infrastructure.rest;
 
-import com.wheres.api.address.application.dto.AddressRequestDTO;
+import com.wheres.api.address.application.dto.AddressDTO;
 import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.application.usecase.FindAddressByIdUseCase;
 import com.wheres.api.address.domain.entity.Address;
@@ -20,7 +20,7 @@ public class AddressController {
     }
 
     @PostMapping("/auth/addresses")
-    public ResponseEntity<Void> create(@RequestBody AddressRequestDTO dto) {
+    public ResponseEntity<Void> create(@RequestBody AddressDTO dto) {
         findOrCreateAddressUseCase.execute(dto);
         return ResponseEntity.status(201).build();
     }

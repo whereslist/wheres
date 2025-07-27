@@ -1,5 +1,6 @@
 package com.wheres.api.person.domain.entity;
 
+import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.shared.feature.domain.entity.Profile;
 import lombok.*;
@@ -15,6 +16,7 @@ public class Person {
     private Long id;
     private Profile profile = new Profile();
     private Alias alias = new Alias();
+    private Account account;
     private LocalDate createdAt;
     private LocalDate expiresAt;
 

@@ -13,5 +13,4 @@ public interface LanguageRepository {
 
     Optional<Language> findLanguageByLanguageCode(String languageCode);
 
-    void changeLanguageByLanguageCode(HttpServletRequest request, HttpServletResponse response, String lang);
 }
