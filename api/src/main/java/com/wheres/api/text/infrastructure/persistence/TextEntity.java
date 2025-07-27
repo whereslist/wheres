@@ -37,13 +37,19 @@ public class TextEntity implements Serializable {
     private Long id;
 
     /**
+     * The default text in the base language.
+     */
+    @Column(name = "default_text", nullable = false)
+    private String defaultText;
+
+    /**
      * The translations of the text.
      */
     @JsonIgnore
     @OneToMany(
             cascade = CascadeType.ALL,
             mappedBy = "textEntity",
-            fetch = FetchType.EAGER,
+            fetch = FetchType.LAZY,
             orphanRemoval = true
     )
     private List<TranslationEntity> translationEntities = new ArrayList<>();

@@ -2,9 +2,11 @@ package com.wheres.api.country.infrastructure.presenter;
 
 import com.wheres.api.country.application.dto.CountryDTO;
 import com.wheres.api.country.domain.entity.Country;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Locale;
 
 @Component
 public class CountryPresenter {
@@ -19,7 +21,8 @@ public class CountryPresenter {
         if (country == null) {
             return null;
         }
-        return new CountryDTO(country.getId(), country.getName());
+        Locale currentUserLocale = LocaleContextHolder.getLocale();
+        return new CountryDTO(country.getId(), country.getName(currentUserLocale));
     }
 
     /**

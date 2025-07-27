@@ -4,20 +4,20 @@ import com.wheres.api.country.domain.entity.Country;
 import com.wheres.api.text.domain.entity.Text;
 import lombok.*;
 
+import java.util.Locale;
+
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
-@ToString(of = {"id", "name"})
+@ToString(of = {"id"})
 public class State {
     Long id;
     Text text;
     Country country;
-    @Getter(AccessLevel.NONE)
-    String name;
 
-    public String getName() {
-        return this.text.translate(name);
+    public String getName(Locale locale) {
+        return this.text.translate(locale);
     }
 }

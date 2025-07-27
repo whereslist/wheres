@@ -3,6 +3,7 @@ package com.wheres.api.country.infrastructure.persistence;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
@@ -23,7 +24,7 @@ import java.io.Serializable;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
-@ToString(of = {"id", "name"})
+@ToString(of = {"id"})
 public class CountryEntity implements Serializable {
 
     @Serial
@@ -55,18 +56,12 @@ public class CountryEntity implements Serializable {
     private String countryCodeAlpha3;
 
     /**
-     * The name of the country.
-     */
-    @Column(length = 30, nullable = false)
-    @Length(min = 1, max = 30)
-    @NotBlank(message = "The country name cannot be empty")
-    private String name;
-
-    /**
      * The text.
      */
     @JsonIgnore
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
+    @JoinColumn(name = "text_id", nullable = false)
+    @Valid
     private TextEntity textEntity;
 
 }

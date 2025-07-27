@@ -17,6 +17,7 @@ import com.wheres.api.timezone.TimeZone;
 import lombok.*;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
@@ -76,8 +77,8 @@ public class Place {
         return category.getId();
     }
 
-    public String getCategoryName() {
-        return category.getName();
+    public String getCategoryName(Locale locale) {
+        return category.getName(locale);
     }
 
     public boolean isOpen() {

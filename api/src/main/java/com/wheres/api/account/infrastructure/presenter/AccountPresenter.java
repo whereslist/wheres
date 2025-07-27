@@ -8,8 +8,10 @@ import com.wheres.api.accountPreferece.application.dto.AccountPreferenceDTO;
 import com.wheres.api.language.application.dto.LanguageDTO;
 import com.wheres.api.nationality.application.dto.NationalityDTO;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
+import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -23,7 +25,8 @@ public class AccountPresenter {
         if (account == null) {
             return null;
         }
-        NationalityDTO nationalityDTO = new NationalityDTO(account.getNationalityId(), account.getNationalityName());
+        Locale currentUserLocale = LocaleContextHolder.getLocale();
+        NationalityDTO nationalityDTO = new NationalityDTO(account.getNationalityId(), account.getNationalityName(currentUserLocale));
 
         return new AccountResponseDTO(
                 account.getUsername(),

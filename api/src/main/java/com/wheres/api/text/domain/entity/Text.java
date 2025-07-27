@@ -1,11 +1,11 @@
 package com.wheres.api.text.domain.entity;
 
-import com.wheres.api.shared.util.LocaleUtil;
 import com.wheres.api.translation.domain.entity.Translation;
 import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 @Getter
@@ -17,25 +17,33 @@ import java.util.Optional;
 @ToString(of = "id")
 public class Text {
     private Long id;
+    private String defaultText;
     private List<Translation> translations = new ArrayList<>();
 
-    public String translate(String name) {
-        return Optional.ofNullable(getTranslation()).orElse(name);
+    /**
+     * Translates the default text to the requested locale.
+     * If there is no translation, return the default text.
+     *
+     * @param targetLocale The locale to which the text should be translated.
+     * @return The translated text or the default text.
+     */
+    public String translate(Locale targetLocale) {
+        if (targetLocale == null) {
+            return this.defaultText;
+        }
+
+        return findTranslation(targetLocale.toLanguageTag())
+                .or(() -> findTranslation(targetLocale.getLanguage()))
+                .orElse(this.defaultText);
     }
 
-    private String getTranslation() {
-        var localeFull = LocaleUtil.getLocaleFull();
-        var defaultLocale = LocaleUtil.DEFAULT_LOCALE;
-
-        if (localeFull.equals(defaultLocale)) {
-            return null;
-        }
-
-        for (var translation : this.translations) {
-            if (translation.getLanguage().getLanguageCode().equals(localeFull)) {
-                return translation.getName();
-            }
-        }
-        return null;
+    /**
+     * Finds a translation by language code.
+     */
+    private Optional<String> findTranslation(String languageCode) {
+        return this.translations.stream()
+                .filter(translation -> translation.getLanguage().getLanguageCode().equalsIgnoreCase(languageCode))
+                .map(Translation::getName)
+                .findFirst();
     }
 }

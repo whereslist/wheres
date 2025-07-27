@@ -2,14 +2,12 @@ package com.wheres.api.city.infrastructure.persistence;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.state.infrastructure.persistence.StateEntity;
-import com.wheres.api.timezone.TimeZone;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
+import com.wheres.api.timezone.TimeZone;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
-import org.hibernate.validator.constraints.Length;
 
 /**
  * The city where a resource is located.
@@ -24,7 +22,7 @@ import org.hibernate.validator.constraints.Length;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
-@ToString(of = {"id", "name"})
+@ToString(of = {"id"})
 public class CityEntity {
 
     /**
@@ -35,18 +33,12 @@ public class CityEntity {
     private Long id;
 
     /**
-     * The name of the city.
-     */
-    @Column(length = 60, nullable = false)
-    @Length(min = 1, max = 60)
-    @NotBlank(message = "The city cannot be empty")
-    private String name;
-
-    /**
      * The text.
      */
     @JsonIgnore
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
+    @JoinColumn(name = "text_id", nullable = false)
+    @Valid
     private TextEntity textEntity;
 
     @JsonIgnore
@@ -59,6 +51,7 @@ public class CityEntity {
      * The state of the city.
      */
     @ManyToOne(optional = false)
+    @JoinColumn(name = "state_id", nullable = false)
     @NotNull(message = "The state cannot be null")
     @Valid
     private StateEntity stateEntity;

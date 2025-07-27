@@ -9,15 +9,13 @@ import org.mapstruct.Mapping;
 
 @Mapper(
         componentModel = "spring",
-        uses = {LanguageMapper.class, TextMapper.class}
+        uses = {LanguageMapper.class}
 )
 public interface TranslationMapper {
 
     @Mapping(source = "languageEntity", target = "language")
-    @Mapping(source = "textEntity", target = "text")
     Translation toDomain(TranslationEntity entity);
 
     @Mapping(source = "language", target = "languageEntity")
-    @Mapping(source = "text", target = "textEntity")
     TranslationEntity toEntity(Translation translation);
 }

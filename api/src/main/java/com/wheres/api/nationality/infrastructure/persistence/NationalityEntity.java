@@ -5,9 +5,7 @@ import com.wheres.api.country.infrastructure.persistence.CountryEntity;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotEmpty;
 import lombok.*;
-import org.hibernate.validator.constraints.Length;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -25,7 +23,7 @@ import java.io.Serializable;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
-@ToString(of = {"id", "name"})
+@ToString(of = {"id"})
 public class NationalityEntity implements Serializable {
 
     @Serial
@@ -39,22 +37,17 @@ public class NationalityEntity implements Serializable {
     private Long id;
 
     /**
-     * The nationality.
-     */
-    @Column(length = 60, nullable = false)
-    @Length(min = 1, max = 60)
-    @NotEmpty(message = "The nationality name cannot be empty")
-    private String name;
-
-    /**
      * The country of the nationality.
      */
     @ManyToOne
+    @JoinColumn(name = "country_id", nullable = false)
     @Valid
     private CountryEntity countryEntity;
 
     @JsonIgnore
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
+    @JoinColumn(name = "text_id", nullable = false)
+    @Valid
     private TextEntity textEntity;
 
 }

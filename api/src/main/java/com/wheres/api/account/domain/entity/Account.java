@@ -7,6 +7,7 @@ import com.wheres.api.person.domain.entity.Person;
 import lombok.*;
 
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 
 @Getter
@@ -69,8 +70,8 @@ public class Account {
         return accountSecurityDetail.getNationality().getId();
     }
 
-    public String getNationalityName() {
-        return accountSecurityDetail.getNationality().getName();
+    public String getNationalityName(Locale locale) {
+        return accountSecurityDetail.getNationality().getName(locale);
     }
 
     public String getLanguageCode() {

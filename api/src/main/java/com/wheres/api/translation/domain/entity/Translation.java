@@ -14,6 +14,9 @@ import lombok.*;
 public class Translation {
     private Long id;
     private String name;
-    private Text text;
     private Language language;
+
+    public String getLanguageCode() {
+        return language != null ? language.getLanguageCode() : null;
+    }
 }

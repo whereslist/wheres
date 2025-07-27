@@ -21,7 +21,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
-@ToString(of = {"id", "name"})
+@ToString(of = {"id"})
 public class CategoryEntity {
 
     /**
@@ -32,15 +32,11 @@ public class CategoryEntity {
     private Long id;
 
     /**
-     * The name of the category.
-     */
-    private String name;
-
-    /**
      * The text of the category.
      */
     @JsonIgnore
-    @OneToOne(fetch = FetchType.EAGER)
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
+    @JoinColumn(name = "text_id", nullable = false)
     @Valid
     private TextEntity textEntity;
 

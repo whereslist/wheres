@@ -3,6 +3,7 @@ package com.wheres.api.sectionCategory.infrastructure.persistence;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
+import jakarta.validation.Valid;
 import lombok.*;
 
 /**
@@ -18,7 +19,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
-@ToString(of = {"id", "name"})
+@ToString(of = {"id"})
 public class SectionCategoryEntity {
 
     /**
@@ -29,16 +30,12 @@ public class SectionCategoryEntity {
     private Long id;
 
     /**
-     * The name of the section.
-     */
-    private String name;
-
-    /**
      * The text of the section.
      */
     @JsonIgnore
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
+    @JoinColumn(name = "text_id", nullable = false)
+    @Valid
     private TextEntity textEntity;
-
 
 }

@@ -11,6 +11,6 @@ public interface SpringDataAddressLineRepository extends JpaRepository<AddressLi
     @Query("SELECT a FROM AddressLineEntity a WHERE a.postalCodeEntity.code = :code AND a.postalCodeEntity.countryEntity.id = :countryId")
     Optional<AddressLineEntity> findByCodeAndCountryId(@Param("code") String code, @Param("countryId") Long countryId);
 
-    @Query("SELECT a FROM AddressLineEntity a WHERE a.district.id = :districtId")
+    @Query("SELECT a FROM AddressLineEntity a WHERE a.districtEntity.id = :districtId")
     List<AddressLineEntity> findByDistrictId(@Param("districtId") Long districtId);
 }

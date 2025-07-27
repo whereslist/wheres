@@ -23,7 +23,7 @@ import org.hibernate.validator.constraints.Length;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
-@ToString(of = {"id", "name"})
+@ToString(of = {"id"})
 public class StateEntity {
 
     /**
@@ -32,14 +32,6 @@ public class StateEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    /**
-     * The name of the state.
-     */
-    @Column(length = 30, nullable = false)
-    @Length(min = 1, max = 30)
-    @NotBlank(message = "The state cannot be blank")
-    private String name;
 
     @JsonIgnore
     private int initialPostalCodeRange;
@@ -51,13 +43,16 @@ public class StateEntity {
      * The text.
      */
     @JsonIgnore
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
+    @JoinColumn(name = "text_id", nullable = false)
+    @Valid
     private TextEntity textEntity;
 
     /**
      * The country of the state.
      */
     @ManyToOne(optional = false)
+    @JoinColumn(name = "country_id", nullable = false)
     @NotNull(message = "The country cannot be null")
     @Valid
     private CountryEntity countryEntity;

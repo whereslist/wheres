@@ -34,6 +34,7 @@ public class PostalCodeEntity {
      */
     @JsonIgnore
     @ManyToOne(optional = false)
+    @JoinColumn(name = "country_id", nullable = false)
     @NotNull(message = "The country cannot be null")
     @Valid
     private CountryEntity countryEntity;

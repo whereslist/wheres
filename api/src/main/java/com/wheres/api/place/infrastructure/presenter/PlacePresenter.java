@@ -6,7 +6,10 @@ import com.wheres.api.place.application.dto.PlaceProfileResponseDTO;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
+
+import java.util.Locale;
 
 @Component
 public class PlacePresenter {
@@ -28,10 +31,10 @@ public class PlacePresenter {
                 place.getDescription(),
                 fullPhotoUrl
         );
-
+        Locale currentUserLocale = LocaleContextHolder.getLocale();
         var categoryDto = new CategoryDTO(
                 place.getCategoryId(),
-                place.getCategoryName()
+                place.getCategoryName(currentUserLocale)
         );
 
         var filterDto = new PlaceFilterDTO(

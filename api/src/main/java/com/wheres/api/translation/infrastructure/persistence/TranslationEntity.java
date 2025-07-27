@@ -15,7 +15,12 @@ import java.io.Serializable;
  * @since 1.0
  */
 @Entity
-@Table(name = "translations")
+@Table(
+        name = "translations",
+        indexes = {
+                @Index(name = "idx_translation_text_language", columnList = "text_id, language_id")
+        }
+)
 @Getter
 @Setter
 @AllArgsConstructor
@@ -37,7 +42,7 @@ public class TranslationEntity implements Serializable {
     /**
      * The text to be translated.
      */
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "text_id")
     private TextEntity textEntity;
 

@@ -2,9 +2,11 @@ package com.wheres.api.district.infrastructure.presenter;
 
 import com.wheres.api.district.application.dto.DistrictDTO;
 import com.wheres.api.district.domain.entity.District;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Locale;
 
 @Component
 public class DistrictPresenter {
@@ -13,7 +15,8 @@ public class DistrictPresenter {
         if (district == null) {
             return null;
         }
-        return new DistrictDTO(district.getId(), district.getName());
+        Locale currentUserLocale = LocaleContextHolder.getLocale();
+        return new DistrictDTO(district.getId(), district.getName(currentUserLocale));
     }
 
     public List<DistrictDTO> toDTO(List<District> districts) {
