@@ -1,26 +1,26 @@
 package com.wheres.api.account.application.usecase;
 
 import com.wheres.api.account.application.dto.UpdateAccountDetailsRequestDTO;
-import com.wheres.api.account.domain.entity.Account;
+import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.repository.AccountRepository;
-import com.wheres.api.authentication.application.usecase.RefreshUserDetailsInAllSessionsUseCase;
 import jakarta.transaction.Transactional;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 @Service
 public class UpdateAccountDetailsUseCase {
 
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
-    private final RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsInAllSessionsUseCase;
     private final AccountRepository accountRepository;
+    private final ApplicationEventPublisher eventPublisher;
 
     public UpdateAccountDetailsUseCase(
             GetCurrentAccountUseCase getCurrentAccountUseCase,
-            RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsInAllSessionsUseCase,
-            AccountRepository accountRepository) {
+            AccountRepository accountRepository,
+            ApplicationEventPublisher eventPublisher) {
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
-        this.refreshUserDetailsInAllSessionsUseCase = refreshUserDetailsInAllSessionsUseCase;
         this.accountRepository = accountRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -36,6 +36,6 @@ public class UpdateAccountDetailsUseCase {
         }
 
         accountRepository.save(account);
-        refreshUserDetailsInAllSessionsUseCase.execute(account.getUsername());
+        eventPublisher.publishEvent(new AccountUpdatedEvent(account));
     }
 }

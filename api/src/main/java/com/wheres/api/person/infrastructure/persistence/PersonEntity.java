@@ -1,7 +1,6 @@
 package com.wheres.api.person.infrastructure.persistence;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.account.infrastructure.persistence.AccountEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.shared.feature.infrastructure.persistence.ProfileEmbeddable;
@@ -51,15 +50,15 @@ public class PersonEntity implements Serializable {
      */
     @OneToOne(cascade = CascadeType.ALL, optional = false)
     @NotNull(message = "The alias cannot be null")
-    @JoinColumn(name = "alias_id", referencedColumnName = "id")
+    @JoinColumn(name = "alias_id")
     private AliasEntity aliasEntity;
 
     /**
      * The account of the person.
      */
-    @JsonIgnore
     @NotNull(message = "The account cannot be null")
     @OneToOne
+    @JoinColumn(name = "account_id", nullable = false)
     @Valid
     private AccountEntity accountEntity;
 

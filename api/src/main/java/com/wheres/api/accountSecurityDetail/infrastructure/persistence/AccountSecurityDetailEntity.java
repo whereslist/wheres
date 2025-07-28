@@ -1,7 +1,6 @@
 package com.wheres.api.accountSecurityDetail.infrastructure.persistence;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.account.infrastructure.persistence.AccountEntity;
 import com.wheres.api.nationality.infrastructure.persistence.NationalityEntity;
 import com.wheres.api.shared.enumerator.Gender;
@@ -17,6 +16,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 /**
+ * Represents the security details of an account, including personal information
  * @author Pedro Lucas
  * @since 1.0
  */
@@ -46,8 +46,8 @@ public class AccountSecurityDetailEntity implements Serializable {
     /**
      * The account.
      */
-    @JsonIgnore
     @OneToOne
+    @JoinColumn(name = "account_id", nullable = false)
     @Valid
     private AccountEntity accountEntity;
 
@@ -62,7 +62,6 @@ public class AccountSecurityDetailEntity implements Serializable {
      * The ID number in the country of residence of the account holder.
      */
     @Column(name = "id_number", nullable = false)
-    @JsonIgnore
     @NotBlank(message = "The ID number cannot be blank")
     private String countryIDNumber;
 
@@ -86,7 +85,7 @@ public class AccountSecurityDetailEntity implements Serializable {
      * The nationality of the account holder.
      */
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "nationality_id", referencedColumnName = "id", nullable = false)
+    @JoinColumn(name = "nationality_id", nullable = false)
     private NationalityEntity nationalityEntity;
 
     /**
@@ -94,7 +93,6 @@ public class AccountSecurityDetailEntity implements Serializable {
      * Note: The pin code will be stored encrypted in the database.
      */
     @Column(name = "pin_code", nullable = false)
-    @JsonIgnore
     @NotBlank(message = "The pin code cannot be blank")
     private String pinCode;
 }

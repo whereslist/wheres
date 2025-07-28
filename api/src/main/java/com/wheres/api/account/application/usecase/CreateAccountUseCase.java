@@ -8,8 +8,10 @@ import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.nationality.application.usecase.FindNationalityByIdUseCase;
 import com.wheres.api.person.domain.entity.Person;
+import com.wheres.api.person.domain.event.PersonSavedEvent;
 import com.wheres.api.shared.exception.ElementAlreadyPresentException;
 import jakarta.transaction.Transactional;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -19,14 +21,17 @@ public class CreateAccountUseCase {
     private final AccountRepository accountRepository;
     private final PasswordEncoder passwordEncoder;
     private final FindNationalityByIdUseCase findNationalityByIdUseCase;
+    private final ApplicationEventPublisher eventPublisher;
 
     public CreateAccountUseCase(
             AccountRepository accountRepository,
             PasswordEncoder passwordEncoder,
-            FindNationalityByIdUseCase findNationalityByIdUseCase) {
+            FindNationalityByIdUseCase findNationalityByIdUseCase,
+            ApplicationEventPublisher eventPublisher) {
         this.accountRepository = accountRepository;
         this.passwordEncoder = passwordEncoder;
         this.findNationalityByIdUseCase = findNationalityByIdUseCase;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -54,7 +59,7 @@ public class CreateAccountUseCase {
         securityDetail.setNationality(nationality);
 
         newAccount.setAccountSecurityDetail(securityDetail);
-
         accountRepository.save(newAccount);
+        eventPublisher.publishEvent(new PersonSavedEvent(person));
     }
 }

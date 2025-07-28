@@ -1,6 +1,5 @@
 package com.wheres.api.placeOwner.infrastructure.persistence;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.account.infrastructure.persistence.AccountEntity;
 import jakarta.persistence.*;
 import lombok.*;
@@ -25,7 +24,6 @@ public class PlaceOwnerEntity {
     /**
      * The account of the place owner.
      */
-    @JsonIgnore
     @OneToOne(cascade = CascadeType.MERGE, optional = false, fetch = FetchType.LAZY)
     private AccountEntity accountEntity;
 

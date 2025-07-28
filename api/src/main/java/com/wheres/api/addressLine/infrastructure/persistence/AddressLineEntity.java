@@ -44,6 +44,7 @@ public class AddressLineEntity {
      * The district of the address.
      */
     @ManyToOne(optional = false)
+    @JoinColumn(name = "district_id", nullable = false)
     @NotNull(message = "The district cannot be null")
     @Valid
     private DistrictEntity districtEntity;
@@ -52,6 +53,7 @@ public class AddressLineEntity {
      * (Optional) The postal code.
      */
     @OneToOne
+    @JoinColumn(name = "postal_code_id")
     @Valid
     private PostalCodeEntity postalCodeEntity;
 
