@@ -5,31 +5,34 @@ import com.wheres.api.place.application.dto.PlaceFilterDTO;
 import com.wheres.api.place.application.dto.PlaceProfileResponseDTO;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
+import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
+import java.time.Duration;
 import java.util.Locale;
 
 @Component
 public class PlacePresenter {
 
-    @Value("${file.upload.base-url}")
-    private String baseUrl;
+    private final StorageGateway storageGateway;
+
+    public PlacePresenter(StorageGateway storageGateway) {
+        this.storageGateway = storageGateway;
+    }
 
     public PlaceProfileResponseDTO toPlaceProfileResponseDTO(Place place) {
         if (place == null) {
             return null;
         }
 
-        String fullPhotoUrl = place.getPhotoUrl() != null
-                ? baseUrl + place.getPhotoUrl()
-                : null;
+        String securePhotoUrl = generateSecurePhotoUrl(place.getPhotoUrl());
 
         var profileDto = new ProfileDTO(
                 place.getName(),
                 place.getDescription(),
-                fullPhotoUrl
+                securePhotoUrl
         );
         Locale currentUserLocale = LocaleContextHolder.getLocale();
         var categoryDto = new CategoryDTO(
@@ -52,6 +55,13 @@ public class PlacePresenter {
                 place.isOpen(),
                 filterDto,
                 place.getOpeningHours()
+        );
+    }
+
+    private String generateSecurePhotoUrl(String photoPath) {
+        return storageGateway.generateTemporaryAccessUrl(
+                photoPath,
+                Duration.ofMinutes(5)
         );
     }
 }

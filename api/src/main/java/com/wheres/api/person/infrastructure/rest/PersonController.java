@@ -9,10 +9,14 @@ import com.wheres.api.person.application.usecase.UpdatePersonDetailsUseCase;
 import com.wheres.api.person.application.usecase.UploadPersonPhotoUseCase;
 import com.wheres.api.person.infrastructure.presenter.PersonPresenter;
 import com.wheres.api.shared.validation.annotation.ValidImageFile;
+import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
@@ -44,7 +48,7 @@ public class PersonController {
         return ResponseEntity.ok(dto);
     }
 
-    @GetMapping("/auth/persons/current")
+    @GetMapping("/auth/persons/me")
     public ResponseEntity<PersonResponseDTO> getCurrentPerson() {
         var account = getCurrentAccountUseCase.execute();
         var person = account.getPerson();
@@ -52,15 +56,21 @@ public class PersonController {
         return ResponseEntity.ok(dto);
     }
 
-    @PatchMapping("/auth/persons/current/details")
+    @PatchMapping("/auth/persons/me/details")
     public ResponseEntity<Void> patchAccountDetails(@RequestBody @Valid UpdatePersonDetailsRequestDTO dto) {
         updatePersonDetailsUseCase.execute(dto);
         return ResponseEntity.ok().build();
     }
 
-    @PatchMapping("/protected/persons/upload-photo")
-    public ResponseEntity<String> uploadPhoto(@RequestParam("file") @ValidImageFile MultipartFile file) {
-        String photoUrl = uploadPersonPhotoUseCase.execute(file);
-        return ResponseEntity.ok(photoUrl);
+    @PatchMapping("/protected/persons/me/photo")
+    public ResponseEntity<PersonResponseDTO> uploadPhoto(@RequestParam("file") @ValidImageFile MultipartFile file) throws IOException {
+        FileInput fileInput = new FileInput(
+                file.getInputStream(),
+                file.getOriginalFilename(),
+                file.getContentType()
+        );
+        var updatedPerson = uploadPersonPhotoUseCase.execute(fileInput);
+        PersonResponseDTO dto = personPresenter.toPersonResponseDTO(updatedPerson);
+        return ResponseEntity.ok(dto);
     }
 }

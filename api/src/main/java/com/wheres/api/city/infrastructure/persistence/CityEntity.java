@@ -2,7 +2,7 @@ package com.wheres.api.city.infrastructure.persistence;
 
 import com.wheres.api.state.infrastructure.persistence.StateEntity;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
-import com.wheres.api.timezone.TimeZone;
+import com.wheres.api.timezone.infrastructure.persistence.TimeZoneEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -43,7 +43,7 @@ public class CityEntity {
     @JoinColumn(name = "time_zone_id")
     @NotNull
     @Valid
-    private TimeZone timeZone;
+    private TimeZoneEntity timeZoneEntity;
 
     /**
      * The state of the city.
