@@ -7,11 +7,10 @@ import com.wheres.api.account.domain.model.Role;
 import com.wheres.api.accountPreferece.application.dto.AccountPreferenceDTO;
 import com.wheres.api.language.application.dto.LanguageDTO;
 import com.wheres.api.nationality.application.dto.NationalityDTO;
-import com.wheres.api.upload.domain.gateway.StorageGateway;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
-import java.time.Duration;
 import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -19,11 +18,8 @@ import java.util.stream.Collectors;
 @Component
 public class AccountPresenter {
 
-    private final StorageGateway storageGateway;
-
-    public AccountPresenter(StorageGateway storageGateway) {
-        this.storageGateway = storageGateway;
-    }
+    @Value("${file.upload.base-url}")
+    private String baseUrl;
 
     public AccountResponseDTO toAccountDTO(Account account) {
         if (account == null) {
@@ -50,12 +46,7 @@ public class AccountPresenter {
         }
         var person = account.getPerson();
         var name = person != null ? person.getName() : null;
-
-        var photoUrl = person != null && person.getPhotoUrl() != null
-                ? generateSecurePhotoUrl(person.getPhotoUrl())
-                : null;
-        String securePhotoUrl = generateSecurePhotoUrl(photoUrl);
-
+        var photoUrl = person != null && person.getPhotoUrl() != null ? baseUrl + person.getPhotoUrl() : null;
         var aliasName = person != null && person.getAlias() != null ? person.getAlias().getAliasName() : null;
         Set<String> roleNames = account.getRoles().stream().map(Role::getValue).collect(Collectors.toSet());
 
@@ -70,17 +61,10 @@ public class AccountPresenter {
 
         return new UserResponseDTO(
                 name,
-                securePhotoUrl,
+                photoUrl,
                 aliasName,
                 roleNames,
                 accountPreferenceDTO
-        );
-    }
-
-    private String generateSecurePhotoUrl(String photoPath) {
-        return storageGateway.generateTemporaryAccessUrl(
-                photoPath,
-                Duration.ofMinutes(5)
         );
     }
 }

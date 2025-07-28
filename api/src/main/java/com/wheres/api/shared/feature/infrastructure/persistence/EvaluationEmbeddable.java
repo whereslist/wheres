@@ -1,5 +1,6 @@
 package com.wheres.api.shared.feature.infrastructure.persistence;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.review.Review;
 import com.wheres.api.shared.enumerator.PriceRange;
 import com.wheres.api.shared.exception.ArgumentNullException;
@@ -41,6 +42,7 @@ public class EvaluationEmbeddable {
      * (Optional) The reviews given by the clients.
      */
     @Getter
+    @JsonIgnore
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Review> reviews = new ArrayList<>();
 

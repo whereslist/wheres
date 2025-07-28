@@ -1,4 +1,4 @@
-package com.wheres.api.timezone.infrastructure.persistence;
+package com.wheres.api.timezone;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -23,7 +23,7 @@ import org.hibernate.validator.constraints.Length;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public class TimeZoneEntity {
+public class TimeZone {
 
     /**
      * The unique identifier of the time zone.

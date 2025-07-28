@@ -1,5 +1,6 @@
 package com.wheres.api.district.infrastructure.persistence;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.city.infrastructure.persistence.CityEntity;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
@@ -33,6 +34,7 @@ public class DistrictEntity {
     /**
      * The text.
      */
+    @JsonIgnore
     @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
     @JoinColumn(name = "text_id", nullable = false)
     @Valid

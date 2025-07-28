@@ -1,5 +1,6 @@
 package com.wheres.api.place.infrastructure.persistence;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
@@ -58,14 +59,17 @@ public class PlaceEntity implements Serializable {
      */
     @OneToOne(cascade = CascadeType.ALL, optional = false)
     @NotNull(message = "The alias cannot be null")
-    @JoinColumn(name = "alias_id", nullable = false)
+    @JoinColumn(name = "alias_id", referencedColumnName = "id")
     private AliasEntity aliasEntity;
 
     /**
      * The place owner of the place.
      */
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "place_owner_id", nullable = false)
+    @ManyToOne(cascade = {
+            CascadeType.MERGE,
+            CascadeType.PERSIST
+    }, optional = false)
+    @JsonIgnore
     private PlaceOwnerEntity placeOwnerEntity;
 
     /**
