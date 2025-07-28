@@ -1,4 +1,4 @@
-package com.wheres.api.account.application.getway;
+package com.wheres.api.account.application.gateway;
 
 import com.wheres.api.account.domain.entity.Account;
 

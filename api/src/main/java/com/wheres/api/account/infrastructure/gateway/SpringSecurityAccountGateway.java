@@ -1,6 +1,6 @@
-package com.wheres.api.account.infrastructure.getway;
+package com.wheres.api.account.infrastructure.gateway;
 
-import com.wheres.api.account.application.getway.AccountGateway;
+import com.wheres.api.account.application.gateway.AccountGateway;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.infrastructure.mapper.AccountMapper;
 import com.wheres.api.account.infrastructure.persistence.AccountEntity;

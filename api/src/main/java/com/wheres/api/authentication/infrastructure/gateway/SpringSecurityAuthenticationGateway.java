@@ -1,7 +1,7 @@
-package com.wheres.api.authentication.infrastructure.getway;
+package com.wheres.api.authentication.infrastructure.gateway;
 
 import com.wheres.api.authentication.application.dto.LoginRequestDTO;
-import com.wheres.api.authentication.application.getway.AuthenticationGateway;
+import com.wheres.api.authentication.application.gateway.AuthenticationGateway;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.security.authentication.AuthenticationManager;

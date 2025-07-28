@@ -1,7 +1,7 @@
 package com.wheres.api.authentication.application.usecase;
 
 import com.wheres.api.authentication.application.dto.LoginRequestDTO;
-import com.wheres.api.authentication.application.getway.AuthenticationGateway;
+import com.wheres.api.authentication.application.gateway.AuthenticationGateway;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 

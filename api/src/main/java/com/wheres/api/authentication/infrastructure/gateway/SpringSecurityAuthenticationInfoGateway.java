@@ -1,6 +1,6 @@
-package com.wheres.api.authentication.infrastructure.getway;
+package com.wheres.api.authentication.infrastructure.gateway;
 
-import com.wheres.api.authentication.application.getway.AuthenticationInfoGateway;
+import com.wheres.api.authentication.application.gateway.AuthenticationInfoGateway;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;

@@ -1,6 +1,6 @@
 package com.wheres.api.authentication.application.usecase;
 
-import com.wheres.api.authentication.application.getway.SessionManagerGateway;
+import com.wheres.api.authentication.application.gateway.SessionManagerGateway;
 import com.wheres.api.shared.exception.RecordNotFoundException;
 import org.springframework.stereotype.Service;
 

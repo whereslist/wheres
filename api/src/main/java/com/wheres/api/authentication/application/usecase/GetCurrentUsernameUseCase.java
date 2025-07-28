@@ -1,6 +1,6 @@
 package com.wheres.api.authentication.application.usecase;
 
-import com.wheres.api.authentication.application.getway.AuthenticationInfoGateway;
+import com.wheres.api.authentication.application.gateway.AuthenticationInfoGateway;
 import org.springframework.stereotype.Service;
 
 @Service
