@@ -1,6 +1,5 @@
 package com.wheres.api.account.infrastructure.persistence;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.account.domain.model.Role;
 import com.wheres.api.accountPreferece.infrastructure.persistence.AccountPreferenceEntity;
 import com.wheres.api.accountSecurityDetail.infrastructure.persistence.AccountSecurityDetailEntity;
@@ -24,7 +23,7 @@ import java.util.Set;
  * @since 1.0
  */
 @Entity
-@Table(name = "accounts",uniqueConstraints = {@UniqueConstraint(columnNames = {"username"})})
+@Table(name = "accounts", uniqueConstraints = {@UniqueConstraint(columnNames = {"username"})})
 @Getter
 @Setter
 @AllArgsConstructor
@@ -61,7 +60,6 @@ public class AccountEntity implements Serializable {
      * Note: The password will be stored encrypted in the database.
      */
     @Column(name = "password", nullable = false)
-    @JsonIgnore
     @NotBlank(message = "The password cannot be blank")
     @ValidPassword
     private String password;
@@ -85,19 +83,21 @@ public class AccountEntity implements Serializable {
      * The security information of the account.
      */
     @OneToOne(cascade = CascadeType.ALL, mappedBy = "accountEntity", optional = false, orphanRemoval = true)
+    @JoinColumn(name = "account_security_detail_id", nullable = false)
     private AccountSecurityDetailEntity accountSecurityDetailEntity;
 
     /**
      * The preference of the account.
      */
     @OneToOne(cascade = CascadeType.ALL, mappedBy = "accountEntity", optional = false, orphanRemoval = true)
+    @JoinColumn(name = "account_preference_id")
     private AccountPreferenceEntity accountPreferenceEntity;
 
     /**
      * The person of the account.
      */
-    @JsonIgnore
     @OneToOne(cascade = CascadeType.ALL, mappedBy = "accountEntity", optional = false, orphanRemoval = true)
+    @JoinColumn(name = "person_id", nullable = false)
     private PersonEntity personEntity;
 
     /**

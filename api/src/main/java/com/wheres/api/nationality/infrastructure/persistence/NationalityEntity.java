@@ -1,6 +1,5 @@
 package com.wheres.api.nationality.infrastructure.persistence;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.country.infrastructure.persistence.CountryEntity;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
@@ -44,7 +43,6 @@ public class NationalityEntity implements Serializable {
     @Valid
     private CountryEntity countryEntity;
 
-    @JsonIgnore
     @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
     @JoinColumn(name = "text_id", nullable = false)
     @Valid

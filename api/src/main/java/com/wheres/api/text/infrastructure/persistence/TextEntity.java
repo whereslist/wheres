@@ -1,6 +1,5 @@
 package com.wheres.api.text.infrastructure.persistence;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.translation.infrastructure.persistence.TranslationEntity;
 import jakarta.persistence.*;
 import lombok.*;
@@ -45,12 +44,6 @@ public class TextEntity implements Serializable {
     /**
      * The translations of the text.
      */
-    @JsonIgnore
-    @OneToMany(
-            cascade = CascadeType.ALL,
-            mappedBy = "textEntity",
-            fetch = FetchType.LAZY,
-            orphanRemoval = true
-    )
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "textEntity", fetch = FetchType.LAZY, orphanRemoval = true)
     private List<TranslationEntity> translationEntities = new ArrayList<>();
 }

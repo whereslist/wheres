@@ -1,6 +1,5 @@
 package com.wheres.api.accountPreferece.infrastructure.persistence;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.account.infrastructure.persistence.AccountEntity;
 import com.wheres.api.language.infrastructure.persistence.LanguageEntity;
 import jakarta.persistence.*;
@@ -40,9 +39,8 @@ public class AccountPreferenceEntity implements Serializable {
     /**
      * The account.
      */
-    @JsonIgnore
     @OneToOne
-    @JoinColumn(name = "account_id", referencedColumnName = "id")
+    @JoinColumn(name = "account_id", nullable = false)
     @Valid
     private AccountEntity accountEntity;
 

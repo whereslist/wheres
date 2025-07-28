@@ -1,6 +1,5 @@
 package com.wheres.api.category.infrastructure.persistence;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.sectionCategory.infrastructure.persistence.SectionCategoryEntity;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
@@ -34,7 +33,6 @@ public class CategoryEntity {
     /**
      * The text of the category.
      */
-    @JsonIgnore
     @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
     @JoinColumn(name = "text_id", nullable = false)
     @Valid
@@ -43,7 +41,7 @@ public class CategoryEntity {
     /**
      * The section of the category.
      */
-    @JoinColumn(name = "section_category_id")
+    @JoinColumn(name = "section_category_id", nullable = false)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @Valid
     private SectionCategoryEntity sectionCategoryEntity;
