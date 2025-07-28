@@ -59,7 +59,7 @@ public class CreateAccountUseCase {
         securityDetail.setNationality(nationality);
 
         newAccount.setAccountSecurityDetail(securityDetail);
-        eventPublisher.publishEvent(new PersonSavedEvent(person));
         accountRepository.save(newAccount);
+        eventPublisher.publishEvent(new PersonSavedEvent(person));
     }
 }

@@ -2,6 +2,7 @@ package com.wheres.api.place.application.usecase;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.account.domain.entity.Account;
+import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.model.Role;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
@@ -9,7 +10,6 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.application.usecase.ValidateAliasUniquenessUseCase;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
-import com.wheres.api.authentication.application.usecase.RefreshUserDetailsInAllSessionsUseCase;
 import com.wheres.api.category.application.usecase.FindCategoryByIdUseCase;
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.openingHour.domain.entity.ClosedDay;
@@ -37,7 +37,6 @@ public class CreatePlaceUseCase {
     private final FindCategoryByIdUseCase findCategoryByIdUseCase;
     private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
     private final AccountRepository accountRepository;
-    private final RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsUseCase;
     private final ApplicationEventPublisher eventPublisher;
 
     public CreatePlaceUseCase(
@@ -48,7 +47,6 @@ public class CreatePlaceUseCase {
             FindCategoryByIdUseCase findCategoryByIdUseCase,
             FindOrCreateAddressUseCase findOrCreateAddressUseCase,
             AccountRepository accountRepository,
-            RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsUseCase,
             ApplicationEventPublisher eventPublisher) {
         this.placeRepository = placeRepository;
         this.findPlaceOwnerByAccountUseCase = findPlaceOwnerByAccountUseCase;
@@ -57,7 +55,6 @@ public class CreatePlaceUseCase {
         this.findCategoryByIdUseCase = findCategoryByIdUseCase;
         this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
         this.accountRepository = accountRepository;
-        this.refreshUserDetailsUseCase = refreshUserDetailsUseCase;
         this.eventPublisher = eventPublisher;
     }
 
@@ -76,7 +73,7 @@ public class CreatePlaceUseCase {
                 .orElseGet(() -> {
                             currentUser.addRole(Role.ROLE_PLACE_OWNER);
                             accountRepository.save(currentUser);
-                            refreshUserDetailsUseCase.execute(currentUser.getUsername());
+                            eventPublisher.publishEvent(new AccountUpdatedEvent(currentUser));
                             return PlaceOwner.builder()
                                     .account(currentUser)
                                     .build();

@@ -1,13 +1,14 @@
 package com.wheres.api.person.application.usecase;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
+import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.repository.AccountRepository;
-import com.wheres.api.authentication.application.usecase.RefreshUserDetailsInAllSessionsUseCase;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.upload.application.dto.FileInput;
 import com.wheres.api.upload.application.dto.UploadContext;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import jakarta.transaction.Transactional;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,17 +17,17 @@ public class UploadPersonPhotoUseCase {
     private final AccountRepository accountRepository;
     private final StorageGateway storageGateway;
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
-    private final RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsInAllSessionsUseCase;
+    private final ApplicationEventPublisher eventPublisher;
 
     public UploadPersonPhotoUseCase(
             AccountRepository accountRepository,
             StorageGateway storageGateway,
             GetCurrentAccountUseCase getCurrentAccountUseCase,
-            RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsInAllSessionsUseCase) {
+            ApplicationEventPublisher eventPublisher) {
         this.accountRepository = accountRepository;
         this.storageGateway = storageGateway;
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
-        this.refreshUserDetailsInAllSessionsUseCase = refreshUserDetailsInAllSessionsUseCase;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -49,8 +50,7 @@ public class UploadPersonPhotoUseCase {
 
         person.setPhotoUrl(newPhotoPath);
         accountRepository.save(account);
-
-        refreshUserDetailsInAllSessionsUseCase.execute(account.getUsername());
+        eventPublisher.publishEvent(new AccountUpdatedEvent(account));
         return person;
     }
 }

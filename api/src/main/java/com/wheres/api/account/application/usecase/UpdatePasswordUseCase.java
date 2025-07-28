@@ -1,9 +1,10 @@
 package com.wheres.api.account.application.usecase;
 
 import com.wheres.api.account.application.dto.PasswordRequestDTO;
+import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.repository.AccountRepository;
-import com.wheres.api.authentication.application.usecase.RefreshUserDetailsInAllSessionsUseCase;
 import jakarta.transaction.Transactional;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -11,19 +12,19 @@ import org.springframework.stereotype.Service;
 public class UpdatePasswordUseCase {
 
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
-    private final RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsInAllSessionsUseCase;
     private final AccountRepository accountRepository;
     private final PasswordEncoder passwordEncoder;
+    private final ApplicationEventPublisher eventPublisher;
 
     public UpdatePasswordUseCase(
             GetCurrentAccountUseCase getCurrentAccountUseCase,
-            RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsInAllSessionsUseCase,
             AccountRepository accountRepository,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            ApplicationEventPublisher eventPublisher) {
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
-        this.refreshUserDetailsInAllSessionsUseCase = refreshUserDetailsInAllSessionsUseCase;
         this.accountRepository = accountRepository;
         this.passwordEncoder = passwordEncoder;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -32,6 +33,6 @@ public class UpdatePasswordUseCase {
         var newEncodedPassword = passwordEncoder.encode(dto.password());
         account.setPassword(newEncodedPassword);
         accountRepository.save(account);
-        refreshUserDetailsInAllSessionsUseCase.execute(account.getUsername());
+        eventPublisher.publishEvent(new AccountUpdatedEvent(account));
     }
 }
