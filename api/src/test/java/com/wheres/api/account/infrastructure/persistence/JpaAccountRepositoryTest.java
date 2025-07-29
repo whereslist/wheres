@@ -13,7 +13,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
-@Import(AccountMapper.class) // Precisamos do Mapper para a conversão
+@Import(AccountMapper.class)
 class JpaAccountRepositoryTest {
 
     @Autowired
@@ -27,7 +27,7 @@ class JpaAccountRepositoryTest {
     void findByUsername_shouldReturnAccount_whenExists() {
         // Given
         AccountEntity entity = new AccountEntity();
-        entity.setUsername("testuser");
+        entity.setUsername("testuser123");
         entity.setPassword("password");
         entity.setFirstName("Test");
         // ... set other required fields to avoid NotNull constraints

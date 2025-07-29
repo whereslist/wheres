@@ -39,8 +39,8 @@ public class AccountController {
     }
 
     @PostMapping("/public/accounts")
-    public ResponseEntity<Void> create(@RequestBody @Valid AccountRequestDTO accountRequestDTO) {
-        createAccountUseCase.execute(accountRequestDTO);
+    public ResponseEntity<Void> create(@RequestBody @Valid NewAccountDTO dto) {
+        createAccountUseCase.execute(dto);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
@@ -58,7 +58,7 @@ public class AccountController {
     }
 
     @PatchMapping("/auth/accounts/me/username")
-    public ResponseEntity<Void> patchUsername(@RequestBody @Valid UsernameRequestDTO usernameRequestDTO) {
+    public ResponseEntity<Void> patchUsername(@RequestBody @Valid NewUsernameDTO usernameRequestDTO) {
         try {
             updateUsernameUseCase.execute(usernameRequestDTO.username());
             return ResponseEntity.ok().build();
@@ -68,8 +68,8 @@ public class AccountController {
     }
 
     @PatchMapping("/auth/accounts/me/password")
-    public ResponseEntity<Void> patchPassword(@RequestBody @Valid PasswordRequestDTO passwordRequestDTO) {
-        updatePasswordUseCase.execute(passwordRequestDTO);
+    public ResponseEntity<Void> patchPassword(@RequestBody @Valid NewPasswordDTO dto) {
+        updatePasswordUseCase.execute(dto);
         return ResponseEntity.ok().build();
     }
 

@@ -6,10 +6,11 @@ import com.wheres.api.shared.validation.annotation.ValidPinCode;
 import java.time.LocalDate;
 
 public record UpdateAccountSecurityDetailsDTO(
-        String countryIDNumber,
-        @ValidDateOfBirth LocalDate dateOfBirth,
+        @ValidDateOfBirth
+        LocalDate dateOfBirth,
         String gender,
         Long nationalityId,
-        @ValidPinCode String pinCode
+        @ValidPinCode
+        String pinCode
 ) {
 }

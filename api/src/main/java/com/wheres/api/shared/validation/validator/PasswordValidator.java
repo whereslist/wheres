@@ -12,14 +12,12 @@ public class PasswordValidator implements ConstraintValidator<ValidPassword, Str
 
 	@Override
 	public boolean isValid(String password, ConstraintValidatorContext context) {
-		if (password == null || password.isBlank()) {
-			return false;
+		if(password == null) {
+			return true;
 		}
-
 		if (password.length() < 6) {
 			return false;
 		}
-
         return password.matches("^(?=.*[a-zA-Z])(?=.*\\d).{6,}$");
     }
 }

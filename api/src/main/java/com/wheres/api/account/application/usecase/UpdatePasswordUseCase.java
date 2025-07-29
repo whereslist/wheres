@@ -1,6 +1,6 @@
 package com.wheres.api.account.application.usecase;
 
-import com.wheres.api.account.application.dto.PasswordRequestDTO;
+import com.wheres.api.account.application.dto.NewPasswordDTO;
 import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import jakarta.transaction.Transactional;
@@ -28,7 +28,7 @@ public class UpdatePasswordUseCase {
     }
 
     @Transactional
-    public void execute(PasswordRequestDTO dto) {
+    public void execute(NewPasswordDTO dto) {
         var account = getCurrentAccountUseCase.execute();
         var newEncodedPassword = passwordEncoder.encode(dto.password());
         account.setPassword(newEncodedPassword);

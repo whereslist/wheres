@@ -1,6 +1,6 @@
 package com.wheres.api.account.application.usecase;
 
-import com.wheres.api.account.application.dto.AccountRequestDTO;
+import com.wheres.api.account.application.dto.NewAccountDTO;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.accountSecurityDetail.domain.entity.AccountSecurityDetail;
@@ -9,11 +9,14 @@ import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.nationality.application.usecase.FindNationalityByIdUseCase;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.event.PersonSavedEvent;
+import com.wheres.api.shared.enumerator.Gender;
 import com.wheres.api.shared.exception.ElementAlreadyPresentException;
 import jakarta.transaction.Transactional;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
 
 @Service
 public class CreateAccountUseCase {
@@ -35,7 +38,7 @@ public class CreateAccountUseCase {
     }
 
     @Transactional
-    public void execute(AccountRequestDTO dto) {
+    public void execute(NewAccountDTO dto) {
         if (accountRepository.existsByUsername(dto.username())) {
             throw new ElementAlreadyPresentException(dto.username());
         }
@@ -44,19 +47,25 @@ public class CreateAccountUseCase {
         var newAccount = new Account(dto.username(), encodedPassword, dto.firstName(), dto.lastName());
 
         var alias = Alias.builder()
-                .aliasName(dto.personAlias())
+                .aliasName(dto.personAliasName())
                 .aliasType(AliasType.PERSON)
                 .build();
 
         var person = new Person();
         person.setName(newAccount.getFirstName());
         person.setAlias(alias);
+        person.setCreatedAt(LocalDate.now());
+        person.setExpiresAt(LocalDate.now().plusYears(6));
 
         newAccount.setPerson(person);
 
         var nationality = findNationalityByIdUseCase.execute(dto.nationalityId());
+
         AccountSecurityDetail securityDetail = new AccountSecurityDetail();
+        securityDetail.setDateOfBirth(dto.dateOfBirth());
+        securityDetail.setGender(Gender.convertValue(dto.gender()));
         securityDetail.setNationality(nationality);
+        securityDetail.setPinCode(dto.pinCode());
 
         newAccount.setAccountSecurityDetail(securityDetail);
         accountRepository.save(newAccount);

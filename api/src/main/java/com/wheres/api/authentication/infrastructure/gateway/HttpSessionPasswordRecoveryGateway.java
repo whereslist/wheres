@@ -70,10 +70,7 @@ public class HttpSessionPasswordRecoveryGateway implements PasswordRecoveryGatew
             return false;
         }
 
-        boolean isDateOfBirthValid = Objects.equals(answersDTO.dateOfBirth(), securityDetails.getDateOfBirth());
-        boolean isIdNumberValid = Objects.equals(answersDTO.countryIDNumber(), securityDetails.getCountryIDNumber());
-
-        return isDateOfBirthValid && isIdNumberValid;
+        return Objects.equals(answersDTO.dateOfBirth(), securityDetails.getDateOfBirth());
     }
 
     @Override

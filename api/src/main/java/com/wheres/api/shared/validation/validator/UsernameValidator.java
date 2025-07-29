@@ -12,14 +12,12 @@ public class UsernameValidator implements ConstraintValidator<ValidUsername, Str
 
     @Override
     public boolean isValid(String username, ConstraintValidatorContext context) {
-        if (username == null || username.isBlank()) {
-            return false;
+        if (username == null) {
+            return true;
         }
-
         if (username.length() < 6 || username.length() > 23) {
             return false;
         }
-
         return username.matches("^(?=.*[a-zA-Z])(?=.*\\d)[a-zA-Z\\d]+$");
     }
 }

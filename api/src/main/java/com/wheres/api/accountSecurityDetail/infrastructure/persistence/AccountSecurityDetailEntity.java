@@ -17,6 +17,7 @@ import java.time.LocalDate;
 
 /**
  * Represents the security details of an account, including personal information
+ *
  * @author Pedro Lucas
  * @since 1.0
  */
@@ -50,20 +51,6 @@ public class AccountSecurityDetailEntity implements Serializable {
     @JoinColumn(name = "account_id", nullable = false)
     @Valid
     private AccountEntity accountEntity;
-
-    /**
-     * The country of residence of the account holder.
-     @ManyToOne(fetch = FetchType.LAZY)
-     @JoinColumn(name = "country_of_residence_id")
-     private Country countryOfResidence;
-     */
-
-    /**
-     * The ID number in the country of residence of the account holder.
-     */
-    @Column(name = "id_number", nullable = false)
-    @NotBlank(message = "The ID number cannot be blank")
-    private String countryIDNumber;
 
     /**
      * The date of birth of the account holder. Must be in the past.

@@ -1,6 +1,6 @@
 package com.wheres.api.authentication.infrastructure.rest;
 
-import com.wheres.api.account.application.dto.PasswordRequestDTO;
+import com.wheres.api.account.application.dto.NewPasswordDTO;
 import com.wheres.api.accountSecurityDetail.application.dto.AccountSecurityDetailRequestDTO;
 import com.wheres.api.authentication.application.dto.LoginRequestDTO;
 import com.wheres.api.authentication.application.usecase.*;
@@ -69,7 +69,7 @@ public class AuthenticationController {
     }
 
     @PostMapping("/password-recovery/reset-password")
-    public ResponseEntity<Map<String, String>> resetPassword(@RequestBody @Valid PasswordRequestDTO passwordDTO) {
+    public ResponseEntity<Map<String, String>> resetPassword(@RequestBody @Valid NewPasswordDTO passwordDTO) {
         resetPasswordAfterRecoveryUseCase.execute(passwordDTO);
         return ResponseEntity.ok(Map.of("message", "Senha redefinida com sucesso."));
     }

@@ -6,20 +6,12 @@ import jakarta.validation.ConstraintValidatorContext;
 
 public class PinCodeValidator implements ConstraintValidator<ValidPinCode, String> {
 
-	@Override
-	public void initialize(ValidPinCode constraintAnnotation) {
-	}
+    @Override
+    public void initialize(ValidPinCode constraintAnnotation) {
+    }
 
-	@Override
-	public boolean isValid(String pinCode, ConstraintValidatorContext context) {
-		if (pinCode == null || pinCode.isBlank()) {
-			return false;
-		}
-
-		if (pinCode.length() < 4) {
-			return false;
-		}
-
-		return pinCode.matches("\\d{4}");
-	}
+    @Override
+    public boolean isValid(String pinCode, ConstraintValidatorContext context) {
+        return pinCode == null || pinCode.matches("\\d+");
+    }
 }

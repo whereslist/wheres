@@ -33,37 +33,4 @@ class AccountTest {
         assertTrue(account.isEnabled());
     }
 
-    @Test
-    @DisplayName("Should throw IllegalArgumentException when creating account with blank username")
-    void constructor_shouldThrowExceptionForBlankUsername() {
-        assertThrows(IllegalArgumentException.class, () -> {
-            new Account(" ", "password", "Test", "User");
-        });
-    }
-
-    @Test
-    @DisplayName("Should correctly set a new encoded password")
-    void setPassword_shouldUpdatePassword() {
-        // Given
-        Account account = new Account("user", "oldPass", "Test", "User");
-        String newPassword = "newEncodedPassword456";
-
-        // When
-        account.setPassword(newPassword);
-
-        // Then
-        assertEquals(newPassword, account.getPassword());
-    }
-
-    @Test
-    @DisplayName("Should throw IllegalArgumentException when setting a blank password")
-    void setPassword_shouldThrowExceptionForBlankPassword() {
-        Account account = new Account("user", "oldPass", "Test", "User");
-        assertThrows(IllegalArgumentException.class, () -> {
-            account.setPassword(null);
-        });
-        assertThrows(IllegalArgumentException.class, () -> {
-            account.setPassword("  ");
-        });
-    }
 }

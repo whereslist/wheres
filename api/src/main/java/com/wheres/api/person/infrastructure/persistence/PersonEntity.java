@@ -20,6 +20,7 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @AllArgsConstructor
+@NoArgsConstructor
 @EqualsAndHashCode(of = {"id"})
 @ToString(of = {"id"})
 public class PersonEntity implements Serializable {
@@ -78,13 +79,5 @@ public class PersonEntity implements Serializable {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     @FutureOrPresent(message = "The date of expiration must be in the future or present.")
     private LocalDate expiresAt;
-
-    /**
-     * The default constructor of the person with the date of creation and expiration.
-     */
-    public PersonEntity() {
-        this.createdAt = LocalDate.now();
-        this.expiresAt = LocalDate.now().plusYears(6);
-    }
 
 }

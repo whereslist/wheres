@@ -14,7 +14,7 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = DateOfBirthValidator.class)
 public @interface ValidDateOfBirth {
 
-    String message() default "The date of birth must be in the past and cannot be less than 8 and greater than 120.";
+    String message() default "Date of birth cannot be less than 8 years and greater than 120 years.";
 
     Class<?>[] groups() default {};
 

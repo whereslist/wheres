@@ -12,6 +12,9 @@ public class DayValidator implements ConstraintValidator<ValidDay, Integer> {
 
     @Override
     public boolean isValid(Integer day, ConstraintValidatorContext context) {
+        if (day == null) {
+            return true;
+        }
         return day >= 1 && day <= 7;
     }
 

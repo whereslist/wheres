@@ -5,7 +5,6 @@ import java.time.LocalDate;
 
 public record AccountSecurityDetailResponseDTO(
         String username,
-        String countryIDNumber,
         LocalDate dateOfBirth,
         String pinCode
 ) implements Serializable {

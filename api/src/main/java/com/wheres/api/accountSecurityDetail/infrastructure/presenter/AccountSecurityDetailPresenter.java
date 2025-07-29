@@ -13,7 +13,6 @@ public class AccountSecurityDetailPresenter {
         }
         return new AccountSecurityDetailResponseDTO(
                 account.getUsername(),
-                account.getAccountSecurityDetail().getCountryIDNumber(),
                 account.getAccountSecurityDetail().getDateOfBirth(),
                 account.getAccountSecurityDetail().getPinCode()
         );

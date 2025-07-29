@@ -34,9 +34,6 @@ public class UpdateAccountSecurityDetailsUseCase {
         Account account = getCurrentAccountUseCase.execute();
         var securityDetails = account.getAccountSecurityDetail();
 
-        if (dto.countryIDNumber() != null) {
-            securityDetails.setCountryIDNumber(dto.countryIDNumber());
-        }
         if (dto.dateOfBirth() != null) {
             securityDetails.setDateOfBirth(dto.dateOfBirth());
         }

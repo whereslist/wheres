@@ -20,13 +20,15 @@ import java.util.Set;
 public class Account {
     private Long id;
     private String username;
-    @Setter(AccessLevel.NONE)
     private String password;
     private String firstName;
     private String lastName;
     private Set<Role> roles = new HashSet<>();
+    @Setter(AccessLevel.NONE)
     private Person person;
+    @Setter(AccessLevel.NONE)
     private AccountPreference accountPreference;
+    @Setter(AccessLevel.NONE)
     private AccountSecurityDetail accountSecurityDetail;
     private boolean isAccountNonExpired;
     private boolean isAccountNonLocked;
@@ -34,12 +36,6 @@ public class Account {
     private boolean isEnabled;
 
     public Account(String username, String encodedPassword, String firstName, String lastName) {
-        if (username == null || username.isBlank()) {
-            throw new IllegalArgumentException("Username cannot be blank.");
-        }
-        if (encodedPassword == null || encodedPassword.isBlank()) {
-            throw new IllegalArgumentException("Password cannot be blank.");
-        }
         this.username = username;
         this.password = encodedPassword;
         this.firstName = firstName;
@@ -51,19 +47,29 @@ public class Account {
         this.isEnabled = true;
     }
 
-    public void setPassword(String newEncodedPassword) {
-        if (newEncodedPassword == null || newEncodedPassword.isBlank()) {
-            throw new IllegalArgumentException("Password cannot be blank.");
-        }
-        this.password = newEncodedPassword;
-    }
-
     public void addRole(Role role) {
         this.roles.add(role);
     }
 
-    public void disableAccount() {
-        this.isEnabled = false;
+    public void setPerson(Person person) {
+        this.person = person;
+        if (person != null) {
+            person.setAccount(this);
+        }
+    }
+
+    public void setAccountPreference(AccountPreference accountPreference) {
+        this.accountPreference = accountPreference;
+        if (accountPreference != null) {
+            accountPreference.setAccount(this);
+        }
+    }
+
+    public void setAccountSecurityDetail(AccountSecurityDetail accountSecurityDetail) {
+        this.accountSecurityDetail = accountSecurityDetail;
+        if (accountSecurityDetail != null) {
+            accountSecurityDetail.setAccount(this);
+        }
     }
 
     public Long getNationalityId() {

@@ -63,7 +63,7 @@ public class SwaggerConfig {
         return new OpenAPI()
                 .components(new Components().addSecuritySchemes("basicScheme", new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("basic")))
                 .info(new Info()
-                        .title("WheresList API")
+                        .title("Wheres API")
                         .version("1.0.0")
                         .description("Finding..."));
     }

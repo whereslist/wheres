@@ -12,14 +12,6 @@ public class AliasValidator implements ConstraintValidator<ValidAlias, String> {
 
     @Override
     public boolean isValid(String alias, ConstraintValidatorContext context) {
-        if (alias == null || alias.isBlank()) {
-            return false;
-        }
-
-        if (alias.isEmpty()) {
-            return false;
-        }
-
-        return alias.matches("^[\\p{L}\\p{N}]+$");
+        return alias == null || alias.matches("^[\\p{L}\\p{N}]+$");
     }
 }

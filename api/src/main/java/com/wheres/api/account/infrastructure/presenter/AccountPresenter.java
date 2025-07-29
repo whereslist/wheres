@@ -36,7 +36,6 @@ public class AccountPresenter {
                 account.getUsername(),
                 account.getFirstName(),
                 account.getLastName(),
-                account.getAccountSecurityDetail().getCountryIDNumber(),
                 account.getAccountSecurityDetail().getDateOfBirth(),
                 account.getAccountSecurityDetail().getGender().getValue(),
                 nationalityDTO,

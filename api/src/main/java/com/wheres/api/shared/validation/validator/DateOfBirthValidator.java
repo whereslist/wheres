@@ -16,11 +16,9 @@ public class DateOfBirthValidator implements ConstraintValidator<ValidDateOfBirt
     @Override
     public boolean isValid(LocalDate dateOfBirth, ConstraintValidatorContext context) {
         if (dateOfBirth == null) {
-            return false;
+            return true;
         }
-
         int age = Period.between(dateOfBirth, LocalDate.now()).getYears();
-
         return age >= 9 && age <= 120;
     }
 

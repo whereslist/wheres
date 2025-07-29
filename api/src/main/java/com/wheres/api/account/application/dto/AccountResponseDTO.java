@@ -9,7 +9,6 @@ public record AccountResponseDTO(
         String username,
         String firstName,
         String lastName,
-        String countryIDNumber,
         LocalDate dateOfBirth,
         String gender,
         NationalityDTO nationality,
