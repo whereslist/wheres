@@ -1,0 +1,25 @@
+package com.whereslist.api.shared.validation.validator;
+
+import com.whereslist.api.shared.validation.annotation.ValidPassword;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
+
+public class PasswordValidator implements ConstraintValidator<ValidPassword, String> {
+
+	@Override
+	public void initialize(ValidPassword constraintAnnotation) {
+	}
+
+	@Override
+	public boolean isValid(String password, ConstraintValidatorContext context) {
+		if (password == null || password.isBlank()) {
+			return false;
+		}
+
+		if (password.length() < 6) {
+			return false;
+		}
+
+        return password.matches("^(?=.*[a-zA-Z])(?=.*\\d).{6,}$");
+    }
+}

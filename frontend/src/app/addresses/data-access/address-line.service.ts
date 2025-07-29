@@ -11,8 +11,8 @@ export class AddressLineService {
 
     constructor(private httpClient: HttpClient) { }
 
-    findByCodeAndCountryId(record: PostalCodeRequest): Observable<AddressLineRequest> {
-        return this.httpClient.post<AddressLineRequest>(`${this.url}/public/address-lines/by-code-and-country`, record);
+    findByPostalCodeAndCountryId(record: PostalCodeRequest): Observable<AddressLineRequest> {
+        return this.httpClient.post<AddressLineRequest>(`${this.url}/public/address-lines/by-postal-code-and-country`, record);
     }
 
 }
