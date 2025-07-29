@@ -13,7 +13,7 @@ import com.wheres.api.place.domain.model.PlaceFilter;
 import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
 import com.wheres.api.shared.feature.domain.entity.PhoneNumber;
 import com.wheres.api.shared.feature.domain.entity.Profile;
-import com.wheres.api.timezone.domain.entity.TimeZone;
+import com.wheres.api.timezone.TimeZone;
 import lombok.*;
 
 import java.util.List;

@@ -1,5 +1,6 @@
 package com.wheres.api.alias.infrastructure.persistence;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.shared.validation.annotation.ValidAlias;
 import jakarta.persistence.*;
@@ -57,5 +58,6 @@ public class AliasEntity implements Serializable {
      */
     @Column(name = "alias_type", nullable = false)
     @Enumerated(EnumType.STRING)
+    @JsonIgnore
     private AliasType aliasType;
 }

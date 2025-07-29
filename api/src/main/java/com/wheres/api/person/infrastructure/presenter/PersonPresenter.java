@@ -4,31 +4,23 @@ import com.wheres.api.person.application.dto.PersonProfileResponseDTO;
 import com.wheres.api.person.application.dto.PersonResponseDTO;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
-import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
-import java.time.Duration;
 
 @Component
 public class PersonPresenter {
 
-    private final StorageGateway storageGateway;
-
-    public PersonPresenter(StorageGateway storageGateway) {
-        this.storageGateway = storageGateway;
-    }
+    @Value("${file.upload.base-url}")
+    private String baseUrl;
 
     public PersonResponseDTO toPersonResponseDTO(Person person) {
         if (person == null) {
             return null;
         }
-
-        String securePhotoUrl = generateSecurePhotoUrl(person.getPhotoUrl());
-
+        String photoUrl = person.getPhotoUrl() != null ? baseUrl + person.getPhotoUrl() : null;
         return new PersonResponseDTO(
                 person.getName(),
-                securePhotoUrl,
+                photoUrl,
                 person.getAliasName(),
                 person.getDescription(),
                 person.getCreatedAt(),
@@ -37,25 +29,17 @@ public class PersonPresenter {
     }
 
     public PersonProfileResponseDTO toPersonProfileResponseDTO(Person person) {
-        String securePhotoUrl = generateSecurePhotoUrl(person.getPhotoUrl());
-
+        String photoUrl = person.getPhotoUrl() != null ? baseUrl + person.getPhotoUrl() : null;
         ProfileDTO profileDTO = new ProfileDTO(
                 person.getName(),
                 person.getDescription(),
-                securePhotoUrl
+                photoUrl
         );
 
         return new PersonProfileResponseDTO(
                 profileDTO,
                 person.getAliasName(),
                 person.getCreatedAt()
-        );
-    }
-
-    private String generateSecurePhotoUrl(String photoPath) {
-        return storageGateway.generateTemporaryAccessUrl(
-                photoPath,
-                Duration.ofMinutes(5)
         );
     }
 }

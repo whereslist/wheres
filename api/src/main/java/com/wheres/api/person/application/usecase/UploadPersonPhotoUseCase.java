@@ -1,56 +1,50 @@
 package com.wheres.api.person.application.usecase;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
-import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.repository.AccountRepository;
-import com.wheres.api.person.domain.entity.Person;
-import com.wheres.api.upload.application.dto.FileInput;
-import com.wheres.api.upload.application.dto.UploadContext;
-import com.wheres.api.upload.domain.gateway.StorageGateway;
+import com.wheres.api.authentication.application.usecase.RefreshUserDetailsInAllSessionsUseCase;
+import com.wheres.api.upload.StorageService;
 import jakarta.transaction.Transactional;
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class UploadPersonPhotoUseCase {
 
     private final AccountRepository accountRepository;
-    private final StorageGateway storageGateway;
+    private final StorageService storageService;
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
-    private final ApplicationEventPublisher eventPublisher;
+    private final RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsInAllSessionsUseCase;
 
     public UploadPersonPhotoUseCase(
             AccountRepository accountRepository,
-            StorageGateway storageGateway,
+            StorageService storageService,
             GetCurrentAccountUseCase getCurrentAccountUseCase,
-            ApplicationEventPublisher eventPublisher) {
+            RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsInAllSessionsUseCase) {
         this.accountRepository = accountRepository;
-        this.storageGateway = storageGateway;
+        this.storageService = storageService;
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
-        this.eventPublisher = eventPublisher;
+        this.refreshUserDetailsInAllSessionsUseCase = refreshUserDetailsInAllSessionsUseCase;
     }
 
     @Transactional
-    public Person execute(FileInput fileInput) {
-
-        if (fileInput == null || fileInput.content() == null || !fileInput.contentType().startsWith("image/")) {
-            throw new IllegalArgumentException("Only image files are allowed.");
-        }
-
+    public String execute(MultipartFile file) {
         var account = getCurrentAccountUseCase.execute();
         var person = account.getPerson();
-        String oldPhotoPath = person.getPhotoUrl();
 
-        if (oldPhotoPath != null && !oldPhotoPath.isBlank()) {
-            storageGateway.deleteFile(oldPhotoPath);
+        if (storageService.isInvalidFile(file)) {
+            if (person.getPhotoUrl() != null && !person.getPhotoUrl().isBlank()) {
+                storageService.deleteFile(person.getPhotoUrl());
+            }
+            person.setPhotoUrl(null);
+            accountRepository.save(account);
+            refreshUserDetailsInAllSessionsUseCase.execute(account.getUsername());
         }
 
-        var context = new UploadContext(account.getId().toString(), "photos");
-        String newPhotoPath = storageGateway.uploadFile(fileInput, context);
-
-        person.setPhotoUrl(newPhotoPath);
+        var fileName = storageService.uploadFile(file);
+        person.setPhotoUrl(fileName);
         accountRepository.save(account);
-        eventPublisher.publishEvent(new AccountUpdatedEvent(account));
-        return person;
+        refreshUserDetailsInAllSessionsUseCase.execute(account.getUsername());
+        return storageService.load(fileName);
     }
 }

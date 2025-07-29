@@ -6,7 +6,6 @@ import com.wheres.api.place.application.dto.UpdatePlaceDetailsRequestDTO;
 import com.wheres.api.place.application.usecase.*;
 import com.wheres.api.place.infrastructure.presenter.PlacePresenter;
 import com.wheres.api.shared.validation.annotation.ValidImageFile;
-import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
@@ -14,7 +13,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -69,16 +67,10 @@ public class PlaceController {
     }
 
     @PatchMapping("/protected/places/{aliasName}/upload-photo")
-    public ResponseEntity<PlaceProfileResponseDTO> uploadPhoto(@PathVariable(required = false) @NotBlank String aliasName,
-                                                               @RequestParam("file") @ValidImageFile MultipartFile file) throws IOException {
-        FileInput fileInput = new FileInput(
-                file.getInputStream(),
-                file.getOriginalFilename(),
-                file.getContentType()
-        );
-        var placeUpdated = uploadPlacePhotoUseCase.execute(aliasName, fileInput);
-        var dto = placePresenter.toPlaceProfileResponseDTO(placeUpdated);
-        return ResponseEntity.ok(dto);
+    public ResponseEntity<String> uploadPhoto(@PathVariable(required = false) @NotBlank String aliasName,
+                                              @RequestParam("file") @ValidImageFile MultipartFile file) {
+        var photoUrl = uploadPlacePhotoUseCase.execute(aliasName, file);
+        return ResponseEntity.ok(photoUrl);
     }
 
     @PostMapping("/auth/places")

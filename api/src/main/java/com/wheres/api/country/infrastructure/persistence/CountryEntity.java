@@ -1,5 +1,6 @@
 package com.wheres.api.country.infrastructure.persistence;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
@@ -39,6 +40,7 @@ public class CountryEntity implements Serializable {
     /**
      * Country code according to ISO 3166-1 alpha 2 e.g., US is the code for the United States of America.
      */
+    @JsonIgnore
     @Column(length = 2, nullable = false)
     @Length(min = 2, max = 2)
     @NotBlank(message = "The country code cannot be empty")
@@ -47,6 +49,7 @@ public class CountryEntity implements Serializable {
     /**
      * Country code according to ISO 3166-1 alpha 3 e.g., USA is the code for the United States of America.
      */
+    @JsonIgnore
     @Column(length = 3, nullable = false)
     @Length(min = 3, max = 3)
     @NotBlank(message = "The country code cannot be empty")
@@ -55,6 +58,7 @@ public class CountryEntity implements Serializable {
     /**
      * The text.
      */
+    @JsonIgnore
     @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
     @JoinColumn(name = "text_id", nullable = false)
     @Valid

@@ -1,25 +1,25 @@
 package com.wheres.api.account.application.usecase;
 
-import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.repository.AccountRepository;
+import com.wheres.api.authentication.application.usecase.RefreshUserDetailsInAllSessionsUseCase;
 import com.wheres.api.shared.exception.ElementAlreadyPresentException;
 import jakarta.transaction.Transactional;
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 @Service
 public class UpdateUsernameUseCase {
 
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
+    private final RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsInAllSessionsUseCase;
     private final AccountRepository accountRepository;
-    private final ApplicationEventPublisher eventPublisher;
 
     public UpdateUsernameUseCase(
             GetCurrentAccountUseCase getCurrentAccountUseCase,
-            AccountRepository accountRepository, ApplicationEventPublisher eventPublisher) {
+            RefreshUserDetailsInAllSessionsUseCase refreshUserDetailsInAllSessionsUseCase,
+            AccountRepository accountRepository) {
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
+        this.refreshUserDetailsInAllSessionsUseCase = refreshUserDetailsInAllSessionsUseCase;
         this.accountRepository = accountRepository;
-        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -31,6 +31,6 @@ public class UpdateUsernameUseCase {
         var account = getCurrentAccountUseCase.execute();
         account.setUsername(newUsername);
         accountRepository.save(account);
-        eventPublisher.publishEvent(new AccountUpdatedEvent(account));
+        refreshUserDetailsInAllSessionsUseCase.execute(account.getUsername());
     }
 }

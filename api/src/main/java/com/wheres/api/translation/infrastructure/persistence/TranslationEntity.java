@@ -3,7 +3,6 @@ package com.wheres.api.translation.infrastructure.persistence;
 import com.wheres.api.language.infrastructure.persistence.LanguageEntity;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.io.Serial;
@@ -43,22 +42,20 @@ public class TranslationEntity implements Serializable {
     /**
      * The text to be translated.
      */
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "text_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "text_id")
     private TextEntity textEntity;
 
     /**
      * The language of the translation.
      */
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "language_id", referencedColumnName = "language_id", nullable = false)
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "language_id")
     private LanguageEntity languageEntity;
 
     /**
      * The translation of a text.
      */
-    @Column(name = "name", nullable = false)
-    @NotNull(message = "The translation name cannot be null")
     private String name;
 
 }

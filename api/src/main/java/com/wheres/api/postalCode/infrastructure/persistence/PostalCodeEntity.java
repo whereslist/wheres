@@ -1,5 +1,6 @@
 package com.wheres.api.postalCode.infrastructure.persistence;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.wheres.api.country.infrastructure.persistence.CountryEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
@@ -31,6 +32,7 @@ public class PostalCodeEntity {
     /**
      * The country of the postal code.
      */
+    @JsonIgnore
     @ManyToOne(optional = false)
     @JoinColumn(name = "country_id", nullable = false)
     @NotNull(message = "The country cannot be null")
