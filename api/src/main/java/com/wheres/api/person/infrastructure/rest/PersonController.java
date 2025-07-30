@@ -62,7 +62,7 @@ public class PersonController {
         return ResponseEntity.ok().build();
     }
 
-    @PatchMapping("/protected/persons/me/photo")
+    @PatchMapping("/auth/persons/me/photo")
     public ResponseEntity<PersonResponseDTO> uploadPhoto(@RequestParam("file") @ValidImageFile MultipartFile file) throws IOException {
         FileInput fileInput = new FileInput(
                 file.getInputStream(),

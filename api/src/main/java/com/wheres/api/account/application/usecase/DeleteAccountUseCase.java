@@ -6,12 +6,12 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 @Service
-public class DeleteCurrentAccountUseCase {
+public class DeleteAccountUseCase {
 
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
     private final AccountRepository accountRepository;
 
-    public DeleteCurrentAccountUseCase(
+    public DeleteAccountUseCase(
             GetCurrentAccountUseCase getCurrentAccountUseCase,
             AccountRepository accountRepository) {
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;

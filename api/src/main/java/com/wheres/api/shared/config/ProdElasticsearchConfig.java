@@ -1,6 +1,8 @@
 package com.wheres.api.shared.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.data.elasticsearch.client.ClientConfiguration;
 import org.springframework.data.elasticsearch.client.elc.ElasticsearchConfiguration;
 
@@ -15,17 +17,29 @@ import java.security.cert.Certificate;
 import java.security.cert.CertificateFactory;
 
 @Configuration
-public class ElasticsearchConfig extends ElasticsearchConfiguration {
+@Profile("prod")
+public class ProdElasticsearchConfig extends ElasticsearchConfiguration {
+
+    @Value("${elasticsearch.host}")
+    private String host;
+
+    @Value("${elasticsearch.username}")
+    private String username;
+
+    @Value("${elasticsearch.password}")
+    private String password;
 
     @Override
     public ClientConfiguration clientConfiguration() {
-        return ClientConfiguration.builder().connectedTo("localhost:9200")
+        return ClientConfiguration.builder()
+                .connectedTo(host)
                 .usingSsl(buildSSLContext())
-                .withBasicAuth("elastic", "Wjez2xeG1CBh1ymQUD3s").build();
+                .withBasicAuth(username, password)
+                .build();
     }
 
     private static SSLContext buildSSLContext() {
-        try (InputStream caCertStream = ElasticsearchConfig.class.getResourceAsStream("/certificates/ca.crt")) {
+        try (InputStream caCertStream = ProdElasticsearchConfig.class.getResourceAsStream("/certificates/ca.crt")) {
             if (caCertStream == null) {
                 throw new FileNotFoundException("Certificate file not found in classpath");
             }

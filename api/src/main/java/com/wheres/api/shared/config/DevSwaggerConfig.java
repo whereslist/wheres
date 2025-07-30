@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Profile;
 
 @Configuration
 @Profile({"!prod"})
-public class SwaggerConfig {
+public class DevSwaggerConfig {
 
     @Bean
     public GroupedOpenApi allApi() {

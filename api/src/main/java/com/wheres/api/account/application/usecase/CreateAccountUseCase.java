@@ -65,7 +65,10 @@ public class CreateAccountUseCase {
         securityDetail.setDateOfBirth(dto.dateOfBirth());
         securityDetail.setGender(Gender.convertValue(dto.gender()));
         securityDetail.setNationality(nationality);
-        securityDetail.setPinCode(dto.pinCode());
+
+        String encodedPinCode = passwordEncoder.encode(dto.pinCode());
+
+        securityDetail.setPinCode(encodedPinCode);
 
         newAccount.setAccountSecurityDetail(securityDetail);
         accountRepository.save(newAccount);

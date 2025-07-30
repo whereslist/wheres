@@ -2,12 +2,19 @@ package com.wheres.api.account.application.usecase;
 
 import com.wheres.api.account.application.dto.NewAccountDTO;
 import com.wheres.api.account.domain.entity.Account;
+import com.wheres.api.account.domain.model.Role;
 import com.wheres.api.account.domain.repository.AccountRepository;
+import com.wheres.api.accountSecurityDetail.domain.entity.AccountSecurityDetail;
+import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.nationality.application.usecase.FindNationalityByIdUseCase;
 import com.wheres.api.nationality.domain.entity.Nationality;
+import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.event.PersonSavedEvent;
+import com.wheres.api.shared.enumerator.Gender;
 import com.wheres.api.shared.exception.ElementAlreadyPresentException;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -23,8 +30,17 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+/**
+ * Test suite for {@link CreateAccountUseCase}.
+ * This class follows a senior-level approach, using nested classes for context,
+ * a @BeforeEach setup for reusable test data, and detailed assertions to ensure
+ * behavior correctness and data integrity.
+ */
 @ExtendWith(MockitoExtension.class)
 class CreateAccountUseCaseTest {
+
+    @InjectMocks
+    private CreateAccountUseCase createAccountUseCase;
 
     @Mock
     private AccountRepository accountRepository;
@@ -38,120 +54,119 @@ class CreateAccountUseCaseTest {
     @Mock
     private ApplicationEventPublisher eventPublisher;
 
-    @InjectMocks
-    private CreateAccountUseCase createAccountUseCase;
+    private NewAccountDTO newAccountDTO;
+    private Nationality mockNationality;
 
-    @Test
-    @DisplayName("Should execute successfully and save a new account")
-    void execute_shouldSaveAccount_whenUsernameDoesntExist() {
-        // Given
-        NewAccountDTO dto = new NewAccountDTO(
+    // Using @BeforeEach to set up common test data, reducing code duplication.
+    @BeforeEach
+    void setUp() {
+        newAccountDTO = new NewAccountDTO(
                 true,
-                "username123",
-                "password123",
-                "Pedro",
-                "Lucas",
-                LocalDate.of(2000, 1, 1),
+                "newuser123",
+                "Password123!",
+                "John",
+                "Doe",
+                LocalDate.of(1990, 5, 15),
                 "M",
                 1L,
                 "1234",
-                "newbie"
+                "johndoe_alias"
         );
 
-        when(accountRepository.existsByUsername(dto.username())).thenReturn(false);
-        when(passwordEncoder.encode(dto.password())).thenReturn("encodedPassword");
-        when(findNationalityByIdUseCase.execute(any(Long.class))).thenReturn(new Nationality());
-
-        // When
-        createAccountUseCase.execute(dto);
-
-        // Then
-        verify(accountRepository, times(1)).save(any());
-        verify(passwordEncoder, times(1)).encode("password123");
-        verify(eventPublisher, times(1)).publishEvent(any(PersonSavedEvent.class));
+        mockNationality = new Nationality(); // Assuming a simple constructor
+        mockNationality.setId(1L);
     }
 
-    @Test
-    @DisplayName("Should create Account with associated Person and SecurityDetail correctly")
-    void execute_shouldBuildAccountWithAllChildEntities() {
-        // Given
-        NewAccountDTO dto = new NewAccountDTO(
-                true,
-                "username123",
-                "password123",
-                "First",
-                "Last",
-                LocalDate.of(2000, 1, 1),
-                "M",
-                1L,
-                "1234",
-                "newbie"
-        );
-        // Mocks
-        when(accountRepository.existsByUsername(dto.username())).thenReturn(false);
-        when(passwordEncoder.encode(dto.password())).thenReturn("encodedPassword");
-        when(findNationalityByIdUseCase.execute(any(Long.class))).thenReturn(new Nationality());
+    @Nested
+    @DisplayName("Happy Path Scenarios")
+    class HappyPath {
 
-        ArgumentCaptor<Account> accountCaptor = ArgumentCaptor.forClass(Account.class);
+        @Test
+        @DisplayName("Should create account, person, and security details successfully")
+        void execute_whenUsernameIsUnique_shouldCreateAndSaveAllEntities() {
+            // Arrange
+            when(accountRepository.existsByUsername(newAccountDTO.username())).thenReturn(false);
+            when(passwordEncoder.encode(newAccountDTO.password())).thenReturn("encodedPassword");
+            when(passwordEncoder.encode(newAccountDTO.pinCode())).thenReturn("encodedPinCode");
+            when(findNationalityByIdUseCase.execute(newAccountDTO.nationalityId())).thenReturn(mockNationality);
 
-        // When
-        createAccountUseCase.execute(dto);
+            ArgumentCaptor<Account> accountCaptor = ArgumentCaptor.forClass(Account.class);
+            ArgumentCaptor<PersonSavedEvent> eventCaptor = ArgumentCaptor.forClass(PersonSavedEvent.class);
 
-        // Then
-        verify(accountRepository).save(accountCaptor.capture());
+            // Act
+            createAccountUseCase.execute(newAccountDTO);
 
-        Account savedAccount = accountCaptor.getValue();
+            // Assert
+            // 1. Verify that the save method was called exactly once.
+            verify(accountRepository).save(accountCaptor.capture());
+            Account savedAccount = accountCaptor.getValue();
 
-        assertNotNull(savedAccount, "The saved account must not be null.");
+            // 2. Verify interactions with dependencies
+            verify(passwordEncoder).encode(newAccountDTO.password());
+            verify(findNationalityByIdUseCase).execute(newAccountDTO.nationalityId());
+            verify(eventPublisher).publishEvent(eventCaptor.capture());
 
-        assertNotNull(savedAccount.getPerson(),
-                "Associated Person entity cannot be null."
-        );
-        assertEquals("First", savedAccount.getPerson().getName(),
-                "The person's name does not match the DTO."
-        );
-        assertNotNull(savedAccount.getPerson().getAlias(),
-                "The person's alias must not be null."
-        );
-        assertEquals("newbie", savedAccount.getPerson().getAlias().getAliasName(),
-                "The person's alias does not match the DTO."
-        );
+            // 3. Assert properties of the created Account
+            assertNotNull(savedAccount);
+            assertEquals(newAccountDTO.username(), savedAccount.getUsername());
+            assertEquals("encodedPassword", savedAccount.getPassword());
+            assertEquals(newAccountDTO.firstName(), savedAccount.getFirstName());
+            assertEquals(newAccountDTO.lastName(), savedAccount.getLastName());
 
-        assertNotNull(savedAccount.getAccountSecurityDetail(),
-                "The AccountSecurityDetail entity must not be null."
-        );
+            // 4. Assert default values set by the Account constructor
+            assertTrue(savedAccount.isEnabled());
+            assertTrue(savedAccount.isAccountNonExpired());
+            assertTrue(savedAccount.isAccountNonLocked());
+            assertTrue(savedAccount.isCredentialsNonExpired());
+            assertTrue(savedAccount.getRoles().contains(Role.ROLE_USER));
+            assertEquals(1, savedAccount.getRoles().size());
 
-        assertEquals(savedAccount, savedAccount.getPerson().getAccount(),
-                "The back reference from Person to Account must be established."
-        );
-        assertEquals(savedAccount, savedAccount.getAccountSecurityDetail().getAccount(),
-                "The back reference from SecurityDetail to Account must be established."
-        );
+            // 5. Assert properties of the associated Person
+            Person associatedPerson = savedAccount.getPerson();
+            assertNotNull(associatedPerson);
+            assertEquals(newAccountDTO.firstName(), associatedPerson.getName());
+            assertNotNull(associatedPerson.getAlias());
+            assertEquals(newAccountDTO.personAliasName(), associatedPerson.getAlias().getAliasName());
+            assertEquals(AliasType.PERSON, associatedPerson.getAlias().getAliasType());
+            assertEquals(LocalDate.now(), associatedPerson.getCreatedAt());
+            assertEquals(LocalDate.now().plusYears(6), associatedPerson.getExpiresAt());
+            assertEquals(savedAccount, associatedPerson.getAccount(), "Back-reference from Person to Account should be set.");
+
+            // 6. Assert properties of the associated AccountSecurityDetail
+            AccountSecurityDetail securityDetail = savedAccount.getAccountSecurityDetail();
+            assertNotNull(securityDetail);
+            assertEquals(newAccountDTO.dateOfBirth(), securityDetail.getDateOfBirth());
+            assertEquals(Gender.MALE, securityDetail.getGender());
+            assertEquals(mockNationality, securityDetail.getNationality());
+            assertEquals("encodedPinCode", securityDetail.getPinCode());
+            assertEquals(savedAccount, securityDetail.getAccount(), "Back-reference from SecurityDetail to Account should be set.");
+
+            // 7. Assert event payload
+            Person savedPersonInEvent = eventCaptor.getValue().person();
+            assertNotNull(savedPersonInEvent);
+            assertEquals(associatedPerson, savedPersonInEvent);
+        }
     }
 
-    @Test
-    @DisplayName("Should throw ElementAlreadyPresentException when username already exists")
-    void execute_shouldThrowException_whenUsernameExists() {
-        // Given
-        NewAccountDTO dto = new NewAccountDTO(
-                true,
-                "existinguser123",
-                "password123",
-                "New",
-                "User",
-                LocalDate.of(2000, 1, 1),
-                "M",
-                1L,
-                "1234",
-                "newbie"
-        );
-        when(accountRepository.existsByUsername("existinguser123")).thenReturn(true);
+    @Nested
+    @DisplayName("Unhappy Path and Edge Case Scenarios")
+    class UnhappyPath {
 
-        // When & Then
-        assertThrows(ElementAlreadyPresentException.class, () -> {
-            createAccountUseCase.execute(dto);
-        });
+        @Test
+        @DisplayName("Should throw ElementAlreadyPresentException if username already exists")
+        void execute_whenUsernameExists_shouldThrowException() {
+            // Arrange
+            when(accountRepository.existsByUsername(newAccountDTO.username())).thenReturn(true);
 
-        verify(accountRepository, never()).save(any());
+            // Act & Assert
+            assertThrows(ElementAlreadyPresentException.class, () -> {
+                createAccountUseCase.execute(newAccountDTO);
+            }, "Should throw ElementAlreadyPresentException for duplicate username.");
+
+            // Verify that no interactions happened with services that are called after the check
+            verify(passwordEncoder, never()).encode(anyString());
+            verify(accountRepository, never()).save(any(Account.class));
+            verify(eventPublisher, never()).publishEvent(any());
+        }
     }
 }

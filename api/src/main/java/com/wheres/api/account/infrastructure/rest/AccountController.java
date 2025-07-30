@@ -18,7 +18,7 @@ public class AccountController {
     private final UpdateAccountDetailsUseCase updateAccountDetailsUseCase;
     private final UpdateUsernameUseCase updateUsernameUseCase;
     private final UpdatePasswordUseCase updatePasswordUseCase;
-    private final DeleteCurrentAccountUseCase deleteCurrentAccountUseCase;
+    private final DeleteAccountUseCase deleteAccountUseCase;
     private final AccountPresenter accountPresenter;
 
     public AccountController(
@@ -27,14 +27,14 @@ public class AccountController {
             UpdateAccountDetailsUseCase updateAccountDetailsUseCase,
             UpdateUsernameUseCase updateUsernameUseCase,
             UpdatePasswordUseCase updatePasswordUseCase,
-            DeleteCurrentAccountUseCase deleteCurrentAccountUseCase,
+            DeleteAccountUseCase deleteAccountUseCase,
             AccountPresenter accountPresenter) {
         this.createAccountUseCase = createAccountUseCase;
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
         this.updateAccountDetailsUseCase = updateAccountDetailsUseCase;
         this.updateUsernameUseCase = updateUsernameUseCase;
         this.updatePasswordUseCase = updatePasswordUseCase;
-        this.deleteCurrentAccountUseCase = deleteCurrentAccountUseCase;
+        this.deleteAccountUseCase = deleteAccountUseCase;
         this.accountPresenter = accountPresenter;
     }
 
@@ -75,7 +75,7 @@ public class AccountController {
 
     @DeleteMapping("/auth/accounts/me")
     public ResponseEntity<Void> deleteAccount() {
-        deleteCurrentAccountUseCase.execute();
+        deleteAccountUseCase.execute();
         return ResponseEntity.noContent().build();
     }
 }
