@@ -1,6 +1,6 @@
 package com.wheres.api.authentication.infrastructure.gateway;
 
-import com.wheres.api.account.infrastructure.persistence.SpringUserDetailsRepository;
+import com.wheres.api.account.application.port.CustomUserDetailsPort;
 import com.wheres.api.authentication.application.gateway.SessionManagerGateway;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -19,11 +19,11 @@ import static org.springframework.security.web.context.HttpSessionSecurityContex
 public class SpringSessionManagerGateway implements SessionManagerGateway {
 
     private final RedisIndexedSessionRepository sessionRepository;
-    private final SpringUserDetailsRepository userDetailsRepository;
+    private final CustomUserDetailsPort userDetailsRepository;
 
     public SpringSessionManagerGateway(
             RedisIndexedSessionRepository sessionRepository,
-            SpringUserDetailsRepository userDetailsRepository) {
+            CustomUserDetailsPort userDetailsRepository) {
         this.sessionRepository = sessionRepository;
         this.userDetailsRepository = userDetailsRepository;
     }

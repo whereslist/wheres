@@ -1,6 +1,6 @@
-package com.wheres.api.account.infrastructure.persistence;
+package com.wheres.api.account.domain.model;
 
-import com.wheres.api.account.domain.model.Role;
+import com.wheres.api.account.domain.entity.Account;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -17,7 +17,7 @@ import java.util.List;
  * @author Pedro Lucas
  * @since 1.0
  */
-public record SpringUserDetails(AccountEntity accountEntity) implements UserDetails {
+public record CustomUserDetails(Account account) implements UserDetails {
 
     /**
      * The serial version UID.
@@ -29,7 +29,7 @@ public record SpringUserDetails(AccountEntity accountEntity) implements UserDeta
     public Collection<? extends GrantedAuthority> getAuthorities() {
         List<GrantedAuthority> authorities = new ArrayList<>();
 
-        for (Role role : this.accountEntity.getRoles()) {
+        for (Role role : this.account.getRoles()) {
             authorities.add(new SimpleGrantedAuthority(role.name()));
         }
 
@@ -38,32 +38,32 @@ public record SpringUserDetails(AccountEntity accountEntity) implements UserDeta
 
     @Override
     public String getPassword() {
-        return this.accountEntity.getPassword();
+        return this.account.getPassword();
     }
 
     @Override
     public String getUsername() {
-        return this.accountEntity.getUsername();
+        return this.account.getUsername();
     }
 
     @Override
     public boolean isAccountNonExpired() {
-        return this.accountEntity.isAccountNonExpired();
+        return this.account.isAccountNonExpired();
     }
 
     @Override
     public boolean isAccountNonLocked() {
-        return this.accountEntity.isAccountNonLocked();
+        return this.account.isAccountNonLocked();
     }
 
     @Override
     public boolean isCredentialsNonExpired() {
-        return this.accountEntity.isCredentialsNonExpired();
+        return this.account.isCredentialsNonExpired();
     }
 
     @Override
     public boolean isEnabled() {
-        return this.accountEntity.isEnabled();
+        return this.account.isEnabled();
     }
 
 }

@@ -14,7 +14,7 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = UsernameValidator.class)
 public @interface ValidUsername {
 
-    String message() default "The username must contain only letters (at least one letter) and numbers (at least one number)";
+    String message() default "The username must contain only letters (at least one letter) and numbers";
 
     Class<?>[] groups() default {};
 

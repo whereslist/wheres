@@ -18,6 +18,6 @@ public class UsernameValidator implements ConstraintValidator<ValidUsername, Str
         if (username.length() < 6 || username.length() > 23) {
             return false;
         }
-        return username.matches("^(?=.*[a-zA-Z])(?=.*\\d)[a-zA-Z\\d]+$");
+        return username.matches("^(?=.*[a-zA-Z])[a-zA-Z\\d]+$");
     }
 }

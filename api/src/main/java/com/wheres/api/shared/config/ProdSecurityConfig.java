@@ -1,6 +1,6 @@
 package com.wheres.api.shared.config;
 
-import com.wheres.api.account.infrastructure.persistence.SpringUserDetailsRepository;
+import com.wheres.api.account.application.port.CustomUserDetailsPort;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -32,7 +32,7 @@ public class ProdSecurityConfig {
     @Bean
     public SecurityFilterChain prodSecurityFilterChain(
             HttpSecurity http,
-            SpringUserDetailsRepository userDetailsService,
+            CustomUserDetailsPort userDetailsService,
             SpringSessionBackedSessionRegistry<?> sessionRegistry) throws Exception {
 
         CsrfTokenRequestAttributeHandler requestHandler = new CsrfTokenRequestAttributeHandler();

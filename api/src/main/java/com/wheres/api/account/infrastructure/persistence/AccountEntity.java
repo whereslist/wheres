@@ -46,7 +46,7 @@ public class AccountEntity implements Serializable {
     private Long id;
 
     /**
-     * The username for authentication. Must contain only letters and numbers.
+     * The username for authentication. Must contain only letters and optional numbers.
      */
     @Column(length = 23, nullable = false, unique = true)
     @Length(min = 6, max = 23)

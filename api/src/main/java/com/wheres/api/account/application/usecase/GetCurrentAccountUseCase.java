@@ -1,6 +1,6 @@
 package com.wheres.api.account.application.usecase;
 
-import com.wheres.api.account.application.gateway.AccountGateway;
+import com.wheres.api.account.domain.gateway.AccountGateway;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.shared.exception.AccountNotFoundException;
 import org.springframework.stereotype.Service;
