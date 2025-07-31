@@ -1,9 +1,9 @@
-package com.wheres.api.authentication.infrastructure.gateway;
+package com.wheres.api.accountRecovery.infrastructure.gateway;
 
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.accountSecurityDetail.application.dto.AccountSecurityDetailRequestDTO;
-import com.wheres.api.authentication.application.gateway.PasswordRecoveryGateway;
+import com.wheres.api.accountRecovery.application.gateway.PasswordRecoveryGateway;
 import com.wheres.api.shared.exception.AccessForbiddenException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;

@@ -1,76 +1,49 @@
 package com.wheres.api.authentication.infrastructure.rest;
 
-import com.wheres.api.account.application.dto.NewPasswordDTO;
-import com.wheres.api.accountSecurityDetail.application.dto.AccountSecurityDetailRequestDTO;
+import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
+import com.wheres.api.account.infrastructure.presenter.AccountPresenter;
+import com.wheres.api.authentication.application.dto.AuthenticationStatusDTO;
 import com.wheres.api.authentication.application.dto.LoginRequestDTO;
-import com.wheres.api.authentication.application.usecase.*;
+import com.wheres.api.authentication.application.usecase.LoginUseCase;
+import com.wheres.api.shared.exception.AccountNotFoundException;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.Map;
-
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/api")
 public class AuthenticationController {
 
-    private final IsUserAuthenticatedUseCase isUserAuthenticatedUseCase;
-    private final GetCurrentUsernameUseCase getCurrentUsernameUseCase;
+    private final GetCurrentAccountUseCase getCurrentAccountUseCase;
     private final LoginUseCase loginUseCase;
-    private final InitiatePasswordRecoveryUseCase initiatePasswordRecoveryUseCase;
-    private final ValidateRecoveryAnswersUseCase validateRecoveryAnswersUseCase;
-    private final ResetPasswordAfterRecoveryUseCase resetPasswordAfterRecoveryUseCase;
+    private final AccountPresenter accountPresenter;
 
     public AuthenticationController(
-            IsUserAuthenticatedUseCase isUserAuthenticatedUseCase,
-            GetCurrentUsernameUseCase getCurrentUsernameUseCase,
+            GetCurrentAccountUseCase getCurrentAccountUseCase,
             LoginUseCase loginUseCase,
-            InitiatePasswordRecoveryUseCase initiatePasswordRecoveryUseCase,
-            ValidateRecoveryAnswersUseCase validateRecoveryAnswersUseCase,
-            ResetPasswordAfterRecoveryUseCase resetPasswordAfterRecoveryUseCase) {
-        this.isUserAuthenticatedUseCase = isUserAuthenticatedUseCase;
-        this.getCurrentUsernameUseCase = getCurrentUsernameUseCase;
+            AccountPresenter accountPresenter) {
+        this.getCurrentAccountUseCase = getCurrentAccountUseCase;
         this.loginUseCase = loginUseCase;
-        this.initiatePasswordRecoveryUseCase = initiatePasswordRecoveryUseCase;
-        this.validateRecoveryAnswersUseCase = validateRecoveryAnswersUseCase;
-        this.resetPasswordAfterRecoveryUseCase = resetPasswordAfterRecoveryUseCase;
+        this.accountPresenter = accountPresenter;
     }
 
-    @GetMapping("/status")
-    public ResponseEntity<Map<String, Object>> getAuthStatus() {
-        boolean authenticated = isUserAuthenticatedUseCase.execute();
-        String username = authenticated ? getCurrentUsernameUseCase.execute() : null;
-
-        Map<String, Object> status = new HashMap<>();
-        status.put("isAuthenticated", authenticated);
-        status.put("username", username);
-
-        return ResponseEntity.ok(status);
+    @GetMapping("/auth/status")
+    public ResponseEntity<AuthenticationStatusDTO> getAuthStatus() {
+        try {
+            var account = getCurrentAccountUseCase.execute();
+            var userDto = accountPresenter.toAccountDTO(account);
+            var status = new AuthenticationStatusDTO(true, userDto);
+            return ResponseEntity.ok(status);
+        } catch (AccountNotFoundException e) {
+            var status = new AuthenticationStatusDTO(false, null);
+            return ResponseEntity.ok(status);
+        }
     }
 
-    @PostMapping("/login")
+    @PostMapping("/public/login")
     public ResponseEntity<Void> login(@RequestBody @Valid LoginRequestDTO loginRequestDTO) {
         loginUseCase.execute(loginRequestDTO);
         return ResponseEntity.ok().build();
     }
 
-    @PostMapping("/password-recovery/initiate")
-    public ResponseEntity<Map<String, String>> initiatePasswordRecovery(@RequestBody Map<String, String> payload) {
-        String username = payload.get("username");
-        initiatePasswordRecoveryUseCase.execute(username);
-        return ResponseEntity.ok(Map.of("message", "Processo de recuperação iniciado. Por favor, valide suas informações de segurança."));
-    }
-
-    @PostMapping("/password-recovery/validate-answers")
-    public ResponseEntity<Map<String, String>> validateAnswers(@RequestBody @Valid AccountSecurityDetailRequestDTO answersDTO) {
-        validateRecoveryAnswersUseCase.execute(answersDTO);
-        return ResponseEntity.ok(Map.of("message", "Informações validadas com sucesso. Você já pode redefinir sua senha."));
-    }
-
-    @PostMapping("/password-recovery/reset-password")
-    public ResponseEntity<Map<String, String>> resetPassword(@RequestBody @Valid NewPasswordDTO passwordDTO) {
-        resetPasswordAfterRecoveryUseCase.execute(passwordDTO);
-        return ResponseEntity.ok(Map.of("message", "Senha redefinida com sucesso."));
-    }
 }

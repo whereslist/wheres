@@ -1,69 +1,112 @@
+# Docker Compose for the development environment of "Wheres" application.
+# Pedro Lucas Garcia, 2025
+# Since 1.0
 version: '3.8'
 
 services:
 
+  # --- Elasticsearch Service ---
   es01:
     container_name: wheres-es01-dev
     image: docker.elastic.co/elasticsearch/elasticsearch:${ELASTIC_STACK_VERSION}
     volumes:
+      # Persists Elasticsearch data on the host machine using a named volume.
+      # This prevents data loss when the container is stopped or removed.
       - esdata01:/usr/share/elasticsearch/data
     ports:
-      - ${ES_PORT}:9200
+      # Maps the container's port 9200 to the host's port specified by ${ES_PORT}.
+      - "${ES_PORT}:9200"
     environment:
+      # Configures Elasticsearch to run as a single node, ideal for development.
       - discovery.type=single-node
+      # Sets the password for the 'elastic' superuser. Loaded from the .env file.
       - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
+      # Prevents the JVM from swapping memory to disk, which improves performance.
       - bootstrap.memory_lock=true
+      # Enables X-Pack security features like authentication and authorization.
       - xpack.security.enabled=true
+      # Disables SSL for HTTP communication, simplifying the dev setup.
       - xpack.security.http.ssl.enabled=false
+      # Sets the license type. 'basic' is free.
       - xpack.license.self_generated.type=${ELASTIC_LICENSE}
+    # Sets a memory limit for the container to prevent it from consuming all host resources.
     mem_limit: ${ELASTIC_MEM_LIMIT}
     ulimits:
+      # Configures memory locking limits, required by 'bootstrap.memory_lock=true'.
       memlock:
         soft: -1
         hard: -1
+    # Defines a health check to ensure the service is fully operational before other services depend on it.
     healthcheck:
       test:
         [
           "CMD-SHELL",
           "curl -s -u elastic:${ELASTIC_PASSWORD} http://localhost:9200 | grep -q 'You Know, for Search'",
         ]
-      interval: 10s
-      timeout: 10s
-      retries: 12
+      interval: 10s # How often to run the check.
+      timeout: 10s  # How long to wait for a response.
+      retries: 12   # How many times to retry before marking as unhealthy.
 
+  # --- Redis Service ---
+  # An in-memory data store, often used for caching and session management.
   redis:
     container_name: wheres-redis-dev
     image: redis:${REDIS_VERSION}
     ports:
+      # Maps default Redis port 6379 to the same port on the host.
       - "6379:6379"
 
-  frontend:
-    container_name: wheres-frontend-dev
+  # --- Frontend Web Service ---
+  web:
+    container_name: wheres-web-dev
     build:
+      # Specifies the location of the Dockerfile and the build context.
       context: ./frontend
-      dockerfile: Dockerfile-frontend.dev
+      dockerfile: Dockerfile-web.dev
     ports:
+      # Maps the Angular Live Development Server port 4200 to the host.
       - "4200:4200"
     volumes:
+      # Mounts the local frontend source code into the container.
+      # This is CRITICAL for hot-reloading: changes on the host are reflected instantly inside the container.
       - ./frontend:/app
+      # Creates an anonymous volume for node_modules. This prevents the local node_modules
+      # (if any) from overwriting the one installed inside the container, avoiding OS conflicts.
       - /app/node_modules
     environment:
+      # Enables a polling mechanism for file watching, which is necessary for hot-reloading to
+      # work reliably within a Docker container environment.
       - CHOKIDAR_USEPOLLING=true
 
-  backend:
-    container_name: wheres-backend-dev
+  # --- Backend API Service ---
+  api:
+    container_name: wheres-api-dev
     build:
       context: ./api
-      dockerfile: Dockerfile-backend.dev
+      dockerfile: Dockerfile-api.dev
     ports:
+      # Maps application port 8080 to the host.
       - "8080:8080"
+      # Maps the Java Debug Wire Protocol (JDWP) port. This allows you to connect a debugger
+      # from your IDE (e.g., IntelliJ, VS Code) to the running application inside the container.
+      - "5005:5005"
     volumes:
-      - ./src:/app/src
+      # Mounts the local backend source code into the container.
+      # This allows Spring DevTools to detect changes and trigger a hot-reload.
+      - ./api:/app
+      # Mounts the local Maven repository cache into the container.
+      # This speeds up subsequent builds by avoiding re-downloading dependencies.
+      - ~/.m2:/root/.m2
+    # Defines the startup order and dependencies between services.
     depends_on:
       redis:
+        # The API will only start after the Redis container has started.
         condition: service_started
       es01:
+        # The API will wait until the Elasticsearch health check passes, ensuring it's fully ready.
         condition: service_healthy
+    # Passes environment variables to the Spring Boot application.
+    # These are loaded from the .env file and used in application-dev.properties.
     environment:
       - SPRING_PROFILES_ACTIVE=dev
       - H2_URL=${H2_URL}
@@ -75,6 +118,7 @@ services:
       - ELASTICSEARCH_USERNAME=${ELASTIC_USERNAME}
       - ELASTICSEARCH_PASSWORD=${ELASTIC_PASSWORD}
 
+# Defines the named volumes used by the services.
 volumes:
   esdata01:
-    driver: local
+    driver: local # Specifies the local volume driver.

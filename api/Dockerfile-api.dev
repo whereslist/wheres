@@ -1,0 +1,29 @@
+# Dockerfile for the backend API service in development mode.
+# Pedro Lucas Garcia, 2024
+# Since 1.0
+
+FROM maven:3.9.8-eclipse-temurin-21
+
+# Sets the working directory inside the container.
+WORKDIR /app
+
+# Copy pom.xml first to take advantage of Docker layer caching.
+# Dependencies will only be re-downloaded if pom.xml changes.
+COPY pom.xml .
+
+# Downloads all project dependencies to speed up initialization.
+RUN mvn dependency:go-offline -B
+
+# Copies the rest of the backend source code.
+COPY . .
+
+# Exposes the application port (8080) and the debug port (5005).
+EXPOSE 8080 5005
+
+# Command to start the application in development mode.
+# 1. `mvn spring-boot:run` -> Starts the application using the Maven plugin.
+# 2. `-Dspring-boot.run.jvmArguments` -> Passes arguments to the JVM.
+# 3. `-agentlib:jdwp=...` -> Enables the Java debug agent (JDWP),
+#    allowing you to connect your IDE (IntelliJ, VSCode) to the container
+#    to debug the code in real time.
+CMD ["mvn", "spring-boot:run", "-Dspring-boot.run.jvmArguments=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"]

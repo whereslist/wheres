@@ -1,8 +1,8 @@
-package com.wheres.api.authentication.application.usecase;
+package com.wheres.api.accountRecovery.application.usecase;
 
 import com.wheres.api.account.application.dto.NewPasswordDTO;
 import com.wheres.api.account.domain.repository.AccountRepository;
-import com.wheres.api.authentication.application.gateway.PasswordRecoveryGateway;
+import com.wheres.api.accountRecovery.application.gateway.PasswordRecoveryGateway;
 import com.wheres.api.shared.exception.AccessForbiddenException;
 import jakarta.transaction.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;

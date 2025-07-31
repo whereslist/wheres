@@ -1,4 +1,4 @@
-package com.wheres.api.authentication.application.gateway;
+package com.wheres.api.accountRecovery.application.gateway;
 
 import com.wheres.api.accountSecurityDetail.application.dto.AccountSecurityDetailRequestDTO;
 

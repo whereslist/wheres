@@ -11,7 +11,7 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * UserDetail implements the UserDetails interface for Spring Security
+ * CustomUserDetails implements the UserDetails interface for Spring Security
  * integration.
  *
  * @author Pedro Lucas

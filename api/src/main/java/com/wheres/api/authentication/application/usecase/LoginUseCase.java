@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class LoginUseCase {
+
     private final AuthenticationGateway authenticationGateway;
 
     public LoginUseCase(AuthenticationGateway authenticationGateway) {

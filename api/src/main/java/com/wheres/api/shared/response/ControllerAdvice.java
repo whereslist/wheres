@@ -1,15 +1,7 @@
 package com.wheres.api.shared.response;
 
 import co.elastic.clients.elasticsearch._types.ElasticsearchException;
-import com.wheres.api.shared.exception.AccessForbiddenException;
-import com.wheres.api.shared.exception.AccountNotFoundException;
-import com.wheres.api.shared.exception.ArgumentNullException;
-import com.wheres.api.shared.exception.ElementAlreadyPresentException;
-import com.wheres.api.shared.exception.ElementNotFoundException;
-import com.wheres.api.shared.exception.MaxElementsExceededException;
-import com.wheres.api.shared.exception.RecordNotFoundException;
-import com.wheres.api.shared.exception.ValidationDetail;
-import com.wheres.api.shared.exception.ValidationErrorResponse;
+import com.wheres.api.shared.exception.*;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.ConstraintViolationException;
@@ -36,6 +28,12 @@ import java.util.NoSuchElementException;
 @RestControllerAdvice
 public class ControllerAdvice {
 
+    /**
+     * Handle the custom AccessForbiddenException.
+     *
+     * @param accessForbiddenException the exception.
+     * @return the message.
+     */
     @ExceptionHandler(AccessForbiddenException.class)
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public String handleAccessForbiddenException(AccessForbiddenException accessForbiddenException) {
