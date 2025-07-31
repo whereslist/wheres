@@ -1,0 +1,102 @@
+package com.wheres.api.authentication.infrastructure.rest;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.wheres.api.account.application.dto.AccountResponseDTO;
+import com.wheres.api.account.application.port.CustomUserDetailsPort;
+import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
+import com.wheres.api.account.domain.entity.Account;
+import com.wheres.api.account.infrastructure.presenter.AccountPresenter;
+import com.wheres.api.authentication.application.dto.LoginRequestDTO;
+import com.wheres.api.authentication.application.usecase.LoginUseCase;
+import com.wheres.api.shared.config.CommonSecurityBeans;
+import com.wheres.api.shared.config.DevSecurityConfig;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.session.data.redis.RedisIndexedSessionRepository;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@WebMvcTest(AuthenticationController.class)
+@Import({DevSecurityConfig.class, CommonSecurityBeans.class})
+class AuthenticationControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @MockitoBean
+    private CustomUserDetailsPort customUserDetailsPort;
+
+    @MockitoBean
+    private RedisIndexedSessionRepository redisIndexedSessionRepository;
+
+    @MockitoBean
+    private GetCurrentAccountUseCase getCurrentAccountUseCase;
+
+    @MockitoBean
+    private LoginUseCase loginUseCase;
+
+    @MockitoBean
+    private AccountPresenter accountPresenter;
+
+    @Test
+    @DisplayName("POST /public/login should return 200 OK")
+    void login_withValidCredentials_shouldReturnOk() throws Exception {
+        // Arrange
+        LoginRequestDTO loginDTO = new LoginRequestDTO("user", "password123");
+
+        doNothing().when(loginUseCase).execute(any(LoginRequestDTO.class));
+
+        // Act & Assert
+        mockMvc.perform(post("/api/public/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(loginDTO)))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    @DisplayName("GET /auth/status should return authentication status when user is authenticated")
+    @WithMockUser
+    void getAuthStatus_whenUserIsAuthenticated_shouldReturnAuthenticatedStatus() throws Exception {
+
+        // Arrange
+        Account mockAccountDomain = new Account();
+        mockAccountDomain.setUsername("testuser");
+
+        AccountResponseDTO mockAccountDTO = new AccountResponseDTO(
+                "testuser",
+                "Test",
+                "User",
+                null,
+                null,
+                null,
+                true
+        );
+
+        when(getCurrentAccountUseCase.execute()).thenReturn(mockAccountDomain);
+
+        when(accountPresenter.toAccountDTO(mockAccountDomain)).thenReturn(mockAccountDTO);
+
+        // Act & Assert
+        mockMvc.perform(get("/api/auth/status")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.isAuthenticated").value(true))
+                .andExpect(jsonPath("$.user.username").value("testuser"));
+    }
+}

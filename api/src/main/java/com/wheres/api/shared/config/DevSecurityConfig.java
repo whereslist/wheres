@@ -20,7 +20,7 @@ import org.springframework.session.security.SpringSessionBackedSessionRegistry;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(jsr250Enabled = true, securedEnabled = true)
-@Profile("dev")
+@Profile({"dev", "test"})
 public class DevSecurityConfig {
 
     @Value("${file.upload.path}")
@@ -71,6 +71,8 @@ public class DevSecurityConfig {
                         .maxSessionsPreventsLogin(true)
                         .sessionRegistry(sessionRegistry)
                 )
+                .formLogin(AbstractHttpConfigurer::disable)
+                .httpBasic(AbstractHttpConfigurer::disable)
                 .logout(logout -> logout
                         .logoutUrl("/api/auth/logout")
                         .logoutSuccessUrl("/api/public/login?logout")
