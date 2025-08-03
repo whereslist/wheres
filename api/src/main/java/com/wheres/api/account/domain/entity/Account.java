@@ -1,11 +1,15 @@
 package com.wheres.api.account.domain.entity;
 
 import com.wheres.api.account.domain.model.Role;
-import com.wheres.api.accountPreferece.domain.entity.AccountPreference;
+import com.wheres.api.accountPreference.domain.entity.AccountPreference;
 import com.wheres.api.accountSecurityDetail.domain.entity.AccountSecurityDetail;
 import com.wheres.api.person.domain.entity.Person;
+import com.wheres.api.shared.enumerator.Gender;
 import lombok.*;
 
+import java.io.Serial;
+import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
@@ -17,7 +21,12 @@ import java.util.Set;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "firstName"})
-public class Account {
+public class Account implements Serializable {
+    /**
+     * The serial version UID.
+     */
+    @Serial
+    private static final long serialVersionUID = 221625420706334299L;
     private Long id;
     private String username;
     private String password;
@@ -70,6 +79,14 @@ public class Account {
         if (accountSecurityDetail != null) {
             accountSecurityDetail.setAccount(this);
         }
+    }
+
+    public LocalDate getDateOfBirth() {
+        return accountSecurityDetail.getDateOfBirth();
+    }
+
+    public Gender getGender() {
+        return accountSecurityDetail.getGender();
     }
 
     public Long getNationalityId() {

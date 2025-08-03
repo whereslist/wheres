@@ -1,6 +1,6 @@
 package com.wheres.api.accountRecovery.application.usecase;
 
-import com.wheres.api.accountSecurityDetail.application.dto.AccountSecurityDetailRequestDTO;
+import com.wheres.api.accountRecovery.application.dto.AccountRecoveryRequestDTO;
 import com.wheres.api.accountRecovery.application.gateway.PasswordRecoveryGateway;
 import com.wheres.api.shared.exception.AccessForbiddenException;
 import jakarta.transaction.Transactional;
@@ -22,7 +22,7 @@ public class ValidateRecoveryAnswersUseCase {
      * @throws AccessForbiddenException if the answers are incorrect or the flow step is invalid.
      */
     @Transactional
-    public void execute(AccountSecurityDetailRequestDTO answersDTO) {
+    public void execute(AccountRecoveryRequestDTO answersDTO) {
         recoveryGateway.validateStep("AWAITING_ANSWERS");
         boolean areAnswersValid = recoveryGateway.validateSecurityAnswers(answersDTO);
 

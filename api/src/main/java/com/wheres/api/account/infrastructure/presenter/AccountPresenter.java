@@ -1,10 +1,11 @@
 package com.wheres.api.account.infrastructure.presenter;
 
-import com.wheres.api.account.application.dto.AccountResponseDTO;
-import com.wheres.api.account.application.dto.UserResponseDTO;
+import com.wheres.api.account.application.dto.AccountDTO;
+import com.wheres.api.account.application.dto.UserDTO;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.model.Role;
-import com.wheres.api.accountPreferece.application.dto.AccountPreferenceDTO;
+import com.wheres.api.accountPreference.application.dto.AccountPreferenceDTO;
+import com.wheres.api.accountSecurityDetail.application.dto.AccountSecurityDetailDTO;
 import com.wheres.api.language.application.dto.LanguageDTO;
 import com.wheres.api.nationality.application.dto.NationalityDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
@@ -25,25 +26,38 @@ public class AccountPresenter {
         this.storageGateway = storageGateway;
     }
 
-    public AccountResponseDTO toAccountDTO(Account account) {
+    public AccountDTO toAccountDTO(Account account) {
         if (account == null) {
             return null;
         }
         Locale currentUserLocale = LocaleContextHolder.getLocale();
-        NationalityDTO nationalityDTO = new NationalityDTO(account.getNationalityId(), account.getNationalityName(currentUserLocale));
-
-        return new AccountResponseDTO(
+        var nationalityDTO = new NationalityDTO(
+                account.getNationalityId(),
+                account.getNationalityName(currentUserLocale)
+        );
+        var accountSecurityDetailDTO = new AccountSecurityDetailDTO(
+                account.getDateOfBirth(),
+                account.getGender(),
+                nationalityDTO
+        );
+        var languageDTO = new LanguageDTO(
+                account.getLanguageCode(),
+                account.getLanguageName()
+        );
+        var accountPreferenceDTO = new AccountPreferenceDTO(
+                languageDTO
+        );
+        return new AccountDTO(
                 account.getUsername(),
                 account.getFirstName(),
                 account.getLastName(),
-                account.getAccountSecurityDetail().getDateOfBirth(),
-                account.getAccountSecurityDetail().getGender().getValue(),
-                nationalityDTO,
+                accountSecurityDetailDTO,
+                accountPreferenceDTO,
                 account.isEnabled()
         );
     }
 
-    public UserResponseDTO toUserDTO(Account account) {
+    public UserDTO toUserDTO(Account account) {
         if (account == null) {
             return null;
         }
@@ -58,16 +72,16 @@ public class AccountPresenter {
         var aliasName = person != null && person.getAlias() != null ? person.getAlias().getAliasName() : null;
         Set<String> roleNames = account.getRoles().stream().map(Role::getValue).collect(Collectors.toSet());
 
-        LanguageDTO languageDTO = new LanguageDTO(
+        var languageDTO = new LanguageDTO(
                 account.getLanguageCode(),
                 account.getLanguageName()
         );
 
-        AccountPreferenceDTO accountPreferenceDTO = new AccountPreferenceDTO(
+        var accountPreferenceDTO = new AccountPreferenceDTO(
                 languageDTO
         );
 
-        return new UserResponseDTO(
+        return new UserDTO(
                 name,
                 securePhotoUrl,
                 aliasName,

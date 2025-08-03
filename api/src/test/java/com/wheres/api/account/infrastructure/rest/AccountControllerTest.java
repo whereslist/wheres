@@ -1,11 +1,9 @@
 package com.wheres.api.account.infrastructure.rest;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.wheres.api.account.application.dto.NewAccountDTO;
-import com.wheres.api.account.application.dto.NewPasswordDTO;
-import com.wheres.api.account.application.dto.NewUsernameDTO;
-import com.wheres.api.account.application.dto.UpdateAccountDetailsRequestDTO;
+import com.wheres.api.account.application.dto.*;
 import com.wheres.api.account.application.usecase.*;
+import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.infrastructure.presenter.AccountPresenter;
 import com.wheres.api.shared.exception.ElementAlreadyPresentException;
 import org.junit.jupiter.api.DisplayName;
@@ -21,6 +19,7 @@ import java.time.LocalDate;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(
@@ -84,9 +83,34 @@ class AccountControllerTest {
     }
 
     @Test
+    @DisplayName("GET /auth/accounts/me - Should return 200 OK with account data")
+    void getCurrentAccount_whenAccountExists_shouldReturnOkWithDto() throws Exception {
+        Account mockAccount = new Account();
+        AccountDTO mockDto = new AccountDTO(
+                "user123",
+                "First",
+                "Last",
+                null,
+                null,
+                true
+        );
+
+        when(getCurrentAccountUseCase.execute()).thenReturn(mockAccount);
+        when(accountPresenter.toAccountDTO(mockAccount)).thenReturn(mockDto);
+
+        mockMvc.perform(get("/api/auth/accounts/me"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.username").value("user123"))
+                .andExpect(jsonPath("$.firstName").value("First"));
+
+        verify(getCurrentAccountUseCase).execute();
+        verify(accountPresenter).toAccountDTO(mockAccount);
+    }
+
+    @Test
     @DisplayName("PATCH /auth/accounts/me/details - Should return 200 OK on successful update")
     void patchAccountDetails_whenValidDto_shouldReturnOk() throws Exception {
-        UpdateAccountDetailsRequestDTO dto = new UpdateAccountDetailsRequestDTO("UpdatedName", "UpdatedLastName");
+        UpdateAccountDetailsDTO dto = new UpdateAccountDetailsDTO("UpdatedName", "UpdatedLastName");
         doNothing().when(updateAccountDetailsUseCase).execute(any());
 
         mockMvc.perform(patch("/api/auth/accounts/me/details")

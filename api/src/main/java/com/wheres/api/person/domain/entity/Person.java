@@ -5,6 +5,8 @@ import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.shared.feature.domain.entity.Profile;
 import lombok.*;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalDate;
 
 @Getter
@@ -12,7 +14,12 @@ import java.time.LocalDate;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class Person {
+public class Person implements Serializable {
+    /**
+     * The serial version UID.
+     */
+    @Serial
+    private static final long serialVersionUID = -7743987892433662397L;
     private Long id;
     private Profile profile = new Profile();
     private Alias alias = new Alias();

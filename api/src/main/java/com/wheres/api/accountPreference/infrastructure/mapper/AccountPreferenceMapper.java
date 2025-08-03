@@ -1,7 +1,7 @@
-package com.wheres.api.accountPreferece.infrastructure.mapper;
+package com.wheres.api.accountPreference.infrastructure.mapper;
 
-import com.wheres.api.accountPreferece.domain.entity.AccountPreference;
-import com.wheres.api.accountPreferece.infrastructure.persistence.AccountPreferenceEntity;
+import com.wheres.api.accountPreference.domain.entity.AccountPreference;
+import com.wheres.api.accountPreference.infrastructure.persistence.AccountPreferenceEntity;
 import com.wheres.api.language.infrastructure.mapper.LanguageMapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

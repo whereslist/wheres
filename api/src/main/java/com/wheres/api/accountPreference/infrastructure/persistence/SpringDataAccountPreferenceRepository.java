@@ -1,4 +1,4 @@
-package com.wheres.api.accountPreferece.infrastructure.persistence;
+package com.wheres.api.accountPreference.infrastructure.persistence;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

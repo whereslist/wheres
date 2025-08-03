@@ -1,10 +1,10 @@
-package com.wheres.api.accountPreferece.application.usecase;
+package com.wheres.api.accountPreference.application.usecase;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.repository.AccountRepository;
-import com.wheres.api.accountPreferece.application.dto.UpdateAccountPreferenceRequestDTO;
-import com.wheres.api.accountPreferece.domain.entity.AccountPreference;
+import com.wheres.api.accountPreference.application.dto.UpdateAccountPreferenceRequestDTO;
+import com.wheres.api.accountPreference.domain.entity.AccountPreference;
 import com.wheres.api.language.application.usecase.FindLanguageByLanguageCodeUseCase;
 import com.wheres.api.language.domain.entity.Language;
 import org.junit.jupiter.api.BeforeEach;

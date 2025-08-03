@@ -1,4 +1,4 @@
-package com.wheres.api.accountPreferece.application.dto;
+package com.wheres.api.accountPreference.application.dto;
 
 import com.wheres.api.language.application.dto.LanguageDTO;
 

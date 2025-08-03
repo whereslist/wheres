@@ -1,4 +1,4 @@
-package com.wheres.api.accountSecurityDetail.application.dto;
+package com.wheres.api.accountRecovery.application.dto;
 
 import com.wheres.api.shared.validation.annotation.ValidDateOfBirth;
 import com.wheres.api.shared.validation.annotation.ValidPinCode;
@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotBlank;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-public record AccountSecurityDetailRequestDTO(
+public record AccountRecoveryRequestDTO(
         @ValidDateOfBirth
         LocalDate dateOfBirth,
         @NotBlank

@@ -2,7 +2,7 @@ package com.wheres.api.account.infrastructure.mapper;
 
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.infrastructure.persistence.AccountEntity;
-import com.wheres.api.accountPreferece.infrastructure.mapper.AccountPreferenceMapper;
+import com.wheres.api.accountPreference.infrastructure.mapper.AccountPreferenceMapper;
 import com.wheres.api.accountSecurityDetail.infrastructure.mapper.AccountSecurityDetailMapper;
 import com.wheres.api.person.infrastructure.mapper.PersonMapper;
 import org.mapstruct.AfterMapping;

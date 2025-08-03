@@ -1,7 +1,7 @@
-package com.wheres.api.accountPreferece.infrastructure.presenter;
+package com.wheres.api.accountPreference.infrastructure.presenter;
 
-import com.wheres.api.accountPreferece.application.dto.AccountPreferenceDTO;
-import com.wheres.api.accountPreferece.domain.entity.AccountPreference;
+import com.wheres.api.accountPreference.application.dto.AccountPreferenceDTO;
+import com.wheres.api.accountPreference.domain.entity.AccountPreference;
 import com.wheres.api.language.application.dto.LanguageDTO;
 import org.springframework.stereotype.Component;
 

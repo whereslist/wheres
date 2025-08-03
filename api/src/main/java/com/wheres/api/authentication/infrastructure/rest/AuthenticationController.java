@@ -27,11 +27,11 @@ public class AuthenticationController {
         this.accountPresenter = accountPresenter;
     }
 
-    @GetMapping("/auth/status")
+    @GetMapping("/public/status")
     public ResponseEntity<AuthenticationStatusDTO> getAuthStatus() {
         try {
             var account = getCurrentAccountUseCase.execute();
-            var userDto = accountPresenter.toAccountDTO(account);
+            var userDto = accountPresenter.toUserDTO(account);
             var status = new AuthenticationStatusDTO(true, userDto);
             return ResponseEntity.ok(status);
         } catch (AccountNotFoundException e) {

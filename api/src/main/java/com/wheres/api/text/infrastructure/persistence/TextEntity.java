@@ -4,8 +4,6 @@ import com.wheres.api.translation.infrastructure.persistence.TranslationEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.io.Serial;
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,11 +21,7 @@ import java.util.List;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = "id")
-public class TextEntity implements Serializable {
-
-    @Serial
-    private static final long serialVersionUID = 701250980332247154L;
-
+public class TextEntity {
     /**
      * The unique identifier of the text.
      */

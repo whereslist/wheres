@@ -7,9 +7,6 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
-import java.io.Serial;
-import java.io.Serializable;
-
 /**
  * The country where a resource is located.
  *
@@ -24,11 +21,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id"})
-public class CountryEntity implements Serializable {
-
-    @Serial
-    private static final long serialVersionUID = 7301874205880331744L;
-
+public class CountryEntity {
     /**
      * The unique identifier of the country.
      */
@@ -37,7 +30,7 @@ public class CountryEntity implements Serializable {
     private Long id;
 
     /**
-     * Country code according to ISO 3166-1 alpha 2 e.g., US is the code for the United States of America.
+     * Country code, according to ISO 3166-1 alpha 2 e.g., US is the code for the United States of America.
      */
     @Column(length = 2, nullable = false)
     @Length(min = 2, max = 2)

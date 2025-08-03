@@ -2,7 +2,7 @@ package com.wheres.api.accountRecovery.infrastructure.gateway;
 
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.repository.AccountRepository;
-import com.wheres.api.accountSecurityDetail.application.dto.AccountSecurityDetailRequestDTO;
+import com.wheres.api.accountRecovery.application.dto.AccountRecoveryRequestDTO;
 import com.wheres.api.accountRecovery.application.gateway.PasswordRecoveryGateway;
 import com.wheres.api.shared.exception.AccessForbiddenException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -60,7 +60,7 @@ public class HttpSessionPasswordRecoveryGateway implements PasswordRecoveryGatew
     }
 
     @Override
-    public boolean validateSecurityAnswers(AccountSecurityDetailRequestDTO answersDTO) {
+    public boolean validateSecurityAnswers(AccountRecoveryRequestDTO answersDTO) {
         String username = getRecoveryUsername();
         Account account = accountRepository.findByUsername(username)
                 .orElseThrow(AccessForbiddenException::new);

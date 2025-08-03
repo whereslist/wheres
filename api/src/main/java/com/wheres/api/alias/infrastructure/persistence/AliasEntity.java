@@ -7,9 +7,6 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
-import java.io.Serial;
-import java.io.Serializable;
-
 /**
  * Represents an identifier for a public place, person etc.
  *
@@ -28,14 +25,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "aliasName"})
-public class AliasEntity implements Serializable {
-
-    /**
-     * The serialVersionUID.
-     */
-    @Serial
-    private static final long serialVersionUID = -5274739887916532731L;
-
+public class AliasEntity {
     /**
      * The unique identifier for the alias.
      */

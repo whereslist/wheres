@@ -11,8 +11,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import lombok.*;
 
-import java.io.Serial;
-import java.io.Serializable;
 import java.time.LocalDate;
 
 @Entity
@@ -23,13 +21,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @EqualsAndHashCode(of = {"id"})
 @ToString(of = {"id"})
-public class PersonEntity implements Serializable {
-
-    /**
-     * The serial version UID.
-     */
-    @Serial
-    private static final long serialVersionUID = -7743987892433662397L;
+public class PersonEntity {
 
     /**
      * The unique identifier of the entity.

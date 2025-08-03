@@ -6,9 +6,6 @@ import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import lombok.*;
 
-import java.io.Serial;
-import java.io.Serializable;
-
 /**
  * Represents all nationalities supported by the application.
  *
@@ -23,11 +20,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id"})
-public class NationalityEntity implements Serializable {
-
-    @Serial
-    private static final long serialVersionUID = 8808867193740301436L;
-
+public class NationalityEntity {
     /**
      * The unique identifier of the nationality.
      */

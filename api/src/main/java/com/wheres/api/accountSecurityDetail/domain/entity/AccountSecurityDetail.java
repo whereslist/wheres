@@ -5,6 +5,8 @@ import com.wheres.api.nationality.domain.entity.Nationality;
 import com.wheres.api.shared.enumerator.Gender;
 import lombok.*;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalDate;
 
 @Getter
@@ -14,7 +16,12 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @EqualsAndHashCode(of = {"id"})
 @ToString(of = {"id"})
-public class AccountSecurityDetail {
+public class AccountSecurityDetail implements Serializable {
+    /**
+     * The serial version UID.
+     */
+    @Serial
+    private static final long serialVersionUID = 3585858950258340583L;
     private Long id;
     private Account account;
     private LocalDate dateOfBirth;

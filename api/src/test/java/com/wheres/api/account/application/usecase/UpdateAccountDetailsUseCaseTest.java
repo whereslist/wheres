@@ -1,6 +1,6 @@
 package com.wheres.api.account.application.usecase;
 
-import com.wheres.api.account.application.dto.UpdateAccountDetailsRequestDTO;
+import com.wheres.api.account.application.dto.UpdateAccountDetailsDTO;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.repository.AccountRepository;
@@ -59,7 +59,7 @@ class UpdateAccountDetailsUseCaseTest {
         @DisplayName("Should update both first and last name when both are provided")
         void execute_whenAllDetailsProvided_shouldUpdateAll() {
             // Arrange
-            var dto = new UpdateAccountDetailsRequestDTO("NewFirstName", "NewLastName");
+            var dto = new UpdateAccountDetailsDTO("NewFirstName", "NewLastName");
             ArgumentCaptor<Account> accountCaptor = ArgumentCaptor.forClass(Account.class);
 
             // Act
@@ -79,7 +79,7 @@ class UpdateAccountDetailsUseCaseTest {
         @DisplayName("Should update only first name when only first name is provided")
         void execute_whenOnlyFirstNameProvided_shouldUpdateOnlyFirstName() {
             // Arrange
-            var dto = new UpdateAccountDetailsRequestDTO("NewFirstName", null);
+            var dto = new UpdateAccountDetailsDTO("NewFirstName", null);
             ArgumentCaptor<Account> accountCaptor = ArgumentCaptor.forClass(Account.class);
 
             // Act
@@ -99,7 +99,7 @@ class UpdateAccountDetailsUseCaseTest {
         @DisplayName("Should update only last name when only last name is provided")
         void execute_whenOnlyLastNameProvided_shouldUpdateOnlyLastName() {
             // Arrange
-            var dto = new UpdateAccountDetailsRequestDTO(null, "NewLastName");
+            var dto = new UpdateAccountDetailsDTO(null, "NewLastName");
             ArgumentCaptor<Account> accountCaptor = ArgumentCaptor.forClass(Account.class);
 
             // Act
@@ -119,7 +119,7 @@ class UpdateAccountDetailsUseCaseTest {
         @DisplayName("Should not change any details when DTO fields are null")
         void execute_whenNoDetailsProvided_shouldNotChangeAccount() {
             // Arrange
-            var dto = new UpdateAccountDetailsRequestDTO(null, null);
+            var dto = new UpdateAccountDetailsDTO(null, null);
             ArgumentCaptor<Account> accountCaptor = ArgumentCaptor.forClass(Account.class);
 
             // Act
@@ -140,7 +140,7 @@ class UpdateAccountDetailsUseCaseTest {
         @DisplayName("Should publish an event with the updated account data")
         void execute_shouldPublishEventWithCorrectData() {
             // Arrange
-            var dto = new UpdateAccountDetailsRequestDTO("FinalFirstName", "FinalLastName");
+            var dto = new UpdateAccountDetailsDTO("FinalFirstName", "FinalLastName");
             ArgumentCaptor<AccountUpdatedEvent> eventCaptor = ArgumentCaptor.forClass(AccountUpdatedEvent.class);
 
             // Act

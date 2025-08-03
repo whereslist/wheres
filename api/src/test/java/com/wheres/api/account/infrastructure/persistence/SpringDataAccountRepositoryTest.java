@@ -1,7 +1,7 @@
 package com.wheres.api.account.infrastructure.persistence;
 
 import com.wheres.api.account.domain.model.Role;
-import com.wheres.api.accountPreferece.infrastructure.persistence.AccountPreferenceEntity;
+import com.wheres.api.accountPreference.infrastructure.persistence.AccountPreferenceEntity;
 import com.wheres.api.accountSecurityDetail.infrastructure.persistence.AccountSecurityDetailEntity;
 import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;

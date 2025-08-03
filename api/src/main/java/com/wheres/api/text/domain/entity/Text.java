@@ -3,6 +3,8 @@ package com.wheres.api.text.domain.entity;
 import com.wheres.api.translation.domain.entity.Translation;
 import lombok.*;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -15,7 +17,9 @@ import java.util.Optional;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = "id")
-public class Text {
+public class Text implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 7301874205880331744L;
     private Long id;
     private String defaultText;
     private List<Translation> translations = new ArrayList<>();

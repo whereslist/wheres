@@ -7,12 +7,10 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.validator.constraints.Length;
 
-import java.io.Serializable;
-
 @Embeddable
 @Getter
 @Setter
-public class ProfileEmbeddable implements Serializable {
+public class ProfileEmbeddable {
 
     /**
      * The name of the entity.

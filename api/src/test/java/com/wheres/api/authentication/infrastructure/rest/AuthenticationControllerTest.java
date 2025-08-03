@@ -1,7 +1,7 @@
 package com.wheres.api.authentication.infrastructure.rest;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.wheres.api.account.application.dto.AccountResponseDTO;
+import com.wheres.api.account.application.dto.UserDTO;
 import com.wheres.api.account.application.port.CustomUserDetailsPort;
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.account.domain.entity.Account;
@@ -10,6 +10,7 @@ import com.wheres.api.authentication.application.dto.LoginRequestDTO;
 import com.wheres.api.authentication.application.usecase.LoginUseCase;
 import com.wheres.api.shared.config.CommonSecurityBeans;
 import com.wheres.api.shared.config.DevSecurityConfig;
+import com.wheres.api.shared.exception.AccountNotFoundException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,8 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.session.data.redis.RedisIndexedSessionRepository;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.Set;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doNothing;
@@ -70,7 +73,7 @@ class AuthenticationControllerTest {
     }
 
     @Test
-    @DisplayName("GET /auth/status should return authentication status when user is authenticated")
+    @DisplayName("GET /public/status should return authentication status when user is authenticated")
     @WithMockUser
     void getAuthStatus_whenUserIsAuthenticated_shouldReturnAuthenticatedStatus() throws Exception {
 
@@ -78,25 +81,37 @@ class AuthenticationControllerTest {
         Account mockAccountDomain = new Account();
         mockAccountDomain.setUsername("testuser");
 
-        AccountResponseDTO mockAccountDTO = new AccountResponseDTO(
+        UserDTO mockUserDTO = new UserDTO(
+                "First",
+                null,
                 "testuser",
-                "Test",
-                "User",
-                null,
-                null,
-                null,
-                true
+                Set.of("ROLE_USER"),
+                null
         );
 
         when(getCurrentAccountUseCase.execute()).thenReturn(mockAccountDomain);
 
-        when(accountPresenter.toAccountDTO(mockAccountDomain)).thenReturn(mockAccountDTO);
+        when(accountPresenter.toUserDTO(mockAccountDomain)).thenReturn(mockUserDTO);
 
         // Act & Assert
-        mockMvc.perform(get("/api/auth/status")
+        mockMvc.perform(get("/api/public/status")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.isAuthenticated").value(true))
-                .andExpect(jsonPath("$.user.username").value("testuser"));
+                .andExpect(jsonPath("$.user.aliasName").value("testuser"));
+    }
+
+    @Test
+    @DisplayName("GET /public/status should return not authenticated when user is not authenticated")
+    void getAuthStatus_whenUserIsNotAuthenticated_shouldReturnNotAuthenticatedStatus() throws Exception {
+        // Arrange
+        when(getCurrentAccountUseCase.execute()).thenThrow(new AccountNotFoundException("Not found"));
+
+        // Act & Assert
+        mockMvc.perform(get("/api/public/status")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.isAuthenticated").value(false))
+                .andExpect(jsonPath("$.user").doesNotExist());
     }
 }

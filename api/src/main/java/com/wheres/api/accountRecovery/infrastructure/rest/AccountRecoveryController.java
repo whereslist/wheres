@@ -1,7 +1,7 @@
 package com.wheres.api.accountRecovery.infrastructure.rest;
 
 import com.wheres.api.account.application.dto.NewPasswordDTO;
-import com.wheres.api.accountSecurityDetail.application.dto.AccountSecurityDetailRequestDTO;
+import com.wheres.api.accountRecovery.application.dto.AccountRecoveryRequestDTO;
 import com.wheres.api.accountRecovery.application.usecase.InitiatePasswordRecoveryUseCase;
 import com.wheres.api.accountRecovery.application.usecase.ResetPasswordAfterRecoveryUseCase;
 import com.wheres.api.accountRecovery.application.usecase.ValidateRecoveryAnswersUseCase;
@@ -39,7 +39,7 @@ public class AccountRecoveryController {
     }
 
     @PostMapping("/password-recovery/validate-answers")
-    public ResponseEntity<Map<String, String>> validateAnswers(@RequestBody @Valid AccountSecurityDetailRequestDTO answersDTO) {
+    public ResponseEntity<Map<String, String>> validateAnswers(@RequestBody @Valid AccountRecoveryRequestDTO answersDTO) {
         validateRecoveryAnswersUseCase.execute(answersDTO);
         return ResponseEntity.ok(Map.of("message", "Information validated successfully. You can now reset your password."));
     }

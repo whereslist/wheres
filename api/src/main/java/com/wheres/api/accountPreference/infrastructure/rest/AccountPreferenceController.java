@@ -1,10 +1,10 @@
-package com.wheres.api.accountPreferece.infrastructure.rest;
+package com.wheres.api.accountPreference.infrastructure.rest;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
-import com.wheres.api.accountPreferece.application.dto.AccountPreferenceDTO;
-import com.wheres.api.accountPreferece.application.dto.UpdateAccountPreferenceRequestDTO;
-import com.wheres.api.accountPreferece.application.usecase.UpdateAccountPreferenceUseCase;
-import com.wheres.api.accountPreferece.infrastructure.presenter.AccountPreferencePresenter;
+import com.wheres.api.accountPreference.application.dto.AccountPreferenceDTO;
+import com.wheres.api.accountPreference.application.dto.UpdateAccountPreferenceRequestDTO;
+import com.wheres.api.accountPreference.application.usecase.UpdateAccountPreferenceUseCase;
+import com.wheres.api.accountPreference.infrastructure.presenter.AccountPreferencePresenter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;

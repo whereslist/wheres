@@ -3,6 +3,9 @@ package com.wheres.api.alias.domain.entity;
 import com.wheres.api.alias.domain.model.AliasType;
 import lombok.*;
 
+import java.io.Serial;
+import java.io.Serializable;
+
 @Getter
 @Setter
 @Builder
@@ -10,7 +13,13 @@ import lombok.*;
 @NoArgsConstructor
 @EqualsAndHashCode(of = {"id", "aliasName"})
 @ToString(of = {"id", "aliasName"})
-public class Alias {
+public class Alias implements Serializable {
+    /**
+     * The serialVersionUID.
+     */
+    @Serial
+    private static final long serialVersionUID = -5274739887916532731L;
+
     private Long id;
     private String aliasName;
     private AliasType aliasType;

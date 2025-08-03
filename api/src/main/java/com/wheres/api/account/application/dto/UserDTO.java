@@ -1,10 +1,10 @@
 package com.wheres.api.account.application.dto;
 
-import com.wheres.api.accountPreferece.application.dto.AccountPreferenceDTO;
+import com.wheres.api.accountPreference.application.dto.AccountPreferenceDTO;
 
 import java.util.Set;
 
-public record UserResponseDTO(
+public record UserDTO(
         String name,
         String photoUrl,
         String aliasName,

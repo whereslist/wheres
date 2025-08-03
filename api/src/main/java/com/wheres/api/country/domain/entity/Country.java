@@ -3,6 +3,8 @@ package com.wheres.api.country.domain.entity;
 import com.wheres.api.text.domain.entity.Text;
 import lombok.*;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.Locale;
 
 @Getter
@@ -11,7 +13,9 @@ import java.util.Locale;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id"})
-public class Country {
+public class Country implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 701250980332247154L;
     private Long id;
     private Text text;
 

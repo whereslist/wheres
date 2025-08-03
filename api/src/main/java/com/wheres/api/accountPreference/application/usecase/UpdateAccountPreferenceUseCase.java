@@ -1,8 +1,8 @@
-package com.wheres.api.accountPreferece.application.usecase;
+package com.wheres.api.accountPreference.application.usecase;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.account.domain.repository.AccountRepository;
-import com.wheres.api.accountPreferece.application.dto.UpdateAccountPreferenceRequestDTO;
+import com.wheres.api.accountPreference.application.dto.UpdateAccountPreferenceRequestDTO;
 import com.wheres.api.language.application.usecase.FindLanguageByLanguageCodeUseCase;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;

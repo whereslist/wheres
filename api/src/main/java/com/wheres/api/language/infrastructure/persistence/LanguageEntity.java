@@ -33,9 +33,6 @@ import java.io.Serializable;
 @ToString(of = {"languageCode", "languageName"})
 public class LanguageEntity implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = 4085002787332550456L;
-
     /**
      * The language code in accordance with BCP 47 (Best Current Practice), e.g. "en-US" is American English.
      */

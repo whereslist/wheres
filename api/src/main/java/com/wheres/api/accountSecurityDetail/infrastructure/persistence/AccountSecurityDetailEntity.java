@@ -29,14 +29,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = "id")
-public class AccountSecurityDetailEntity implements Serializable {
-
-    /**
-     * The serial version UID.
-     */
-    @Serial
-    private static final long serialVersionUID = 3585858950258340583L;
-
+public class AccountSecurityDetailEntity {
     /**
      * The unique identifier for the account security detail.
      */

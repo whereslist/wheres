@@ -1,6 +1,6 @@
 package com.wheres.api.account.application.dto;
 
-public record UpdateAccountDetailsRequestDTO(
+public record UpdateAccountDetailsDTO(
         String firstName,
         String lastName
 ) {

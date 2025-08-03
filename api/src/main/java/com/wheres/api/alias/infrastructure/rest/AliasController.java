@@ -1,6 +1,6 @@
 package com.wheres.api.alias.infrastructure.rest;
 
-import com.wheres.api.alias.application.dto.AliasResponseDTO;
+import com.wheres.api.alias.application.dto.AliasDTO;
 import com.wheres.api.alias.application.usecase.CheckAliasAvailabilityUseCase;
 import com.wheres.api.alias.application.usecase.FindAliasByNameUseCase;
 import com.wheres.api.alias.infrastructure.presenter.AliasPresenter;
@@ -12,6 +12,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api")
 public class AliasController {
+
     private final FindAliasByNameUseCase findAliasByNameUseCase;
     private final CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase;
     private final AliasPresenter aliasPresenter;
@@ -25,7 +26,7 @@ public class AliasController {
     }
 
     @GetMapping("/public/aliases/{aliasName}")
-    public ResponseEntity<AliasResponseDTO> findAliasByName(@PathVariable String aliasName) {
+    public ResponseEntity<AliasDTO> findAliasByName(@PathVariable String aliasName) {
         var aliasDomain = findAliasByNameUseCase.execute(aliasName);
         var aliasDTO = aliasPresenter.toDTO(aliasDomain);
         return ResponseEntity.ok(aliasDTO);

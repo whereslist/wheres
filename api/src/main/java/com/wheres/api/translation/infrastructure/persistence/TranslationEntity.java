@@ -6,9 +6,6 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
-import java.io.Serial;
-import java.io.Serializable;
-
 /**
  * Represents a translation of a text.
  *
@@ -28,11 +25,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public class TranslationEntity implements Serializable {
-
-    @Serial
-    private static final long serialVersionUID = -7104782830191603009L;
-
+public class TranslationEntity {
     /**
      * The unique identifier of the translation.
      */

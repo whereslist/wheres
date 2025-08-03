@@ -1,7 +1,7 @@
 package com.wheres.api.account.infrastructure.persistence;
 
 import com.wheres.api.account.domain.model.Role;
-import com.wheres.api.accountPreferece.infrastructure.persistence.AccountPreferenceEntity;
+import com.wheres.api.accountPreference.infrastructure.persistence.AccountPreferenceEntity;
 import com.wheres.api.accountSecurityDetail.infrastructure.persistence.AccountSecurityDetailEntity;
 import com.wheres.api.person.infrastructure.persistence.PersonEntity;
 import com.wheres.api.shared.validation.annotation.ValidPassword;
@@ -30,13 +30,7 @@ import java.util.Set;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "firstName"})
-public class AccountEntity implements Serializable {
-
-    /**
-     * The serial version UID.
-     */
-    @Serial
-    private static final long serialVersionUID = 221625420706334299L;
+public class AccountEntity {
 
     /**
      * The unique identifier for the account.

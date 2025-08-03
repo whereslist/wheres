@@ -1,13 +1,10 @@
-package com.wheres.api.accountPreferece.infrastructure.persistence;
+package com.wheres.api.accountPreference.infrastructure.persistence;
 
 import com.wheres.api.account.infrastructure.persistence.AccountEntity;
 import com.wheres.api.language.infrastructure.persistence.LanguageEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import lombok.*;
-
-import java.io.Serial;
-import java.io.Serializable;
 
 /**
  * @author Pedro Lucas
@@ -21,14 +18,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = "id")
-public class AccountPreferenceEntity implements Serializable {
-
-    /**
-     * The serialVersionUID.
-     */
-    @Serial
-    private static final long serialVersionUID = 5644963879643415007L;
-
+public class AccountPreferenceEntity {
     /**
      * The unique identifier for the account preference.
      */

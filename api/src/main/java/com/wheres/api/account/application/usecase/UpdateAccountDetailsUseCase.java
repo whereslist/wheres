@@ -1,6 +1,6 @@
 package com.wheres.api.account.application.usecase;
 
-import com.wheres.api.account.application.dto.UpdateAccountDetailsRequestDTO;
+import com.wheres.api.account.application.dto.UpdateAccountDetailsDTO;
 import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import jakarta.transaction.Transactional;
@@ -24,7 +24,7 @@ public class UpdateAccountDetailsUseCase {
     }
 
     @Transactional
-    public void execute(UpdateAccountDetailsRequestDTO dto) {
+    public void execute(UpdateAccountDetailsDTO dto) {
         var account = getCurrentAccountUseCase.execute();
 
         if (dto.firstName() != null) {

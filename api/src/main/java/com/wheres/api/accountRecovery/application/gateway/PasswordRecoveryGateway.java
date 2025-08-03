@@ -1,6 +1,6 @@
 package com.wheres.api.accountRecovery.application.gateway;
 
-import com.wheres.api.accountSecurityDetail.application.dto.AccountSecurityDetailRequestDTO;
+import com.wheres.api.accountRecovery.application.dto.AccountRecoveryRequestDTO;
 
 public interface PasswordRecoveryGateway {
     void startRecovery(String username);
@@ -11,7 +11,7 @@ public interface PasswordRecoveryGateway {
 
     String getRecoveryUsername();
 
-    boolean validateSecurityAnswers(AccountSecurityDetailRequestDTO answers);
+    boolean validateSecurityAnswers(AccountRecoveryRequestDTO answers);
 
     void clearRecoverySession();
 }
