@@ -1,6 +1,6 @@
-import {PersonService} from "../../../persons/data-access/person.service";
+import {PersonService} from "../../../person/data-access/person.service";
 import {Component, Inject, inject} from "@angular/core";
-import {PlaceService} from "../../../places/data-access/place.service";
+import {PlaceService} from "../../../place/data-access/place.service";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {MatIconModule} from "@angular/material/icon";
 import {MAT_BOTTOM_SHEET_DATA, MatBottomSheetModule, MatBottomSheetRef} from "@angular/material/bottom-sheet";

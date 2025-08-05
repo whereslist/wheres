@@ -5,6 +5,6 @@ import {UpdatePlace} from "./feature/update-place/update-place";
 
 export const CREATION_ROUTES: Routes = [
   {path: '', title: 'My creations', component: CreationDetailComponent},
-  {path: 'places', title: 'Places', component: MyPlacesComponent},
-  {path: 'places/:id', title: 'Edit place', component: UpdatePlace}
+  {path: 'place', title: 'Places', component: MyPlacesComponent},
+  {path: 'place/:id', title: 'Edit place', component: UpdatePlace}
 ];

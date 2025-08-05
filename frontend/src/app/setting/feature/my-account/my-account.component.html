@@ -1,0 +1,16 @@
+<div class="global-horizontal-container">
+  @if (indexSelected == 0) {
+    <h1>Minha conta</h1>
+    <p>Controle suas informações da conta.</p>
+  } @else if (indexSelected == 1) {
+    <h1>Segurança</h1>
+    <p>Controle suas informações de segurança.</p>
+  }
+  <mat-tab-group fitInkBarToContent mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms"
+                 [selectedIndex]="indexSelected" (selectedTabChange)="onTabChanged($event)">
+    <mat-tab label="Minha conta">
+      <mat-divider></mat-divider>
+      <account-setting></account-setting>
+    </mat-tab>
+  </mat-tab-group>
+</div>

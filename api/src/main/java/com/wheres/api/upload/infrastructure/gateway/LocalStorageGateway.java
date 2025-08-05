@@ -52,6 +52,6 @@ public class LocalStorageGateway implements StorageGateway {
 
     @Override
     public String generateTemporaryAccessUrl(String filePath, Duration validityDuration) {
-        return baseUrl + "/uploads/" + filePath;
+        return baseUrl + filePath;
     }
 }

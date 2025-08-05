@@ -47,8 +47,8 @@
           <button mat-icon-button [matMenuTriggerFor]="menu" class="icon-button-small" matTooltip="Perfil">
             @if (user) {
               <avatar
-                [name]="user.name"
-                [photoUrl]="user.photoUrl"
+                [name]="user.user.name"
+                [photoUrl]="user.user.photoUrl"
                 width="40px"
                 height="40px"
                 borderRadius="50%"

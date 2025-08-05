@@ -12,7 +12,7 @@ import {MatButtonModule} from "@angular/material/button";
 import {
   SearchInputOptionCardComponent
 } from "../../ui/search-input-option-card/search-input-option-card.component";
-import {SharedResultService} from "../../../shared/data-access/shared-result.service";
+import {SharedResultService} from "../../data-access/shared-result.service";
 import {Router} from "@angular/router";
 import {SearchResponse} from "../../data-access/model/search-response";
 

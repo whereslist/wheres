@@ -1,9 +1,9 @@
 import {Component, inject, Input, OnInit} from '@angular/core';
-import {LanguageResponse} from "../../data-access/language-response";
+import {LanguageDto} from "../../data-access/model/language.dto";
 import {LanguageService} from "../../data-access/language.service";
 import {FormControl, ReactiveFormsModule} from "@angular/forms";
 import {LocalStorageService} from "../../../shared/data-access/local-storage.service";
-import {SharedLanguageService} from "../../../shared/data-access/shared-language.service";
+import {SharedLanguageService} from "../../data-access/shared-language.service";
 
 @Component({
   selector: 'language-selector',
@@ -18,7 +18,7 @@ export class LanguageSelectorComponent implements OnInit {
 
   @Input() isLoggedIn!: boolean;
 
-  languages: LanguageResponse[] = [];
+  languages: LanguageDto[] = [];
   selectedLanguage = new FormControl('');
 
   private languageService = inject(LanguageService);
@@ -41,7 +41,7 @@ export class LanguageSelectorComponent implements OnInit {
   changeLanguage(event: any) {
     const selectedLang = event.target.value;
     this.localStorageService.setItem('ws_lang', selectedLang);
-    this.languageService.changeLanguage(selectedLang).subscribe(() => {
+    this.languageService.selectLanguage(selectedLang).subscribe(() => {
       this.sharedLanguageService.changeLanguage(selectedLang);
     });
   }

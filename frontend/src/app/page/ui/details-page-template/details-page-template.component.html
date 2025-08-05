@@ -1,0 +1,19 @@
+<div class="global-horizontal-container">
+  <h2>
+    <go-back-button></go-back-button>
+    {{ pageConfig.title }}
+  </h2>
+  @if (pageConfig.description) {
+    <p>{{ pageConfig.description }}</p>
+  }
+  <div class="margin-container">
+    <app-reusable-form
+      [fields]="this.formConfig.fields"
+      [saveData]="this.formConfig.saveData!"
+      [initialData]="initialData">
+    </app-reusable-form>
+    @if (pageConfig.footer) {
+      <h4>{{ pageConfig.footer }}</h4>
+    }
+  </div>
+</div>

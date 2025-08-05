@@ -6,6 +6,7 @@ import com.wheres.api.account.domain.model.Role;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.accountSecurityDetail.domain.entity.AccountSecurityDetail;
 import com.wheres.api.alias.domain.model.AliasType;
+import com.wheres.api.language.application.usecase.FindLanguageByLanguageCodeUseCase;
 import com.wheres.api.nationality.application.usecase.FindNationalityByIdUseCase;
 import com.wheres.api.nationality.domain.entity.Nationality;
 import com.wheres.api.person.domain.entity.Person;
@@ -52,6 +53,9 @@ class CreateAccountUseCaseTest {
     private FindNationalityByIdUseCase findNationalityByIdUseCase;
 
     @Mock
+    private FindLanguageByLanguageCodeUseCase findLanguageByLanguageCodeUseCase;
+
+    @Mock
     private ApplicationEventPublisher eventPublisher;
 
     private NewAccountDTO newAccountDTO;
@@ -65,7 +69,6 @@ class CreateAccountUseCaseTest {
                 "newuser123",
                 "Password123!",
                 "John",
-                "Doe",
                 LocalDate.of(1990, 5, 15),
                 "M",
                 1L,
@@ -111,7 +114,6 @@ class CreateAccountUseCaseTest {
             assertEquals(newAccountDTO.username(), savedAccount.getUsername());
             assertEquals("encodedPassword", savedAccount.getPassword());
             assertEquals(newAccountDTO.firstName(), savedAccount.getFirstName());
-            assertEquals(newAccountDTO.lastName(), savedAccount.getLastName());
 
             // 4. Assert default values set by the Account constructor
             assertTrue(savedAccount.isEnabled());

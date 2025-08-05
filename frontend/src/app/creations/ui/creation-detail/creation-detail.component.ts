@@ -3,9 +3,9 @@ import {Component, inject, OnInit} from '@angular/core';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
 import {RouterLink, RouterModule} from '@angular/router';
-import {Role} from "../../../shared/data-access/model/role";
+import {Role} from "../../../account/data-access/model/role";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {SharedRoleService} from "../../../shared/data-access/shared-role.service";
+import {SharedRoleService} from "../../../account/data-access/shared-role.service";
 import {combineLatest, Observable} from "rxjs";
 
 @Component({

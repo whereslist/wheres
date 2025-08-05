@@ -65,7 +65,6 @@ class AccountControllerTest {
                 "newuser123",
                 "Password123",
                 "New",
-                "User",
                 LocalDate.of(2000, 1, 1),
                 "M",
                 1L,

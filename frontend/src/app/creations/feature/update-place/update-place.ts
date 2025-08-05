@@ -1,12 +1,12 @@
 import {Component, inject, OnInit} from '@angular/core';
-import {PlaceResponse} from 'src/app/places/data-access/place-response';
-import {PlaceService} from 'src/app/places/data-access/place.service';
-import {SelectionPlaceService} from '../../../places/data-access/selection-place.service';
-import {PageConfig} from "../../../shared/data-access/model/page-config";
-import {FormConfig} from "../../../shared/data-access/model/form-config";
-import {CategoryService} from "../../../categories/data-access/category.service";
+import {PlaceResponse} from '../../../place/data-access/place-response';
+import {PlaceService} from '../../../place/data-access/place.service';
+import {SelectionPlaceService} from '../../../place/data-access/selection-place.service';
+import {PageConfig} from "../../../page/data-access/model/page-config";
+import {FormConfig} from "../../../form/data-access/model/form-config";
+import {CategoryService} from "../../../category/data-access/category.service";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {DynamicPageComponent} from "../../../shared/ui/dynamic-page/dynamic-page.component";
+import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 
 @Component({
   selector: 'update-place',
@@ -37,13 +37,12 @@ export class UpdatePlace implements OnInit {
     }
 
     this.pageConfig = {
-      type: 'details',
+      type: 'accordion',
       title: this.placeResponse?.name || '',
       description: 'Edite o seu lugar.'
     };
 
     this.formConfig = {
-      type: 'accordion-form',
       fields: [
         {
           name: 'photoUrl',

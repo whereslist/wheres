@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, RouterLink } from '@angular/router';
-import { AccountService } from 'src/app/accounts/data-access/account.service';
+import { AccountService } from '../../../account/data-access/account.service';
 import { WheresLogoComponent } from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 
 @Component({
@@ -21,7 +21,7 @@ import { WheresLogoComponent } from '../../../shared/ui/text/wheres-logo/wheres-
     ReactiveFormsModule,
     MatFormFieldModule,
     WheresLogoComponent,
-    RouterLink
+    //RouterLink
   ],
   templateUrl: './find-account.component.html',
   styleUrl: '../../../shared/ui/shared-card.css'
@@ -37,17 +37,17 @@ export class FindAccountComponent {
   }
 
   onClick(): void {
-    const username = this.formFindAccount.get('username')?.value;
-    this.accountService.findAccountSecurityDetailsByUsername(username).subscribe(
-      {
-        next: () => {
-          this.router.navigate(['/questions-validation']);
-        },
-        error: (error) => {
-          console.log(error);
-          this._snackBar.open('Nome de usuário inválido. Tente novamente.', 'Fechar');
-        }
-      }
-    );
+    //const username = this.formFindAccount.get('username')?.value;
+    //this.accountService.findAccountSecurityDetailsByUsername(username).subscribe(
+    //  {
+    //    next: () => {
+    //      this.router.navigate(['/questions-validation']);
+    //    },
+     //   error: (error) => {
+     //     console.log(error);
+      //    this._snackBar.open('Nome de usuário inválido. Tente novamente.', 'Fechar');
+      //  }
+     // }
+    //);
   }
 }

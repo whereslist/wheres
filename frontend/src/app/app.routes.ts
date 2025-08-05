@@ -1,13 +1,12 @@
 import {Routes} from '@angular/router';
 
-import {CategoryComponent} from './categories/feature/category/category.component';
+import {CategoryComponent} from './category/feature/category/category.component';
 import {authGuard} from './core/data-access/auth.guard';
 import {HomeComponent} from './core/feature/home/home.component';
-import {LoginComponent} from './core/feature/login/login.component';
+import {LoginComponent} from './authentication/feature/login/login.component';
 import {PageNotFoundComponent} from './core/ui/page-not-found/page-not-found.component';
 import {FindAccountComponent} from './core/feature/find-account/find-account.component';
-import {RegisterComponent} from './core/feature/register/register.component';
-import {securityDetailGuard} from './core/data-access/security-detail.guard';
+import {CreateAccountComponent} from './account/feature/create-account/create-account.component';
 import {QuestionsValidationComponent} from './core/feature/questions-validation/questions-validation.component';
 import {ChangePasswordComponent} from './core/feature/change-password/change-password.component';
 import {ProfileOperatorComponent} from './profile/feature/profile-operator/profile-operator.component';
@@ -47,7 +46,7 @@ export const APP_ROUTES: Routes = [
   {
     path: 'register',
     title: 'Register',
-    component: RegisterComponent,
+    component: CreateAccountComponent,
     canActivate: [authGuard],
   },
   {
@@ -66,13 +65,13 @@ export const APP_ROUTES: Routes = [
     path: 'questions-validation',
     title: 'Questions validation',
     component: QuestionsValidationComponent,
-    canActivate: [authGuard, securityDetailGuard],
+    canActivate: [authGuard],
   },
   {
     path: 'change-password',
     title: 'Change password',
     component: ChangePasswordComponent,
-    canActivate: [authGuard, securityDetailGuard],
+    canActivate: [authGuard],
   },
   {
     path: 'my-creations',
@@ -88,7 +87,7 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'settings',
-    loadChildren: () => import('./settings/settings.routes').then(r => r.SETTINGS_ROUTES),
+    loadChildren: () => import('./setting/settings.routes').then(r => r.SETTINGS_ROUTES),
     canActivateChild: [authGuard],
     data: {isLoggedInRequired: true}
   },

@@ -44,11 +44,10 @@ public class Account implements Serializable {
     private boolean isCredentialsNonExpired;
     private boolean isEnabled;
 
-    public Account(String username, String encodedPassword, String firstName, String lastName) {
+    public Account(String username, String encodedPassword, String firstName) {
         this.username = username;
         this.password = encodedPassword;
         this.firstName = firstName;
-        this.lastName = lastName;
         this.roles.add(Role.ROLE_USER);
         this.isAccountNonExpired = true;
         this.isAccountNonLocked = true;

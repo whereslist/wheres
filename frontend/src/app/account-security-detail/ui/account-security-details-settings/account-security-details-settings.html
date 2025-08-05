@@ -1,0 +1,45 @@
+<div class="margin-container">
+
+  @if (accountDto) {
+
+    <h4>Nacionalidade</h4>
+    <p>
+      {{ accountDto.accountSecurityDetail.nationality.name }}
+      <a
+        [routerLink]="['/setting/my-security/update-nationality']"
+        [state]="{ data: {nationalityId: accountDto.accountSecurityDetail.nationality.id }}">
+        Atualizar nacionalidade
+      </a>
+    </p>
+
+    <h4>Data de nascimento</h4>
+    <p>
+      {{ accountDto.accountSecurityDetail.dateOfBirth | date: 'dd/MM/yyyy' }}
+      <a [routerLink]="['/setting/my-security/update-date-of-birth']"
+         [state]="{ data: {dateOfBirth: accountDto.accountSecurityDetail.dateOfBirth} }">
+        Atualizar data de nascimento
+      </a>
+    </p>
+
+    <h4>Gênero</h4>
+    <p>
+      @if (accountDto.accountSecurityDetail.gender == 'N') {
+        Não informado
+      } @else if (accountDto.accountSecurityDetail.gender == 'M') {
+        Masculino
+      } @else if (accountDto.accountSecurityDetail.gender == 'F') {
+        Feminino
+      }
+      <a
+        [routerLink]="['/setting/my-security/update-gender']"
+        [state]="{ data: {gender: accountDto.accountSecurityDetail.gender} }">
+        Atualizar gênero
+      </a>
+    </p>
+
+    <h4>Pin code</h4>
+    <a routerLink="/settings/my-security/update-pin-code">
+      Atualizar código de quatro dígitos (pin code)
+    </a>
+  }
+</div>

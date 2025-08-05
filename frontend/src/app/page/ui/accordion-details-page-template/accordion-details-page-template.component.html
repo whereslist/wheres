@@ -1,0 +1,36 @@
+<div class="global-horizontal-container">
+  <h2>
+    <go-back-button></go-back-button>
+    {{ pageConfig.title }}
+  </h2>
+  @if (pageConfig.description) {
+    <p>{{ pageConfig.description }}</p>
+  }
+  <div class="margin-container">
+    <mat-accordion>
+      @for (
+        field of (Array.isArray(this.formConfig.fields) ? this.formConfig.fields : [this.formConfig.fields]); track field.name) {
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              {{ field.label }}
+            </mat-panel-title>
+            <mat-panel-description>
+              {{ field.label }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          <app-reusable-form
+            [fields]="field"
+            [saveData]="this.formConfig.saveData!"
+            [initialData]="initialData">
+          </app-reusable-form>
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+    @if (pageConfig.footer) {
+      <h4>{{ pageConfig.footer }}</h4>
+    }
+  </div>
+</div>
+
+

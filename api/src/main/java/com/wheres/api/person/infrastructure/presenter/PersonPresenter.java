@@ -24,7 +24,8 @@ public class PersonPresenter {
             return null;
         }
 
-        String securePhotoUrl = generateSecurePhotoUrl(person.getPhotoUrl());
+        String photoUrl = person.getPhotoUrl() != null ? person.getPhotoUrl() : null;
+        String securePhotoUrl = photoUrl != null ? generateSecurePhotoUrl(photoUrl) : null;
 
         return new PersonResponseDTO(
                 person.getName(),
@@ -37,8 +38,8 @@ public class PersonPresenter {
     }
 
     public PersonProfileResponseDTO toPersonProfileResponseDTO(Person person) {
-        String securePhotoUrl = generateSecurePhotoUrl(person.getPhotoUrl());
-
+        String photoUrl = person.getPhotoUrl() != null ? person.getPhotoUrl() : null;
+        String securePhotoUrl = photoUrl != null ? generateSecurePhotoUrl(photoUrl) : null;
         ProfileDTO profileDTO = new ProfileDTO(
                 person.getName(),
                 person.getDescription(),

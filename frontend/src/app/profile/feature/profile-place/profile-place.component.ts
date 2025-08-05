@@ -1,5 +1,5 @@
 import {Component, inject} from '@angular/core';
-import {PlaceService} from '../../../places/data-access/place.service';
+import {PlaceService} from '../../../place/data-access/place.service';
 import {ProfileConfig} from "../../data-access/profile-config";
 import {ProfileData} from "../../data-access/profile-data";
 import {ProfileComponent} from "../profile/profile.component";

@@ -3,15 +3,15 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 import {MatTableModule} from '@angular/material/table';
 import {RouterLink} from '@angular/router';
-import {PlaceResponse} from 'src/app/places/data-access/place-response';
-import {PlaceService} from 'src/app/places/data-access/place.service';
+import {PlaceResponse} from '../../../place/data-access/place-response';
+import {PlaceService} from '../../../place/data-access/place.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {GoBackButtonComponent} from "../../../shared/ui/button/go-back-button/go-back-button.component";
 import {MatRipple} from "@angular/material/core";
-import {SelectionPlaceService} from "../../../places/data-access/selection-place.service";
+import {SelectionPlaceService} from "../../../place/data-access/selection-place.service";
 
 @Component({
-  selector: 'my-places',
+  selector: 'my-place',
   standalone: true,
   imports: [
     MatTableModule,

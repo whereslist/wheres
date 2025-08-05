@@ -3,20 +3,26 @@ package com.wheres.api.account.application.usecase;
 import com.wheres.api.account.application.dto.NewAccountDTO;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.repository.AccountRepository;
+import com.wheres.api.accountPreference.domain.entity.AccountPreference;
 import com.wheres.api.accountSecurityDetail.domain.entity.AccountSecurityDetail;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
+import com.wheres.api.language.application.usecase.FindLanguageByLanguageCodeUseCase;
+import com.wheres.api.language.domain.entity.Language;
 import com.wheres.api.nationality.application.usecase.FindNationalityByIdUseCase;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.event.PersonSavedEvent;
 import com.wheres.api.shared.enumerator.Gender;
 import com.wheres.api.shared.exception.ElementAlreadyPresentException;
+import com.wheres.api.shared.exception.ElementNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.Locale;
 
 @Service
 public class CreateAccountUseCase {
@@ -24,16 +30,19 @@ public class CreateAccountUseCase {
     private final AccountRepository accountRepository;
     private final PasswordEncoder passwordEncoder;
     private final FindNationalityByIdUseCase findNationalityByIdUseCase;
+    private final FindLanguageByLanguageCodeUseCase findLanguageByLanguageCodeUseCase;
     private final ApplicationEventPublisher eventPublisher;
 
     public CreateAccountUseCase(
             AccountRepository accountRepository,
             PasswordEncoder passwordEncoder,
             FindNationalityByIdUseCase findNationalityByIdUseCase,
+            FindLanguageByLanguageCodeUseCase findLanguageByLanguageCodeUseCase,
             ApplicationEventPublisher eventPublisher) {
         this.accountRepository = accountRepository;
         this.passwordEncoder = passwordEncoder;
         this.findNationalityByIdUseCase = findNationalityByIdUseCase;
+        this.findLanguageByLanguageCodeUseCase = findLanguageByLanguageCodeUseCase;
         this.eventPublisher = eventPublisher;
     }
 
@@ -44,7 +53,7 @@ public class CreateAccountUseCase {
         }
 
         String encodedPassword = passwordEncoder.encode(dto.password());
-        var newAccount = new Account(dto.username(), encodedPassword, dto.firstName(), dto.lastName());
+        var newAccount = new Account(dto.username(), encodedPassword, dto.firstName());
 
         var alias = Alias.builder()
                 .aliasName(dto.personAliasName())
@@ -71,6 +80,20 @@ public class CreateAccountUseCase {
         securityDetail.setPinCode(encodedPinCode);
 
         newAccount.setAccountSecurityDetail(securityDetail);
+
+        Locale currentUserLocale = LocaleContextHolder.getLocale();
+        Language userLanguage;
+
+        try {
+            userLanguage = findLanguageByLanguageCodeUseCase.execute(currentUserLocale.toLanguageTag());
+        } catch (ElementNotFoundException e) {
+            userLanguage = findLanguageByLanguageCodeUseCase.execute("en-US");
+        }
+
+        var accountPreference = new AccountPreference();
+        accountPreference.setLanguage(userLanguage);
+
+        newAccount.setAccountPreference(accountPreference);
         accountRepository.save(newAccount);
         eventPublisher.publishEvent(new PersonSavedEvent(person));
     }

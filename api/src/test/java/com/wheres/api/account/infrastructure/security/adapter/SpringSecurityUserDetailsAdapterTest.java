@@ -35,8 +35,7 @@ class SpringSecurityUserDetailsAdapterTest {
         accountDomain = new Account(
                 "testuser",
                 "encodedPass",
-                "Test",
-                "User"
+                "Test"
         );
     }
 

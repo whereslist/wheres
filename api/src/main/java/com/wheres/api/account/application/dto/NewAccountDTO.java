@@ -11,7 +11,6 @@ public record NewAccountDTO(
         @ValidUsername @NotBlank String username,
         @ValidPassword @NotBlank String password,
         @NotBlank String firstName,
-        String lastName,
         @ValidDateOfBirth LocalDate dateOfBirth,
         String gender,
         @NotNull Long nationalityId,

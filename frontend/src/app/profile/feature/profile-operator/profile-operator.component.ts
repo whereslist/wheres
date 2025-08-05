@@ -1,5 +1,5 @@
-import {Component, OnInit, inject} from '@angular/core';
-import {AliasService} from '../../../core/data-access/alias.service';
+import {Component, inject, OnInit} from '@angular/core';
+import {AliasService} from '../../../alias/data-access/alias.service';
 import {ActivatedRoute} from '@angular/router';
 import {ProfilePersonComponent} from '../profile-person/profile-person.component';
 import {ProfilePlaceComponent} from '../profile-place/profile-place.component';
@@ -28,9 +28,9 @@ export class ProfileOperatorComponent implements OnInit {
   ngOnInit(): void {
     this.route.params.subscribe(params => {
       const aliasName = params['aliasName'];
-      this.aliasService.getAliasType(aliasName).subscribe({
+      this.aliasService.findAliasByName(aliasName).subscribe({
         next: data => {
-          this.aliasType = data
+          this.aliasType = data.aliasType
         },
         error: () => {
           this.navigationService.navigate('/page-not-found');

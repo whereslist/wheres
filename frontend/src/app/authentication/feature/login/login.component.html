@@ -1,0 +1,31 @@
+<div class="center-container">
+  <div class="card">
+    <mat-card>
+      <mat-card-content>
+        <mat-card-header>
+          <div class="text">
+            <mat-card-title>
+              <wheres-logo [fontSize]="'x-large'"></wheres-logo>
+            </mat-card-title>
+            <mat-card-subtitle>
+              Entrar
+            </mat-card-subtitle>
+          </div>
+        </mat-card-header>
+        <div style="margin: 0 30px;">
+          <app-reusable-form
+            [fields]="loginFormConfig.fields"
+            [saveData]="loginFormConfig.saveData!"
+            [onSuccess]="loginFormConfig.onSuccess"
+            [onErrorMessage]="loginFormConfig.onErrorMessage">
+          </app-reusable-form>
+        </div>
+        <mat-card-footer>
+          <div class="link">
+            <a routerLink="/find-account">Esqueceu suas informações?</a>
+          </div>
+        </mat-card-footer>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

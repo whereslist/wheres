@@ -1,6 +1,6 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {AsyncPipe} from "@angular/common";
-import {SharedResultService} from "../../../shared/data-access/shared-result.service";
+import {SharedResultService} from "../../data-access/shared-result.service";
 import {ActivatedRoute} from "@angular/router";
 import {SearchService} from "../../data-access/search.service";
 import {SearchOverviewCardComponent} from "../../ui/search-overview-card/search-overview-card.component";

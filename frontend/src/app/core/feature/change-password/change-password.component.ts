@@ -7,10 +7,10 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
 import {RouterLink} from '@angular/router';
 import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
-import {PasswordRequest} from '../../data-access/model/password-request';
-import {AccountService} from 'src/app/accounts/data-access/account.service';
+import {NewPasswordDto} from '../../../account/data-access/model/new-password.dto';
+import {AccountService} from '../../../account/data-access/account.service';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {FormValidationService} from "../../../shared/data-access/form-validation.service";
+import {FormValidationService} from "../../../form/data-access/form-validation.service";
 
 @Component({
   selector: 'change-password',
@@ -23,7 +23,7 @@ import {FormValidationService} from "../../../shared/data-access/form-validation
     ReactiveFormsModule,
     MatFormFieldModule,
     WheresLogoComponent,
-    RouterLink
+   // RouterLink
   ],
   templateUrl: './change-password.component.html',
   styleUrl: '../../../shared/ui/shared-card.css'
@@ -53,15 +53,15 @@ export class ChangePasswordComponent {
       return;
     }
 
-    this.accountService.changePassword(this.form.value as PasswordRequest).subscribe(
-      {
-        next: () => {
-          this.navigationService.navigate('/login');
-        },
-        error: (error) => {
-          console.log(error)
-        }
-      }
-    );
+   // this.accountService.changePassword(this.form.value as NewPasswordDto).subscribe(
+    //  {
+    //    next: () => {
+    //      this.navigationService.navigate('/login');
+    //    },
+    //    error: (error) => {
+    //      console.log(error)
+    //    }
+    //  }
+    //);
   }
 }

@@ -12,8 +12,7 @@ import {Panel} from "../../data-access/profile-panel.enum";
 import {IsOpenComponent} from "../../../opening-hour/ui/is-open/is-open.component";
 import {FollowButtonComponent} from "../../ui/follow-button/follow-button.component";
 import {GoBackButtonComponent} from "../../../shared/ui/button/go-back-button/go-back-button.component";
-import {SharedAccountService} from "../../../shared/data-access/shared-account.service";
-import {OpeningHourListComponent} from "../../../opening-hour/ui/opening-hour-list/opening-hour-list.component";
+import {SharedAccountService} from "../../../account/data-access/shared-account.service";
 
 @Component({
   selector: 'profile',
@@ -26,7 +25,6 @@ import {OpeningHourListComponent} from "../../../opening-hour/ui/opening-hour-li
     ProfilePanelsComponent,
     ProfileTabsComponent,
     GoBackButtonComponent,
-    OpeningHourListComponent
   ],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css'
@@ -62,7 +60,7 @@ export class ProfileComponent implements OnInit {
             this.handleLoadByAliasName(aliasName);
             this.sharedAccountService.user$.subscribe(user => {
               if (user) {
-                this.isCurrentUser = user.aliasName === aliasName;
+                this.isCurrentUser = user.user.aliasName === aliasName;
               }
             });
           }

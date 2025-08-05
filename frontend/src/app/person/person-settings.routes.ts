@@ -1,0 +1,12 @@
+import {Routes} from "@angular/router";
+import {MyPersonComponent} from "../setting/feature/my-person/my-person.component";
+import {UpdateAliasComponent} from "./feature/update-alias/update-alias.component";
+import {UpdatePublicNameComponent} from "./feature/update-public-name/update-public-name.component";
+import {UpdateDescriptionComponent} from "./feature/update-description/update-description.component";
+
+export const PERSON_SETTINGS_ROUTES: Routes = [
+  {path: '', title: 'My profile', component: MyPersonComponent},
+  {path: 'update-name', title: 'Update name', component: UpdatePublicNameComponent},
+  {path: 'update-description', title: 'Update description', component: UpdateDescriptionComponent},
+  {path: 'update-alias', title: 'Update alias', component: UpdateAliasComponent}
+]

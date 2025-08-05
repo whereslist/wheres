@@ -5,10 +5,9 @@ import {NavbarComponent} from './core/ui/navbar/navbar.component';
 import {RightSidebarComponent} from './core/ui/right-sidebar/right-sidebar.component';
 import {LeftSidebarComponent} from './core/ui/left-sidebar/left-sidebar.component';
 import {FooterComponent} from './core/ui/footer/footer.component';
-import {CategoryComponent} from './categories/feature/category/category.component';
 import {CommonModule} from "@angular/common";
 import {NavigationService} from "./shared/data-access/navigation.service";
-import {SharedAccountService} from "./shared/data-access/shared-account.service";
+import {SharedAccountService} from "./account/data-access/shared-account.service";
 import {LocalStorageService} from "./shared/data-access/local-storage.service";
 
 @Component({
@@ -19,7 +18,6 @@ import {LocalStorageService} from "./shared/data-access/local-storage.service";
     NavbarComponent,
     RightSidebarComponent,
     LeftSidebarComponent,
-    CategoryComponent,
     FooterComponent,
     RouterOutlet,
     CommonModule
@@ -38,8 +36,8 @@ export class AppComponent implements OnInit {
 
   ngOnInit() {
     this.sharedAccountService.user$.subscribe(user => {
-      if (user?.accountPreference?.language != null) {
-        this.localStorageService.setItem('ws_lang', user.accountPreference.language);
+      if (user?.user.accountPreference?.language.languageCode != null) {
+        this.localStorageService.setItem('ws_lang', user?.user.accountPreference.language.languageCode!);
       }
       this.isLoading = true;
       this.isLoggedIn = !!user;
@@ -57,7 +55,7 @@ export class AppComponent implements OnInit {
   }
 
   mustShowSidebar(): boolean {
-    const prohibitedRoutes = ['/login', '/register', '/categories', '/about', '/settings', '/create', '/my-creations', '/search', '/page-not-found'];
+    const prohibitedRoutes = ['/login', '/register', '/category', '/about', '/setting', '/create', '/my-creations', '/search', '/page-not-found'];
     return !prohibitedRoutes.some(route => this.navigationService.url().startsWith(route));
   }
 

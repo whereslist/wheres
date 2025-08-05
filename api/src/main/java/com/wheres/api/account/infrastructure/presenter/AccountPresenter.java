@@ -64,10 +64,8 @@ public class AccountPresenter {
         var person = account.getPerson();
         var name = person != null ? person.getName() : null;
 
-        var photoUrl = person != null && person.getPhotoUrl() != null
-                ? generateSecurePhotoUrl(person.getPhotoUrl())
-                : null;
-        String securePhotoUrl = generateSecurePhotoUrl(photoUrl);
+        String photoUrl = person != null ? person.getPhotoUrl() : null;
+        String securePhotoUrl = photoUrl != null ? generateSecurePhotoUrl(photoUrl) : null;
 
         var aliasName = person != null && person.getAlias() != null ? person.getAlias().getAliasName() : null;
         Set<String> roleNames = account.getRoles().stream().map(Role::getValue).collect(Collectors.toSet());

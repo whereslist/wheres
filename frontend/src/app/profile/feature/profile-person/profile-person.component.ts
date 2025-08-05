@@ -1,5 +1,5 @@
 import {Component, inject} from '@angular/core';
-import {PersonService} from '../../../persons/data-access/person.service';
+import {PersonService} from '../../../person/data-access/person.service';
 import {ProfileComponent} from "../profile/profile.component";
 import {ProfileData} from "../../data-access/profile-data";
 import {ProfileConfig} from "../../data-access/profile-config";

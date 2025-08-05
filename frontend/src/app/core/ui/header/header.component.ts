@@ -4,19 +4,18 @@ import {MatToolbarModule} from '@angular/material/toolbar';
 import {CommonModule} from '@angular/common';
 import {ActivatedRoute, NavigationEnd, Router, RouterLink} from '@angular/router';
 import {SearchInputComponent} from '../../../search/feature/search-input/search-input.component';
-import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import {MatButton, MatButtonModule} from "@angular/material/button";
 import {MatDivider, MatDividerModule} from "@angular/material/divider";
 import {MatMenuItem, MatMenuModule} from "@angular/material/menu";
-import {AuthService} from "../../data-access/auth.service";
 import {MatIconModule} from "@angular/material/icon";
 import {ThemeService} from "../../../shared/data-access/theme.service";
 import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 import {AvatarComponent} from "../avatar/avatar.component";
-import {SharedAccountService} from "../../../shared/data-access/shared-account.service";
+import {SharedAccountService} from "../../../account/data-access/shared-account.service";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {UserAccountResponse} from "../../../accounts/data-access/model/user-account-response";
+import {AuthenticationStatusDto} from "../../../authentication/data-access/model/authentication-status-dto";
 import {MatTooltipModule} from "@angular/material/tooltip";
+import {AuthenticationService} from "../../../authentication/data-access/authentication.service";
 
 @Component({
   selector: 'wheres-header',
@@ -25,7 +24,6 @@ import {MatTooltipModule} from "@angular/material/tooltip";
     CommonModule,
     MatToolbarModule,
     SearchInputComponent,
-    WheresLogoComponent,
     RouterLink,
     MatButton,
     MatDivider,
@@ -43,7 +41,7 @@ import {MatTooltipModule} from "@angular/material/tooltip";
 })
 export class HeaderComponent implements OnInit {
 
-  private authService = inject(AuthService);
+  private authenticationService = inject(AuthenticationService);
   private sharedAccountService = inject(SharedAccountService);
   private navigationService = inject(NavigationService);
   themeService: ThemeService = inject(ThemeService);
@@ -52,7 +50,7 @@ export class HeaderComponent implements OnInit {
   isLoggedIn: boolean = false;
   isLoading = false;
   currentRoute: string = '';
-  user: UserAccountResponse | null = null;
+  user: AuthenticationStatusDto | null = null;
 
   constructor(private router: Router,
               private route: ActivatedRoute) {
@@ -122,11 +120,11 @@ export class HeaderComponent implements OnInit {
   }
 
   mustShowSettingsLink(): boolean {
-    return !this.currentRoute.startsWith('/settings');
+    return !this.currentRoute.startsWith('/setting');
   }
 
   logout(): void {
-    this.authService.logout().subscribe(() => {
+    this.authenticationService.logout().subscribe(() => {
       this.sharedAccountService.clearAccount();
       Object.keys(localStorage).forEach(key => {
         if (key !== 'ws_lang') {

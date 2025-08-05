@@ -29,8 +29,7 @@ class AccountEventListenerTest {
         Account account = new Account(
                 "testuser",
                 "password123",
-                "First",
-                "Last"
+                "First"
         );
         AccountUpdatedEvent event = new AccountUpdatedEvent(account);
 
