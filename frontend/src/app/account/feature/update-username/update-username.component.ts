@@ -5,6 +5,7 @@ import {FormConfig} from "../../../form/data-access/model/form-config";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../page/data-access/model/page-config";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
+import {Observable} from "rxjs";
 
 @Component({
   selector: 'update-username',
@@ -39,9 +40,12 @@ export class UpdateUsernameComponent implements OnInit {
           icon: 'edit'
         }
       ],
-      saveData: (data: any) => this.accountService.patchUsername(data),
       fetchData: data
     };
+  }
+
+  saveData = (data: any): Observable<any> => {
+    return this.accountService.patchUsername(data);
   }
 
 }

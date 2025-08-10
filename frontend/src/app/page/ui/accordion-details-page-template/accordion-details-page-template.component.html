@@ -20,9 +20,9 @@
             </mat-panel-description>
           </mat-expansion-panel-header>
           <app-reusable-form
-            [fields]="field"
-            [saveData]="this.formConfig.saveData!"
-            [initialData]="initialData">
+            [form]="form"
+            [fields]="this.formConfig.fields"
+            (photoSelected)="handlePhotoSelection($event)">
           </app-reusable-form>
         </mat-expansion-panel>
       }

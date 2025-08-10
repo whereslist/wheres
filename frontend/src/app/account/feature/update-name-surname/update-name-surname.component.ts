@@ -1,9 +1,10 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {AccountService} from "../../data-access/account.service";
 import {FormConfig} from "../../../form/data-access/model/form-config";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../page/data-access/model/page-config";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
+import {Observable} from "rxjs";
 
 @Component({
   selector: 'update-name-surname',
@@ -13,9 +14,8 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
   ],
   templateUrl: './update-name-surname.component.html'
 })
-export class UpdateNameSurnameComponent implements OnInit {
+export class UpdateNameSurnameComponent {
 
-  public formConfig!: FormConfig;
   public readonly pageConfig: PageConfig = {
     type: 'details',
     title: 'Atualizar nome e sobrenome',
@@ -23,31 +23,32 @@ export class UpdateNameSurnameComponent implements OnInit {
     footer: 'Ao salvar, seu nome e sobrenome da sua conta serão atualizados.'
   };
 
+  public formConfig: FormConfig = {
+    fields: [
+      {
+        name: 'firstName', type: 'text', label: 'Nome', appearance: 'outline',
+        validators: [{type: 'required'}],
+        icon: 'edit'
+      },
+      {
+        name: 'lastName', type: 'text', label: 'Sobrenome', appearance: 'outline',
+        icon: 'edit'
+      }
+    ]
+  };
+
+  public initialData: any;
+
   private accountService = inject(AccountService);
   private router = inject(Router);
 
-  ngOnInit() {
-    const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
-    this.formConfig = {
-      fields: [
-        {
-          name: 'firstName', type: 'text', label: 'Nome', appearance: 'outline',
-          validators: [
-            {type: 'required'}
-          ],
-          icon: 'edit'
-        },
-        {
-          name: 'lastName', type: 'text', label: 'Sobrenome', appearance: 'outline',
-          validators: [
-            {type: 'required'}
-          ],
-          icon: 'edit'
-        }
-      ],
-      saveData: (data: any) => this.accountService.patchAccountDetails(data),
-      fetchData: data
-    };
+  constructor() {
+    this.initialData = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
   }
+
+  public saveData = (data: any): Observable<any> => {
+    return this.accountService.patchAccountDetails(data);
+  };
+
 
 }

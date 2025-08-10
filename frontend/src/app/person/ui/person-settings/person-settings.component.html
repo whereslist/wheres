@@ -16,7 +16,7 @@
     <h4>Nome público</h4>
     <p>
       {{ person.name }}
-      <a [routerLink]="['/setting/my-profile/update-name']"
+      <a [routerLink]="['/settings/my-profile/update-name']"
          [state]="{data: {name: person.name}}">
         Alterar nome
       </a>
@@ -25,7 +25,7 @@
     <h4>Descrição</h4>
     <p>
       {{ person.description }}
-      <a [routerLink]="['/setting/my-profile/update-description']"
+      <a [routerLink]="['/settings/my-profile/update-description']"
          [state]="{data:{description: person.description}}">
         Alterar descrição
       </a>
@@ -34,7 +34,7 @@
     <h4>Apelido</h4>
     <p>
       &amp;{{ person.aliasName }}
-      <a [routerLink]="['/setting/my-profile/update-alias']"
+      <a [routerLink]="['/settings/my-profile/update-alias-name']"
          [state]="{data:{aliasName: person.aliasName}}">
         Alterar apelido
       </a>

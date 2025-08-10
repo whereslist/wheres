@@ -4,9 +4,10 @@ import {FormConfig} from "../../../form/data-access/model/form-config";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../page/data-access/model/page-config";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
+import {Observable} from "rxjs";
 
 @Component({
-  selector: 'update-public-name',
+  selector: 'app-update-public-name',
   standalone: true,
   imports: [
     DynamicPageComponent
@@ -39,9 +40,11 @@ export class UpdatePublicNameComponent implements OnInit {
           icon: 'edit'
         }
       ],
-      saveData: (data: any) => this.personService.patchPublicName(data),
       fetchData: data
     };
   }
 
+  public saveData = (data: any): Observable<any> => {
+    return this.personService.patchAccountDetails(data);
+  }
 }

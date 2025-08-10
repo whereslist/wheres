@@ -1,13 +1,8 @@
-import {Component, Input} from '@angular/core';
+import {Component} from '@angular/core';
 import {MatExpansionModule} from "@angular/material/expansion";
-import {
-  ReusableFormComponent
-} from "../../../form/feature/reusable-form/reusable-form.component";
-import {FormField} from "../../../form/data-access/model/form-field";
-import {Observable} from "rxjs";
+import {ReusableFormComponent} from "../../../form/feature/reusable-form/reusable-form.component";
 import {GoBackButtonComponent} from "../../../shared/ui/button/go-back-button/go-back-button.component";
-import {PageConfig} from "../../data-access/model/page-config";
-import {FormConfig} from "../../../form/data-access/model/form-config";
+import {BaseFormPageComponent} from "../base-form-page/base-form.component";
 
 @Component({
   selector: 'app-accordion-details-page-template',
@@ -20,9 +15,7 @@ import {FormConfig} from "../../../form/data-access/model/form-config";
   templateUrl: './accordion-details-page-template.component.html',
   styleUrl: './accordion-details-page-template.component.css'
 })
-export class AccordionDetailsPageTemplateComponent {
-  @Input() pageConfig!: PageConfig;
-  @Input() formConfig!: FormConfig;
-  @Input() initialData?: any;
+export class AccordionDetailsPageTemplateComponent extends BaseFormPageComponent {
+
   protected readonly Array = Array;
 }

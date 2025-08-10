@@ -4,6 +4,7 @@ import {FormConfig} from "../../../form/data-access/model/form-config";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../page/data-access/model/page-config";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
+import {Observable} from "rxjs";
 
 @Component({
   selector: 'app-update-date-of-birth',
@@ -39,9 +40,11 @@ export class UpdateDateOfBirthComponent implements OnInit {
           icon: 'edit'
         }
       ],
-      saveData: (data: any) => this.accountSecurityDetailService.patchAccountSecurityDetails(data),
       fetchData: data
     };
   }
 
+  public saveData = (data: any): Observable<any> => {
+    return this.accountSecurityDetailService.patchAccountSecurityDetails(data);
+  }
 }

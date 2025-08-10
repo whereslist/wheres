@@ -4,16 +4,17 @@ import {FormConfig} from "../../../form/data-access/model/form-config";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../page/data-access/model/page-config";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
+import {Observable} from "rxjs";
 
 @Component({
-  selector: 'update-alias',
+  selector: 'app-update-alias-name',
   standalone: true,
   imports: [
     DynamicPageComponent
   ],
-  templateUrl: './update-alias.component.html'
+  templateUrl: './update-alias-name.component.html'
 })
-export class UpdateAliasComponent implements OnInit {
+export class UpdateAliasNameComponent implements OnInit {
 
   public formConfig!: FormConfig;
   public pageConfig: PageConfig = {
@@ -40,9 +41,12 @@ export class UpdateAliasComponent implements OnInit {
           textPrefix: '&', icon: 'edit'
         }
       ],
-      saveData: (data: any) => this.personService.patchAliasName(data),
       fetchData: data
     };
+  }
+
+  public saveData = (data: any): Observable<any> => {
+    return this.personService.patchAccountDetails(data);
   }
 
 }

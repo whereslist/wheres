@@ -3,7 +3,7 @@
     <h4>Informações básicas</h4>
     <p>
       {{ account.firstName }}
-      <a [routerLink]="['/setting/my-account/update-name-surname']"
+      <a [routerLink]="['/settings/my-account/update-name-surname']"
          [state]="{data: { firstName: account.firstName, lastName: account.lastName }}">
         Atualizar nome e sobrenome
       </a>
@@ -11,7 +11,7 @@
     <h4>Informações de login</h4>
     <p>
       {{ account.username }}
-      <a [routerLink]="['/setting/my-account/update-username']"
+      <a [routerLink]="['/settings/my-account/update-username']"
          [state]="{data: {username: account.username}}">
         Atualizar nome de usuário
       </a>

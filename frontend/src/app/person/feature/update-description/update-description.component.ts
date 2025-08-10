@@ -4,9 +4,10 @@ import {FormConfig} from "../../../form/data-access/model/form-config";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../page/data-access/model/page-config";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
+import {Observable} from "rxjs";
 
 @Component({
-  selector: 'update-description',
+  selector: 'app-update-description',
   standalone: true,
   imports: [
     DynamicPageComponent
@@ -35,8 +36,11 @@ export class UpdateDescriptionComponent implements OnInit {
           name: 'description', type: 'text', label: 'Descrição', appearance: 'outline', icon: 'edit'
         }
       ],
-      saveData: (data: any) => this.personService.patchDescription(data),
       fetchData: data
     };
+  }
+
+  public saveData = (data: any): Observable<any> => {
+    return this.personService.patchAccountDetails(data);
   }
 }

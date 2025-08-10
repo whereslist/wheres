@@ -22,9 +22,5 @@ export interface FormField {
   icon?: string;
   placeholder?: string;
   defaultValue?: any;
-  fetchData?: (() => Observable<any>) | any;
-  saveData?: (data: any) => Observable<any>
-  onSuccess?: () => void;
-  onError?: (error: any) => void;
   fields?: FormField[];
 }

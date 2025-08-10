@@ -2,7 +2,8 @@ import {HttpClient} from '@angular/common/http';
 import {inject, Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
 import {environment} from 'src/environments/environment';
-import {PersonResponse} from "./person-response";
+import {PersonResponse} from "./model/person-response";
+import {UpdatePersonDetailsRequestDto} from "./model/update-person-details-request.dto";
 
 @Injectable({
   providedIn: 'root'
@@ -20,28 +21,8 @@ export class PersonService {
     return this.httpClient.get<PersonResponse>(`${this.url}/auth/persons/me`);
   }
 
-  getPosts(aliasName: string): Observable<any[]> {
-    return this.httpClient.get<any>(`${this.url}/public/persons/${aliasName}/posts`);
-  }
-
-  getResponses(aliasName: string): Observable<any[]> {
-    return this.httpClient.get<any>(`${this.url}/public/persons/${aliasName}/responses`);
-  }
-
-  getShared(aliasName: string): Observable<any[]> {
-    return this.httpClient.get<any>(`${this.url}/public/persons/${aliasName}/shared`);
-  }
-
-  patchPublicName(record: string): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/persons/patch-public-name`, record);
-  }
-
-  patchDescription(record: string): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/persons/patch-description`, record);
-  }
-
-  patchAliasName(record: string): Observable<void> {
-    return this.httpClient.patch<void>(`${this.url}/auth/persons/patch-alias`, record);
+  patchAccountDetails(dto: UpdatePersonDetailsRequestDto): Observable<void> {
+    return this.httpClient.patch<void>(`${this.url}/auth/persons/me/details`, dto);
   }
 
   uploadPhoto(aliasName: string, file: File | null) {

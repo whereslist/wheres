@@ -6,12 +6,11 @@ import {MatInputModule} from '@angular/material/input';
 import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import {MatButtonModule} from '@angular/material/button';
 import {ReactiveFormsModule} from '@angular/forms';
-
-import {RouterLink} from '@angular/router';
-import {MatSnackBar} from '@angular/material/snack-bar';
 import {AuthenticationService} from "../../data-access/authentication.service";
 import {FormConfig} from "../../../form/data-access/model/form-config";
-import {ReusableFormComponent} from "../../../form/feature/reusable-form/reusable-form.component";
+import {Observable} from "rxjs";
+import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
+import {PageConfig} from "../../../page/data-access/model/page-config";
 
 @Component({
   selector: 'login',
@@ -23,19 +22,23 @@ import {ReusableFormComponent} from "../../../form/feature/reusable-form/reusabl
     MatCardModule,
     ReactiveFormsModule,
     MatFormFieldModule,
-    WheresLogoComponent,
-    RouterLink,
-    ReusableFormComponent
+    DynamicPageComponent
   ],
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css', '../../../shared/ui/shared-card.css']
+  styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
 
   private authenticationService = inject(AuthenticationService);
-  private _snackBar = inject(MatSnackBar);
 
-  loginFormConfig: FormConfig = {
+  public readonly pageConfig: PageConfig = {
+    type: 'card',
+    subtitle: 'Entrar',
+    title: 'WheresLogoComponent',
+    buttonMessage: 'Entrar'
+  };
+
+  formConfig: FormConfig = {
     fields: [
       {
         name: 'username',
@@ -61,9 +64,14 @@ export class LoginComponent {
         ],
         placeholder: 'Digite sua senha'
       }
-    ],
-    saveData: (data) => this.authenticationService.login(data),
-    onSuccess: () => window.location.href = '/feed',
-    onErrorMessage: 'Falha no login. Verifique suas informações.'
+    ]
   };
+
+  public saveData = (data: any): Observable<any> => {
+    return this.authenticationService.login(data)
+  };
+
+  onSuccess = () => {
+    window.location.href = '/feed';
+  }
 }

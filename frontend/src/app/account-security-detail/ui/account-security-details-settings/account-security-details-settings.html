@@ -6,7 +6,7 @@
     <p>
       {{ accountDto.accountSecurityDetail.nationality.name }}
       <a
-        [routerLink]="['/setting/my-security/update-nationality']"
+        [routerLink]="['/settings/my-security/update-nationality']"
         [state]="{ data: {nationalityId: accountDto.accountSecurityDetail.nationality.id }}">
         Atualizar nacionalidade
       </a>
@@ -15,7 +15,7 @@
     <h4>Data de nascimento</h4>
     <p>
       {{ accountDto.accountSecurityDetail.dateOfBirth | date: 'dd/MM/yyyy' }}
-      <a [routerLink]="['/setting/my-security/update-date-of-birth']"
+      <a [routerLink]="['/settings/my-security/update-date-of-birth']"
          [state]="{ data: {dateOfBirth: accountDto.accountSecurityDetail.dateOfBirth} }">
         Atualizar data de nascimento
       </a>
@@ -31,7 +31,7 @@
         Feminino
       }
       <a
-        [routerLink]="['/setting/my-security/update-gender']"
+        [routerLink]="['/settings/my-security/update-gender']"
         [state]="{ data: {gender: accountDto.accountSecurityDetail.gender} }">
         Atualizar gênero
       </a>

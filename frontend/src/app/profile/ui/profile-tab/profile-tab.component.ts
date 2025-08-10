@@ -23,9 +23,4 @@ interface TabConfig {
   styleUrl: './profile-tab.component.css'
 })
 export class ProfileTabsComponent {
-  @Input() fetchData!: {
-    getPosts: (aliasName: string) => Observable<any> | null;
-    getResponses: (aliasName: string) => Observable<any> | null;
-    getShared: (aliasName: string) => Observable<any> | null;
-  };
 }

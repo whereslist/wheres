@@ -1,0 +1,35 @@
+<div class="global-center-container">
+  <div class="card">
+    <mat-card>
+      <mat-card-content>
+        <mat-card-header>
+          <div class="text">
+            <mat-card-title>
+              {{ pageConfig.title }}
+            </mat-card-title>
+            <mat-card-subtitle>
+              {{ pageConfig.subtitle }}
+            </mat-card-subtitle>
+          </div>
+        </mat-card-header>
+
+        <form [formGroup]="form" (ngSubmit)="handleFormSubmit()">
+          <div class="input-group">
+            <app-reusable-form
+              [form]="form"
+              [fields]="this.formConfig.fields"
+              (photoSelected)="handlePhotoSelection($event)">
+            </app-reusable-form>
+          </div>
+          <mat-card-actions class="button">
+            <button type="submit" mat-raised-button color="warn">{{ pageConfig.buttonMessage }}</button>
+          </mat-card-actions>
+        </form>
+
+        <mat-card-footer>
+          {{ pageConfig.footer }}
+        </mat-card-footer>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,61 +1,57 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
-  @for (field of (Array.isArray(fields) ? fields : [fields]); track field.name) {
-    @switch (field.type) {
-      @case ('text') {
-        <app-control-text-input
-          [formGroup]="form"
-          [field]="field">
-        </app-control-text-input>
-      }
-      @case ('date') {
-        <app-control-text-input
-          [formGroup]="form"
-          [field]="field">
-        </app-control-text-input>
-      }
-      @case ('password') {
-        <app-control-password
-          [formGroup]="form"
-          [field]="field">
-        </app-control-password>
-      }
-      @case ('radio') {
-        <app-control-radio-group
-          [formGroup]="form"
-          [field]="field"
-          [options]="field.options || []">
-        </app-control-radio-group>
-      }
-      @case ('autocomplete') {
-        <app-control-autocomplete
-          [formGroup]="form"
-          [field]="field">
-        </app-control-autocomplete>
-      }
-      @case ('select') {
-        <app-control-select
-          [formGroup]="form"
-          [field]="field">
-        </app-control-select>
-      }
-      @case ('checkbox') {
-        <app-control-checkbox
-          [formGroup]="form"
-          [field]="field">
-        </app-control-checkbox>
-      }
-      @case ('photo') {
-        <app-control-photo
-          [formGroup]="form"
-          [field]="field"
-          (photoSelected)="onPhotoSelected($event)">
-        </app-control-photo>
-      }
-      @default {
-      }
+@for (field of (Array.isArray(fields) ? fields : [fields]); track field.name) {
+  @switch (field.type) {
+    @case ('text') {
+      <app-control-text-input
+        [formGroup]="form"
+        [field]="field">
+      </app-control-text-input>
+    }
+    @case ('date') {
+      <app-control-text-input
+        [formGroup]="form"
+        [field]="field">
+      </app-control-text-input>
+    }
+    @case ('password') {
+      <app-control-password
+        [formGroup]="form"
+        [field]="field">
+      </app-control-password>
+    }
+    @case ('radio') {
+      <app-control-radio-group
+        [formGroup]="form"
+        [field]="field"
+        [options]="field.options || []">
+      </app-control-radio-group>
+    }
+    @case ('autocomplete') {
+      <app-control-autocomplete
+        [formGroup]="form"
+        [field]="field">
+      </app-control-autocomplete>
+    }
+    @case ('select') {
+      <app-control-select
+        [formGroup]="form"
+        [field]="field">
+      </app-control-select>
+    }
+    @case ('checkbox') {
+      <app-control-checkbox
+        [formGroup]="form"
+        [field]="field">
+      </app-control-checkbox>
+    }
+    @case ('photo') {
+      <app-control-photo
+        [formGroup]="form"
+        [field]="field"
+        (photoSelected)="onPhotoSelected($event)">
+      </app-control-photo>
+    }
+    @default {
     }
   }
-  <div class="button">
-    <button type="submit" mat-raised-button color="warn">Salvar</button>
-  </div>
-</form>
+}
+

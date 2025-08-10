@@ -27,12 +27,7 @@ export class ProfilePersonComponent {
 
   fetchData: ProfileData = {
     getCurrent: () => this.personService.getCurrentPerson(),
-    loadByAliasName: (aliasName: string) => this.personService.findByAliasName(aliasName),
-    posts: {
-      getPosts: (aliasName: string) => this.personService.getPosts(aliasName),
-      getResponses: (aliasName: string) => this.personService.getResponses(aliasName),
-      getShared: (aliasName: string) => this.personService.getShared(aliasName)
-    }
+    loadByAliasName: (aliasName: string) => this.personService.findByAliasName(aliasName)
   }
 
 }

@@ -29,11 +29,6 @@ export class ProfilePlaceComponent {
 
   fetchData: ProfileData = {
     loadByAliasName: (aliasName: string) => this.placeService.findByAliasName(aliasName),
-    posts: {
-        getPosts: () => null,
-        getResponses: () => null,
-        getShared: () => null
-      },
   }
 
 }

@@ -2,7 +2,7 @@ import {Component, inject, OnInit} from '@angular/core';
 import {FormGroup, NonNullableFormBuilder} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
 import {RouterLink} from '@angular/router';
-import {PersonResponse} from '../../data-access/person-response';
+import {PersonResponse} from '../../data-access/model/person-response';
 import {PersonService} from '../../data-access/person.service';
 import {DatePipe} from '@angular/common';
 import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";

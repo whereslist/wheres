@@ -7,11 +7,16 @@
     <p>{{ pageConfig.description }}</p>
   }
   <div class="margin-container">
-    <app-reusable-form
-      [fields]="this.formConfig.fields"
-      [saveData]="this.formConfig.saveData!"
-      [initialData]="initialData">
-    </app-reusable-form>
+    <form [formGroup]="form" (ngSubmit)="handleFormSubmit()">
+      <app-reusable-form
+        [form]="form"
+        [fields]="this.formConfig.fields"
+        (photoSelected)="handlePhotoSelection($event)">
+      </app-reusable-form>
+      <div class="button-container">
+        <button type="submit" mat-raised-button color="warn">Salvar</button>
+      </div>
+    </form>
     @if (pageConfig.footer) {
       <h4>{{ pageConfig.footer }}</h4>
     }

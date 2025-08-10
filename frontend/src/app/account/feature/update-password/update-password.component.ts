@@ -3,6 +3,7 @@ import {AccountService} from '../../data-access/account.service';
 import {PageConfig} from "../../../page/data-access/model/page-config";
 import {FormConfig} from "../../../form/data-access/model/form-config";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
+import {Observable} from "rxjs";
 
 @Component({
   selector: 'app-update-password',
@@ -39,9 +40,12 @@ export class UpdatePasswordComponent {
         icon: 'edit',
       }
     ],
-    saveData: (data: any) => this.accountService.patchPassword(data)
   };
 
   private accountService = inject(AccountService);
+
+  public saveData = (data: any): Observable<any> => {
+    return this.accountService.patchPassword(data);
+  }
 
 }
