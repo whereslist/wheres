@@ -7,17 +7,16 @@ import { WheresLogoComponent } from '../../../shared/ui/text/wheres-logo/wheres-
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'home',
-  standalone: true,
-  imports: [
-    RouterLink,
-    MatButtonModule,
-    CommonModule,
-    WheresLogoComponent,
-    SearchInputComponent
-],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+    selector: 'home',
+    imports: [
+        RouterLink,
+        MatButtonModule,
+        CommonModule,
+        WheresLogoComponent,
+        SearchInputComponent
+    ],
+    templateUrl: './home.component.html',
+    styleUrl: './home.component.css'
 })
 export class HomeComponent {
 

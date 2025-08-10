@@ -6,16 +6,15 @@ import {PersonSettingsComponent} from '../../../person/ui/person-settings/person
 import {MatDividerModule} from '@angular/material/divider';
 
 @Component({
-  selector: 'my-person',
-  standalone: true,
-  imports: [
-    MatTabsModule,
-    MatSidenavModule,
-    PersonSettingsComponent,
-    MatDividerModule
-  ],
-  templateUrl: './my-person.component.html',
-  styleUrl: 'my-person.component.css',
+    selector: 'my-person',
+    imports: [
+        MatTabsModule,
+        MatSidenavModule,
+        PersonSettingsComponent,
+        MatDividerModule
+    ],
+    templateUrl: './my-person.component.html',
+    styleUrl: 'my-person.component.css'
 })
 export class MyPersonComponent {
   indexSelected = 0;

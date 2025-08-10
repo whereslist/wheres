@@ -11,19 +11,18 @@ import {SharedAccountService} from "./account/data-access/shared-account.service
 import {LocalStorageService} from "./shared/data-access/local-storage.service";
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [
-    HeaderComponent,
-    NavbarComponent,
-    RightSidebarComponent,
-    LeftSidebarComponent,
-    FooterComponent,
-    RouterOutlet,
-    CommonModule
-  ],
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+    selector: 'app-root',
+    imports: [
+        HeaderComponent,
+        NavbarComponent,
+        RightSidebarComponent,
+        LeftSidebarComponent,
+        FooterComponent,
+        RouterOutlet,
+        CommonModule
+    ],
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
 

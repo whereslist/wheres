@@ -12,16 +12,15 @@ import {MatPaginatorModule, PageEvent} from "@angular/material/paginator";
 import {SearchResponse} from "../../data-access/model/search-response";
 
 @Component({
-  selector: 'search-overview',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    SearchOverviewCardComponent,
-    SearchPrincipalCardComponent,
-    MatPaginatorModule
-  ],
-  templateUrl: './search-overview.component.html',
-  styleUrl: './search-overview.component.css'
+    selector: 'search-overview',
+    imports: [
+        AsyncPipe,
+        SearchOverviewCardComponent,
+        SearchPrincipalCardComponent,
+        MatPaginatorModule
+    ],
+    templateUrl: './search-overview.component.html',
+    styleUrl: './search-overview.component.css'
 })
 export class SearchOverviewComponent implements OnInit {
 

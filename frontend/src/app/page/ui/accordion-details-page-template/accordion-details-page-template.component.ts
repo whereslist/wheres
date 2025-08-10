@@ -5,15 +5,14 @@ import {GoBackButtonComponent} from "../../../shared/ui/button/go-back-button/go
 import {BaseFormPageComponent} from "../base-form-page/base-form.component";
 
 @Component({
-  selector: 'app-accordion-details-page-template',
-  standalone: true,
-  imports: [
-    MatExpansionModule,
-    ReusableFormComponent,
-    GoBackButtonComponent
-  ],
-  templateUrl: './accordion-details-page-template.component.html',
-  styleUrl: './accordion-details-page-template.component.css'
+    selector: 'app-accordion-details-page-template',
+    imports: [
+        MatExpansionModule,
+        ReusableFormComponent,
+        GoBackButtonComponent
+    ],
+    templateUrl: './accordion-details-page-template.component.html',
+    styleUrl: './accordion-details-page-template.component.css'
 })
 export class AccordionDetailsPageTemplateComponent extends BaseFormPageComponent {
 

@@ -10,17 +10,16 @@ import {
 import {MatButtonModule} from "@angular/material/button";
 
 @Component({
-  selector: 'photo-preview-dialog',
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    MatDialogTitle,
-    MatDialogContent,
-    MatDialogActions,
-    MatDialogClose
-  ],
-  templateUrl: './photo-preview-dialog.component.html',
-  styleUrl: './photo-preview-dialog.component.css'
+    selector: 'photo-preview-dialog',
+    imports: [
+        MatButtonModule,
+        MatDialogTitle,
+        MatDialogContent,
+        MatDialogActions,
+        MatDialogClose
+    ],
+    templateUrl: './photo-preview-dialog.component.html',
+    styleUrl: './photo-preview-dialog.component.css'
 })
 export class PhotoPreviewDialogComponent {
 

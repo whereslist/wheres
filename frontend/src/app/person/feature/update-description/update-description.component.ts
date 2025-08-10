@@ -7,13 +7,12 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {Observable} from "rxjs";
 
 @Component({
-  selector: 'app-update-description',
-  standalone: true,
-  imports: [
-    DynamicPageComponent
-  ],
-  templateUrl: './update-description.component.html',
-  styleUrl: './update-description.component.css'
+    selector: 'app-update-description',
+    imports: [
+        DynamicPageComponent
+    ],
+    templateUrl: './update-description.component.html',
+    styleUrl: './update-description.component.css'
 })
 export class UpdateDescriptionComponent implements OnInit {
 

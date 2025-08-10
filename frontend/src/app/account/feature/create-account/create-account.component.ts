@@ -17,22 +17,21 @@ import {NavigationService} from "../../../shared/data-access/navigation.service"
 import {AliasService} from "../../../alias/data-access/alias.service";
 
 @Component({
-  selector: 'create-account',
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatCardModule,
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatRadioModule,
-    MatCheckboxModule,
-    WheresLogoComponent,
-    NationalityFormComponent
-  ],
-  templateUrl: './create-account.component.html',
-  styleUrl: './create-account.component.css'
+    selector: 'create-account',
+    imports: [
+        MatButtonModule,
+        MatIconModule,
+        MatInputModule,
+        MatCardModule,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatRadioModule,
+        MatCheckboxModule,
+        WheresLogoComponent,
+        NationalityFormComponent
+    ],
+    templateUrl: './create-account.component.html',
+    styleUrl: './create-account.component.css'
 })
 export class CreateAccountComponent {
 

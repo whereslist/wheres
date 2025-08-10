@@ -5,16 +5,15 @@ import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 import { AccountSecurityDetailsSettings } from '../../../account-security-detail/ui/account-security-details-settings/account-security-details-settings';
 
 @Component({
-  selector: 'security-detail',
-  standalone: true,
-  imports: [
-    MatTabsModule,
-    MatSidenavModule,
-    MatDividerModule,
-    AccountSecurityDetailsSettings
-  ],
-  templateUrl: './my-security-information.component.html',
-  styleUrl: 'my-security-information.component.css'
+    selector: 'security-detail',
+    imports: [
+        MatTabsModule,
+        MatSidenavModule,
+        MatDividerModule,
+        AccountSecurityDetailsSettings
+    ],
+    templateUrl: './my-security-information.component.html',
+    styleUrl: 'my-security-information.component.css'
 })
 export class MySecurityInformationComponent {
   indexSelected = 0;

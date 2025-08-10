@@ -11,19 +11,18 @@ import {AccountSecurityDetailService} from '../../../account-security-detail/dat
 import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
-  selector: 'questions-validation',
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatCardModule,
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    WheresLogoComponent
-  ],
-  templateUrl: './questions-validation.component.html',
-  styleUrl: '../../../shared/ui/shared-card.css'
+    selector: 'questions-validation',
+    imports: [
+        MatButtonModule,
+        MatIconModule,
+        MatInputModule,
+        MatCardModule,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        WheresLogoComponent
+    ],
+    templateUrl: './questions-validation.component.html',
+    styleUrl: '../../../shared/ui/shared-card.css'
 })
 export class QuestionsValidationComponent {
   form!: FormGroup;

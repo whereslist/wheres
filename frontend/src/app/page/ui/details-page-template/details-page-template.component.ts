@@ -6,16 +6,15 @@ import {MatButton} from "@angular/material/button";
 import {BaseFormPageComponent} from "../base-form-page/base-form.component";
 
 @Component({
-  selector: 'details-page-template',
-  standalone: true,
-  imports: [
-    GoBackButtonComponent,
-    ReusableFormComponent,
-    ReactiveFormsModule,
-    MatButton
-  ],
-  templateUrl: './details-page-template.component.html',
-  styleUrl: './details-page-template.component.css'
+    selector: 'details-page-template',
+    imports: [
+        GoBackButtonComponent,
+        ReusableFormComponent,
+        ReactiveFormsModule,
+        MatButton
+    ],
+    templateUrl: './details-page-template.component.html',
+    styleUrl: './details-page-template.component.css'
 })
 export class DetailsPageTemplateComponent extends BaseFormPageComponent {
 

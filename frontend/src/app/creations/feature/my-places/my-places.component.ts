@@ -11,18 +11,17 @@ import {MatRipple} from "@angular/material/core";
 import {SelectionPlaceService} from "../../../place/data-access/selection-place.service";
 
 @Component({
-  selector: 'my-place',
-  standalone: true,
-  imports: [
-    MatTableModule,
-    MatButtonModule,
-    MatIconModule,
-    RouterLink,
-    GoBackButtonComponent,
-    MatRipple
-  ],
-  templateUrl: './my-places.component.html',
-  styleUrl: './my-places.component.css'
+    selector: 'my-place',
+    imports: [
+        MatTableModule,
+        MatButtonModule,
+        MatIconModule,
+        RouterLink,
+        GoBackButtonComponent,
+        MatRipple
+    ],
+    templateUrl: './my-places.component.html',
+    styleUrl: './my-places.component.css'
 })
 export class MyPlacesComponent implements OnInit {
 

@@ -17,22 +17,21 @@ import {Router} from "@angular/router";
 import {SearchResponse} from "../../data-access/model/search-response";
 
 @Component({
-  selector: 'search-input',
-  standalone: true,
-  imports: [
-    FormsModule,
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatIconModule,
-    MatAutocompleteModule,
-    AsyncPipe,
-    MatButtonModule,
-    NgOptimizedImage,
-    SearchInputOptionCardComponent
-  ],
-  templateUrl: './search-input.component.html',
-  styleUrl: './search-input.component.css'
+    selector: 'search-input',
+    imports: [
+        FormsModule,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatIconModule,
+        MatAutocompleteModule,
+        AsyncPipe,
+        MatButtonModule,
+        NgOptimizedImage,
+        SearchInputOptionCardComponent
+    ],
+    templateUrl: './search-input.component.html',
+    styleUrl: './search-input.component.css'
 })
 export class SearchInputComponent implements OnInit {
 

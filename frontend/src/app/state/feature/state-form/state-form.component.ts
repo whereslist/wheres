@@ -9,17 +9,16 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
 @Component({
-  selector: 'state-form',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatAutocompleteModule,
-    AsyncPipe
-  ],
-  templateUrl: './state-form.component.html',
-  styleUrl: './state-form.component.css'
+    selector: 'state-form',
+    imports: [
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatAutocompleteModule,
+        AsyncPipe
+    ],
+    templateUrl: './state-form.component.html',
+    styleUrl: './state-form.component.css'
 })
 export class StateFormComponent implements OnInit, OnChanges {
   @Output() stateIdSubmit= new EventEmitter<number>();

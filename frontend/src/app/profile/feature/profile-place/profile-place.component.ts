@@ -6,13 +6,12 @@ import {ProfileComponent} from "../profile/profile.component";
 import {Panel} from "../../data-access/profile-panel.enum";
 
 @Component({
-  selector: 'profile-place',
-  standalone: true,
-  imports: [
-    ProfileComponent
-  ],
-  templateUrl: './profile-place.component.html',
-  styleUrl: './profile-place.component.css'
+    selector: 'profile-place',
+    imports: [
+        ProfileComponent
+    ],
+    templateUrl: './profile-place.component.html',
+    styleUrl: './profile-place.component.css'
 })
 export class ProfilePlaceComponent {
 

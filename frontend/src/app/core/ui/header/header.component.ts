@@ -18,26 +18,25 @@ import {MatTooltipModule} from "@angular/material/tooltip";
 import {AuthenticationService} from "../../../authentication/data-access/authentication.service";
 
 @Component({
-  selector: 'wheres-header',
-  standalone: true,
-  imports: [
-    CommonModule,
-    MatToolbarModule,
-    SearchInputComponent,
-    RouterLink,
-    MatButton,
-    MatDivider,
-    MatMenuItem,
-    MatButtonModule,
-    MatMenuModule,
-    MatDividerModule,
-    MatIconModule,
-    MatTooltipModule,
-    MatSlideToggleModule,
-    AvatarComponent
-  ],
-  templateUrl: './header.component.html',
-  styleUrl: './header.component.css'
+    selector: 'wheres-header',
+    imports: [
+        CommonModule,
+        MatToolbarModule,
+        SearchInputComponent,
+        RouterLink,
+        MatButton,
+        MatDivider,
+        MatMenuItem,
+        MatButtonModule,
+        MatMenuModule,
+        MatDividerModule,
+        MatIconModule,
+        MatTooltipModule,
+        MatSlideToggleModule,
+        AvatarComponent
+    ],
+    templateUrl: './header.component.html',
+    styleUrl: './header.component.css'
 })
 export class HeaderComponent implements OnInit {
 

@@ -6,14 +6,13 @@ import {ProfilePlaceComponent} from '../profile-place/profile-place.component';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 
 @Component({
-  selector: 'profile-operator',
-  standalone: true,
-  imports: [
-    ProfilePersonComponent,
-    ProfilePlaceComponent
-  ],
-  templateUrl: './profile-operator.component.html',
-  styleUrl: './profile-operator.component.css'
+    selector: 'profile-operator',
+    imports: [
+        ProfilePersonComponent,
+        ProfilePlaceComponent
+    ],
+    templateUrl: './profile-operator.component.html',
+    styleUrl: './profile-operator.component.css'
 })
 export class ProfileOperatorComponent implements OnInit {
 

@@ -6,15 +6,14 @@ import {OpeningHourFormComponent} from '../../ui/opening-hour-form/opening-hour-
 import {ClosedDayRequest} from '../../data-access/model/closed-day-request';
 
 @Component({
-  selector: 'weekly-opening-hour',
-  standalone: true,
-  imports: [
-    OpeningHourFormComponent,
-    ReactiveFormsModule,
-    MatCheckboxModule
-  ],
-  templateUrl: './weekly-opening-hour.component.html',
-  styleUrl: './weekly-opening-hour.component.css'
+    selector: 'weekly-opening-hour',
+    imports: [
+        OpeningHourFormComponent,
+        ReactiveFormsModule,
+        MatCheckboxModule
+    ],
+    templateUrl: './weekly-opening-hour.component.html',
+    styleUrl: './weekly-opening-hour.component.css'
 })
 export class WeeklyOpeningHourComponent implements OnInit {
 

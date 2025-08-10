@@ -8,16 +8,15 @@ import {SharedLanguageService} from "../../../language/data-access/shared-langua
 import {debounceTime, distinctUntilChanged} from "rxjs";
 
 @Component({
-  selector: 'nationality-form',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    FormsModule,
-    MatFormFieldModule,
-    MatInputModule
-  ],
-  templateUrl: './nationality-form.component.html',
-  styleUrl: './nationality-form.component.css'
+    selector: 'nationality-form',
+    imports: [
+        ReactiveFormsModule,
+        FormsModule,
+        MatFormFieldModule,
+        MatInputModule
+    ],
+    templateUrl: './nationality-form.component.html',
+    styleUrl: './nationality-form.component.css'
 })
 export class NationalityFormComponent implements OnInit {
 

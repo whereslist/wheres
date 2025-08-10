@@ -4,14 +4,13 @@ import {MatIconButton} from "@angular/material/button";
 import {MatIconModule} from "@angular/material/icon";
 
 @Component({
-  selector: 'go-back-button',
-  standalone: true,
-  imports: [
-    MatIconButton,
-    MatIconModule
-  ],
-  templateUrl: './go-back-button.component.html',
-  styleUrl: './go-back-button.component.css'
+    selector: 'go-back-button',
+    imports: [
+        MatIconButton,
+        MatIconModule
+    ],
+    templateUrl: './go-back-button.component.html',
+    styleUrl: './go-back-button.component.css'
 })
 export class GoBackButtonComponent {
 

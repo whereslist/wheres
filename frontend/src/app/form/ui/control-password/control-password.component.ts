@@ -7,17 +7,16 @@ import {MatInputModule} from "@angular/material/input";
 import {FormField} from "../../data-access/model/form-field";
 
 @Component({
-  selector: 'app-control-password',
-  standalone: true,
-  imports: [
-    MatInputModule,
-    ReactiveFormsModule,
-    MatIconModule,
-    FormErrorComponent,
-    MatIconButton
-  ],
-  templateUrl: './control-password.component.html',
-  styleUrl: './control-password.component.css'
+    selector: 'app-control-password',
+    imports: [
+        MatInputModule,
+        ReactiveFormsModule,
+        MatIconModule,
+        FormErrorComponent,
+        MatIconButton
+    ],
+    templateUrl: './control-password.component.html',
+    styleUrl: './control-password.component.css'
 })
 export class ControlPasswordComponent implements OnInit {
   @Input() formGroup!: FormGroup;

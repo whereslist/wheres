@@ -7,17 +7,16 @@ import { MatIconModule } from '@angular/material/icon';
 import {LanguageSelectorComponent} from "../../../language/feature/language-selector/language-selector.component";
 
 @Component({
-  selector: 'navbar',
-  standalone: true,
-  imports: [
-    RouterLink,
-    MatButtonModule,
-    MatMenuModule,
-    MatDividerModule,
-    MatIconModule
-  ],
-  templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.css'
+    selector: 'navbar',
+    imports: [
+        RouterLink,
+        MatButtonModule,
+        MatMenuModule,
+        MatDividerModule,
+        MatIconModule
+    ],
+    templateUrl: './navbar.component.html',
+    styleUrl: './navbar.component.css'
 })
 export class NavbarComponent {
 

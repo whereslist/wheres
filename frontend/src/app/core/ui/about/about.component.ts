@@ -13,17 +13,16 @@ interface Feature {
 }
 
 @Component({
-  selector: 'about',
-  standalone: true,
-  imports: [
-    CommonModule,
-    MatButtonModule,
-    MatIconModule,
-    WheresLogoComponent,
-    RouterLink
-  ],
-  templateUrl: './about.component.html',
-  styleUrl: './about.component.css'
+    selector: 'about',
+    imports: [
+        CommonModule,
+        MatButtonModule,
+        MatIconModule,
+        WheresLogoComponent,
+        RouterLink
+    ],
+    templateUrl: './about.component.html',
+    styleUrl: './about.component.css'
 })
 export class AboutComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChildren('featureSection') featureSections!: QueryList<ElementRef>;

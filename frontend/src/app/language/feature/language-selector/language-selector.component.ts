@@ -6,13 +6,12 @@ import {LocalStorageService} from "../../../shared/data-access/local-storage.ser
 import {SharedLanguageService} from "../../data-access/shared-language.service";
 
 @Component({
-  selector: 'language-selector',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule
-  ],
-  templateUrl: './language-selector.component.html',
-  styleUrl: './language-selector.component.css'
+    selector: 'language-selector',
+    imports: [
+        ReactiveFormsModule
+    ],
+    templateUrl: './language-selector.component.html',
+    styleUrl: './language-selector.component.css'
 })
 export class LanguageSelectorComponent implements OnInit {
 

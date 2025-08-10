@@ -29,11 +29,10 @@ export function getRegisteredPage(type: string) {
 }
 
 @Component({
-  selector: 'dynamic-page',
-  standalone: true,
-  imports: [],
-  templateUrl: './dynamic-page.component.html',
-  styleUrl: './dynamic-page.component.css'
+    selector: 'dynamic-page',
+    imports: [],
+    templateUrl: './dynamic-page.component.html',
+    styleUrl: './dynamic-page.component.css'
 })
 export class DynamicPageComponent implements AfterViewInit {
 

@@ -6,13 +6,12 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {Observable} from "rxjs";
 
 @Component({
-  selector: 'update-pin-code',
-  standalone: true,
-  imports: [
-    DynamicPageComponent
-  ],
-  templateUrl: './update-pin-code.component.html',
-  styleUrls: ['../../../account/ui/account-form.component.css']
+    selector: 'update-pin-code',
+    imports: [
+        DynamicPageComponent
+    ],
+    templateUrl: './update-pin-code.component.html',
+    styleUrls: ['../../../account/ui/account-form.component.css']
 })
 export class UpdatePinCodeComponent {
 

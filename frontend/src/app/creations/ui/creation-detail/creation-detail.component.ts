@@ -9,17 +9,16 @@ import {SharedRoleService} from "../../../account/data-access/shared-role.servic
 import {combineLatest, Observable} from "rxjs";
 
 @Component({
-  selector: 'creation-detail',
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    MatCardModule,
-    RouterLink,
-    CommonModule,
-    RouterModule,
-  ],
-  templateUrl: './creation-detail.component.html',
-  styleUrl: './creation-detail.component.css'
+    selector: 'creation-detail',
+    imports: [
+        MatButtonModule,
+        MatCardModule,
+        RouterLink,
+        CommonModule,
+        RouterModule,
+    ],
+    templateUrl: './creation-detail.component.html',
+    styleUrl: './creation-detail.component.css'
 })
 export class CreationDetailComponent implements OnInit {
 

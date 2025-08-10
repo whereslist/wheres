@@ -3,11 +3,10 @@ import {DocumentResponse} from "../../data-access/model/document-response";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 
 @Component({
-  selector: 'search-principal-card',
-  standalone: true,
-  imports: [],
-  templateUrl: './search-principal-card.component.html',
-  styleUrl: './search-principal-card.component.css'
+    selector: 'search-principal-card',
+    imports: [],
+    templateUrl: './search-principal-card.component.html',
+    styleUrl: './search-principal-card.component.css'
 })
 export class SearchPrincipalCardComponent {
 

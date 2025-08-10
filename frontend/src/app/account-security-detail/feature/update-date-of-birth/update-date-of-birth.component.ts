@@ -7,13 +7,12 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {Observable} from "rxjs";
 
 @Component({
-  selector: 'app-update-date-of-birth',
-  standalone: true,
-  imports: [
-    DynamicPageComponent
-  ],
-  templateUrl: './update-date-of-birth.component.html',
-  styleUrls: ['../../../account/ui/account-form.component.css']
+    selector: 'app-update-date-of-birth',
+    imports: [
+        DynamicPageComponent
+    ],
+    templateUrl: './update-date-of-birth.component.html',
+    styleUrls: ['../../../account/ui/account-form.component.css']
 })
 export class UpdateDateOfBirthComponent implements OnInit {
 

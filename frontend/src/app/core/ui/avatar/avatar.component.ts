@@ -4,14 +4,13 @@ import {MatBottomSheet} from "@angular/material/bottom-sheet";
 import {PhotoUploadComponent} from "../../../shared/feature/photo-upload/photo-upload.component";
 
 @Component({
-  selector: 'avatar',
-  standalone: true,
-  imports: [
-    NgOptimizedImage,
-    NgStyle
-  ],
-  templateUrl: './avatar.component.html',
-  styleUrl: './avatar.component.css'
+    selector: 'avatar',
+    imports: [
+        NgOptimizedImage,
+        NgStyle
+    ],
+    templateUrl: './avatar.component.html',
+    styleUrl: './avatar.component.css'
 })
 export class AvatarComponent implements OnInit {
 

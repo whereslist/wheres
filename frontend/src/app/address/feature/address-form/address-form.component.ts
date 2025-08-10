@@ -10,20 +10,19 @@ import {AddressRequest} from '../../data-access/model/address-request';
 import {MatIconModule} from "@angular/material/icon";
 
 @Component({
-  selector: 'address-form',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    CountryFormComponent,
-    StateFormComponent,
-    CityFormComponent,
-    DistrictFormComponent,
-    MatIconModule
-  ],
-  templateUrl: './address-form.component.html',
-  styleUrl: './address-form.component.css'
+    selector: 'address-form',
+    imports: [
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        CountryFormComponent,
+        StateFormComponent,
+        CityFormComponent,
+        DistrictFormComponent,
+        MatIconModule
+    ],
+    templateUrl: './address-form.component.html',
+    styleUrl: './address-form.component.css'
 })
 export class AddressFormComponent implements OnInit {
 

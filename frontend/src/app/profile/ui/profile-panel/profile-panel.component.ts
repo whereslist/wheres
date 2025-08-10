@@ -5,15 +5,14 @@ import {CommonModule} from "@angular/common";
 import {Panel} from "../../data-access/profile-panel.enum";
 
 @Component({
-  selector: 'profile-panel',
-  standalone: true,
-  imports: [
-    CommonModule,
-    MatExpansionModule,
-    MatButtonModule
-  ],
-  templateUrl: './profile-panel.component.html',
-  styleUrl: './profile-panel.component.css'
+    selector: 'profile-panel',
+    imports: [
+        CommonModule,
+        MatExpansionModule,
+        MatButtonModule
+    ],
+    templateUrl: './profile-panel.component.html',
+    styleUrl: './profile-panel.component.css'
 })
 export class ProfilePanelsComponent {
   @Input() panels: Panel[] = [];

@@ -10,20 +10,19 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatDividerModule} from '@angular/material/divider';
 
 @Component({
-  selector: 'setting-detail',
-  standalone: true,
-  imports: [
-    MatSidenavModule,
-    MatButtonModule,
-    MatButtonToggleModule,
-    MatIconModule,
-    MatListModule,
-    CommonModule,
-    RouterModule,
-    MatDividerModule
-  ],
-  templateUrl: './settings-detail.component.html',
-  styleUrl: './settings-detail.component.css'
+    selector: 'setting-detail',
+    imports: [
+        MatSidenavModule,
+        MatButtonModule,
+        MatButtonToggleModule,
+        MatIconModule,
+        MatListModule,
+        CommonModule,
+        RouterModule,
+        MatDividerModule
+    ],
+    templateUrl: './settings-detail.component.html',
+    styleUrl: './settings-detail.component.css'
 })
 export class SettingsDetailComponent {
 

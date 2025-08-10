@@ -11,20 +11,19 @@ import { AccountService } from '../../../account/data-access/account.service';
 import { WheresLogoComponent } from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 
 @Component({
-  selector: 'app-find-account',
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatCardModule,
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    WheresLogoComponent,
-    //RouterLink
-  ],
-  templateUrl: './find-account.component.html',
-  styleUrl: '../../../shared/ui/shared-card.css'
+    selector: 'app-find-account',
+    imports: [
+        MatButtonModule,
+        MatIconModule,
+        MatInputModule,
+        MatCardModule,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        WheresLogoComponent,
+        //RouterLink
+    ],
+    templateUrl: './find-account.component.html',
+    styleUrl: '../../../shared/ui/shared-card.css'
 })
 export class FindAccountComponent {
   formFindAccount!: FormGroup;

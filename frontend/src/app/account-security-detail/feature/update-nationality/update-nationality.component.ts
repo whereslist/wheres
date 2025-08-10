@@ -8,12 +8,11 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {Observable} from "rxjs";
 
 @Component({
-  selector: 'update-nationality',
-  standalone: true,
-  imports: [
-    DynamicPageComponent
-  ],
-  templateUrl: './update-nationality.component.html',
+    selector: 'update-nationality',
+    imports: [
+        DynamicPageComponent
+    ],
+    templateUrl: './update-nationality.component.html'
 })
 export class UpdateNationalityComponent implements OnInit {
 

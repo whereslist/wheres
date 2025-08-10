@@ -6,11 +6,10 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {Observable} from "rxjs";
 
 @Component({
-  selector: 'app-update-password',
-  standalone: true,
-  imports: [DynamicPageComponent],
-  templateUrl: './update-password.component.html',
-  styleUrls: ['../../ui/account-form.component.css']
+    selector: 'app-update-password',
+    imports: [DynamicPageComponent],
+    templateUrl: './update-password.component.html',
+    styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdatePasswordComponent {
 

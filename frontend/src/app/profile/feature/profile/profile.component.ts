@@ -15,19 +15,18 @@ import {GoBackButtonComponent} from "../../../shared/ui/button/go-back-button/go
 import {SharedAccountService} from "../../../account/data-access/shared-account.service";
 
 @Component({
-  selector: 'profile',
-  standalone: true,
-  imports: [
-    CommonModule,
-    FollowButtonComponent,
-    IsOpenComponent,
-    AvatarComponent,
-    ProfilePanelsComponent,
-    ProfileTabsComponent,
-    GoBackButtonComponent,
-  ],
-  templateUrl: './profile.component.html',
-  styleUrl: './profile.component.css'
+    selector: 'profile',
+    imports: [
+        CommonModule,
+        FollowButtonComponent,
+        IsOpenComponent,
+        AvatarComponent,
+        ProfilePanelsComponent,
+        ProfileTabsComponent,
+        GoBackButtonComponent,
+    ],
+    templateUrl: './profile.component.html',
+    styleUrl: './profile.component.css'
 })
 export class ProfileComponent implements OnInit {
 

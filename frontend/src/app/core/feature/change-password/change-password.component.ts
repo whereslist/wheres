@@ -13,20 +13,19 @@ import {NavigationService} from "../../../shared/data-access/navigation.service"
 import {FormValidationService} from "../../../form/data-access/form-validation.service";
 
 @Component({
-  selector: 'change-password',
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatCardModule,
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    WheresLogoComponent,
-   // RouterLink
-  ],
-  templateUrl: './change-password.component.html',
-  styleUrl: '../../../shared/ui/shared-card.css'
+    selector: 'change-password',
+    imports: [
+        MatButtonModule,
+        MatIconModule,
+        MatInputModule,
+        MatCardModule,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        WheresLogoComponent,
+        // RouterLink
+    ],
+    templateUrl: './change-password.component.html',
+    styleUrl: '../../../shared/ui/shared-card.css'
 })
 export class ChangePasswordComponent {
 

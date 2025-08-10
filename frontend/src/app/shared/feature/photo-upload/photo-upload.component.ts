@@ -10,16 +10,15 @@ import {PhotoPreviewDialogComponent} from "../../ui/photo-preview-dialog/photo-p
 import {MatDialog} from "@angular/material/dialog";
 
 @Component({
-  selector: 'photo-upload',
-  standalone: true,
-  imports: [
-    MatBottomSheetModule,
-    MatButtonModule,
-    MatListModule,
-    MatIconModule
-  ],
-  templateUrl: './photo-upload.component.html',
-  styleUrls: ['./photo-upload.component.css']
+    selector: 'photo-upload',
+    imports: [
+        MatBottomSheetModule,
+        MatButtonModule,
+        MatListModule,
+        MatIconModule
+    ],
+    templateUrl: './photo-upload.component.html',
+    styleUrls: ['./photo-upload.component.css']
 })
 export class PhotoUploadComponent {
 

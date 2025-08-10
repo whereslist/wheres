@@ -13,19 +13,18 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {PageConfig} from "../../../page/data-access/model/page-config";
 
 @Component({
-  selector: 'login',
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatCardModule,
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    DynamicPageComponent
-  ],
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+    selector: 'login',
+    imports: [
+        MatButtonModule,
+        MatIconModule,
+        MatInputModule,
+        MatCardModule,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        DynamicPageComponent
+    ],
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
 

@@ -7,13 +7,12 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {Observable} from "rxjs";
 
 @Component({
-  selector: 'app-update-public-name',
-  standalone: true,
-  imports: [
-    DynamicPageComponent
-  ],
-  templateUrl: './update-public-name.component.html',
-  styleUrl: './update-public-name.component.css'
+    selector: 'app-update-public-name',
+    imports: [
+        DynamicPageComponent
+    ],
+    templateUrl: './update-public-name.component.html',
+    styleUrl: './update-public-name.component.css'
 })
 export class UpdatePublicNameComponent implements OnInit {
 

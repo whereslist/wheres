@@ -6,11 +6,10 @@ import { MatRadioModule } from '@angular/material/radio';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'create',
-  standalone: true,
-  imports: [ReactiveFormsModule, MatIcon, MatRadioModule, MatButtonModule],
-  templateUrl: './create.component.html',
-  styleUrl: './create.component.css'
+    selector: 'create',
+    imports: [ReactiveFormsModule, MatIcon, MatRadioModule, MatButtonModule],
+    templateUrl: './create.component.html',
+    styleUrl: './create.component.css'
 })
 export class CreateComponent implements OnInit {
   formBusiness!: FormGroup

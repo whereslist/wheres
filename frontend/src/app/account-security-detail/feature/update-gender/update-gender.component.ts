@@ -7,13 +7,12 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {Observable} from "rxjs";
 
 @Component({
-  selector: 'update-gender',
-  standalone: true,
-  imports: [
-    DynamicPageComponent
-  ],
-  templateUrl: './update-gender.component.html',
-  styleUrl: './update-gender.component.css'
+    selector: 'update-gender',
+    imports: [
+        DynamicPageComponent
+    ],
+    templateUrl: './update-gender.component.html',
+    styleUrl: './update-gender.component.css'
 })
 export class UpdateGenderComponent implements OnInit {
 

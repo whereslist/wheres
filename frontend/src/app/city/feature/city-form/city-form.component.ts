@@ -9,17 +9,16 @@ import { Observable, map, startWith } from 'rxjs';
 import { CityService } from '../../data-access/city.service';
 
 @Component({
-  selector: 'city-form',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatAutocompleteModule,
-    AsyncPipe
-  ],
-  templateUrl: './city-form.component.html',
-  styleUrl: './city-form.component.css'
+    selector: 'city-form',
+    imports: [
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatAutocompleteModule,
+        AsyncPipe
+    ],
+    templateUrl: './city-form.component.html',
+    styleUrl: './city-form.component.css'
 })
 export class CityFormComponent implements OnInit, OnChanges {
   @Output() cityIdSubmit= new EventEmitter<number>();

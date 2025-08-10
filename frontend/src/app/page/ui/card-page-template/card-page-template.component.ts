@@ -14,22 +14,21 @@ import {
 } from "@angular/material/card";
 
 @Component({
-  selector: 'app-card-page-template',
-  standalone: true,
-  imports: [
-    ReusableFormComponent,
-    ReactiveFormsModule,
-    MatButton,
-    MatCard,
-    MatCardContent,
-    MatCardFooter,
-    MatCardHeader,
-    MatCardSubtitle,
-    MatCardTitle,
-    MatCardActions
-  ],
-  templateUrl: './card-page-template.component.html',
-  styleUrl: './card-page-template.component.css'
+    selector: 'app-card-page-template',
+    imports: [
+        ReusableFormComponent,
+        ReactiveFormsModule,
+        MatButton,
+        MatCard,
+        MatCardContent,
+        MatCardFooter,
+        MatCardHeader,
+        MatCardSubtitle,
+        MatCardTitle,
+        MatCardActions
+    ],
+    templateUrl: './card-page-template.component.html',
+    styleUrl: './card-page-template.component.css'
 })
 export class CardPageTemplateComponent extends BaseFormPageComponent {
 

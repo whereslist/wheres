@@ -5,14 +5,13 @@ import {DatePipe} from '@angular/common';
 import {AccountDto} from "../../../account/data-access/model/account.dto";
 
 @Component({
-  selector: 'security-information-setting',
-  standalone: true,
-  imports: [
-    RouterLink,
-    DatePipe
-  ],
-  templateUrl: './account-security-details-settings.html',
-  styleUrls: ['../../../account/ui/account-form.component.css']
+    selector: 'security-information-setting',
+    imports: [
+        RouterLink,
+        DatePipe
+    ],
+    templateUrl: './account-security-details-settings.html',
+    styleUrls: ['../../../account/ui/account-form.component.css']
 })
 export class AccountSecurityDetailsSettings implements OnInit {
 

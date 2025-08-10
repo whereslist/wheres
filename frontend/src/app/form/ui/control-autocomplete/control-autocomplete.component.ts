@@ -8,18 +8,17 @@ import {debounceTime, distinctUntilChanged, map, Observable, startWith, take} fr
 import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
 
 @Component({
-  selector: 'app-control-autocomplete',
-  standalone: true,
-  imports: [
-    CommonModule,
-    AsyncPipe,
-    MatAutocompleteModule,
-    MatAutocompleteTrigger,
-    MatInputModule,
-    ReactiveFormsModule
-  ],
-  templateUrl: './control-autocomplete.component.html',
-  styleUrl: './control-autocomplete.component.css'
+    selector: 'app-control-autocomplete',
+    imports: [
+        CommonModule,
+        AsyncPipe,
+        MatAutocompleteModule,
+        MatAutocompleteTrigger,
+        MatInputModule,
+        ReactiveFormsModule
+    ],
+    templateUrl: './control-autocomplete.component.html',
+    styleUrl: './control-autocomplete.component.css'
 })
 export class ControlAutocompleteComponent implements OnInit {
 

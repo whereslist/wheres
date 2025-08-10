@@ -9,17 +9,16 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatInputModule } from '@angular/material/input';
 
 @Component({
-  selector: 'country-form',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatAutocompleteModule,
-    AsyncPipe
-  ],
-  templateUrl: './country-form.component.html',
-  styleUrl: './country-form.component.css'
+    selector: 'country-form',
+    imports: [
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatAutocompleteModule,
+        AsyncPipe
+    ],
+    templateUrl: './country-form.component.html',
+    styleUrl: './country-form.component.css'
 })
 export class CountryFormComponent implements OnInit {
   @Output() countryIdSubmit = new EventEmitter<number>();

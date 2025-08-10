@@ -27,30 +27,29 @@ import {CategoryFormComponent} from "../../../category/feature/category-form/cat
 import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
-  selector: 'new-place',
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatSelectModule,
-    MatCardModule,
-    ReactiveFormsModule,
-    MatAutocompleteModule,
-    MatFormFieldModule,
-    MatRadioModule,
-    MatCheckboxModule,
-    WheresLogoComponent,
-    CategoryFormComponent,
-    OpeningHourFormComponent,
-    WeeklyOpeningHourComponent,
-    AddressFormComponent,
-    RouterLink,
-    AsyncPipe,
-    CategoryFormComponent
-  ],
-  templateUrl: './new-place.component.html',
-  styleUrl: './new-place.component.css'
+    selector: 'new-place',
+    imports: [
+        MatButtonModule,
+        MatIconModule,
+        MatInputModule,
+        MatSelectModule,
+        MatCardModule,
+        ReactiveFormsModule,
+        MatAutocompleteModule,
+        MatFormFieldModule,
+        MatRadioModule,
+        MatCheckboxModule,
+        WheresLogoComponent,
+        CategoryFormComponent,
+        OpeningHourFormComponent,
+        WeeklyOpeningHourComponent,
+        AddressFormComponent,
+        RouterLink,
+        AsyncPipe,
+        CategoryFormComponent
+    ],
+    templateUrl: './new-place.component.html',
+    styleUrl: './new-place.component.css'
 })
 export class NewPlaceComponent implements OnInit {
 

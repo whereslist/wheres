@@ -7,18 +7,17 @@ import {MatIcon} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
 
 @Component({
-  selector: 'opening-hour-form',
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    MatInputModule,
-    MatIcon,
-    MatCheckboxModule,
-    MatFormFieldModule,
-    ReactiveFormsModule
-  ],
-  templateUrl: './opening-hour-form.component.html',
-  styleUrl: './opening-hour-form.component.css'
+    selector: 'opening-hour-form',
+    imports: [
+        MatButtonModule,
+        MatInputModule,
+        MatIcon,
+        MatCheckboxModule,
+        MatFormFieldModule,
+        ReactiveFormsModule
+    ],
+    templateUrl: './opening-hour-form.component.html',
+    styleUrl: './opening-hour-form.component.css'
 })
 export class OpeningHourFormComponent implements OnInit {
 

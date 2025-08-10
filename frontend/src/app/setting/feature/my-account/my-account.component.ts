@@ -7,16 +7,15 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
-  selector: 'my-account',
-  standalone: true,
-  imports: [
-    MatTabsModule,
-    AccountSettingsComponent,
-    MatSidenavModule,
-    MatDividerModule
-  ],
-  templateUrl: './my-account.component.html',
-  styleUrl: 'my-account.component.css',
+    selector: 'my-account',
+    imports: [
+        MatTabsModule,
+        AccountSettingsComponent,
+        MatSidenavModule,
+        MatDividerModule
+    ],
+    templateUrl: './my-account.component.html',
+    styleUrl: 'my-account.component.css'
 })
 export class MyAccountComponent {
   indexSelected = 0;

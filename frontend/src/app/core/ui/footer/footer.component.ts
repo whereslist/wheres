@@ -3,13 +3,13 @@ import {Router, RouterLink} from '@angular/router';
 import {LanguageSelectorComponent} from "../../../language/feature/language-selector/language-selector.component";
 
 @Component({
-  selector: 'footer',
-  standalone: true,
+    selector: 'footer',
     imports: [
-      RouterLink,
-      LanguageSelectorComponent],
-  templateUrl: './footer.component.html',
-  styleUrl: './footer.component.css'
+        RouterLink,
+        LanguageSelectorComponent
+    ],
+    templateUrl: './footer.component.html',
+    styleUrl: './footer.component.css'
 })
 export class FooterComponent {
 

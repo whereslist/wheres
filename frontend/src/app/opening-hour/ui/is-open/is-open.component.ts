@@ -6,16 +6,15 @@ import {NgStyle} from "@angular/common";
 import {OpeningHourDialogComponent} from "../opening-hour-dialog/opening-hour-dialog.component";
 
 @Component({
-  selector: 'is-open',
-  standalone: true,
-  imports: [
-    MatChipsModule,
-    MatTooltipModule,
-    OpeningHourDialogComponent,
-    NgStyle
-  ],
-  templateUrl: './is-open.component.html',
-  styleUrl: './is-open.component.css'
+    selector: 'is-open',
+    imports: [
+        MatChipsModule,
+        MatTooltipModule,
+        OpeningHourDialogComponent,
+        NgStyle
+    ],
+    templateUrl: './is-open.component.html',
+    styleUrl: './is-open.component.css'
 })
 export class IsOpenComponent {
 

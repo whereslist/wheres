@@ -11,16 +11,15 @@ interface TabConfig {
 }
 
 @Component({
-  selector: 'profile-tab',
-  standalone: true,
-  imports: [
-    CommonModule,
-    MatTabsModule,
-    MatDividerModule,
-    ProfilePostListComponent
-  ],
-  templateUrl: './profile-tab.component.html',
-  styleUrl: './profile-tab.component.css'
+    selector: 'profile-tab',
+    imports: [
+        CommonModule,
+        MatTabsModule,
+        MatDividerModule,
+        ProfilePostListComponent
+    ],
+    templateUrl: './profile-tab.component.html',
+    styleUrl: './profile-tab.component.css'
 })
 export class ProfileTabsComponent {
 }

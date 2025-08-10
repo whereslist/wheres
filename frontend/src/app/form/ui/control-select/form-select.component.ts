@@ -7,17 +7,16 @@ import {debounceTime, distinctUntilChanged} from "rxjs";
 import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
 
 @Component({
-  selector: 'app-control-select',
-  standalone: true,
-  imports: [
-    FormsModule,
-    MatFormField,
-    MatInput,
-    MatLabel,
-    ReactiveFormsModule
-  ],
-  templateUrl: './form-select.component.html',
-  styleUrl: './form-select.component.css'
+    selector: 'app-control-select',
+    imports: [
+        FormsModule,
+        MatFormField,
+        MatInput,
+        MatLabel,
+        ReactiveFormsModule
+    ],
+    templateUrl: './form-select.component.html',
+    styleUrl: './form-select.component.css'
 })
 export class FormSelectComponent implements OnInit {
 

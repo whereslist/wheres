@@ -9,17 +9,16 @@ import { DistrictResponse } from '../../data-access/district-response';
 import { DistrictService } from '../../data-access/district.service';
 
 @Component({
-  selector: 'district-form',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatAutocompleteModule,
-    AsyncPipe
-  ],
-  templateUrl: './district-form.component.html',
-  styleUrl: './district-form.component.css'
+    selector: 'district-form',
+    imports: [
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatAutocompleteModule,
+        AsyncPipe
+    ],
+    templateUrl: './district-form.component.html',
+    styleUrl: './district-form.component.css'
 })
 export class DistrictFormComponent implements OnInit, OnChanges {
 

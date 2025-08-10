@@ -10,19 +10,18 @@ import {FormSelectComponent} from "../../ui/control-select/form-select.component
 import {ControlTextInputComponent} from "../../ui/control-text-input/control-text-input.component";
 
 @Component({
-  selector: 'app-reusable-form',
-  standalone: true,
-  imports: [
-    ControlAutocompleteComponent,
-    FormCheckboxComponent,
-    ControlPasswordComponent,
-    FormPhotoComponent,
-    FormRadioGroupComponent,
-    FormSelectComponent,
-    ControlTextInputComponent
-  ],
-  templateUrl: './reusable-form.component.html',
-  styleUrls: ['./reusable-form.component.css']
+    selector: 'app-reusable-form',
+    imports: [
+        ControlAutocompleteComponent,
+        FormCheckboxComponent,
+        ControlPasswordComponent,
+        FormPhotoComponent,
+        FormRadioGroupComponent,
+        FormSelectComponent,
+        ControlTextInputComponent
+    ],
+    templateUrl: './reusable-form.component.html',
+    styleUrls: ['./reusable-form.component.css']
 })
 export class ReusableFormComponent {
 

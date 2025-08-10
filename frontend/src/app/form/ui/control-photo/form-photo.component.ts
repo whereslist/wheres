@@ -6,14 +6,13 @@ import {MatDialog} from "@angular/material/dialog";
 import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
 
 @Component({
-  selector: 'app-control-photo',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    AvatarComponent
-  ],
-  templateUrl: './form-photo.component.html',
-  styleUrl: './form-photo.component.css'
+    selector: 'app-control-photo',
+    imports: [
+        ReactiveFormsModule,
+        AvatarComponent
+    ],
+    templateUrl: './form-photo.component.html',
+    styleUrl: './form-photo.component.css'
 })
 export class FormPhotoComponent implements OnInit {
   @Input() formGroup!: FormGroup;

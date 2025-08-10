@@ -9,17 +9,16 @@ import { CategoryResponse } from '../../model/category-response';
 import { CategoryService } from '../../data-access/category.service';
 
 @Component({
-  selector: 'category-form',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatAutocompleteModule,
-    AsyncPipe
-  ],
-  templateUrl: './category-form.component.html',
-  styleUrl: './category-form.component.css'
+    selector: 'category-form',
+    imports: [
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatAutocompleteModule,
+        AsyncPipe
+    ],
+    templateUrl: './category-form.component.html',
+    styleUrl: './category-form.component.css'
 })
 export class CategoryFormComponent implements OnInit {
 
