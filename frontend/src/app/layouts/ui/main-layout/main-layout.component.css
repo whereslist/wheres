@@ -54,3 +54,25 @@
 .grid-right-sidebar::-webkit-scrollbar {
   display: none;
 }
+
+@media (max-width: 959px) and (min-width: 600px) {
+  .main-layout-grid {
+    grid-template-columns: 80px 1fr 240px;
+  }
+}
+
+@media (max-width: 599px) {
+  .main-layout-grid {
+    grid-template-areas:
+      "app-header"
+      "app-navbar"
+      "content";
+    grid-template-columns: 1fr;
+    padding-bottom: 60px;
+  }
+
+  .grid-left-sidebar,
+  .grid-right-sidebar {
+    display: none;
+  }
+}

@@ -26,10 +26,8 @@ import {BreakpointObserver, Breakpoints} from "@angular/cdk/layout";
   styleUrl: './settings-detail.component.css'
 })
 export class SettingsDetailComponent implements OnInit {
-  // Referência para o drawer no template
   @ViewChild('drawer') drawer!: MatDrawer;
 
-  // Propriedades para controlar o modo e a visibilidade
   public drawerMode: 'side' | 'over' = 'side';
   public isMobile = false;
 
@@ -38,14 +36,14 @@ export class SettingsDetailComponent implements OnInit {
 
   ngOnInit(): void {
     this.breakpointObserver
-      .observe([Breakpoints.XSmall, Breakpoints.Small]) // Breakpoints para mobile e tablets
+      .observe([Breakpoints.XSmall, Breakpoints.Small])
       .subscribe((result) => {
         this.isMobile = result.matches;
         if (this.isMobile) {
-          this.drawerMode = 'over'; // Em telas pequenas, o menu flutua
+          this.drawerMode = 'over';
           this.drawer?.close();
         } else {
-          this.drawerMode = 'side'; // Em telas grandes, o menu fica fixo
+          this.drawerMode = 'side';
           this.drawer?.open();
         }
       });
