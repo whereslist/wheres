@@ -1,0 +1,9 @@
+<div class="public-layout-container">
+  <app-header></app-header>
+  <app-navbar></app-navbar>
+  <main class="content-wrap">
+    <router-outlet></router-outlet>
+  </main>
+
+  <app-footer [isLoggedIn]="(user$ | async) !== null"></app-footer>
+</div>

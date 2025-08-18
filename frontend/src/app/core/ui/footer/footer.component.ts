@@ -3,7 +3,7 @@ import {Router, RouterLink} from '@angular/router';
 import {LanguageSelectorComponent} from "../../../language/feature/language-selector/language-selector.component";
 
 @Component({
-    selector: 'footer',
+    selector: 'app-footer',
     imports: [
         RouterLink,
         LanguageSelectorComponent

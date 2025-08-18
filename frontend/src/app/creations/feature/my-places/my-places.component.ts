@@ -2,7 +2,6 @@ import {Component, inject, OnInit} from '@angular/core';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 import {MatTableModule} from '@angular/material/table';
-import {RouterLink} from '@angular/router';
 import {PlaceResponse} from '../../../place/data-access/place-response';
 import {PlaceService} from '../../../place/data-access/place.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
@@ -11,17 +10,16 @@ import {MatRipple} from "@angular/material/core";
 import {SelectionPlaceService} from "../../../place/data-access/selection-place.service";
 
 @Component({
-    selector: 'my-place',
-    imports: [
-        MatTableModule,
-        MatButtonModule,
-        MatIconModule,
-        RouterLink,
-        GoBackButtonComponent,
-        MatRipple
-    ],
-    templateUrl: './my-places.component.html',
-    styleUrl: './my-places.component.css'
+  selector: 'my-place',
+  imports: [
+    MatTableModule,
+    MatButtonModule,
+    MatIconModule,
+    GoBackButtonComponent,
+    MatRipple
+  ],
+  templateUrl: './my-places.component.html',
+  styleUrl: './my-places.component.css'
 })
 export class MyPlacesComponent implements OnInit {
 

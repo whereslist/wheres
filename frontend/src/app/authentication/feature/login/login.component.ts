@@ -13,7 +13,7 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {PageConfig} from "../../../page/data-access/model/page-config";
 
 @Component({
-    selector: 'login',
+    selector: 'app-login',
     imports: [
         MatButtonModule,
         MatIconModule,
@@ -24,7 +24,7 @@ import {PageConfig} from "../../../page/data-access/model/page-config";
         DynamicPageComponent
     ],
     templateUrl: './login.component.html',
-    styleUrls: ['./login.component.css']
+    styleUrl: './login.component.css'
 })
 export class LoginComponent {
 
@@ -33,7 +33,7 @@ export class LoginComponent {
   public readonly pageConfig: PageConfig = {
     type: 'card',
     subtitle: 'Entrar',
-    title: 'WheresLogoComponent',
+    title: WheresLogoComponent,
     buttonMessage: 'Entrar'
   };
 

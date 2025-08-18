@@ -1,127 +1,95 @@
 import {Routes} from '@angular/router';
 
-import {CategoryComponent} from './category/feature/category/category.component';
 import {authGuard} from './core/data-access/auth.guard';
 import {HomeComponent} from './core/feature/home/home.component';
+import {FeedComponent} from './core/feature/feed/feed.component';
 import {LoginComponent} from './authentication/feature/login/login.component';
-import {PageNotFoundComponent} from './core/ui/page-not-found/page-not-found.component';
-import {FindAccountComponent} from './core/feature/find-account/find-account.component';
 import {CreateAccountComponent} from './account/feature/create-account/create-account.component';
+import {CategoryComponent} from './category/feature/category/category.component';
+import {SearchOverviewComponent} from "./search/feature/search-overview/search-overview.component";
+import {ProfilePersonComponent} from './profile/feature/profile-person/profile-person.component';
+import {ProfileOperatorComponent} from './profile/feature/profile-operator/profile-operator.component';
+import {FindAccountComponent} from './core/feature/find-account/find-account.component';
 import {QuestionsValidationComponent} from './core/feature/questions-validation/questions-validation.component';
 import {ChangePasswordComponent} from './core/feature/change-password/change-password.component';
-import {ProfileOperatorComponent} from './profile/feature/profile-operator/profile-operator.component';
 import {AboutComponent} from './core/ui/about/about.component';
-import {ProfilePersonComponent} from './profile/feature/profile-person/profile-person.component';
-import {SearchOverviewComponent} from "./search/feature/search-overview/search-overview.component";
-import {FeedComponent} from "./core/feature/feed/feed.component";
+import {PageNotFoundComponent} from './core/ui/page-not-found/page-not-found.component';
 
 export const APP_ROUTES: Routes = [
   {
-    path: 'search',
-    title: 'Search',
-    component: SearchOverviewComponent,
-    canActivate: [authGuard],
-    data: {isPublic: true}
+    path: 'search', title: 'Search', component: SearchOverviewComponent, canActivate: [authGuard],
+    data: {isPublic: true, layout: 'main'}
   },
   {
-    path: 'feed',
-    title: 'Feed',
-    component: FeedComponent,
-    canActivate: [authGuard],
-    data: {isLoggedInRequired: true}
+    path: 'categories', title: 'Categories', component: CategoryComponent, canActivate: [authGuard],
+    data: {isPublic: true, layout: 'public'}
   },
   {
-    path: 'categories',
-    title: 'Categories',
-    component: CategoryComponent,
-    canActivate: [authGuard],
-    data: {isPublic: true}
+    path: 'login', title: 'Login', component: LoginComponent, canActivate: [authGuard],
+    data: {layout: 'public'}
   },
   {
-    path: 'login',
-    title: 'Login',
-    component: LoginComponent,
-    canActivate: [authGuard],
+    path: 'register', title: 'Register', component: CreateAccountComponent, canActivate: [authGuard],
+    data: {layout: 'public'}
   },
   {
-    path: 'register',
-    title: 'Register',
-    component: CreateAccountComponent,
-    canActivate: [authGuard],
-  },
-  {
-    path: 'find-account',
-    title: 'Find account',
-    component: FindAccountComponent,
-    canActivate: [authGuard],
-  },
-  {
-    path: 'about',
-    title: 'Wheres',
-    component: AboutComponent,
-    canActivate: [authGuard],
+    path: 'find-account', title: 'Find account', component: FindAccountComponent, canActivate: [authGuard],
+    data: {layout: 'public'}
   },
   {
     path: 'questions-validation',
     title: 'Questions validation',
     component: QuestionsValidationComponent,
     canActivate: [authGuard],
+    data: {layout: 'public'}
   },
   {
-    path: 'change-password',
-    title: 'Change password',
-    component: ChangePasswordComponent,
-    canActivate: [authGuard],
+    path: 'change-password', title: 'Change password', component: ChangePasswordComponent, canActivate: [authGuard],
+    data: {layout: 'public'}
   },
   {
-    path: 'my-creations',
-    loadChildren: () => import('./creations/creations.routes').then(r => r.CREATION_ROUTES),
-    canActivateChild: [authGuard],
-    data: {isLoggedInRequired: true}
+    path: 'page-not-found', title: 'Page not found', component: PageNotFoundComponent, canActivate: [authGuard],
+    data: {layout: 'public'}
   },
   {
     path: 'create',
     loadChildren: () => import('./core/create.routes').then(r => r.CREATE_ROUTES),
     canActivateChild: [authGuard],
-    data: {isLoggedInRequired: true}
+    data: {isLoggedInRequired: true, layout: 'public'}
+  },
+  {
+    path: 'my-creations',
+    loadChildren: () => import('./creations/creations.routes').then(r => r.CREATION_ROUTES),
+    canActivateChild: [authGuard],
+    data: {isLoggedInRequired: true, layout: 'public'}
   },
   {
     path: 'settings',
     loadChildren: () => import('./setting/settings.routes').then(r => r.SETTINGS_ROUTES),
     canActivateChild: [authGuard],
-    data: {isLoggedInRequired: true}
+    data: {isLoggedInRequired: true, layout: 'settings'}
   },
   {
-    path: 'profile',
-    title: 'Profile',
-    component: ProfilePersonComponent,
-    canActivate: [authGuard],
-    data: {isLoggedInRequired: true}
+    path: 'feed', title: 'Feed', component: FeedComponent, canActivate: [authGuard],
+    data: {isLoggedInRequired: true, layout: 'main'}
   },
   {
-    path: 'page-not-found',
-    title: 'Page not found',
-    component: PageNotFoundComponent,
-    canActivate: [authGuard]
+    path: 'profile', title: 'Profile', component: ProfilePersonComponent, canActivate: [authGuard],
+    data: {isLoggedInRequired: true, layout: 'main'}
   },
   {
-    path: ':aliasName',
-    title: 'Profile',
-    component: ProfileOperatorComponent,
-    canActivate: [authGuard],
-    data: {isPublic: true}
+    path: 'about', title: 'Wheres', component: AboutComponent, canActivate: [authGuard]
   },
   {
-    path: '',
-    title: 'Wheres',
-    component: HomeComponent,
-    canActivate: [authGuard],
+    path: ':aliasName', title: 'Profile', component: ProfileOperatorComponent, canActivate: [authGuard],
+    data: {isPublic: true, layout: 'main'}
   },
   {
-    path: '**',
-    title: 'Page not found',
-    component: PageNotFoundComponent,
-    canActivate: [authGuard],
-    data: {isPublic: true}
+    path: '', title: 'Wheres', component: HomeComponent, canActivate: [authGuard],
+    data: {layout: 'main'}
+  },
+  {
+    path: '**', component: PageNotFoundComponent, canActivate: [authGuard],
+    data: {isPublic: true, layout: 'public'}
   }
 ];

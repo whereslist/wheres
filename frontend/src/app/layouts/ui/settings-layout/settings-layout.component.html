@@ -1,0 +1,13 @@
+<div class="settings-layout-grid">
+  <app-header class="grid-header"></app-header>
+  <app-navbar class="grid-navbar"></app-navbar>
+
+  <app-left-sidebar
+    class="grid-left-sidebar"
+    [isLoggedIn]="(user$ | async) !== null">
+  </app-left-sidebar>
+
+  <main class="grid-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

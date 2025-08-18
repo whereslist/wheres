@@ -15,7 +15,7 @@ import {GoBackButtonComponent} from "../../../shared/ui/button/go-back-button/go
 import {SharedAccountService} from "../../../account/data-access/shared-account.service";
 
 @Component({
-    selector: 'profile',
+    selector: 'app-profile',
     imports: [
         CommonModule,
         FollowButtonComponent,

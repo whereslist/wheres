@@ -6,15 +6,14 @@ import {NgStyle} from "@angular/common";
 import {OpeningHourDialogComponent} from "../opening-hour-dialog/opening-hour-dialog.component";
 
 @Component({
-    selector: 'is-open',
-    imports: [
-        MatChipsModule,
-        MatTooltipModule,
-        OpeningHourDialogComponent,
-        NgStyle
-    ],
-    templateUrl: './is-open.component.html',
-    styleUrl: './is-open.component.css'
+  selector: 'is-open',
+  imports: [
+    MatChipsModule,
+    MatTooltipModule,
+    NgStyle
+  ],
+  templateUrl: './is-open.component.html',
+  styleUrl: './is-open.component.css'
 })
 export class IsOpenComponent {
 
@@ -25,7 +24,7 @@ export class IsOpenComponent {
 
   openDialog() {
     this.dialog.open(OpeningHourDialogComponent, {
-      data: { openingHoursByDay: this.openingHoursByDay },
+      data: {openingHoursByDay: this.openingHoursByDay},
       backdropClass: 'mat-dialog-container'
     });
   }

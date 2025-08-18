@@ -5,7 +5,10 @@
         <mat-card-header>
           <div class="text">
             <mat-card-title>
-              {{ pageConfig.title }}
+              <ng-container *ngIf="titleComponent; else textTitle">
+                <ng-container *ngComponentOutlet="titleComponent"></ng-container>
+              </ng-container>
+              <ng-template #textTitle>{{ pageConfig.title }}</ng-template>
             </mat-card-title>
             <mat-card-subtitle>
               {{ pageConfig.subtitle }}

@@ -1,38 +1,53 @@
 .settings-container {
-    width: auto;
-    background: white;
+  height: 100%;
+  background-color: #ffffff;
 }
 
 .sidenav {
-    margin-top: 40px;
-    margin-left: 40px;
+  width: 25%;
+  min-width: 220px;
+  max-width: 280px;
+
+  border-right: 1px solid #eff3f4;
+  box-shadow: none !important;
 }
 
-.no-shadow {
-    box-shadow: none !important;
-}
-
-.fixed-drawer {
-    max-height: 300px;
-}
-
-.fixed-nav-list {
-    max-height: 80%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-}
-
-.vertical-toggle-group {
-    display: flex;
-    flex-direction: column;
+.settings-title {
+  font-size: 20px;
+  font-weight: 800;
+  padding: 16px 24px;
+  margin: 0;
 }
 
 .mat-list-item {
-    width: 100%;
-    box-sizing: border-box;
+  padding: 16px 24px !important;
+  font-size: 16px;
+  font-weight: 500;
+  color: #0f1419;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.mat-list-item:hover {
+  background-color: rgba(15, 20, 25, 0.05);
 }
 
 .active-link {
-    background-color: rgba(0, 0, 0, 0.1);
+  font-weight: 700;
+  color: #1d9bf0;
+  background-color: transparent !important;
+}
+
+.settings-content {
+  padding: 24px 32px;
+}
+
+mat-divider {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .settings-content {
+    padding: 16px;
+  }
 }

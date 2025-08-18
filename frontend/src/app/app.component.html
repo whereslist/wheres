@@ -1,14 +1,14 @@
-@if (mustShowHeader()) {
-  <wheres-header></wheres-header>
+@switch (layout) {
+  @case ('main') {
+    <app-main-layout></app-main-layout>
+  }
+  @case ('public') {
+    <app-public-layout></app-public-layout>
+  }
+  @case ('settings') {
+    <app-settings-layout></app-settings-layout>
+  }
+  @default {
+    <router-outlet></router-outlet>
+  }
 }
-@if (mustShowNavbar()) {
-  <navbar></navbar>
-}
-@if (mustShowSidebar()) {
-  <left-sidebar [isLoggedIn]="isLoggedIn"></left-sidebar>
-  <right-sidebar [isLoggedIn]="isLoggedIn"></right-sidebar>
-}
-<router-outlet></router-outlet>
-<div class="footer">
-  <footer [isLoggedIn]="isLoggedIn"></footer>
-</div>

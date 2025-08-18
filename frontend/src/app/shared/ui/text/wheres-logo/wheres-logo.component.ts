@@ -7,6 +7,6 @@ import { Component, Input } from '@angular/core';
     styleUrl: './wheres-logo.component.css'
 })
 export class WheresLogoComponent {
-  @Input() fontSize: string = 'inherit';
+  @Input() fontSize: string = 'x-large';
   @Input() wave: boolean = false;
 }

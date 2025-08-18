@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.settings-layout-grid {
+  display: grid;
+  grid-template-areas:
+    "app-header       app-header"
+    "app-navbar       app-navbar"
+    "app-left-sidebar content";
+
+  grid-template-rows: auto auto 1fr;
+  grid-template-columns: 240px 1fr;
+
+  height: 100vh;
+}
+
+.grid-header {
+  grid-area: app-header;
+}
+
+.grid-navbar {
+  grid-area: app-navbar;
+}
+
+.grid-left-sidebar {
+  grid-area: app-left-sidebar;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.grid-left-sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.grid-content {
+  grid-area: content;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.grid-content::-webkit-scrollbar {
+  display: none;
+}

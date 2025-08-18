@@ -18,7 +18,7 @@ import {MatTooltipModule} from "@angular/material/tooltip";
 import {AuthenticationService} from "../../../authentication/data-access/authentication.service";
 
 @Component({
-    selector: 'wheres-header',
+    selector: 'app-header',
     imports: [
         CommonModule,
         MatToolbarModule,

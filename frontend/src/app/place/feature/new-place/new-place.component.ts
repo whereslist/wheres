@@ -8,14 +8,11 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
 import {MatRadioModule} from '@angular/material/radio';
 import {MatSelectModule} from '@angular/material/select';
-import {Router, RouterLink} from '@angular/router';
-import {AsyncPipe} from '@angular/common';
+import {Router} from '@angular/router';
 import {MatAutocompleteModule} from '@angular/material/autocomplete';
-import {OpeningHourFormComponent} from '../../../opening-hour/ui/opening-hour-form/opening-hour-form.component';
 import {
   WeeklyOpeningHourComponent
 } from '../../../opening-hour/feature/weekly-opening-hour/weekly-opening-hour.component';
-import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import {OpeningHourRequest} from '../../../opening-hour/data-access/model/opening-hour-request';
 import {ClosedDayRequest} from '../../../opening-hour/data-access/model/closed-day-request';
 import {PlaceRequest} from '../../data-access/place-request';
@@ -27,29 +24,25 @@ import {CategoryFormComponent} from "../../../category/feature/category-form/cat
 import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
-    selector: 'new-place',
-    imports: [
-        MatButtonModule,
-        MatIconModule,
-        MatInputModule,
-        MatSelectModule,
-        MatCardModule,
-        ReactiveFormsModule,
-        MatAutocompleteModule,
-        MatFormFieldModule,
-        MatRadioModule,
-        MatCheckboxModule,
-        WheresLogoComponent,
-        CategoryFormComponent,
-        OpeningHourFormComponent,
-        WeeklyOpeningHourComponent,
-        AddressFormComponent,
-        RouterLink,
-        AsyncPipe,
-        CategoryFormComponent
-    ],
-    templateUrl: './new-place.component.html',
-    styleUrl: './new-place.component.css'
+  selector: 'new-place',
+  imports: [
+    MatButtonModule,
+    MatIconModule,
+    MatInputModule,
+    MatSelectModule,
+    MatCardModule,
+    ReactiveFormsModule,
+    MatAutocompleteModule,
+    MatFormFieldModule,
+    MatRadioModule,
+    MatCheckboxModule,
+    CategoryFormComponent,
+    WeeklyOpeningHourComponent,
+    AddressFormComponent,
+    CategoryFormComponent
+  ],
+  templateUrl: './new-place.component.html',
+  styleUrl: './new-place.component.css'
 })
 export class NewPlaceComponent implements OnInit {
 

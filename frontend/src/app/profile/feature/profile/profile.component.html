@@ -1,49 +1,48 @@
-<div class="global-horizontal-container">
-  @if (data) {
-    <section class="profile-container">
-      <div class="profile-info">
-        <header class="profile-header">
-          <h2>
-            @if (config.showBackButton) {
-              <go-back-button></go-back-button>
-            }
-            {{ data.name }}
-          </h2>
-          @if (config.showIsOpen) {
-            <is-open [isOpen]="data.isOpen" [openingHoursByDay]="data.openingHoursByDay"></is-open>
+@if (data) {
+  <section class="profile-container">
+    <div class="profile-info">
+      <header class="profile-header">
+        <h2>
+          @if (config.showBackButton) {
+            <go-back-button></go-back-button>
           }
-          @if (config.showFollowButton) {
-            <follow-button [isCurrentUser]="isCurrentUser"></follow-button>
-          }
-          <ng-content select="[extraHeader]"></ng-content>
-        </header>
-        @if (config.showCategory) {
-          <span class="profile-category">{{ data.category.name }}</span>
+          {{ data.name }}
+        </h2>
+        @if (config.showIsOpen) {
+          <is-open [isOpen]="data.isOpen" [openingHoursByDay]="data.openingHoursByDay"></is-open>
         }
-        <span class="profile-alias">&amp;{{ data.aliasName }}</span>
-        @if (data.description) {
-          <p class="profile-description">{{ data.description }}</p>
+        @if (config.showFollowButton) {
+          <follow-button [isCurrentUser]="isCurrentUser"></follow-button>
         }
+        <ng-content select="[extraHeader]"></ng-content>
+      </header>
+      @if (config.showCategory) {
+        <span class="profile-category">{{ data.category.name }}</span>
+      }
+      <span class="profile-alias">&amp;{{ data.aliasName }}</span>
+      @if (data.description) {
+        <p class="profile-description">{{ data.description }}</p>
+      }
+    </div>
+    <div class="profile-body">
+      <div class="info-container">
       </div>
-      <div class="profile-body">
-        <div class="info-container">
-        </div>
-        <avatar [name]="data.name" [photoUrl]="data.photoUrl"></avatar>
-      </div>
-    </section>
+      <avatar [name]="data.name" [photoUrl]="data.photoUrl"></avatar>
+    </div>
+  </section>
 
-    @if (config.panels?.length) {
-      <profile-panel
-        [panels]="config.panels || []"
-        [activePanel]="activePanel"
-        (panelSelected)="onPanelSelected($event)">
-        <ng-content select="[panelContent]"></ng-content>
-      </profile-panel>
-    }
-
-    @if (config.showTabs) {
-      <profile-tab>
-      </profile-tab>
-    }
+  @if (config.panels?.length) {
+    <profile-panel
+      [panels]="config.panels || []"
+      [activePanel]="activePanel"
+      (panelSelected)="onPanelSelected($event)">
+      <ng-content select="[panelContent]"></ng-content>
+    </profile-panel>
   }
-</div>
+
+  @if (config.showTabs) {
+    <profile-tab>
+    </profile-tab>
+  }
+}
+

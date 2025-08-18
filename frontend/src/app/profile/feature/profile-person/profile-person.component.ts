@@ -6,7 +6,7 @@ import {ProfileConfig} from "../../data-access/profile-config";
 import {Panel} from "../../data-access/profile-panel.enum";
 
 @Component({
-    selector: 'profile-person',
+    selector: 'app-profile-person',
     imports: [
         ProfileComponent
     ],

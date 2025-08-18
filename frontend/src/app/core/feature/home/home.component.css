@@ -1,28 +1,41 @@
-.home-container {
-	display: block;
-	text-align: center;
-  width: 100%;
-	height: 70%;
-  padding-top: 1.4%;
+:host {
+  display: block;
+  height: 100%;
 }
 
-.search-container{
-  margin: auto;
-  width: 50%;
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centraliza tudo horizontalmente */
+  justify-content: flex-start; /* Alinha o bloco de conteúdo no topo do container */
+
+  height: 100%;
+  box-sizing: border-box;
+  padding-top: 5vh;
+}
+
+.search-container {
+  width: 90%; /* Como no seu CSS antigo */
+  max-width: 700px; /* Boa prática: evita que a barra fique gigante em telas muito largas */
+  min-width: 100px; /* Boa prática: garante uma largura mínima em telas estreitas */
 }
 
 .logo-container {
-	display: flex;
-	justify-content: center;
-	align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px; /* Espaço entre o logo e a barra de busca */
 }
 
 .button {
+  text-align: center;
+  cursor: pointer;
   background-color: #e8e8e8;
-  margin: 1% auto 0;
   border-radius: 10px;
   padding: 10px;
-  cursor: pointer;
+  height: 36px;
+  min-width: 54px;
+  margin-top: 20px;
 }
 
 .button:hover {

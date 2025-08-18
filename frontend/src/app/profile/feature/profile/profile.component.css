@@ -1,31 +1,39 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
 .profile-container {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  padding: 20px;
-  max-width: 100%;
+  width: 100%;
 }
 
 .profile-info {
   flex: 1;
-  padding-right: 20px;
 }
 
 .profile-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
 
-  h2 {
-    margin: 0;
-    font-size: 24px;
-  }
+.profile-header h2 {
+  margin: 0;
+  font-size: 24px;
 }
 
 .profile-alias {
   font-size: 18px;
   color: #777;
   display: block;
+  margin-top: 4px;
 }
 
 .profile-description {
@@ -33,24 +41,21 @@
   color: #262626;
   line-height: 1.5;
   word-break: break-word;
+  margin-top: 12px;
 }
 
 .profile-category {
   font-style: italic;
   font-size: 18px;
   color: #777;
+  display: block;
+  margin-top: 8px;
 }
 
 .profile-body {
   display: flex;
-  align-items: start; /* Alinha os itens na mesma linha */
-  justify-content: space-between; /* Deixa os elementos nos extremos */
-  width: 100%; /* Garante que ocupe toda a largura disponível */
-  margin-top: 10px;
-}
-
-.info-container {
-  display: flex;
-  align-items: flex-start; /* Alinha o conteúdo ao início */
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: 20px;
 }
 

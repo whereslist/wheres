@@ -10,16 +10,15 @@ import {PhotoUploadComponent} from "../../../shared/feature/photo-upload/photo-u
 import {MatBottomSheet} from "@angular/material/bottom-sheet";
 
 @Component({
-    selector: 'person-setting',
-    imports: [
-        RouterLink,
-        MatIconModule,
-        DatePipe,
-        AvatarComponent,
-        PhotoUploadComponent
-    ],
-    templateUrl: './person-settings.component.html',
-    styleUrl: './person-settings.component.css'
+  selector: 'person-setting',
+  imports: [
+    RouterLink,
+    MatIconModule,
+    DatePipe,
+    AvatarComponent
+  ],
+  templateUrl: './person-settings.component.html',
+  styleUrl: './person-settings.component.css'
 })
 export class PersonSettingsComponent implements OnInit {
 

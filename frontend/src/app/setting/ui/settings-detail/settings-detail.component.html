@@ -1,21 +1,41 @@
-<mat-drawer-container class="settings-container" [hasBackdrop]="false" autosize>
-  <mat-drawer class="sidenav no-shadow fixed-drawer" #drawer mode="over" opened>
-    <mat-nav-list class="fixed-nav-list">
-      <mat-list-item routerLink="/settings/my-account" routerLinkActive="active-link">
+<mat-drawer-container class="settings-container" autosize>
+  <mat-drawer
+    class="sidenav"
+    #drawer
+    [mode]="drawerMode"
+    [opened]="!isMobile"
+  >
+    <mat-nav-list>
+      <h2 class="settings-title">Configurações</h2>
+      <mat-list-item
+        (click)="isMobile && drawer.close()"
+        routerLink="/settings/my-account"
+        routerLinkActive="active-link"
+      >
         Minha conta
       </mat-list-item>
-      <mat-divider></mat-divider>
-      <mat-list-item routerLink="/settings/my-profile" routerLinkActive="active-link">
+      <mat-list-item
+        (click)="isMobile && drawer.close()"
+        routerLink="/settings/my-profile"
+        routerLinkActive="active-link"
+      >
         Meu perfil pessoal
       </mat-list-item>
-      <mat-divider></mat-divider>
-      <mat-list-item routerLink="/settings/my-security" routerLinkActive="active-link">
+      <mat-list-item
+        (click)="isMobile && drawer.close()"
+        routerLink="/settings/my-security"
+        routerLinkActive="active-link"
+      >
         Segurança
       </mat-list-item>
-      <mat-divider></mat-divider>
     </mat-nav-list>
   </mat-drawer>
-  <mat-drawer-content>
+
+  <mat-drawer-content class="settings-content">
+    <button *ngIf="isMobile" mat-icon-button (click)="drawer.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+
     <router-outlet></router-outlet>
   </mat-drawer-content>
 </mat-drawer-container>

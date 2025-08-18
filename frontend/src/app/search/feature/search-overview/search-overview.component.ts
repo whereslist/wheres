@@ -1,5 +1,4 @@
 import {Component, inject, OnInit} from '@angular/core';
-import {AsyncPipe} from "@angular/common";
 import {SharedResultService} from "../../data-access/shared-result.service";
 import {ActivatedRoute} from "@angular/router";
 import {SearchService} from "../../data-access/search.service";
@@ -12,15 +11,14 @@ import {MatPaginatorModule, PageEvent} from "@angular/material/paginator";
 import {SearchResponse} from "../../data-access/model/search-response";
 
 @Component({
-    selector: 'search-overview',
-    imports: [
-        AsyncPipe,
-        SearchOverviewCardComponent,
-        SearchPrincipalCardComponent,
-        MatPaginatorModule
-    ],
-    templateUrl: './search-overview.component.html',
-    styleUrl: './search-overview.component.css'
+  selector: 'search-overview',
+  imports: [
+    SearchOverviewCardComponent,
+    SearchPrincipalCardComponent,
+    MatPaginatorModule
+  ],
+  templateUrl: './search-overview.component.html',
+  styleUrl: './search-overview.component.css'
 })
 export class SearchOverviewComponent implements OnInit {
 
@@ -29,7 +27,7 @@ export class SearchOverviewComponent implements OnInit {
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
 
-  searchResponse: SearchResponse = { results: [], totalHits: 0 };
+  searchResponse: SearchResponse = {results: [], totalHits: 0};
   query: string = '';
   pageSize: number = 15;
   currentPage: number = 0;
@@ -50,7 +48,7 @@ export class SearchOverviewComponent implements OnInit {
 
       if (this.sharedResultService.hasResults()) {
         this.sharedResultService.results$.pipe(take(1)).subscribe((data) => {
-          if(data) {
+          if (data) {
             this.searchResponse = data;
           }
           this.sharedResultService.clearResults();

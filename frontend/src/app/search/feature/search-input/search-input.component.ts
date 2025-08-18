@@ -4,34 +4,29 @@ import {MatIconModule} from '@angular/material/icon';
 import {SearchService} from "../../data-access/search.service";
 import {DocumentResponse} from "../../data-access/model/document-response";
 import {distinctUntilChanged, of, switchMap} from "rxjs";
-import {AsyncPipe, NgOptimizedImage} from "@angular/common";
 import {MatAutocompleteModule} from "@angular/material/autocomplete";
 import {MatFormFieldModule} from "@angular/material/form-field";
 import {MatInputModule} from "@angular/material/input";
 import {MatButtonModule} from "@angular/material/button";
-import {
-  SearchInputOptionCardComponent
-} from "../../ui/search-input-option-card/search-input-option-card.component";
+import {SearchInputOptionCardComponent} from "../../ui/search-input-option-card/search-input-option-card.component";
 import {SharedResultService} from "../../data-access/shared-result.service";
 import {Router} from "@angular/router";
 import {SearchResponse} from "../../data-access/model/search-response";
 
 @Component({
-    selector: 'search-input',
-    imports: [
-        FormsModule,
-        ReactiveFormsModule,
-        MatFormFieldModule,
-        MatInputModule,
-        MatIconModule,
-        MatAutocompleteModule,
-        AsyncPipe,
-        MatButtonModule,
-        NgOptimizedImage,
-        SearchInputOptionCardComponent
-    ],
-    templateUrl: './search-input.component.html',
-    styleUrl: './search-input.component.css'
+  selector: 'search-input',
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    MatAutocompleteModule,
+    MatButtonModule,
+    SearchInputOptionCardComponent
+  ],
+  templateUrl: './search-input.component.html',
+  styleUrl: './search-input.component.css'
 })
 export class SearchInputComponent implements OnInit {
 
@@ -40,7 +35,7 @@ export class SearchInputComponent implements OnInit {
   private sharedResultService = inject(SharedResultService);
   private searchService = inject(SearchService);
 
-  searchResponse: SearchResponse = { results: [], totalHits: 0 };
+  searchResponse: SearchResponse = {results: [], totalHits: 0};
   form!: FormGroup;
 
   constructor(private formBuilder: NonNullableFormBuilder,

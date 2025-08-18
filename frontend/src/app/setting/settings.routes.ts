@@ -18,17 +18,17 @@ export const SETTINGS_ROUTES: Routes = [
       {
         path: 'my-account',
         children: ACCOUNT_SETTINGS_ROUTES,
-        data: {isLoggedInRequired: true}
+        data: {isLoggedInRequired: true, layout: 'settings'}
       },
       {
         path: 'my-profile',
         children: PERSON_SETTINGS_ROUTES,
-        data: {isLoggedInRequired: true}
+        data: {isLoggedInRequired: true, layout: 'settings'}
       },
       {
         path: 'my-security',
         children: ACCOUNT_SECURITY_DETAILS_SETTINGS_ROUTES,
-        data: {isLoggedInRequired: true}
+        data: {isLoggedInRequired: true, layout: 'settings'}
       }
     ]
   }
