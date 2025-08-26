@@ -44,7 +44,7 @@ export class LoginComponent {
         type: 'text',
         label: 'Nome de usuário',
         appearance: 'fill',
-        showMessageValidation: false,
+        hideMessageValidation: true,
         validators: [
           {type: 'required'},
           {type: 'minLength', value: 6},
@@ -57,7 +57,7 @@ export class LoginComponent {
         type: 'password',
         label: 'Senha',
         appearance: 'fill',
-        showMessageValidation: false,
+        hideMessageValidation: true,
         validators: [
           {type: 'required'}
         ],

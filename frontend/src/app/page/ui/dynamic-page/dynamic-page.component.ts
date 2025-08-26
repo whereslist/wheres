@@ -11,6 +11,8 @@ import {CardPageTemplateComponent} from "../card-page-template/card-page-templat
 interface DynamicPageComponentInstance {
   formConfig: FormConfig;
   pageConfig: PageConfig;
+  pageSteps?: PageConfig[];
+  formSteps?: FormConfig[];
   initialData?: any;
   saveData?: (data: any) => Observable<any>;
   onSuccess?: () => void;
@@ -39,7 +41,8 @@ export class DynamicPageComponent implements AfterViewInit {
   @Input() pageConfig!: PageConfig;
   @Input() formConfig!: FormConfig;
   @Input() initialData?: any;
-
+  @Input() pageSteps?: PageConfig[];
+  @Input() formSteps?: FormConfig[];
   @Input() saveData!: (data: any) => Observable<any>;
   @Input() onSuccess?: () => void;
 
@@ -49,13 +52,15 @@ export class DynamicPageComponent implements AfterViewInit {
   ngAfterViewInit() {
     this.pageContainer.clear();
 
-    const component = getRegisteredPage(this.pageConfig.type);
+    const component = getRegisteredPage(this.pageConfig?.type || this.pageSteps?.[0]?.type || '');
     if (component) {
       const componentRef = this.pageContainer.createComponent(component);
       const instance = componentRef.instance as DynamicPageComponentInstance;
 
       instance.pageConfig = this.pageConfig;
       instance.formConfig = this.formConfig;
+      instance.pageSteps = this.pageSteps;
+      instance.formSteps = this.formSteps;
       instance.initialData = this.initialData;
       instance.saveData = this.saveData;
       instance.onSuccess = this.onSuccess;

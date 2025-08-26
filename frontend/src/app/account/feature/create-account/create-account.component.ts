@@ -1,113 +1,173 @@
 import {Component, inject} from '@angular/core';
-import {FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import {MatButtonModule} from '@angular/material/button';
-import {MatCardModule} from '@angular/material/card';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatIconModule} from '@angular/material/icon';
-import {MatInputModule} from '@angular/material/input';
-import {MatRadioModule} from '@angular/material/radio';
-import {MatCheckboxModule} from '@angular/material/checkbox';
-import {Router} from '@angular/router';
 import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import {AccountService} from '../../data-access/account.service';
 import {NewAccountDto} from '../../data-access/model/new-account.dto';
-import {NationalityFormComponent} from '../../../nationality/feature/nationality-form/nationality-form.component';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {AliasService} from "../../../alias/data-access/alias.service";
+import {PageConfig} from "../../../page/data-access/model/page-config";
+import {FormConfig} from "../../../form/data-access/model/form-config";
+import {Observable} from "rxjs";
+import {CommonModule} from "@angular/common";
+import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
+import {NationalityService} from "../../../nationality/data-access/nationality.service";
 
 @Component({
-    selector: 'create-account',
-    imports: [
-        MatButtonModule,
-        MatIconModule,
-        MatInputModule,
-        MatCardModule,
-        ReactiveFormsModule,
-        MatFormFieldModule,
-        MatRadioModule,
-        MatCheckboxModule,
-        WheresLogoComponent,
-        NationalityFormComponent
-    ],
-    templateUrl: './create-account.component.html',
-    styleUrl: './create-account.component.css'
+  selector: 'app-create-account',
+  imports: [
+    CommonModule,
+    DynamicPageComponent
+  ],
+  templateUrl: './create-account.component.html',
+  styleUrl: './create-account.component.css'
 })
 export class CreateAccountComponent {
 
   private accountService = inject(AccountService);
-  private aliasService = inject(AliasService);
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
+  private nationalityService = inject(NationalityService);
 
-  form!: FormGroup;
-  hidePassword = true;
-  hidePinCode = true;
-
-  currentPageIndex: number = 0;
-  pages: string[] = ['Cadastrar uma conta pessoal', 'Informações pessoais', 'Informações de login e recuperação'];
-
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
-    this.form = this.formBuilder.group({
-      agrees: [false, [Validators.requiredTrue]],
-      username: ['', [Validators.required, Validators.minLength(6)]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
-      firstName: ['', [Validators.required]],
-      dateOfBirth: ['', [Validators.required]],
-      gender: ['', [Validators.required]],
-      nationalityId: ['', [Validators.required]],
-      pinCode: ['', [Validators.required]],
-      personAliasName: ['', Validators.required]
-    });
-  }
-
-  onSubmit(): void {
-    this.accountService.create(this.form.value as NewAccountDto).subscribe(
-      {
-        next: () => {
-          this._snackBar.open('Conta criada com sucesso.', 'Ok');
-          this.navigationService.navigate('/login');
-        },
-        error: () => {
-          this._snackBar.open('Falha ao criar uma conta.', 'Fechar');
-        }
-      }
-    );
-  }
-
-  onNationalityChange(nationalityId: number): void {
-    this.form.get('nationalityId')?.setValue(nationalityId);
-  }
-
-  checkUsernameAvailability() {
-    this.aliasService.checkAvailability(this.form.value.username)
-      .subscribe(exists => {
-        if (this.form.value.username.length > 6) {
-          if (!exists.available) {
-            this._snackBar.open('Nome de usuário indisponível.', 'Fechar');
-          }
-        }
-      });
-  }
-
-  toGoBack(): void {
-    return this.navigationService.back();
-  }
-
-  goToPage(index: number) {
-    if (index >= 0 && index < this.pages.length) {
-      this.currentPageIndex = index;
-    } else {
-      this.toGoBack();
+  pageSteps: PageConfig[] = [
+    {
+      type: 'card',
+      title: WheresLogoComponent,
+      subtitle: 'Informações pessoais',
+    },
+    {
+      type: 'card',
+      title: WheresLogoComponent,
+      subtitle: 'Informações de login',
+    },
+    {
+      type: 'card',
+      title: WheresLogoComponent,
+      subtitle: 'Recuperação e termos',
+      buttonMessage: 'Cadastrar'
     }
-  }
+  ];
 
-  goToNextPage() {
-    this.goToPage(this.currentPageIndex + 1);
-  }
+  formSteps: FormConfig[] = [
+    {
+      fields: [
+        {
+          name: 'firstName',
+          type: 'text',
+          label: 'Primeiro nome',
+          appearance: 'fill',
+          validators: [
+            {type: 'required'}
+          ]
+        },
+        {
+          name: 'dateOfBirth',
+          type: 'date',
+          label: 'Data de nascimento',
+          appearance: 'fill',
+          validators: [
+            {type: 'required'}
+          ]
+        },
+        {
+          name: 'gender',
+          type: 'radio',
+          label: 'Gênero',
+          options: [
+            {value: 'F', label: 'Feminino'},
+            {value: 'M', label: 'Masculino'},
+            {value: 'N', label: 'Não informado'}
+          ],
+          validators: [
+            {type: 'required'}
+          ]
+        }
+      ]
+    },
+    {
+      fields: [
+        {
+          name: 'personAliasName',
+          type: 'text',
+          label: 'Apelido',
+          appearance: 'fill',
+          validators: [
+            {type: 'required'}
+          ],
+          asyncValidators: [
+            {
+              type: 'aliasAvailable',
+            }
+          ],
+          textPrefix: '&',
+        },
+        {
+          name: 'nationalityId',
+          type: 'select',
+          label: 'Nacionalidade',
+          appearance: 'fill',
+          items: () => this.nationalityService.list(),
+          validators: [
+            {type: 'required'}
+          ]
+        },
+        {
+          name: 'username',
+          type: 'text',
+          label: 'Nome de usuário',
+          appearance: 'fill',
+          validators: [
+            {type: 'required'},
+            {type: 'minLength', value: 6}
+          ],
+        },
+      ]
+    },
+    {
+      fields: [
+        {
+          name: 'password',
+          type: 'password',
+          label: 'Senha',
+          appearance: 'fill',
+          validators: [
+            {type: 'required'},
+            {type: 'minLength', value: 6}
+          ]
+        },
+        {
+          name: 'pinCode',
+          type: 'password',
+          label: 'Código PIN de 4 dígitos',
+          appearance: 'fill',
+          validators: [
+            {type: 'required'},
+            {type: 'minLength', value: 4},
+            {type: 'maxLength', value: 4},
+            {type: 'pattern', value: '[0-9]{4}', message: 'O código deve conter apenas números'}
+          ],
+          hintNumber: 4
+        },
+        {
+          name: 'agrees',
+          type: 'checkbox',
+          label: 'Concordo com os termos de uso',
+          validators: [
+            {type: 'requiredTrue'}
+          ]
+        }
+      ]
+    }
+  ];
 
-  goToPreviousPage() {
-    this.goToPage(this.currentPageIndex - 1);
-  }
+  public saveData = (data: any): Observable<any> => {
+    return this.accountService.create(data as NewAccountDto);
+  };
 
+  onSuccess = () => {
+    this._snackBar.open('Conta criada com sucesso.', 'Ok');
+    this.navigationService.navigate('/login');
+  };
+
+  onError = () => {
+    this._snackBar.open('Falha ao criar uma conta.', 'Fechar');
+  }
 }

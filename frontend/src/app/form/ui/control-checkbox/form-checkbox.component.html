@@ -1,9 +1,9 @@
-<div [formGroup]="formGroup">
-  @for (field of field.fields; track field.name) {
-    <p>
-      <mat-checkbox [formControlName]="field.name">
-        {{ field.label }}
-      </mat-checkbox>
-    </p>
+<div [formGroup]="formGroup" class="checkbox-container">
+  <mat-checkbox [formControlName]="field.name">
+    {{ field.label }}
+  </mat-checkbox>
+
+  @if (!field.hideMessageValidation) {
+    <form-error [formGroup]="formGroup" [field]="field"></form-error>
   }
 </div>

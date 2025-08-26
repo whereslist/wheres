@@ -1,6 +1,16 @@
-.card {
+:host {
+  display: block;
+  height: 100%;
+}
+
+.card-container {
   width: 400px;
-  height: 400px;
+}
+
+
+.text-header {
+  text-align: center;
+  flex-grow: 1;
 }
 
 .text {
@@ -25,6 +35,11 @@
 }
 
 .button {
+  display: block;
+  text-align: center;
+}
+
+.button-actions {
   display: block;
   text-align: center;
 }

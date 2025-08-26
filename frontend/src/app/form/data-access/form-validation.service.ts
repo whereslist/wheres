@@ -76,6 +76,10 @@ export class FormValidationService {
       return customMessages?.['pattern'] || 'Invalid format.';
     }
 
+    if (field?.hasError('aliasTaken')) {
+      return customMessages?.['aliasTaken'] || 'Este apelido já está em uso.';
+    }
+
     if (field?.hasError('fieldsMismatch') && field.errors) {
       return customMessages?.['matchField'] || 'The fields do not match.';
     }

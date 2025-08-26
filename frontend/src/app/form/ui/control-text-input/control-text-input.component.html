@@ -1,26 +1,27 @@
-<mat-label>{{ field.label }}</mat-label>
-<mat-form-field [appearance]=field.appearance! class="full-width" [formGroup]="formGroup">
+<div [formGroup]="formGroup">
   <mat-label>{{ field.label }}</mat-label>
-  @if (field.textPrefix) {
-    <span matTextPrefix>{{ field.textPrefix }}</span>
+  <mat-form-field [appearance]="field.appearance || 'outline'" class="full-width">
+    <mat-label>{{ field.label }}</mat-label>
+    @if (field.textPrefix) {
+      <span matTextPrefix>{{ field.textPrefix }}</span>
+    }
+    <input
+      matInput
+      #input
+      [type]="field.type!"
+      [formControlName]="field.name">
+    @if (field.hintNumber) {
+      <mat-hint align="end">{{ input.value.length }} / {{ field.hintNumber }}</mat-hint>
+    }
+    @if (field.icon) {
+      <mat-icon matSuffix>{{ field.icon }}</mat-icon>
+    }
+  </mat-form-field>
+  @if (!field.hideMessageValidation) {
+    <form-error
+      [formGroup]="formGroup"
+      [field]="field"
+    >
+    </form-error>
   }
-  <input
-    matInput
-    #input
-    [type]="field.type!"
-    [formControlName]="field.name">
-  @if (field.hint) {
-    <mat-hint align="end">{{ input.value.length }}</mat-hint>
-  }
-  @if (field.icon) {
-    <mat-icon matSuffix>{{ field.icon }}</mat-icon>
-  }
-</mat-form-field>
-@if (field.showMessageValidation) {
-  <form-error
-    [formGroup]="formGroup"
-    [field]="field"
-  >
-  </form-error>
-}
-
+</div>

@@ -1,55 +1,55 @@
 <div class="global-center-container">
-    <div class="card">
-        <mat-card>
-            <mat-card-content>
-                <mat-card-header>
-                    <div class="text">
-                        <mat-card-title>
-                            <!--logo-->
-                            <wheres-logo [fontSize]="'x-large'"></wheres-logo>
-                        </mat-card-title>
-                        <mat-card-subtitle>
-                            Questões de segurança
-                        </mat-card-subtitle>
-                    </div>
-                </mat-card-header>
+  <div class="card">
+    <mat-card>
+      <mat-card-content>
+        <mat-card-header>
+          <div class="text">
+            <mat-card-title>
+              <!--logo-->
+              <app-logo [fontSize]="'x-large'"></app-logo>
+            </mat-card-title>
+            <mat-card-subtitle>
+              Questões de segurança
+            </mat-card-subtitle>
+          </div>
+        </mat-card-header>
 
-                <form [formGroup]="form">
-                    <!--countryIDNumber-->
-                    <div class="input-group">
-                        <mat-label class="label">Digite o número de identificação</mat-label>
-                        <mat-form-field class="input">
-                            <mat-label>Se Brasil, CPF</mat-label>
-                            <input matInput [type]="'text'" formControlName="countryIDNumber">
-                        </mat-form-field>
-                    </div>
+        <form [formGroup]="form">
+          <!--countryIDNumber-->
+          <div class="input-group">
+            <mat-label class="label">Digite o número de identificação</mat-label>
+            <mat-form-field class="input">
+              <mat-label>Se Brasil, CPF</mat-label>
+              <input matInput [type]="'text'" formControlName="countryIDNumber">
+            </mat-form-field>
+          </div>
 
-                    <!--date of birth-->
-                    <div class="input-group">
-                        <mat-label>Data de nascimento</mat-label>
-                        <mat-form-field class="input">
-                            <mat-label>Digite a data</mat-label>
-                            <input matInput [type]="'date'" formControlName="dateOfBirth">
-                        </mat-form-field>
-                    </div>
+          <!--date of birth-->
+          <div class="input-group">
+            <mat-label>Data de nascimento</mat-label>
+            <mat-form-field class="input">
+              <mat-label>Digite a data</mat-label>
+              <input matInput [type]="'date'" formControlName="dateOfBirth">
+            </mat-form-field>
+          </div>
 
-                    <!--PIN code-->
-                    <div class="input-group">
-                        <mat-label>Código de 4 dígitos</mat-label>
-                        <mat-form-field hintLabel="4 dígitos">
-                            <mat-label>Digite seu código</mat-label>
-                            <input matInput #input formControlName="pinCode" minlength="4" maxlength="4">
-                            <mat-hint align="end">{{input.value.length}}/4</mat-hint>
-                        </mat-form-field>
-                    </div>
-                </form>
-                <mat-card-footer>
-                    <mat-card-actions class="button">
-                        <!--submit button-->
-                        <button type="submit" mat-raised-button color="warn" (click)="onClick()">Procurar</button>
-                    </mat-card-actions>
-                </mat-card-footer>
-            </mat-card-content>
-        </mat-card>
-    </div>
+          <!--PIN code-->
+          <div class="input-group">
+            <mat-label>Código de 4 dígitos</mat-label>
+            <mat-form-field hintLabel="4 dígitos">
+              <mat-label>Digite seu código</mat-label>
+              <input matInput #input formControlName="pinCode" minlength="4" maxlength="4">
+              <mat-hint align="end">{{ input.value.length }} / 4</mat-hint>
+            </mat-form-field>
+          </div>
+        </form>
+        <mat-card-footer>
+          <mat-card-actions class="button">
+            <!--submit button-->
+            <button type="submit" mat-raised-button color="warn" (click)="onClick()">Procurar</button>
+          </mat-card-actions>
+        </mat-card-footer>
+      </mat-card-content>
+    </mat-card>
+  </div>
 </div>

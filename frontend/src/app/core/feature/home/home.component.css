@@ -6,8 +6,8 @@
 .home-container {
   display: flex;
   flex-direction: column;
-  align-items: center; /* Centraliza tudo horizontalmente */
-  justify-content: flex-start; /* Alinha o bloco de conteúdo no topo do container */
+  align-items: center;
+  justify-content: flex-start;
 
   height: 100%;
   box-sizing: border-box;

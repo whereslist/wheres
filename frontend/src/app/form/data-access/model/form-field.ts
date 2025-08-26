@@ -1,6 +1,7 @@
 import {ValidatorConfig} from "./validator-config";
 
 import {Observable} from "rxjs";
+import {AsyncValidatorConfig} from "./async-validator-config";
 
 export interface Option {
   value: any;
@@ -13,12 +14,14 @@ export interface FormField {
   label: string;
   value?: string;
   appearance?: 'outline' | 'fill';
-  showMessageValidation?: boolean;
+  hideMessageValidation?: boolean;
   validators?: ValidatorConfig[];
+  asyncValidators?: AsyncValidatorConfig[];
   items?: (() => Observable<any>) | any[];
   options?: Option[];
   textPrefix?: string;
-  hint?: string;
+  hintText?: string;
+  hintNumber?: number;
   icon?: string;
   placeholder?: string;
   defaultValue?: any;

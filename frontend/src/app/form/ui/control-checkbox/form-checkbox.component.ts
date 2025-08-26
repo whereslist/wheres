@@ -2,13 +2,15 @@ import {Component, Input} from '@angular/core';
 import {MatCheckboxModule} from "@angular/material/checkbox";
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {FormField} from "../../data-access/model/form-field";
+import {FormErrorComponent} from "../form-error/form-error.component";
 
 @Component({
     selector: 'app-control-checkbox',
-    imports: [
-        MatCheckboxModule,
-        ReactiveFormsModule
-    ],
+  imports: [
+    MatCheckboxModule,
+    ReactiveFormsModule,
+    FormErrorComponent
+  ],
     templateUrl: './form-checkbox.component.html',
     styleUrl: './form-checkbox.component.css'
 })

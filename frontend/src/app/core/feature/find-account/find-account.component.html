@@ -1,36 +1,36 @@
 <div class="global-center-container">
-    <div class="card">
-        <mat-card>
-            <mat-card-content>
-                <mat-card-header>
-                    <div class="text">
-                        <mat-card-title>
-                            <!--logo-->
-                            <wheres-logo [fontSize]="'x-large'"></wheres-logo>
-                        </mat-card-title>
-                        <mat-card-subtitle>
-                            Recuperar informações
-                        </mat-card-subtitle>
-                    </div>
-                </mat-card-header>
+  <div class="card">
+    <mat-card>
+      <mat-card-content>
+        <mat-card-header>
+          <div class="text">
+            <mat-card-title>
+              <!--logo-->
+              <app-logo [fontSize]="'x-large'"></app-logo>
+            </mat-card-title>
+            <mat-card-subtitle>
+              Recuperar informações
+            </mat-card-subtitle>
+          </div>
+        </mat-card-header>
 
-                <form [formGroup]="formFindAccount">
-                    <!--username-->
-                    <div class="input-group">
-                        <mat-label class="label">Digite o seu nome de usuário</mat-label>
-                        <mat-form-field class="input">
-                            <mat-label>Exemplo: wheres123</mat-label>
-                            <input matInput [type]="'text'" autocomplete="find-username" formControlName="username">
-                        </mat-form-field>
-                    </div>
-                </form>
-                <mat-card-footer>
-                    <mat-card-actions class="button">
-                        <!--submit button-->
-                        <button type="submit" mat-raised-button color="warn" (click)="onClick()">Procurar</button>
-                    </mat-card-actions>
-                </mat-card-footer>
-            </mat-card-content>
-        </mat-card>
-    </div>
+        <form [formGroup]="formFindAccount">
+          <!--username-->
+          <div class="input-group">
+            <mat-label class="label">Digite o seu nome de usuário</mat-label>
+            <mat-form-field class="input">
+              <mat-label>Exemplo: wheres123</mat-label>
+              <input matInput [type]="'text'" autocomplete="find-username" formControlName="username">
+            </mat-form-field>
+          </div>
+        </form>
+        <mat-card-footer>
+          <mat-card-actions class="button">
+            <!--submit button-->
+            <button type="submit" mat-raised-button color="warn" (click)="onClick()">Procurar</button>
+          </mat-card-actions>
+        </mat-card-footer>
+      </mat-card-content>
+    </mat-card>
+  </div>
 </div>

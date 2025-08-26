@@ -1,13 +1,26 @@
-import {Injectable} from "@angular/core";
-import {FormBuilder, FormGroup, ValidatorFn, Validators} from "@angular/forms";
+import {inject, Injectable} from "@angular/core";
+import {
+  AbstractControl,
+  AsyncValidatorFn,
+  FormBuilder,
+  FormGroup,
+  ValidationErrors,
+  ValidatorFn,
+  Validators
+} from "@angular/forms";
 import {FormField} from "./model/form-field";
 import {ValidatorConfig} from "./model/validator-config";
 import {CustomValidators} from "./custom-validators";
+import {AliasService} from "../../alias/data-access/alias.service";
+import {AsyncValidatorConfig} from "./model/async-validator-config";
+import {catchError, map, Observable, of, switchMap, timer} from "rxjs";
 
 @Injectable({
   providedIn: 'root'
 })
 export class FormFactoryService {
+
+  private aliasService = inject(AliasService);
 
   constructor(private formBuilder: FormBuilder) {
   }
@@ -29,7 +42,8 @@ export class FormFactoryService {
       } else {
         acc[field.name] = [
           field.defaultValue || '',
-          this.mapValidators(field.validators || [])
+          this.mapValidators(field.validators || []),
+          this.mapAsyncValidators(field.asyncValidators || [])
         ];
       }
       return acc;
@@ -43,6 +57,8 @@ export class FormFactoryService {
       switch (config.type) {
         case 'required':
           return Validators.required;
+        case 'requiredTrue':
+          return Validators.requiredTrue;
         case 'minLength':
           return Validators.minLength(config.value);
         case 'maxLength':
@@ -59,6 +75,33 @@ export class FormFactoryService {
           throw new Error(`Validator type "${config.type}" is not supported.`);
       }
     });
+  }
+
+  private mapAsyncValidators(asyncValidatorConfigs: AsyncValidatorConfig[]): AsyncValidatorFn[] {
+    return asyncValidatorConfigs.map(config => {
+      switch (config.type) {
+        case 'aliasAvailable':
+          return this.aliasAvailableValidator();
+        default:
+          throw new Error(`Async validator type "${config.type}" is not supported.`);
+      }
+    });
+  }
+
+  private aliasAvailableValidator(): AsyncValidatorFn {
+    return (control: AbstractControl): Observable<ValidationErrors | null> => {
+      if (!control.value) {
+        return of(null);
+      }
+      return timer(500).pipe(
+        switchMap(() =>
+          this.aliasService.checkAvailability(control.value).pipe(
+            map(response => (response.available ? null : { aliasTaken: true })),
+            catchError(() => of(null))
+          )
+        )
+      );
+    };
   }
 
 }
