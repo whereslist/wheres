@@ -22,15 +22,23 @@ export class UpdateNameSurnameComponent {
     footer: 'Ao salvar, seu nome e sobrenome da sua conta serão atualizados.'
   };
 
-  public formConfig: FormConfig = {
+  public readonly formConfig: FormConfig = {
     fields: [
       {
-        name: 'firstName', type: 'text', label: 'Nome', appearance: 'outline',
+        name: 'firstName',
+        type: 'text',
+        label: 'Nome',
+        hideLabel: true,
+        appearance: 'outline',
         validators: [{type: 'required'}],
         icon: 'edit'
       },
       {
-        name: 'lastName', type: 'text', label: 'Sobrenome', appearance: 'outline',
+        name: 'lastName',
+        type: 'text',
+        label: 'Sobrenome',
+        hideLabel: true,
+        appearance: 'outline',
         icon: 'edit'
       }
     ]
@@ -48,6 +56,5 @@ export class UpdateNameSurnameComponent {
   public saveData = (data: any): Observable<any> => {
     return this.accountService.patchAccountDetails(data);
   };
-
 
 }

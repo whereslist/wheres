@@ -89,7 +89,7 @@ export class ProfileComponent implements OnInit {
 
   private handleData(data: any): void {
     this.data = data;
-    this.titleService.setTitle(`${this.data.name} (&${this.data.aliasName}) ~ Wheres`);
+    this.titleService.setTitle(`${this.data.profile.name} (&${this.data.aliasName}) ~ Wheres`);
   }
 
   private handleError(): void {

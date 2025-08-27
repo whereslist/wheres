@@ -33,7 +33,11 @@ export class UpdateAliasNameComponent implements OnInit {
     this.formConfig = {
       fields: [
         {
-          name: 'aliasName', type: 'text', label: 'Apelido', appearance: 'outline',
+          name: 'aliasName',
+          type: 'text',
+          label: 'Apelido',
+          hideLabel: true,
+          appearance: 'outline',
           validators: [
             {type: 'required'}
           ],

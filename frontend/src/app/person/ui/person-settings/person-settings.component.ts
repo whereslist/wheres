@@ -2,7 +2,7 @@ import {Component, inject, OnInit} from '@angular/core';
 import {FormGroup, NonNullableFormBuilder} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
 import {RouterLink} from '@angular/router';
-import {PersonResponse} from '../../data-access/model/person-response';
+import {PersonProfileDto} from '../../data-access/model/person-profile.dto';
 import {PersonService} from '../../data-access/person.service';
 import {DatePipe} from '@angular/common';
 import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
@@ -25,7 +25,7 @@ export class PersonSettingsComponent implements OnInit {
   private personService = inject(PersonService);
   private bottomSheet: MatBottomSheet = inject(MatBottomSheet);
 
-  person!: PersonResponse;
+  person!: PersonProfileDto;
   formPerson!: FormGroup;
 
   constructor(private formBuilder: NonNullableFormBuilder) {
@@ -40,13 +40,13 @@ export class PersonSettingsComponent implements OnInit {
     this.personService.getCurrentPerson().subscribe(data => {
       this.person = data;
       this.formPerson.patchValue({
-        photoUrl: data.photoUrl,
+        photoUrl: data.profile.photoUrl,
       });
     });
   }
 
   updatePhotoUrl(newPhotoUrl: string): void {
-    this.person.photoUrl = newPhotoUrl;
+    this.person.profile.photoUrl = newPhotoUrl;
     this.formPerson.get('photoUrl')?.patchValue(newPhotoUrl);
   }
 

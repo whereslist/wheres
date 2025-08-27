@@ -6,7 +6,7 @@
           @if (config.showBackButton) {
             <go-back-button></go-back-button>
           }
-          {{ data.name }}
+          {{ data.profile.name }}
         </h2>
         @if (config.showIsOpen) {
           <is-open [isOpen]="data.isOpen" [openingHoursByDay]="data.openingHoursByDay"></is-open>
@@ -20,14 +20,14 @@
         <span class="profile-category">{{ data.category.name }}</span>
       }
       <span class="profile-alias">&amp;{{ data.aliasName }}</span>
-      @if (data.description) {
-        <p class="profile-description">{{ data.description }}</p>
+      @if (data.profile.description) {
+        <p class="profile-description">{{ data.profile.description }}</p>
       }
     </div>
     <div class="profile-body">
       <div class="info-container">
       </div>
-      <avatar [name]="data.name" [photoUrl]="data.photoUrl"></avatar>
+      <avatar [name]="data.profile.name" [photoUrl]="data.profile.photoUrl"></avatar>
     </div>
   </section>
 

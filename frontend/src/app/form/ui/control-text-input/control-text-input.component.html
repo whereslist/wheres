@@ -1,5 +1,7 @@
 <div [formGroup]="formGroup">
-  <mat-label>{{ field.label }}</mat-label>
+  @if(!field.hideLabel) {
+    <mat-label>{{ field.label }}</mat-label>
+  }
   <mat-form-field [appearance]="field.appearance || 'outline'" class="full-width">
     <mat-label>{{ field.label }}</mat-label>
     @if (field.textPrefix) {

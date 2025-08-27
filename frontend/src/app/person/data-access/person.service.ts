@@ -2,7 +2,7 @@ import {HttpClient} from '@angular/common/http';
 import {inject, Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
 import {environment} from 'src/environments/environment';
-import {PersonResponse} from "./model/person-response";
+import {PersonProfileDto} from "./model/person-profile.dto";
 import {UpdatePersonDetailsRequestDto} from "./model/update-person-details-request.dto";
 
 @Injectable({
@@ -13,12 +13,12 @@ export class PersonService {
   private readonly url = environment.BASE_URL;
   private readonly httpClient: HttpClient = inject(HttpClient);
 
-  findByAliasName(aliasName: string): Observable<any> {
-    return this.httpClient.get<any>(`${this.url}/public/persons/by-alias/${aliasName}`);
+  findByAliasName(aliasName: string): Observable<PersonProfileDto> {
+    return this.httpClient.get<PersonProfileDto>(`${this.url}/public/persons/by-alias/${aliasName}`);
   }
 
-  getCurrentPerson(): Observable<PersonResponse> {
-    return this.httpClient.get<PersonResponse>(`${this.url}/auth/persons/me`);
+  getCurrentPerson(): Observable<PersonProfileDto> {
+    return this.httpClient.get<PersonProfileDto>(`${this.url}/auth/persons/me`);
   }
 
   patchAccountDetails(dto: UpdatePersonDetailsRequestDto): Observable<void> {

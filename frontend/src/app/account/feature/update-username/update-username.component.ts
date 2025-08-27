@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject} from '@angular/core';
 
 import {AccountService} from '../../data-access/account.service';
 import {FormConfig} from "../../../form/data-access/model/form-config";
@@ -8,15 +8,14 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {Observable} from "rxjs";
 
 @Component({
-    selector: 'update-username',
-    imports: [
-        DynamicPageComponent
-    ],
-    templateUrl: './update-username.component.html'
+  selector: 'update-username',
+  imports: [
+    DynamicPageComponent
+  ],
+  templateUrl: './update-username.component.html'
 })
-export class UpdateUsernameComponent implements OnInit {
+export class UpdateUsernameComponent {
 
-  public formConfig!: FormConfig;
   public readonly pageConfig: PageConfig = {
     type: 'details',
     title: 'Atualizar nome de usuário',
@@ -24,24 +23,30 @@ export class UpdateUsernameComponent implements OnInit {
     footer: 'Ao salvar, você usará o seu novo nome de usuário para entrar no Wheres.'
   };
 
+  public initialData: any;
+
   private accountService = inject(AccountService);
   private router = inject(Router);
 
-  ngOnInit() {
-    const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
-    this.formConfig = {
-      fields: [
-        {
-          name: 'username', type: 'text', label: 'Nome de usuário', appearance: 'outline',
-          validators: [
-            {type: 'required'}
-          ],
-          icon: 'edit'
-        }
-      ],
-      fetchData: data
-    };
+  constructor() {
+    this.initialData = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
   }
+
+  public formConfig: FormConfig = {
+    fields: [
+      {
+        name: 'username',
+        type: 'text',
+        label: 'Nome de usuário',
+        hideLabel: true,
+        appearance: 'outline',
+        validators: [
+          {type: 'required'}
+        ],
+        icon: 'edit'
+      }
+    ]
+  };
 
   saveData = (data: any): Observable<any> => {
     return this.accountService.patchUsername(data);

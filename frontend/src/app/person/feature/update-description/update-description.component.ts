@@ -32,7 +32,12 @@ export class UpdateDescriptionComponent implements OnInit {
     this.formConfig = {
       fields: [
         {
-          name: 'description', type: 'text', label: 'Descrição', appearance: 'outline', icon: 'edit'
+          name: 'description',
+          type: 'text',
+          label: 'Descrição',
+          hideLabel: true,
+          appearance: 'outline',
+          icon: 'edit'
         }
       ],
       fetchData: data

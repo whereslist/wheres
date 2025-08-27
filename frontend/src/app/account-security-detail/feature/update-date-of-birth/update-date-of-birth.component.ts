@@ -32,7 +32,11 @@ export class UpdateDateOfBirthComponent implements OnInit {
     this.formConfig = {
       fields: [
         {
-          name: 'dateOfBirth', type: 'date', label: 'Data de nascimento', appearance: 'outline',
+          name: 'dateOfBirth',
+          type: 'date',
+          label: 'Data de nascimento',
+          hideLabel: true,
+          appearance: 'outline',
           validators: [
             {type: 'required'}
           ],

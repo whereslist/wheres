@@ -14,6 +14,7 @@ export interface FormField {
   label: string;
   value?: string;
   appearance?: 'outline' | 'fill';
+  hideLabel?: boolean;
   hideMessageValidation?: boolean;
   validators?: ValidatorConfig[];
   asyncValidators?: AsyncValidatorConfig[];

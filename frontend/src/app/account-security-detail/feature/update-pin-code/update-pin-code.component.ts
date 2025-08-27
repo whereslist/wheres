@@ -27,7 +27,11 @@ export class UpdatePinCodeComponent {
   public readonly formConfig: FormConfig = {
     fields: [
       {
-        name: 'pinCode', type: 'password', label: 'Novo código de quatro dígitos', appearance: 'outline',
+        name: 'pinCode',
+        type: 'password',
+        label: 'Novo código de quatro dígitos',
+        hideLabel: true,
+        appearance: 'outline',
         validators: [
           {type: 'required'},
           {type: 'minLength', value: 4},

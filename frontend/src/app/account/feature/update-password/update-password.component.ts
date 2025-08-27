@@ -22,7 +22,11 @@ export class UpdatePasswordComponent {
   public readonly formConfig: FormConfig = {
     fields: [
       {
-        name: 'password', type: 'password', label: 'Nova senha', appearance: 'outline',
+        name: 'password',
+        type: 'password',
+        label: 'Nova senha',
+        hideLabel: true,
+        appearance: 'outline',
         validators: [
           {type: 'required'},
           {type: 'passwordStrength'},
@@ -30,7 +34,11 @@ export class UpdatePasswordComponent {
         icon: 'edit',
       },
       {
-        name: 'confirmPassword', type: 'password', label: 'Confirme a nova senha', appearance: 'outline',
+        name: 'confirmPassword',
+        type: 'password',
+        label: 'Confirme a nova senha',
+        hideLabel: true,
+        appearance: 'outline',
         validators: [
           {type: 'required'},
           {type: 'passwordStrength'},

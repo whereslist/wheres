@@ -6,7 +6,7 @@
     <!--Photo-->
     <div class="input-group">
       <div class="image-container" (click)="openActionsSheet()">
-        <avatar [name]="person.name" [photoUrl]="person.photoUrl"></avatar>
+        <avatar [name]="person.profile.name" [photoUrl]="person.profile.photoUrl"></avatar>
         <div class="edit-icon">
           <mat-icon>photo_camera</mat-icon>
         </div>
@@ -15,18 +15,18 @@
 
     <h4>Nome público</h4>
     <p>
-      {{ person.name }}
+      {{ person.profile.name }}
       <a [routerLink]="['/settings/my-profile/update-name']"
-         [state]="{data: {name: person.name}}">
+         [state]="{data: {name: person.profile.name}}">
         Alterar nome
       </a>
     </p>
 
     <h4>Descrição</h4>
     <p>
-      {{ person.description }}
+      {{ person.profile.description }}
       <a [routerLink]="['/settings/my-profile/update-description']"
-         [state]="{data:{description: person.description}}">
+         [state]="{data:{description: person.profile.description}}">
         Alterar descrição
       </a>
     </p>

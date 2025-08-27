@@ -32,7 +32,11 @@ export class UpdatePublicNameComponent implements OnInit {
     this.formConfig = {
       fields: [
         {
-          name: 'name', type: 'text', label: 'Nome público', appearance: 'outline',
+          name: 'name',
+          type: 'text',
+          label: 'Nome público',
+          hideLabel: true,
+          appearance: 'outline',
           validators: [
             {type: 'required'}
           ],
