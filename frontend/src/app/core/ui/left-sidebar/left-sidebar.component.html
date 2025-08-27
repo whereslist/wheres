@@ -1,91 +1,63 @@
-@if (!(isMobile$ | async)) {
-  <div
-    class="left-sidebar-container"
-    [class.collapsed]="(isSidebarCollapsed$ | async) ?? false"
-  >
-    <!-- Home -->
-    <button-link
-      link="/feed"
-      icon="home"
-      text="Início"
-      [exact]="true"
+<div
+  class="left-sidebar-container"
+  [class.collapsed]="(isSidebarCollapsed$ | async) ?? false"
+>
+  <!-- Home -->
+  <app-button-link
+    link="/feed"
+    icon="home"
+    text="Início"
+    [exact]="true"
+    [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+  </app-button-link>
+
+  <!-- Persons -->
+  <app-button-link
+    link="/persons"
+    icon="people"
+    text="Pessoas"
+    [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+  </app-button-link>
+
+  <!-- Places -->
+  <app-button-link
+    link="/places"
+    icon="location_on"
+    text="Lugares"
+    [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+  </app-button-link>
+
+  <!-- Events -->
+  <app-button-link
+    link="/events"
+    icon="event"
+    text="Eventos"
+    [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+  </app-button-link>
+
+  <!-- Products -->
+  <app-button-link
+    link="/products"
+    icon="shopping_bag"
+    text="Produtos"
+    [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+  </app-button-link>
+
+  <!-- Services -->
+  <app-button-link
+    link="/services"
+    icon="star_outline"
+    text="Serviços"
+    [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+  </app-button-link>
+
+  @if (isLoggedIn) {
+    <!-- Profile -->
+    <app-button-link
+      link="/profile"
+      icon="person"
+      text="Perfil"
       [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
-    </button-link>
-
-    <!-- Persons -->
-    <button-link
-      link="/persons"
-      icon="people"
-      text="Pessoas"
-      [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
-    </button-link>
-
-    <!-- Places -->
-    <button-link
-      link="/places"
-      icon="location_on"
-      text="Lugares"
-      [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
-    </button-link>
-
-    <!-- Events -->
-    <button-link
-      link="/events"
-      icon="event"
-      text="Eventos"
-      [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
-    </button-link>
-
-    <!-- Products -->
-    <button-link
-      link="/products"
-      icon="shopping_bag"
-      text="Produtos"
-      [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
-    </button-link>
-
-    <!-- Services -->
-    <button-link
-      link="/services"
-      icon="star_outline"
-      text="Serviços"
-      [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
-    </button-link>
-
-    @if (isLoggedIn) {
-      <!-- Profile -->
-      <button-link
-        link="/profile"
-        icon="person"
-        text="Perfil"
-        [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
-      </button-link>
-    }
-  </div>
-} @else {
-  <div class="bottom-nav-container">
-    <!-- Home -->
-    <button-link link="/feed" icon="home" text="Início" [isMobile]="true"></button-link>
-
-    <!-- Persons -->
-    <button-link link="/persons" icon="people" text="Pessoas" [isMobile]="true"></button-link>
-
-    <!-- Places -->
-    <button-link link="/places" icon="location_on" text="Lugares" [isMobile]="true"></button-link>
-
-    <!-- Events -->
-    <button-link link="/events" icon="event" text="Eventos" [isMobile]="true"></button-link>
-
-    <!-- Products -->
-    <button-link link="/products" icon="shopping_bag" text="Produtos" [isMobile]="true"></button-link>
-
-    <!-- Services -->
-    <button-link link="/services" icon="star_outline" text="Serviços" [isMobile]="true"></button-link>
-
-    @if (isLoggedIn) {
-      <!-- Profile -->
-      <button-link link="/profile" icon="person" text="Perfil" [isMobile]="true"></button-link>
-    }
-
-  </div>
-}
+    </app-button-link>
+  }
+</div>

@@ -1,7 +1,11 @@
-<div class="right-sidebar-container">
-  <button-link
+<div class="right-sidebar-container"
+     [class.collapsed]="(isSidebarCollapsed$ | async) ?? false"
+>
+  <app-button-link
     link="/categories"
     icon="bookmarks"
-    text="Categorias">
-  </button-link>
+    text="Categorias"
+    [exact]="true"
+    [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+  </app-button-link>
 </div>

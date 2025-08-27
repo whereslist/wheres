@@ -10,4 +10,9 @@
   <main class="grid-content">
     <router-outlet></router-outlet>
   </main>
+
+  @if (isMobile$ | async) {
+    <app-bottom-nav [isLoggedIn]="(user$ | async) !== null"></app-bottom-nav>
+  }
+
 </div>

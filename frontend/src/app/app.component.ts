@@ -8,6 +8,8 @@ import {filter} from "rxjs/operators";
 import {MainLayoutComponent} from "./layouts/ui/main-layout/main-layout.component";
 import {PublicLayoutComponent} from "./layouts/ui/public-layout/public-layout.component";
 import {SettingsLayoutComponent} from "./layouts/ui/settings-layout/settings-layout.component";
+import {LayoutService} from "./layouts/data-access/layout.service";
+import {BreakpointObserver, Breakpoints} from "@angular/cdk/layout";
 
 @Component({
   selector: 'app-root',
@@ -26,6 +28,8 @@ export class AppComponent implements OnInit {
   private localStorageService = inject(LocalStorageService);
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
+  private breakpointObserver = inject(BreakpointObserver);
+  private layoutService = inject(LayoutService);
 
   layout: 'main' | 'public' | 'settings' | null = null;
 
@@ -49,5 +53,21 @@ export class AppComponent implements OnInit {
     ).subscribe(data => {
       this.layout = data?.['layout'] ?? null;
     });
+
+    this.breakpointObserver.observe([Breakpoints.XSmall])
+      .subscribe(result => {
+        this.layoutService.setIsMobile(result.matches);
+        if (result.matches) {
+          this.layoutService.setIsSidebarCollapsed(false);
+        }
+      });
+
+    this.breakpointObserver.observe(['(max-width: 959px)'])
+      .subscribe(result => {
+        const isMobile = (this.layoutService.isMobile$ as any).value;
+        if (!isMobile) {
+          this.layoutService.setIsSidebarCollapsed(result.matches);
+        }
+      });
   }
 }

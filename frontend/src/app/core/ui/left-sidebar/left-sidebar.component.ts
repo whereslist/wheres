@@ -18,5 +18,4 @@ export class LeftSidebarComponent {
   @Input() isLoggedIn!: boolean;
   private layoutService = inject(LayoutService);
   isSidebarCollapsed$: Observable<boolean> = this.layoutService.isSidebarCollapsed$;
-  isMobile$: Observable<boolean> = this.layoutService.isMobile$;
 }

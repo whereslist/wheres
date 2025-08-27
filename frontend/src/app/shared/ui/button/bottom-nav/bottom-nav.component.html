@@ -1,0 +1,63 @@
+<div class="bottom-nav-container">
+  <!-- Home -->
+  <app-button-link
+    link="/feed"
+    icon="home"
+    text="Início"
+    [isMobile]="true">
+  </app-button-link>
+
+  <!-- Persons -->
+  <app-button-link
+    link="/persons"
+    icon="people"
+    text="Pessoas"
+    [isMobile]="true">
+  </app-button-link>
+
+  <!-- Places -->
+  <app-button-link
+    link="/places"
+    icon="location_on"
+    text="Lugares"
+    [isMobile]="true">
+  </app-button-link>
+
+  <!-- Events -->
+  <app-button-link
+    link="/events"
+    icon="event"
+    text="Eventos"
+    [isMobile]="true">
+  </app-button-link>
+
+  <!-- Products -->
+  <app-button-link
+    link="/products"
+    icon="shopping_bag"
+    text="Produtos"
+    [isMobile]="true">
+
+  </app-button-link>
+
+  <!-- Services -->
+  <app-button-link
+    link="/services"
+    icon="star_outline"
+    text="Serviços"
+    [isMobile]="true">
+
+  </app-button-link>
+
+  @if (isLoggedIn) {
+    <!-- Profile -->
+    <app-button-link
+      link="/profile"
+      icon="person"
+      text="Perfil"
+      [isMobile]="true">
+
+    </app-button-link>
+  }
+
+</div>

@@ -1,6 +1,6 @@
 :host {
   display: block;
-  height: 100%;
+  min-height: 100%;
 }
 
 .settings-layout-grid {
@@ -12,34 +12,45 @@
 
   grid-template-rows: auto auto 1fr;
   grid-template-columns: 240px 1fr;
-
-  height: 100vh;
+  min-height: 100vh;
 }
 
-.grid-header {
-  grid-area: app-header;
-}
-
-.grid-navbar {
-  grid-area: app-navbar;
-}
+.grid-header { grid-area: app-header; }
+.grid-navbar { grid-area: app-navbar; }
 
 .grid-left-sidebar {
   grid-area: app-left-sidebar;
   overflow-y: auto;
   scrollbar-width: none;
 }
-
-.grid-left-sidebar::-webkit-scrollbar {
-  display: none;
-}
+.grid-left-sidebar::-webkit-scrollbar { display: none; }
 
 .grid-content {
   grid-area: content;
   overflow-y: auto;
   scrollbar-width: none;
 }
+.grid-content::-webkit-scrollbar { display: none; }
 
-.grid-content::-webkit-scrollbar {
-  display: none;
+/* tablets */
+@media (max-width: 959px) and (min-width: 600px) {
+  .main-layout-grid {
+    grid-template-columns: 80px 1fr 240px;
+  }
+}
+
+@media (max-width: 599px)  {
+  .settings-layout-grid {
+    grid-template-areas:
+      "app-header"
+      "app-navbar"
+      "content";
+
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .grid-left-sidebar {
+    display: none;
+  }
 }

@@ -6,10 +6,10 @@ import {MatBadgeModule} from "@angular/material/badge";
 import {NgClass} from "@angular/common";
 
 @Component({
-    selector: 'button-link',
+  selector: 'app-button-link',
   imports: [MatButtonModule, MatBadgeModule, MatIconModule, RouterLink, NgClass, RouterLinkActive],
-    templateUrl: './button-link.component.html',
-    styleUrl: './button-link.component.css'
+  templateUrl: './button-link.component.html',
+  styleUrl: './button-link.component.css'
 })
 export class ButtonLinkComponent {
   @Input() link!: string;
@@ -25,6 +25,7 @@ export class ButtonLinkComponent {
   @Input() set badge(value: string) {
     this._badge = value || '';
   }
+
   get badge(): string {
     return this._badge;
   }

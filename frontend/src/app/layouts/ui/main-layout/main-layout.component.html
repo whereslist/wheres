@@ -15,4 +15,8 @@
     class="grid-right-sidebar"
     [isLoggedIn]="(user$ | async) !== null">
   </app-right-sidebar>
+
+  @if (isMobile$ | async) {
+    <app-bottom-nav [isLoggedIn]="(user$ | async) !== null"></app-bottom-nav>
+  }
 </div>
