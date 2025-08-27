@@ -45,9 +45,3 @@
 mat-divider {
   display: none;
 }
-
-@media (max-width: 768px) {
-  .settings-content {
-    padding: 16px;
-  }
-}

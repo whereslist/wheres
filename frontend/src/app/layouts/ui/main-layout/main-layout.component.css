@@ -56,7 +56,7 @@
 /* tablets */
 @media (max-width: 959px) and (min-width: 600px) {
   .main-layout-grid {
-    grid-template-columns: 80px 1fr 240px;
+    grid-template-columns: 80px 1fr 80px;
   }
 }
 

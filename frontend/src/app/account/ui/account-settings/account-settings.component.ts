@@ -4,7 +4,7 @@ import {AccountService} from '../../data-access/account.service';
 import {AccountDto} from '../../data-access/model/account.dto';
 
 @Component({
-    selector: 'account-setting',
+    selector: 'app-account-setting',
     imports: [
         RouterLink
     ],

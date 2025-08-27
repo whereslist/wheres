@@ -11,7 +11,7 @@ import {MatDividerModule} from '@angular/material/divider';
 import {BreakpointObserver, Breakpoints} from "@angular/cdk/layout";
 
 @Component({
-  selector: 'setting-detail',
+  selector: 'app-setting-detail',
   imports: [
     MatSidenavModule,
     MatButtonModule,

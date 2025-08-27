@@ -6,7 +6,7 @@ import {PersonSettingsComponent} from '../../../person/ui/person-settings/person
 import {MatDividerModule} from '@angular/material/divider';
 
 @Component({
-    selector: 'my-person',
+    selector: 'app-my-person',
     imports: [
         MatTabsModule,
         MatSidenavModule,

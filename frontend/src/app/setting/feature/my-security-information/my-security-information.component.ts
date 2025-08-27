@@ -5,7 +5,7 @@ import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 import { AccountSecurityDetailsSettings } from '../../../account-security-detail/ui/account-security-details-settings/account-security-details-settings';
 
 @Component({
-    selector: 'security-detail',
+    selector: 'app-security-detail',
     imports: [
         MatTabsModule,
         MatSidenavModule,
