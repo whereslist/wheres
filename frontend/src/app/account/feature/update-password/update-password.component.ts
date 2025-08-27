@@ -9,7 +9,6 @@ import {Observable} from "rxjs";
     selector: 'app-update-password',
     imports: [DynamicPageComponent],
     templateUrl: './update-password.component.html',
-    styleUrls: ['../../ui/account-form.component.css']
 })
 export class UpdatePasswordComponent {
 
@@ -19,6 +18,7 @@ export class UpdatePasswordComponent {
     description: 'Senha é a informação secreta usada para entrar no Wheres.',
     footer: 'Ao salvar, você usará a sua nova senha para entrar no Wheres.'
   };
+
   public readonly formConfig: FormConfig = {
     fields: [
       {

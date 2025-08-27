@@ -8,10 +8,8 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {Observable} from "rxjs";
 
 @Component({
-  selector: 'update-username',
-  imports: [
-    DynamicPageComponent
-  ],
+  selector: 'app-update-username',
+  imports: [DynamicPageComponent],
   templateUrl: './update-username.component.html'
 })
 export class UpdateUsernameComponent {
@@ -23,16 +21,7 @@ export class UpdateUsernameComponent {
     footer: 'Ao salvar, você usará o seu novo nome de usuário para entrar no Wheres.'
   };
 
-  public initialData: any;
-
-  private accountService = inject(AccountService);
-  private router = inject(Router);
-
-  constructor() {
-    this.initialData = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
-  }
-
-  public formConfig: FormConfig = {
+  public readonly formConfig: FormConfig = {
     fields: [
       {
         name: 'username',
@@ -47,6 +36,15 @@ export class UpdateUsernameComponent {
       }
     ]
   };
+
+  public initialData: any;
+
+  private accountService = inject(AccountService);
+  private router = inject(Router);
+
+  constructor() {
+    this.initialData = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
+  }
 
   saveData = (data: any): Observable<any> => {
     return this.accountService.patchUsername(data);

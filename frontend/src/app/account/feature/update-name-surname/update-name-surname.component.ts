@@ -7,11 +7,9 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {Observable} from "rxjs";
 
 @Component({
-    selector: 'update-name-surname',
-    imports: [
-        DynamicPageComponent
-    ],
-    templateUrl: './update-name-surname.component.html'
+  selector: 'update-name-surname',
+  imports: [DynamicPageComponent],
+  templateUrl: './update-name-surname.component.html'
 })
 export class UpdateNameSurnameComponent {
 

@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
 import {FormConfig} from "../../../form/data-access/model/form-config";
 import {NationalityService} from "../../../nationality/data-access/nationality.service";
@@ -8,44 +8,42 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {Observable} from "rxjs";
 
 @Component({
-    selector: 'update-nationality',
-    imports: [
-        DynamicPageComponent
-    ],
-    templateUrl: './update-nationality.component.html'
+  selector: 'update-nationality',
+  imports: [DynamicPageComponent],
+  templateUrl: './update-nationality.component.html'
 })
-export class UpdateNationalityComponent implements OnInit {
+export class UpdateNationalityComponent {
 
-  public formConfig!: FormConfig;
-  public pageConfig: PageConfig = {
+  public readonly pageConfig: PageConfig = {
     type: 'details',
     title: 'Atualizar nacionalidade',
     description: 'Nacionalidade é a informação pessoal usada para confirmar sua identidade no Wheres.',
     footer: 'Ao salvar, você usará a nacionalidade atualizada para confirmar sua identidade.'
   };
 
+  public readonly formConfig: FormConfig = {
+    fields: [
+      {
+        name: 'nationalityId',
+        validators: [
+          {type: 'required'}
+        ],
+        appearance: 'outline',
+        type: 'select',
+        label: 'Selecione sua nacionalidade',
+        items: () => this.nationalityService.list()
+      }
+    ],
+  };
+
+  public initialData: any;
+
   private accountSecurityDetailService: AccountSecurityDetailService = inject(AccountSecurityDetailService);
   private nationalityService = inject(NationalityService);
   private router = inject(Router);
 
-  ngOnInit() {
-    const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
-    this.formConfig = {
-      fields: [
-        {
-          name: 'nationalityId',
-          validators: [
-            {type: 'required'}
-          ],
-          appearance: 'outline',
-          type: 'select',
-          label: 'Selecione sua nacionalidade',
-          items: () => this.nationalityService.list()
-        }
-      ],
-      fetchData: data
-    };
-
+  constructor() {
+    this.initialData = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
   }
 
   saveData = (data: any): Observable<any> => {

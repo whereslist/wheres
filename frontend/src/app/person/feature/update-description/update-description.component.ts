@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {PersonService} from "../../data-access/person.service";
 import {FormConfig} from "../../../form/data-access/model/form-config";
 import {Router} from "@angular/router";
@@ -7,41 +7,39 @@ import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.c
 import {Observable} from "rxjs";
 
 @Component({
-    selector: 'app-update-description',
-    imports: [
-        DynamicPageComponent
-    ],
-    templateUrl: './update-description.component.html',
-    styleUrl: './update-description.component.css'
+  selector: 'app-update-description',
+  imports: [DynamicPageComponent],
+  templateUrl: './update-description.component.html',
 })
-export class UpdateDescriptionComponent implements OnInit {
+export class UpdateDescriptionComponent {
 
-  public formConfig!: FormConfig;
-  public pageConfig: PageConfig = {
+  public readonly pageConfig: PageConfig = {
     type: 'details',
     title: 'Atualizar descrição',
     description: 'Descrição é a descrição no seu perfil pessoal público no Wheres.',
     footer: 'Ao salvar, sua descrição será atualizada para a nova descrição.'
   };
 
+  public readonly formConfig: FormConfig = {
+    fields: [
+      {
+        name: 'description',
+        type: 'text',
+        label: 'Descrição',
+        hideLabel: true,
+        appearance: 'outline',
+        icon: 'edit'
+      }
+    ]
+  };
+
+  public initialData: any;
+
   private personService = inject(PersonService);
   private router = inject(Router);
 
-  ngOnInit() {
-    const data = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
-    this.formConfig = {
-      fields: [
-        {
-          name: 'description',
-          type: 'text',
-          label: 'Descrição',
-          hideLabel: true,
-          appearance: 'outline',
-          icon: 'edit'
-        }
-      ],
-      fetchData: data
-    };
+  constructor() {
+    this.initialData = this.router.getCurrentNavigation()?.extras.state?.['data'] || history.state?.['data'];
   }
 
   public saveData = (data: any): Observable<any> => {
