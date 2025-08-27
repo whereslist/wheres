@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
@@ -49,10 +48,10 @@ public class PersonController {
     }
 
     @GetMapping("/auth/persons/me")
-    public ResponseEntity<PersonResponseDTO> getCurrentPerson() {
+    public ResponseEntity<PersonProfileResponseDTO> getCurrentPerson() {
         var account = getCurrentAccountUseCase.execute();
         var person = account.getPerson();
-        var dto = personPresenter.toPersonResponseDTO(person);
+        var dto = personPresenter.toPersonProfileResponseDTO(person);
         return ResponseEntity.ok(dto);
     }
 
@@ -70,7 +69,7 @@ public class PersonController {
                 file.getContentType()
         );
         var updatedPerson = uploadPersonPhotoUseCase.execute(fileInput);
-        PersonResponseDTO dto = personPresenter.toPersonResponseDTO(updatedPerson);
+        var dto = personPresenter.toPersonResponseDTO(updatedPerson);
         return ResponseEntity.ok(dto);
     }
 }
