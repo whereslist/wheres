@@ -72,8 +72,7 @@ class CreateAccountUseCaseTest {
                 LocalDate.of(1990, 5, 15),
                 "M",
                 1L,
-                "1234",
-                "johndoe_alias"
+                "1234"
         );
 
         mockNationality = new Nationality(); // Assuming a simple constructor
@@ -128,7 +127,6 @@ class CreateAccountUseCaseTest {
             assertNotNull(associatedPerson);
             assertEquals(newAccountDTO.firstName(), associatedPerson.getName());
             assertNotNull(associatedPerson.getAlias());
-            assertEquals(newAccountDTO.personAliasName(), associatedPerson.getAlias().getAliasName());
             assertEquals(AliasType.PERSON, associatedPerson.getAlias().getAliasType());
             assertEquals(LocalDate.now(), associatedPerson.getCreatedAt());
             assertEquals(LocalDate.now().plusYears(6), associatedPerson.getExpiresAt());

@@ -68,8 +68,7 @@ class AccountControllerTest {
                 LocalDate.of(2000, 1, 1),
                 "M",
                 1L,
-                "1234",
-                "newuser_alias"
+                "1234"
         );
         doNothing().when(createAccountUseCase).execute(any());
 

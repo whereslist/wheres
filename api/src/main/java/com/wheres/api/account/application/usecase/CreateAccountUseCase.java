@@ -5,8 +5,10 @@ import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.accountPreference.domain.entity.AccountPreference;
 import com.wheres.api.accountSecurityDetail.domain.entity.AccountSecurityDetail;
+import com.wheres.api.alias.application.usecase.CheckAliasAvailabilityUseCase;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
+import com.wheres.api.alias.domain.service.AliasGenerator;
 import com.wheres.api.language.application.usecase.FindLanguageByLanguageCodeUseCase;
 import com.wheres.api.language.domain.entity.Language;
 import com.wheres.api.nationality.application.usecase.FindNationalityByIdUseCase;
@@ -31,19 +33,25 @@ public class CreateAccountUseCase {
     private final PasswordEncoder passwordEncoder;
     private final FindNationalityByIdUseCase findNationalityByIdUseCase;
     private final FindLanguageByLanguageCodeUseCase findLanguageByLanguageCodeUseCase;
+    private final CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase;
     private final ApplicationEventPublisher eventPublisher;
+    private final AliasGenerator aliasGenerator;
 
     public CreateAccountUseCase(
             AccountRepository accountRepository,
             PasswordEncoder passwordEncoder,
             FindNationalityByIdUseCase findNationalityByIdUseCase,
             FindLanguageByLanguageCodeUseCase findLanguageByLanguageCodeUseCase,
-            ApplicationEventPublisher eventPublisher) {
+            CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase,
+            ApplicationEventPublisher eventPublisher,
+            AliasGenerator aliasGenerator) {
         this.accountRepository = accountRepository;
         this.passwordEncoder = passwordEncoder;
         this.findNationalityByIdUseCase = findNationalityByIdUseCase;
         this.findLanguageByLanguageCodeUseCase = findLanguageByLanguageCodeUseCase;
+        this.checkAliasAvailabilityUseCase = checkAliasAvailabilityUseCase;
         this.eventPublisher = eventPublisher;
+        this.aliasGenerator = aliasGenerator;
     }
 
     @Transactional
@@ -55,8 +63,13 @@ public class CreateAccountUseCase {
         String encodedPassword = passwordEncoder.encode(dto.password());
         var newAccount = new Account(dto.username(), encodedPassword, dto.firstName());
 
+        String aliasName;
+        do {
+            aliasName = aliasGenerator.generateFromFirstName(dto.firstName());
+        } while (!checkAliasAvailabilityUseCase.execute(aliasName));
+
         var alias = Alias.builder()
-                .aliasName(dto.personAliasName())
+                .aliasName(aliasName)
                 .aliasType(AliasType.PERSON)
                 .build();
 
