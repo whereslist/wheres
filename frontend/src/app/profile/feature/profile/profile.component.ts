@@ -10,23 +10,23 @@ import {ProfileData} from "../../data-access/profile-data";
 import {ProfileConfig} from "../../data-access/profile-config";
 import {Panel} from "../../data-access/profile-panel.enum";
 import {IsOpenComponent} from "../../../opening-hour/ui/is-open/is-open.component";
-import {FollowButtonComponent} from "../../ui/follow-button/follow-button.component";
-import {GoBackButtonComponent} from "../../../shared/ui/button/go-back-button/go-back-button.component";
+import {GoBackButtonComponent} from "../../../button/ui/go-back-button/go-back-button.component";
 import {SharedAccountService} from "../../../account/data-access/shared-account.service";
+import {ButtonComponent} from "../../../button/ui/button/button.component";
 
 @Component({
-    selector: 'app-profile',
-    imports: [
-        CommonModule,
-        FollowButtonComponent,
-        IsOpenComponent,
-        AvatarComponent,
-        ProfilePanelsComponent,
-        ProfileTabsComponent,
-        GoBackButtonComponent,
-    ],
-    templateUrl: './profile.component.html',
-    styleUrl: './profile.component.css'
+  selector: 'app-profile',
+  imports: [
+    CommonModule,
+    IsOpenComponent,
+    AvatarComponent,
+    ProfilePanelsComponent,
+    ProfileTabsComponent,
+    GoBackButtonComponent,
+    ButtonComponent
+  ],
+  templateUrl: './profile.component.html',
+  styleUrl: './profile.component.css'
 })
 export class ProfileComponent implements OnInit {
 
@@ -41,6 +41,8 @@ export class ProfileComponent implements OnInit {
   public isCurrentUser: boolean = false;
   public data: any;
   public activePanel: Panel | null = null;
+  public followButtonText: string = '';
+  public followButtonAction!: () => void;
 
   constructor(
     private route: ActivatedRoute) {
@@ -87,9 +89,25 @@ export class ProfileComponent implements OnInit {
     });
   }
 
+  private setupFollowButton(): void {
+    if (this.isCurrentUser) {
+      this.followButtonText = 'Editar';
+      this.followButtonAction = () => this.navigationService.navigate('/settings/my-profile');
+    } else {
+      this.followButtonText = 'Seguir';
+      this.followButtonAction = () => this.performFollowAction();
+    }
+  }
+
+  private performFollowAction(): void {
+    console.log('Lógica para seguir o usuário executada!');
+  }
+
+
   private handleData(data: any): void {
     this.data = data;
     this.titleService.setTitle(`${this.data.profile.name} (&${this.data.aliasName}) ~ Wheres`);
+    this.setupFollowButton();
   }
 
   private handleError(): void {

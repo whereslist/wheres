@@ -5,7 +5,7 @@ import {MatTableModule} from '@angular/material/table';
 import {PlaceResponse} from '../../../place/data-access/place-response';
 import {PlaceService} from '../../../place/data-access/place.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
-import {GoBackButtonComponent} from "../../../shared/ui/button/go-back-button/go-back-button.component";
+import {GoBackButtonComponent} from "../../../button/ui/go-back-button/go-back-button.component";
 import {MatRipple} from "@angular/material/core";
 import {SelectionPlaceService} from "../../../place/data-access/selection-place.service";
 

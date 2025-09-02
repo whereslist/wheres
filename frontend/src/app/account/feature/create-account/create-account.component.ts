@@ -56,7 +56,7 @@ export class CreateAccountComponent {
           appearance: 'fill',
           validators: [
             {type: 'required'}
-          ]
+          ],
         },
         {
           name: 'dateOfBirth',
@@ -85,19 +85,15 @@ export class CreateAccountComponent {
     {
       fields: [
         {
-          name: 'personAliasName',
+          name: 'username',
           type: 'text',
-          label: 'Apelido',
+          label: 'Nome de usuário',
           appearance: 'fill',
           validators: [
-            {type: 'required'}
+            {type: 'required'},
+            {type: 'minLength', value: 6}
           ],
-          asyncValidators: [
-            {
-              type: 'aliasAvailable',
-            }
-          ],
-          textPrefix: '&',
+          hintTop: 'O seu nome de usuário é secreto. Você sempre vai usar para entrar. Não revele ele para ninguém.'
         },
         {
           name: 'nationalityId',
@@ -108,16 +104,6 @@ export class CreateAccountComponent {
           validators: [
             {type: 'required'}
           ]
-        },
-        {
-          name: 'username',
-          type: 'text',
-          label: 'Nome de usuário',
-          appearance: 'fill',
-          validators: [
-            {type: 'required'},
-            {type: 'minLength', value: 6}
-          ],
         },
       ]
     },

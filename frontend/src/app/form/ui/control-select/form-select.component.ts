@@ -1,20 +1,21 @@
 import {Component, inject, Input, OnInit} from '@angular/core';
 import {FormGroup, FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {FormField} from "../../data-access/model/form-field";
-import {MatFormField, MatLabel} from "@angular/material/form-field";
+import {MatFormField, MatHint, MatLabel} from "@angular/material/form-field";
 import {MatInput} from "@angular/material/input";
 import {debounceTime, distinctUntilChanged} from "rxjs";
 import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
 
 @Component({
     selector: 'app-control-select',
-    imports: [
-        FormsModule,
-        MatFormField,
-        MatInput,
-        MatLabel,
-        ReactiveFormsModule
-    ],
+  imports: [
+    FormsModule,
+    MatFormField,
+    MatInput,
+    MatLabel,
+    ReactiveFormsModule,
+    MatHint
+  ],
     templateUrl: './form-select.component.html',
     styleUrl: './form-select.component.css'
 })

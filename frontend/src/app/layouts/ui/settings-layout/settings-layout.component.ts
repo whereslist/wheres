@@ -7,7 +7,7 @@ import {AsyncPipe} from "@angular/common";
 import {NavbarComponent} from "../../../core/ui/navbar/navbar.component";
 import {Observable} from "rxjs";
 import {LayoutService} from "../../data-access/layout.service";
-import {BottomNavComponent} from "../../../shared/ui/button/bottom-nav/bottom-nav.component";
+import {BottomNavComponent} from "../../../core/ui/bottom-nav/bottom-nav.component";
 
 @Component({
   selector: 'app-settings-layout',

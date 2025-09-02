@@ -1,11 +1,16 @@
 <div class="right-sidebar-container"
      [class.collapsed]="(isSidebarCollapsed$ | async) ?? false"
 >
-  <app-button-link
-    link="/categories"
-    icon="bookmarks"
-    text="Categorias"
-    [exact]="true"
-    [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
-  </app-button-link>
+  @for (item of filteredSidebarItems; track item.text) {
+    <app-button
+      [text]="item.text"
+      [icon]="item.icon"
+      [appearance]="item.appearance ?? 'default'"
+      [theme]="item.theme"
+      [link]="item.type === 'link' ? item.link : undefined"
+      [exactLink]="item.type === 'link' ? item.exactLink ?? false : false"
+      (action)="item.type === 'action' ? item.action() : null"
+      [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+    </app-button>
+  }
 </div>

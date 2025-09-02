@@ -1,5 +1,5 @@
 import {Component} from '@angular/core';
-import {GoBackButtonComponent} from "../../../shared/ui/button/go-back-button/go-back-button.component";
+import {GoBackButtonComponent} from "../../../button/ui/go-back-button/go-back-button.component";
 import {ReusableFormComponent} from "../../../form/feature/reusable-form/reusable-form.component";
 import {ReactiveFormsModule} from "@angular/forms";
 import {MatButton} from "@angular/material/button";

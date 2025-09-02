@@ -1,6 +1,9 @@
 <div [formGroup]="formGroup">
-  @if(!field.hideLabel) {
+  @if (!field.hideLabel) {
     <mat-label>{{ field.label }}</mat-label>
+  }
+  @if (field.hintTop) {
+    <mat-hint align="start" class="hint">{{ field.hintTop }}</mat-hint>
   }
   <mat-form-field [appearance]="field.appearance || 'outline'" class="full-width">
     <mat-label>{{ field.label }}</mat-label>
@@ -14,6 +17,9 @@
       [formControlName]="field.name">
     @if (field.hintNumber) {
       <mat-hint align="end">{{ input.value.length }} / {{ field.hintNumber }}</mat-hint>
+    }
+    @if (field.hintText) {
+      <mat-hint align="end">{{ field.hintText }}</mat-hint>
     }
     @if (field.icon) {
       <mat-icon matSuffix>{{ field.icon }}</mat-icon>

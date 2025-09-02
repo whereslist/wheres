@@ -1,11 +1,9 @@
 import {Component, Input} from '@angular/core';
-import {ButtonLinkComponent} from "../button-link/button-link.component";
+import {LinkButtonComponent} from "../../../button/ui/link-button/link-button.component";
 
 @Component({
   selector: 'app-bottom-nav',
-  imports: [
-    ButtonLinkComponent
-  ],
+  imports: [LinkButtonComponent],
   templateUrl: './bottom-nav.component.html',
   styleUrl: './bottom-nav.component.css'
 })

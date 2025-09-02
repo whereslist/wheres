@@ -1,0 +1,103 @@
+@if (link) {
+  @switch (style) {
+    @case ('basic') {
+      <a mat-button [routerLink]="link" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: exactLink}"
+         (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </a>
+    }
+    @case ('flat') {
+      <a mat-flat-button [routerLink]="link" routerLinkActive="active-link"
+         [routerLinkActiveOptions]="{exact: exactLink}" (click)="onClick()"
+         [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </a>
+    }
+    @case ('stroked') {
+      <a mat-stroked-button [routerLink]="link" routerLinkActive="active-link"
+         [routerLinkActiveOptions]="{exact: exactLink}" (click)="onClick()"
+         [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </a>
+    }
+    @case ('raised') {
+      <a mat-raised-button [routerLink]="link" routerLinkActive="active-link"
+         [routerLinkActiveOptions]="{exact: exactLink}" (click)="onClick()"
+         [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </a>
+    }
+    @case ('icon') {
+      <a mat-icon-button [routerLink]="link" routerLinkActive="active-link"
+         [routerLinkActiveOptions]="{exact: exactLink}" (click)="onClick()"
+         [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </a>
+    }
+    @case ('fab') {
+      <a mat-fab [routerLink]="link" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: exactLink}"
+         (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </a>
+    }
+    @case ('mini-fab') {
+      <a mat-mini-fab [routerLink]="link" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: exactLink}"
+         (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </a>
+    }
+  }
+} @else {
+  @switch (style) {
+    @case ('basic') {
+      <button mat-button (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </button>
+    }
+    @case ('flat') {
+      <button mat-flat-button (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </button>
+    }
+    @case ('stroked') {
+      <button mat-stroked-button (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </button>
+    }
+    @case ('raised') {
+      <button mat-raised-button (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </button>
+    }
+    @case ('icon') {
+      <button mat-icon-button (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </button>
+    }
+    @case ('fab') {
+      <button mat-fab (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </button>
+    }
+    @case ('mini-fab') {
+      <button mat-mini-fab (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
+        <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+      </button>
+    }
+  }
+}
+
+<ng-template #innerContent>
+  @if (icon) {
+    <mat-icon [fontSet]="iconFontSet">{{ icon }}</mat-icon>
+  }
+  @if (!isCollapsed || isMobile) {
+    <span class="button-text-wrapper">
+      @if (badge.trim()) {
+        <span matBadge="{{ badge }}">{{ text }}</span>
+      } @else {
+        <span>{{ text }}</span>
+      }
+    </span>
+  }
+</ng-template>

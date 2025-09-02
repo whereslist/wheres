@@ -31,6 +31,7 @@ export class UpdateNationalityComponent {
         appearance: 'outline',
         type: 'select',
         label: 'Selecione sua nacionalidade',
+        hideLabel: true,
         items: () => this.nationalityService.list()
       }
     ],

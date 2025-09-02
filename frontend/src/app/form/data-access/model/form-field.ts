@@ -21,6 +21,7 @@ export interface FormField {
   items?: (() => Observable<any>) | any[];
   options?: Option[];
   textPrefix?: string;
+  hintTop?: string;
   hintText?: string;
   hintNumber?: number;
   icon?: string;

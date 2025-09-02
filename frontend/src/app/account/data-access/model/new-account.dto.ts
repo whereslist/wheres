@@ -7,5 +7,4 @@ export interface NewAccountDto {
 	gender: string;
 	nationalityId: string;
 	pinCode: string;
-	personAliasName: string;
 }

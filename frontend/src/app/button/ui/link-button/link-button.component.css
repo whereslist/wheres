@@ -5,7 +5,7 @@
   padding: 8px 16px;
   border-radius: 99px;
   gap: 16px;
-  background-color: transparent;
+  background-color: var(--btn-bg-color, transparent);
   border: none;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
@@ -14,25 +14,28 @@
 }
 
 .button-link-container:hover {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: var(--btn-bg-hover-color, rgba(0, 0, 0, 0.05));
 }
 
 .button-link-container mat-icon {
   font-size: 26px;
   width: 26px;
   height: 26px;
+  color: var(--btn-text-color, inherit);
 }
 
 .button-text {
-  font-size: 18px;
-  font-weight: bold;
+  font-size: var(--btn-font-size, 18px);
+  font-weight: var(--btn-font-weight, bold);
+  color: var(--btn-text-color, inherit);
   white-space: nowrap;
 }
 
 .button-link-container.active-link {
-  background-color: rgba(0, 0, 0, 0.08);
+  background-color: var(--btn-active-bg-color, rgba(0, 0, 0, 0.08));
   font-weight: 700;
 }
+
 
 .button-link-container.active-link mat-icon {
   font-variation-settings: 'FILL' 1;

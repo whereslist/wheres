@@ -1,21 +1,40 @@
 import {Component, inject, Input} from '@angular/core';
-import {ButtonLinkComponent} from "../../../shared/ui/button/button-link/button-link.component";
 import {LayoutService} from "../../../layouts/data-access/layout.service";
 import {Observable} from "rxjs";
 import {AsyncPipe} from "@angular/common";
+import {ButtonComponent} from "../../../button/ui/button/button.component";
+import {ButtonConfig} from "../../../button/data-access/model/button-config";
 
 @Component({
-    selector: 'app-right-sidebar',
+  selector: 'app-right-sidebar',
   imports: [
-    ButtonLinkComponent,
-    AsyncPipe
+    AsyncPipe,
+    ButtonComponent
   ],
-    templateUrl: './right-sidebar.component.html',
-    styleUrl: './right-sidebar.component.css'
+  templateUrl: './right-sidebar.component.html',
+  styleUrl: './right-sidebar.component.css'
 })
 export class RightSidebarComponent {
+
   @Input() isLoggedIn: boolean = false;
   private layoutService = inject(LayoutService);
+
   isSidebarCollapsed$: Observable<boolean> = this.layoutService.isSidebarCollapsed$;
-  isMobile$: Observable<boolean> = this.layoutService.isMobile$;
+
+  sidebarItems: ButtonConfig[] = [
+    {
+      type: 'link',
+      appearance: 'pill',
+      icon: 'bookmarks',
+      text: 'Categorias',
+      style: "flat",
+      link: '/categories',
+      exactLink: true
+    },
+  ];
+
+  get filteredSidebarItems(): ButtonConfig[] {
+    return this.sidebarItems.filter(item => !item.requiresAuth || this.isLoggedIn);
+  }
+
 }

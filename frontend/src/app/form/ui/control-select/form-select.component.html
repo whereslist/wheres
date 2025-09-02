@@ -1,4 +1,10 @@
 <div [formGroup]="formGroup">
+  @if (!field.hideLabel) {
+    <mat-label>{{ field.label }}</mat-label>
+  }
+  @if (field.hintTop) {
+    <mat-hint align="start" class="hint">{{ field.hintTop }}</mat-hint>
+  }
   <mat-form-field [appearance]="field.appearance!" class="full-width">
     <mat-label>{{ field.label }}</mat-label>
     <select

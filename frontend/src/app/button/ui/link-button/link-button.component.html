@@ -9,8 +9,9 @@
     'mobile-button': isMobile
   }"
 >
-  <mat-icon [fontSet]="iconFontSet">{{ icon }}</mat-icon>
-
+  @if (icon) {
+    <mat-icon [fontSet]="iconFontSet">{{ icon }}</mat-icon>
+  }
   @if (!isCollapsed || isMobile) {
     @if (badge.trim()) {
       <span matBadge="{{ badge }}" class="button-text">{{ text }}</span>

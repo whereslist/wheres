@@ -4,12 +4,11 @@ import {AccountService} from '../../data-access/account.service';
 import {AccountDto} from '../../data-access/model/account.dto';
 
 @Component({
-    selector: 'app-account-setting',
-    imports: [
-        RouterLink
-    ],
-    templateUrl: './account-settings.component.html',
-    styleUrl: '../account-form.component.css'
+  selector: 'app-account-setting',
+  imports: [
+    RouterLink
+  ],
+  templateUrl: './account-settings.component.html',
 })
 export class AccountSettingsComponent implements OnInit {
 
