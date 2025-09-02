@@ -4,7 +4,9 @@
   "compilerOptions": {
     "baseUrl": "./",
     "paths": {
-      "@environments/*": ["environments/*"]
+      "@environments/*": [
+        "environments/*"
+      ]
     },
     "outDir": "./dist/out-tsc",
     "esModuleInterop": true,
@@ -17,7 +19,7 @@
     "sourceMap": true,
     "declaration": false,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",
     "module": "ES2022",
