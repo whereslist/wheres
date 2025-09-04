@@ -2,7 +2,7 @@
   class="left-sidebar-container"
   [class.collapsed]="(isSidebarCollapsed$ | async) ?? false"
 >
-  @for (item of filteredSidebarItems; track item.text) {
+  @for (item of filteredSidebarItems(); track item.text) {
     <app-button
       [text]="item.text"
       [icon]="item.icon"
@@ -15,7 +15,7 @@
     </app-button>
   }
 
-  @if (isMoreSectionExpanded) {
+  @if (isMoreSectionExpanded()) {
     <div class="expanded-section">
       <app-button
         link="/settings"
