@@ -1,37 +1,38 @@
-import { Component, OnInit } from '@angular/core';
-import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
-import { MatRadioModule } from '@angular/material/radio';
-import { Router } from '@angular/router';
+import {Component, inject} from '@angular/core';
+import {NavigationService} from "../../../shared/data-access/navigation.service";
 
 @Component({
-    selector: 'create',
-    imports: [ReactiveFormsModule, MatIcon, MatRadioModule, MatButtonModule],
-    templateUrl: './create.component.html',
-    styleUrl: './create.component.css'
+  selector: 'app-create',
+  templateUrl: './create.component.html',
+  styleUrls: ['./create.component.css']
 })
-export class CreateComponent implements OnInit {
-  formBusiness!: FormGroup
+export class CreateComponent {
 
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
-    this.formBusiness = this.formBuilder.group({
-      business: ['']
-    });
+  private navigationService = inject(NavigationService);
+
+  selected: string | null = null;
+
+  options = [
+    {value: 'place', title: 'Lugar', desc: 'Comercial ou não comercial', icon: '📍'},
+    {value: 'event', title: 'Evento', desc: 'Compartilhe sua agenda', icon: '🎉'},
+    {value: 'service', title: 'Serviço', desc: 'Ofereça suas habilidades', icon: '⭐'},
+    {value: 'product', title: 'Produto', desc: 'Venda ou compartilhe itens', icon: '🛍️'},
+    {value: 'activities', title: 'Atividades', desc: 'Esportes, hobbies, lazer', icon: '🏃‍'},
+    {value: 'announcement', title: 'Anúncio', desc: 'Ex: contrata-se, procura-se', icon: '📢'},
+  ];
+
+
+  selectOption(opt: any) {
+    this.selected = opt;
   }
 
-  ngOnInit(): void {
-    this.formBusiness.patchValue({
-      business: '1'
-    });
-  }
-
-  onClick(): void {
-    if (this.formBusiness.value.business == '1') {
-      this.router.navigate(['create/new-place']);
-    } else if (this.formBusiness.value.business == '2') {
-      this.router.navigate(['create/new-event']);
+  continue() {
+    if (this.selected == 'place') {
+      this.navigationService.navigate('create/new-place');
+    } else if (this.selected == 'event') {
+      this.navigationService.navigate('create/new-event');
     }
+    // etc...
   }
-
 }
+

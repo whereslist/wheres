@@ -6,9 +6,9 @@ import {BehaviorSubject} from 'rxjs';
 })
 export class LayoutService {
   private _isSidebarCollapsed = new BehaviorSubject<boolean>(false);
-  isSidebarCollapsed$ = this._isSidebarCollapsed.asObservable();
-
   private _isMobile = new BehaviorSubject<boolean>(false);
+
+  isSidebarCollapsed$ = this._isSidebarCollapsed.asObservable();
   isMobile$ = this._isMobile.asObservable();
 
   constructor() {

@@ -31,6 +31,15 @@ export class RightSidebarComponent {
       link: '/categories',
       exactLink: true
     },
+    {
+      type: 'link',
+      appearance: 'pill',
+      icon: 'favorite_border',
+      text: 'Favoritos',
+      style: "basic",
+      link: '/favorities',
+      requiresAuth: true
+    }
   ];
 
   get filteredSidebarItems(): ButtonConfig[] {

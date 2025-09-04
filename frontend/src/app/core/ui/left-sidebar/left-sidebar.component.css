@@ -12,3 +12,12 @@
   align-items: flex-start;
   gap: 8px;
 }
+
+.expanded-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+  gap: 8px;
+}

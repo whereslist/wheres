@@ -110,18 +110,6 @@ export class HeaderComponent implements OnInit {
     return this.currentRoute !== '/register';
   }
 
-  mustShowMyCreationsLink(): boolean {
-    return !this.currentRoute.startsWith('/my-creations');
-  }
-
-  mustShowCreateLink(): boolean {
-    return !this.currentRoute.startsWith('/create');
-  }
-
-  mustShowSettingsLink(): boolean {
-    return !this.currentRoute.startsWith('/setting');
-  }
-
   logout(): void {
     this.authenticationService.logout().subscribe(() => {
       this.sharedAccountService.clearAccount();

@@ -1,21 +1,22 @@
-<div class="global-horizontal-container">
+<div class="create-container">
   <h1>Comece a Criar no Wheres</h1>
-  <p>Compartilhe algo com o mundo para que outras pessoas possam descobrir e interagir facilmente.</p>
-  <div class="margin-container">
-    <form [formGroup]="formBusiness">
-      <mat-radio-group class="radio-group" aria-label="Select an option" formControlName="business">
-        <mat-radio-button class="radio-button" value="1">Lugar comercial ou não comercial</mat-radio-button>
-        <mat-radio-button class="radio-button" value="2">Evento</mat-radio-button>
-        <mat-radio-button class="radio-button" value="3">Serviço</mat-radio-button>
-        <mat-radio-button class="radio-button" value="4">Produto</mat-radio-button>
-        <mat-radio-button class="radio-button" value="5">Anúncio (Ex: contrata-se,
-          procura-se)
-        </mat-radio-button>
-      </mat-radio-group>
-      <button mat-raised-button color="warn" (click)="onClick()" aria-label="click">
-        Continuar
-        <mat-icon>arrow_forward</mat-icon>
-      </button>
-    </form>
+  <p>Escolha o que você deseja criar e compartilhe com o mundo.</p>
+  <div class="options-grid">
+    @for (item of options; track item.value) {
+      <div
+        class="option-card"
+        [class.selected]="item.value === selected"
+        (click)="selectOption(item.value)">
+        <div class="icon">{{ item.icon }}</div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.desc }}</p>
+      </div>
+    }
   </div>
+  <button
+    class="continue-btn"
+    [disabled]="!selected"
+    (click)="continue()">
+    Continuar →
+  </button>
 </div>

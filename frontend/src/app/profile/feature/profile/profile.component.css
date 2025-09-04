@@ -27,7 +27,7 @@
 .button-group {
   display: inline-flex;
   align-items: center;
-  gap: 90px;
+  gap: 70px;
 }
 
 .profile-header h2 {

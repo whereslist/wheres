@@ -21,7 +21,17 @@
         link="/settings"
         icon="settings"
         [linkUnderline]="false"
+        appearance="pill"
         text="Configurações"
+        [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+      </app-button>
+
+      <app-button
+        link="/create"
+        icon="add"
+        appearance="pill"
+        [linkUnderline]="false"
+        text="Crie algo"
         [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
       </app-button>
     </div>
