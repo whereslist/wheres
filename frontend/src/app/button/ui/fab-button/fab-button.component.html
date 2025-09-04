@@ -1,0 +1,27 @@
+<div class="fab-container">
+  @if (isMenuOpen) {
+    <div class="fab-backdrop" (click)="onFabClick()"></div>
+  }
+  @if (isMenuOpen && actions.length > 1) {
+    <div
+      class="fab-actions"
+      [animate.enter]="'fade-in'"
+      [animate.leave]="'fade-out'"
+    >
+      @for (action of actions; track action.id) {
+        <div class="fab-action-item" (click)="onActionClick(action.id)">
+          <span class="action-label">{{ action.label }}</span>
+          <button class="action-button">
+            <mat-icon [fontSet]="'material-icons-outlined'">{{ action.icon }}</mat-icon>
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  <button class="fab-main" (click)="onFabClick()" [class.active]="isMenuOpen">
+    <i class="material-icons">
+      {{ actions.length > 1 ? 'add' : (actions.length === 1 ? actions[0].icon : 'add') }}
+    </i>
+  </button>
+</div>

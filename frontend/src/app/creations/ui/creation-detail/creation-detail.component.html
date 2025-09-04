@@ -1,51 +1,49 @@
-<div class="global-horizontal-container">
-  <div class="title-container">
-    <h1>Minhas criações</h1>
-    <button mat-raised-button color="warn" (click)="navigateToCreate()">Adicionar</button>
-  </div>
-  <p>Gerencie suas criações.</p>
-  <div class="margin-container">
-    <div class="cards-container">
-      @if (!isCreations) {
-        <p>Você ainda não tem nenhuma criação.</p>
-      } @else {
-        @if (hasRolePlaceOwner$ | async) {
-          <mat-card appearance="outlined" routerLink="/my-creations/places" class="card">
-            <mat-card-content>
-              <mat-card-header>
-                <mat-card-title-group>
-                  <mat-card-title>
-                    <h2>Meus lugares</h2>
-                  </mat-card-title>
-                  <mat-card-subtitle>
-                    <p>
-                      Visualizar seus lugares
-                    </p>
-                  </mat-card-subtitle>
-                </mat-card-title-group>
-              </mat-card-header>
-            </mat-card-content>
-          </mat-card>
-        }
-        @if (hasRoleEventOwner$ | async) {
-          <mat-card appearance="outlined" routerLink="/my-creations/events" class="card">
-            <mat-card-content>
-              <mat-card-header>
-                <mat-card-title-group>
-                  <mat-card-title>
-                    <h2>Meus eventos</h2>
-                  </mat-card-title>
-                  <mat-card-subtitle>
-                    <p>
-                      Visualizar seus eventos
-                    </p>
-                  </mat-card-subtitle>
-                </mat-card-title-group>
-              </mat-card-header>
-            </mat-card-content>
-          </mat-card>
-        }
+<div class="title-container">
+  <h1>Minhas criações</h1>
+  <button mat-raised-button color="warn" (click)="navigateToCreate()">Adicionar</button>
+</div>
+<p>Gerencie suas criações.</p>
+<div class="margin-container">
+  <div class="cards-container">
+    @if (!isCreations) {
+      <p>Você ainda não tem nenhuma criação.</p>
+    } @else {
+      @if (hasRolePlaceOwner$ | async) {
+        <mat-card appearance="outlined" routerLink="/my-creations/places" class="card">
+          <mat-card-content>
+            <mat-card-header>
+              <mat-card-title-group>
+                <mat-card-title>
+                  <h2>Meus lugares</h2>
+                </mat-card-title>
+                <mat-card-subtitle>
+                  <p>
+                    Visualizar seus lugares
+                  </p>
+                </mat-card-subtitle>
+              </mat-card-title-group>
+            </mat-card-header>
+          </mat-card-content>
+        </mat-card>
       }
-    </div>
+      @if (hasRoleEventOwner$ | async) {
+        <mat-card appearance="outlined" routerLink="/my-creations/events" class="card">
+          <mat-card-content>
+            <mat-card-header>
+              <mat-card-title-group>
+                <mat-card-title>
+                  <h2>Meus eventos</h2>
+                </mat-card-title>
+                <mat-card-subtitle>
+                  <p>
+                    Visualizar seus eventos
+                  </p>
+                </mat-card-subtitle>
+              </mat-card-title-group>
+            </mat-card-header>
+          </mat-card-content>
+        </mat-card>
+      }
+    }
   </div>
 </div>

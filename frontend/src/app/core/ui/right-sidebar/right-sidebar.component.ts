@@ -27,7 +27,7 @@ export class RightSidebarComponent {
       appearance: 'pill',
       icon: 'bookmarks',
       text: 'Categorias',
-      style: "flat",
+      style: "basic",
       link: '/categories',
       exactLink: true
     },

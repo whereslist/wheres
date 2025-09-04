@@ -8,6 +8,9 @@
   </app-left-sidebar>
 
   <main class="grid-content">
+    <!--@if (user$ | async) {
+      <app-fab-button [actions]="mapActions" (actionClick)="handleFabAction($event)"></app-fab-button>
+    }-->
     <router-outlet></router-outlet>
   </main>
 

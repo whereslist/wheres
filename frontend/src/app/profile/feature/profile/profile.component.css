@@ -24,6 +24,12 @@
   gap: 16px;
 }
 
+.button-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 90px;
+}
+
 .profile-header h2 {
   margin: 0;
   font-size: 24px;

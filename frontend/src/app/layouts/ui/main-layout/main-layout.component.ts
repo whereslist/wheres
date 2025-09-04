@@ -9,6 +9,7 @@ import {NavbarComponent} from "../../../core/ui/navbar/navbar.component";
 import {LayoutService} from "../../data-access/layout.service";
 import {Observable} from "rxjs";
 import {BottomNavComponent} from "../../../core/ui/bottom-nav/bottom-nav.component";
+import {FabButtonConfig} from "../../../button/data-access/model/fab-button-config";
 
 @Component({
   selector: 'app-main-layout',
@@ -19,7 +20,7 @@ import {BottomNavComponent} from "../../../core/ui/bottom-nav/bottom-nav.compone
     RightSidebarComponent,
     AsyncPipe,
     NavbarComponent,
-    BottomNavComponent,
+    BottomNavComponent
   ],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.css'
@@ -31,4 +32,32 @@ export class MainLayoutComponent {
   user$ = this.sharedAccountService.user$;
   isMobile$: Observable<boolean> = this.layoutService.isMobile$;
 
+  public postActions: FabButtonConfig[] = [
+    {id: 'create-post', icon: 'history_edu', label: 'Novo Post'}
+  ];
+
+  public mapActions: FabButtonConfig[] = [
+    {id: 'create-place', icon: 'place', label: 'Adicionar Lugar'},
+    {id: 'create-event', icon: 'event', label: 'Criar Evento'},
+    {id: 'create-service', icon: 'store', label: 'Oferecer Serviço'},
+    {id: 'create-post', icon: 'history_edu', label: 'Novo Post'}
+  ];
+
+  handleFabAction(actionId: string) {
+    switch (actionId) {
+      case 'create-post':
+        console.log('Navegar para a página de criar post...');
+        // this.router.navigate(['/posts/new']);
+        break;
+      case 'create-place':
+        console.log('Abrir modal para adicionar lugar...');
+        break;
+      case 'create-event':
+        console.log('Navegar para a página de criar evento...');
+        break;
+      case 'create-service':
+        console.log('Navegar para a página de criar serviço...');
+        break;
+    }
+  }
 }

@@ -11,14 +11,26 @@
         @if (config.showIsOpen) {
           <is-open [isOpen]="data.isOpen" [openingHoursByDay]="data.openingHoursByDay"></is-open>
         }
-        @if (config.showFollowButton) {
-          <app-button
-            [text]="followButtonText"
-            [appearance]="'default'"
-            (action)="followButtonAction()"
-            [style]="'stroked'">
-          </app-button>
-        }
+        <div class="button-group">
+          @if (isCurrentUser) {
+            <app-button
+              [appearance]="'default'"
+              [link]="'/my-creations'"
+              [style]="'basic'"
+              [theme]="{'--btn-bg-color': 'rgb(242, 242, 242)'}"
+              [text]="'Minhas criações'">
+            </app-button>
+          }
+          @if (config.showFollowButton) {
+            <app-button
+              [text]="followButtonText"
+              [appearance]="'default'"
+              [theme]="{'--btn-bg-color': 'rgb(242, 242, 242)', '--btn-border': 'none'}"
+              (action)="followButtonAction()"
+              [style]="'basic'">
+            </app-button>
+          }
+        </div>
         <ng-content select="[extraHeader]"></ng-content>
       </header>
       @if (config.showCategory) {

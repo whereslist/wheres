@@ -23,18 +23,18 @@ export class LeftSidebarComponent {
   isMoreSectionExpanded = false;
 
   sidebarItems: ButtonConfig[] = [
-    {type: 'link', appearance: 'pill', icon: 'home', text: 'Início', style: "flat", link: '/feed', exactLink: true},
-    {type: 'link', appearance: 'pill', icon: 'people', text: 'Pessoas', style: "flat", link: '/persons'},
-    {type: 'link', appearance: 'pill', icon: 'location_on', text: 'Lugares', style: "flat", link: '/places'},
-    {type: 'link', appearance: 'pill', icon: 'event', text: 'Eventos', style: "flat", link: '/events'},
-    {type: 'link', appearance: 'pill', icon: 'shopping_bag', text: 'Produtos', style: "flat", link: '/products'},
-    {type: 'link', appearance: 'pill', icon: 'star_outline', text: 'Serviços', style: "flat", link: '/services'},
+    {type: 'link', appearance: 'pill', icon: 'home', text: 'Início', style: "basic", link: '/feed', exactLink: true},
+    {type: 'link', appearance: 'pill', icon: 'people', text: 'Pessoas', style: "basic", link: '/persons'},
+    {type: 'link', appearance: 'pill', icon: 'location_on', text: 'Lugares', style: "basic", link: '/places'},
+    {type: 'link', appearance: 'pill', icon: 'event', text: 'Eventos', style: "basic", link: '/events'},
+    {type: 'link', appearance: 'pill', icon: 'shopping_bag', text: 'Produtos', style: "basic", link: '/products'},
+    {type: 'link', appearance: 'pill', icon: 'star_outline', text: 'Serviços', style: "basic", link: '/services'},
     {
       type: 'link',
       appearance: 'pill',
       icon: 'person',
       text: 'Perfil',
-      style: "flat",
+      style: "basic",
       link: '/profile',
       requiresAuth: true
     },
@@ -43,7 +43,7 @@ export class LeftSidebarComponent {
       icon: 'more_horiz',
       appearance: 'pill',
       text: 'Mais',
-      style: "flat",
+      style: "basic",
       requiresAuth: true,
       action: () => this.toggleMoreSection()
     }

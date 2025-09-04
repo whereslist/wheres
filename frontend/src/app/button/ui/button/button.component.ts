@@ -25,18 +25,24 @@ export class ButtonComponent {
   @Input() icon?: string;
   @Input() link?: string;
   @Input() theme?: ButtonTheme = {};
-  @Input() style: ButtonStyle = 'flat';
+  @Input() style: ButtonStyle = 'basic';
   @Input() iconFontSet: string = 'material-icons-outlined';
   @Input() badge: string = '';
   @Input() isCollapsed = false;
   @Input() isMobile = false;
   @Input() exactLink = false;
+  @Input() linkUnderline: boolean = false;
   @Input() appearance: ButtonAppearance = 'default';
   @Output() action = new EventEmitter<void>();
 
   @HostBinding('style')
   get cssVariables() {
     return this.theme;
+  }
+
+  @HostBinding('class.link-underline')
+  get linkUnderlineClass() {
+    return this.linkUnderline;
   }
 
   @HostBinding('class.app-button-collapsed')
