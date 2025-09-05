@@ -20,6 +20,8 @@ interface BaseButtonConfig {
   icon?: string;
   appearance?: ButtonAppearance;
   iconFontSet?: string;
+  color?: string;
+  disabled?: boolean;
   style?: ButtonStyle;
   theme?: ButtonTheme;
   isCollapsed?: boolean;

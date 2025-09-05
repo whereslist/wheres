@@ -13,10 +13,13 @@
       </div>
     }
   </div>
-  <button
-    class="continue-btn"
+  <app-button
     [disabled]="!selected"
-    (click)="continue()">
-    Continuar →
-  </button>
+    [text]="'Continuar'"
+    [style]="'filled'"
+    [color]="'warn'"
+    [icon]="'arrow_forward'"
+    (click)="continue()"
+  ></app-button>
+
 </div>

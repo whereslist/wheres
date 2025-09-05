@@ -1,9 +1,13 @@
 import {Component, inject} from '@angular/core';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
+import {ButtonComponent} from "../../../button/ui/button/button.component";
 
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
+  imports: [
+    ButtonComponent
+  ],
   styleUrls: ['./create.component.css']
 })
 export class CreateComponent {

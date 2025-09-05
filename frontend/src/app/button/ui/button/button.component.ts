@@ -28,6 +28,10 @@ export class ButtonComponent {
   @Input() style: ButtonStyle = 'basic';
   @Input() iconFontSet: string = 'material-icons-outlined';
   @Input() badge: string = '';
+  @Input() color: string = '';
+  @Input() disabled: boolean = false;
+  @Input() tooltip: string = '';
+  @Input() tooltipPosition: 'above' | 'below' | 'left' | 'right' = 'above';
   @Input() isCollapsed = false;
   @Input() isMobile = false;
   @Input() exactLink = false;

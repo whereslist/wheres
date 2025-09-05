@@ -1,63 +1,63 @@
 @if (link) {
   @switch (style) {
     @case ('basic') {
-      <a matButton [routerLink]="link" routerLinkActive="active-link"
+      <a matButton [routerLink]="link" routerLinkActive="active-link" [color]="color"
          [routerLinkActiveOptions]="{exact: exactLink}"
          (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </a>
     }
     @case ('filled') {
-      <a matButton="filled" [routerLink]="link" routerLinkActive="active-link"
+      <a matButton="filled" [routerLink]="link" routerLinkActive="active-link" [color]="color"
          [routerLinkActiveOptions]="{exact: exactLink}" (click)="onClick()"
          [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </a>
     }
     @case ('outlined') {
-      <a matButton="outlined" [routerLink]="link" routerLinkActive="active-link"
+      <a matButton="outlined" [routerLink]="link" routerLinkActive="active-link" [color]="color"
          [routerLinkActiveOptions]="{exact: exactLink}" (click)="onClick()"
          [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </a>
     }
     @case ('elevated') {
-      <a matButton="elevated" [routerLink]="link" routerLinkActive="active-link"
+      <a matButton="elevated" [routerLink]="link" routerLinkActive="active-link" [color]="color"
          [routerLinkActiveOptions]="{exact: exactLink}" (click)="onClick()"
          [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </a>
     }
     @case ('tonal') {
-      <a matButton="tonal" [routerLink]="link" routerLinkActive="active-link"
+      <a matButton="tonal" [routerLink]="link" routerLinkActive="active-link" [color]="color"
          [routerLinkActiveOptions]="{exact: exactLink}" (click)="onClick()"
          [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </a>
     }
     @case ('icon') {
-      <a matIconButton [routerLink]="link" routerLinkActive="active-link"
+      <a matIconButton [routerLink]="link" routerLinkActive="active-link" [color]="color"
          [routerLinkActiveOptions]="{exact: exactLink}" (click)="onClick()"
          [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </a>
     }
     @case ('fab') {
-      <a matFab [routerLink]="link" routerLinkActive="active-link"
+      <a matFab [routerLink]="link" routerLinkActive="active-link" [color]="color"
          [routerLinkActiveOptions]="{exact: exactLink}"
          (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </a>
     }
     @case ('mini-fab') {
-      <a matMiniFab [routerLink]="link" routerLinkActive="active-link"
+      <a matMiniFab [routerLink]="link" routerLinkActive="active-link" [color]="color"
          [routerLinkActiveOptions]="{exact: exactLink}"
          (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </a>
     }
     @case ('extended-fab') {
-      <a matFab extended [routerLink]="link" routerLinkActive="active-link"
+      <a matFab extended [routerLink]="link" routerLinkActive="active-link" [color]="color"
          [routerLinkActiveOptions]="{exact: exactLink}"
          (click)="onClick()" [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
@@ -67,55 +67,55 @@
 } @else {
   @switch (style) {
     @case ('basic') {
-      <button matButton (click)="onClick()"
+      <button matButton (click)="onClick()" [color]="color" [disabled]="disabled"
               [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </button>
     }
     @case ('filled') {
-      <button matButton="filled" (click)="onClick()"
+      <button matButton="filled" (click)="onClick()" [color]="color" [disabled]="disabled"
               [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </button>
     }
     @case ('outlined') {
-      <button matButton="outlined" (click)="onClick()"
+      <button matButton="outlined" (click)="onClick()" [color]="color" [disabled]="disabled"
               [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </button>
     }
     @case ('elevated') {
-      <button matButton="elevated" (click)="onClick()"
+      <button matButton="elevated" (click)="onClick()" [color]="color" [disabled]="disabled"
               [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </button>
     }
     @case ('tonal') {
-      <button matButton="tonal" (click)="onClick()"
+      <button matButton="tonal" (click)="onClick()" [color]="color" [disabled]="disabled"
               [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </button>
     }
     @case ('icon') {
-      <button matIconButton (click)="onClick()"
+      <button matIconButton (click)="onClick()" [color]="color" [disabled]="disabled"
               [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </button>
     }
     @case ('fab') {
-      <button matFab (click)="onClick()"
+      <button matFab (click)="onClick()" [color]="color" [disabled]="disabled"
               [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </button>
     }
     @case ('mini-fab') {
-      <button matMiniFab (click)="onClick()"
+      <button matMiniFab (click)="onClick()" [color]="color" [disabled]="disabled"
               [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </button>
     }
     @case ('extended-fab') {
-      <button matFab extended (click)="onClick()"
+      <button matFab extended (click)="onClick()" [color]="color" [disabled]="disabled"
               [ngClass]="{'pill-appearance': appearance === 'pill'}">
         <ng-container *ngTemplateOutlet="innerContent"></ng-container>
       </button>
