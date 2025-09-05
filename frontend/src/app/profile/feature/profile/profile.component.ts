@@ -10,7 +10,6 @@ import {ProfileData} from "../../data-access/profile-data";
 import {ProfileConfig} from "../../data-access/profile-config";
 import {Panel} from "../../data-access/profile-panel.enum";
 import {IsOpenComponent} from "../../../opening-hour/ui/is-open/is-open.component";
-import {GoBackButtonComponent} from "../../../button/ui/go-back-button/go-back-button.component";
 import {SharedAccountService} from "../../../account/data-access/shared-account.service";
 import {ButtonComponent} from "../../../button/ui/button/button.component";
 
@@ -22,7 +21,6 @@ import {ButtonComponent} from "../../../button/ui/button/button.component";
     AvatarComponent,
     ProfilePanelsComponent,
     ProfileTabsComponent,
-    GoBackButtonComponent,
     ButtonComponent
   ],
   templateUrl: './profile.component.html',
@@ -116,6 +114,10 @@ export class ProfileComponent implements OnInit {
 
   onPanelSelected(panel: Panel) {
     this.activePanel = this.activePanel === panel ? null : panel;
+  }
+
+  goBack(): void {
+    return this.navigationService.back();
   }
 
 }

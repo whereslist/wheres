@@ -4,7 +4,12 @@
       <header class="profile-header">
         <h2>
           @if (config.showBackButton) {
-            <go-back-button></go-back-button>
+           <app-button
+            (action)="goBack()"
+            [appearance]="'default'"
+            [icon]="'arrow_back'"
+            [style]="'icon'"
+           ></app-button>
           }
           {{ data.profile.name }}
         </h2>

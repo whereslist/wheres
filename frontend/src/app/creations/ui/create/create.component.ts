@@ -28,9 +28,9 @@ export class CreateComponent {
 
   continue() {
     if (this.selected == 'place') {
-      this.navigationService.navigate('create/new-place');
+      this.navigationService.navigate('create/place');
     } else if (this.selected == 'event') {
-      this.navigationService.navigate('create/new-event');
+      this.navigationService.navigate('create/event');
     }
     // etc...
   }

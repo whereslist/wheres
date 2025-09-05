@@ -5,9 +5,9 @@ import {MatTableModule} from '@angular/material/table';
 import {PlaceResponse} from '../../../place/data-access/place-response';
 import {PlaceService} from '../../../place/data-access/place.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
-import {GoBackButtonComponent} from "../../../button/ui/go-back-button/go-back-button.component";
 import {MatRipple} from "@angular/material/core";
 import {SelectionPlaceService} from "../../../place/data-access/selection-place.service";
+import {ButtonComponent} from "../../../button/ui/button/button.component";
 
 @Component({
   selector: 'my-place',
@@ -15,8 +15,8 @@ import {SelectionPlaceService} from "../../../place/data-access/selection-place.
     MatTableModule,
     MatButtonModule,
     MatIconModule,
-    GoBackButtonComponent,
-    MatRipple
+    MatRipple,
+    ButtonComponent
   ],
   templateUrl: './my-places.component.html',
   styleUrl: './my-places.component.css'
@@ -47,6 +47,10 @@ export class MyPlacesComponent implements OnInit {
     this.selectionPlaceService.setItem(placeResponse);
     const aliasName = placeResponse.aliasName;
     this.navigationService.navigate('/my-creations/places', aliasName);
+  }
+
+  goBack(): void {
+    return this.navigationService.back();
   }
 
 }

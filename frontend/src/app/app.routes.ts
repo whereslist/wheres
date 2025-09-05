@@ -53,7 +53,7 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'create',
-    loadChildren: () => import('./core/create.routes').then(r => r.CREATE_ROUTES),
+    loadChildren: () => import('./creations/create.routes').then(r => r.CREATE_ROUTES),
     canActivateChild: [authGuard],
     data: {isLoggedInRequired: true, layout: 'main'}
   },

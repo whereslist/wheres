@@ -1,6 +1,11 @@
 <div class="global-horizontal-container">
   <h2>
-    <go-back-button></go-back-button>
+    <app-button
+      (action)="goBack()"
+      [appearance]="'default'"
+      [icon]="'arrow_back'"
+      [style]="'icon'"
+    ></app-button>
     {{ pageConfig.title }}
   </h2>
   @if (pageConfig.description) {

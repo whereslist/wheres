@@ -24,7 +24,7 @@ import {CategoryFormComponent} from "../../../category/feature/category-form/cat
 import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
-  selector: 'new-place',
+  selector: 'create-place',
   imports: [
     MatButtonModule,
     MatIconModule,
@@ -41,10 +41,10 @@ import {MatSnackBar} from '@angular/material/snack-bar';
     AddressFormComponent,
     CategoryFormComponent
   ],
-  templateUrl: './new-place.component.html',
-  styleUrl: './new-place.component.css'
+  templateUrl: './create-place.component.html',
+  styleUrl: './create-place.component.css'
 })
-export class NewPlaceComponent implements OnInit {
+export class CreatePlaceComponent implements OnInit {
 
   address!: AddressRequest;
   categoryId!: number;

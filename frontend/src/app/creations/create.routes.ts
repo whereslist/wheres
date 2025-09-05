@@ -1,8 +1,8 @@
 import { Routes } from "@angular/router";
 import { CreateComponent } from "./ui/create/create.component";
-import { NewPlaceComponent } from "../place/feature/new-place/new-place.component";
+import { CreatePlaceComponent } from "../place/feature/create-place/create-place.component";
 
 export const CREATE_ROUTES: Routes = [
     { path: '', title: 'Create', component: CreateComponent },
-    { path: 'new-place', title: 'New place', component: NewPlaceComponent }
+    { path: 'place', title: 'New place', component: CreatePlaceComponent }
 ]
