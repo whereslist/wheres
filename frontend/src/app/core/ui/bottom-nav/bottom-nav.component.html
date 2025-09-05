@@ -1,63 +1,36 @@
 <div class="bottom-nav-container">
-  <!-- Home -->
-  <app-link-button
+  <app-button
+    style="basic"
     link="/feed"
     icon="home"
     text="Início"
     [isMobile]="true">
-  </app-link-button>
+  </app-button>
 
-  <!-- Persons -->
-  <app-link-button
+  <app-button
+    style="basic"
     link="/persons"
     icon="people"
     text="Pessoas"
     [isMobile]="true">
-  </app-link-button>
+  </app-button>
 
-  <!-- Places -->
-  <app-link-button
+  <app-button
+    style="basic"
     link="/places"
     icon="location_on"
     text="Lugares"
     [isMobile]="true">
-  </app-link-button>
-
-  <!-- Events -->
-  <app-link-button
-    link="/events"
-    icon="event"
-    text="Eventos"
-    [isMobile]="true">
-  </app-link-button>
-
-  <!-- Products -->
-  <app-link-button
-    link="/products"
-    icon="shopping_bag"
-    text="Produtos"
-    [isMobile]="true">
-
-  </app-link-button>
-
-  <!-- Services -->
-  <app-link-button
-    link="/services"
-    icon="star_outline"
-    text="Serviços"
-    [isMobile]="true">
-
-  </app-link-button>
+  </app-button>
 
   @if (isLoggedIn) {
-    <!-- Profile -->
-    <app-link-button
+    <app-button
+      style="basic"
       link="/profile"
       icon="person"
       text="Perfil"
       [isMobile]="true">
-
-    </app-link-button>
+    </app-button>
   }
 
 </div>
