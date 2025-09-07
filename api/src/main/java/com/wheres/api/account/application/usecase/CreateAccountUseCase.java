@@ -65,7 +65,7 @@ public class CreateAccountUseCase {
 
         String aliasName;
         do {
-            aliasName = aliasGenerator.generateFromFirstName(dto.firstName());
+            aliasName = aliasGenerator.generateFromName(dto.firstName(), "user");
         } while (!checkAliasAvailabilityUseCase.execute(aliasName));
 
         var alias = Alias.builder()

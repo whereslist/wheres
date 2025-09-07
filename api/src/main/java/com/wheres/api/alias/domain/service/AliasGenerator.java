@@ -8,19 +8,19 @@ import java.util.UUID;
 @Component
 public class AliasGenerator {
 
-    public String generateFromFirstName(String firstName) {
-        if (firstName == null || firstName.isBlank()) {
-            firstName = "user";
+    public String generateFromName(String name, String entityName) {
+        if (name == null || name.isBlank()) {
+            name = entityName;
         }
 
-        String base = Normalizer.normalize(firstName, Normalizer.Form.NFD)
+        String base = Normalizer.normalize(name, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")
                 .toLowerCase()
                 .replaceAll("\\s+", "_")
                 .replaceAll("[^a-z0-9_.]", "");
 
         if (base.isBlank()) {
-            base = "user";
+            base = entityName;
         }
 
         String suffix = UUID.randomUUID().toString().replaceAll("[^a-zA-Z0-9]", "").substring(0, 6);

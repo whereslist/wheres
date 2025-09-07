@@ -1,7 +1,7 @@
 package com.wheres.api.place.infrastructure.rest;
 
 import com.wheres.api.place.application.dto.PlaceProfileResponseDTO;
-import com.wheres.api.place.application.dto.PlaceRequestDTO;
+import com.wheres.api.place.application.dto.NewPlaceDTO;
 import com.wheres.api.place.application.dto.UpdatePlaceDetailsRequestDTO;
 import com.wheres.api.place.application.usecase.*;
 import com.wheres.api.place.infrastructure.presenter.PlacePresenter;
@@ -82,7 +82,7 @@ public class PlaceController {
     }
 
     @PostMapping("/auth/places")
-    public ResponseEntity<Void> create(@RequestBody(required = false) @Valid PlaceRequestDTO dto) {
+    public ResponseEntity<Void> create(@RequestBody(required = false) @Valid NewPlaceDTO dto) {
         createPlaceUseCase.execute(dto);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }

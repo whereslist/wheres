@@ -62,10 +62,10 @@ public class PlaceEntity implements Serializable {
     private AliasEntity aliasEntity;
 
     /**
-     * The place owner of the place.
+     * (Optional) The place owner of the place.
      */
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "place_owner_id", nullable = false)
+    @JoinColumn(name = "place_owner_id")
+    @ManyToOne(fetch = FetchType.LAZY)
     private PlaceOwnerEntity placeOwnerEntity;
 
     /**
