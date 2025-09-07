@@ -29,18 +29,18 @@ public class JpaCityRepository implements CityRepository {
     }
 
     @Override
-    public List<City> listByStateId(Long stateId) {
+    public List<City> listByRegionId(Long regionId) {
         return springDataCityRepository
-                .findByStateId(stateId)
+                .findByRegionId(regionId)
                 .stream()
                 .map(cityMapper::toDomain)
                 .toList();
     }
 
     @Override
-    public List<City> listByStateIdAndLanguageCode(Long stateId, String languageCode) {
+    public List<City> listByRegionIdAndLanguageCode(Long regionId, String languageCode) {
         return springDataCityRepository
-                .findByStateIdAndLanguageCode(stateId, languageCode)
+                .findByRegionIdAndLanguageCode(regionId, languageCode)
                 .stream()
                 .map(cityMapper::toDomain)
                 .toList();

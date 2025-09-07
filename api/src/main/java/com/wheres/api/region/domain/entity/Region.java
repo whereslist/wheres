@@ -1,4 +1,4 @@
-package com.wheres.api.state.domain.entity;
+package com.wheres.api.region.domain.entity;
 
 import com.wheres.api.country.domain.entity.Country;
 import com.wheres.api.text.domain.entity.Text;
@@ -12,7 +12,7 @@ import java.util.Locale;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id"})
-public class State {
+public class Region {
     Long id;
     Text text;
     Country country;

@@ -7,9 +7,9 @@ import java.util.Optional;
 
 public interface CityRepository {
 
-    List<City> listByStateId(Long stateId);
+    List<City> listByRegionId(Long regionId);
 
-    List<City> listByStateIdAndLanguageCode(Long stateId, String languageCode);
+    List<City> listByRegionIdAndLanguageCode(Long regionId, String languageCode);
 
     Optional<City> findById(Long cityId);
 }

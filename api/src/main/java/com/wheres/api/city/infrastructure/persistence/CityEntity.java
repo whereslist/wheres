@@ -1,6 +1,6 @@
 package com.wheres.api.city.infrastructure.persistence;
 
-import com.wheres.api.state.infrastructure.persistence.StateEntity;
+import com.wheres.api.region.infrastructure.persistence.RegionEntity;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import com.wheres.api.timezone.infrastructure.persistence.TimeZoneEntity;
 import jakarta.persistence.*;
@@ -25,7 +25,7 @@ import lombok.*;
 public class CityEntity {
 
     /**
-     * The unique identifier of the state.
+     * The unique identifier of the city.
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -46,12 +46,12 @@ public class CityEntity {
     private TimeZoneEntity timeZoneEntity;
 
     /**
-     * The state of the city.
+     * The region of the city.
      */
     @ManyToOne(optional = false)
-    @JoinColumn(name = "state_id", nullable = false)
-    @NotNull(message = "The state cannot be null")
+    @JoinColumn(name = "region_id", nullable = false)
+    @NotNull(message = "The region cannot be null")
     @Valid
-    private StateEntity stateEntity;
+    private RegionEntity regionEntity;
 
 }

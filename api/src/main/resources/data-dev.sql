@@ -98,12 +98,12 @@ VALUES (1, 'US', 'USA', 1),
        (3, 'ES', 'ESP', 3),
        (4, 'AR', 'ARG', 4);
 
--- States
-INSERT INTO states (id, country_id, initial_postal_code_range, final_postal_code_range, text_id)
+-- Regions
+INSERT INTO regions (id, country_id, initial_postal_code_range, final_postal_code_range, text_id)
 VALUES (1, 1, 0, 0, 5);
 
 -- Cities
-INSERT INTO cities (id, state_id, time_zone_id, text_id)
+INSERT INTO cities (id, region_id, time_zone_id, text_id)
 VALUES (1, 1, 1, 6);
 
 -- Districts

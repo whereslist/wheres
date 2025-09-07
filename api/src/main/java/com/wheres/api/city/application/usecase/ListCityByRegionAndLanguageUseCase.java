@@ -10,20 +10,20 @@ import java.util.List;
 
 @Service
 @Validated
-public class ListCityByStateAndLanguageUseCase {
+public class ListCityByRegionAndLanguageUseCase {
     private final CityRepository cityRepository;
 
-    public ListCityByStateAndLanguageUseCase(CityRepository cityRepository) {
+    public ListCityByRegionAndLanguageUseCase(CityRepository cityRepository) {
         this.cityRepository = cityRepository;
     }
 
-    public List<City> execute(Long stateId) {
+    public List<City> execute(Long regionId) {
         var languageCodeLocale = LocaleUtil.getLocaleFull();
         var defaultLocale = LocaleUtil.DEFAULT_LOCALE;
 
         if (languageCodeLocale.equals(defaultLocale)) {
-            return cityRepository.listByStateId(stateId);
+            return cityRepository.listByRegionId(regionId);
         }
-        return cityRepository.listByStateIdAndLanguageCode(stateId, languageCodeLocale);
+        return cityRepository.listByRegionIdAndLanguageCode(regionId, languageCodeLocale);
     }
 }

@@ -10,19 +10,19 @@ public interface SpringDataCityRepository extends JpaRepository<CityEntity, Long
 
     @Query(
             "SELECT c FROM CityEntity c "
-                    + "JOIN FETCH c.stateEntity s "
-                    + "WHERE s = :stateId"
+                    + "JOIN FETCH c.regionEntity r "
+                    + "WHERE r = :regionId"
     )
-    List<CityEntity> findByStateId(@Param("stateId") Long stateId);
+    List<CityEntity> findByRegionId(@Param("regionId") Long regionId);
 
     @Query(
             "SELECT c FROM CityEntity c "
-                    + "JOIN FETCH c.stateEntity s "
+                    + "JOIN FETCH c.regionEntity r "
                     + "JOIN FETCH c.textEntity t "
                     + "JOIN FETCH t.translationEntities tr "
                     + "JOIN FETCH tr.languageEntity l "
-                    + "WHERE s = :stateId AND l = :languageCode"
+                    + "WHERE r = :regionId AND l = :languageCode"
     )
-    List<CityEntity> findByStateIdAndLanguageCode(@Param("stateId") Long stateId,
-                                                  @Param("languageCode") String languageCode);
+    List<CityEntity> findByRegionIdAndLanguageCode(@Param("regionId") Long regionId,
+                                                   @Param("languageCode") String languageCode);
 }
