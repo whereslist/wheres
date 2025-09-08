@@ -1,7 +1,7 @@
-package com.wheres.api.addressLine.infrastructure.mapper;
+package com.wheres.api.street.infrastructure.mapper;
 
-import com.wheres.api.addressLine.domain.entity.AddressLine;
-import com.wheres.api.addressLine.infrastructure.persistence.AddressLineEntity;
+import com.wheres.api.street.domain.entity.Street;
+import com.wheres.api.street.infrastructure.persistence.StreetEntity;
 import com.wheres.api.district.infrastructure.mapper.DistrictMapper; // Supondo que exista
 import com.wheres.api.postalCode.infrastructure.mapper.PostalCodeMapper; // Supondo que exista
 import org.mapstruct.Mapper;
@@ -11,13 +11,13 @@ import org.mapstruct.Mapping;
         componentModel = "spring",
         uses = { DistrictMapper.class, PostalCodeMapper.class }
 )
-public interface AddressLineMapper {
+public interface StreetMapper {
 
     @Mapping(source = "districtEntity", target = "district")
     @Mapping(source = "postalCodeEntity", target = "postalCode")
-    AddressLine toDomain(AddressLineEntity entity);
+    Street toDomain(StreetEntity entity);
 
     @Mapping(source = "district", target = "districtEntity")
     @Mapping(source = "postalCode", target = "postalCodeEntity")
-    AddressLineEntity toEntity(AddressLine addressLine);
+    StreetEntity toEntity(Street street);
 }

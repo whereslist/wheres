@@ -3,7 +3,7 @@ package com.wheres.api.address.application.usecase;
 import com.wheres.api.address.application.dto.AddressDTO;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.address.domain.repository.AddressRepository;
-import com.wheres.api.addressLine.application.usecase.FindOrCreateAddressLineUseCase;
+import com.wheres.api.street.application.usecase.FindOrCreateStreetUseCase;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -12,20 +12,20 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 public class FindOrCreateAddressUseCase {
     private final AddressRepository addressRepository;
-    private final FindOrCreateAddressLineUseCase findOrCreateAddressLineUseCase;
+    private final FindOrCreateStreetUseCase findOrCreateStreetUseCase;
 
     public FindOrCreateAddressUseCase(AddressRepository addressRepository,
-                                      FindOrCreateAddressLineUseCase findOrCreateAddressLineUseCase) {
+                                      FindOrCreateStreetUseCase findOrCreateStreetUseCase) {
         this.addressRepository = addressRepository;
-        this.findOrCreateAddressLineUseCase = findOrCreateAddressLineUseCase;
+        this.findOrCreateStreetUseCase = findOrCreateStreetUseCase;
     }
 
     @Transactional
     public Address execute(AddressDTO dto) {
-        var addressLineDto = dto.addressLine();
-        var addressLine = findOrCreateAddressLineUseCase.execute(addressLineDto);
+        var streetDto = dto.street();
+        var street = findOrCreateStreetUseCase.execute(streetDto);
         var address = Address.builder()
-                .addressLine(addressLine)
+                .street(street)
                 .number(dto.number())
                 .unitNumber(dto.unitNumber())
                 .build();

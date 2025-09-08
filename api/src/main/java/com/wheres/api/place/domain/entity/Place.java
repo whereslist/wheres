@@ -1,7 +1,7 @@
 package com.wheres.api.place.domain.entity;
 
 import com.wheres.api.address.domain.entity.Address;
-import com.wheres.api.addressLine.domain.entity.AddressLine;
+import com.wheres.api.street.domain.entity.Street;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.city.domain.entity.City;
@@ -83,8 +83,8 @@ public class Place {
 
     public boolean isOpen() {
         return Optional.ofNullable(this.getAddress())
-                .map(Address::getAddressLine)
-                .map(AddressLine::getDistrict)
+                .map(Address::getStreet)
+                .map(Street::getDistrict)
                 .map(District::getCity)
                 .map(City::getTimeZone)
                 .map(TimeZone::getName)

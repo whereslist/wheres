@@ -1,4 +1,4 @@
-package com.wheres.api.addressLine.domain.entity;
+package com.wheres.api.street.domain.entity;
 
 import com.wheres.api.district.domain.entity.District;
 import com.wheres.api.postalCode.domain.entity.PostalCode;
@@ -11,7 +11,7 @@ import lombok.*;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public class AddressLine {
+public class Street {
     Long id;
     String name;
     District district;

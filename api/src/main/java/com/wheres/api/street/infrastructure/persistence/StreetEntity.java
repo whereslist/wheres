@@ -1,4 +1,4 @@
-package com.wheres.api.addressLine.infrastructure.persistence;
+package com.wheres.api.street.infrastructure.persistence;
 
 import com.wheres.api.district.infrastructure.persistence.DistrictEntity;
 import com.wheres.api.postalCode.infrastructure.persistence.PostalCodeEntity;
@@ -10,23 +10,23 @@ import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
 /**
- * The line of an address, with the type, name and number.
+ * The street, with name and number.
  *
  * @author Pedro Lucas
  * @since 1.0
  */
 @Entity
-@Table(name = "address_lines")
+@Table(name = "streets")
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
-public class AddressLineEntity {
+public class StreetEntity {
 
     /**
-     * The unique identifier of the address line.
+     * The unique identifier of the street.
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -58,7 +58,7 @@ public class AddressLineEntity {
     private PostalCodeEntity postalCodeEntity;
 
     /**
-     * Indicates whether the address line is revised or not. False by default.
+     * Indicates whether the street is revised or not. False by default.
      */
     @Column(columnDefinition = "boolean default false", nullable = false)
     private boolean revised = false;

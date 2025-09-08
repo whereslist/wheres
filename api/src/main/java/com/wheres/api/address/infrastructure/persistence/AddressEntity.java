@@ -1,6 +1,6 @@
 package com.wheres.api.address.infrastructure.persistence;
 
-import com.wheres.api.addressLine.infrastructure.persistence.AddressLineEntity;
+import com.wheres.api.street.infrastructure.persistence.StreetEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -32,12 +32,12 @@ public class AddressEntity {
     private Long id;
 
     /**
-     * The address line, with name, district, postal code.
+     * The street, with name, district, postal code.
      */
     @ManyToOne(optional = false)
-    @NotNull(message = "The address line cannot be null")
+    @NotNull(message = "The street cannot be null")
     @Valid
-    private AddressLineEntity addressLineEntity;
+    private StreetEntity streetEntity;
 
     /**
      * (Optional) The number of the address.
