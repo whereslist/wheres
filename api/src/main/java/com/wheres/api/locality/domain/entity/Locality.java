@@ -1,4 +1,4 @@
-package com.wheres.api.district.domain.entity;
+package com.wheres.api.locality.domain.entity;
 
 import com.wheres.api.city.domain.entity.City;
 import com.wheres.api.text.domain.entity.Text;
@@ -12,7 +12,7 @@ import java.util.Locale;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id"})
-public class District {
+public class Locality {
     private Long id;
     private Text text;
     private City city;

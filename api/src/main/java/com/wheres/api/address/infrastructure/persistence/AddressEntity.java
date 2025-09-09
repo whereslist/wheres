@@ -32,7 +32,7 @@ public class AddressEntity {
     private Long id;
 
     /**
-     * The street, with name, district, postal code.
+     * The street, with name, locality, postal code.
      */
     @ManyToOne(optional = false)
     @NotNull(message = "The street cannot be null")

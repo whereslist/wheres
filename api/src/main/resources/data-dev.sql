@@ -106,8 +106,8 @@ VALUES (1, 1, 0, 0, 5);
 INSERT INTO cities (id, region_id, time_zone_id, text_id)
 VALUES (1, 1, 1, 6);
 
--- Districts
-INSERT INTO districts (id, city_id, text_id)
+-- Localities
+INSERT INTO localities (id, city_id, text_id)
 VALUES (1, 1, 7);
 
 -- Nationalities

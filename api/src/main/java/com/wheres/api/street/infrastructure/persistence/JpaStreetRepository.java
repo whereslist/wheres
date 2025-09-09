@@ -27,9 +27,9 @@ public class JpaStreetRepository implements StreetRepository {
     }
 
     @Override
-    public List<Street> listByDistrictId(Long districtId) {
+    public List<Street> listByLocalityId(Long localityId) {
         return springDataStreetRepository
-                .findByDistrictId(districtId)
+                .findByLocalityId(localityId)
                 .stream()
                 .map(streetMapper::toDomain)
                 .toList();

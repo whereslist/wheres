@@ -1,4 +1,4 @@
-package com.wheres.api.district.infrastructure.persistence;
+package com.wheres.api.locality.infrastructure.persistence;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -6,16 +6,16 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
-public interface SpringDataDistrictRepository extends JpaRepository<DistrictEntity, Long> {
+public interface SpringDataLocalityRepository extends JpaRepository<LocalityEntity, Long> {
 
     @Query(
-            "SELECT d FROM DistrictEntity d "
+            "SELECT d FROM LocalityEntity d "
                     + "WHERE d.id = :cityId"
     )
-    List<DistrictEntity> findByCityId(@Param("cityId") Long cityId);
+    List<LocalityEntity> findByCityId(@Param("cityId") Long cityId);
 
     @Query(
-            "SELECT d FROM DistrictEntity d "
+            "SELECT d FROM LocalityEntity d "
                     + "JOIN FETCH d.cityEntity c "
                     + "JOIN FETCH d.textEntity t "
                     + "JOIN FETCH t.translationEntities tr "
@@ -23,6 +23,6 @@ public interface SpringDataDistrictRepository extends JpaRepository<DistrictEnti
                     + "WHERE c = :cityId AND l.languageCode = :languageCode"
 
     )
-    List<DistrictEntity> findByCityIdAndLanguageCode(@Param("cityId") Long cityId,
+    List<LocalityEntity> findByCityIdAndLanguageCode(@Param("cityId") Long cityId,
                                                      @Param("languageCode") String languageCode);
 }

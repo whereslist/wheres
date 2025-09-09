@@ -11,6 +11,6 @@ public interface SpringDataStreetRepository extends JpaRepository<StreetEntity, 
     @Query("SELECT s FROM StreetEntity s WHERE s.postalCodeEntity.code = :code AND s.postalCodeEntity.countryEntity.id = :countryId")
     Optional<StreetEntity> findByCodeAndCountryId(@Param("code") String code, @Param("countryId") Long countryId);
 
-    @Query("SELECT s FROM StreetEntity s WHERE s.districtEntity.id = :districtId")
-    List<StreetEntity> findByDistrictId(@Param("districtId") Long districtId);
+    @Query("SELECT s FROM StreetEntity s WHERE s.localityEntity.id = :localityId")
+    List<StreetEntity> findByLocalityId(@Param("localityId") Long localityId);
 }

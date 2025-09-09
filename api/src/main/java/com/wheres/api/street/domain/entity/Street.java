@@ -1,6 +1,6 @@
 package com.wheres.api.street.domain.entity;
 
-import com.wheres.api.district.domain.entity.District;
+import com.wheres.api.locality.domain.entity.Locality;
 import com.wheres.api.postalCode.domain.entity.PostalCode;
 import lombok.*;
 
@@ -14,6 +14,6 @@ import lombok.*;
 public class Street {
     Long id;
     String name;
-    District district;
+    Locality locality;
     PostalCode postalCode;
 }

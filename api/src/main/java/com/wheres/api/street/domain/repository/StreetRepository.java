@@ -9,7 +9,7 @@ public interface StreetRepository {
 
     Optional<Street> findById(Long streetId);
 
-    List<Street> listByDistrictId(Long districtId);
+    List<Street> listByLocalityId(Long localityId);
 
     Optional<Street> findByCodeAndCountryId(String code, Long countryId);
 

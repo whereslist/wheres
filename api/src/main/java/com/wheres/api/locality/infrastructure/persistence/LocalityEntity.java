@@ -1,4 +1,4 @@
-package com.wheres.api.district.infrastructure.persistence;
+package com.wheres.api.locality.infrastructure.persistence;
 
 import com.wheres.api.city.infrastructure.persistence.CityEntity;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
@@ -8,23 +8,23 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 /**
- * The district where a resource is located.
+ * The locality where a resource is located.
  *
  * @author Pedro Lucas
  * @since 1.0
  */
 @Entity
-@Table(name = "districts")
+@Table(name = "localities")
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id"})
-public class DistrictEntity {
+public class LocalityEntity {
 
     /**
-     * The unique identifier of the district.
+     * The unique identifier of the locality.
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -39,7 +39,7 @@ public class DistrictEntity {
     private TextEntity textEntity;
 
     /**
-     * The city of the district.
+     * The city of the locality.
      */
     @ManyToOne(optional = false)
     @JoinColumn(name = "city_id", nullable = false)

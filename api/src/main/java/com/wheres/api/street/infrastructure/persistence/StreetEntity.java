@@ -1,6 +1,6 @@
 package com.wheres.api.street.infrastructure.persistence;
 
-import com.wheres.api.district.infrastructure.persistence.DistrictEntity;
+import com.wheres.api.locality.infrastructure.persistence.LocalityEntity;
 import com.wheres.api.postalCode.infrastructure.persistence.PostalCodeEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
@@ -41,13 +41,13 @@ public class StreetEntity {
     private String name;
 
     /**
-     * The district of the address.
+     * The locality of the address.
      */
     @ManyToOne(optional = false)
-    @JoinColumn(name = "district_id", nullable = false)
-    @NotNull(message = "The district cannot be null")
+    @JoinColumn(name = "locality_id", nullable = false)
+    @NotNull(message = "The locality cannot be null")
     @Valid
-    private DistrictEntity districtEntity;
+    private LocalityEntity localityEntity;
 
     /**
      * (Optional) The postal code.

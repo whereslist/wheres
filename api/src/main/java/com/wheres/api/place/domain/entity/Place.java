@@ -1,11 +1,11 @@
 package com.wheres.api.place.domain.entity;
 
 import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.locality.domain.entity.Locality;
 import com.wheres.api.street.domain.entity.Street;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.city.domain.entity.City;
-import com.wheres.api.district.domain.entity.District;
 import com.wheres.api.openingHour.domain.entity.ClosedDay;
 import com.wheres.api.openingHour.domain.entity.OpeningHour;
 import com.wheres.api.openingHour.domain.entity.WeeklyOpeningHours;
@@ -84,8 +84,8 @@ public class Place {
     public boolean isOpen() {
         return Optional.ofNullable(this.getAddress())
                 .map(Address::getStreet)
-                .map(Street::getDistrict)
-                .map(District::getCity)
+                .map(Street::getLocality)
+                .map(Locality::getCity)
                 .map(City::getTimeZone)
                 .map(TimeZone::getName)
                 .map(timezoneName -> weeklyOpeningHours.isOpen(timezoneName))

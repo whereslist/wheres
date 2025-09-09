@@ -4,7 +4,7 @@ import com.wheres.api.postalCode.application.dto.PostalCodeDTO;
 
 public record StreetDTO(
         String name,
-        Long districtId,
+        Long localityId,
         PostalCodeDTO postalCode
 ) {
 }

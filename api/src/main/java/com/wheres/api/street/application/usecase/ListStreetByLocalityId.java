@@ -9,14 +9,14 @@ import java.util.List;
 
 @Service
 @Validated
-public class ListStreetByDistrictId {
+public class ListStreetByLocalityId {
     private final StreetRepository streetRepository;
 
-    public ListStreetByDistrictId(StreetRepository streetRepository) {
+    public ListStreetByLocalityId(StreetRepository streetRepository) {
         this.streetRepository = streetRepository;
     }
 
-    public List<Street> execute(Long districtId) {
-        return streetRepository.listByDistrictId(districtId);
+    public List<Street> execute(Long localityId) {
+        return streetRepository.listByLocalityId(localityId);
     }
 }

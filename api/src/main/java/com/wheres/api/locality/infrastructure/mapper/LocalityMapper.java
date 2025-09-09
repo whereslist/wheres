@@ -1,8 +1,8 @@
-package com.wheres.api.district.infrastructure.mapper;
+package com.wheres.api.locality.infrastructure.mapper;
 
 import com.wheres.api.city.infrastructure.mapper.CityMapper;
-import com.wheres.api.district.domain.entity.District;
-import com.wheres.api.district.infrastructure.persistence.DistrictEntity;
+import com.wheres.api.locality.domain.entity.Locality;
+import com.wheres.api.locality.infrastructure.persistence.LocalityEntity;
 import com.wheres.api.text.infrastructure.mapper.TextMapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -14,13 +14,13 @@ import org.mapstruct.Mapping;
                 TextMapper.class
         }
 )
-public interface DistrictMapper {
+public interface LocalityMapper {
 
     @Mapping(source = "cityEntity", target = "city")
     @Mapping(source = "textEntity", target = "text")
-    District toDomain(DistrictEntity entity);
+    Locality toDomain(LocalityEntity entity);
 
     @Mapping(source = "city", target = "cityEntity")
     @Mapping(source = "text", target = "textEntity")
-    DistrictEntity toEntity(District domain);
+    LocalityEntity toEntity(Locality domain);
 }
