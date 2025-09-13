@@ -1,11 +1,11 @@
 package com.wheres.api.street.infrastructure.persistence;
 
 import com.wheres.api.locality.infrastructure.persistence.LocalityEntity;
+import com.wheres.api.neighborhood.infrastructure.persistence.NeighborhoodEntity;
 import com.wheres.api.postalCode.infrastructure.persistence.PostalCodeEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
@@ -22,7 +22,7 @@ import org.hibernate.validator.constraints.Length;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
-@ToString(of = {"id", "name"})
+@ToString(of = {"id"})
 public class StreetEntity {
 
     /**
@@ -41,18 +41,25 @@ public class StreetEntity {
     private String name;
 
     /**
-     * The locality of the address.
+     * (Optional) The locality of the street.
      */
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "locality_id", nullable = false)
-    @NotNull(message = "The locality cannot be null")
+    @ManyToOne
+    @JoinColumn(name = "locality_id")
     @Valid
     private LocalityEntity localityEntity;
 
     /**
+     * (Optional) The neighborhood of the street.
+     */
+    @ManyToOne
+    @JoinColumn(name = "neighborhood_id")
+    @Valid
+    private NeighborhoodEntity neighborhoodEntity;
+
+    /**
      * (Optional) The postal code.
      */
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "postal_code_id")
     @Valid
     private PostalCodeEntity postalCodeEntity;
