@@ -15,8 +15,7 @@ public class LocalityPresenter {
         if (locality == null) {
             return null;
         }
-        Locale currentUserLocale = LocaleContextHolder.getLocale();
-        return new LocalityDTO(locality.getId(), locality.getName(currentUserLocale));
+        return new LocalityDTO(locality.getId(), locality.getName());
     }
 
     public List<LocalityDTO> toDTO(List<Locality> localities) {

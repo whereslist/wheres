@@ -1,14 +1,17 @@
 package com.wheres.api.neighborhood.infrastructure.persistence;
 
 import com.wheres.api.locality.infrastructure.persistence.LocalityEntity;
-import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
+import org.hibernate.validator.constraints.Length;
 
 /**
  * The neighborhood where a resource is located.
+ * Colloquial subcity features often referred to in local parlance. Unlike locality features, these typically lack
+ * official status and may lack universally agreed-upon boundaries.
  *
  * @author Pedro Lucas
  * @since 1.0
@@ -31,12 +34,12 @@ public class NeighborhoodEntity {
     private Long id;
 
     /**
-     * The text.
+     * The name of the neighborhood.
      */
-    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
-    @JoinColumn(name = "text_id", nullable = false)
-    @Valid
-    private TextEntity textEntity;
+    @Column(length = 60, nullable = false)
+    @Length(min = 1, max = 60)
+    @NotBlank(message = "The name of the neighborhood cannot be blank")
+    private String name;
 
     /**
      * The locality of the neighborhood.
@@ -46,4 +49,5 @@ public class NeighborhoodEntity {
     @NotNull(message = "The locality cannot be null")
     @Valid
     private LocalityEntity localityEntity;
+
 }

@@ -12,4 +12,8 @@ public interface CityRepository {
     List<City> listByRegionIdAndLanguageCode(Long regionId, String languageCode);
 
     Optional<City> findById(Long cityId);
+
+    Optional<City> findByNameAndRegionCode(String name, String regionCode);
+
+    Optional<City> findByNameAndRegionCodeAndLanguageCode(String name, String regionCode, String languageCode);
 }

@@ -1,7 +1,7 @@
 package com.wheres.api.locality.infrastructure.rest;
 
 import com.wheres.api.locality.application.dto.LocalityDTO;
-import com.wheres.api.locality.application.usecase.ListLocalityByCityAndLanguageUseCase;
+import com.wheres.api.locality.application.usecase.ListLocalityByCityUseCase;
 import com.wheres.api.locality.infrastructure.presenter.LocalityPresenter;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,18 +14,18 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/public/localities")
 public class LocalityController {
-    private final ListLocalityByCityAndLanguageUseCase listLocalityByCityAndLanguageUseCase;
+    private final ListLocalityByCityUseCase listLocalityByCityUseCase;
     private final LocalityPresenter localityPresenter;
 
-    public LocalityController(ListLocalityByCityAndLanguageUseCase listLocalityByCityAndLanguageUseCase,
+    public LocalityController(ListLocalityByCityUseCase listLocalityByCityUseCase,
                               LocalityPresenter localityPresenter) {
-        this.listLocalityByCityAndLanguageUseCase = listLocalityByCityAndLanguageUseCase;
+        this.listLocalityByCityUseCase = listLocalityByCityUseCase;
         this.localityPresenter = localityPresenter;
     }
 
     @GetMapping("/by-city/{cityId}")
     ResponseEntity<List<LocalityDTO>> listByCityAndLanguage(@PathVariable Long cityId) {
-        var domain = listLocalityByCityAndLanguageUseCase.execute(cityId);
+        var domain = listLocalityByCityUseCase.execute(cityId);
         var dto = localityPresenter.toDTO(domain);
         return ResponseEntity.ok(dto);
     }

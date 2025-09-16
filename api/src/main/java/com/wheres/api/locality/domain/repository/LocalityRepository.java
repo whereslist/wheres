@@ -1,5 +1,6 @@
 package com.wheres.api.locality.domain.repository;
 
+import com.wheres.api.city.domain.entity.City;
 import com.wheres.api.locality.domain.entity.Locality;
 
 import java.util.List;
@@ -9,8 +10,7 @@ public interface LocalityRepository {
 
     Optional<Locality> findById(Long id);
 
-    List<Locality> listByCity(Long cityId);
+    Optional<Locality> findByNameAndCityId(String name, Long cityId);
 
-    List<Locality> listByCityIdAndLanguageCode(Long cityId, String languageCode);
-
+    List<Locality> listByCityId(Long cityId);
 }

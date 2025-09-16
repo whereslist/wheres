@@ -25,6 +25,12 @@ public class JpaCountryRepository implements CountryRepository {
                 .map(countryMapper::toDomain);
     }
 
+    public Optional<Country> findByCountryCode(String countryCode) {
+        return springDataCountryRepository
+                .findByCountryCode(countryCode)
+                .map(countryMapper::toDomain);
+    }
+
     @Override
     public List<Country> listByLanguageCode(String languageCode) {
         return springDataCountryRepository

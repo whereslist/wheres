@@ -1,5 +1,6 @@
 package com.wheres.api.address.domain.entity;
 
+import com.wheres.api.neighborhood.domain.entity.Neighborhood;
 import com.wheres.api.street.domain.entity.Street;
 import lombok.*;
 

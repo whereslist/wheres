@@ -9,6 +9,8 @@ import org.hibernate.validator.constraints.Length;
 
 /**
  * The country where a resource is located.
+ * Generally recognized countries or, in some cases like Hong Kong, an area of quasi-national administrative
+ * status that has a designated country code under ISO 3166-1.
  *
  * @author Pedro Lucas
  * @since 1.0

@@ -3,13 +3,12 @@ package com.wheres.api.address.infrastructure.persistence;
 import com.wheres.api.street.infrastructure.persistence.StreetEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
 /**
- * A simplified form of address.
+ * Individual residential or business addresses.
  *
  * @author Pedro Lucas
  * @since 1.0
@@ -52,7 +51,6 @@ public class AddressEntity {
      */
     @Column(length = 5)
     @Length(max = 5)
-    @NotBlank(message = "The number of the unit cannot be blank")
     private String unitNumber;
 
 }

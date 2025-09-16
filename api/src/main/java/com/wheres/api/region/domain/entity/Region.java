@@ -16,6 +16,8 @@ public class Region {
     Long id;
     Text text;
     Country country;
+    String regionCode;
+    String regionFullCode;
 
     public String getName(Locale locale) {
         return this.text.translate(locale);

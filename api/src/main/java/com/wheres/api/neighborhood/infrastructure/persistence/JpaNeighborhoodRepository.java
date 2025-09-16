@@ -27,15 +27,6 @@ public class JpaNeighborhoodRepository implements NeighborhoodRepository {
     }
 
     @Override
-    public List<Neighborhood> listByLanguageCode(String languageCode) {
-        return springDataNeighborhoodRepository
-                .findByLanguageCode(languageCode)
-                .stream()
-                .map(neighborhoodMapper::toDomain)
-                .toList();
-    }
-
-    @Override
     public List<Neighborhood> list() {
         return springDataNeighborhoodRepository
                 .findAll()

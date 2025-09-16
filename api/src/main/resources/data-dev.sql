@@ -99,16 +99,16 @@ VALUES (1, 'US', 'USA', 1),
        (4, 'AR', 'ARG', 4);
 
 -- Regions
-INSERT INTO regions (id, country_id, initial_postal_code_range, final_postal_code_range, text_id)
-VALUES (1, 1, 0, 0, 5);
+INSERT INTO regions (id, country_id, initial_postal_code_range, final_postal_code_range, region_code, region_full_code, text_id)
+VALUES (1, 1, 0, 0, 'CA', 'CA-US', 5);
 
 -- Cities
 INSERT INTO cities (id, region_id, time_zone_id, text_id)
 VALUES (1, 1, 1, 6);
 
 -- Localities
-INSERT INTO localities (id, city_id, text_id)
-VALUES (1, 1, 7);
+INSERT INTO localities (id, city_id, name)
+VALUES (1, 1, 'Coolsville');
 
 -- Nationalities
 INSERT INTO nationalities (id, country_id, text_id)

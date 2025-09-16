@@ -29,18 +29,16 @@ public class JpaLocalityRepository implements LocalityRepository {
     }
 
     @Override
-    public List<Locality> listByCity(Long cityId) {
+    public Optional<Locality> findByNameAndCityId(String name, Long cityId) {
         return springDataLocalityRepository
-                .findByCityId(cityId)
-                .stream()
-                .map(localityMapper::toDomain)
-                .toList();
+                .findByNameAndCityId(name, cityId)
+                .map(localityMapper::toDomain);
     }
 
     @Override
-    public List<Locality> listByCityIdAndLanguageCode(Long cityId, String languageCode) {
+    public List<Locality> listByCityId(Long cityId) {
         return springDataLocalityRepository
-                .findByCityIdAndLanguageCode(cityId, languageCode)
+                .findByCityId(cityId)
                 .stream()
                 .map(localityMapper::toDomain)
                 .toList();

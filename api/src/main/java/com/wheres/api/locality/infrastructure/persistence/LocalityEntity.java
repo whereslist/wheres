@@ -4,11 +4,16 @@ import com.wheres.api.city.infrastructure.persistence.CityEntity;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
+import org.hibernate.validator.constraints.Length;
 
 /**
  * The locality where a resource is located.
+ * Official subcity features present in countries where such an additional administrative layer is used
+ * in postal addressing, or where such features are commonly referred to in local parlance. Examples include city
+ * districts in Brazil and Chile and arrondissements in France.
  *
  * @author Pedro Lucas
  * @since 1.0
@@ -31,12 +36,12 @@ public class LocalityEntity {
     private Long id;
 
     /**
-     * The text.
+     * The name of the locality.
      */
-    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
-    @JoinColumn(name = "text_id", nullable = false)
-    @Valid
-    private TextEntity textEntity;
+    @Column(length = 60, nullable = false)
+    @Length(min = 1, max = 60)
+    @NotBlank(message = "The name of the locality cannot be blank")
+    private String name;
 
     /**
      * The city of the locality.

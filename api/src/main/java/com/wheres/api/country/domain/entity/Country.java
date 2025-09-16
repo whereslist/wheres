@@ -18,6 +18,8 @@ public class Country implements Serializable {
     private static final long serialVersionUID = 701250980332247154L;
     private Long id;
     private Text text;
+    private String countryCodeAlpha2;
+    private String countryCodeAlpha3;
 
     public String getName(Locale locale) {
         return this.text.translate(locale);

@@ -9,7 +9,5 @@ public interface NeighborhoodRepository {
 
     List<Neighborhood> list();
 
-    List<Neighborhood> listByLanguageCode(String languageCode);
-
     Optional<Neighborhood> findById(Long id);
 }

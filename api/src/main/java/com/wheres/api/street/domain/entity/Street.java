@@ -1,6 +1,7 @@
 package com.wheres.api.street.domain.entity;
 
 import com.wheres.api.locality.domain.entity.Locality;
+import com.wheres.api.neighborhood.domain.entity.Neighborhood;
 import com.wheres.api.postalCode.domain.entity.PostalCode;
 import lombok.*;
 
@@ -12,8 +13,9 @@ import lombok.*;
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
 public class Street {
-    Long id;
-    String name;
-    Locality locality;
-    PostalCode postalCode;
+    private Long id;
+    private String name;
+    private Locality locality;
+    private Neighborhood neighborhood;
+    private PostalCode postalCode;
 }

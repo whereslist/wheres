@@ -11,6 +11,7 @@ import org.hibernate.validator.constraints.Length;
 
 /**
  * The street, with name and number.
+ * Street features which host one or more addresses.
  *
  * @author Pedro Lucas
  * @since 1.0
@@ -33,11 +34,11 @@ public class StreetEntity {
     private Long id;
 
     /**
-     * The name of the address, e.g., 4th, de mayo.
+     * The name of the street, e.g., 4th, de mayo.
      */
     @Column(length = 60, nullable = false)
     @Length(min = 1, max = 60)
-    @NotBlank(message = "The name of the address cannot be blank")
+    @NotBlank(message = "The name of the street cannot be blank")
     private String name;
 
     /**
@@ -69,4 +70,5 @@ public class StreetEntity {
      */
     @Column(columnDefinition = "boolean default false", nullable = false)
     private boolean revised = false;
+
 }

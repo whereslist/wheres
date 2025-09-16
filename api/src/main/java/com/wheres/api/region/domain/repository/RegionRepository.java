@@ -12,4 +12,6 @@ public interface RegionRepository {
     List<Region> listByCountryIdAndLanguageCode(Long countryId, String languageCode);
 
     Optional<Region> findById(Long id);
+
+    Optional<Region> findByRegionCodeAndCountryCode(String regionCode, String countryCode);
 }
