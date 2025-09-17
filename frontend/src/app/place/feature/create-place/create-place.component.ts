@@ -1,147 +1,83 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {FormControl, FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import {MatButtonModule} from '@angular/material/button';
-import {MatCardModule} from '@angular/material/card';
-import {MatCheckboxModule} from '@angular/material/checkbox';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatIconModule} from '@angular/material/icon';
-import {MatInputModule} from '@angular/material/input';
-import {MatRadioModule} from '@angular/material/radio';
-import {MatSelectModule} from '@angular/material/select';
-import {Router} from '@angular/router';
-import {MatAutocompleteModule} from '@angular/material/autocomplete';
-import {
-  WeeklyOpeningHourComponent
-} from '../../../opening-hour/feature/weekly-opening-hour/weekly-opening-hour.component';
-import {OpeningHourRequest} from '../../../opening-hour/data-access/model/opening-hour-request';
-import {ClosedDayRequest} from '../../../opening-hour/data-access/model/closed-day-request';
-import {PlaceRequest} from '../../data-access/place-request';
+import {Component, inject} from '@angular/core';
+import {NewPlaceDto} from '../../data-access/new-place.dto';
 import {PlaceService} from '../../data-access/place.service';
-import {AddressFormComponent} from '../../../address/feature/address-form/address-form.component';
-import {AddressRequest} from '../../../address/data-access/model/address-request';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
-import {CategoryFormComponent} from "../../../category/feature/category-form/category-form.component";
 import {MatSnackBar} from '@angular/material/snack-bar';
+import {PageConfig} from "../../../page/data-access/model/page-config";
+import {FormConfig} from "../../../form/data-access/model/form-config";
+import {Observable} from "rxjs";
+import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
+import {AddressService} from "../../../address/data-access/address.service";
 
 @Component({
-  selector: 'create-place',
+  selector: 'app-create-place',
   imports: [
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatSelectModule,
-    MatCardModule,
-    ReactiveFormsModule,
-    MatAutocompleteModule,
-    MatFormFieldModule,
-    MatRadioModule,
-    MatCheckboxModule,
-    CategoryFormComponent,
-    WeeklyOpeningHourComponent,
-    AddressFormComponent,
-    CategoryFormComponent
+    DynamicPageComponent
   ],
   templateUrl: './create-place.component.html',
   styleUrl: './create-place.component.css'
 })
-export class CreatePlaceComponent implements OnInit {
+export class CreatePlaceComponent {
 
-  address!: AddressRequest;
-  categoryId!: number;
-  noPhoneControl: FormControl = new FormControl(false);
-  newPlaceForm!: FormGroup;
+  public readonly pageConfig: PageConfig = {
+    type: 'details',
+    title: 'Crie um lugar',
+    description: 'Crie um lugar.'
+  };
+
+  public readonly formConfig: FormConfig = {
+    fields: [
+      {
+        name: 'name',
+        type: 'text',
+        label: 'Nome',
+        appearance: 'fill',
+        validators: [
+          {type: 'required'}
+        ],
+      },
+      {
+        name: 'description',
+        type: 'text',
+        label: 'Descrição',
+        appearance: 'fill',
+        validators: [
+          {type: 'required'}
+        ]
+      },
+      {
+        name: 'address',
+        type: 'autocomplete',
+        label: 'Endereço',
+        appearance: 'fill',
+        dataSource: {
+          type: 'search',
+          search: (q: string) => this.addressService.search(q, 'BR', 'pt', 'neighborhood,street,address')
+        },
+        trackBy: 'fullAddress',
+        displayBy: 'fullAddress',
+        validators: [
+          {type: 'required'}
+        ]
+      }
+    ]
+  };
 
   private placeService = inject(PlaceService);
+  private addressService = inject(AddressService);
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
 
-  currentPageIndex: number = 0;
-  pages: string[] = ['Cadastrar um lugar', 'Telefone e informações', 'Endereço', 'Horário de funcionamento'];
+  public saveData = (data: any): Observable<any> => {
+    return this.placeService.create(data as NewPlaceDto);
+  };
 
-  constructor(private router: Router, private formBuilder: NonNullableFormBuilder) {
-  }
+  onSuccess = () => {
+    this._snackBar.open('Lugar criado com sucesso.', 'Ok');
+    this.navigationService.navigate('/login');
+  };
 
-  ngOnInit(): void {
-    this.newPlaceForm = this.formBuilder.group({
-      agrees: [false, [Validators.requiredTrue]],
-      placeAlias: ['', [Validators.required]],
-      name: ['', [Validators.required]],
-      address: [],
-      countryCode: [],
-      phoneNumber: [],
-      categoryId: [, [Validators.required]],
-      openingHours: [[]],
-      closedDays: [[]],
-      isCommercial: [false],
-      isMobile: [false],
-      isNature: [false],
-      isResidence: [false],
-      isPublicSpace: [false]
-    });
-
-  }
-
-  onCategoryChange(categoryId: number): void {
-    this.categoryId = categoryId;
-    console.log(categoryId);
-    this.newPlaceForm.get('categoryId')!.setValue(categoryId);
-  }
-
-  onAddressChange(address: AddressRequest): void {
-    this.newPlaceForm.get('address')?.setValue(address);
-    this.address = address;
-    console.log(address)
-  }
-
-  onWeeklyOpeningHoursSubmit(openingHours: OpeningHourRequest[]) {
-    this.newPlaceForm.patchValue({
-      openingHours: openingHours
-    });
-  }
-
-  onClosedDaysSubmit(closedDays: ClosedDayRequest[]) {
-    this.newPlaceForm.patchValue({
-      closedDays: closedDays
-    });
-  }
-
-  onNoPhoneCheckChange() {
-    if (this.noPhoneControl.value) {
-      this.newPlaceForm.get('phoneNumber')?.reset();
-    }
-  }
-
-  onSubmit(): void {
-    this.placeService.create(this.newPlaceForm.value as PlaceRequest).subscribe(
-      {
-        next: () => {
-          this._snackBar.open('Lugar criado com sucesso!', 'Ok');
-          this.navigationService.navigate('/my-creations');
-        },
-        error: (error) => {
-          this._snackBar.open('Falha ao criar um lugar.', 'Fechar');
-        }
-      }
-    );
-  }
-
-  goToPage(index: number) {
-    if (index >= 0 && index < this.pages.length) {
-      this.currentPageIndex = index;
-    } else {
-      this.toGoBack();
-    }
-  }
-
-  goToNextPage() {
-    this.goToPage(this.currentPageIndex + 1);
-  }
-
-  goToPreviousPage() {
-    this.goToPage(this.currentPageIndex - 1);
-  }
-
-  toGoBack(): void {
-    return this.navigationService.back();
-  }
+  onError = () => {
+    this._snackBar.open('Falha ao criar um lugar.', 'Fechar');
+  };
 }

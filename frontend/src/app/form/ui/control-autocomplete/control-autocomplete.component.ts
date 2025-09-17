@@ -4,71 +4,75 @@ import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {MatAutocompleteModule, MatAutocompleteTrigger} from "@angular/material/autocomplete";
 import {MatInputModule} from "@angular/material/input";
 import {FormField} from "../../data-access/model/form-field";
-import {debounceTime, distinctUntilChanged, map, Observable, startWith, take} from "rxjs";
+import {catchError, debounceTime, distinctUntilChanged, Observable, of, startWith, switchMap} from "rxjs";
 import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
 
 @Component({
-    selector: 'app-control-autocomplete',
-    imports: [
-        CommonModule,
-        AsyncPipe,
-        MatAutocompleteModule,
-        MatAutocompleteTrigger,
-        MatInputModule,
-        ReactiveFormsModule
-    ],
-    templateUrl: './control-autocomplete.component.html',
-    styleUrl: './control-autocomplete.component.css'
+  selector: 'app-control-autocomplete',
+  imports: [
+    CommonModule,
+    AsyncPipe,
+    MatAutocompleteModule,
+    MatAutocompleteTrigger,
+    MatInputModule,
+    ReactiveFormsModule
+  ],
+  templateUrl: './control-autocomplete.component.html',
+  styleUrl: './control-autocomplete.component.css'
 })
 export class ControlAutocompleteComponent implements OnInit {
 
   @Input() formGroup!: FormGroup;
   @Input() field!: FormField;
 
-  public items: any[] = [];
-  public filteredItems: Observable<any[]> = new Observable<any[]>();
-
+  public filteredItems$!: Observable<any[]>;
   private sharedLanguageService = inject(SharedLanguageService);
 
   ngOnInit() {
-    this.fetchItems();
     this.subscribeToLanguageChanges();
-    this.filteredItems = this.formGroup.controls[this.field.name].valueChanges.pipe(
+    const dataSource = this.field.dataSource; // Pega a nova propriedade
+
+    this.filteredItems$ = this.formGroup.controls[this.field.name].valueChanges.pipe(
       startWith(''),
-      map(value => this._filter(value.name || ''))
+      debounceTime(300),
+      distinctUntilChanged(),
+      switchMap(value => {
+        const query = typeof value === 'string' ? value : value?.name || '';
+
+        if (dataSource) {
+          switch (dataSource.type) {
+            case 'search':
+              return query
+                ? dataSource.search(query).pipe(catchError(() => of([])))
+                : of([]);
+
+            case 'static':
+              const filterValue = query.toLowerCase();
+              return of(dataSource.data.filter(item => item['name']?.toLowerCase().includes(filterValue)));
+
+            case 'remote':
+              return of([]);
+          }
+        }
+        return of([]);
+      })
     );
   }
 
   displayFn(data: any): string {
-    return data && data.name ? data.name : '';
-  }
-
-  onOptionSelected(event: any): void {
-    const item = event.option.value;
-    this.formGroup.get(this.field.name)!.setValue(item);
-  }
-
-  private _filter(value: string): any[] {
-    const filterValue = value.toLowerCase();
-    return this.items.filter(item => item['name'].toLowerCase().includes(filterValue));
-  }
-
-  private fetchItems(): void {
-    if (this.field.items instanceof Array) {
-      this.items = this.field.items;
-    } else if (typeof this.field.items === 'function') {
-      this.field.items().subscribe(data => {
-        this.items = data;
-      });
+    if (!data) {
+      return '';
     }
+    const displayKey = this.field.displayBy || 'name';
+    return data[displayKey] || '';
   }
 
   private subscribeToLanguageChanges(): void {
     this.sharedLanguageService.getLanguageChange().pipe(
-      debounceTime(300),
       distinctUntilChanged()
     ).subscribe(() => {
-      this.fetchItems();
+      const control = this.formGroup.controls[this.field.name];
+      control.setValue(control.value);
     });
   }
 

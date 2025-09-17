@@ -7,7 +7,7 @@ import {debounceTime, distinctUntilChanged} from "rxjs";
 import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
 
 @Component({
-    selector: 'app-control-select',
+  selector: 'app-control-select',
   imports: [
     FormsModule,
     MatFormField,
@@ -16,8 +16,8 @@ import {SharedLanguageService} from "../../../language/data-access/shared-langua
     ReactiveFormsModule,
     MatHint
   ],
-    templateUrl: './form-select.component.html',
-    styleUrl: './form-select.component.css'
+  templateUrl: './form-select.component.html',
+  styleUrl: './form-select.component.css'
 })
 export class FormSelectComponent implements OnInit {
 
@@ -34,12 +34,22 @@ export class FormSelectComponent implements OnInit {
   }
 
   private fetchItems(): void {
-    if (this.field.items instanceof Array) {
-      this.items = this.field.items;
-    } else if (typeof this.field.items === 'function') {
-      this.field.items().subscribe(data => {
-        this.items = data;
-      });
+    const dataSource = this.field.dataSource;
+
+    if (!dataSource) {
+      this.items = [];
+      return;
+    }
+
+    switch (dataSource.type) {
+      case 'static':
+        this.items = dataSource.data;
+        break;
+      case 'remote':
+        dataSource.load().subscribe(data => {
+          this.items = data;
+        });
+        break;
     }
   }
 

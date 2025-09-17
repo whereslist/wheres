@@ -1,5 +1,5 @@
 import {FormGroup} from "@angular/forms";
-import {Component, EventEmitter, Input, Output} from "@angular/core";
+import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from "@angular/core";
 import {FormField} from "../../data-access/model/form-field";
 import {ControlAutocompleteComponent} from "../../ui/control-autocomplete/control-autocomplete.component";
 import {FormCheckboxComponent} from "../../ui/control-checkbox/form-checkbox.component";
@@ -10,27 +10,53 @@ import {FormSelectComponent} from "../../ui/control-select/form-select.component
 import {ControlTextInputComponent} from "../../ui/control-text-input/control-text-input.component";
 
 @Component({
-    selector: 'app-reusable-form',
-    imports: [
-        ControlAutocompleteComponent,
-        FormCheckboxComponent,
-        ControlPasswordComponent,
-        FormPhotoComponent,
-        FormRadioGroupComponent,
-        FormSelectComponent,
-        ControlTextInputComponent
-    ],
-    templateUrl: './reusable-form.component.html',
-    styleUrls: ['./reusable-form.component.css']
+  selector: 'app-reusable-form',
+  imports: [
+    ControlAutocompleteComponent,
+    FormCheckboxComponent,
+    ControlPasswordComponent,
+    FormPhotoComponent,
+    FormRadioGroupComponent,
+    FormSelectComponent,
+    ControlTextInputComponent
+  ],
+  templateUrl: './reusable-form.component.html',
+  styleUrls: ['./reusable-form.component.css']
 })
-export class ReusableFormComponent {
+export class ReusableFormComponent implements OnChanges {
 
   @Input() form!: FormGroup;
   @Input() fields!: FormField | FormField[];
 
   @Output() photoSelected = new EventEmitter<File | null>();
 
-  protected readonly Array = Array;
+  public fieldRows: FormField[][] = [];
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['fields']) {
+      this.groupFieldsIntoRows(Array.isArray(this.fields) ? this.fields : [this.fields]);
+    }
+  }
+
+  private groupFieldsIntoRows(fields: FormField[]): void {
+    if (!fields) {
+      this.fieldRows = [];
+      return;
+    }
+
+    const groups = new Map<string, FormField[]>();
+
+    fields.forEach(field => {
+      const rowKey = field.row || field.name;
+
+      if (!groups.has(rowKey)) {
+        groups.set(rowKey, []);
+      }
+      groups.get(rowKey)!.push(field);
+    });
+
+    this.fieldRows = Array.from(groups.values());
+  }
 
   public onPhotoSelected(file: File | null): void {
     this.photoSelected.emit(file);

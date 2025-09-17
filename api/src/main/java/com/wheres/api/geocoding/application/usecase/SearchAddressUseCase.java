@@ -21,8 +21,8 @@ public class SearchAddressUseCase {
         this.geocodingGateway = geocodingGateway;
     }
 
-    public Mono<List<GeocodingSuggestionDTO>> execute(String query) {
-        return geocodingGateway.search(query)
+    public Mono<List<GeocodingSuggestionDTO>> execute(String query, String country, String language, String types) {
+        return geocodingGateway.search(query, country, language, types)
                 .map(response -> {
                     if (response == null || response.features().isEmpty()) {
                         return Collections.<GeocodingSuggestionDTO>emptyList();

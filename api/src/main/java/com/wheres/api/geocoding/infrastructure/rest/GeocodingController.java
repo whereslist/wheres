@@ -22,12 +22,17 @@ public class GeocodingController {
     }
 
     @GetMapping("/search")
-    public Mono<ResponseEntity<List<GeocodingSuggestionDTO>>> searchAddress(@RequestParam String q) {
+    public Mono<ResponseEntity<List<GeocodingSuggestionDTO>>> searchAddress(
+            @RequestParam String q,
+            @RequestParam(required = false) String country,
+            @RequestParam(required = false) String language,
+            @RequestParam(required = false) String types
+    ) {
         if (q == null || q.isBlank()) {
             return Mono.just(ResponseEntity.badRequest().build());
         }
 
-        return searchAddressUseCase.execute(q)
+        return searchAddressUseCase.execute(q, country, language, types)
                 .map(suggestions -> {
                             if (suggestions.isEmpty()) {
                                 return ResponseEntity.notFound().build();
