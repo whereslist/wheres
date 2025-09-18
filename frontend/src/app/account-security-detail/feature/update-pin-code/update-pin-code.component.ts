@@ -35,7 +35,7 @@ export class UpdatePinCodeComponent {
           {type: 'maxLength', value: 4},
           {type: 'pattern', value: '[0-9]{4}', message: 'O código deve conter apenas números'}
         ],
-        icon: 'edit',
+        iconSuffix: 'edit',
       }
     ]
   };

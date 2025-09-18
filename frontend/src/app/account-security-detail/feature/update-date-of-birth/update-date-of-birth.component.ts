@@ -31,7 +31,7 @@ export class UpdateDateOfBirthComponent {
         validators: [
           {type: 'required'}
         ],
-        icon: 'edit'
+        iconSuffix: 'edit'
       }
     ]
   };

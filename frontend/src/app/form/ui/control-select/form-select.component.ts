@@ -5,6 +5,7 @@ import {MatFormField, MatHint, MatLabel} from "@angular/material/form-field";
 import {MatInput} from "@angular/material/input";
 import {debounceTime, distinctUntilChanged} from "rxjs";
 import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
+import {IconComponent} from "../../../shared/ui/icon/icon.component";
 
 @Component({
   selector: 'app-control-select',
@@ -14,7 +15,8 @@ import {SharedLanguageService} from "../../../language/data-access/shared-langua
     MatInput,
     MatLabel,
     ReactiveFormsModule,
-    MatHint
+    MatHint,
+    IconComponent
   ],
   templateUrl: './form-select.component.html',
   styleUrl: './form-select.component.css'

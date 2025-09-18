@@ -16,6 +16,12 @@
         <option [value]="item.id">{{ item.name }}</option>
       }
     </select>
+    @if (field.iconPrefix) {
+      <app-icon [name]="field.iconPrefix" matPrefix></app-icon>
+    }
+    @if (field.iconSuffix) {
+      <app-icon [name]="field.iconSuffix" matSuffix></app-icon>
+    }
   </mat-form-field>
 </div>
 

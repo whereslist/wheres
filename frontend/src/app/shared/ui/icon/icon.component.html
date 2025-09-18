@@ -1,0 +1,18 @@
+@if (svgIcon) {
+  <mat-icon
+    [svgIcon]="svgIcon"
+    [color]="color"
+    [inline]="inline">
+  </mat-icon>
+} @else {
+  <mat-icon
+    [fontSet]="fontSet"
+    [color]="color"
+    [inline]="inline">
+    @if (name) {
+      {{ name }}
+    } @else {
+      <ng-content></ng-content>
+    }
+  </mat-icon>
+}

@@ -6,6 +6,8 @@ import {MatInputModule} from "@angular/material/input";
 import {FormField} from "../../data-access/model/form-field";
 import {catchError, debounceTime, distinctUntilChanged, Observable, of, startWith, switchMap} from "rxjs";
 import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
+import {MatIcon} from "@angular/material/icon";
+import {IconComponent} from "../../../shared/ui/icon/icon.component";
 
 @Component({
   selector: 'app-control-autocomplete',
@@ -15,7 +17,8 @@ import {SharedLanguageService} from "../../../language/data-access/shared-langua
     MatAutocompleteModule,
     MatAutocompleteTrigger,
     MatInputModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    IconComponent
   ],
   templateUrl: './control-autocomplete.component.html',
   styleUrl: './control-autocomplete.component.css'

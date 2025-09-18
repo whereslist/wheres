@@ -31,7 +31,7 @@ export class UpdatePublicNameComponent {
         validators: [
           {type: 'required'}
         ],
-        icon: 'edit'
+        iconSuffix: 'edit'
       }
     ]
   };

@@ -45,7 +45,8 @@ export interface FormField {
   hintTop?: string;
   hintText?: string;
   hintNumber?: number;
-  icon?: string;
+  iconPrefix?: string;
+  iconSuffix?: string;
   placeholder?: string;
   defaultValue?: any;
   fields?: FormField[];

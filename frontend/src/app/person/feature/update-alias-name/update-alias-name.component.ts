@@ -31,7 +31,8 @@ export class UpdateAliasNameComponent {
         validators: [
           {type: 'required'}
         ],
-        textPrefix: '&', icon: 'edit'
+        textPrefix: '&',
+        iconSuffix: 'edit'
       }
     ]
   };

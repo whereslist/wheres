@@ -8,6 +8,7 @@ import {FormConfig} from "../../../form/data-access/model/form-config";
 import {Observable} from "rxjs";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {AddressService} from "../../../address/data-access/address.service";
+import {CategoryService} from "../../../category/data-access/category.service";
 
 @Component({
   selector: 'app-create-place',
@@ -22,7 +23,7 @@ export class CreatePlaceComponent {
   public readonly pageConfig: PageConfig = {
     type: 'details',
     title: 'Crie um lugar',
-    description: 'Crie um lugar.'
+    description: 'Preencha as informações para cadastrar um novo lugar.',
   };
 
   public readonly formConfig: FormConfig = {
@@ -30,8 +31,10 @@ export class CreatePlaceComponent {
       {
         name: 'name',
         type: 'text',
-        label: 'Nome',
+        label: 'Nome do lugar',
+        hideLabel: true,
         appearance: 'fill',
+        iconPrefix: 'home',
         validators: [
           {type: 'required'}
         ],
@@ -40,7 +43,25 @@ export class CreatePlaceComponent {
         name: 'description',
         type: 'text',
         label: 'Descrição',
+        hideLabel: true,
+        iconPrefix: 'description',
         appearance: 'fill',
+        validators: [
+          {type: 'required'}
+        ]
+      },
+      {
+        name: 'categoryId',
+        type: 'autocomplete',
+        label: 'Categoria',
+        iconPrefix: 'folder',
+        appearance: 'fill',
+        dataSource: {
+          type: 'remote',
+          load: () => this.categoryService.list()
+        },
+        trackBy: 'id',
+        displayBy: 'name',
         validators: [
           {type: 'required'}
         ]
@@ -49,6 +70,7 @@ export class CreatePlaceComponent {
         name: 'address',
         type: 'autocomplete',
         label: 'Endereço',
+        iconPrefix: 'place',
         appearance: 'fill',
         dataSource: {
           type: 'search',
@@ -64,6 +86,7 @@ export class CreatePlaceComponent {
   };
 
   private placeService = inject(PlaceService);
+  private categoryService = inject(CategoryService);
   private addressService = inject(AddressService);
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);

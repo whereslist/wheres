@@ -31,7 +31,7 @@ export class UpdatePasswordComponent {
           {type: 'required'},
           {type: 'passwordStrength'},
         ],
-        icon: 'edit',
+        iconSuffix: 'edit',
       },
       {
         name: 'confirmPassword',
@@ -44,7 +44,7 @@ export class UpdatePasswordComponent {
           {type: 'passwordStrength'},
           {type: 'matchField', matchWith: 'password', message: 'As senhas não coincidem'}
         ],
-        icon: 'edit',
+        iconSuffix: 'edit',
       }
     ],
   };

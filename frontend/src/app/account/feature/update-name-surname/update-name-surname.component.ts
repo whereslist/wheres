@@ -29,7 +29,7 @@ export class UpdateNameSurnameComponent {
         hideLabel: true,
         appearance: 'outline',
         validators: [{type: 'required'}],
-        icon: 'edit'
+        iconSuffix: 'edit'
       },
       {
         name: 'lastName',
@@ -37,7 +37,7 @@ export class UpdateNameSurnameComponent {
         label: 'Sobrenome',
         hideLabel: true,
         appearance: 'outline',
-        icon: 'edit'
+        iconSuffix: 'edit'
       }
     ]
   };
