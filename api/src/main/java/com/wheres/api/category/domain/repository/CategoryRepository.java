@@ -15,5 +15,9 @@ public interface CategoryRepository {
 
     List<Category> listBySectionIdAndLanguageCode(Long sectionId, String languageCode);
 
+    List<Category> searchByName(String name);
+
+    List<Category> searchByNameAndLanguageCode(String name, String languageCode);
+
     Optional<Category> findById(Long id);
 }

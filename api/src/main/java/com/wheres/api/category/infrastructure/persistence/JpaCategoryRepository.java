@@ -63,4 +63,23 @@ public class JpaCategoryRepository implements CategoryRepository {
                 .map(categoryMapper::toDomain)
                 .toList();
     }
+
+
+    @Override
+    public List<Category> searchByName(String name) {
+        return springDataCategoryRepository
+                .findByNameContainingIgnoreCase(name)
+                .stream()
+                .map(categoryMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Category> searchByNameAndLanguageCode(String name, String languageCode) {
+        return springDataCategoryRepository
+                .findByNameContainingIgnoreCaseAndLanguageCode(name, languageCode)
+                .stream()
+                .map(categoryMapper::toDomain)
+                .toList();
+    }
 }
