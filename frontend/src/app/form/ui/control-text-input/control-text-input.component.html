@@ -27,12 +27,13 @@
     @if (field.iconSuffix) {
       <app-icon [name]="field.iconSuffix" matSuffix></app-icon>
     }
+
   </mat-form-field>
   @if (!field.hideMessageValidation) {
-    <form-error
+    <app-form-error
       [formGroup]="formGroup"
       [field]="field"
     >
-    </form-error>
+    </app-form-error>
   }
 </div>

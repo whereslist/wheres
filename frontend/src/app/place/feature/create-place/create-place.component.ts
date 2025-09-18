@@ -22,7 +22,7 @@ export class CreatePlaceComponent {
 
   public readonly pageConfig: PageConfig = {
     type: 'details',
-    title: 'Crie um lugar',
+    title: 'Adicione um local, empresa ou organização',
     description: 'Preencha as informações para cadastrar um novo lugar.',
   };
 
@@ -57,8 +57,8 @@ export class CreatePlaceComponent {
         iconPrefix: 'folder',
         appearance: 'fill',
         dataSource: {
-          type: 'remote',
-          load: () => this.categoryService.list()
+          type: 'search',
+          search: (q: string) => this.categoryService.search(q)
         },
         trackBy: 'id',
         displayBy: 'name',

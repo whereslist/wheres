@@ -6,7 +6,6 @@ import {MatInputModule} from "@angular/material/input";
 import {FormField} from "../../data-access/model/form-field";
 import {catchError, debounceTime, distinctUntilChanged, Observable, of, startWith, switchMap} from "rxjs";
 import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
-import {MatIcon} from "@angular/material/icon";
 import {IconComponent} from "../../../shared/ui/icon/icon.component";
 
 @Component({
@@ -29,12 +28,17 @@ export class ControlAutocompleteComponent implements OnInit {
   @Input() field!: FormField;
 
   public filteredItems$!: Observable<any[]>;
+  private remoteData: any[] = [];
   private sharedLanguageService = inject(SharedLanguageService);
 
   ngOnInit() {
     this.subscribeToLanguageChanges();
-    const dataSource = this.field.dataSource; // Pega a nova propriedade
-
+    const dataSource = this.field.dataSource;
+    if (this.field.dataSource?.type === 'remote') {
+      this.field.dataSource.load().subscribe(data => {
+        this.remoteData = data;
+      });
+    }
     this.filteredItems$ = this.formGroup.controls[this.field.name].valueChanges.pipe(
       startWith(''),
       debounceTime(300),
@@ -53,8 +57,13 @@ export class ControlAutocompleteComponent implements OnInit {
               const filterValue = query.toLowerCase();
               return of(dataSource.data.filter(item => item['name']?.toLowerCase().includes(filterValue)));
 
-            case 'remote':
-              return of([]);
+            case 'remote': {
+              const filterValue = query.toLowerCase();
+              const filteredData = this.remoteData.filter(item =>
+                item[this.field.displayBy || 'name']?.toLowerCase().includes(filterValue)
+              );
+              return of(filteredData);
+            }
           }
         }
         return of([]);
