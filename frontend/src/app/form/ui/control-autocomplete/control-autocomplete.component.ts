@@ -71,7 +71,7 @@ export class ControlAutocompleteComponent implements OnInit {
     );
   }
 
-  displayFn(data: any): string {
+  public displayFn = (data: any): string => {
     if (!data) {
       return '';
     }

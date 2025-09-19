@@ -74,13 +74,43 @@ export class CreatePlaceComponent {
         appearance: 'fill',
         dataSource: {
           type: 'search',
-          search: (q: string) => this.addressService.search(q, 'BR', 'pt', 'neighborhood,street,address')
+          search: (q: string) => this.addressService.search(q, 'BR', 'pt', 'street,address')
         },
         trackBy: 'fullAddress',
         displayBy: 'fullAddress',
         validators: [
           {type: 'required'}
         ]
+      },
+      {
+        name: 'isCommercial',
+        type: 'checkbox',
+        label: 'É comercial?',
+        iconPrefix: 'storefront'
+      },
+      {
+        name: 'isMobile',
+        type: 'checkbox',
+        label: 'É móvel?',
+        iconPrefix: 'directions_bus'
+      },
+      {
+        name: 'isNature',
+        type: 'checkbox',
+        label: 'É um lugar natural?',
+        iconPrefix: 'park'
+      },
+      {
+        name: 'isResidence',
+        type: 'checkbox',
+        label: 'É uma residência?',
+        iconPrefix: 'house'
+      },
+      {
+        name: 'isPublicSpace',
+        type: 'checkbox',
+        label: 'É público?',
+        iconPrefix: 'location_city'
       }
     ]
   };
