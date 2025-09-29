@@ -6,6 +6,12 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
+/**
+ * Postal codes used in country-specific national addressing systems.
+ *
+ * @author Pedro Lucas
+ * @since 1.0
+ */
 @Entity
 @Table(name = "postal_codes", uniqueConstraints = {@UniqueConstraint(columnNames = {"code", "country_id"})})
 @Getter
@@ -36,4 +42,5 @@ public class PostalCodeEntity {
     @NotNull(message = "The country cannot be null")
     @Valid
     private CountryEntity countryEntity;
+
 }

@@ -5,19 +5,21 @@ import {MatFormField, MatHint, MatLabel} from "@angular/material/form-field";
 import {MatInput} from "@angular/material/input";
 import {debounceTime, distinctUntilChanged} from "rxjs";
 import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
+import {IconComponent} from "../../../shared/ui/icon/icon.component";
 
 @Component({
-    selector: 'app-control-select',
+  selector: 'app-control-select',
   imports: [
     FormsModule,
     MatFormField,
     MatInput,
     MatLabel,
     ReactiveFormsModule,
-    MatHint
+    MatHint,
+    IconComponent
   ],
-    templateUrl: './form-select.component.html',
-    styleUrl: './form-select.component.css'
+  templateUrl: './form-select.component.html',
+  styleUrl: './form-select.component.css'
 })
 export class FormSelectComponent implements OnInit {
 
@@ -34,12 +36,22 @@ export class FormSelectComponent implements OnInit {
   }
 
   private fetchItems(): void {
-    if (this.field.items instanceof Array) {
-      this.items = this.field.items;
-    } else if (typeof this.field.items === 'function') {
-      this.field.items().subscribe(data => {
-        this.items = data;
-      });
+    const dataSource = this.field.dataSource;
+
+    if (!dataSource) {
+      this.items = [];
+      return;
+    }
+
+    switch (dataSource.type) {
+      case 'static':
+        this.items = dataSource.data;
+        break;
+      case 'remote':
+        dataSource.load().subscribe(data => {
+          this.items = data;
+        });
+        break;
     }
   }
 

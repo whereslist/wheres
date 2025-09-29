@@ -1,9 +1,15 @@
 <div [formGroup]="formGroup" class="checkbox-container">
+  @if (field.iconPrefix) {
+    <app-icon [name]="field.iconPrefix"></app-icon>
+  }
   <mat-checkbox [formControlName]="field.name">
     {{ field.label }}
   </mat-checkbox>
-
-  @if (!field.hideMessageValidation) {
-    <form-error [formGroup]="formGroup" [field]="field"></form-error>
+  @if (field.iconSuffix) {
+    <app-icon [name]="field.iconSuffix"></app-icon>
   }
+  @if (!field.hideMessageValidation) {
+    <app-form-error [formGroup]="formGroup" [field]="field"></app-form-error>
+  }
+
 </div>

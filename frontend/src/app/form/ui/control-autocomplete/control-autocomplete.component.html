@@ -1,18 +1,23 @@
 <mat-form-field [appearance]="field.appearance!" class="full-width" [formGroup]="formGroup">
+  <mat-label>{{ field.label }}</mat-label>
   <input
+    type="text"
     matInput
-    [type]="'text'"
     [formControlName]="field.name"
     [matAutocomplete]="auto"
     [placeholder]="field.placeholder!">
   <mat-autocomplete
     autoActiveFirstOption
     #auto="matAutocomplete"
-    [displayWith]="displayFn"
-    (optionSelected)="onOptionSelected($event)">
-    @for (item of filteredItems | async; track item.id) {
-      <mat-option [value]="item">{{ item.name }}</mat-option>
+    [displayWith]="displayFn">
+    @for (item of filteredItems$ | async; track item[field.trackBy || 'id']) {
+      <mat-option [value]="item">{{ item[field.displayBy || 'name'] }}</mat-option>
     }
   </mat-autocomplete>
+  @if (field.iconPrefix) {
+    <app-icon [name]="field.iconPrefix" matPrefix></app-icon>
+  }
+  @if (field.iconSuffix) {
+    <app-icon [name]="field.iconSuffix" matSuffix></app-icon>
+  }
 </mat-form-field>
-

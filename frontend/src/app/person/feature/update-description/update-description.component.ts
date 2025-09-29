@@ -28,7 +28,7 @@ export class UpdateDescriptionComponent {
         label: 'Descrição',
         hideLabel: true,
         appearance: 'outline',
-        icon: 'edit'
+        iconSuffix: 'edit'
       }
     ]
   };

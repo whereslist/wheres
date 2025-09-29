@@ -1,7 +1,7 @@
 import {HttpClient} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 import {environment} from 'src/environments/environment';
-import {PlaceRequest} from './place-request';
+import {NewPlaceDto} from './new-place.dto';
 import {Observable} from 'rxjs';
 import {CategoryResponse} from '../../category/model/category-response';
 
@@ -29,8 +29,8 @@ export class PlaceService {
     return this.httpClient.get<any>(`${this.url}/public/places/by-alias/${aliasName}`);
   }
 
-  create(record: PlaceRequest): Observable<PlaceRequest> {
-    return this.httpClient.post<PlaceRequest>(`${this.url}/auth/places`, record);
+  create(record: NewPlaceDto): Observable<NewPlaceDto> {
+    return this.httpClient.post<NewPlaceDto>(`${this.url}/auth/places`, record);
   }
 
   patchName(data: any): Observable<any> {

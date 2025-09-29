@@ -5,13 +5,10 @@ import {MatError} from "@angular/material/form-field";
 import {FormField} from "../../data-access/model/form-field";
 
 @Component({
-    selector: 'form-error',
-    imports: [MatError],
-    template: `
-    @if (shouldShowError) {
-      <mat-error>{{ errorMessage }}</mat-error>
-    }
-  `
+  selector: 'app-form-error',
+  imports: [MatError],
+  templateUrl: './form-error.component.html',
+  styleUrl: './form-error.component.css',
 })
 export class FormErrorComponent {
   @Input() formGroup!: FormGroup;

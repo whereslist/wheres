@@ -100,7 +100,10 @@ export class CreateAccountComponent {
           type: 'select',
           label: 'Nacionalidade',
           appearance: 'fill',
-          items: () => this.nationalityService.list(),
+          dataSource: {
+            type: 'remote',
+            load: () => this.nationalityService.list()
+          },
           validators: [
             {type: 'required'}
           ]

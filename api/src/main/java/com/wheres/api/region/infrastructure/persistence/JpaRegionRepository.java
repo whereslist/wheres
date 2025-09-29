@@ -25,6 +25,12 @@ public class JpaRegionRepository implements RegionRepository {
                 .map(regionMapper::toDomain);
     }
 
+    public Optional<Region> findByRegionCodeAndCountryCode(String regionCode, String countryCode) {
+        return springDataRegionRepository
+                .findByRegionCodeAndCountry_CountryCodeAlpha2(regionCode, countryCode)
+                .map(regionMapper::toDomain);
+    }
+
     @Override
     public List<Region> listByCountryId(Long countryId) {
         return springDataRegionRepository

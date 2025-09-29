@@ -40,23 +40,3 @@
   font-size: 40px;
   margin-bottom: 10px;
 }
-
-.continue-btn {
-  padding: 12px 24px;
-  font-size: 16px;
-  background: #1e90ff;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.continue-btn:disabled {
-  background: #ccc;
-  cursor: not-allowed;
-}
-
-.continue-btn:hover:not(:disabled) {
-  background: #0077e6;
-}

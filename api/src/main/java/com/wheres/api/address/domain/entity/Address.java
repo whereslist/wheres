@@ -1,6 +1,7 @@
 package com.wheres.api.address.domain.entity;
 
-import com.wheres.api.addressLine.domain.entity.AddressLine;
+import com.wheres.api.neighborhood.domain.entity.Neighborhood;
+import com.wheres.api.street.domain.entity.Street;
 import lombok.*;
 
 @Getter
@@ -12,7 +13,7 @@ import lombok.*;
 @ToString(of = "id")
 public class Address {
     private Long id;
-    private AddressLine addressLine;
+    private Street street;
     private String number;
     private String unitNumber;
 }

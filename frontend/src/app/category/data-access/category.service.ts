@@ -15,4 +15,8 @@ export class CategoryService {
     return this.httpClient.get<any>(`${this.url}/public/categories`);
   }
 
+  search(query: string): Observable<CategoryResponse[]> {
+    return this.httpClient.get<CategoryResponse[]>(`${this.url}/public/categories/search`, {params: {query}});
+  }
+
 }

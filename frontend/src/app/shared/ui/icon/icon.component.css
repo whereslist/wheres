@@ -1,0 +1,7 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  color: var(--app-icon-color, #404040);
+}

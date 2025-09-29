@@ -1,19 +1,21 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {FormErrorComponent} from "../form-error/form-error.component";
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
-import {MatIconModule} from "@angular/material/icon";
-import {MatIconButton} from "@angular/material/button";
 import {MatInputModule} from "@angular/material/input";
 import {FormField} from "../../data-access/model/form-field";
+import {IconComponent} from "../../../shared/ui/icon/icon.component";
+import {MatIconButton} from "@angular/material/button";
+import {MatIconModule} from "@angular/material/icon";
 
 @Component({
   selector: 'app-control-password',
   imports: [
     MatInputModule,
     ReactiveFormsModule,
-    MatIconModule,
+    IconComponent,
     FormErrorComponent,
-    MatIconButton
+    MatIconButton,
+    MatIconModule
   ],
   templateUrl: './control-password.component.html',
   styleUrl: './control-password.component.css'

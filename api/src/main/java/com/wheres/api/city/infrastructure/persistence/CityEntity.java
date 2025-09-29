@@ -10,6 +10,9 @@ import lombok.*;
 
 /**
  * The city where a resource is located.
+ * Typically, these are cities, villages, municipalities, etc. They’re usually features used in postal addressing,
+ * and are suitable for display in ambient end-user applications where current-location context is needed
+ * (for example, in weather displays).
  *
  * @author Pedro Lucas
  * @since 1.0

@@ -1,15 +1,14 @@
 package com.wheres.api.address.infrastructure.persistence;
 
-import com.wheres.api.addressLine.infrastructure.persistence.AddressLineEntity;
+import com.wheres.api.street.infrastructure.persistence.StreetEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
 /**
- * A simplified form of address.
+ * Individual residential or business addresses.
  *
  * @author Pedro Lucas
  * @since 1.0
@@ -32,12 +31,12 @@ public class AddressEntity {
     private Long id;
 
     /**
-     * The address line, with name, district, postal code.
+     * The street, with name, locality, postal code.
      */
     @ManyToOne(optional = false)
-    @NotNull(message = "The address line cannot be null")
+    @NotNull(message = "The street cannot be null")
     @Valid
-    private AddressLineEntity addressLineEntity;
+    private StreetEntity streetEntity;
 
     /**
      * (Optional) The number of the address.
@@ -52,7 +51,6 @@ public class AddressEntity {
      */
     @Column(length = 5)
     @Length(max = 5)
-    @NotBlank(message = "The number of the unit cannot be blank")
     private String unitNumber;
 
 }

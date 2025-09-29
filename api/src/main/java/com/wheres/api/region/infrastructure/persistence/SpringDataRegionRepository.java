@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Spring Data JPA repository for {@link RegionEntity} entities.
@@ -30,5 +31,13 @@ public interface SpringDataRegionRepository extends JpaRepository<RegionEntity, 
     )
     List<RegionEntity> findByCountryIdAndLanguageCode(@Param("countryId") Long countryId,
                                                       @Param("languageCode") String languageCode);
+
+    @Query(
+            "SELECT r FROM RegionEntity r "
+                    + "JOIN FETCH r.countryEntity c "
+                    + "WHERE r.regionCode = :regionCode AND c.countryCodeAlpha2 = :countryCode"
+    )
+    Optional<RegionEntity> findByRegionCodeAndCountry_CountryCodeAlpha2(@Param("regionCode") String regionCode,
+                                                                        @Param("countryCode") String countryCode);
 
 }

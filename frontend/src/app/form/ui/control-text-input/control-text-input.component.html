@@ -21,15 +21,19 @@
     @if (field.hintText) {
       <mat-hint align="end">{{ field.hintText }}</mat-hint>
     }
-    @if (field.icon) {
-      <mat-icon matSuffix>{{ field.icon }}</mat-icon>
+    @if (field.iconPrefix) {
+      <app-icon [name]="field.iconPrefix" matPrefix></app-icon>
     }
+    @if (field.iconSuffix) {
+      <app-icon [name]="field.iconSuffix" matSuffix></app-icon>
+    }
+
   </mat-form-field>
   @if (!field.hideMessageValidation) {
-    <form-error
+    <app-form-error
       [formGroup]="formGroup"
       [field]="field"
     >
-    </form-error>
+    </app-form-error>
   }
 </div>

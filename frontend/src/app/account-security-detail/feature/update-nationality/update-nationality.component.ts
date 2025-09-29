@@ -32,7 +32,10 @@ export class UpdateNationalityComponent {
         type: 'select',
         label: 'Selecione sua nacionalidade',
         hideLabel: true,
-        items: () => this.nationalityService.list()
+        dataSource: {
+          type: 'remote',
+          load: () => this.nationalityService.list()
+        },
       }
     ],
   };

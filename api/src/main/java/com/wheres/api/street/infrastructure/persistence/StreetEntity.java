@@ -1,0 +1,74 @@
+package com.wheres.api.street.infrastructure.persistence;
+
+import com.wheres.api.locality.infrastructure.persistence.LocalityEntity;
+import com.wheres.api.neighborhood.infrastructure.persistence.NeighborhoodEntity;
+import com.wheres.api.postalCode.infrastructure.persistence.PostalCodeEntity;
+import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
+import org.hibernate.validator.constraints.Length;
+
+/**
+ * The street, with name and number.
+ * Street features which host one or more addresses.
+ *
+ * @author Pedro Lucas
+ * @since 1.0
+ */
+@Entity
+@Table(name = "streets")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = {"id"})
+public class StreetEntity {
+
+    /**
+     * The unique identifier of the street.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    /**
+     * The name of the street, e.g., 4th, de mayo.
+     */
+    @Column(length = 60, nullable = false)
+    @Length(min = 1, max = 60)
+    @NotBlank(message = "The name of the street cannot be blank")
+    private String name;
+
+    /**
+     * (Optional) The locality of the street.
+     */
+    @ManyToOne
+    @JoinColumn(name = "locality_id")
+    @Valid
+    private LocalityEntity localityEntity;
+
+    /**
+     * (Optional) The neighborhood of the street.
+     */
+    @ManyToOne
+    @JoinColumn(name = "neighborhood_id")
+    @Valid
+    private NeighborhoodEntity neighborhoodEntity;
+
+    /**
+     * (Optional) The postal code.
+     */
+    @ManyToOne
+    @JoinColumn(name = "postal_code_id")
+    @Valid
+    private PostalCodeEntity postalCodeEntity;
+
+    /**
+     * Indicates whether the street is revised or not. False by default.
+     */
+    @Column(columnDefinition = "boolean default false", nullable = false)
+    private boolean revised = false;
+
+}

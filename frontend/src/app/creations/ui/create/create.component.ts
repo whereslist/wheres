@@ -1,13 +1,10 @@
 import {Component, inject} from '@angular/core';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {ButtonComponent} from "../../../button/ui/button/button.component";
 
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
-  imports: [
-    ButtonComponent
-  ],
+  imports: [],
   styleUrls: ['./create.component.css']
 })
 export class CreateComponent {
@@ -25,9 +22,9 @@ export class CreateComponent {
     {value: 'announcement', title: 'Anúncio', desc: 'Ex: contrata-se, procura-se', icon: '📢'},
   ];
 
-
   selectOption(opt: any) {
     this.selected = opt;
+    this.continue();
   }
 
   continue() {
@@ -36,7 +33,6 @@ export class CreateComponent {
     } else if (this.selected == 'event') {
       this.navigationService.navigate('create/event');
     }
-    // etc...
   }
 }
 

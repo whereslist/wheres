@@ -2,19 +2,19 @@ package com.wheres.api.address.infrastructure.mapper;
 
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.address.infrastructure.persistence.AddressEntity;
-import com.wheres.api.addressLine.infrastructure.mapper.AddressLineMapper;
+import com.wheres.api.street.infrastructure.mapper.StreetMapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper(
         componentModel = "spring",
-        uses = { AddressLineMapper.class }
+        uses = {StreetMapper.class}
 )
 public interface AddressMapper {
 
-    @Mapping(source = "addressLineEntity", target = "addressLine")
+    @Mapping(source = "streetEntity", target = "street")
     Address toDomain(AddressEntity entity);
 
-    @Mapping(source = "addressLine", target = "addressLineEntity")
+    @Mapping(source = "street", target = "streetEntity")
     AddressEntity toEntity(Address address);
 }
