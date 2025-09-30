@@ -3,7 +3,7 @@
  
 <img src="docs/img/WHERES.png" alt="Wheres" width="50%">
 
-Wheres-List
+Wheres
 </h1>
 
 ## Português-BR
@@ -41,94 +41,42 @@ Neste repositório, você encontrará a versão atual do projeto List do Wheres 
 
 
 - Para dúvidas de instalação de alguma das dependências, consulte [Setup](docs/SETUP.md).
-- Para dúvidas da arquitetura, consulte [Arquitetura](docs/ARCHITECTURE.md.md)
+- Para dúvidas da arquitetura, consulte [Arquitetura](docs/ARCHITECTURE.md)
 - Para dúvidas de padrões, consulte [Padrões](docs/PATTERN.md)
 
-#### Rotas principais:
+### Como rodar o projeto em ambiente de desenvolvimento
 
-**Documentação da API:**
-http://localhost:8080/swagger-ui/index.html
+#### Pré-requisitos
 
-**API:**
-http://localhost:8080/api
+- Docker e Docker Compose instalados.
+- Portas 8080, 4200, 9200 e 6379 livres.
+- Arquivo .env configurado (já fornecido no repositório).
 
-**Banco de desenvolvimento:**
-http://localhost:8080/h2-console
+#### Subir todos os serviços (backend, frontend, redis e elasticsearch)
 
-**Elasticsearch:**
-https://localhost:9200
+Na raiz do projeto, execute:
 
-**Kibana (não utilizado ainda):**
-http://localhost:5601
-
-**Frontend:**
-http://localhost:4200
-
-### Como subir o backend pela primeira vez (Linux OS) 
-
-Você também pode seguir estes mesmos passos para Windows usando o WSL.
-
-1. Primeiro, interrompa qualquer processo que esteja usando os portos 8080, 6379, 5601, 9200 e 4200. Depois vá para a pasta `wheres-list/api` e digite o comando: 
-
-```shell
+```
 docker-compose up -d --build
-``` 
-
-Isto irá gerar uma imagem do MySQL e do Redis.
-
-Observação: Após gerar as imagens dos bancos, sempre que você precisar iniciar o projeto novamente, só precisa usar `docker-compose up -d`;
-
-2. Após gerar as imagens no docker e com ele ainda rodando, será necessário copiar os certificados do Elasticsearch para a pasta do Java. Para isso, ainda na raiz `wheres-list/api`, digite o comando:
-
-```shell
-docker cp api_es01_1:/usr/share/elasticsearch/config/certs/ca/ca.crt src/main/resources/certificates
 ```
 
-Observação: Pode ser que o Docker crie a imagem do es01 como api-es01-1, neste caso baste atualizar o comando acima usando api-es01-1 no lugar de api_es01_1.
+Isso irá:
 
-3. Se necessário for, abra outro terminal e digite:
+- Subir o backend (Spring Boot) em http://localhost:8080
+- Subir o frontend (Angular) em http://localhost:4200
+- Subir o Elasticsearch em http://localhost:9200
+- Subir o Redis em localhost:6379
 
-```shell
-mvn clean install
-```
+Use `--build` apenas na primeira vez ou quando houver mudanças nos Dockerfiles.
 
-Isso irá instalar todas as dependências do backend pela primeira vez.
+#### Acessos úteis
 
-3. Após instalar todas as dependências, pode ser que o servidor tenha sido encerrado. Se este for o caso, no mesmo terminal digite o comando:
+- Swagger (API docs): http://localhost:8080/swagger-ui/index.html
+- Console H2 (banco em memória): http://localhost:8080/h2-console
+- Frontend (Angular app): http://localhost:4200
 
-```shell
-mvn clean spring-boot:run
-```
-
-Isso irá iniciar o servidor backend.
-
-Pronto, o servidor já está rodando.
-
-### Como subir o backend nas próximas vezes (Linux OS) 
-
-Para subir o backend nas pŕoximas vezes, basta iniciar as imagens no docker pelo Docker Desktop e, na pasta  `wheres-list/api` do terminal, digitar o comando:
-
-```shell
-mvn clean spring-boot:run
-```
-
-Apenas garanta que você não tenha nenhum serviço usando os portos 8080, 6379, 5601, 9200 e 4200. 
-
-### Como subir o frontend (Linux OS) 
-
-Para subir o frontend, em outro terminal vá para a pasta `wheres-list/frontend` e:
-
-1. Instale todas as dependências do frontend pela primeira vez com o comando:
-
-```
-npm install
-```
-
-2. Suba o frontend com o comando:
-
-```
-npm run start
-```
+### ⚠️ Observação:
+Este guia é apenas para ambiente de desenvolvimento. O processo de deploy em produção é restrito aos mantenedores.
 
 ### Políticas do Projeto
 
