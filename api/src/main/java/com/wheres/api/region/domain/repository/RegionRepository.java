@@ -7,8 +7,6 @@ import java.util.Optional;
 
 public interface RegionRepository {
 
-    List<Region> listByCountryId(Long countryId);
-
     List<Region> listByCountryIdAndLanguageCode(Long countryId, String languageCode);
 
     Optional<Region> findById(Long id);

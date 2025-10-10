@@ -21,8 +21,7 @@ public class CityPresenter {
         if (city == null) {
             return null;
         }
-        Locale currentUserLocale = LocaleContextHolder.getLocale();
-        return new CityDTO(city.getId(), city.getName(currentUserLocale));
+        return new CityDTO(city.getId(), city.getName());
     }
 
     /**

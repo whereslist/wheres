@@ -9,17 +9,15 @@ import org.mapstruct.Mapping;
 
 @Mapper(
         componentModel = "spring",
-        uses = {RegionMapper.class, TextMapper.class, TextMapper.class}
+        uses = {RegionMapper.class, TextMapper.class}
 )
 public interface CityMapper {
 
     @Mapping(source = "regionEntity", target = "region")
-    @Mapping(source = "textEntity", target = "text")
     @Mapping(source = "timeZoneEntity", target = "timeZone")
     City toDomain(CityEntity entity);
 
     @Mapping(source = "region", target = "regionEntity")
-    @Mapping(source = "text", target = "textEntity")
     @Mapping(source = "timeZone", target = "timeZoneEntity")
     CityEntity toEntity(City city);
 }

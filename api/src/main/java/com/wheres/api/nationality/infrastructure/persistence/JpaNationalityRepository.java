@@ -5,8 +5,11 @@ import com.wheres.api.nationality.domain.repository.NationalityRepository;
 import com.wheres.api.nationality.infrastructure.mapper.NationalityMapper;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Repository
 public class JpaNationalityRepository implements NationalityRepository {
@@ -28,8 +31,22 @@ public class JpaNationalityRepository implements NationalityRepository {
 
     @Override
     public List<Nationality> listByLanguageCode(String languageCode) {
-        return springDataNationalityRepository
-                .findByLanguageCode(languageCode)
+        var nationalityEntities = springDataNationalityRepository.findAllFetchingDependencies();
+
+        if (nationalityEntities.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        var textEntities = nationalityEntities.stream()
+                .map(NationalityEntity::getTextEntity)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
+
+        if (!textEntities.isEmpty()) {
+            springDataNationalityRepository.loadTranslationsForTextEntities(textEntities, languageCode);
+        }
+
+        return nationalityEntities
                 .stream()
                 .map(nationalityMapper::toDomain)
                 .toList();
@@ -38,7 +55,7 @@ public class JpaNationalityRepository implements NationalityRepository {
     @Override
     public List<Nationality> list() {
         return springDataNationalityRepository
-                .findAll()
+                .findAllFetchingDependencies()
                 .stream()
                 .map(nationalityMapper::toDomain)
                 .toList();

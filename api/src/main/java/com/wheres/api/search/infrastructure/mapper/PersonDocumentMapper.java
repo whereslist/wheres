@@ -5,6 +5,8 @@ import com.wheres.api.search.domain.entity.PersonDocument;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring")
 public interface PersonDocumentMapper {
 
@@ -18,5 +20,7 @@ public interface PersonDocumentMapper {
     @Mapping(source = "profile.description", target = "description")
     @Mapping(source = "alias.aliasName", target = "aliasName")
     PersonDocument toDocument(Person person);
+
+    List<PersonDocument> toDocument(Iterable<Person> people);
 
 }

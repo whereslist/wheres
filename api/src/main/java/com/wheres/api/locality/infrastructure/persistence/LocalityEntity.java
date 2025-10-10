@@ -1,7 +1,6 @@
 package com.wheres.api.locality.infrastructure.persistence;
 
 import com.wheres.api.city.infrastructure.persistence.CityEntity;
-import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

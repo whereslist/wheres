@@ -1,12 +1,13 @@
 package com.wheres.api.city.infrastructure.persistence;
 
 import com.wheres.api.region.infrastructure.persistence.RegionEntity;
-import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import com.wheres.api.timezone.infrastructure.persistence.TimeZoneEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
+import org.hibernate.validator.constraints.Length;
 
 /**
  * The city where a resource is located.
@@ -35,12 +36,12 @@ public class CityEntity {
     private Long id;
 
     /**
-     * The text.
+     * The name of the city.
      */
-    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
-    @JoinColumn(name = "text_id", nullable = false)
-    @Valid
-    private TextEntity textEntity;
+    @Column(length = 60, nullable = false)
+    @Length(min = 1, max = 60)
+    @NotBlank(message = "The name of the city cannot be blank")
+    private String name;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "time_zone_id")

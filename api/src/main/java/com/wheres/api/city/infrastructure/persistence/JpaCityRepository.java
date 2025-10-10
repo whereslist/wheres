@@ -36,13 +36,6 @@ public class JpaCityRepository implements CityRepository {
     }
 
     @Override
-    public Optional<City> findByNameAndRegionCodeAndLanguageCode(String name, String regionCode, String languageCode) {
-        return springDataCityRepository
-                .findByNameAndRegionCodeAndLanguageCode(name, regionCode, languageCode)
-                .map(cityMapper::toDomain);
-    }
-
-    @Override
     public List<City> listByRegionId(Long regionId) {
         return springDataCityRepository
                 .findByRegionId(regionId)
@@ -51,12 +44,4 @@ public class JpaCityRepository implements CityRepository {
                 .toList();
     }
 
-    @Override
-    public List<City> listByRegionIdAndLanguageCode(Long regionId, String languageCode) {
-        return springDataCityRepository
-                .findByRegionIdAndLanguageCode(regionId, languageCode)
-                .stream()
-                .map(cityMapper::toDomain)
-                .toList();
-    }
 }

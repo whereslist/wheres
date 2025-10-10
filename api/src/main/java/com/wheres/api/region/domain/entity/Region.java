@@ -14,12 +14,16 @@ import java.util.Locale;
 @ToString(of = {"id"})
 public class Region {
     Long id;
-    Text text;
+    String name;
     Country country;
     String regionCode;
+    Text text;
     String regionFullCode;
 
     public String getName(Locale locale) {
+        if(this.text == null) {
+            return this.name;
+        }
         return this.text.translate(locale);
     }
 }

@@ -5,7 +5,9 @@ import com.wheres.api.region.domain.repository.RegionRepository;
 import com.wheres.api.region.infrastructure.mapper.RegionMapper;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Repository
@@ -25,6 +27,7 @@ public class JpaRegionRepository implements RegionRepository {
                 .map(regionMapper::toDomain);
     }
 
+    @Override
     public Optional<Region> findByRegionCodeAndCountryCode(String regionCode, String countryCode) {
         return springDataRegionRepository
                 .findByRegionCodeAndCountry_CountryCodeAlpha2(regionCode, countryCode)
@@ -32,19 +35,23 @@ public class JpaRegionRepository implements RegionRepository {
     }
 
     @Override
-    public List<Region> listByCountryId(Long countryId) {
-        return springDataRegionRepository
-                .findByCountryId(countryId)
-                .stream()
-                .map(regionMapper::toDomain)
-                .toList();
-    }
-
-    @Override
     public List<Region> listByCountryIdAndLanguageCode(Long countryId, String languageCode) {
-        return springDataRegionRepository
-                .findByCountryIdAndLanguageCode(countryId, languageCode)
-                .stream()
+        var regionEntities = springDataRegionRepository.findAllByCountryId(countryId);
+
+        if (regionEntities.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        var textEntities = regionEntities.stream()
+                .map(RegionEntity::getTextEntity)
+                .filter(Objects::nonNull)
+                .toList();
+
+        if (!textEntities.isEmpty()) {
+            springDataRegionRepository.loadTranslationsForTextEntities(textEntities, languageCode);
+        }
+
+        return regionEntities.stream()
                 .map(regionMapper::toDomain)
                 .toList();
     }

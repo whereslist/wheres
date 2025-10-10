@@ -37,13 +37,9 @@ public class RegionEntity {
 
     private int finalPostalCodeRange;
 
-    /**
-     * The text.
-     */
-    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
-    @JoinColumn(name = "text_id", nullable = false)
-    @Valid
-    private TextEntity textEntity;
+    @Column(length = 100, nullable = false)
+    @NotBlank
+    private String name;
 
     /**
      * The region code e.g. "SP" is the code for São Paulo or "CA" is the code for California.
@@ -54,13 +50,6 @@ public class RegionEntity {
     String regionCode;
 
     /**
-     * (Optional) The full region code .e.g. "NYC" is the code for New York City.
-     */
-    @Column(length = 7, nullable = false)
-    @Length(min = 1, max = 7)
-    String regionFullCode;
-
-    /**
      * The country of the region.
      */
     @ManyToOne(optional = false)
@@ -68,5 +57,20 @@ public class RegionEntity {
     @NotNull(message = "The country cannot be null")
     @Valid
     private CountryEntity countryEntity;
+
+    /**
+     * (Optional) The text.
+     */
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "text_id")
+    @Valid
+    private TextEntity textEntity;
+
+    /**
+     * (Optional) The full region code .e.g. "NYC" is the code for New York City.
+     */
+    @Column(length = 7, nullable = false)
+    @Length(min = 1, max = 7)
+    String regionFullCode;
 
 }

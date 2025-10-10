@@ -6,7 +6,9 @@ import com.wheres.api.person.infrastructure.mapper.PersonMapper;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Repository
 public class JpaPersonRepository implements PersonRepository {
@@ -36,6 +38,14 @@ public class JpaPersonRepository implements PersonRepository {
     public Optional<Person> findById(Long id) {
         return springDataPersonRepository.findById(id)
                 .map(personMapper::toDomain);
+    }
+
+    @Override
+    public List<Person> findAll(){
+        return springDataPersonRepository.findAll()
+                .stream()
+                .map(personMapper::toDomain)
+                .toList();
     }
 
     @Override
