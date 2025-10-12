@@ -6,6 +6,8 @@ import com.wheres.api.shared.exception.RecordNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import java.util.UUID;
+
 @Service
 @Validated
 public class FindCountryByIdUseCase {
@@ -15,8 +17,7 @@ public class FindCountryByIdUseCase {
         this.countryRepository = countryRepository;
     }
 
-    public Country execute(Long id) {
-        return countryRepository.findById(id).orElseThrow(() -> new RecordNotFoundException(id));
+    public Country execute(UUID countryId) {
+        return countryRepository.findById(countryId).orElseThrow(() -> new RecordNotFoundException(countryId));
     }
-
 }

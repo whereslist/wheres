@@ -4,6 +4,7 @@ import com.wheres.api.nationality.domain.entity.Nationality;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface NationalityRepository {
 
@@ -11,5 +12,5 @@ public interface NationalityRepository {
 
     List<Nationality> listByLanguageCode(String languageCode);
 
-    Optional<Nationality> findById(Long id);
+    Optional<Nationality> findById(UUID id);
 }

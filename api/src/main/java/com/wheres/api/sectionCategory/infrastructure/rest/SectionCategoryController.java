@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/public/category-sections")
@@ -35,7 +36,7 @@ public class SectionCategoryController {
     }
 
     @GetMapping("/{categorySectionId}")
-    public ResponseEntity<SectionCategoryDTO> findById(@PathVariable Long categorySectionId) {
+    public ResponseEntity<SectionCategoryDTO> findById(@PathVariable UUID categorySectionId) {
         var domain = findSectionCategoryByIdUseCase.execute(categorySectionId);
         var dto = sectionCategoryPresenter.toDTO(domain);
         return ResponseEntity.ok(dto);

@@ -5,10 +5,7 @@ import com.wheres.api.nationality.domain.repository.NationalityRepository;
 import com.wheres.api.nationality.infrastructure.mapper.NationalityMapper;
 import org.springframework.stereotype.Repository;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Repository
@@ -23,7 +20,7 @@ public class JpaNationalityRepository implements NationalityRepository {
     }
 
     @Override
-    public Optional<Nationality> findById(Long id) {
+    public Optional<Nationality> findById(UUID id) {
         return springDataNationalityRepository
                 .findById(id)
                 .map(nationalityMapper::toDomain);

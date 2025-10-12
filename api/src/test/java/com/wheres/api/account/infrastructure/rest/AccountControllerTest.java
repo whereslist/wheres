@@ -16,6 +16,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -67,7 +68,7 @@ class AccountControllerTest {
                 "New",
                 LocalDate.of(2000, 1, 1),
                 "M",
-                1L,
+                UUID.randomUUID(),
                 "1234"
         );
         doNothing().when(createAccountUseCase).execute(any());

@@ -4,6 +4,7 @@ import com.wheres.api.sectionCategory.domain.entity.SectionCategory;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface SectionCategoryRepository {
 
@@ -11,5 +12,5 @@ public interface SectionCategoryRepository {
 
     List<SectionCategory> listByLanguageCode(String languageCode);
 
-    Optional<SectionCategory> findById(Long id);
+    Optional<SectionCategory> findById(UUID id);
 }

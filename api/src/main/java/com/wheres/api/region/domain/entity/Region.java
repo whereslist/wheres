@@ -5,6 +5,7 @@ import com.wheres.api.text.domain.entity.Text;
 import lombok.*;
 
 import java.util.Locale;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -13,7 +14,7 @@ import java.util.Locale;
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id"})
 public class Region {
-    Long id;
+    UUID id;
     String name;
     Country country;
     String regionCode;
@@ -21,7 +22,7 @@ public class Region {
     String regionFullCode;
 
     public String getName(Locale locale) {
-        if(this.text == null) {
+        if (this.text == null) {
             return this.name;
         }
         return this.text.translate(locale);

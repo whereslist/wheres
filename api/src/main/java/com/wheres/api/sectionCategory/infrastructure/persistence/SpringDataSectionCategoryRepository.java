@@ -5,9 +5,10 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.UUID;
 
 
-public interface SpringDataSectionCategoryRepository extends JpaRepository<SectionCategoryEntity, Long> {
+public interface SpringDataSectionCategoryRepository extends JpaRepository<SectionCategoryEntity, UUID> {
     @Query(
             "SELECT cs FROM SectionCategoryEntity cs "
                     + "JOIN FETCH cs.textEntity t "

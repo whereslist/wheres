@@ -1,7 +1,9 @@
 package com.wheres.api.country.application.dto;
 
+import java.util.UUID;
+
 public record CountryDTO(
-        Long id,
+        UUID id,
         String name
 ) {
 }

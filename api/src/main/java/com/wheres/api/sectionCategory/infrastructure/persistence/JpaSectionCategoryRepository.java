@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class JpaSectionCategoryRepository implements SectionCategoryRepository {
@@ -20,7 +21,7 @@ public class JpaSectionCategoryRepository implements SectionCategoryRepository {
     }
 
     @Override
-    public Optional<SectionCategory> findById(Long id) {
+    public Optional<SectionCategory> findById(UUID id) {
         return springDataSectionCategoryRepository
                 .findById(id)
                 .map(sectionCategoryMapper::toDomain);

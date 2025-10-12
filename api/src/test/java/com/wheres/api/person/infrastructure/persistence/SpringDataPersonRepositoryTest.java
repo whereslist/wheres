@@ -40,22 +40,11 @@ class SpringDataPersonRepositoryTest {
     @BeforeEach
     void setUp() {
         // Reusing the complete, valid setup from the previous test
-        TextEntity countryText = new TextEntity();
-        countryText.setDefaultText("Brazil");
-        entityManager.persist(countryText);
-
         TextEntity nationalityText = new TextEntity();
         nationalityText.setDefaultText("Brazilian");
         entityManager.persist(nationalityText);
 
-        CountryEntity country = new CountryEntity();
-        country.setCountryCodeAlpha2("BR");
-        country.setCountryCodeAlpha3("BRA");
-        country.setTextEntity(countryText);
-        entityManager.persist(country);
-
         NationalityEntity nationality = new NationalityEntity();
-        nationality.setCountryEntity(country);
         nationality.setTextEntity(nationalityText);
         entityManager.persist(nationality);
 

@@ -9,6 +9,8 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
+import java.util.UUID;
+
 /**
  * The region where a resource is located.
  * Top-level subnational administrative features, such as states in the United States or provinces in Canada or China.
@@ -30,8 +32,9 @@ public class RegionEntity {
      * The unique identifier of the region.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(updatable = false, nullable = false)
+    private UUID id;
 
     private int initialPostalCodeRange;
 

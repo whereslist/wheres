@@ -1,14 +1,14 @@
 package com.wheres.api.country.infrastructure.persistence;
 
-import com.wheres.api.country.domain.entity.Country;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
-public interface SpringDataCountryRepository extends JpaRepository<CountryEntity, Long> {
+public interface SpringDataCountryRepository extends JpaRepository<CountryEntity, UUID> {
     @Query(
             "SELECT c FROM CountryEntity c "
                     + "JOIN FETCH c.textEntity t "

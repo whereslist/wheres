@@ -5,6 +5,7 @@ import com.wheres.api.text.domain.entity.Text;
 import lombok.*;
 
 import java.util.Locale;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -13,7 +14,7 @@ import java.util.Locale;
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id"})
 public class Category {
-    private Long id;
+    private UUID id;
     private Text text;
     private SectionCategory sectionCategory;
 

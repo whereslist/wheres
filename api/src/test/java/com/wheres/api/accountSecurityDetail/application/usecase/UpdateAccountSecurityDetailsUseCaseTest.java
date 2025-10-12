@@ -20,6 +20,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
@@ -50,7 +51,7 @@ class UpdateAccountSecurityDetailsUseCaseTest {
     @BeforeEach
     void setUp() {
         initialNationality = new Nationality();
-        initialNationality.setId(1L);
+        initialNationality.setId(UUID.randomUUID());
 
         mockSecurityDetails = new AccountSecurityDetail();
         mockSecurityDetails.setDateOfBirth(LocalDate.of(1990, 1, 1));
@@ -63,7 +64,7 @@ class UpdateAccountSecurityDetailsUseCaseTest {
         mockAccount.setAccountSecurityDetail(mockSecurityDetails);
 
         newNationality = new Nationality();
-        newNationality.setId(2L);
+        newNationality.setId(UUID.randomUUID());
 
         // Common arrangement for all tests
         when(getCurrentAccountUseCase.execute()).thenReturn(mockAccount);
@@ -79,7 +80,7 @@ class UpdateAccountSecurityDetailsUseCaseTest {
             // Arrange
             LocalDate newDateOfBirth = LocalDate.of(1995, 5, 5);
             String newGender = "F";
-            Long newNationalityId = 2L;
+            UUID newNationalityId = UUID.randomUUID();
             String newPinCode = "5678";
             String newEncodedPin = "encoded_5678";
 
@@ -127,7 +128,7 @@ class UpdateAccountSecurityDetailsUseCaseTest {
             assertEquals(initialNationality, updatedDetails.getNationality()); // Should remain unchanged
             assertEquals("encoded_old_pin", updatedDetails.getPinCode()); // Should remain unchanged
 
-            verify(findNationalityByIdUseCase, never()).execute(anyLong());
+            verify(findNationalityByIdUseCase, never()).execute(any(UUID.class));
             verify(passwordEncoder, never()).encode(anyString());
         }
 
@@ -150,7 +151,7 @@ class UpdateAccountSecurityDetailsUseCaseTest {
             assertEquals(initialNationality, updatedDetails.getNationality());
             assertEquals("encoded_old_pin", updatedDetails.getPinCode());
 
-            verify(findNationalityByIdUseCase, never()).execute(anyLong());
+            verify(findNationalityByIdUseCase, never()).execute(any(UUID.class));
             verify(passwordEncoder, never()).encode(anyString());
         }
     }

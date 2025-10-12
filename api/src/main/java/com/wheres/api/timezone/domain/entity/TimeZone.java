@@ -2,6 +2,8 @@ package com.wheres.api.timezone.domain.entity;
 
 import lombok.*;
 
+import java.util.UUID;
+
 @Getter
 @Setter
 @Builder
@@ -10,6 +12,6 @@ import lombok.*;
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
 public class TimeZone {
-    private Long id;
+    private UUID id;
     private String name;
 }

@@ -7,6 +7,8 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
+import java.util.UUID;
+
 /**
  * The country where a resource is located.
  * Generally recognized countries or, in some cases like Hong Kong, an area of quasi-national administrative
@@ -28,8 +30,9 @@ public class CountryEntity {
      * The unique identifier of the country.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(updatable = false, nullable = false)
+    private UUID id;
 
     /**
      * Country code, according to ISO 3166-1 alpha 2 e.g., US is the code for the United States of America.
@@ -43,7 +46,7 @@ public class CountryEntity {
      * Country code according to ISO 3166-1 alpha 3 e.g., USA is the code for the United States of America.
      */
     @Column(length = 3, nullable = false)
-    @Length(min = 3, max = 3)
+    @Length(min = 3, max = 6)
     @NotBlank(message = "The country code cannot be empty")
     private String countryCodeAlpha3;
 

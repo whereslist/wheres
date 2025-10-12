@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/public/nationalities")
@@ -35,7 +36,7 @@ public class NationalityController {
     }
 
     @GetMapping("/{nationalityId}")
-    public ResponseEntity<NationalityDTO> findById(@PathVariable Long nationalityId) {
+    public ResponseEntity<NationalityDTO> findById(@PathVariable UUID nationalityId) {
         var nationalityDomain = findNationalityByIdUseCase.execute(nationalityId);
         var dto = nationalityPresenter.toDTO(nationalityDomain);
         return ResponseEntity.ok(dto);

@@ -16,10 +16,7 @@ import com.wheres.api.shared.feature.domain.entity.Profile;
 import com.wheres.api.timezone.domain.entity.TimeZone;
 import lombok.*;
 
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 @Getter
 @Setter
@@ -73,7 +70,7 @@ public class Place {
         return this.placeOwner.getAccount().getId();
     }
 
-    public Long getCategoryId() {
+    public UUID getCategoryId() {
         return category.getId();
     }
 

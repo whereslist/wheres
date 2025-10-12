@@ -1,10 +1,11 @@
 package com.wheres.api.nationality.infrastructure.persistence;
 
-import com.wheres.api.country.infrastructure.persistence.CountryEntity;
 import com.wheres.api.text.infrastructure.persistence.TextEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import lombok.*;
+
+import java.util.UUID;
 
 /**
  * Represents all nationalities supported by the application.
@@ -25,16 +26,9 @@ public class NationalityEntity {
      * The unique identifier of the nationality.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    /**
-     * The country of the nationality.
-     */
-    @ManyToOne
-    @JoinColumn(name = "country_id", nullable = false)
-    @Valid
-    private CountryEntity countryEntity;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(updatable = false, nullable = false)
+    private UUID id;
 
     @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
     @JoinColumn(name = "text_id", nullable = false)

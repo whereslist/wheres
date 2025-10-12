@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/public/categories")
@@ -44,7 +45,7 @@ public class CategoryController {
     }
 
     @GetMapping("/by-section/{sectionId}")
-    public ResponseEntity<List<CategoryDTO>> listByDivisionAndLanguage(@PathVariable Long sectionId) {
+    public ResponseEntity<List<CategoryDTO>> listByDivisionAndLanguage(@PathVariable UUID sectionId) {
         var categoriesDomain = listCategoryBySectionIdAndLanguageUseCase.execute(sectionId);
         var dto = categoryPresenter.toDTO(categoriesDomain);
         return ResponseEntity.ok(dto);

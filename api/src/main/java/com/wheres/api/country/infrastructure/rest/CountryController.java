@@ -1,7 +1,7 @@
 package com.wheres.api.country.infrastructure.rest;
 
 import com.wheres.api.country.application.dto.CountryDTO;
-import com.wheres.api.country.application.usecase.FindCountryByIdUseCase;
+import com.wheres.api.country.application.usecase.FindCountryByCountryCodeUseCase;
 import com.wheres.api.country.application.usecase.ListCountryByLanguageUseCase;
 import com.wheres.api.country.infrastructure.presenter.CountryPresenter;
 import org.springframework.http.ResponseEntity;
@@ -15,14 +15,14 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/public/countries")
 public class CountryController {
-    private final FindCountryByIdUseCase findCountryByIdUseCase;
+    private final FindCountryByCountryCodeUseCase findCountryByCountryCodeUseCase;
     private final ListCountryByLanguageUseCase listCountryByLanguageUseCase;
     private final CountryPresenter countryPresenter;
 
-    public CountryController(FindCountryByIdUseCase findCountryByIdUseCase,
+    public CountryController(FindCountryByCountryCodeUseCase findCountryByCountryCodeUseCase,
                              ListCountryByLanguageUseCase listCountryByLanguageUseCase,
                              CountryPresenter countryPresenter) {
-        this.findCountryByIdUseCase = findCountryByIdUseCase;
+        this.findCountryByCountryCodeUseCase = findCountryByCountryCodeUseCase;
         this.listCountryByLanguageUseCase = listCountryByLanguageUseCase;
         this.countryPresenter = countryPresenter;
     }
@@ -33,9 +33,9 @@ public class CountryController {
         return countryPresenter.toDTO(countriesDomain);
     }
 
-    @GetMapping("/{countryId}")
-    public ResponseEntity<CountryDTO> findById(@PathVariable Long countryId) {
-        var countryDomain = findCountryByIdUseCase.execute(countryId);
+    @GetMapping("/{countryCode}")
+    public ResponseEntity<CountryDTO> findByCode(@PathVariable String countryCode) {
+        var countryDomain = findCountryByCountryCodeUseCase.execute(countryCode);
         var dto = countryPresenter.toDTO(countryDomain);
         return ResponseEntity.ok(dto);
     }

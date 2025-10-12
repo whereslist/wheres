@@ -26,6 +26,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -71,12 +72,12 @@ class CreateAccountUseCaseTest {
                 "John",
                 LocalDate.of(1990, 5, 15),
                 "M",
-                1L,
+                UUID.randomUUID(),
                 "1234"
         );
 
         mockNationality = new Nationality(); // Assuming a simple constructor
-        mockNationality.setId(1L);
+        mockNationality.setId(UUID.randomUUID());
     }
 
     @Nested

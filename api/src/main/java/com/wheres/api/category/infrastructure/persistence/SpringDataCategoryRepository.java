@@ -5,15 +5,16 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.UUID;
 
-public interface SpringDataCategoryRepository extends JpaRepository<CategoryEntity, Long> {
+public interface SpringDataCategoryRepository extends JpaRepository<CategoryEntity, UUID> {
 
     @Query(
             "SELECT c FROM CategoryEntity c "
                     + "JOIN FETCH c.sectionCategoryEntity s "
                     + "WHERE s.id = :sectionId"
     )
-    List<CategoryEntity> findBySectionId(@Param("sectionId") Long sectionId);
+    List<CategoryEntity> findBySectionId(@Param("sectionId") UUID sectionId);
 
     @Query(
             "SELECT c FROM CategoryEntity c "
@@ -32,7 +33,7 @@ public interface SpringDataCategoryRepository extends JpaRepository<CategoryEnti
                     + "JOIN FETCH tr.languageEntity l "
                     + "WHERE s = :sectionId AND l = :languageCode"
     )
-    List<CategoryEntity> findBySectionIdAndLanguageCode(@Param("sectionId") Long sectionId,
+    List<CategoryEntity> findBySectionIdAndLanguageCode(@Param("sectionId") UUID sectionId,
                                                         @Param("languageCode") String languageCode);
 
     @Query(

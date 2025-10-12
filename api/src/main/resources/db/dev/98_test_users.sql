@@ -12,7 +12,7 @@ VALUES (1, 'John Doe', 'Default developer account profile', null, 1, 1, '2025-10
 
 -- =========== ACCOUNT SECURITY DETAILS ===========
 INSERT INTO account_security_details (id, account_id, date_of_birth, gender, nationality_id, pin_code)
-VALUES (1, 1, '1990-05-15', 0, 1, '1234');
+VALUES (1, 1, '1990-05-15', 0, 'f07044bc-526b-4f6d-bbdc-da025f792251', '1234');
 
 -- =========== ACCOUNT PREFERENCES ===========
 INSERT INTO account_preferences (id, account_id, language_id)

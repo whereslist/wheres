@@ -6,6 +6,8 @@ import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import lombok.*;
 
+import java.util.UUID;
+
 /**
  * The category of the resource, with section, division, group and a specific
  * class.
@@ -27,8 +29,9 @@ public class CategoryEntity {
      * The unique identifier of the category.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(updatable = false, nullable = false)
+    private UUID id;
 
     /**
      * The text of the category.

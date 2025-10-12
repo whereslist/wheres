@@ -1,6 +1,7 @@
 package com.wheres.api.shared.exception;
 
 import java.io.Serial;
+import java.util.UUID;
 
 /**
  * Thrown when a record is not found.
@@ -20,7 +21,7 @@ public class RecordNotFoundException extends IllegalArgumentException {
     private static final long serialVersionUID = -4238720296810908657L;
 
     /**
-     * Constructs an RecordNotFoundException.
+     * Constructs a RecordNotFoundException.
      */
     public RecordNotFoundException() {
         super(DEFAULT_MESSAGE);
@@ -41,6 +42,15 @@ public class RecordNotFoundException extends IllegalArgumentException {
      * @param id the record id.
      */
     public RecordNotFoundException(Long id) {
+        super("Record with the given id " + id + " not found.");
+    }
+
+    /**
+     * Constructs a RecordNotFoundException with the specified record id.
+     *
+     * @param id the record id.
+     */
+    public RecordNotFoundException(UUID id) {
         super("Record with the given id " + id + " not found.");
     }
 }

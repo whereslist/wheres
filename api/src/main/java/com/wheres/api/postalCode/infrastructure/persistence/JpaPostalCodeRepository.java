@@ -7,6 +7,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class JpaPostalCodeRepository implements PostalCodeRepository {
@@ -20,7 +21,7 @@ public class JpaPostalCodeRepository implements PostalCodeRepository {
     }
 
     @Override
-    public Optional<PostalCode> findByCodeAndCountryId(String code, Long countryId) {
+    public Optional<PostalCode> findByCodeAndCountryId(String code, UUID countryId) {
         return springDataPostalCodeRepository.findByCodeAndCountryId(code, countryId)
                 .map(postalCodeMapper::toDomain);
     }

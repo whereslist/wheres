@@ -6,6 +6,8 @@ import com.wheres.api.shared.exception.RecordNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import java.util.UUID;
+
 @Validated
 @Service
 public class FindSectionCategoryByIdUseCase {
@@ -15,7 +17,7 @@ public class FindSectionCategoryByIdUseCase {
         this.sectionCategoryRepository = sectionCategoryRepository;
     }
 
-    public SectionCategory execute(Long id) {
+    public SectionCategory execute(UUID id) {
         return sectionCategoryRepository
                 .findById(id)
                 .orElseThrow(() -> new RecordNotFoundException(id));

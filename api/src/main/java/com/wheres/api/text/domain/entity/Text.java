@@ -5,10 +5,7 @@ import lombok.*;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Optional;
+import java.util.*;
 
 @Getter
 @Setter
@@ -20,7 +17,7 @@ import java.util.Optional;
 public class Text implements Serializable {
     @Serial
     private static final long serialVersionUID = 7301874205880331744L;
-    private Long id;
+    private UUID id;
     private String defaultText;
     private List<Translation> translations = new ArrayList<>();
 

@@ -6,6 +6,7 @@ import lombok.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Locale;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -16,7 +17,7 @@ import java.util.Locale;
 public class Country implements Serializable {
     @Serial
     private static final long serialVersionUID = 701250980332247154L;
-    private Long id;
+    private UUID id;
     private Text text;
     private String countryCodeAlpha2;
     private String countryCodeAlpha3;

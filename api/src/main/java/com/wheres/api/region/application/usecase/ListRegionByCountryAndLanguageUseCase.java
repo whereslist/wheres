@@ -18,9 +18,9 @@ public class ListRegionByCountryAndLanguageUseCase {
         this.regionRepository = regionRepository;
     }
 
-    public List<Region> execute(Long countryId) {
+    public List<Region> execute(String countryCode) {
         var languageCodeLocale = LocaleUtil.getLocaleFull();
         return regionRepository
-                .listByCountryIdAndLanguageCode(countryId, languageCodeLocale);
+                .listByCountryCodeAndLanguageCode(countryCode, languageCodeLocale);
     }
 }

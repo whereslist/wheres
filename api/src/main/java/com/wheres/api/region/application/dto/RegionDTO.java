@@ -1,5 +1,7 @@
 package com.wheres.api.region.application.dto;
 
-public record RegionDTO(Long id, String name) {
+import java.util.UUID;
+
+public record RegionDTO(UUID id, String name) {
 
 }

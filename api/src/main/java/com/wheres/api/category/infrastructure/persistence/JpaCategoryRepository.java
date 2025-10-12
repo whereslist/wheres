@@ -8,6 +8,7 @@ import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Validated
 @Service
@@ -22,7 +23,7 @@ public class JpaCategoryRepository implements CategoryRepository {
     }
 
     @Override
-    public Optional<Category> findById(Long id) {
+    public Optional<Category> findById(UUID id) {
         return springDataCategoryRepository
                 .findById(id)
                 .map(categoryMapper::toDomain);
@@ -38,7 +39,7 @@ public class JpaCategoryRepository implements CategoryRepository {
     }
 
     @Override
-    public List<Category> listBySectionId(Long sectionId) {
+    public List<Category> listBySectionId(UUID sectionId) {
         return springDataCategoryRepository
                 .findBySectionId(sectionId)
                 .stream()
@@ -56,7 +57,7 @@ public class JpaCategoryRepository implements CategoryRepository {
     }
 
     @Override
-    public List<Category> listBySectionIdAndLanguageCode(Long sectionId, String languageCode) {
+    public List<Category> listBySectionIdAndLanguageCode(UUID sectionId, String languageCode) {
         return springDataCategoryRepository
                 .findBySectionIdAndLanguageCode(sectionId, languageCode)
                 .stream()

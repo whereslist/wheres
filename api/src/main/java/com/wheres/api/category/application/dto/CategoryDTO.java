@@ -1,7 +1,9 @@
 package com.wheres.api.category.application.dto;
 
+import java.util.UUID;
+
 public record CategoryDTO(
-        Long id,
+        UUID id,
         String name
 ) {
 }

@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 public record NewAccountDTO(
         boolean agrees,
@@ -16,7 +17,7 @@ public record NewAccountDTO(
         @NotBlank String firstName,
         @ValidDateOfBirth LocalDate dateOfBirth,
         String gender,
-        @NotNull Long nationalityId,
+        @NotNull UUID nationalityId,
         @ValidPinCode @NotBlank String pinCode
 ) {
 }

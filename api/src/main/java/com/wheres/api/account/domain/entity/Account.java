@@ -13,6 +13,7 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -88,7 +89,7 @@ public class Account implements Serializable {
         return accountSecurityDetail.getGender();
     }
 
-    public Long getNationalityId() {
+    public UUID getNationalityId() {
         return accountSecurityDetail.getNationality().getId();
     }
 

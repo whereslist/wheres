@@ -21,13 +21,6 @@ public class JpaRegionRepository implements RegionRepository {
     }
 
     @Override
-    public Optional<Region> findById(Long id) {
-        return springDataRegionRepository
-                .findById(id)
-                .map(regionMapper::toDomain);
-    }
-
-    @Override
     public Optional<Region> findByRegionCodeAndCountryCode(String regionCode, String countryCode) {
         return springDataRegionRepository
                 .findByRegionCodeAndCountry_CountryCodeAlpha2(regionCode, countryCode)
@@ -35,8 +28,8 @@ public class JpaRegionRepository implements RegionRepository {
     }
 
     @Override
-    public List<Region> listByCountryIdAndLanguageCode(Long countryId, String languageCode) {
-        var regionEntities = springDataRegionRepository.findAllByCountryId(countryId);
+    public List<Region> listByCountryCodeAndLanguageCode(String countryCode, String languageCode) {
+        var regionEntities = springDataRegionRepository.findAllByCountryCodeAlpha2(countryCode);
 
         if (regionEntities.isEmpty()) {
             return Collections.emptyList();

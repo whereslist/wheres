@@ -47,27 +47,16 @@ class SpringDataAccountRepositoryTest {
     @BeforeEach
     void setUp() {
 
-        TextEntity countryText = new TextEntity();
-        countryText.setDefaultText("Brazil");
-        entityManager.persist(countryText);
-
         TextEntity nationalityText = new TextEntity();
         nationalityText.setDefaultText("Brazilian");
         entityManager.persist(nationalityText);
 
-        CountryEntity country = new CountryEntity();
-        country.setCountryCodeAlpha2("BR");
-        country.setCountryCodeAlpha3("BRA");
-        country.setTextEntity(countryText);
-        entityManager.persist(country);
-
         NationalityEntity nationality = new NationalityEntity();
-        nationality.setCountryEntity(country);
         nationality.setTextEntity(nationalityText);
         entityManager.persist(nationality);
 
         LanguageEntity language = new LanguageEntity();
-        language.setLanguageCode("pt-BR"); // Este é o @Id
+        language.setLanguageCode("pt-BR");
         language.setLanguageName("Português");
         entityManager.persist(language);
 

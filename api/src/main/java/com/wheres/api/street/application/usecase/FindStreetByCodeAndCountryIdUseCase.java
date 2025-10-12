@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @Validated
@@ -16,7 +17,7 @@ public class FindStreetByCodeAndCountryIdUseCase {
         this.streetRepository = streetRepository;
     }
 
-    public Optional<Street> execute(String code, Long countryId) {
+    public Optional<Street> execute(String code, UUID countryId) {
         return streetRepository.findByCodeAndCountryId(code, countryId);
     }
 }

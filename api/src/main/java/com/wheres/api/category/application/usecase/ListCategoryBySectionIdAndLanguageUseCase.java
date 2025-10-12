@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
+import java.util.UUID;
 
 @Validated
 @Service
@@ -17,7 +18,7 @@ public class ListCategoryBySectionIdAndLanguageUseCase {
         this.categoryRepository = categoryRepository;
     }
 
-    public List<Category> execute(Long sectionId) {
+    public List<Category> execute(UUID sectionId) {
         var languageCodeLocale = LocaleUtil.getLocaleFull();
         var defaultLocale = LocaleUtil.DEFAULT_LOCALE;
 

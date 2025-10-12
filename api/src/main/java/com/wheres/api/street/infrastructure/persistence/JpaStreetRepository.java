@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class JpaStreetRepository implements StreetRepository {
@@ -36,7 +37,7 @@ public class JpaStreetRepository implements StreetRepository {
     }
 
     @Override
-    public Optional<Street> findByCodeAndCountryId(String code, Long countryId) {
+    public Optional<Street> findByCodeAndCountryId(String code, UUID countryId) {
         return springDataStreetRepository
                 .findByCodeAndCountryId(code, countryId)
                 .map(streetMapper::toDomain);

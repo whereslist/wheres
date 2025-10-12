@@ -14,6 +14,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doNothing;
@@ -51,7 +52,7 @@ class AccountSecurityDetailControllerTest {
         var dto = new UpdateAccountSecurityDetailsDTO(
                 LocalDate.of(1999, 12, 31),
                 "F",
-                2L,
+                UUID.randomUUID(),
                 "9876"
         );
         doNothing().when(updateAccountSecurityDetailsUseCase).execute(any(UpdateAccountSecurityDetailsDTO.class));

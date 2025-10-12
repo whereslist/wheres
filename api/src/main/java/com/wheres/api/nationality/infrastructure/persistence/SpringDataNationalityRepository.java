@@ -6,10 +6,10 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.UUID;
 
-public interface SpringDataNationalityRepository extends JpaRepository<NationalityEntity, Long> {
+public interface SpringDataNationalityRepository extends JpaRepository<NationalityEntity, UUID> {
     @Query("SELECT n FROM NationalityEntity n " +
-            "JOIN FETCH n.countryEntity " +
             "JOIN FETCH n.textEntity")
     List<NationalityEntity> findAllFetchingDependencies();
 
