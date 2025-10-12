@@ -85,7 +85,7 @@ export class HeaderComponent implements OnInit {
 
   mustShowSearchInput(): boolean {
     const currentRoute = this.currentRoute;
-    const prohibitedRoutes = ['/login', '/register', '/find-account', '/questions-validation', '/change-password'];
+    const prohibitedRoutes = ['/home', '/login', '/register', '/find-account', '/questions-validation', '/change-password'];
 
     return currentRoute !== '/' && !prohibitedRoutes.some(route => currentRoute.startsWith(route));
   }
@@ -98,7 +98,7 @@ export class HeaderComponent implements OnInit {
     if (this.isLoggedIn) {
       this.navigationService.navigate('/feed');
     } else {
-      this.navigationService.navigate('/');
+      this.navigationService.navigate('/home');
     }
   }
 

@@ -17,14 +17,14 @@
           <is-open [isOpen]="data.isOpen" [openingHoursByDay]="data.openingHoursByDay"></is-open>
         }
         <div class="button-group">
-          @if (isCurrentUser) {
+         <!-- @if (isCurrentUser) {
             <app-button
               [appearance]="'default'"
               [link]="'/my-creations'"
               [style]="'basic'"
               [text]="'Minhas criações'">
             </app-button>
-          }
+          }-->
           @if (config.showFollowButton) {
             <app-button
               [text]="followButtonText"
@@ -61,9 +61,11 @@
     </profile-panel>
   }
 
-  @if (config.showTabs) {
+
+ <!-- @if (config.showTabs) {
     <profile-tab>
     </profile-tab>
-  }
+  }-->
+
 }
 

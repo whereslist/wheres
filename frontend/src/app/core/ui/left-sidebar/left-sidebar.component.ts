@@ -38,15 +38,6 @@ export class LeftSidebarComponent {
           style: "basic",
           link: '/profile',
           requiresAuth: true
-        },
-        {
-          type: 'action',
-          icon: this.isMoreSectionExpanded() ? 'expand_less' : 'more_horiz',
-          appearance: 'pill',
-          text: this.isMoreSectionExpanded() ? 'Menos' : 'Mais',
-          style: "basic",
-          requiresAuth: true,
-          action: () => this.toggleMoreSection()
         }
       ];
     }

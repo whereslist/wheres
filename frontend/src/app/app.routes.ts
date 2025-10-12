@@ -81,12 +81,15 @@ export const APP_ROUTES: Routes = [
     path: 'about', title: 'Wheres', component: AboutComponent, canActivate: [authGuard]
   },
   {
+    path: 'home', title: 'Wheres', component: HomeComponent, canActivate: [authGuard],
+    data: {layout: 'main'}
+  },
+  {
     path: ':aliasName', title: 'Profile', component: ProfileOperatorComponent, canActivate: [authGuard],
     data: {isPublic: true, layout: 'main'}
   },
   {
-    path: '', title: 'Wheres', component: HomeComponent, canActivate: [authGuard],
-    data: {layout: 'main'}
+    path: '', title: 'Wheres', component: AboutComponent, canActivate: [authGuard],
   },
   {
     path: '**', component: PageNotFoundComponent, canActivate: [authGuard],

@@ -36,4 +36,15 @@
       </app-button>
     </div>
   }
+  @if(this.isLoggedIn){
+    <app-button
+      [icon]="this.isMoreSectionExpanded() ? 'expand_less' : 'more_horiz'"
+      [appearance]="'pill'"
+      [text]="this.isMoreSectionExpanded() ? 'Menos' : 'Mais'"
+      [style]="'basic'"
+      (action)="toggleMoreSection()"
+      [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+    </app-button>
+  }
+
 </div>
