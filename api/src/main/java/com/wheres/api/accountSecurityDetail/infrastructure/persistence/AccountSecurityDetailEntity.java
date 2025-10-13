@@ -62,17 +62,16 @@ public class AccountSecurityDetailEntity {
     private Gender gender;
 
     /**
-     * The nationality of the account holder.
+     * (Optional) The nationality of the account holder.
      */
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "nationality_id", nullable = false)
+    @JoinColumn(name = "nationality_id")
     private NationalityEntity nationalityEntity;
 
     /**
-     * The pin code to confirm the account.
+     * (Optional) The pin code to confirm the account.
      * Note: The pin code will be stored encrypted in the database.
      */
-    @Column(name = "pin_code", nullable = false)
-    @NotBlank(message = "The pin code cannot be blank")
+    @Column(name = "pin_code")
     private String pinCode;
 }

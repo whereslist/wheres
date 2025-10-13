@@ -5,14 +5,12 @@ import com.wheres.api.accountPreference.infrastructure.persistence.AccountPrefer
 import com.wheres.api.accountSecurityDetail.infrastructure.persistence.AccountSecurityDetailEntity;
 import com.wheres.api.person.infrastructure.persistence.PersonEntity;
 import com.wheres.api.shared.validation.annotation.ValidPassword;
-import com.wheres.api.shared.validation.annotation.ValidUsername;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
-import java.io.Serial;
-import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -42,10 +40,9 @@ public class AccountEntity {
     /**
      * The username for authentication. Must contain only letters and optional numbers.
      */
-    @Column(length = 23, nullable = false, unique = true)
-    @Length(min = 6, max = 23)
+    @Column(nullable = false, unique = true)
     @NotBlank(message = "The username cannot be blank")
-    @ValidUsername
+    @Email
     private String username;
 
     /**

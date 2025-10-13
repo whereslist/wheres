@@ -33,7 +33,7 @@ class SpringSecurityUserDetailsAdapterTest {
     @BeforeEach
     void setUp() {
         accountDomain = new Account(
-                "testuser",
+                "testuser@email.com",
                 "encodedPass",
                 "Test"
         );
@@ -43,26 +43,26 @@ class SpringSecurityUserDetailsAdapterTest {
     @DisplayName("Should return UserDetails when the user is found")
     void loadUserByUsername_whenUserExists_shouldReturnUserDetails() {
         // Arrange
-        when(accountRepository.findByUsername("testuser")).thenReturn(Optional.of(accountDomain));
+        when(accountRepository.findByUsername("testuser@email.com")).thenReturn(Optional.of(accountDomain));
 
         // Act
-        UserDetails userDetails = userDetailsAdapter.loadUserByUsername("testuser");
+        UserDetails userDetails = userDetailsAdapter.loadUserByUsername("testuser@email.com");
 
         // Assert
         assertThat(userDetails).isNotNull();
         assertThat(userDetails).isInstanceOf(CustomUserDetails.class);
-        assertThat(userDetails.getUsername()).isEqualTo("testuser");
+        assertThat(userDetails.getUsername()).isEqualTo("testuser@email.com");
     }
 
     @Test
     @DisplayName("Should throw UsernameNotFoundException when the user is not found")
     void loadUserByUsername_whenUserDoesNotExist_shouldThrowException() {
         // Arrange
-        when(accountRepository.findByUsername("nonexistent")).thenReturn(Optional.empty());
+        when(accountRepository.findByUsername("nonexistent@email.com")).thenReturn(Optional.empty());
 
         // Act & Assert
         assertThrows(UsernameNotFoundException.class, () -> {
-            userDetailsAdapter.loadUserByUsername("nonexistent");
+            userDetailsAdapter.loadUserByUsername("nonexistent@email.com");
         });
     }
 }

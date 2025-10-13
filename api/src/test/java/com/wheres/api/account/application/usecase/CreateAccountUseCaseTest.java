@@ -67,7 +67,7 @@ class CreateAccountUseCaseTest {
     void setUp() {
         newAccountDTO = new NewAccountDTO(
                 true,
-                "newuser123",
+                "newuser123@email.com",
                 "Password123!",
                 "John",
                 LocalDate.of(1990, 5, 15),

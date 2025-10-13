@@ -14,10 +14,13 @@ import com.wheres.api.language.domain.entity.Language;
 import com.wheres.api.nationality.application.usecase.FindNationalityByIdUseCase;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.event.PersonSavedEvent;
+import com.wheres.api.sender.domain.gateway.EmailSenderGateway;
+import com.wheres.api.sender.domain.model.EmailMessage;
 import com.wheres.api.shared.enumerator.Gender;
 import com.wheres.api.shared.exception.ElementAlreadyPresentException;
 import com.wheres.api.shared.exception.ElementNotFoundException;
 import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -36,6 +39,14 @@ public class CreateAccountUseCase {
     private final CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase;
     private final ApplicationEventPublisher eventPublisher;
     private final AliasGenerator aliasGenerator;
+    private final EmailSenderGateway emailSender;
+
+    @Value("${wheres.email.from}")
+    private String fromEmail;
+
+    @Value("${wheres.email.from-name}")
+    private String fromName;
+
 
     public CreateAccountUseCase(
             AccountRepository accountRepository,
@@ -44,7 +55,8 @@ public class CreateAccountUseCase {
             FindLanguageByLanguageCodeUseCase findLanguageByLanguageCodeUseCase,
             CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase,
             ApplicationEventPublisher eventPublisher,
-            AliasGenerator aliasGenerator) {
+            AliasGenerator aliasGenerator,
+            EmailSenderGateway emailSender) {
         this.accountRepository = accountRepository;
         this.passwordEncoder = passwordEncoder;
         this.findNationalityByIdUseCase = findNationalityByIdUseCase;
@@ -52,6 +64,7 @@ public class CreateAccountUseCase {
         this.checkAliasAvailabilityUseCase = checkAliasAvailabilityUseCase;
         this.eventPublisher = eventPublisher;
         this.aliasGenerator = aliasGenerator;
+        this.emailSender = emailSender;
     }
 
     @Transactional
@@ -107,7 +120,20 @@ public class CreateAccountUseCase {
         accountPreference.setLanguage(userLanguage);
 
         newAccount.setAccountPreference(accountPreference);
-        accountRepository.save(newAccount);
+
+        var createdAccount = accountRepository.save(newAccount);
+
+        String subject = "Bem-vindo ao Wheres!";
+        String body = String.format("<h1>Olá, %s!</h1><p>Seu cadastro foi realizado com sucesso.</p>", createdAccount.getFirstName());
+
+        EmailMessage message = EmailMessage.builder()
+                .to(createdAccount.getUsername())
+                .from(fromEmail)
+                .fromName(fromName)
+                .subject(subject)
+                .body(body)
+                .build();
+        emailSender.send(message);
         eventPublisher.publishEvent(new PersonSavedEvent(person));
     }
 }

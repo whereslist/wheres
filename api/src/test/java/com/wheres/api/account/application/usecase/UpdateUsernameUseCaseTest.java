@@ -45,7 +45,7 @@ class UpdateUsernameUseCaseTest {
         // Create a mock account to be returned by GetCurrentAccountUseCase
         mockAccount = new Account();
         mockAccount.setId(1L);
-        mockAccount.setUsername("old_username");
+        mockAccount.setUsername("oldusername@email.com");
         mockAccount.setFirstName("Jane");
         mockAccount.setLastName("Doe");
     }
@@ -58,7 +58,7 @@ class UpdateUsernameUseCaseTest {
         @DisplayName("Should update username, save account, and publish event when new username is unique")
         void execute_whenUsernameIsUnique_shouldUpdateAndPublishEvent() {
             // Arrange
-            String newUsername = "new_unique_username";
+            String newUsername = "newuniqueusername@email.cm";
             when(accountRepository.existsByUsername(newUsername)).thenReturn(false);
             when(getCurrentAccountUseCase.execute()).thenReturn(mockAccount);
 
@@ -97,7 +97,7 @@ class UpdateUsernameUseCaseTest {
         @DisplayName("Should throw ElementAlreadyPresentException if username already exists")
         void execute_whenUsernameAlreadyExists_shouldThrowException() {
             // Arrange
-            String existingUsername = "existing_user";
+            String existingUsername = "existinguser@email.com";
             when(accountRepository.existsByUsername(existingUsername)).thenReturn(true);
 
             // Act & Assert

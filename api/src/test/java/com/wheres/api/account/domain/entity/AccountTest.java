@@ -13,7 +13,7 @@ class AccountTest {
     @DisplayName("Should create a new account with default values")
     void constructor_shouldSetDefaultValues() {
         // Given
-        String username = "testuser";
+        String username = "testuser@email.com";
         String password = "encodedPassword123";
         String firstName = "Test";
 

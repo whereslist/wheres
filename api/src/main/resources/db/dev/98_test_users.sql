@@ -1,6 +1,6 @@
 -- =========== ACCOUNTS ===========
 INSERT INTO accounts (id, username, password, first_name, last_name, is_account_non_expired, is_account_non_locked, is_credentials_non_expired, is_enabled)
-VALUES (1, 'devuser', '$2a$10$WFBFe5zcKg9epdX18P2cvOkbCt3oCycI8jw.FhOhwnMbY2wdlr7.2', 'John', 'Doe', true, true, true, true);
+VALUES (1, 'johndoe@email.com', '$2a$10$WFBFe5zcKg9epdX18P2cvOkbCt3oCycI8jw.FhOhwnMbY2wdlr7.2', 'John', 'Doe', true, true, true, true);
 
 -- =========== ALIASES ===========
 INSERT INTO aliases (id, alias_name, alias_type)

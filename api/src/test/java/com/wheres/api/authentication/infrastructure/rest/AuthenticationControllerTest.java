@@ -61,7 +61,7 @@ class AuthenticationControllerTest {
     @DisplayName("POST /public/login should return 200 OK")
     void login_withValidCredentials_shouldReturnOk() throws Exception {
         // Arrange
-        LoginRequestDTO loginDTO = new LoginRequestDTO("user", "password123");
+        LoginRequestDTO loginDTO = new LoginRequestDTO("user@email.com", "password123");
 
         doNothing().when(loginUseCase).execute(any(LoginRequestDTO.class));
 
@@ -79,12 +79,12 @@ class AuthenticationControllerTest {
 
         // Arrange
         Account mockAccountDomain = new Account();
-        mockAccountDomain.setUsername("testuser");
+        mockAccountDomain.setUsername("testuser@email.com");
 
         UserDTO mockUserDTO = new UserDTO(
                 "First",
                 null,
-                "testuser",
+                "testuser@email.com",
                 Set.of("ROLE_USER"),
                 null
         );
@@ -98,7 +98,7 @@ class AuthenticationControllerTest {
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.isAuthenticated").value(true))
-                .andExpect(jsonPath("$.user.aliasName").value("testuser"));
+                .andExpect(jsonPath("$.user.aliasName").value("testuser@email.com"));
     }
 
     @Test

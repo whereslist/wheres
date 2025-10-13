@@ -42,7 +42,7 @@ class SpringDataAccountRepositoryTest {
     @Autowired
     private SpringDataAccountRepository accountRepository;
 
-    private final String VALID_USERNAME = "testuser1";
+    private final String VALID_USERNAME = "testuser1@email.com";
 
     @BeforeEach
     void setUp() {
@@ -112,7 +112,7 @@ class SpringDataAccountRepositoryTest {
     @Test
     @DisplayName("findByUsername should return empty optional when user does not exist")
     void findByUsername_whenUserDoesNotExist_shouldReturnEmpty() {
-        Optional<AccountEntity> foundAccount = accountRepository.findByUsername("nonexistentuser");
+        Optional<AccountEntity> foundAccount = accountRepository.findByUsername("nonexistentuser@email.com");
         assertThat(foundAccount).isNotPresent();
     }
 
@@ -126,7 +126,7 @@ class SpringDataAccountRepositoryTest {
     @Test
     @DisplayName("existsByUsername should return false when user does not exist")
     void existsByUsername_whenUserDoesNotExist_shouldReturnFalse() {
-        boolean exists = accountRepository.existsByUsername("nonexistentuser");
+        boolean exists = accountRepository.existsByUsername("nonexistentuser@email.com");
         assertThat(exists).isFalse();
     }
 }

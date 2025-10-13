@@ -25,7 +25,7 @@ class LoginUseCaseTest {
     @DisplayName("Should call the gateway's login method when executed")
     void execute_shouldCallGatewayLogin() {
         // Arrange
-        LoginRequestDTO loginRequestDTO = new LoginRequestDTO("testuser", "password");
+        LoginRequestDTO loginRequestDTO = new LoginRequestDTO("testuser@email.com", "password");
 
         // Act
         loginUseCase.execute(loginRequestDTO);

@@ -29,7 +29,7 @@ class SpringSessionManagerGatewayTest {
     @DisplayName("Should delete all user sessions on logout")
     void logoutAllUserSessions_shouldDeleteAllUserSessions() {
         // Arrange
-        String username = "testuser";
+        String username = "testuser@email.com";
         String sessionId1 = "session1";
         String sessionId2 = "session2";
 

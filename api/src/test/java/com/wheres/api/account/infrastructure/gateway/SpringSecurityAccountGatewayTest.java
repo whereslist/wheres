@@ -44,7 +44,7 @@ class SpringSecurityAccountGatewayTest {
         // 1. Create the Account domain
         Account accountDomain = new Account();
         accountDomain.setId(1L);
-        accountDomain.setUsername("testuser");
+        accountDomain.setUsername("testuser@email.com");
 
         // 2. Create the CustomUserDetails principal
         CustomUserDetails userDetails = new CustomUserDetails(accountDomain);
@@ -59,7 +59,7 @@ class SpringSecurityAccountGatewayTest {
         // Assert
         assertThat(result).isPresent();
         assertThat(result.get()).isEqualTo(accountDomain);
-        assertThat(result.get().getUsername()).isEqualTo("testuser");
+        assertThat(result.get().getUsername()).isEqualTo("testuser@email.com");
     }
 
     @Test

@@ -45,7 +45,7 @@ class UpdateAccountDetailsUseCaseTest {
         mockAccount.setId(1L);
         mockAccount.setFirstName("InitialFirstName");
         mockAccount.setLastName("InitialLastName");
-        mockAccount.setUsername("test_user");
+        mockAccount.setUsername("testuser@email.com");
 
         // Common arrangement: the use case will always need the current account.
         when(getCurrentAccountUseCase.execute()).thenReturn(mockAccount);

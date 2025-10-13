@@ -38,7 +38,7 @@ class SpringSecurityAuthenticationGatewayTest {
     @DisplayName("Should authenticate and create a security session")
     void login_shouldAuthenticateAndCreateSecuritySession() {
         // Arrange
-        LoginRequestDTO loginDTO = new LoginRequestDTO("testuser", "password");
+        LoginRequestDTO loginDTO = new LoginRequestDTO("testuser@email.com", "password");
 
         when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class)))
                 .thenReturn(authentication);

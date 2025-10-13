@@ -63,7 +63,7 @@ class AccountControllerTest {
     void create_whenValidDto_shouldReturnCreated() throws Exception {
         NewAccountDTO dto = new NewAccountDTO(
                 true,
-                "newuser123",
+                "newuser123@email.com",
                 "Password123",
                 "New",
                 LocalDate.of(2000, 1, 1),
@@ -86,7 +86,7 @@ class AccountControllerTest {
     void getCurrentAccount_whenAccountExists_shouldReturnOkWithDto() throws Exception {
         Account mockAccount = new Account();
         AccountDTO mockDto = new AccountDTO(
-                "user123",
+                "user123@email.com",
                 "First",
                 "Last",
                 null,
@@ -99,7 +99,7 @@ class AccountControllerTest {
 
         mockMvc.perform(get("/api/auth/accounts/me"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.username").value("user123"))
+                .andExpect(jsonPath("$.username").value("user123@email.com"))
                 .andExpect(jsonPath("$.firstName").value("First"));
 
         verify(getCurrentAccountUseCase).execute();
@@ -137,7 +137,7 @@ class AccountControllerTest {
     @Test
     @DisplayName("PATCH /auth/accounts/me/username - Should return 409 CONFLICT when username already exists")
     void patchUsername_whenUsernameExists_shouldReturnConflict() throws Exception {
-        NewUsernameDTO dto = new NewUsernameDTO("newuniquename1");
+        NewUsernameDTO dto = new NewUsernameDTO("newuniquename1@email.com");
         doThrow(new ElementAlreadyPresentException(dto.username())).when(updateUsernameUseCase).execute(dto.username());
 
         mockMvc.perform(patch("/api/auth/accounts/me/username")

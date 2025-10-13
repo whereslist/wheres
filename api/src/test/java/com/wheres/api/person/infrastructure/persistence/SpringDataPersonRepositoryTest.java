@@ -59,7 +59,7 @@ class SpringDataPersonRepositoryTest {
         entityManager.persist(alias);
 
         AccountEntity accountEntity = new AccountEntity();
-        accountEntity.setUsername("testuser1");
+        accountEntity.setUsername("testuser1@email.com");
         accountEntity.setPassword("ValidPassword123");
         accountEntity.setFirstName("Test");
         // ... set other account fields ...
