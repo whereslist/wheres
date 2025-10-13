@@ -16,9 +16,9 @@ export class UpdateUsernameComponent {
 
   public readonly pageConfig: PageConfig = {
     type: 'details',
-    title: 'Atualizar nome de usuário',
-    description: 'Nome de usuário é a informação secreta usada para entrar no Wheres.',
-    footer: 'Ao salvar, você usará o seu novo nome de usuário para entrar no Wheres.'
+    title: 'Atualizar e-mail',
+    description: 'E-mail é a informação usada para entrar no Wheres.',
+    footer: 'Ao salvar, você usará o seu novo e-mail para entrar no Wheres.'
   };
 
   public readonly formConfig: FormConfig = {
@@ -26,7 +26,7 @@ export class UpdateUsernameComponent {
       {
         name: 'username',
         type: 'text',
-        label: 'Nome de usuário',
+        label: 'E-mail',
         hideLabel: true,
         appearance: 'outline',
         validators: [

@@ -42,7 +42,7 @@ export class LoginComponent {
       {
         name: 'username',
         type: 'text',
-        label: 'Nome de usuário',
+        label: 'E-mail',
         appearance: 'fill',
         hideMessageValidation: true,
         validators: [

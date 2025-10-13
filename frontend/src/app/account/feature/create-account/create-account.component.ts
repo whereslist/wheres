@@ -87,13 +87,13 @@ export class CreateAccountComponent {
         {
           name: 'username',
           type: 'text',
-          label: 'Nome de usuário',
+          label: 'E-mail',
           appearance: 'fill',
           validators: [
             {type: 'required'},
             {type: 'minLength', value: 6}
           ],
-          hintTop: 'O seu nome de usuário é secreto. Você sempre vai usar para entrar. Não revele ele para ninguém.'
+          hintTop: 'O seu e-mail é único. Você sempre vai usar para entrar.'
         },
         {
           name: 'nationalityId',
