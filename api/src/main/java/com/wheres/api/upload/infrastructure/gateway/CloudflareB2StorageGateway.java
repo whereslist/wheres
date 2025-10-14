@@ -4,6 +4,8 @@ import com.wheres.api.upload.application.dto.FileInput;
 import com.wheres.api.upload.application.dto.UploadContext;
 import com.wheres.api.upload.application.port.FileNameGenerator;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -22,6 +24,8 @@ import java.time.Duration;
 @Profile("prod")
 public class CloudflareB2StorageGateway implements StorageGateway {
 
+    private static final Logger log = LoggerFactory.getLogger(CloudflareB2StorageGateway.class);
+
     private final S3Client s3Client;
     private final S3Presigner s3Presigner;
     private final FileNameGenerator fileNameGenerator;
@@ -37,9 +41,10 @@ public class CloudflareB2StorageGateway implements StorageGateway {
 
     @Override
     public String uploadFile(FileInput fileInput, UploadContext context) {
+        String filePath = "";
         try {
             String generatedFileName = fileNameGenerator.generate(fileInput.originalFilename());
-            String filePath = Paths.get(context.ownerId(), context.typeFolder(), generatedFileName).toString();
+            filePath = Paths.get(context.ownerId(), context.typeFolder(), generatedFileName).toString();
 
             PutObjectRequest putObjectRequest = PutObjectRequest.builder()
                     .bucket(bucketName)
@@ -51,7 +56,7 @@ public class CloudflareB2StorageGateway implements StorageGateway {
 
             return filePath;
         } catch (Exception e) {
-            // Adicionar log
+            log.error("Failed to upload the file to B2. Path: '{}'", filePath, e);
             throw new RuntimeException("Failed to upload the file to B2.", e);
         }
     }
@@ -65,7 +70,7 @@ public class CloudflareB2StorageGateway implements StorageGateway {
                     .build();
             s3Client.deleteObject(deleteObjectRequest);
         } catch (Exception e) {
-            // Adicionar log
+            log.error("Failed to delete the file from B2. Path: '{}'", filePath, e);
             throw new RuntimeException("Failed to delete the file from B2.", e);
         }
     }
@@ -88,7 +93,7 @@ public class CloudflareB2StorageGateway implements StorageGateway {
 
             return s3Presigner.presignGetObject(presignRequest).url().toString();
         } catch (Exception e) {
-            // Adicionar log
+            log.error("Failed to generate signed URL for the file. Path: '{}'", filePath, e);
             throw new RuntimeException("Failed to generate signed URL for the file.", e);
         }
     }

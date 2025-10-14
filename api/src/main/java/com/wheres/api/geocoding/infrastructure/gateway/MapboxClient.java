@@ -2,18 +2,22 @@ package com.wheres.api.geocoding.infrastructure.gateway;
 
 import com.wheres.api.geocoding.application.dto.MapboxResponseV6;
 import com.wheres.api.geocoding.application.gateway.GeocodingGateway;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 import reactor.core.publisher.Mono;
 import reactor.netty.http.client.HttpClient;
-
 
 import java.time.Duration;
 
 @Component
 public class MapboxClient implements GeocodingGateway {
+
+    private static final Logger log = LoggerFactory.getLogger(MapboxClient.class);
 
     private final WebClient webClient;
     private final String accessToken;
@@ -22,10 +26,10 @@ public class MapboxClient implements GeocodingGateway {
                         @Value("${mapbox.api.url}") String baseUrl,
                         @Value("${mapbox.api.token}") String accessToken) {
         HttpClient httpClient = HttpClient.create()
-                .responseTimeout(Duration.ofSeconds(10));
+                .responseTimeout(Duration.ofSeconds(40));
 
         this.webClient = webClientBuilder
-                .clientConnector(new ReactorClientHttpConnector(httpClient)) // <-- Adiciona o client com timeout
+                .clientConnector(new ReactorClientHttpConnector(httpClient))
                 .baseUrl(baseUrl)
                 .build();
         this.accessToken = accessToken;
@@ -52,6 +56,14 @@ public class MapboxClient implements GeocodingGateway {
                         }
                 )
                 .retrieve()
-                .bodyToMono(MapboxResponseV6.class);
+                .bodyToMono(MapboxResponseV6.class)
+                .doOnSubscribe(subscription -> log.info("Sending geocoding request to Mapbox with query: '{}'", query))
+                .doOnError(WebClientResponseException.class, ex ->
+                        log.error("Error in Mapbox API response. Status: {}, Body: {}",
+                                ex.getStatusCode(), ex.getResponseBodyAsString(), ex)
+                )
+                .doOnError(ex -> !(ex instanceof WebClientResponseException), ex ->
+                        log.error("Communication error with Mapbox API. Query: '{}'", query, ex)
+                );
     }
 }

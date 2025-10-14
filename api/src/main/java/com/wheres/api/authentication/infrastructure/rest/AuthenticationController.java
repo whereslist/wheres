@@ -7,6 +7,8 @@ import com.wheres.api.authentication.application.dto.LoginRequestDTO;
 import com.wheres.api.authentication.application.usecase.LoginUseCase;
 import com.wheres.api.shared.exception.AccountNotFoundException;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api")
 public class AuthenticationController {
 
+    private static final Logger log = LoggerFactory.getLogger(AuthenticationController.class);
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
     private final LoginUseCase loginUseCase;
     private final AccountPresenter accountPresenter;
@@ -35,6 +38,7 @@ public class AuthenticationController {
             var status = new AuthenticationStatusDTO(true, userDto);
             return ResponseEntity.ok(status);
         } catch (AccountNotFoundException e) {
+            log.info("Status check for unauthenticated user. Account not found.");
             var status = new AuthenticationStatusDTO(false, null);
             return ResponseEntity.ok(status);
         }

@@ -3,6 +3,8 @@ package com.wheres.api.sender.infrastructure.gateway;
 import com.wheres.api.sender.domain.gateway.EmailSenderGateway;
 import com.wheres.api.sender.domain.model.EmailMessage;
 import jakarta.mail.internet.MimeMessage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Profile;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -12,6 +14,8 @@ import org.springframework.stereotype.Component;
 @Component
 @Profile("dev")
 public class MailtrapEmailSender implements EmailSenderGateway {
+
+    private static final Logger log = LoggerFactory.getLogger(MailtrapEmailSender.class);
 
     private final JavaMailSender mailSender;
 
@@ -32,10 +36,9 @@ public class MailtrapEmailSender implements EmailSenderGateway {
             helper.setText(message.getBody(), true);
 
             mailSender.send(mimeMessage);
-            System.out.println("E-mail de DEV enviado via Mailtrap para: " + message.getTo());
-
+            log.info("DEV email sent via Mailtrap to: {}", message.getTo());
         } catch (Exception e) {
-            throw new RuntimeException("Erro ao enviar e-mail com Mailtrap", e);
+            log.error("Error sending email with Mailtrap to: {}", message.getTo(), e);
         }
     }
 }

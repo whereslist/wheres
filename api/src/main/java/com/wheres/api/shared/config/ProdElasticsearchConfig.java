@@ -1,5 +1,7 @@
 package com.wheres.api.shared.config;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -19,6 +21,8 @@ import java.security.cert.CertificateFactory;
 @Configuration
 @Profile("prod")
 public class ProdElasticsearchConfig extends ElasticsearchConfiguration {
+
+    private static final Logger log = LoggerFactory.getLogger(ProdElasticsearchConfig.class);
 
     @Value("${elasticsearch.host}")
     private String host;
@@ -59,9 +63,10 @@ public class ProdElasticsearchConfig extends ElasticsearchConfiguration {
             // Initialize the SSLContext with the TrustManager
             SSLContext sslContext = SSLContext.getInstance("TLS");
             sslContext.init(null, tmf.getTrustManagers(), new SecureRandom());
-
+            log.info("SSLContext for Elasticsearch successfully configured.");
             return sslContext;
         } catch (Exception e) {
+            log.error("CRITICAL: Failed to build SSLContext for connection to Elasticsearch. The application may not start correctly.", e);
             throw new RuntimeException("Failed to build SSLContext", e);
         }
     }

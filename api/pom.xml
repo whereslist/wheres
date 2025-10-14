@@ -10,7 +10,7 @@
     </parent>
     <groupId>com.wheres</groupId>
     <artifactId>wheres-api</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.0-WheresTheLove?-SNAPSHOT</version>
     <name>wheres-api</name>
     <description>Finding</description>
 
@@ -145,6 +145,13 @@
             <artifactId>s3</artifactId>
             <version>${software.amazon.awssdk.version}</version>
             <scope>compile</scope>
+        </dependency>
+
+        <!--Mailersend-->
+        <dependency>
+            <groupId>com.mailersend</groupId>
+            <artifactId>java-sdk</artifactId>
+            <version>1.4.1</version>
         </dependency>
 
     </dependencies>

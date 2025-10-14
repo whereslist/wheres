@@ -6,6 +6,8 @@ import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.authentication.application.usecase.IsUserAuthenticatedUseCase;
 import com.wheres.api.language.application.usecase.FindLanguageByLanguageCodeUseCase;
 import jakarta.transaction.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /**
@@ -14,6 +16,8 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class UpdateUserLanguagePreferenceUseCase {
+
+    private static final Logger log = LoggerFactory.getLogger(UpdateUserLanguagePreferenceUseCase.class);
 
     private final AccountRepository accountRepository;
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
@@ -51,10 +55,7 @@ public class UpdateUserLanguagePreferenceUseCase {
             preferences.setLanguage(language);
             accountRepository.save(account);
         } catch (Exception e) {
-            // This can happen if the token is valid but the user is not found,
-            // or another issue occurs. We can log this for debugging.
-            // For this logic, we just avoid breaking the request.
-            System.err.println("Could not update language preference for authenticated user: " + e.getMessage());
+            log.error("Could not update the language preference for the authenticated user.", e);
         }
     }
 }

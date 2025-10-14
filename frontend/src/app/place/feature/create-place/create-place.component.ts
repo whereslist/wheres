@@ -9,6 +9,7 @@ import {Observable} from "rxjs";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {AddressService} from "../../../address/data-access/address.service";
 import {CategoryService} from "../../../category/data-access/category.service";
+import {CountryService} from "../../../country/data-access/country.service";
 
 @Component({
   selector: 'app-create-place',
@@ -67,6 +68,17 @@ export class CreatePlaceComponent {
         ]
       },
       {
+        name: 'country',
+        type: 'autocomplete',
+        label: 'País',
+        iconPrefix: 'place',
+        appearance: 'fill',
+        dataSource: {
+          type: 'remote',
+          load: () => this.countryService.list()
+        },
+      },
+      {
         name: 'address',
         type: 'autocomplete',
         label: 'Endereço',
@@ -118,6 +130,7 @@ export class CreatePlaceComponent {
   private placeService = inject(PlaceService);
   private categoryService = inject(CategoryService);
   private addressService = inject(AddressService);
+  private countryService = inject(CountryService);
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
 

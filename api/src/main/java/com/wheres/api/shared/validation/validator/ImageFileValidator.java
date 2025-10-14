@@ -3,12 +3,15 @@ package com.wheres.api.shared.validation.validator;
 import com.wheres.api.shared.validation.annotation.ValidImageFile;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.InputStream;
 
 public class ImageFileValidator implements ConstraintValidator<ValidImageFile, MultipartFile> {
+    private static final Logger log = LoggerFactory.getLogger(ImageFileValidator.class);
 
     @Override
     public boolean isValid(MultipartFile file, ConstraintValidatorContext context) {
@@ -55,6 +58,7 @@ public class ImageFileValidator implements ConstraintValidator<ValidImageFile, M
 
             return false;
         } catch (IOException e) {
+            log.error("Could not read the file header for validation: {}", file.getOriginalFilename(), e);
             return false;
         }
     }

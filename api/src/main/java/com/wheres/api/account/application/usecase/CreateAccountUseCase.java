@@ -20,6 +20,8 @@ import com.wheres.api.shared.enumerator.Gender;
 import com.wheres.api.shared.exception.ElementAlreadyPresentException;
 import com.wheres.api.shared.exception.ElementNotFoundException;
 import jakarta.transaction.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -31,6 +33,8 @@ import java.util.Locale;
 
 @Service
 public class CreateAccountUseCase {
+
+    private static final Logger log = LoggerFactory.getLogger(CreateAccountUseCase.class);
 
     private final AccountRepository accountRepository;
     private final PasswordEncoder passwordEncoder;
@@ -46,7 +50,6 @@ public class CreateAccountUseCase {
 
     @Value("${wheres.email.from-name}")
     private String fromName;
-
 
     public CreateAccountUseCase(
             AccountRepository accountRepository,
@@ -113,6 +116,7 @@ public class CreateAccountUseCase {
         try {
             userLanguage = findLanguageByLanguageCodeUseCase.execute(currentUserLocale.toLanguageTag());
         } catch (ElementNotFoundException e) {
+            log.warn("Language '{}' not found for new account '{}'. Using default language 'en-US'.", currentUserLocale.toLanguageTag(), dto.username());
             userLanguage = findLanguageByLanguageCodeUseCase.execute("en-US");
         }
 
@@ -128,6 +132,7 @@ public class CreateAccountUseCase {
 
         EmailMessage message = EmailMessage.builder()
                 .to(createdAccount.getUsername())
+                .toName(createdAccount.getFirstName())
                 .from(fromEmail)
                 .fromName(fromName)
                 .subject(subject)

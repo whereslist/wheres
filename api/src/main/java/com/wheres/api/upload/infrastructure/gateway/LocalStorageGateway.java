@@ -4,6 +4,8 @@ import com.wheres.api.upload.application.dto.FileInput;
 import com.wheres.api.upload.application.dto.UploadContext;
 import com.wheres.api.upload.application.port.FileNameGenerator;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -18,6 +20,7 @@ import java.time.Duration;
 @Profile("dev")
 public class LocalStorageGateway implements StorageGateway {
 
+    private static final Logger log = LoggerFactory.getLogger(LocalStorageGateway.class);
     private final Path rootLocation = Paths.get("local/uploads");
     private final FileNameGenerator fileNameGenerator;
 
@@ -37,6 +40,8 @@ public class LocalStorageGateway implements StorageGateway {
             Files.copy(fileInput.content(), destinationFolder.resolve(generatedFileName));
             return Paths.get(context.ownerId(), context.typeFolder(), generatedFileName).toString();
         } catch (Exception e) {
+            log.error("Failed to store file locally. Owner: '{}', Type: '{}', File: '{}'",
+                    context.ownerId(), context.typeFolder(), fileInput.originalFilename(), e);
             throw new IllegalArgumentException("Failed to store file");
         }
     }
@@ -46,6 +51,7 @@ public class LocalStorageGateway implements StorageGateway {
         try {
             Files.deleteIfExists(rootLocation.resolve(filePath));
         } catch (IOException e) {
+            log.error("Failed to delete local file. Path: '{}'", filePath, e);
             throw new IllegalArgumentException("Failed to delete file");
         }
     }
