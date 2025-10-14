@@ -4,73 +4,139 @@ import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import co.elastic.clients.elasticsearch._types.query_dsl.Query;
 import co.elastic.clients.elasticsearch.core.SearchResponse;
 import co.elastic.clients.elasticsearch.core.search.Hit;
-import com.wheres.api.search.application.dto.DocumentResponseDTO;
-import com.wheres.api.search.application.dto.SearchResponseDTO;
+import com.wheres.api.search.domain.entity.SearchPlaceResult;
+import com.wheres.api.search.domain.entity.SearchPlacesResults;
+import com.wheres.api.search.domain.entity.SearchResult;
+import com.wheres.api.search.domain.entity.SearchResults;
 import com.wheres.api.search.domain.gateway.SearchGateway;
+import com.wheres.api.search.domain.provider.SearchProvider;
+import com.wheres.api.search.infrastructure.provider.SearchProviderRegistry;
 import com.wheres.api.shared.util.ElasticsearchUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
 
 @Component
 public class ElasticsearchSearchGateway implements SearchGateway {
 
+    private static final Logger log = LoggerFactory.getLogger(ElasticsearchSearchGateway.class);
     private static final int PAGE_SIZE = 15;
     private static final List<String> DEFAULT_INDICES = List.of("persons", "places");
-    private final ElasticsearchClient elasticsearchClient;
 
-    public ElasticsearchSearchGateway(ElasticsearchClient elasticsearchClient) {
+    private final ElasticsearchClient elasticsearchClient;
+    private final SearchProviderRegistry providerRegistry;
+
+    public ElasticsearchSearchGateway(ElasticsearchClient elasticsearchClient, SearchProviderRegistry providerRegistry) {
         this.elasticsearchClient = elasticsearchClient;
+        this.providerRegistry = providerRegistry;
     }
 
     @Override
-    public SearchResponseDTO search(String query, int page) throws IOException {
-        if (isValidQuery(query)) {
-            Supplier<Query> querySupplier = buildQuerySupplier(query);
-
-            return searchAll(querySupplier, page, DEFAULT_INDICES, true);
+    public SearchResults search(String query, int page) throws IOException {
+        if (isInvalidQuery(query)) {
+            return new SearchResults(List.of(), 0);
         }
+
+        Supplier<Query> querySupplier = buildQuerySupplier(query, "name", "description");
+
+        SearchResponse<Map> response = elasticsearchClient.search(s -> s
+                        .index(DEFAULT_INDICES)
+                        .query(querySupplier.get())
+                        .from(page * PAGE_SIZE)
+                        .size(PAGE_SIZE),
+                Map.class
+        );
+        long totalHits = response.hits().total() != null ? response.hits().total().value() : 0;
+
+        List<SearchResult> results = response.hits().hits().stream()
+                .map(hit -> {
+                    return providerRegistry.getProviderForIndex(hit.index())
+                            .map(provider -> mapToCommonResult(provider, hit))
+                            .orElseGet(() -> {
+                                log.warn("No SearchProvider found for index: {}", hit.index());
+                                return null;
+                            });
+                })
+                .filter(Objects::nonNull)
+                .toList();
+
+        return new SearchResults(results, totalHits);
+    }
+
+    @Override
+    public SearchPlacesResults searchPlaces(String query, int page) throws IOException {
+        if (isInvalidQuery(query)) {
+            return new SearchPlacesResults(List.of(), 0);
+        }
+
+        Supplier<Query> querySupplier = buildQuerySupplier(query, "name", "description", "address", "category");
+        String placesIndex = "places";
+
+        SearchResponse<Map> response = elasticsearchClient.search(s -> s
+                        .index(placesIndex)
+                        .query(querySupplier.get())
+                        .from(page * PAGE_SIZE)
+                        .size(PAGE_SIZE),
+                Map.class
+        );
+        long totalHits = response.hits().total() != null ? response.hits().total().value() : 0;
+
+        SearchProvider<?> placeProvider = providerRegistry
+                .getProviderForIndex(placesIndex)
+                .orElseThrow(() -> new IllegalStateException("PlaceSearchProvider not registered."));
+
+        var results = response.hits().hits().stream()
+                .map(hit -> {
+                    Object specific = placeProvider.mapToSearchResult(hit.source());
+                    if (specific instanceof SearchPlaceResult spr) {
+                        return spr;
+                    } else {
+                        log.warn("Provider for index {} returned unexpected type: {}", placesIndex, specific == null ? "null" : specific.getClass().getName());
+                        return null;
+                    }
+                })
+                .filter(Objects::nonNull)
+                .toList();
+
+        return new SearchPlacesResults(results, totalHits);
+    }
+
+    private SearchResult mapToCommonResult(SearchProvider<?> provider, Hit<Map> hit) {
+        Object specificResult = provider.mapToSearchResult(hit.source());
+
+        if (specificResult instanceof SearchResult searchResult) {
+            return searchResult;
+        }
+
+        if (specificResult instanceof SearchPlaceResult(
+                String aliasName, String photoUrl, String name, String address, String category
+        )) {
+            String description = String.format("%s - %s", category, address);
+            return new SearchResult(aliasName, photoUrl, name, description);
+        }
+
+        log.warn("Could not convert type {} to SearchResult.", specificResult.getClass().getName());
         return null;
     }
 
-    private SearchResponseDTO searchAll(Supplier<Query> querySupplier, int page, List<String> indices, boolean isPageable) throws IOException {
-        int from = calculateFrom(page, isPageable);
-        long totalHits = 0;
-
-        SearchResponse<DocumentResponseDTO> response = elasticsearchClient.search(s -> s
-                        .index(indices)
-                        .query(querySupplier.get())
-                        .from(from)
-                        .size(PAGE_SIZE),
-                DocumentResponseDTO.class
-        );
-
-        if (response.hits().total() != null) {
-            totalHits = response.hits().total().value();
+    private Supplier<Query> buildQuerySupplier(String query, String... fields) {
+        if (fields == null || fields.length == 0) {
+            fields = new String[]{"name", "description"};
         }
-
-        return new SearchResponseDTO(response.hits().hits().stream()
-                .map(Hit::source)
-                .collect(Collectors.toList()), totalHits);
-    }
-
-    private Supplier<Query> buildQuerySupplier(String query) {
         if (query.startsWith("&")) {
-            return ElasticsearchUtil.buildOptimizedMatchQuery(query, "aliasName");
+            return ElasticsearchUtil.buildOptimizedMatchQuery(query.substring(1), "aliasName");
         } else {
-            return ElasticsearchUtil.buildOptimizedMultiMatchQuery(query, "name", "description");
+            return ElasticsearchUtil.buildOptimizedMultiMatchQuery(query, fields);
         }
     }
 
-    private boolean isValidQuery(String query) {
-        return query != null && !query.trim().isEmpty();
+    private boolean isInvalidQuery(String query) {
+        return query == null || query.trim().isEmpty();
     }
-
-    private int calculateFrom(int page, boolean isPageable) {
-        return isPageable ? page * PAGE_SIZE : 0;
-    }
-
 }

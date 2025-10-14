@@ -1,10 +1,12 @@
 <div class="principal-card-container" (click)="onClick()">
   <div class="principal-card-info">
     <h2 class="principal-card-name">{{ result?.name }}</h2>
-    <span class="principal-card-alias">&amp;{{ result?.alias }}</span>
+    <span class="principal-card-alias">&amp;{{ result?.aliasName }}</span>
     <p class="principal-card-description">{{ result?.description }}</p>
   </div>
   <div class="principal-card-image">
-    <img src="../../../../assets/images/tow_mater.webp">
+    @if (result?.photoUrl) {
+      <img [src]="result?.photoUrl" class="result-photo" alt="image">
+    }
   </div>
 </div>

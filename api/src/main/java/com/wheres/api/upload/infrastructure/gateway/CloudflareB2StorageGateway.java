@@ -41,11 +41,14 @@ public class CloudflareB2StorageGateway implements StorageGateway {
 
     @Override
     public String uploadFile(FileInput fileInput, UploadContext context) {
-        String filePath = "";
-        try {
-            String generatedFileName = fileNameGenerator.generate(fileInput.originalFilename());
-            filePath = Paths.get(context.ownerId(), context.typeFolder(), generatedFileName).toString();
+        String filePath = Paths.get(
+                context.entityType(),
+                context.entityId(),
+                context.fileCategory(),
+                fileNameGenerator.generate(fileInput.originalFilename())
+        ).toString();
 
+        try {
             PutObjectRequest putObjectRequest = PutObjectRequest.builder()
                     .bucket(bucketName)
                     .key(filePath)

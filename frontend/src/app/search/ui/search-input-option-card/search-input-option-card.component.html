@@ -1,11 +1,16 @@
 <div class="custom-option-card">
   @if (result?.photoUrl) {
-    <img [src]="result?.photoUrl" class="result-photo" alt="image">
+    <img [ngSrc]="result!.photoUrl"
+         class="result-photo"
+         alt="image"
+         width="40"
+         height="40"
+    >
   } @else {
     <mat-icon>search</mat-icon>
   }
   <div class="option-text">
     <div class="option-name">{{ result?.name }}</div>
-    <div class="option-alias">{{ result?.alias }}</div>
+    <div class="option-alias">&amp;{{ result?.aliasName }}</div>
   </div>
 </div>

@@ -64,7 +64,7 @@ class UploadPersonPhotoUseCaseTest {
 
             InputStream inputStream = new ByteArrayInputStream("test data".getBytes());
             FileInput fileInput = new FileInput(inputStream, "photo.jpg", "image/jpeg");
-            String newPhotoPath = "photos/1/photo.jpg";
+            String newPhotoPath = "persons/1/profile-photos/photo.jpg";
 
             when(storageGateway.uploadFile(any(), any())).thenReturn(newPhotoPath);
             ArgumentCaptor<Account> accountCaptor = ArgumentCaptor.forClass(Account.class);
@@ -87,12 +87,12 @@ class UploadPersonPhotoUseCaseTest {
         void execute_whenPreviousPhotoExists_shouldDeleteOldAndUploadNew() {
             // Arrange
             when(getCurrentAccountUseCase.execute()).thenReturn(mockAccount);
-            String oldPhotoPath = "photos/1/old_photo.jpg";
+            String oldPhotoPath = "persons/1/profile-photos/old_photo.jpg";
             mockPerson.setPhotoUrl(oldPhotoPath);
 
             InputStream inputStream = new ByteArrayInputStream("new data".getBytes());
             FileInput fileInput = new FileInput(inputStream, "new_photo.png", "image/png");
-            String newPhotoPath = "photos/1/new_photo.png";
+            String newPhotoPath = "persons/1/profile-photos/new_photo.png";
 
             when(storageGateway.uploadFile(any(), any())).thenReturn(newPhotoPath);
 

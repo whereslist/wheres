@@ -15,6 +15,6 @@ export class SearchPrincipalCardComponent {
   private navigationService = inject(NavigationService);
 
   onClick(): void {
-    this.navigationService.navigate(this.result?.alias as string);
+    this.navigationService.navigate(this.result?.aliasName as string);
   }
 }

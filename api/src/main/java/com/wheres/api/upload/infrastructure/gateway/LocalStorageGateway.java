@@ -34,14 +34,19 @@ public class LocalStorageGateway implements StorageGateway {
     @Override
     public String uploadFile(FileInput fileInput, UploadContext context) {
         try {
-            String generatedFileName = fileNameGenerator.generate(fileInput.originalFilename());
-            Path destinationFolder = rootLocation.resolve(Paths.get(context.ownerId(), context.typeFolder()));
+            Path destinationFolder = rootLocation.resolve(
+                    Paths.get(context.entityType(), context.entityId(), context.fileCategory())
+            );
+
             Files.createDirectories(destinationFolder);
+
+            String generatedFileName = fileNameGenerator.generate(fileInput.originalFilename());
             Files.copy(fileInput.content(), destinationFolder.resolve(generatedFileName));
-            return Paths.get(context.ownerId(), context.typeFolder(), generatedFileName).toString();
+
+            return Paths.get(context.entityType(), context.entityId(), context.fileCategory(), generatedFileName).toString();
         } catch (Exception e) {
-            log.error("Failed to store file locally. Owner: '{}', Type: '{}', File: '{}'",
-                    context.ownerId(), context.typeFolder(), fileInput.originalFilename(), e);
+            log.error("Failed to store file locally. Context: '{}', File: '{}'",
+                    context, fileInput.originalFilename(), e);
             throw new IllegalArgumentException("Failed to store file");
         }
     }

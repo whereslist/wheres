@@ -33,7 +33,7 @@ export class PersonService {
       formData.append('file', new Blob(), 'removed');
     }
     return this.httpClient.patch<string>(
-      `${this.url}/protected/persons/${aliasName}/upload-photo`,
+      `${this.url}/auth/persons/me/photo`,
       formData,
       {responseType: 'text' as 'json'}
     );

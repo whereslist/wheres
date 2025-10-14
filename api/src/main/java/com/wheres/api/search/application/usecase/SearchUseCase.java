@@ -1,6 +1,6 @@
 package com.wheres.api.search.application.usecase;
 
-import com.wheres.api.search.application.dto.SearchResponseDTO;
+import com.wheres.api.search.domain.entity.SearchResults;
 import com.wheres.api.search.domain.gateway.SearchGateway;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +15,7 @@ public class SearchUseCase {
         this.searchGateway = searchGateway;
     }
 
-    public SearchResponseDTO execute(String query, int page) throws IOException {
+    public SearchResults execute(String query, int page) throws IOException {
         return searchGateway.search(query, page);
     }
 }

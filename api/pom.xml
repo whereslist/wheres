@@ -10,7 +10,7 @@
     </parent>
     <groupId>com.wheres</groupId>
     <artifactId>wheres-api</artifactId>
-    <version>1.0.0-WheresTheLove?-SNAPSHOT</version>
+    <version>1.0.0-WheresTheLove-SNAPSHOT</version>
     <name>wheres-api</name>
     <description>Finding</description>
 

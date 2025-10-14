@@ -1,0 +1,10 @@
+${AnsiColor.BRIGHT_BLUE}
+ __        __                            ___
+ \ \      / /  _       ___   _ __       / __|
+  \ \ /\ / /  | |__   / _ \ | '__/ ___  \__ \
+   \ V  V /   | '_ \ |  __/ | |   / _ \ |___/
+    \_/\_/    | | | | \___| |_|  |  __/
+              |_| |_|             \___|
+${AnsiColor.BRIGHT_YELLOW}
+        :: Wheres The Love? (v1.0.0) ::
+${AnsiColor.DEFAULT}

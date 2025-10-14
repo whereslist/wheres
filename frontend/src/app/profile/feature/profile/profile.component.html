@@ -4,12 +4,12 @@
       <header class="profile-header">
         <h2>
           @if (config.showBackButton) {
-           <app-button
-            (action)="goBack()"
-            [appearance]="'default'"
-            [icon]="'arrow_back'"
-            [style]="'icon'"
-           ></app-button>
+            <app-button
+              (action)="goBack()"
+              [appearance]="'default'"
+              [icon]="'arrow_back'"
+              [style]="'icon'"
+            ></app-button>
           }
           {{ data.profile.name }}
         </h2>
@@ -17,15 +17,15 @@
           <is-open [isOpen]="data.isOpen" [openingHoursByDay]="data.openingHoursByDay"></is-open>
         }
         <div class="button-group">
-         <!-- @if (isCurrentUser) {
-            <app-button
-              [appearance]="'default'"
-              [link]="'/my-creations'"
-              [style]="'basic'"
-              [text]="'Minhas criações'">
-            </app-button>
-          }-->
-          @if (config.showFollowButton) {
+          <!-- @if (isCurrentUser) {
+             <app-button
+               [appearance]="'default'"
+               [link]="'/my-creations'"
+               [style]="'basic'"
+               [text]="'Minhas criações'">
+             </app-button>
+           }-->
+          @if (this.isLoggedIn && config.showFollowButton) {
             <app-button
               [text]="followButtonText"
               [appearance]="'default'"
@@ -62,10 +62,10 @@
   }
 
 
- <!-- @if (config.showTabs) {
-    <profile-tab>
-    </profile-tab>
-  }-->
+  <!-- @if (config.showTabs) {
+     <profile-tab>
+     </profile-tab>
+   }-->
 
 }
 

@@ -38,11 +38,12 @@ public class UploadPlacePhotoUseCase {
 
         String oldPhotoPath = place.getPhotoUrl();
 
+        // If a photo already exists, delete the old one before uploading the new one
         if (oldPhotoPath != null && !oldPhotoPath.isBlank()) {
             storageGateway.deleteFile(oldPhotoPath);
         }
 
-        var context = new UploadContext(account.getId().toString(), "photos");
+        var context = new UploadContext("places", place.getId().toString(), "profile-photos");
         String newPhotoPath = storageGateway.uploadFile(fileInput, context);
 
         place.setPhotoUrl(newPhotoPath);

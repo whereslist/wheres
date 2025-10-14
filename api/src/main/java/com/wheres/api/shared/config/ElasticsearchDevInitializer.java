@@ -2,7 +2,7 @@ package com.wheres.api.shared.config;
 
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
-import com.wheres.api.search.domain.repository.PersonSearchRepository;
+import com.wheres.api.personDocument.domain.repository.PersonDocumentRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -28,15 +28,15 @@ public class ElasticsearchDevInitializer {
     private final ElasticsearchOperations elasticsearchOperations;
     private final MappingContext<? extends ElasticsearchPersistentEntity<?>, ElasticsearchPersistentProperty> mappingContext;
     private final PersonRepository personRepository;
-    private final PersonSearchRepository personSearchRepository;
+    private final PersonDocumentRepository personDocumentRepository;
 
     public ElasticsearchDevInitializer(ElasticsearchOperations elasticsearchOperations,
                                        PersonRepository personRepository,
-                                       PersonSearchRepository personSearchRepository) {
+                                       PersonDocumentRepository personDocumentRepository) {
         this.elasticsearchOperations = elasticsearchOperations;
         this.mappingContext = elasticsearchOperations.getElasticsearchConverter().getMappingContext();
         this.personRepository = personRepository;
-        this.personSearchRepository = personSearchRepository;
+        this.personDocumentRepository = personDocumentRepository;
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -47,36 +47,32 @@ public class ElasticsearchDevInitializer {
     }
 
     private void recreateIndices() {
-        logger.warn("===================================================================");
-        logger.warn("== MODO DEV ATIVO: RECRIANDO TODOS OS ÍNDICES DO ELASTICSEARCH ==");
-        logger.warn("===================================================================");
+        logger.warn("Recreating all Elasticsearch indices in dev");
 
         mappingContext.getPersistentEntities().forEach(entity -> {
             Class<?> entityType = entity.getType();
             IndexOperations indexOps = elasticsearchOperations.indexOps(entityType);
             String indexName = indexOps.getIndexCoordinates().getIndexName();
             if (indexOps.exists()) {
-                logger.info("Deletando índice existente: {}", indexName);
+                logger.info("Deleting existing index: {}", indexName);
                 indexOps.delete();
             }
-            logger.info("Criando novo índice: {}", indexName);
-            indexOps.createWithMapping(); // createWithMapping é um atalho para create() e putMapping()
-            logger.info("Índice '{}' recriado com sucesso.", indexName);
+            logger.info("Creating new index: {}", indexName);
+            indexOps.createWithMapping();
+            logger.info("Index '{}' recreated successfully.", indexName);
         });
-        logger.info("Processo de recriação de índices finalizado.");
+        logger.info("Index recreation process completed.");
     }
 
     private void synchronizeData() {
-        logger.info("===================================================================");
-        logger.info("== INICIANDO SINCRONIZAÇÃO DE DADOS PARA O ELASTICSEARCH ==");
-        logger.info("===================================================================");
+        logger.info("Starting data synchronization for Elasticsearch");
 
         List<Person> peopleFromDb = personRepository.findAll();
         if (!peopleFromDb.isEmpty()) {
-            personSearchRepository.saveAll(peopleFromDb);
-            logger.info("{} entidades 'Person' foram sincronizadas para o Elasticsearch.", peopleFromDb.size());
+            personDocumentRepository.saveAll(peopleFromDb);
+            logger.info("{} Person entities were synchronized to Elasticsearch.", peopleFromDb.size());
         }
 
-        logger.info("Sincronização de dados para o Elasticsearch finalizada.");
+        logger.info("Data synchronization for Elasticsearch completed.");
     }
 }

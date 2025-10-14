@@ -1,6 +1,5 @@
 export interface DocumentResponse {
-  id: number;
-  alias: string;
+  aliasName: string;
   name: string;
   photoUrl: string;
   description: string;

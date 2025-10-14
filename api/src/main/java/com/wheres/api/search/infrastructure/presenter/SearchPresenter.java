@@ -1,0 +1,71 @@
+package com.wheres.api.search.infrastructure.presenter;
+
+import com.wheres.api.search.application.dto.GeneralResponseDTO;
+import com.wheres.api.search.application.dto.PlaceDocumentResponseDTO;
+import com.wheres.api.search.application.dto.SearchGeneralResponseDTO;
+import com.wheres.api.search.application.dto.SearchPlacesResponseDTO;
+import com.wheres.api.search.domain.entity.SearchPlaceResult;
+import com.wheres.api.search.domain.entity.SearchPlacesResults;
+import com.wheres.api.search.domain.entity.SearchResult;
+import com.wheres.api.search.domain.entity.SearchResults;
+import com.wheres.api.upload.domain.gateway.StorageGateway;
+import org.springframework.stereotype.Component;
+
+import java.time.Duration;
+import java.util.List;
+
+@Component
+public class SearchPresenter {
+
+    private final StorageGateway storageGateway;
+    private static final Duration URL_VALIDITY_DURATION = Duration.ofMinutes(10);
+
+    public SearchPresenter(StorageGateway storageGateway) {
+        this.storageGateway = storageGateway;
+    }
+
+    public SearchGeneralResponseDTO toGeneralDTO(SearchResults searchResults) {
+        List<GeneralResponseDTO> presentableResults = searchResults.results()
+                .stream()
+                .map(this::toGeneralDocumentDTO)
+                .toList();
+
+        return new SearchGeneralResponseDTO(presentableResults, searchResults.totalHits());
+    }
+
+    private GeneralResponseDTO toGeneralDocumentDTO(SearchResult result) {
+        return new GeneralResponseDTO(
+                result.aliasName(),
+                generateSecurePhotoUrl(result.photoUrl()),
+                result.name(),
+                result.description()
+        );
+    }
+
+    public SearchPlacesResponseDTO toPlacesDTO(SearchPlacesResults results) {
+        List<PlaceDocumentResponseDTO> presentableResults = results.results()
+                .stream()
+                .map(this::toPlaceDocumentDTO)
+                .toList();
+        return new SearchPlacesResponseDTO(presentableResults, results.totalHits());
+    }
+
+    private PlaceDocumentResponseDTO toPlaceDocumentDTO(SearchPlaceResult result) {
+        return new PlaceDocumentResponseDTO(
+                generateSecurePhotoUrl(result.photoUrl()),
+                result.name(),
+                result.address(),
+                result.category()
+        );
+    }
+
+    private String generateSecurePhotoUrl(String photoPath) {
+        if (photoPath == null || photoPath.isBlank()) {
+            return null;
+        }
+        return storageGateway.generateTemporaryAccessUrl(
+                photoPath,
+                URL_VALIDITY_DURATION
+        );
+    }
+}

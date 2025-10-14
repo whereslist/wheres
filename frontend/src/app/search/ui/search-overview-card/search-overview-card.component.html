@@ -1,10 +1,12 @@
 <div class="result-card" (click)="onClick()">
   <div class="result-info">
     <div class="result-name">{{ result?.name }}</div>
-    <div class="result-alias">&amp;{{ result?.alias }}</div>
+    <div class="result-alias">&amp;{{ result?.aliasName }}</div>
     <p class="result-description">Descrição legal</p>
   </div>
   <div class="result-photo">
-    <img src="../../../../assets/images/tow_mater.webp">
+    @if (result?.photoUrl) {
+      <img [src]="result?.photoUrl" class="result-photo" alt="image">
+    }
   </div>
 </div>

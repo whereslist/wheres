@@ -2,7 +2,6 @@ import {Component, inject, Input, OnInit} from '@angular/core';
 import {CommonModule, Location} from "@angular/common";
 import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
 import {ProfilePanelsComponent} from "../../ui/profile-panel/profile-panel.component";
-import {ProfileTabsComponent} from "../../ui/profile-tab/profile-tab.component";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 import {Title} from "@angular/platform-browser";
 import {ActivatedRoute} from "@angular/router";
@@ -20,7 +19,6 @@ import {ButtonComponent} from "../../../button/ui/button/button.component";
     IsOpenComponent,
     AvatarComponent,
     ProfilePanelsComponent,
-    ProfileTabsComponent,
     ButtonComponent
   ],
   templateUrl: './profile.component.html',
@@ -37,6 +35,7 @@ export class ProfileComponent implements OnInit {
   private locationService = inject(Location);
 
   public isCurrentUser: boolean = false;
+  public isLoggedIn: boolean = false;
   public data: any;
   public activePanel: Panel | null = null;
   public followButtonText: string = '';
@@ -51,6 +50,7 @@ export class ProfileComponent implements OnInit {
       const path = urlSegments.map(segment => segment.path).join('/');
       if (path === 'profile') {
         this.handleLoadCurrent();
+        this.isLoggedIn = true;
         this.isCurrentUser = true;
       } else {
         this.route.params.subscribe(params => {
@@ -59,6 +59,7 @@ export class ProfileComponent implements OnInit {
             this.handleLoadByAliasName(aliasName);
             this.sharedAccountService.user$.subscribe(user => {
               if (user) {
+                this.isLoggedIn = true;
                 this.isCurrentUser = user.user.aliasName === aliasName;
               }
             });

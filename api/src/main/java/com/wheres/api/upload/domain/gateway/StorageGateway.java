@@ -8,27 +8,27 @@ import java.time.Duration;
 public interface StorageGateway {
 
     /**
-     * Salva um arquivo em um armazenamento persistente.
+     * Saves a file to persistent storage.
      *
-     * @param fileInput O arquivo a ser salvo, em formato agnóstico.
-     * @param context   O contexto do upload (ex: ID do dono, tipo de pasta).
-     * @return O caminho relativo/chave única do arquivo salvo (ex: "user-123/photos/random-name.jpg").
+     * @param fileInput The file to be saved, in an agnostic format.
+     * @param context   The upload context (e.g., owner ID, folder type).
+     * @return The relative path/unique key of the saved file (e.g., "user-123/photos/random-name.jpg").
      */
     String uploadFile(FileInput fileInput, UploadContext context);
 
     /**
-     * Deleta um arquivo com base no seu caminho relativo/chave.
+     * Deletes a file based on its relative path/key.
      *
-     * @param filePath O caminho do arquivo a ser deletado.
+     * @param filePath The path of the file to be deleted.
      */
     void deleteFile(String filePath);
 
     /**
-     * Gera uma URL de acesso temporário e seguro para um arquivo privado.
+     * Generates a temporary and secure access URL for a private file.
      *
-     * @param filePath         O caminho do arquivo no armazenamento.
-     * @param validityDuration Por quanto tempo a URL será válida.
-     * @return Uma URL assinada e temporária.
+     * @param filePath         The path of the file in storage.
+     * @param validityDuration How long the URL will be valid.
+     * @return A signed and temporary URL.
      */
     String generateTemporaryAccessUrl(String filePath, Duration validityDuration);
 }

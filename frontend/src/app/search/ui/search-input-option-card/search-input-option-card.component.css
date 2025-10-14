@@ -1,18 +1,22 @@
 .custom-option-card {
   display: flex;
   align-items: center;
-  justify-content: space-between;
 }
 
-.option-photo {
+.result-photo {
   width: 40px;
   height: 40px;
   margin-right: 10px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 4px;
 }
 
 .option-text {
   flex-grow: 1;
+  min-width: 0;
 }
+
 
 .option-name {
   font-weight: bold;

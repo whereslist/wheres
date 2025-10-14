@@ -4,6 +4,7 @@ import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.person.domain.entity.Person;
+import com.wheres.api.person.domain.event.PersonSavedEvent;
 import com.wheres.api.upload.application.dto.FileInput;
 import com.wheres.api.upload.application.dto.UploadContext;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
@@ -41,15 +42,17 @@ public class UploadPersonPhotoUseCase {
         var person = account.getPerson();
         String oldPhotoPath = person.getPhotoUrl();
 
+        // If a photo already exists, delete the old one before uploading the new one
         if (oldPhotoPath != null && !oldPhotoPath.isBlank()) {
             storageGateway.deleteFile(oldPhotoPath);
         }
 
-        var context = new UploadContext(account.getId().toString(), "photos");
+        var context = new UploadContext("persons", person.getId().toString(), "profile-photos");
         String newPhotoPath = storageGateway.uploadFile(fileInput, context);
 
         person.setPhotoUrl(newPhotoPath);
         accountRepository.save(account);
+        eventPublisher.publishEvent(new PersonSavedEvent(person));
         eventPublisher.publishEvent(new AccountUpdatedEvent(account));
         return person;
     }
