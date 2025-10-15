@@ -68,8 +68,7 @@ class AccountControllerTest {
                 "New",
                 LocalDate.of(2000, 1, 1),
                 "M",
-                UUID.randomUUID(),
-                "1234"
+                UUID.randomUUID()
         );
         doNothing().when(createAccountUseCase).execute(any());
 

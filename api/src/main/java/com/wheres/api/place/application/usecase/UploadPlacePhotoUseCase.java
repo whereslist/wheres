@@ -8,8 +8,9 @@ import com.wheres.api.shared.exception.RecordNotFoundException;
 import com.wheres.api.upload.application.dto.FileInput;
 import com.wheres.api.upload.application.dto.UploadContext;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
-import jakarta.transaction.Transactional;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UploadPlacePhotoUseCase {

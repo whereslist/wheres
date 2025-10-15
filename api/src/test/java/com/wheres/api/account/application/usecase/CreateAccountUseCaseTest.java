@@ -72,8 +72,7 @@ class CreateAccountUseCaseTest {
                 "John",
                 LocalDate.of(1990, 5, 15),
                 "M",
-                UUID.randomUUID(),
-                "1234"
+                UUID.randomUUID()
         );
 
         mockNationality = new Nationality(); // Assuming a simple constructor
@@ -90,7 +89,6 @@ class CreateAccountUseCaseTest {
             // Arrange
             when(accountRepository.existsByUsername(newAccountDTO.username())).thenReturn(false);
             when(passwordEncoder.encode(newAccountDTO.password())).thenReturn("encodedPassword");
-            when(passwordEncoder.encode(newAccountDTO.pinCode())).thenReturn("encodedPinCode");
             when(findNationalityByIdUseCase.execute(newAccountDTO.nationalityId())).thenReturn(mockNationality);
 
             ArgumentCaptor<Account> accountCaptor = ArgumentCaptor.forClass(Account.class);
@@ -139,13 +137,12 @@ class CreateAccountUseCaseTest {
             assertEquals(newAccountDTO.dateOfBirth(), securityDetail.getDateOfBirth());
             assertEquals(Gender.MALE, securityDetail.getGender());
             assertEquals(mockNationality, securityDetail.getNationality());
-            assertEquals("encodedPinCode", securityDetail.getPinCode());
             assertEquals(savedAccount, securityDetail.getAccount(), "Back-reference from SecurityDetail to Account should be set.");
 
             // 7. Assert event payload
-            Person savedPersonInEvent = eventCaptor.getValue().person();
-            assertNotNull(savedPersonInEvent);
-            assertEquals(associatedPerson, savedPersonInEvent);
+            var personId = eventCaptor.getValue().personId();
+            assertNotNull(personId);
+            assertEquals(associatedPerson.getId(), personId);
         }
     }
 

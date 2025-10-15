@@ -1,5 +1,6 @@
 package com.wheres.api.personDocument.domain.entity;
 
+import jakarta.persistence.Id;
 import lombok.*;
 import org.springframework.data.elasticsearch.annotations.Document;
 
@@ -11,6 +12,7 @@ import org.springframework.data.elasticsearch.annotations.Document;
 @EqualsAndHashCode(of = "id")
 @ToString(of = {"id", "name"})
 public class PersonDocument {
+    @Id
     private Long id;
     private String aliasName;
     private String photoUrl;

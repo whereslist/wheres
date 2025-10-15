@@ -1,10 +1,15 @@
 import {Component, inject, Input} from '@angular/core';
 import {DocumentResponse} from "../../data-access/model/document-response";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
+import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
+import {NgOptimizedImage} from "@angular/common";
 
 @Component({
-    selector: 'search-overview-card',
-    imports: [],
+    selector: 'app-search-overview-card',
+  imports: [
+    AvatarComponent,
+    NgOptimizedImage
+  ],
     templateUrl: './search-overview-card.component.html',
     styleUrl: './search-overview-card.component.css'
 })

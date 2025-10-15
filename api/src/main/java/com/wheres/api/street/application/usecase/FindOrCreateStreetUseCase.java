@@ -5,8 +5,9 @@ import com.wheres.api.postalCode.application.usecase.FindPostalCodeByCodeAndCoun
 import com.wheres.api.street.application.dto.StreetDTO;
 import com.wheres.api.street.domain.entity.Street;
 import com.wheres.api.street.domain.repository.StreetRepository;
-import jakarta.transaction.Transactional;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 @Service

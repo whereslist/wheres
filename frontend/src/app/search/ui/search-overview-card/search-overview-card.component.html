@@ -2,11 +2,27 @@
   <div class="result-info">
     <div class="result-name">{{ result?.name }}</div>
     <div class="result-alias">&amp;{{ result?.aliasName }}</div>
-    <p class="result-description">Descrição legal</p>
+    <p class="result-description">{{ result?.description }}</p>
   </div>
   <div class="result-photo">
-    @if (result?.photoUrl) {
-      <img [src]="result?.photoUrl" class="result-photo" alt="image">
-    }
+    <div class="result-photo">
+      @if (result?.photoUrl) {
+        <img
+          [ngSrc]="result!.photoUrl"
+          alt="image"
+          [width]="'100px'"
+          [height]="'100x'"
+        >
+      } @else {
+        <app-avatar
+          [name]="result?.name!"
+          [photoUrl]="result?.photoUrl"
+          [width]="'100px'"
+          [height]="'100px'"
+          [fontSize]="'50px'"
+        >
+        </app-avatar>
+      }
+    </div>
   </div>
 </div>

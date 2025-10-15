@@ -4,7 +4,7 @@ import {MatIcon} from "@angular/material/icon";
 import {NgOptimizedImage} from "@angular/common";
 
 @Component({
-    selector: 'search-input-option-card',
+    selector: 'app-search-input-option-card',
   imports: [
     MatIcon,
     NgOptimizedImage

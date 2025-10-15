@@ -6,9 +6,10 @@ import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.accountSecurityDetail.application.dto.UpdateAccountSecurityDetailsDTO;
 import com.wheres.api.nationality.application.usecase.FindNationalityByIdUseCase;
 import com.wheres.api.shared.enumerator.Gender;
-import jakarta.transaction.Transactional;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UpdateAccountSecurityDetailsUseCase {

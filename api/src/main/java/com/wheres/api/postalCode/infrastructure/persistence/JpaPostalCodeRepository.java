@@ -3,8 +3,9 @@ package com.wheres.api.postalCode.infrastructure.persistence;
 import com.wheres.api.postalCode.domain.entity.PostalCode;
 import com.wheres.api.postalCode.domain.repository.PostalCodeRepository;
 import com.wheres.api.postalCode.infrastructure.mapper.PostalCodeMapper;
-import jakarta.transaction.Transactional;
+
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 import java.util.UUID;

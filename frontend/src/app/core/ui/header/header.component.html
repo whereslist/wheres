@@ -46,13 +46,13 @@
             <!--Profile-->
           <button mat-icon-button [matMenuTriggerFor]="menu" class="icon-button-small" matTooltip="Perfil">
             @if (user) {
-              <avatar
+              <app-avatar
                 [name]="user.user.name"
                 [photoUrl]="user.user.photoUrl"
                 width="40px"
                 height="40px"
                 borderRadius="50%">
-              </avatar>
+              </app-avatar>
             }
           </button>
           <mat-menu #menu="matMenu">

@@ -46,9 +46,7 @@ export class LoginComponent {
         appearance: 'fill',
         hideMessageValidation: true,
         validators: [
-          {type: 'required'},
-          {type: 'minLength', value: 6},
-          {type: 'maxLength', value: 23}
+          {type: 'required'}
         ],
         placeholder: 'Exemplo: wheres123'
       },

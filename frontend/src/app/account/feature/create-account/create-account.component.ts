@@ -123,19 +123,6 @@ export class CreateAccountComponent {
           ]
         },
         {
-          name: 'pinCode',
-          type: 'password',
-          label: 'Código PIN de 4 dígitos',
-          appearance: 'fill',
-          validators: [
-            {type: 'required'},
-            {type: 'minLength', value: 4},
-            {type: 'maxLength', value: 4},
-            {type: 'pattern', value: '[0-9]{4}', message: 'O código deve conter apenas números'}
-          ],
-          hintNumber: 4
-        },
-        {
           name: 'agrees',
           type: 'checkbox',
           label: 'Concordo com os termos de uso',

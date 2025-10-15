@@ -4,7 +4,7 @@ import {MatBottomSheet} from "@angular/material/bottom-sheet";
 import {PhotoUploadComponent} from "../../../shared/feature/photo-upload/photo-upload.component";
 
 @Component({
-    selector: 'avatar',
+    selector: 'app-avatar',
     imports: [
         NgOptimizedImage,
         NgStyle
@@ -20,11 +20,11 @@ export class AvatarComponent implements OnInit {
   @Input() width: string = '250px';
   @Input() height: string = '250px';
   @Input() borderRadius: string = '10px';
+  @Input() fontSize?: string = '144px';
 
   public firstLetter: string = '';
   public computedFontSize: string = '';
 
-  private fontSize: string = '144px';
   private bottomSheet: MatBottomSheet = inject(MatBottomSheet);
 
 
@@ -42,7 +42,7 @@ export class AvatarComponent implements OnInit {
     if (this.borderRadius == '50%') {
       return '18px';
     } else {
-      return this.fontSize;
+      return this.fontSize!;
     }
   }
 

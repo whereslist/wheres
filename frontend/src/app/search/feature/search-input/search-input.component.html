@@ -17,9 +17,12 @@
   <mat-autocomplete #auto="matAutocomplete" [displayWith]="displaySearch" (optionSelected)="onOptionSelected($event)">
     <!-- Search options -->
     @for (result of searchResponse.results; track result) {
-    <mat-option [value]="result">
-      <search-input-option-card [result]="result"></search-input-option-card>
-    </mat-option>
+      <mat-option [value]="result">
+        <app-search-input-option-card
+          [result]="result"
+        >
+        </app-search-input-option-card>
+      </mat-option>
     }
   </mat-autocomplete>
 </form>

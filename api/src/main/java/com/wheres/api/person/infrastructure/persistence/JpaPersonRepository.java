@@ -3,12 +3,11 @@ package com.wheres.api.person.infrastructure.persistence;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.person.infrastructure.mapper.PersonMapper;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Repository
 public class JpaPersonRepository implements PersonRepository {
@@ -41,7 +40,7 @@ public class JpaPersonRepository implements PersonRepository {
     }
 
     @Override
-    public List<Person> findAll(){
+    public List<Person> findAll() {
         return springDataPersonRepository.findAll()
                 .stream()
                 .map(personMapper::toDomain)

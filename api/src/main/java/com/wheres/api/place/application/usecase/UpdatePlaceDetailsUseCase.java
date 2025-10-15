@@ -8,9 +8,10 @@ import com.wheres.api.place.domain.event.PlaceSavedEvent;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.shared.exception.AccessForbiddenException;
 import com.wheres.api.shared.exception.RecordNotFoundException;
-import jakarta.transaction.Transactional;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
 

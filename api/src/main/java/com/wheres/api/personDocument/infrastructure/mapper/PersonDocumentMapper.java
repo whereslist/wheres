@@ -16,6 +16,7 @@ public interface PersonDocumentMapper {
      * @param person The domain entity Person.
      * @return The PersonDocument ready to be indexed.
      */
+    @Mapping(source = "id", target = "id")
     @Mapping(source = "profile.name", target = "name")
     @Mapping(source = "profile.description", target = "description")
     @Mapping(source = "profile.photoUrl", target = "photoUrl")

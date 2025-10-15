@@ -4,8 +4,9 @@ import com.wheres.api.address.application.dto.AddressDTO;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.address.domain.repository.AddressRepository;
 import com.wheres.api.street.application.usecase.FindOrCreateStreetUseCase;
-import jakarta.transaction.Transactional;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 @Service

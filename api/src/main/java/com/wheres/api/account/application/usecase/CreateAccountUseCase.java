@@ -19,7 +19,7 @@ import com.wheres.api.sender.domain.model.EmailMessage;
 import com.wheres.api.shared.enumerator.Gender;
 import com.wheres.api.shared.exception.ElementAlreadyPresentException;
 import com.wheres.api.shared.exception.ElementNotFoundException;
-import jakarta.transaction.Transactional;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,6 +27,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.Locale;
@@ -99,14 +100,10 @@ public class CreateAccountUseCase {
 
         var nationality = findNationalityByIdUseCase.execute(dto.nationalityId());
 
-        AccountSecurityDetail securityDetail = new AccountSecurityDetail();
+        var securityDetail = new AccountSecurityDetail();
         securityDetail.setDateOfBirth(dto.dateOfBirth());
         securityDetail.setGender(Gender.convertValue(dto.gender()));
         securityDetail.setNationality(nationality);
-
-        String encodedPinCode = passwordEncoder.encode(dto.pinCode());
-
-        securityDetail.setPinCode(encodedPinCode);
 
         newAccount.setAccountSecurityDetail(securityDetail);
 
@@ -139,6 +136,6 @@ public class CreateAccountUseCase {
                 .body(body)
                 .build();
         emailSender.send(message);
-        eventPublisher.publishEvent(new PersonSavedEvent(person));
+        eventPublisher.publishEvent(new PersonSavedEvent(person.getId()));
     }
 }

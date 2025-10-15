@@ -6,8 +6,10 @@ import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.alias.application.usecase.ValidateAliasUniquenessUseCase;
 import com.wheres.api.person.application.dto.UpdatePersonDetailsRequestDTO;
 import com.wheres.api.person.domain.event.PersonSavedEvent;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UpdatePersonDetailsUseCase {
@@ -27,6 +29,7 @@ public class UpdatePersonDetailsUseCase {
         this.eventPublisher = eventPublisher;
     }
 
+    @Transactional
     public void execute(UpdatePersonDetailsRequestDTO dto) {
         var account = getCurrentAccountUseCase.execute();
         var person = account.getPerson();
@@ -44,9 +47,10 @@ public class UpdatePersonDetailsUseCase {
             person.setAliasName(dto.aliasName());
         }
 
-        accountRepository.save(account);
-        eventPublisher.publishEvent(new PersonSavedEvent(person));
-        eventPublisher.publishEvent(new AccountUpdatedEvent(account));
+        var savedAccount = accountRepository.save(account);
+        var savedPerson = savedAccount.getPerson();
+        eventPublisher.publishEvent(new PersonSavedEvent(savedPerson.getId()));
+        eventPublisher.publishEvent(new AccountUpdatedEvent(savedAccount));
     }
 
 }

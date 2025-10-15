@@ -5,10 +5,11 @@ import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.authentication.application.usecase.IsUserAuthenticatedUseCase;
 import com.wheres.api.language.application.usecase.FindLanguageByLanguageCodeUseCase;
-import jakarta.transaction.Transactional;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Use case to update the language preference for the currently authenticated user.

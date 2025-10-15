@@ -6,33 +6,43 @@
     <!-- Principal result-->
     @if (searchResponse.totalHits === 1) {
       <div class="principal-container">
-        <search-principal-card [result]="searchResponse.results[0]"></search-principal-card>
+        <app-search-principal-card
+          [result]="searchResponse.results[0]"
+        >
+        </app-search-principal-card>
       </div>
       <!-- Overview result -->
     } @else if (searchResponse.totalHits > 1) {
       <!-- Principal result-->
       <div class="principal-container">
         @if (currentPage == 0) {
-          <search-principal-card [result]="searchResponse.results[0]"></search-principal-card>
+          <app-search-principal-card
+            [result]="searchResponse.results[0]"
+          >
+          </app-search-principal-card>
         }
       </div>
       <!-- Others results -->
       <div class="results-container">
         @for (result of searchResponse.results; track result) {
           @if (result !== searchResponse.results[0]) {
-            <search-overview-card [result]="result"></search-overview-card>
+            <app-search-overview-card
+              [result]="result"
+            >
+            </app-search-overview-card>
           }
         }
       </div>
     }
     <!-- Pagination -->
     <div class="pagination-container">
-      <mat-paginator [length]="searchResponse.totalHits"
-                     [pageSize]="pageSize"
-                     [pageSizeOptions]="[14, 28, 42]"
-                     [hidePageSize]="true"
-                     (page)="onPageChange($event)"
-                     aria-label="Select page">
+      <mat-paginator
+        [length]="searchResponse.totalHits"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="[14, 28, 42]"
+        [hidePageSize]="true"
+        (page)="onPageChange($event)"
+        aria-label="Select page">
       </mat-paginator>
     </div>
   } @else {

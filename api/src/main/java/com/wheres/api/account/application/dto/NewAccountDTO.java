@@ -2,7 +2,6 @@ package com.wheres.api.account.application.dto;
 
 import com.wheres.api.shared.validation.annotation.ValidDateOfBirth;
 import com.wheres.api.shared.validation.annotation.ValidPassword;
-import com.wheres.api.shared.validation.annotation.ValidPinCode;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -17,7 +16,5 @@ public record NewAccountDTO(
         @NotBlank String firstName,
         @ValidDateOfBirth LocalDate dateOfBirth,
         String gender,
-        @NotNull UUID nationalityId,
-        @ValidPinCode @NotBlank String pinCode
-) {
+        @NotNull UUID nationalityId) {
 }

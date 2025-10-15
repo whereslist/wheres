@@ -8,9 +8,10 @@ import com.wheres.api.person.domain.event.PersonSavedEvent;
 import com.wheres.api.upload.application.dto.FileInput;
 import com.wheres.api.upload.application.dto.UploadContext;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
-import jakarta.transaction.Transactional;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UploadPersonPhotoUseCase {
@@ -51,9 +52,12 @@ public class UploadPersonPhotoUseCase {
         String newPhotoPath = storageGateway.uploadFile(fileInput, context);
 
         person.setPhotoUrl(newPhotoPath);
-        accountRepository.save(account);
-        eventPublisher.publishEvent(new PersonSavedEvent(person));
-        eventPublisher.publishEvent(new AccountUpdatedEvent(account));
-        return person;
+        var savedAccount = accountRepository.save(account);
+
+        var savedPerson = savedAccount.getPerson();
+        eventPublisher.publishEvent(new PersonSavedEvent(savedPerson.getId()));
+        eventPublisher.publishEvent(new AccountUpdatedEvent(savedAccount));
+
+        return savedPerson;
     }
 }

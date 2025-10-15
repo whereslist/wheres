@@ -3,8 +3,9 @@ package com.wheres.api.alias.infrastructure.persistence;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.repository.AliasRepository;
 import com.wheres.api.alias.infrastructure.mapper.AliasMapper;
-import jakarta.transaction.Transactional;
+
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 

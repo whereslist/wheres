@@ -3,8 +3,8 @@ package com.wheres.api.place.application.usecase;
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class DeletePlacePhotoUseCase {

@@ -3,8 +3,9 @@ package com.wheres.api.accountRecovery.application.usecase;
 import com.wheres.api.accountRecovery.application.dto.AccountRecoveryRequestDTO;
 import com.wheres.api.accountRecovery.application.gateway.PasswordRecoveryGateway;
 import com.wheres.api.shared.exception.AccessForbiddenException;
-import jakarta.transaction.Transactional;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ValidateRecoveryAnswersUseCase {
