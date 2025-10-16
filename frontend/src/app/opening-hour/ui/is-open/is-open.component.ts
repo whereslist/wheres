@@ -6,7 +6,7 @@ import {NgStyle} from "@angular/common";
 import {OpeningHourDialogComponent} from "../opening-hour-dialog/opening-hour-dialog.component";
 
 @Component({
-  selector: 'is-open',
+  selector: 'app-is-open',
   imports: [
     MatChipsModule,
     MatTooltipModule,

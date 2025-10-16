@@ -1,13 +1,11 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {FormGroup, NonNullableFormBuilder} from '@angular/forms';
+import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
 import {RouterLink} from '@angular/router';
 import {PersonProfileDto} from '../../data-access/model/person-profile.dto';
 import {PersonService} from '../../data-access/person.service';
 import {DatePipe} from '@angular/common';
-import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
-import {PhotoUploadComponent} from "../../../shared/feature/photo-upload/photo-upload.component";
-import {MatBottomSheet} from "@angular/material/bottom-sheet";
+import {ControlPhotoComponent} from "../../../form/ui/control-photo/control-photo.component";
+import {MatSnackBar} from "@angular/material/snack-bar";
 
 @Component({
   selector: 'person-setting',
@@ -15,7 +13,7 @@ import {MatBottomSheet} from "@angular/material/bottom-sheet";
     RouterLink,
     MatIconModule,
     DatePipe,
-    AvatarComponent
+    ControlPhotoComponent
   ],
   templateUrl: './person-settings.component.html',
   styleUrl: './person-settings.component.css'
@@ -23,43 +21,58 @@ import {MatBottomSheet} from "@angular/material/bottom-sheet";
 export class PersonSettingsComponent implements OnInit {
 
   private personService = inject(PersonService);
-  private bottomSheet: MatBottomSheet = inject(MatBottomSheet);
+  private snackBar = inject(MatSnackBar);
+  private cdr = inject(ChangeDetectorRef);
 
   person!: PersonProfileDto;
-  formPerson!: FormGroup;
-
-  constructor(private formBuilder: NonNullableFormBuilder) {
-  }
 
   ngOnInit(): void {
-
-    this.formPerson = this.formBuilder.group({
-      photoUrl: [''],
-    });
-
     this.personService.getCurrentPerson().subscribe(data => {
       this.person = data;
-      this.formPerson.patchValue({
-        photoUrl: data.profile.photoUrl,
+    });
+  }
+
+  /**
+   * Chamado quando o control-photo emite um arquivo selecionado ou nulo.
+   * @param file O arquivo de imagem a ser enviado ou nulo para remoção.
+   */
+  onPhotoSelected(file: File | null): void {
+    if (file) {
+      this.personService.uploadPhoto(file).subscribe({
+        next: (newPhotoUrl) => {
+          this.updatePersonPhoto(newPhotoUrl);
+          this.snackBar.open('Foto atualizada com sucesso!', 'Ok', {duration: 3000});
+        },
+        error: () => {
+          this.snackBar.open('Erro ao atualizar a foto. Tente novamente.', 'Fechar', {duration: 3000});
+        }
       });
-    });
+    } else {
+      this.personService.removePhoto().subscribe({
+        next: () => {
+          this.updatePersonPhoto(null);
+          this.snackBar.open('Foto removida com sucesso!', 'Ok', {duration: 3000});
+        },
+        error: () => {
+          this.snackBar.open('Erro ao remover a foto. Tente novamente.', 'Fechar', {duration: 3000});
+        }
+      });
+    }
   }
 
-  updatePhotoUrl(newPhotoUrl: string): void {
-    this.person.profile.photoUrl = newPhotoUrl;
-    this.formPerson.get('photoUrl')?.patchValue(newPhotoUrl);
-  }
-
-  openActionsSheet(): void {
-    const bottomSheetRef = this.bottomSheet.open(PhotoUploadComponent, {
-      data: {entityType: 'person', aliasName: this.person.aliasName},
-    });
-
-    bottomSheetRef.afterDismissed().subscribe((newPhotoUrl) => {
-      if (newPhotoUrl) {
-        this.updatePhotoUrl(newPhotoUrl);
+  /**
+   * Atualiza o objeto 'person' de forma imutável para garantir
+   * que a detecção de mudanças do Angular atualize a UI.
+   * @param newPhotoUrl A nova URL da foto ou nulo.
+   */
+  private updatePersonPhoto(newPhotoUrl: string | null): void {
+    this.person = {
+      ...this.person,
+      profile: {
+        ...this.person.profile,
+        photoUrl: newPhotoUrl
       }
-    });
+    };
+    this.cdr.detectChanges();
   }
-
 }

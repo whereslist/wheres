@@ -25,7 +25,8 @@
         <div class="input-group">
           <app-reusable-form
             [form]="currentFormGroup"
-            [fields]="currentStepFormConfig.fields">
+            [fields]="currentStepFormConfig.fields"
+            (photoSelected)="handlePhotoSelection($event)">
           </app-reusable-form>
         </div>
         <mat-card-actions class="button-actions">

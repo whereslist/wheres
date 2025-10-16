@@ -48,8 +48,7 @@
           }
           @case ('photo') {
             <app-control-photo
-              [formGroup]="form"
-              [field]="field"
+              [photoUrl]="form.get(field.name)?.value"
               (photoSelected)="onPhotoSelected($event)">
             </app-control-photo>
           }

@@ -4,7 +4,7 @@ import {FormField} from "../../data-access/model/form-field";
 import {ControlAutocompleteComponent} from "../../ui/control-autocomplete/control-autocomplete.component";
 import {FormCheckboxComponent} from "../../ui/control-checkbox/form-checkbox.component";
 import {ControlPasswordComponent} from "../../ui/control-password/control-password.component";
-import {FormPhotoComponent} from "../../ui/control-photo/form-photo.component";
+import {ControlPhotoComponent} from "../../ui/control-photo/control-photo.component";
 import {FormRadioGroupComponent} from "../../ui/control-radio-group/form-radio-group.component";
 import {FormSelectComponent} from "../../ui/control-select/form-select.component";
 import {ControlTextInputComponent} from "../../ui/control-text-input/control-text-input.component";
@@ -15,7 +15,7 @@ import {ControlTextInputComponent} from "../../ui/control-text-input/control-tex
     ControlAutocompleteComponent,
     FormCheckboxComponent,
     ControlPasswordComponent,
-    FormPhotoComponent,
+    ControlPhotoComponent,
     FormRadioGroupComponent,
     FormSelectComponent,
     ControlTextInputComponent

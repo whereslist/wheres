@@ -1,21 +1,19 @@
-import {Component, inject, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {NgOptimizedImage, NgStyle} from "@angular/common";
-import {MatBottomSheet} from "@angular/material/bottom-sheet";
-import {PhotoUploadComponent} from "../../../shared/feature/photo-upload/photo-upload.component";
 
 @Component({
-    selector: 'app-avatar',
-    imports: [
-        NgOptimizedImage,
-        NgStyle
-    ],
-    templateUrl: './avatar.component.html',
-    styleUrl: './avatar.component.css'
+  selector: 'app-avatar',
+  imports: [
+    NgOptimizedImage,
+    NgStyle
+  ],
+  templateUrl: './avatar.component.html',
+  styleUrl: './avatar.component.css'
 })
 export class AvatarComponent implements OnInit {
 
-  @Input() name: string = '';
-  @Input() photoUrl?: string = '';
+  @Input() name: string | null = '';
+  @Input() photoUrl?: string | null = '';
   @Input() mode?: string = 'view';
   @Input() width: string = '250px';
   @Input() height: string = '250px';
@@ -25,15 +23,12 @@ export class AvatarComponent implements OnInit {
   public firstLetter: string = '';
   public computedFontSize: string = '';
 
-  private bottomSheet: MatBottomSheet = inject(MatBottomSheet);
-
-
   ngOnInit(): void {
     this.firstLetter = this.getFirstLetter(this.name);
     this.computedFontSize = this.getFontSize();
   }
 
-  public getFirstLetter(name: string | undefined): string {
+  public getFirstLetter(name: string | null): string {
     if (!name) return '';
     return name.charAt(0).toUpperCase();
   }

@@ -3,8 +3,8 @@ package com.wheres.api.person.application.usecase;
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.repository.AccountRepository;
+import com.wheres.api.person.domain.event.PersonSavedEvent;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
-
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,7 +36,9 @@ public class DeletePersonPhotoUseCase {
         if (photoPath != null && !photoPath.isBlank()) {
             storageGateway.deleteFile(photoPath);
             person.setPhotoUrl(null);
-            accountRepository.save(account);
+            var savedAccount = accountRepository.save(account);
+            var savedPerson = savedAccount.getPerson();
+            eventPublisher.publishEvent(new PersonSavedEvent(savedPerson.getId()));
             eventPublisher.publishEvent(new AccountUpdatedEvent(account));
         }
     }

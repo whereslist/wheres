@@ -5,12 +5,12 @@
 
     <!--Photo-->
     <div class="input-group">
-      <div class="image-container" (click)="openActionsSheet()">
-        <app-avatar [name]="person.profile.name" [photoUrl]="person.profile.photoUrl"></app-avatar>
-        <div class="edit-icon">
-          <mat-icon>photo_camera</mat-icon>
-        </div>
-      </div>
+      <app-control-photo
+        [mode]="'avatar'"
+        [name]="person.profile.name"
+        [photoUrl]="person.profile.photoUrl"
+        (photoSelected)="onPhotoSelected($event)"
+      ></app-control-photo>
     </div>
 
     <h4>Nome público</h4>

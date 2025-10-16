@@ -9,7 +9,7 @@ import {
 import {MatButtonModule} from "@angular/material/button";
 
 @Component({
-  selector: 'photo-preview-dialog',
+  selector: 'app-photo-preview-dialog',
   imports: [
     MatButtonModule,
     MatDialogContent,

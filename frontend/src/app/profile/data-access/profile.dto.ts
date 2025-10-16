@@ -1,5 +1,5 @@
 export interface ProfileDto {
   name: string;
   description: string;
-  photoUrl: string;
+  photoUrl: string | null;
 }

@@ -25,18 +25,20 @@ export class PersonService {
     return this.httpClient.patch<void>(`${this.url}/auth/persons/me/details`, dto);
   }
 
-  uploadPhoto(aliasName: string, file: File | null) {
+  uploadPhoto(file: File | null) {
     const formData = new FormData();
     if (file) {
       formData.append('file', file);
-    } else {
-      formData.append('file', new Blob(), 'removed');
     }
     return this.httpClient.patch<string>(
       `${this.url}/auth/persons/me/photo`,
       formData,
       {responseType: 'text' as 'json'}
     );
+  }
+
+  removePhoto() {
+    return this.httpClient.delete<string>(`${this.url}/auth/persons/me/photo`);
   }
 
 }

@@ -1,0 +1,44 @@
+<div class="photo-container">
+  <input
+    hidden
+    #fileInput
+    type="file"
+    accept="image/*"
+    (change)="onFileSelected($event)"
+  >
+
+  @if (mode === 'avatar') {
+    <app-avatar
+      [name]="name"
+      [photoUrl]="photoUrl!"
+      [height]="'170px'"
+      [width]="'170px'"
+    >
+    </app-avatar>
+  } @else {
+    <div class="generic-preview-wrapper">
+      @if (photoUrl) {
+        <img [src]="photoUrl" alt="Pré-visualização da imagem" class="preview-image"/>
+      } @else {
+        <div class="photo-placeholder">
+          <mat-icon>add_photo_alternate</mat-icon>
+        </div>
+      }
+    </div>
+  }
+
+  <div class="actions-container">
+    <h4>Escolher imagem</h4>
+    <p>Máximo 20 MB.</p>
+    <div class="buttons-wrapper">
+      <button mat-flat-button color="primary" (click)="fileInput.click()">
+        {{ formatFileName() }}
+      </button>
+      @if (photoUrl) {
+        <button mat-button color="warn" (click)="onRemoveClick()">
+          Remover Foto
+        </button>
+      }
+    </div>
+  </div>
+</div>

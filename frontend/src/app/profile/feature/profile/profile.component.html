@@ -14,7 +14,11 @@
           {{ data.profile.name }}
         </h2>
         @if (config.showIsOpen) {
-          <is-open [isOpen]="data.isOpen" [openingHoursByDay]="data.openingHoursByDay"></is-open>
+          <app-is-open
+            [isOpen]="data.isOpen"
+            [openingHoursByDay]="data.openingHoursByDay"
+          >
+          </app-is-open>
         }
         <div class="button-group">
           <!-- @if (isCurrentUser) {

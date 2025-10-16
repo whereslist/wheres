@@ -73,4 +73,8 @@ export class PlaceService {
     );
   }
 
+  removePhoto() {
+    return this.httpClient.delete<string>(`${this.url}/auth/places/me/photo`);
+  }
+
 }

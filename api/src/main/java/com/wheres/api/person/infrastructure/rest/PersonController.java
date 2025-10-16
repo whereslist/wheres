@@ -4,6 +4,7 @@ import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.person.application.dto.PersonProfileResponseDTO;
 import com.wheres.api.person.application.dto.PersonResponseDTO;
 import com.wheres.api.person.application.dto.UpdatePersonDetailsRequestDTO;
+import com.wheres.api.person.application.usecase.DeletePersonPhotoUseCase;
 import com.wheres.api.person.application.usecase.FindPersonByAliasUseCase;
 import com.wheres.api.person.application.usecase.UpdatePersonDetailsUseCase;
 import com.wheres.api.person.application.usecase.UploadPersonPhotoUseCase;
@@ -25,6 +26,7 @@ public class PersonController {
     private final FindPersonByAliasUseCase findPersonByAliasUseCase;
     private final UpdatePersonDetailsUseCase updatePersonDetailsUseCase;
     private final UploadPersonPhotoUseCase uploadPersonPhotoUseCase;
+    private final DeletePersonPhotoUseCase deletePersonPhotoUseCase;
     private final PersonPresenter personPresenter;
 
     public PersonController(
@@ -32,11 +34,13 @@ public class PersonController {
             FindPersonByAliasUseCase findPersonByAliasUseCase,
             UpdatePersonDetailsUseCase updatePersonDetailsUseCase,
             UploadPersonPhotoUseCase uploadPersonPhotoUseCase,
+            DeletePersonPhotoUseCase deletePersonPhotoUseCase,
             PersonPresenter personPresenter) {
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
         this.findPersonByAliasUseCase = findPersonByAliasUseCase;
         this.updatePersonDetailsUseCase = updatePersonDetailsUseCase;
         this.uploadPersonPhotoUseCase = uploadPersonPhotoUseCase;
+        this.deletePersonPhotoUseCase = deletePersonPhotoUseCase;
         this.personPresenter = personPresenter;
     }
 
@@ -71,5 +75,11 @@ public class PersonController {
         var updatedPerson = uploadPersonPhotoUseCase.execute(fileInput);
         var dto = personPresenter.toPersonResponseDTO(updatedPerson);
         return ResponseEntity.ok(dto);
+    }
+
+    @DeleteMapping("/auth/persons/me/photo")
+    public ResponseEntity<Void> deletePhoto() {
+        deletePersonPhotoUseCase.execute();
+        return ResponseEntity.noContent().build();
     }
 }

@@ -5,7 +5,7 @@ import {OpeningHourListComponent} from "../opening-hour-list/opening-hour-list.c
 import {MatIconModule} from "@angular/material/icon";
 
 @Component({
-    selector: 'opening-hour-dialog',
+    selector: 'app-opening-hour-dialog',
     imports: [
         MatDialogModule,
         MatButtonModule,
