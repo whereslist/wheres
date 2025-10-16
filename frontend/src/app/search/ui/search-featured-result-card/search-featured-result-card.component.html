@@ -6,7 +6,13 @@
   </div>
   <div class="principal-card-image">
     @if (result?.photoUrl) {
-      <img [ngSrc]="result?.photoUrl!" alt="image" fill>
+      <img
+        [ngSrc]="result?.photoUrl!"
+        alt="image"
+        width="200"
+        height="200"
+        priority
+      >
     } @else {
       <app-avatar
         [name]="result?.name!"

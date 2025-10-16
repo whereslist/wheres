@@ -2,19 +2,19 @@ import {Component, inject, Input, OnInit} from '@angular/core';
 import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule,} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
 import {SearchService} from "../../data-access/search.service";
-import {DocumentResponse} from "../../data-access/model/document-response";
+import {GeneralResponseDto} from "../../data-access/model/general-response.dto";
 import {distinctUntilChanged, of, switchMap} from "rxjs";
 import {MatAutocompleteModule} from "@angular/material/autocomplete";
 import {MatFormFieldModule} from "@angular/material/form-field";
 import {MatInputModule} from "@angular/material/input";
 import {MatButtonModule} from "@angular/material/button";
-import {SearchInputOptionCardComponent} from "../../ui/search-input-option-card/search-input-option-card.component";
+import {SearchSuggestionCardComponent} from "../../ui/search-suggestion-card/search-suggestion-card.component";
 import {SharedResultService} from "../../data-access/shared-result.service";
 import {Router} from "@angular/router";
-import {SearchResponse} from "../../data-access/model/search-response";
+import {SearchGeneralResponseDto} from "../../data-access/model/search-general-response.dto";
 
 @Component({
-  selector: 'search-input',
+  selector: 'app-search-input',
   imports: [
     FormsModule,
     ReactiveFormsModule,
@@ -23,7 +23,7 @@ import {SearchResponse} from "../../data-access/model/search-response";
     MatIconModule,
     MatAutocompleteModule,
     MatButtonModule,
-    SearchInputOptionCardComponent
+    SearchSuggestionCardComponent
   ],
   templateUrl: './search-input.component.html',
   styleUrl: './search-input.component.css'
@@ -35,7 +35,7 @@ export class SearchInputComponent implements OnInit {
   private sharedResultService = inject(SharedResultService);
   private searchService = inject(SearchService);
 
-  searchResponse: SearchResponse = {results: [], totalHits: 0};
+  searchResponse: SearchGeneralResponseDto = {results: [], totalHits: 0};
   form!: FormGroup;
 
   constructor(private formBuilder: NonNullableFormBuilder,
@@ -70,7 +70,7 @@ export class SearchInputComponent implements OnInit {
 
   }
 
-  displaySearch(data: DocumentResponse | string): string {
+  displaySearch(data: GeneralResponseDto | string): string {
     if (typeof data === 'string') {
       return data;
     }

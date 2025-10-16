@@ -1,6 +1,7 @@
 package com.wheres.api.search.domain.entity;
 
 public record SearchPlaceResult(
+        String type,
         String aliasName,
         String photoUrl,
         String name,

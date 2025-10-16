@@ -5,6 +5,7 @@ import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.personDocument.application.usecase.IndexPersonUseCase;
 import com.wheres.api.shared.exception.RecordNotFoundException;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.event.TransactionalEventListener;
 
@@ -19,7 +20,7 @@ public class PersonEventListener {
         this.personRepository = personRepository;
     }
 
-    @Transactional(readOnly = true)
+    @Transactional(propagation = Propagation.REQUIRES_NEW, readOnly = true)
     @TransactionalEventListener
     public void handlePersonSavedEvent(PersonSavedEvent event) {
         var person = personRepository.findById(event.personId())

@@ -1,21 +1,21 @@
 import {Component, inject, Input} from '@angular/core';
-import {DocumentResponse} from "../../data-access/model/document-response";
+import {GeneralResponseDto} from "../../data-access/model/general-response.dto";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
 import {NgOptimizedImage} from "@angular/common";
 
 @Component({
-    selector: 'app-search-principal-card',
+    selector: 'app-search-result-card',
   imports: [
     AvatarComponent,
     NgOptimizedImage
   ],
-    templateUrl: './search-principal-card.component.html',
-    styleUrl: './search-principal-card.component.css'
+    templateUrl: './search-result-card.component.html',
+    styleUrl: './search-result-card.component.css'
 })
-export class SearchPrincipalCardComponent {
+export class SearchResultCardComponent {
 
-  @Input() result!: DocumentResponse | undefined;
+  @Input() result!: GeneralResponseDto | undefined;
 
   private navigationService = inject(NavigationService);
 

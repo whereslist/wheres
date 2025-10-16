@@ -1,33 +1,36 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnDestroy, OnInit} from '@angular/core';
 import {SharedResultService} from "../../data-access/shared-result.service";
 import {ActivatedRoute} from "@angular/router";
 import {SearchService} from "../../data-access/search.service";
-import {SearchOverviewCardComponent} from "../../ui/search-overview-card/search-overview-card.component";
+import {SearchResultCardComponent} from "../../ui/search-result-card/search-result-card.component";
 import {Title} from "@angular/platform-browser";
-import {take} from "rxjs";
-import {SearchPrincipalCardComponent} from "../../ui/search-principal-card/search-principal-card.component";
+import {Subject, take, takeUntil} from "rxjs";
+import {
+  SearchFeaturedResultCardComponent
+} from "../../ui/search-featured-result-card/search-featured-result-card.component";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 import {MatPaginatorModule, PageEvent} from "@angular/material/paginator";
-import {SearchResponse} from "../../data-access/model/search-response";
+import {SearchGeneralResponseDto} from "../../data-access/model/search-general-response.dto";
 
 @Component({
   selector: 'search-overview',
   imports: [
-    SearchOverviewCardComponent,
-    SearchPrincipalCardComponent,
+    SearchResultCardComponent,
+    SearchFeaturedResultCardComponent,
     MatPaginatorModule
   ],
   templateUrl: './search-overview.component.html',
   styleUrl: './search-overview.component.css'
 })
-export class SearchOverviewComponent implements OnInit {
+export class SearchOverviewComponent implements OnInit, OnDestroy {
 
+  private destroy$ = new Subject<void>();
   private searchService = inject(SearchService);
   private sharedResultService = inject(SharedResultService);
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
 
-  searchResponse: SearchResponse = {results: [], totalHits: 0};
+  searchResponse: SearchGeneralResponseDto = {results: [], totalHits: 0};
   query: string = '';
   pageSize: number = 15;
   currentPage: number = 0;
@@ -36,7 +39,7 @@ export class SearchOverviewComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => {
+    this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
       this.query = params['q'];
 
       if (!this.query) {
@@ -57,6 +60,11 @@ export class SearchOverviewComponent implements OnInit {
         this.executeSearch(this.query);
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   executeSearch(query: string) {

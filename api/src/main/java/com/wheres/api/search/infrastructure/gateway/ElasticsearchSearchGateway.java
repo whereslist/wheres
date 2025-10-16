@@ -109,16 +109,15 @@ public class ElasticsearchSearchGateway implements SearchGateway {
 
     private SearchResult mapToCommonResult(SearchProvider<?> provider, Hit<Map> hit) {
         Object specificResult = provider.mapToSearchResult(hit.source());
+        String type = hit.index();
 
-        if (specificResult instanceof SearchResult searchResult) {
-            return searchResult;
+        if (specificResult instanceof SearchResult sr) {
+            return new SearchResult(type, sr.aliasName(), sr.photoUrl(), sr.name(), sr.description());
         }
 
-        if (specificResult instanceof SearchPlaceResult(
-                String aliasName, String photoUrl, String name, String address, String category
-        )) {
-            String description = String.format("%s - %s", category, address);
-            return new SearchResult(aliasName, photoUrl, name, description);
+        if (specificResult instanceof SearchPlaceResult spr) {
+            String description = String.format("%s - %s", spr.category(), spr.address());
+            return new SearchResult(type, spr.aliasName(), spr.photoUrl(), spr.name(), description);
         }
 
         log.warn("Could not convert type {} to SearchResult.", specificResult.getClass().getName());

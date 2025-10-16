@@ -35,6 +35,7 @@ public class SearchPresenter {
 
     private GeneralResponseDTO toGeneralDocumentDTO(SearchResult result) {
         return new GeneralResponseDTO(
+                result.type(),
                 result.aliasName(),
                 generateSecurePhotoUrl(result.photoUrl()),
                 result.name(),

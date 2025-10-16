@@ -6,30 +6,30 @@
     <!-- Principal result-->
     @if (searchResponse.totalHits === 1) {
       <div class="principal-container">
-        <app-search-principal-card
+        <app-search-featured-result-card
           [result]="searchResponse.results[0]"
         >
-        </app-search-principal-card>
+        </app-search-featured-result-card>
       </div>
       <!-- Overview result -->
     } @else if (searchResponse.totalHits > 1) {
       <!-- Principal result-->
       <div class="principal-container">
         @if (currentPage == 0) {
-          <app-search-principal-card
+          <app-search-featured-result-card
             [result]="searchResponse.results[0]"
           >
-          </app-search-principal-card>
+          </app-search-featured-result-card>
         }
       </div>
       <!-- Others results -->
       <div class="results-container">
         @for (result of searchResponse.results; track result) {
           @if (result !== searchResponse.results[0]) {
-            <app-search-overview-card
+            <app-search-result-card
               [result]="result"
             >
-            </app-search-overview-card>
+            </app-search-result-card>
           }
         }
       </div>

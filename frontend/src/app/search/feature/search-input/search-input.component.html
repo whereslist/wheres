@@ -18,10 +18,10 @@
     <!-- Search options -->
     @for (result of searchResponse.results; track result) {
       <mat-option [value]="result">
-        <app-search-input-option-card
+        <app-search-suggestion-card
           [result]="result"
         >
-        </app-search-input-option-card>
+        </app-search-suggestion-card>
       </mat-option>
     }
   </mat-autocomplete>

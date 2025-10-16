@@ -9,9 +9,10 @@
       @if (result?.photoUrl) {
         <img
           [ngSrc]="result!.photoUrl"
-          alt="image"
-          [width]="'100px'"
-          [height]="'100x'"
+          alt="{{result?.name}}"
+          width="100"
+          height="100"
+          priority
         >
       } @else {
         <app-avatar

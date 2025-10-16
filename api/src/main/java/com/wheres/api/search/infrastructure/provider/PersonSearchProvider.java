@@ -21,6 +21,7 @@ public class PersonSearchProvider implements SearchProvider<SearchResult> {
         if (source == null) return null;
 
         return new SearchResult(
+                (String) source.get("type"),
                 (String) source.get("aliasName"),
                 (String) source.get("photoUrl"),
                 (String) source.get("name"),

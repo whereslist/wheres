@@ -1,17 +1,17 @@
 import {Injectable} from '@angular/core';
 import {BehaviorSubject} from "rxjs";
-import {SearchResponse} from "./model/search-response";
+import {SearchGeneralResponseDto} from "./model/search-general-response.dto";
 
 @Injectable({
   providedIn: 'root'
 })
 export class SharedResultService {
 
-  private resultsSubject = new BehaviorSubject<SearchResponse | null>(null);
+  private resultsSubject = new BehaviorSubject<SearchGeneralResponseDto | null>(null);
 
   results$ = this.resultsSubject.asObservable();
 
-  setResults(results: SearchResponse) {
+  setResults(results: SearchGeneralResponseDto) {
     this.resultsSubject.next(results);
   }
 

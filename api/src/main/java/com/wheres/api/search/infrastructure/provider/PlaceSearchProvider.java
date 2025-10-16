@@ -21,6 +21,7 @@ public class PlaceSearchProvider implements SearchProvider<SearchPlaceResult> {
         if (source == null) return null;
 
         return new SearchPlaceResult(
+                (String) source.get("type"),
                 (String) source.get("aliasName"),
                 (String) source.get("photoUrl"),
                 (String) source.get("name"),
