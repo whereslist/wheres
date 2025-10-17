@@ -18,7 +18,6 @@ export class AvatarComponent implements OnInit {
   @Input() width: string = '250px';
   @Input() height: string = '250px';
   @Input() borderRadius: string = '10px';
-  @Input() fontSize?: string = '144px';
 
   public firstLetter: string = '';
   public computedFontSize: string = '';
@@ -34,11 +33,18 @@ export class AvatarComponent implements OnInit {
   }
 
   public getFontSize(): string {
-    if (this.borderRadius == '50%') {
-      return '18px';
-    } else {
-      return this.fontSize!;
-    }
+    const parsePx = (v?: string) => {
+      if (!v) return NaN;
+      const n = parseFloat(v);
+      return Number.isFinite(n) ? n : NaN;
+    };
+
+    const w = parsePx(this.width);
+    const h = parsePx(this.height);
+    const base = Number.isFinite(w) && Number.isFinite(h) ? Math.min(w, h) : 250;
+    const ratio = this.borderRadius === '50%' ? 0.35 : 0.5;
+    const size = Math.max(12, Math.round(base * ratio));
+    return `${size}px`;
   }
 
 }

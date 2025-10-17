@@ -1,5 +1,5 @@
-import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-import { Subscription } from 'rxjs';
+import {AbstractControl, ValidationErrors, ValidatorFn} from '@angular/forms';
+import {Subscription, takeWhile} from 'rxjs';
 
 export class CustomValidators {
 
@@ -15,13 +15,15 @@ export class CustomValidators {
         subscription.unsubscribe();
       }
 
-      subscription = matchingControl.valueChanges.subscribe(() => {
-        control.updateValueAndValidity({ emitEvent: false });
-      });
+      subscription = matchingControl.valueChanges
+        .pipe(takeWhile(() => !!control.parent))
+        .subscribe(() => {
+          control.updateValueAndValidity({emitEvent: false});
+        });
 
       return control.value === matchingControl.value
         ? null
-        : { fieldsMismatch: true };
+        : {fieldsMismatch: true};
     };
   }
 
