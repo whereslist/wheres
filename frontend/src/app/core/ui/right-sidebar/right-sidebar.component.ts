@@ -3,7 +3,7 @@ import {LayoutService} from "../../../layouts/data-access/layout.service";
 import {Observable} from "rxjs";
 import {AsyncPipe} from "@angular/common";
 import {ButtonComponent} from "../../../button/ui/button/button.component";
-import {ButtonConfig} from "../../../button/data-access/model/button-config";
+import {ButtonConfigModel} from "../../../button/data-access/model/button-config.model";
 
 @Component({
   selector: 'app-right-sidebar',
@@ -21,7 +21,7 @@ export class RightSidebarComponent {
 
   isSidebarCollapsed$: Observable<boolean> = this.layoutService.isSidebarCollapsed$;
 
-  sidebarItems: ButtonConfig[] = [
+  sidebarItems: ButtonConfigModel[] = [
     {
       type: 'link',
       appearance: 'pill',
@@ -42,7 +42,7 @@ export class RightSidebarComponent {
     }
   ];
 
-  get filteredSidebarItems(): ButtonConfig[] {
+  get filteredSidebarItems(): ButtonConfigModel[] {
     return this.sidebarItems.filter(item => !item.requiresAuth || this.isLoggedIn);
   }
 

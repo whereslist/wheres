@@ -9,7 +9,7 @@ import {NavbarComponent} from "../../../core/ui/navbar/navbar.component";
 import {LayoutService} from "../../data-access/layout.service";
 import {Observable} from "rxjs";
 import {BottomNavComponent} from "../../../core/ui/bottom-nav/bottom-nav.component";
-import {FabButtonConfig} from "../../../button/data-access/model/fab-button-config";
+import {FabButtonConfigModel} from "../../../button/data-access/model/fab-button-config.model";
 
 @Component({
   selector: 'app-main-layout',
@@ -32,11 +32,11 @@ export class MainLayoutComponent {
   user$ = this.sharedAccountService.user$;
   isMobile$: Observable<boolean> = this.layoutService.isMobile$;
 
-  public postActions: FabButtonConfig[] = [
+  public postActions: FabButtonConfigModel[] = [
     {id: 'create-post', icon: 'history_edu', label: 'Novo Post'}
   ];
 
-  public mapActions: FabButtonConfig[] = [
+  public mapActions: FabButtonConfigModel[] = [
     {id: 'create-place', icon: 'place', label: 'Adicionar Lugar'},
     {id: 'create-event', icon: 'event', label: 'Criar Evento'},
     {id: 'create-service', icon: 'store', label: 'Oferecer Serviço'},

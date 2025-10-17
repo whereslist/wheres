@@ -1,5 +1,5 @@
 import {Component, EventEmitter, HostBinding, Input, Output} from '@angular/core';
-import {ButtonAppearance, ButtonStyle, ButtonTheme} from "../../data-access/model/button-config";
+import {ButtonAppearance, ButtonStyle, ButtonTheme} from "../../data-access/model/button-config.model";
 import {MatIconModule} from "@angular/material/icon";
 import {MatButtonModule} from "@angular/material/button";
 import {CommonModule} from "@angular/common";

@@ -5,7 +5,7 @@ import {MatButton} from "@angular/material/button";
 import {ButtonComponent} from "../../../button/ui/button/button.component";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 import {FormManager} from "../../../form/data-access/form-manager.service";
-import {PageConfig} from "../../data-access/model/page-config";
+import {PageConfigModel} from "../../data-access/model/page-config.model";
 import {Observable} from "rxjs";
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 
@@ -22,7 +22,7 @@ import {FormConfigModel} from "../../../form/data-access/model/form-config.model
   providers: [FormManager]
 })
 export class DetailsPageTemplateComponent implements OnInit {
-  @Input() pageConfig!: PageConfig;
+  @Input() pageConfig!: PageConfigModel;
   @Input() formConfig!: FormConfigModel;
   @Input() initialData?: any;
   @Input() saveData!: (data: any) => Observable<any>;

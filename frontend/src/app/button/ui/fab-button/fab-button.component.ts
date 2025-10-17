@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {FabButtonConfig} from "../../data-access/model/fab-button-config";
+import {FabButtonConfigModel} from "../../data-access/model/fab-button-config.model";
 import {CommonModule} from "@angular/common";
 import {MatIconModule} from "@angular/material/icon";
 
@@ -11,7 +11,7 @@ import {MatIconModule} from "@angular/material/icon";
 })
 export class FabButtonComponent {
 
-  @Input() actions: FabButtonConfig[] = [];
+  @Input() actions: FabButtonConfigModel[] = [];
   @Output() actionClick = new EventEmitter<string>();
 
   isMenuOpen = false;

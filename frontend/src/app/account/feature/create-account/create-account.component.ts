@@ -4,7 +4,7 @@ import {AccountService} from '../../data-access/account.service';
 import {NewAccountDto} from '../../data-access/model/new-account.dto';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {PageConfig} from "../../../page/data-access/model/page-config";
+import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Observable} from "rxjs";
 import {CommonModule} from "@angular/common";
@@ -27,7 +27,7 @@ export class CreateAccountComponent {
   private _snackBar = inject(MatSnackBar);
   private nationalityService = inject(NationalityService);
 
-  pageSteps: PageConfig[] = [
+  pageSteps: PageConfigModel[] = [
     {
       type: 'card',
       title: WheresLogoComponent,

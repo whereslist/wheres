@@ -9,7 +9,7 @@ import {Component} from '@angular/core';
 export class UpdatePlace {
   /*
     public formConfig!: FormConfigModel;
-    public pageConfig!: PageConfig;
+    public pageConfig!: PageConfigModel;
     public placeResponse: PlaceResponse | null = null;
 
     private placeService = inject(PlaceService);

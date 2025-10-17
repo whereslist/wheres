@@ -2,7 +2,7 @@ import {Component, inject} from '@angular/core';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Router} from "@angular/router";
-import {PageConfig} from "../../../page/data-access/model/page-config";
+import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {Observable} from "rxjs";
 
@@ -13,7 +13,7 @@ import {Observable} from "rxjs";
 })
 export class UpdateDateOfBirthComponent {
 
-  public readonly pageConfig: PageConfig = {
+  public readonly pageConfig: PageConfigModel = {
     type: 'details',
     title: 'Atualizar data de nascimento',
     description: 'Data de nascimento é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',

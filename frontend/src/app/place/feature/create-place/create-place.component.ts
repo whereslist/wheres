@@ -3,7 +3,7 @@ import {NewPlaceDto} from '../../data-access/new-place.dto';
 import {PlaceService} from '../../data-access/place.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {MatSnackBar} from '@angular/material/snack-bar';
-import {PageConfig} from "../../../page/data-access/model/page-config";
+import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Observable} from "rxjs";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
@@ -21,7 +21,7 @@ import {CountryService} from "../../../country/data-access/country.service";
 })
 export class CreatePlaceComponent {
 
-  public readonly pageConfig: PageConfig = {
+  public readonly pageConfig: PageConfigModel = {
     type: 'details',
     title: 'Adicione um local, empresa ou organização',
     description: 'Preencha as informações para cadastrar um novo lugar.',

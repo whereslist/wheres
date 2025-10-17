@@ -1,7 +1,7 @@
 import {Component, inject} from '@angular/core';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
-import {PageConfig} from "../../../page/data-access/model/page-config";
+import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {Observable} from "rxjs";
 
@@ -14,7 +14,7 @@ export class UpdatePinCodeComponent {
 
   private accountSecurityDetailService = inject(AccountSecurityDetailService);
 
-  public readonly pageConfig: PageConfig = {
+  public readonly pageConfig: PageConfigModel = {
     type: 'details',
     title: 'Atualizar código de quatro dígitos',
     description: 'Pin code é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',

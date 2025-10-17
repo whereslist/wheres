@@ -1,6 +1,6 @@
 import {Component, Input, OnChanges, SimpleChanges, Type} from '@angular/core';
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
-import {PageConfig} from "../../data-access/model/page-config";
+import {PageConfigModel} from "../../data-access/model/page-config.model";
 import {DetailsPageTemplateComponent} from "../details-page-template/details-page-template.component";
 import {Observable} from "rxjs";
 import {CardPageTemplateComponent} from "../card-page-template/card-page-template.component";
@@ -27,10 +27,10 @@ export function getRegisteredPage(type: string) {
 })
 export class DynamicPageComponent implements OnChanges {
 
-  @Input() pageConfig!: PageConfig;
+  @Input() pageConfig!: PageConfigModel;
   @Input() formConfig!: FormConfigModel;
   @Input() initialData?: any;
-  @Input() pageSteps?: PageConfig[];
+  @Input() pageSteps?: PageConfigModel[];
   @Input() formSteps?: FormConfigModel[];
   @Input() saveData!: (data: any) => Observable<any>;
   @Input() onSuccess?: () => void;

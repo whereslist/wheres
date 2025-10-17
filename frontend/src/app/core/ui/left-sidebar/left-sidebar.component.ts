@@ -2,7 +2,7 @@ import {Component, computed, inject, Input, signal} from '@angular/core';
 import {Observable} from "rxjs";
 import {LayoutService} from "../../../layouts/data-access/layout.service";
 import {AsyncPipe} from "@angular/common";
-import {ButtonConfig} from "../../../button/data-access/model/button-config";
+import {ButtonConfigModel} from "../../../button/data-access/model/button-config.model";
 import {ButtonComponent} from "../../../button/ui/button/button.component";
 
 @Component({
@@ -22,7 +22,7 @@ export class LeftSidebarComponent {
   isSidebarCollapsed$: Observable<boolean> = this.layoutService.isSidebarCollapsed$;
   isMoreSectionExpanded = signal(false);
 
-  sidebarItems = computed<ButtonConfig[]>(() => {
+  sidebarItems = computed<ButtonConfigModel[]>(() => {
       return [
         {type: 'link', appearance: 'pill', icon: 'home', text: 'Início', style: "basic", link: '/feed', exactLink: true},
         {type: 'link', appearance: 'pill', icon: 'people', text: 'Pessoas', style: "basic", link: '/persons'},

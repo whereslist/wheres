@@ -1,6 +1,6 @@
 import {Type} from "@angular/core";
 
-export class PageConfig {
+export class PageConfigModel {
   title: string | Type<any> | null = null;
   subtitle?: string;
   buttonMessage?: string;

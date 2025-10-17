@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {BehaviorSubject, map, Observable} from 'rxjs';
 import {FormConfigModel} from './model/form-config.model';
-import {PageConfig} from '../../page/data-access/model/page-config';
+import {PageConfigModel} from '../../page/data-access/model/page-config.model';
 import {FormFactoryService} from './form-factory.service';
 import {FormValidationService} from './form-validation.service';
 
@@ -12,7 +12,7 @@ export class FormWizardState {
   private formFactory = inject(FormFactoryService);
   private formValidationService = inject(FormValidationService);
   private forms: FormGroup[] = [];
-  private pageConfigs: PageConfig[] = [];
+  private pageConfigs: PageConfigModel[] = [];
   private formConfigs: FormConfigModel[] = [];
   public selectedPhoto: File | null = null;
   private currentIndexSub = new BehaviorSubject<number>(0);
@@ -23,7 +23,7 @@ export class FormWizardState {
     map(index => this.forms[index])
   );
 
-  public readonly currentPageConfig$: Observable<PageConfig> = this.currentIndex$.pipe(
+  public readonly currentPageConfig$: Observable<PageConfigModel> = this.currentIndex$.pipe(
     map(index => this.pageConfigs[index])
   );
 
@@ -38,7 +38,7 @@ export class FormWizardState {
   /**
    * Inicializa o estado do wizard com as configurações de página e formulário.
    */
-  initialize(pageSteps: PageConfig[], formSteps: FormConfigModel[], initialData?: any): void {
+  initialize(pageSteps: PageConfigModel[], formSteps: FormConfigModel[], initialData?: any): void {
     this.pageConfigs = pageSteps;
     this.formConfigs = formSteps;
     this.forms = this.formConfigs.map(step => {

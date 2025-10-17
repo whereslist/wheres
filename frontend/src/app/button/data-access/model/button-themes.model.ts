@@ -1,4 +1,4 @@
-import {ButtonTheme} from "./button-config";
+import {ButtonTheme} from "./button-config.model";
 
 export const DEFAULT_THEME: ButtonTheme = {};
 

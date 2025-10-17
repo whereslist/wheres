@@ -2,7 +2,7 @@ import {Component, inject} from '@angular/core';
 import {AccountService} from "../../data-access/account.service";
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Router} from "@angular/router";
-import {PageConfig} from "../../../page/data-access/model/page-config";
+import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {Observable} from "rxjs";
 
@@ -13,7 +13,7 @@ import {Observable} from "rxjs";
 })
 export class UpdateNameSurnameComponent {
 
-  public readonly pageConfig: PageConfig = {
+  public readonly pageConfig: PageConfigModel = {
     type: 'details',
     title: 'Atualizar nome e sobrenome',
     description: 'Nome e sobrenome da sua conta do Wheres.',

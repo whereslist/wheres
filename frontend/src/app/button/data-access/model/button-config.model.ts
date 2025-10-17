@@ -42,4 +42,4 @@ export interface ActionButtonConfig extends BaseButtonConfig {
   action: () => void;
 }
 
-export type ButtonConfig = LinkButtonConfig | ActionButtonConfig;
+export type ButtonConfigModel = LinkButtonConfig | ActionButtonConfig;

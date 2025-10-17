@@ -1,5 +1,5 @@
 import {Component, inject, Input, OnDestroy, OnInit, Type} from "@angular/core";
-import {PageConfig} from "../../data-access/model/page-config";
+import {PageConfigModel} from "../../data-access/model/page-config.model";
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Observable, Subject, takeUntil} from "rxjs";
 import {FormValidationService} from "../../../form/data-access/form-validation.service";
@@ -34,9 +34,9 @@ import {FormWizardState} from "../../../form/data-access/form-wizard-state.servi
 })
 export class CardPageTemplateComponent implements OnInit, OnDestroy {
 
-  @Input() pageConfig!: PageConfig;
+  @Input() pageConfig!: PageConfigModel;
   @Input() formConfig!: FormConfigModel;
-  @Input() pageSteps: PageConfig[] = [];
+  @Input() pageSteps: PageConfigModel[] = [];
   @Input() formSteps: FormConfigModel[] = [];
   @Input() initialData?: any;
   @Input() saveData!: (data: any) => Observable<any>;
