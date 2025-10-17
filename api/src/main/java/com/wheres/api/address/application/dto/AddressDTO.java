@@ -7,5 +7,4 @@ public record AddressDTO(
         String unitNumber,
         StreetDTO street
 ) {
-
 }

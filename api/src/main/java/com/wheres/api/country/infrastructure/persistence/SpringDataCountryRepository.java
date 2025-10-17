@@ -18,10 +18,9 @@ public interface SpringDataCountryRepository extends JpaRepository<CountryEntity
     )
     List<CountryEntity> findByLanguageCode(@Param("languageCode") String languageCode);
 
-
     @Query(
             "SELECT c FROM CountryEntity c "
-                    + "WHERE c.countryCodeAlpha2 = :countryCode"
+                    + "WHERE c.countryCodeAlpha3 = :countryCode"
     )
     Optional<CountryEntity> findByCountryCode(@Param("countryCode") String countryCode);
 }

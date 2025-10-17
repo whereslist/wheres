@@ -46,10 +46,7 @@ export class CreatePlaceComponent {
         label: 'Descrição',
         hideLabel: true,
         iconPrefix: 'description',
-        appearance: 'fill',
-        validators: [
-          {type: 'required'}
-        ]
+        appearance: 'fill'
       },
       {
         name: 'categoryId',
@@ -71,8 +68,12 @@ export class CreatePlaceComponent {
         name: 'country',
         type: 'autocomplete',
         label: 'País',
-        iconPrefix: 'place',
+        iconPrefix: 'flag',
         appearance: 'fill',
+        row: 'address-row',
+        containerClass: 'field-container width-25',
+        defaultValue: { id: 'd82c9280-5d78-4112-8333-2794a47024cd', name: 'Brazil' },
+        disabled: true,
         dataSource: {
           type: 'remote',
           load: () => this.countryService.list()
@@ -84,15 +85,25 @@ export class CreatePlaceComponent {
         label: 'Endereço',
         iconPrefix: 'place',
         appearance: 'fill',
+        row: 'address-row',
         dataSource: {
           type: 'remote-search',
-          search: (q: string) => this.addressService.search(q, 'BR', 'pt', 'street,address')
+          search: (q: string) => this.addressService.search(q, 'BR', 'pt', 'street')
         },
         trackBy: 'fullAddress',
         displayBy: 'fullAddress',
-        validators: [
-          {type: 'required'}
-        ]
+      },
+      {
+        name: 'locationPicker', // O nome do campo do mapa (não armazena valor)
+        type: 'map',
+        label: 'Encontre no mapa',
+        // 2. Mapeie quais campos este mapa deve atualizar
+        mapUpdateFields: {
+          address: 'address', // O nome do campo 'fullAddress' neste form
+          city: 'city',
+          state: 'state',
+          zipCode: 'zipCode'
+        }
       },
       {
         name: 'isCommercial',

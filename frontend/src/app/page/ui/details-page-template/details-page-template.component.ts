@@ -27,6 +27,8 @@ export class DetailsPageTemplateComponent implements OnInit {
   @Input() initialData?: any;
   @Input() saveData!: (data: any) => Observable<any>;
   @Input() onSuccess?: () => void;
+  @Input() pageSteps?: PageConfigModel[];
+  @Input() formSteps?: FormConfigModel[];
 
   public formManager: FormManager = inject(FormManager);
   private navigationService: NavigationService = inject(NavigationService);

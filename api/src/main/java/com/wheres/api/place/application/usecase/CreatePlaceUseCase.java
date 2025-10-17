@@ -11,9 +11,7 @@ import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.event.PlaceSavedEvent;
 import com.wheres.api.place.domain.model.PlaceFilter;
 import com.wheres.api.place.domain.repository.PlaceRepository;
-import com.wheres.api.shared.feature.domain.entity.PhoneNumber;
 import com.wheres.api.shared.feature.domain.entity.Profile;
-
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -71,14 +69,6 @@ public class CreatePlaceUseCase {
                 .category(category)
                 .address(address)
                 .build();
-
-        if (dto.phoneNumber() != null) {
-            var phoneNumber = PhoneNumber.builder()
-                    .countryCode(dto.phoneNumber().countryCode())
-                    .number(dto.phoneNumber().number())
-                    .build();
-            newPlace.setPhoneNumber(phoneNumber);
-        }
 
         if (dto.placeFilter() != null) {
             var placeFilter = PlaceFilter.builder()

@@ -58,7 +58,7 @@ export interface FormFieldModel {
   name: string;
 
   /** The type of input control to render. */
-  type: 'text' | 'date' | 'password' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio' | 'photo';
+  type: 'text' | 'date' | 'password' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio' | 'photo' | 'map';
 
   /** The text that appears as the label for the form field. */
   label: string;
@@ -86,6 +86,14 @@ export interface FormFieldModel {
 
   /** The data source configuration for fields that require a list of options, like 'select' and 'autocomplete'. */
   dataSource?: FieldDataSource;
+
+  /** Configuration for mapping address fields when using a 'map' type field. */
+  mapUpdateFields?: {
+    address?: string; // ex: 'address'
+    city?: string;    // ex: 'city'
+    state?: string;   // ex: 'state'
+    zipCode?: string; // ex: 'zipCode'
+  };
 
   /** The property name on the option object to use for tracking in *ngFor loops (defaults to 'id'). */
   trackBy?: string;
@@ -119,6 +127,9 @@ export interface FormFieldModel {
 
   /** The initial value for the form control. */
   defaultValue?: any;
+
+  /** If true, the form control will be disabled on initialization. */
+  disabled?: boolean;
 
   /** For checkbox groups, this contains an array of sub-field configurations. */
   fields?: FormFieldModel[];

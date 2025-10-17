@@ -62,6 +62,15 @@ public class PlaceEntity implements Serializable {
     private AliasEntity aliasEntity;
 
     /**
+     * The category of the place.
+     */
+    @JoinColumn(name = "category_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @NotNull(message = "The category cannot be null")
+    @Valid
+    private CategoryEntity categoryEntity;
+
+    /**
      * (Optional) The place owner of the place.
      */
     @JoinColumn(name = "place_owner_id")
@@ -83,16 +92,7 @@ public class PlaceEntity implements Serializable {
     private PhoneNumberEmbeddable phoneNumber = new PhoneNumberEmbeddable();
 
     /**
-     * The category of the place.
-     */
-    @JoinColumn(name = "category_id")
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @NotNull(message = "The category cannot be null")
-    @Valid
-    private CategoryEntity categoryEntity;
-
-    /**
-     * The information of the place.
+     * (Optional) The information of the place.
      */
     @AttributeOverrides({
             @AttributeOverride(
@@ -104,7 +104,7 @@ public class PlaceEntity implements Serializable {
     private WeeklyOpeningHoursEmbeddable weeklyOpeningHours = new WeeklyOpeningHoursEmbeddable();
 
     /**
-     * The filter of the place, such as status of functioning.
+     * (Optional) The filter of the place, such as status of functioning.
      */
     @Embedded
     @Valid

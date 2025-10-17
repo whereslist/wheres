@@ -11,6 +11,7 @@
   box-sizing: border-box;
 }
 
+/** Width utility classes for containerClass */
 .width-auto { flex: 0 1 auto; }
 .width-fill { flex: 1 1 0; }
 .width-25 { flex: 0 0 calc(25% - 12px); }

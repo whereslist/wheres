@@ -1,6 +1,6 @@
 package com.wheres.api.country.infrastructure.rest;
 
-import com.wheres.api.country.application.dto.CountryDTO;
+import com.wheres.api.country.application.dto.CountryResponseDTO;
 import com.wheres.api.country.application.usecase.FindCountryByCountryCodeUseCase;
 import com.wheres.api.country.application.usecase.ListCountryByLanguageUseCase;
 import com.wheres.api.country.infrastructure.presenter.CountryPresenter;
@@ -28,15 +28,15 @@ public class CountryController {
     }
 
     @GetMapping
-    public List<CountryDTO> listByLanguage() {
+    public List<CountryResponseDTO> listByLanguage() {
         var countriesDomain = listCountryByLanguageUseCase.execute();
-        return countryPresenter.toDTO(countriesDomain);
+        return countryPresenter.toResponseDTO(countriesDomain);
     }
 
     @GetMapping("/{countryCode}")
-    public ResponseEntity<CountryDTO> findByCode(@PathVariable String countryCode) {
+    public ResponseEntity<CountryResponseDTO> findByCode(@PathVariable String countryCode) {
         var countryDomain = findCountryByCountryCodeUseCase.execute(countryCode);
-        var dto = countryPresenter.toDTO(countryDomain);
+        var dto = countryPresenter.toResponseDTO(countryDomain);
         return ResponseEntity.ok(dto);
     }
 

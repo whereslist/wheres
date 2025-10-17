@@ -27,9 +27,12 @@
             ],
             "styles": [
               "src/wheres-theme.scss",
-              "src/styles.css"
+              "src/styles.css",
+              "node_modules/mapbox-gl/dist/mapbox-gl.css"
             ],
-            "scripts": [],
+            "scripts": [
+              "node_modules/mapbox-gl/dist/mapbox-gl.js"
+            ],
             "browser": "src/main.ts"
           },
           "configurations": {

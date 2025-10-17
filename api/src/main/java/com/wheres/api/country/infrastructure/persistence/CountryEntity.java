@@ -35,7 +35,8 @@ public class CountryEntity {
     private UUID id;
 
     /**
-     * Country code, according to ISO 3166-1 alpha 2 e.g., US is the code for the United States of America.
+     * Country code, according to ISO 3166-1 alpha 2 e.g., "US" is the code for the United States of America.
+     * Some codes are not unique, since some territories share the same alpha-2 code.
      */
     @Column(length = 2, nullable = false)
     @Length(min = 2, max = 2)
@@ -43,9 +44,13 @@ public class CountryEntity {
     private String countryCodeAlpha2;
 
     /**
-     * Country code according to ISO 3166-1 alpha 3 e.g., USA is the code for the United States of America.
+     * Country code according to ISO 3166-1 alpha-3 (e.g., "USA").
+     * Although the official alpha-3 code is three letters, some systems
+     * use extended or exceptional codes. Examples: "GB-ENG" (regional),
+     * or creations like "GG-HRM". This field accepts codes
+     * with length between 3 and 6 characters to accommodate those cases.
      */
-    @Column(length = 3, nullable = false)
+    @Column(length = 3, nullable = false, unique = true)
     @Length(min = 3, max = 6)
     @NotBlank(message = "The country code cannot be empty")
     private String countryCodeAlpha3;

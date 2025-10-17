@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { CountryResponse } from './country-response';
+import { CountryResponseDto } from './country-response.dto';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -12,8 +12,8 @@ export class CountryService {
 
   constructor(private httpClient: HttpClient) { }
 
-  list(): Observable<CountryResponse[]> {
-    return this.httpClient.get<CountryResponse[]>(`${this.url}/public/countries`);
+  list(): Observable<CountryResponseDto[]> {
+    return this.httpClient.get<CountryResponseDto[]>(`${this.url}/public/countries`);
   }
 
 }

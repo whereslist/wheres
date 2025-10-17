@@ -1,5 +1,5 @@
 import { Component, EventEmitter, OnInit, Output, inject } from '@angular/core';
-import { CountryResponse } from '../../data-access/country-response';
+import { CountryResponseDto } from '../../data-access/country-response.dto';
 import { CountryService } from '../../data-access/country.service';
 import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Observable, map, startWith } from 'rxjs';
@@ -23,8 +23,8 @@ import { MatInputModule } from '@angular/material/input';
 export class CountryFormComponent implements OnInit {
   @Output() countryIdSubmit = new EventEmitter<number>();
   countryForm!: FormGroup;
-  filteredCountries: Observable<CountryResponse[]> = new Observable<CountryResponse[]>();
-  countries: CountryResponse[] = [];
+  filteredCountries: Observable<CountryResponseDto[]> = new Observable<CountryResponseDto[]>();
+  countries: CountryResponseDto[] = [];
   private countryService = inject(CountryService);
 
   constructor(private formBuilder: NonNullableFormBuilder) {
@@ -46,14 +46,14 @@ export class CountryFormComponent implements OnInit {
     );
   }
 
-  private _filter(value: string): CountryResponse[] {
+  private _filter(value: string): CountryResponseDto[] {
 
     const filterValue = value.toLowerCase();
 
     return this.countries.filter(country => country['name'].toLowerCase().includes(filterValue));
   }
 
-  displayCountry(data: CountryResponse): string {
+  displayCountry(data: CountryResponseDto): string {
     return data && data.name ? data.name : '';
   }
 

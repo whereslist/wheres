@@ -52,6 +52,12 @@
               (photoSelected)="onPhotoSelected($event)">
             </app-control-photo>
           }
+          @case ('map') {
+            <app-control-map-picker
+              [formGroup]="form"
+              [field]="field">
+            </app-control-map-picker>
+          }
         }
       </div>
     }
