@@ -18,7 +18,7 @@ export function getRegisteredPage(type: string) {
 }
 
 @Component({
-  selector: 'dynamic-page',
+  selector: 'app-dynamic-page',
   imports: [
     NgComponentOutlet
   ],
