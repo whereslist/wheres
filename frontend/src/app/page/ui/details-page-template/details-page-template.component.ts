@@ -7,7 +7,7 @@ import {NavigationService} from "../../../shared/data-access/navigation.service"
 import {FormManager} from "../../../form/data-access/form-manager.service";
 import {PageConfig} from "../../data-access/model/page-config";
 import {Observable} from "rxjs";
-import {FormConfig} from "../../../form/data-access/model/form-config";
+import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 
 @Component({
   selector: 'app-details-page-template',
@@ -23,7 +23,7 @@ import {FormConfig} from "../../../form/data-access/model/form-config";
 })
 export class DetailsPageTemplateComponent implements OnInit {
   @Input() pageConfig!: PageConfig;
-  @Input() formConfig!: FormConfig;
+  @Input() formConfig!: FormConfigModel;
   @Input() initialData?: any;
   @Input() saveData!: (data: any) => Observable<any>;
   @Input() onSuccess?: () => void;

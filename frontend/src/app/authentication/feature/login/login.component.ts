@@ -7,7 +7,7 @@ import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-lo
 import {MatButtonModule} from '@angular/material/button';
 import {ReactiveFormsModule} from '@angular/forms';
 import {AuthenticationService} from "../../data-access/authentication.service";
-import {FormConfig} from "../../../form/data-access/model/form-config";
+import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Observable} from "rxjs";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {PageConfig} from "../../../page/data-access/model/page-config";
@@ -37,7 +37,7 @@ export class LoginComponent {
     buttonMessage: 'Entrar'
   };
 
-  formConfig: FormConfig = {
+  formConfig: FormConfigModel = {
     fields: [
       {
         name: 'username',

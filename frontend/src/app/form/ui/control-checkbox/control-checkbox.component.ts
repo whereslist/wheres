@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
 import {MatCheckboxModule} from "@angular/material/checkbox";
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
-import {FormField} from "../../data-access/model/form-field";
+import {FormFieldModel} from "../../data-access/model/form-field.model";
 import {FormErrorComponent} from "../form-error/form-error.component";
 import {IconComponent} from "../../../shared/ui/icon/icon.component";
 
@@ -19,5 +19,5 @@ import {IconComponent} from "../../../shared/ui/icon/icon.component";
 })
 export class ControlCheckboxComponent {
   @Input() formGroup!: FormGroup;
-  @Input() field!: FormField;
+  @Input() field!: FormFieldModel;
 }

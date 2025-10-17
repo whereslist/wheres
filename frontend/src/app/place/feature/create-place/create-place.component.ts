@@ -4,7 +4,7 @@ import {PlaceService} from '../../data-access/place.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {PageConfig} from "../../../page/data-access/model/page-config";
-import {FormConfig} from "../../../form/data-access/model/form-config";
+import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Observable} from "rxjs";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {AddressService} from "../../../address/data-access/address.service";
@@ -27,7 +27,7 @@ export class CreatePlaceComponent {
     description: 'Preencha as informações para cadastrar um novo lugar.',
   };
 
-  public readonly formConfig: FormConfig = {
+  public readonly formConfig: FormConfigModel = {
     fields: [
       {
         name: 'name',
@@ -58,7 +58,7 @@ export class CreatePlaceComponent {
         iconPrefix: 'folder',
         appearance: 'fill',
         dataSource: {
-          type: 'search',
+          type: 'remote-search',
           search: (q: string) => this.categoryService.search(q)
         },
         trackBy: 'id',
@@ -85,7 +85,7 @@ export class CreatePlaceComponent {
         iconPrefix: 'place',
         appearance: 'fill',
         dataSource: {
-          type: 'search',
+          type: 'remote-search',
           search: (q: string) => this.addressService.search(q, 'BR', 'pt', 'street,address')
         },
         trackBy: 'fullAddress',

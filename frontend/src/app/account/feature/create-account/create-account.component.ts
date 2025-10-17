@@ -5,7 +5,7 @@ import {NewAccountDto} from '../../data-access/model/new-account.dto';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 import {PageConfig} from "../../../page/data-access/model/page-config";
-import {FormConfig} from "../../../form/data-access/model/form-config";
+import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Observable} from "rxjs";
 import {CommonModule} from "@angular/common";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
@@ -46,7 +46,7 @@ export class CreateAccountComponent {
     }
   ];
 
-  formSteps: FormConfig[] = [
+  formSteps: FormConfigModel[] = [
     {
       fields: [
         {

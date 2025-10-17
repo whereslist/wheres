@@ -3,7 +3,7 @@ import {MatInputModule} from "@angular/material/input";
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {MatIconModule} from "@angular/material/icon";
 import {FormErrorComponent} from "../form-error/form-error.component";
-import {FormField} from "../../data-access/model/form-field";
+import {FormFieldModel} from "../../data-access/model/form-field.model";
 import {IconComponent} from "../../../shared/ui/icon/icon.component";
 
 @Component({
@@ -20,5 +20,5 @@ import {IconComponent} from "../../../shared/ui/icon/icon.component";
 })
 export class ControlTextInputComponent {
   @Input() formGroup!: FormGroup;
-  @Input() field!: FormField;
+  @Input() field!: FormFieldModel;
 }

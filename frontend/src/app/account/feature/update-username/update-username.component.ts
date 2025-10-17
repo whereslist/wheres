@@ -1,7 +1,7 @@
 import {Component, inject} from '@angular/core';
 
 import {AccountService} from '../../data-access/account.service';
-import {FormConfig} from "../../../form/data-access/model/form-config";
+import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../page/data-access/model/page-config";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
@@ -21,7 +21,7 @@ export class UpdateUsernameComponent {
     footer: 'Ao salvar, você usará o seu novo e-mail para entrar no Wheres.'
   };
 
-  public readonly formConfig: FormConfig = {
+  public readonly formConfig: FormConfigModel = {
     fields: [
       {
         name: 'username',

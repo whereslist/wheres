@@ -1,6 +1,6 @@
 import {FormGroup} from "@angular/forms";
 import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from "@angular/core";
-import {FormField} from "../../data-access/model/form-field";
+import {FormFieldModel} from "../../data-access/model/form-field.model";
 import {ControlAutocompleteComponent} from "../../ui/control-autocomplete/control-autocomplete.component";
 import {ControlCheckboxComponent} from "../../ui/control-checkbox/control-checkbox.component";
 import {ControlPasswordComponent} from "../../ui/control-password/control-password.component";
@@ -26,11 +26,11 @@ import {ControlTextInputComponent} from "../../ui/control-text-input/control-tex
 export class ReusableFormComponent implements OnChanges {
 
   @Input() form!: FormGroup;
-  @Input() fields!: FormField | FormField[];
+  @Input() fields!: FormFieldModel | FormFieldModel[];
 
   @Output() photoSelected = new EventEmitter<File | null>();
 
-  public fieldRows: FormField[][] = [];
+  public fieldRows: FormFieldModel[][] = [];
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['fields']) {
@@ -38,13 +38,13 @@ export class ReusableFormComponent implements OnChanges {
     }
   }
 
-  private groupFieldsIntoRows(fields: FormField[]): void {
+  private groupFieldsIntoRows(fields: FormFieldModel[]): void {
     if (!fields) {
       this.fieldRows = [];
       return;
     }
 
-    const groups = new Map<string, FormField[]>();
+    const groups = new Map<string, FormFieldModel[]>();
 
     fields.forEach(field => {
       const rowKey = field.row || field.name;

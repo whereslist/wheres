@@ -2,7 +2,7 @@ import {ChangeDetectionStrategy, Component, Input, OnInit} from '@angular/core';
 import {FormErrorComponent} from "../form-error/form-error.component";
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {MatInputModule} from "@angular/material/input";
-import {FormField} from "../../data-access/model/form-field";
+import {FormFieldModel} from "../../data-access/model/form-field.model";
 import {IconComponent} from "../../../shared/ui/icon/icon.component";
 import {MatIconButton} from "@angular/material/button";
 import {MatIconModule} from "@angular/material/icon";
@@ -23,7 +23,7 @@ import {MatIconModule} from "@angular/material/icon";
 })
 export class ControlPasswordComponent implements OnInit {
   @Input() formGroup!: FormGroup;
-  @Input() field!: FormField;
+  @Input() field!: FormFieldModel;
 
   public hide = true;
   public autocomplete: string = "";

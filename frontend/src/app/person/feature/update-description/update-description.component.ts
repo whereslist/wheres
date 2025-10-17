@@ -1,6 +1,6 @@
 import {Component, inject} from '@angular/core';
 import {PersonService} from "../../data-access/person.service";
-import {FormConfig} from "../../../form/data-access/model/form-config";
+import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../page/data-access/model/page-config";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
@@ -20,7 +20,7 @@ export class UpdateDescriptionComponent {
     footer: 'Ao salvar, sua descrição será atualizada para a nova descrição.'
   };
 
-  public readonly formConfig: FormConfig = {
+  public readonly formConfig: FormConfigModel = {
     fields: [
       {
         name: 'description',

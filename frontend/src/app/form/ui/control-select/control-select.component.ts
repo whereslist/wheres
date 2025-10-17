@@ -1,12 +1,18 @@
-import {ChangeDetectionStrategy, Component, inject, Input, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, Component, DestroyRef, inject, Input, OnInit} from '@angular/core';
 import {FormGroup, FormsModule, ReactiveFormsModule} from "@angular/forms";
-import {FormField} from "../../data-access/model/form-field";
+import {FormFieldModel} from "../../data-access/model/form-field.model";
 import {MatFormField, MatHint, MatLabel} from "@angular/material/form-field";
 import {MatInput} from "@angular/material/input";
 import {debounceTime, distinctUntilChanged} from "rxjs";
 import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
 import {IconComponent} from "../../../shared/ui/icon/icon.component";
+import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 
+/**
+ * Renders a native HTML `<select>` element within a Material Form Field.
+ * This component is driven by the `FormFieldModel` configuration and supports
+ * populating its options from either a static array or a remote data source.
+ */
 @Component({
   selector: 'app-control-select',
   imports: [
@@ -24,18 +30,29 @@ import {IconComponent} from "../../../shared/ui/icon/icon.component";
 })
 export class ControlSelectComponent implements OnInit {
 
+  /** The parent FormGroup instance. */
   @Input() formGroup!: FormGroup;
-  @Input() field!: FormField;
-
+  /** The configuration object for this specific field. */
+  @Input() field!: FormFieldModel;
+  /** Holds the array of items to be displayed as options in the select dropdown. */
   public items: any[] = [];
 
+  private destroyRef = inject(DestroyRef);
   private sharedLanguageService = inject(SharedLanguageService);
 
+  /**
+   * On component initialization, fetches the initial set of items and
+   * subscribes to language changes to allow for dynamic translations.
+   */
   ngOnInit(): void {
     this.fetchItems();
     this.subscribeToLanguageChanges();
   }
 
+  /**
+   * Fetches items for the dropdown based on the `dataSource` configuration.
+   * It handles both 'static' and 'remote' data source types.
+   */
   private fetchItems(): void {
     const dataSource = this.field.dataSource;
 
@@ -49,15 +66,23 @@ export class ControlSelectComponent implements OnInit {
         this.items = dataSource.data;
         break;
       case 'remote':
-        dataSource.load().subscribe(data => {
+        dataSource.load().pipe(
+          takeUntilDestroyed(this.destroyRef)
+        ).subscribe(data => {
           this.items = data;
         });
         break;
     }
   }
 
+  /**
+   * Subscribes to the application's language service. When the language changes,
+   * it re-fetches the items to display the correctly translated options.
+   * Uses takeUntilDestroyed to automatically unsubscribe when the component is destroyed.
+   */
   private subscribeToLanguageChanges(): void {
     this.sharedLanguageService.getLanguageChange().pipe(
+      takeUntilDestroyed(this.destroyRef),
       debounceTime(300),
       distinctUntilChanged()
     ).subscribe(() => {

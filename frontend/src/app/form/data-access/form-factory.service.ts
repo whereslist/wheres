@@ -8,11 +8,11 @@ import {
   ValidatorFn,
   Validators
 } from "@angular/forms";
-import {FormField} from "./model/form-field";
-import {ValidatorConfig} from "./model/validator-config";
+import {FormFieldModel} from "./model/form-field.model";
+import {ValidatorConfigModel} from "./model/validator-config.model";
 import {CustomValidators} from "./custom-validators";
 import {AliasService} from "../../alias/data-access/alias.service";
-import {AsyncValidatorConfig} from "./model/async-validator-config";
+import {AsyncValidatorConfigModel} from "./model/async-validator-config.model";
 import {catchError, map, Observable, of, switchMap, timer} from "rxjs";
 
 @Injectable({
@@ -25,7 +25,7 @@ export class FormFactoryService {
   constructor(private formBuilder: FormBuilder) {
   }
 
-  public createForm(fields: FormField | FormField[]): FormGroup {
+  public createForm(fields: FormFieldModel | FormFieldModel[]): FormGroup {
 
     if (!Array.isArray(fields)) {
       fields = [fields];
@@ -52,7 +52,7 @@ export class FormFactoryService {
     return this.formBuilder.group(controls);
   }
 
-  private mapValidators(validatorConfigs: ValidatorConfig[]): ValidatorFn[] {
+  private mapValidators(validatorConfigs: ValidatorConfigModel[]): ValidatorFn[] {
     return validatorConfigs.map(config => {
       switch (config.type) {
         case 'required':
@@ -77,7 +77,7 @@ export class FormFactoryService {
     });
   }
 
-  private mapAsyncValidators(asyncValidatorConfigs: AsyncValidatorConfig[]): AsyncValidatorFn[] {
+  private mapAsyncValidators(asyncValidatorConfigs: AsyncValidatorConfigModel[]): AsyncValidatorFn[] {
     return asyncValidatorConfigs.map(config => {
       switch (config.type) {
         case 'aliasAvailable':

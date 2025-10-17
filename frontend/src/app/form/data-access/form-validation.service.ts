@@ -42,7 +42,7 @@ export class FormValidationService {
 
   /**
    * Gets the error message for a specific form control.
-   * @param field - The FormField for which to retrieve the error message.
+   * @param field - The FormFieldModel for which to retrieve the error message.
    * @param customMessages - Optional custom error messages.
    * @returns The error message as a string.
    */

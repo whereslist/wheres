@@ -8,7 +8,7 @@ import {Component} from '@angular/core';
 })
 export class UpdatePlace {
   /*
-    public formConfig!: FormConfig;
+    public formConfig!: FormConfigModel;
     public pageConfig!: PageConfig;
     public placeResponse: PlaceResponse | null = null;
 

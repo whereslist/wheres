@@ -1,6 +1,6 @@
 import {Component, inject} from '@angular/core';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
-import {FormConfig} from "../../../form/data-access/model/form-config";
+import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../page/data-access/model/page-config";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
@@ -20,7 +20,7 @@ export class UpdateGenderComponent {
     footer: 'Ao salvar, você usará seu gênero para confirmar sua identidade.'
   };
 
-  public readonly formConfig: FormConfig = {
+  public readonly formConfig: FormConfigModel = {
     fields: [
       {
         name: 'gender',

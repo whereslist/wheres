@@ -1,6 +1,6 @@
 import {Component, inject} from '@angular/core';
 import {AccountSecurityDetailService} from '../../data-access/account-secury-detail.service';
-import {FormConfig} from "../../../form/data-access/model/form-config";
+import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {NationalityService} from "../../../nationality/data-access/nationality.service";
 import {Router} from "@angular/router";
 import {PageConfig} from "../../../page/data-access/model/page-config";
@@ -21,7 +21,7 @@ export class UpdateNationalityComponent {
     footer: 'Ao salvar, você usará a nacionalidade atualizada para confirmar sua identidade.'
   };
 
-  public readonly formConfig: FormConfig = {
+  public readonly formConfig: FormConfigModel = {
     fields: [
       {
         name: 'nationalityId',

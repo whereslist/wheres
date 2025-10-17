@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
 import {MatRadioModule} from "@angular/material/radio";
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
-import {FormField} from "../../data-access/model/form-field";
+import {FormFieldModel} from "../../data-access/model/form-field.model";
 
 @Component({
   selector: 'app-control-radio-group',
@@ -15,7 +15,7 @@ import {FormField} from "../../data-access/model/form-field";
 })
 export class ControlRadioGroupComponent {
   @Input() formGroup!: FormGroup;
-  @Input() field!: FormField;
+  @Input() field!: FormFieldModel;
   @Input() options: { value: any; label: string }[] = [];
 
 }

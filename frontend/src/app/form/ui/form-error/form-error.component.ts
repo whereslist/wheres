@@ -2,7 +2,7 @@ import {AbstractControl, FormGroup, UntypedFormControl} from "@angular/forms";
 import {FormValidationService} from "../../data-access/form-validation.service";
 import {ChangeDetectionStrategy, Component, inject, Input} from "@angular/core";
 import {MatError} from "@angular/material/form-field";
-import {FormField} from "../../data-access/model/form-field";
+import {FormFieldModel} from "../../data-access/model/form-field.model";
 
 @Component({
   selector: 'app-form-error',
@@ -13,7 +13,7 @@ import {FormField} from "../../data-access/model/form-field";
 })
 export class FormErrorComponent {
   @Input() formGroup!: FormGroup;
-  @Input() field!: FormField;
+  @Input() field!: FormFieldModel;
 
   private formValidationService = inject(FormValidationService);
 

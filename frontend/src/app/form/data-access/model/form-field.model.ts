@@ -1,0 +1,125 @@
+import {ValidatorConfigModel} from "./validator-config.model";
+import {Observable} from "rxjs";
+import {AsyncValidatorConfigModel} from "./async-validator-config.model";
+
+/**
+ * @interface StaticDataSource
+ * Defines a data source where the options are provided as a static array.
+ * Ideal for short, unchanging lists (e.g., genders, statuses).
+ */
+export interface StaticDataSource {
+  type: 'static';
+  data: any[];
+}
+
+/**
+ * @interface RemoteDataSource
+ * Defines a data source that fetches a complete list of options from a remote endpoint.
+ * The `load` function should return an Observable that emits the array of items.
+ * Best for moderately sized lists that need to be fetched once.
+ */
+export interface RemoteDataSource {
+  type: 'remote';
+  load: () => Observable<any[]>;
+}
+
+/**
+ * @interface SearchDataSource
+ * Defines a data source for autocomplete fields that fetches options based on a user's search query.
+ * The `search` function takes the query string and returns an Observable of matching items.
+ * This is the most efficient method for very large datasets.
+ */
+export interface SearchDataSource {
+  type: 'remote-search';
+  search: (query: string) => Observable<any[]>;
+}
+
+/**
+ * A union type representing all possible data source configurations for a form field.
+ */
+export type FieldDataSource = StaticDataSource | RemoteDataSource | SearchDataSource;
+
+/**
+ * @interface Option
+ * Represents a single option for fields like 'radio' or 'select'.
+ */
+export interface Option {
+  value: any;
+  label: string;
+}
+
+/**
+ * @interface FormFieldModel
+ * The central configuration object that defines the structure and behavior of a single form field.
+ * This interface is used by the dynamic form components to render the appropriate input control.
+ */
+export interface FormFieldModel {
+  /** The unique identifier for the form control. This will be used as the key in the FormGroup. */
+  name: string;
+
+  /** The type of input control to render. */
+  type: 'text' | 'date' | 'password' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio' | 'photo';
+
+  /** The text that appears as the label for the form field. */
+  label: string;
+
+  /** The Material Form Field appearance style. Defaults to 'outline' if not specified. */
+  appearance?: 'outline' | 'fill';
+
+  /** A custom CSS class to apply to the field's container element for specific styling. */
+  containerClass?: string;
+
+  /** An identifier used to group multiple fields into a single visual row in the form layout. */
+  row?: string;
+
+  /** If true, the <mat-label> outside the mat-form-field will be hidden. */
+  hideLabel?: boolean;
+
+  /** If true, the space for validation messages (mat-error) will not be rendered. */
+  hideMessageValidation?: boolean;
+
+  /** An array of synchronous validator configurations for the form control. */
+  validators?: ValidatorConfigModel[];
+
+  /** An array of asynchronous validator configurations for the form control. */
+  asyncValidators?: AsyncValidatorConfigModel[];
+
+  /** The data source configuration for fields that require a list of options, like 'select' and 'autocomplete'. */
+  dataSource?: FieldDataSource;
+
+  /** The property name on the option object to use for tracking in *ngFor loops (defaults to 'id'). */
+  trackBy?: string;
+
+  /** The property name on the option object to display in the UI (defaults to 'name'). */
+  displayBy?: string;
+
+  /** An array of options for 'radio' button groups. */
+  options?: Option[];
+
+  /** A static string to display as a prefix inside the mat-form-field. */
+  textPrefix?: string;
+
+  /** A hint message displayed above the form field. */
+  hintTop?: string;
+
+  /** A hint message displayed below the form field at the end (right). */
+  hintText?: string;
+
+  /** For fields with character limits, this displays a character count (e.g., "12 / 250"). */
+  hintNumber?: number;
+
+  /** The name of an icon to display as a prefix. */
+  iconPrefix?: string;
+
+  /** The name of an icon to display as a suffix. */
+  iconSuffix?: string;
+
+  /** The placeholder text to display inside the input field. */
+  placeholder?: string;
+
+  /** The initial value for the form control. */
+  defaultValue?: any;
+
+  /** For checkbox groups, this contains an array of sub-field configurations. */
+  fields?: FormFieldModel[];
+}

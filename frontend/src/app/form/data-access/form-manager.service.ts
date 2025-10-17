@@ -2,10 +2,10 @@ import {Injectable} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {Observable} from 'rxjs';
 import {MatSnackBar} from '@angular/material/snack-bar';
-import {FormField} from './model/form-field';
+import {FormFieldModel} from './model/form-field.model';
 import {FormFactoryService} from './form-factory.service';
 import {FormValidationService} from './form-validation.service';
-import {FormConfig} from "./model/form-config";
+import {FormConfigModel} from "./model/form-config.model";
 
 @Injectable()
 export class FormManager {
@@ -19,7 +19,7 @@ export class FormManager {
   ) {
   }
 
-  initialize(fields: FormField[], initialData?: any): void {
+  initialize(fields: FormFieldModel[], initialData?: any): void {
     this.form = this.formFactory.createForm(fields);
     if (initialData) {
       this.form.patchValue(initialData);
@@ -31,7 +31,7 @@ export class FormManager {
   }
 
   handleSubmit(
-    formConfig: FormConfig,
+    formConfig: FormConfigModel,
     saveDataFn: (data: any) => Observable<any>,
     onSuccessFn?: () => void
   ): void {

@@ -1,7 +1,7 @@
 import {Component, inject} from '@angular/core';
 import {AccountService} from '../../data-access/account.service';
 import {PageConfig} from "../../../page/data-access/model/page-config";
-import {FormConfig} from "../../../form/data-access/model/form-config";
+import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {Observable} from "rxjs";
 
@@ -19,7 +19,7 @@ export class UpdatePasswordComponent {
     footer: 'Ao salvar, você usará a sua nova senha para entrar no Wheres.'
   };
 
-  public readonly formConfig: FormConfig = {
+  public readonly formConfig: FormConfigModel = {
     fields: [
       {
         name: 'password',
