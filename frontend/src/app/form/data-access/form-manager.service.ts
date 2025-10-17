@@ -1,0 +1,74 @@
+import {Injectable} from '@angular/core';
+import {FormGroup} from '@angular/forms';
+import {Observable} from 'rxjs';
+import {MatSnackBar} from '@angular/material/snack-bar';
+import {FormField} from './model/form-field';
+import {FormFactoryService} from './form-factory.service';
+import {FormValidationService} from './form-validation.service';
+import {FormConfig} from "./model/form-config";
+
+@Injectable()
+export class FormManager {
+  form!: FormGroup;
+  selectedPhoto: File | null = null;
+
+  constructor(
+    private formFactory: FormFactoryService,
+    private formValidationService: FormValidationService,
+    private _snackBar: MatSnackBar
+  ) {
+  }
+
+  initialize(fields: FormField[], initialData?: any): void {
+    this.form = this.formFactory.createForm(fields);
+    if (initialData) {
+      this.form.patchValue(initialData);
+    }
+  }
+
+  handlePhotoSelection(file: File | null): void {
+    this.selectedPhoto = file;
+  }
+
+  handleSubmit(
+    formConfig: FormConfig,
+    saveDataFn: (data: any) => Observable<any>,
+    onSuccessFn?: () => void
+  ): void {
+    if (this.form.invalid) {
+      this.formValidationService.validateAllFormFields(this.form);
+      return;
+    }
+
+    if (!saveDataFn) {
+      console.error("A função 'saveData' não foi fornecida.");
+      return;
+    }
+
+    const formData = this.form.getRawValue();
+    let payload: any = formData;
+
+    const hasPhotoField = formConfig.fields.some(f => f.type === 'photo');
+    if (hasPhotoField && this.selectedPhoto) {
+      const data = new FormData();
+      Object.keys(formData).forEach(key => data.append(key, formData[key]));
+      data.append('file', this.selectedPhoto);
+      payload = data;
+    }
+
+    saveDataFn(payload).subscribe({
+      next: () => {
+        if (onSuccessFn) {
+          onSuccessFn();
+        } else {
+          this._snackBar.open('Salvo com sucesso.', 'Ok');
+        }
+        this.form.markAsPristine();
+      },
+      error: (err) => {
+        this._snackBar.open('Erro ao salvar.', 'Fechar');
+        console.error(err);
+      }
+    });
+  }
+}

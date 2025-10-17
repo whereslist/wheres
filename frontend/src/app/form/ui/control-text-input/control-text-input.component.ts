@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
 import {MatInputModule} from "@angular/material/input";
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {MatIconModule} from "@angular/material/icon";
@@ -14,6 +14,7 @@ import {IconComponent} from "../../../shared/ui/icon/icon.component";
     IconComponent,
     FormErrorComponent
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './control-text-input.component.html',
   styleUrl: './control-text-input.component.css'
 })

@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, Component, Input, OnInit} from '@angular/core';
 import {FormErrorComponent} from "../form-error/form-error.component";
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {MatInputModule} from "@angular/material/input";
@@ -17,6 +17,7 @@ import {MatIconModule} from "@angular/material/icon";
     MatIconButton,
     MatIconModule
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './control-password.component.html',
   styleUrl: './control-password.component.css'
 })

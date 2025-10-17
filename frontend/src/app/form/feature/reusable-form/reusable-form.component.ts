@@ -2,22 +2,22 @@ import {FormGroup} from "@angular/forms";
 import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from "@angular/core";
 import {FormField} from "../../data-access/model/form-field";
 import {ControlAutocompleteComponent} from "../../ui/control-autocomplete/control-autocomplete.component";
-import {FormCheckboxComponent} from "../../ui/control-checkbox/form-checkbox.component";
+import {ControlCheckboxComponent} from "../../ui/control-checkbox/control-checkbox.component";
 import {ControlPasswordComponent} from "../../ui/control-password/control-password.component";
 import {ControlPhotoComponent} from "../../ui/control-photo/control-photo.component";
-import {FormRadioGroupComponent} from "../../ui/control-radio-group/form-radio-group.component";
-import {FormSelectComponent} from "../../ui/control-select/form-select.component";
+import {ControlRadioGroupComponent} from "../../ui/control-radio-group/control-radio-group.component";
+import {ControlSelectComponent} from "../../ui/control-select/control-select.component";
 import {ControlTextInputComponent} from "../../ui/control-text-input/control-text-input.component";
 
 @Component({
   selector: 'app-reusable-form',
   imports: [
     ControlAutocompleteComponent,
-    FormCheckboxComponent,
+    ControlCheckboxComponent,
     ControlPasswordComponent,
     ControlPhotoComponent,
-    FormRadioGroupComponent,
-    FormSelectComponent,
+    ControlRadioGroupComponent,
+    ControlSelectComponent,
     ControlTextInputComponent
   ],
   templateUrl: './reusable-form.component.html',

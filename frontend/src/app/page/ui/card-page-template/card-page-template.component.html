@@ -1,47 +1,54 @@
+<!-- card-page-template.component.html (VERSÃO CORRIGIDA E FINAL) -->
 <div class="card-container">
   <mat-card>
     <mat-card-content>
-      <mat-card-header>
-        @if (currentPageIndex > 0) {
-          <div class="back-button">
-            <button (click)="goToPreviousPage()" mat-icon-button aria-label="Voltar">
-              <mat-icon>arrow_back</mat-icon>
-            </button>
-          </div>
-        }
-        <div class="text-header">
-          <mat-card-title>
-            @if (titleComponent) {
-              <ng-container *ngComponentOutlet="titleComponent"></ng-container>
-            } @else {
-              <ng-template>{{ currentStepPageConfig.title }}</ng-template>
-            }
-          </mat-card-title>
-          <mat-card-subtitle>{{ currentStepPageConfig.subtitle }}</mat-card-subtitle>
-        </div>
-      </mat-card-header>
-
-      <form [formGroup]="currentFormGroup" (ngSubmit)="isLastStep ? handleFormSubmit() : goToNextPage()">
-        <div class="input-group">
-          <app-reusable-form
-            [form]="currentFormGroup"
-            [fields]="currentStepFormConfig.fields"
-            (photoSelected)="handlePhotoSelection($event)">
-          </app-reusable-form>
-        </div>
-        <mat-card-actions class="button-actions">
-          @if (!isLastStep) {
-            <button type="submit" mat-raised-button color="warn">Próximo</button>
-          } @else {
-            <button type="submit" mat-raised-button color="warn" [disabled]="currentFormGroup.invalid">
-              {{ currentStepPageConfig.buttonMessage }}
-            </button>
+      @if (wizardState.currentPageConfig$ | async; as pageConfig) {
+        <mat-card-header>
+          @if ((wizardState.currentIndex$ | async)! > 0) {
+            <div class="back-button">
+              <button (click)="wizardState.goToPrevious()" mat-icon-button aria-label="Voltar">
+                <mat-icon>arrow_back</mat-icon>
+              </button>
+            </div>
           }
-        </mat-card-actions>
-      </form>
-      <mat-card-footer>
-        {{ currentStepPageConfig.footer }}
-      </mat-card-footer>
+          <div class="text-header">
+            <mat-card-title>
+              @if (titleComponent) {
+                <ng-container *ngComponentOutlet="titleComponent"></ng-container>
+              } @else {
+                {{ pageConfig.title }}
+              }
+            </mat-card-title>
+            <mat-card-subtitle>{{ pageConfig.subtitle }}</mat-card-subtitle>
+          </div>
+        </mat-card-header>
+
+        @if (wizardState.currentForm$ | async; as currentForm) {
+          <form [formGroup]="currentForm" (ngSubmit)="onFormSubmit()">
+            <div class="input-group">
+              @if (wizardState.currentFormConfig$ | async; as formConfig) {
+                <app-reusable-form
+                  [form]="currentForm"
+                  [fields]="formConfig.fields"
+                  (photoSelected)="wizardState.selectedPhoto = $event">
+                </app-reusable-form>
+              }
+            </div>
+            <mat-card-actions class="button-actions">
+              @if (wizardState.isLastStep$ | async) {
+                <button type="submit" mat-raised-button color="warn" [disabled]="!wizardState.isEntireFormValid()">
+                  {{ pageConfig.buttonMessage }}
+                </button>
+              } @else {
+                <button type="submit" mat-raised-button color="warn">Próximo</button>
+              }
+            </mat-card-actions>
+          </form>
+        }
+        <mat-card-footer>
+          {{ pageConfig.footer }}
+        </mat-card-footer>
+      }
     </mat-card-content>
   </mat-card>
 </div>

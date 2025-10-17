@@ -1,8 +1,11 @@
-// card-page-template.component.ts
-import {Component, Input, OnInit, Type} from "@angular/core";
-import {FormGroup, ReactiveFormsModule} from "@angular/forms";
+import {Component, inject, Input, OnDestroy, OnInit, Type} from "@angular/core";
+import {PageConfig} from "../../data-access/model/page-config";
+import {FormConfig} from "../../../form/data-access/model/form-config";
+import {Observable, Subject, takeUntil} from "rxjs";
+import {FormValidationService} from "../../../form/data-access/form-validation.service";
+import {MatSnackBar} from "@angular/material/snack-bar";
+import {ReusableFormComponent} from "../../../form/feature/reusable-form/reusable-form.component";
 import {MatButton, MatIconButton} from "@angular/material/button";
-import {BaseFormPageComponent} from "../base-form-page/base-form.component";
 import {
   MatCard,
   MatCardActions,
@@ -12,52 +15,85 @@ import {
   MatCardSubtitle,
   MatCardTitle
 } from "@angular/material/card";
-import {NgComponentOutlet} from "@angular/common";
-import {PageConfig} from "../../data-access/model/page-config";
-import {FormConfig} from "../../../form/data-access/model/form-config";
-import {ReusableFormComponent} from "../../../form/feature/reusable-form/reusable-form.component";
+import {ReactiveFormsModule} from "@angular/forms";
+import {AsyncPipe, NgComponentOutlet} from "@angular/common";
 import {MatIcon} from "@angular/material/icon";
+import {FormWizardState} from "../../../form/data-access/form-wizard-state.service";
 
 @Component({
   selector: 'app-card-page-template',
-  standalone: true,
   imports: [
-    ReusableFormComponent,
-    ReactiveFormsModule,
-    MatIcon,
-    MatButton,
-    MatCard,
-    MatCardContent,
-    MatCardFooter,
-    MatCardHeader,
-    MatCardSubtitle,
-    MatCardTitle,
-    MatCardActions,
-    NgComponentOutlet,
-    MatIconButton
+    ReusableFormComponent, ReactiveFormsModule, MatIcon, MatButton, MatCard,
+    MatCardContent, MatCardFooter, MatCardHeader, MatCardSubtitle,
+    MatCardTitle, MatCardActions, NgComponentOutlet, MatIconButton,
+    AsyncPipe
   ],
   templateUrl: './card-page-template.component.html',
-  styleUrl: './card-page-template.component.css'
+  styleUrl: './card-page-template.component.css',
+  providers: [FormWizardState]
 })
-export class CardPageTemplateComponent extends BaseFormPageComponent implements OnInit {
+export class CardPageTemplateComponent implements OnInit, OnDestroy {
 
+  @Input() pageConfig!: PageConfig;
+  @Input() formConfig!: FormConfig;
   @Input() pageSteps: PageConfig[] = [];
   @Input() formSteps: FormConfig[] = [];
+  @Input() initialData?: any;
+  @Input() saveData!: (data: any) => Observable<any>;
+  @Input() onSuccess?: () => void;
 
-  currentPageIndex = 0;
-  forms: FormGroup[] = [];
+  public wizardState = inject(FormWizardState);
+  private _snackBar = inject(MatSnackBar);
+  private formValidationService = inject(FormValidationService);
 
-  override handleFormSubmit(): void {
-    const isAllStepsValid = this.forms.every(f => f.valid);
+  public isLastStep = false;
+  private destroy$ = new Subject<void>();
 
-    if (!isAllStepsValid) {
-      this.forms.forEach(formStep => this.formValidationService.validateAllFormFields(formStep));
+  ngOnInit(): void {
+    const pageSteps = this.pageSteps?.length ? this.pageSteps : [this.pageConfig];
+    const formSteps = this.formSteps?.length ? this.formSteps : [this.formConfig];
+    this.wizardState.initialize(pageSteps, formSteps, this.initialData);
+
+    this.wizardState.isLastStep$.pipe(
+      takeUntil(this.destroy$)
+    ).subscribe(value => {
+      this.isLastStep = value;
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  onFormSubmit(): void {
+    if (this.isLastStep) {
+      this.handleFinalSubmit();
+    } else {
+      this.wizardState.goToNext();
+    }
+  }
+
+  get titleComponent(): Type<any> | null {
+    const currentIndex = this.wizardState['currentIndexSub'].value;
+    let title: string | Type<any> | null = null;
+
+    if (this.pageSteps?.length > 0) {
+      title = this.pageSteps[currentIndex]?.title;
+    } else {
+      title = this.pageConfig?.title;
+    }
+
+    return typeof title === 'function' ? title : null;
+  }
+
+  private handleFinalSubmit(): void {
+    if (!this.wizardState.isEntireFormValid()) {
+      this.wizardState['forms'].forEach(form => this.formValidationService.validateAllFormFields(form));
       return;
     }
 
-    const combinedData = this.forms.reduce((acc, formStep) => {
-      return {...acc, ...formStep.getRawValue()};
-    }, {});
+    const combinedData = this.wizardState.getCombinedData();
 
     this.saveData(combinedData).subscribe({
       next: () => {
@@ -66,76 +102,12 @@ export class CardPageTemplateComponent extends BaseFormPageComponent implements 
         } else {
           this._snackBar.open('Salvo com sucesso.', 'Ok');
         }
-        this.forms.forEach(f => f.markAsPristine());
+        this.wizardState.markAllAsPristine();
       },
       error: (err) => {
-        this._snackBar.open('Erro.', 'Fechar');
+        this._snackBar.open('Erro ao salvar.', 'Fechar');
         console.error(err);
       }
     });
-  }
-
-
-  override ngOnInit(): void {
-    if (!this.formSteps || this.formSteps.length === 0) {
-      this.formSteps = [this.formConfig];
-      this.pageSteps = [this.pageConfig];
-    }
-
-    // Cria um FormGroup para cada passo
-    this.forms = this.formSteps.map(step => this.formFactory.createForm(step.fields));
-
-    // O 'form' da classe base pode apontar para o formulário atual
-    this.form = this.currentFormGroup;
-
-    if (this.initialData) {
-      this.forms.forEach(f => f.patchValue(this.initialData, {emitEvent: false}));
-    }
-  }
-
-  get currentStepPageConfig(): PageConfig {
-    return this.pageSteps[this.currentPageIndex] || this.pageConfig;
-  }
-
-  get currentStepFormConfig(): FormConfig {
-    return this.formSteps[this.currentPageIndex] || this.formConfig;
-  }
-
-  // Getter para o FormGroup do passo atual
-  get currentFormGroup(): FormGroup {
-    return this.forms[this.currentPageIndex];
-  }
-
-  get isLastStep(): boolean {
-    return this.currentPageIndex === this.formSteps.length - 1;
-  }
-
-  // Verifica se todos os formulários até o último são válidos
-  get isEntireFormValid(): boolean {
-    return this.forms.every(f => f.valid);
-  }
-
-  get titleComponent(): Type<any> | null {
-    const title = this.currentStepPageConfig.title;
-    return typeof title === 'function' ? title : null;
-  }
-
-  goToNextPage(): void {
-    if (this.currentFormGroup.invalid) {
-      this.formValidationService.validateAllFormFields(this.currentFormGroup);
-      return;
-    }
-
-    if (!this.isLastStep) {
-      this.currentPageIndex++;
-      this.form = this.currentFormGroup; // Atualiza a referência do form base
-    }
-  }
-
-  goToPreviousPage(): void {
-    if (this.currentPageIndex > 0) {
-      this.currentPageIndex--;
-      this.form = this.currentFormGroup; // Atualiza a referência do form base
-    }
   }
 }

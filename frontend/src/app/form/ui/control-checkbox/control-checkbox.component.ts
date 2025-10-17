@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
 import {MatCheckboxModule} from "@angular/material/checkbox";
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {FormField} from "../../data-access/model/form-field";
@@ -13,10 +13,11 @@ import {IconComponent} from "../../../shared/ui/icon/icon.component";
     FormErrorComponent,
     IconComponent,
   ],
-  templateUrl: './form-checkbox.component.html',
-  styleUrl: './form-checkbox.component.css'
+  templateUrl: './control-checkbox.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './control-checkbox.component.css'
 })
-export class FormCheckboxComponent {
+export class ControlCheckboxComponent {
   @Input() formGroup!: FormGroup;
   @Input() field!: FormField;
 }

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
+import {ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output} from '@angular/core';
 import {ReactiveFormsModule} from "@angular/forms";
 import {MatDialog} from "@angular/material/dialog";
 import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
@@ -14,6 +14,7 @@ import {MatButton} from "@angular/material/button";
     MatIconModule,
     MatButton
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './control-photo.component.html',
   styleUrl: './control-photo.component.css'
 })

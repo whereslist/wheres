@@ -1,27 +1,14 @@
-import {AfterViewInit, Component, Input, ViewChild, ViewContainerRef} from '@angular/core';
+import {Component, Input, OnChanges, SimpleChanges, Type} from '@angular/core';
 import {FormConfig} from "../../../form/data-access/model/form-config";
 import {PageConfig} from "../../data-access/model/page-config";
 import {DetailsPageTemplateComponent} from "../details-page-template/details-page-template.component";
-import {
-  AccordionDetailsPageTemplateComponent
-} from "../accordion-details-page-template/accordion-details-page-template.component";
 import {Observable} from "rxjs";
 import {CardPageTemplateComponent} from "../card-page-template/card-page-template.component";
-
-interface DynamicPageComponentInstance {
-  formConfig: FormConfig;
-  pageConfig: PageConfig;
-  pageSteps?: PageConfig[];
-  formSteps?: FormConfig[];
-  initialData?: any;
-  saveData?: (data: any) => Observable<any>;
-  onSuccess?: () => void;
-}
+import {NgComponentOutlet} from "@angular/common";
 
 const PAGE_REGISTRY = new Map<string, any>(
   [
     ['details', DetailsPageTemplateComponent],
-    ['accordion', AccordionDetailsPageTemplateComponent],
     ['card', CardPageTemplateComponent]
   ]
 );
@@ -31,12 +18,14 @@ export function getRegisteredPage(type: string) {
 }
 
 @Component({
-    selector: 'dynamic-page',
-    imports: [],
-    templateUrl: './dynamic-page.component.html',
-    styleUrl: './dynamic-page.component.css'
+  selector: 'dynamic-page',
+  imports: [
+    NgComponentOutlet
+  ],
+  templateUrl: './dynamic-page.component.html',
+  styleUrl: './dynamic-page.component.css'
 })
-export class DynamicPageComponent implements AfterViewInit {
+export class DynamicPageComponent implements OnChanges {
 
   @Input() pageConfig!: PageConfig;
   @Input() formConfig!: FormConfig;
@@ -46,25 +35,26 @@ export class DynamicPageComponent implements AfterViewInit {
   @Input() saveData!: (data: any) => Observable<any>;
   @Input() onSuccess?: () => void;
 
-  @ViewChild('pageContainer', {read: ViewContainerRef, static: true})
-  pageContainer!: ViewContainerRef;
+  public componentToLoad: Type<any> | null = null;
+  public componentInputs: Record<string, unknown> = {};
 
-  ngAfterViewInit() {
-    this.pageContainer.clear();
+  ngOnChanges(changes: SimpleChanges): void {
+    this.updateDynamicComponent();
+  }
 
-    const component = getRegisteredPage(this.pageConfig?.type || this.pageSteps?.[0]?.type || '');
-    if (component) {
-      const componentRef = this.pageContainer.createComponent(component);
-      const instance = componentRef.instance as DynamicPageComponentInstance;
+  private updateDynamicComponent(): void {
+    const type = this.pageConfig?.type || this.pageSteps?.[0]?.type || '';
+    this.componentToLoad = getRegisteredPage(type);
 
-      instance.pageConfig = this.pageConfig;
-      instance.formConfig = this.formConfig;
-      instance.pageSteps = this.pageSteps;
-      instance.formSteps = this.formSteps;
-      instance.initialData = this.initialData;
-      instance.saveData = this.saveData;
-      instance.onSuccess = this.onSuccess;
-    }
+    this.componentInputs = {
+      pageConfig: this.pageConfig,
+      formConfig: this.formConfig,
+      initialData: this.initialData,
+      pageSteps: this.pageSteps,
+      formSteps: this.formSteps,
+      saveData: this.saveData,
+      onSuccess: this.onSuccess,
+    };
   }
 
 }

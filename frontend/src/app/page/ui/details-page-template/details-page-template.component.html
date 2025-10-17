@@ -11,11 +11,11 @@
   <p>{{ pageConfig.description }}</p>
 }
 <div class="margin-container">
-  <form [formGroup]="form" (ngSubmit)="handleFormSubmit()">
+  <form [formGroup]="formManager.form" (ngSubmit)="submit()">
     <app-reusable-form
-      [form]="form"
+      [form]="formManager.form"
       [fields]="this.formConfig.fields"
-      (photoSelected)="handlePhotoSelection($event)">
+      (photoSelected)="formManager.handlePhotoSelection($event)">
     </app-reusable-form>
     <div class="button-container">
       <button type="submit" mat-raised-button color="warn">Salvar</button>

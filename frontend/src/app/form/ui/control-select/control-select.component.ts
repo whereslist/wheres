@@ -1,4 +1,4 @@
-import {Component, inject, Input, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject, Input, OnInit} from '@angular/core';
 import {FormGroup, FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {FormField} from "../../data-access/model/form-field";
 import {MatFormField, MatHint, MatLabel} from "@angular/material/form-field";
@@ -18,10 +18,11 @@ import {IconComponent} from "../../../shared/ui/icon/icon.component";
     MatHint,
     IconComponent
   ],
-  templateUrl: './form-select.component.html',
-  styleUrl: './form-select.component.css'
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './control-select.component.html',
+  styleUrl: './control-select.component.css'
 })
-export class FormSelectComponent implements OnInit {
+export class ControlSelectComponent implements OnInit {
 
   @Input() formGroup!: FormGroup;
   @Input() field!: FormField;

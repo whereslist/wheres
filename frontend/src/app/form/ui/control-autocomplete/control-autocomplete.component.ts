@@ -1,4 +1,4 @@
-import {Component, inject, Input, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, Component, DestroyRef, inject, Input, OnInit} from '@angular/core';
 import {AsyncPipe, CommonModule} from "@angular/common";
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {MatAutocompleteModule, MatAutocompleteTrigger} from "@angular/material/autocomplete";
@@ -7,6 +7,7 @@ import {FormField} from "../../data-access/model/form-field";
 import {catchError, debounceTime, distinctUntilChanged, Observable, of, startWith, switchMap} from "rxjs";
 import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
 import {IconComponent} from "../../../shared/ui/icon/icon.component";
+import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 
 @Component({
   selector: 'app-control-autocomplete',
@@ -19,6 +20,7 @@ import {IconComponent} from "../../../shared/ui/icon/icon.component";
     ReactiveFormsModule,
     IconComponent
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './control-autocomplete.component.html',
   styleUrl: './control-autocomplete.component.css'
 })
@@ -28,6 +30,7 @@ export class ControlAutocompleteComponent implements OnInit {
   @Input() field!: FormField;
 
   public filteredItems$!: Observable<any[]>;
+  private destroyRef = inject(DestroyRef);
   private remoteData: any[] = [];
   private sharedLanguageService = inject(SharedLanguageService);
 
@@ -81,6 +84,7 @@ export class ControlAutocompleteComponent implements OnInit {
 
   private subscribeToLanguageChanges(): void {
     this.sharedLanguageService.getLanguageChange().pipe(
+      takeUntilDestroyed(this.destroyRef),
       distinctUntilChanged()
     ).subscribe(() => {
       const control = this.formGroup.controls[this.field.name];

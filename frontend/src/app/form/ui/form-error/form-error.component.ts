@@ -1,12 +1,13 @@
 import {AbstractControl, FormGroup, UntypedFormControl} from "@angular/forms";
 import {FormValidationService} from "../../data-access/form-validation.service";
-import {Component, inject, Input} from "@angular/core";
+import {ChangeDetectionStrategy, Component, inject, Input} from "@angular/core";
 import {MatError} from "@angular/material/form-field";
 import {FormField} from "../../data-access/model/form-field";
 
 @Component({
   selector: 'app-form-error',
   imports: [MatError],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './form-error.component.html',
   styleUrl: './form-error.component.css',
 })

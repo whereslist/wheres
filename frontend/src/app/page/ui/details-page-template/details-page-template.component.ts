@@ -1,13 +1,16 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, Input, OnInit} from '@angular/core';
 import {ReusableFormComponent} from "../../../form/feature/reusable-form/reusable-form.component";
 import {ReactiveFormsModule} from "@angular/forms";
 import {MatButton} from "@angular/material/button";
-import {BaseFormPageComponent} from "../base-form-page/base-form.component";
 import {ButtonComponent} from "../../../button/ui/button/button.component";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
+import {FormManager} from "../../../form/data-access/form-manager.service";
+import {PageConfig} from "../../data-access/model/page-config";
+import {Observable} from "rxjs";
+import {FormConfig} from "../../../form/data-access/model/form-config";
 
 @Component({
-  selector: 'details-page-template',
+  selector: 'app-details-page-template',
   imports: [
     ReusableFormComponent,
     ReactiveFormsModule,
@@ -15,13 +18,28 @@ import {NavigationService} from "../../../shared/data-access/navigation.service"
     ButtonComponent
   ],
   templateUrl: './details-page-template.component.html',
-  styleUrl: './details-page-template.component.css'
+  styleUrl: './details-page-template.component.css',
+  providers: [FormManager]
 })
-export class DetailsPageTemplateComponent extends BaseFormPageComponent {
+export class DetailsPageTemplateComponent implements OnInit {
+  @Input() pageConfig!: PageConfig;
+  @Input() formConfig!: FormConfig;
+  @Input() initialData?: any;
+  @Input() saveData!: (data: any) => Observable<any>;
+  @Input() onSuccess?: () => void;
 
+  public formManager: FormManager = inject(FormManager);
   private navigationService: NavigationService = inject(NavigationService);
 
+  ngOnInit(): void {
+    this.formManager.initialize(this.formConfig.fields, this.initialData);
+  }
+
+  submit(): void {
+    this.formManager.handleSubmit(this.formConfig, this.saveData, this.onSuccess);
+  }
+
   goBack(): void {
-    return this.navigationService.back();
+    this.navigationService.back();
   }
 }
