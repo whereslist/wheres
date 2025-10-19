@@ -44,6 +44,7 @@ public class MapboxClient implements GeocodingGateway {
                 .uri(uriBuilder -> {
                             uriBuilder.path("/forward")
                                     .queryParam("q", query)
+                                    .queryParam("autocomplete", false)
                                     .queryParam("access_token", this.accessToken)
                                     .queryParam("types", effectiveTypes);
                             if (country != null && !country.isBlank()) {
@@ -64,6 +65,40 @@ public class MapboxClient implements GeocodingGateway {
                 )
                 .doOnError(ex -> !(ex instanceof WebClientResponseException), ex ->
                         log.error("Communication error with Mapbox API. Query: '{}'", query, ex)
+                );
+    }
+
+    @Override
+    public Mono<MapboxResponseV6> reverse(Double longitude, Double latitude, String country, String language, String types) {
+        final String effectiveTypes = (types != null && !types.isBlank())
+                ? types
+                : "country,region,postcode,district,place,locality,neighborhood,street,address";
+
+        return this.webClient.get()
+                .uri(uriBuilder -> {
+                            uriBuilder.path("/reverse")
+                                    .queryParam("longitude", longitude.toString())
+                                    .queryParam("latitude", latitude.toString())
+                                    .queryParam("access_token", this.accessToken)
+                                    .queryParam("types", effectiveTypes);
+                            if (country != null && !country.isBlank()) {
+                                uriBuilder.queryParam("country", country);
+                            }
+                            if (language != null && !language.isBlank()) {
+                                uriBuilder.queryParam("language", language);
+                            }
+                            return uriBuilder.build();
+                        }
+                )
+                .retrieve()
+                .bodyToMono(MapboxResponseV6.class)
+                .doOnSubscribe(subscription -> log.info("Sending reverse geocoding request to Mapbox with coords: [{},{}]", longitude, latitude))
+                .doOnError(WebClientResponseException.class, ex ->
+                        log.error("Error in Mapbox API response. Status: {}, Body: {}",
+                                ex.getStatusCode(), ex.getResponseBodyAsString(), ex)
+                )
+                .doOnError(ex -> !(ex instanceof WebClientResponseException), ex ->
+                        log.error("Communication error with Mapbox API. Coords: [{},{}]", longitude, latitude, ex)
                 );
     }
 }

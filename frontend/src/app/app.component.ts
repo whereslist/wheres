@@ -24,6 +24,19 @@ import {BreakpointObserver, Breakpoints} from "@angular/cdk/layout";
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
+
+  private readonly poem = `
+  Est-elle almée ?... aux premières heures bleues
+  Se détruira-t-elle comme les fleurs feues ?...
+  Devant la splendide étendue où l’on sente
+  Souffler la ville énormément florissante !
+
+  C’est trop beau ! c’est trop beau ! mais c’est nécessaire
+  — Pour la Pêcheuse et la chanson du Corsaire,
+  Et aussi puisque les derniers masques crurent
+  Encore aux fêtes de nuit sur la mer pure !
+  `;
+
   private sharedAccountService = inject(SharedAccountService);
   private localStorageService = inject(LocalStorageService);
   private router = inject(Router);
@@ -34,6 +47,7 @@ export class AppComponent implements OnInit {
   layout: 'main' | 'public' | 'settings' | null = null;
 
   ngOnInit() {
+    console.log(this.poem);
     this.sharedAccountService.user$.subscribe(user => {
       if (user?.user.accountPreference?.language.languageCode != null) {
         this.localStorageService.setItem('ws_lang', user!.user.accountPreference.language.languageCode);

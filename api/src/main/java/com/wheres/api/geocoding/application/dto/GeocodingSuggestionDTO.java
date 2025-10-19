@@ -4,5 +4,7 @@ public record GeocodingSuggestionDTO(
         String fullAddress,
         String featureType,
         String name,
-        MapboxContextV6 context
+        MapboxContextV6 context,
+        Double longitude,
+        Double latitude
 ) {}

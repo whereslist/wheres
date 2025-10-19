@@ -25,9 +25,9 @@ public class AddressPresenter {
         var streetDTO = new StreetResponseDTO(address.getStreet().getName(), address.getStreet().getPostalCode().getCode());
         var neighborhoodDTO = new NeighborhoodResponseDTO(address.getStreet().getNeighborhood().getName());
         var localityDTO = new LocalityResponseDTO(address.getStreet().getLocality().getName());
-        var cityDTO = new CityResponseDTO(address.getStreet().getLocality().getCity().getName());
-        var regionDTO = new RegionResponseDTO(address.getStreet().getLocality().getCity().getRegion().getName(currentUserLocale));
-        var countryDTO = new CountryResponseDTO(address.getStreet().getLocality().getCity().getRegion().getCountry().getCountryCodeAlpha3(), address.getStreet().getLocality().getCity().getRegion().getCountry().getName(currentUserLocale));
+        var cityDTO = new CityResponseDTO(address.getStreet().getCity().getName());
+        var regionDTO = new RegionResponseDTO(address.getStreet().getCity().getRegion().getName(currentUserLocale));
+        var countryDTO = new CountryResponseDTO(address.getStreet().getCity().getRegion().getCountry().getCountryCodeAlpha3(), address.getStreet().getCity().getRegion().getCountry().getName(currentUserLocale));
 
         return new AddressResponseDTO(
                 address.getId(),

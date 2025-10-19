@@ -7,9 +7,9 @@ import {PageConfigModel} from "../../../page/data-access/model/page-config.model
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Observable} from "rxjs";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
-import {AddressService} from "../../../address/data-access/address.service";
 import {CategoryService} from "../../../category/data-access/category.service";
 import {CountryService} from "../../../country/data-access/country.service";
+import {GeocodingService} from "../../../geocoding/data-access/geocoding.service";
 
 @Component({
   selector: 'app-create-place',
@@ -72,7 +72,6 @@ export class CreatePlaceComponent {
         appearance: 'fill',
         row: 'address-row',
         containerClass: 'field-container width-25',
-        defaultValue: { id: 'd82c9280-5d78-4112-8333-2794a47024cd', name: 'Brazil' },
         disabled: true,
         dataSource: {
           type: 'remote',
@@ -80,29 +79,37 @@ export class CreatePlaceComponent {
         },
       },
       {
-        name: 'address',
+        name: 'street',
         type: 'autocomplete',
-        label: 'Endereço',
+        label: 'Rua',
         iconPrefix: 'place',
         appearance: 'fill',
         row: 'address-row',
         dataSource: {
           type: 'remote-search',
-          search: (q: string) => this.addressService.search(q, 'BR', 'pt', 'street')
+          search: (q: string) => this.geocodingService.forwardGeocoding(q,
+            'BR',
+            'pt',
+            'street'
+          )
         },
         trackBy: 'fullAddress',
         displayBy: 'fullAddress',
       },
       {
-        name: 'locationPicker', // O nome do campo do mapa (não armazena valor)
+        name: 'locationPicker',
         type: 'map',
         label: 'Encontre no mapa',
-        // 2. Mapeie quais campos este mapa deve atualizar
+        dataSource: {
+          type: 'reverse-geocode',
+          search: (lng: number, lat: number) =>
+            this.geocodingService.reverseGeocoding(lng, lat, 'BR', 'pt', 'street')
+        },
         mapUpdateFields: {
-          address: 'address', // O nome do campo 'fullAddress' neste form
-          city: 'city',
-          state: 'state',
-          zipCode: 'zipCode'
+          fullAddress: 'street',
+          place: 'city',
+          region: 'state',
+          postcode: 'postcode'
         }
       },
       {
@@ -140,7 +147,7 @@ export class CreatePlaceComponent {
 
   private placeService = inject(PlaceService);
   private categoryService = inject(CategoryService);
-  private addressService = inject(AddressService);
+  private geocodingService = inject(GeocodingService);
   private countryService = inject(CountryService);
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);

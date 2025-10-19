@@ -15,13 +15,13 @@ import java.util.stream.Collectors;
 
 @Service
 @Validated
-public class SearchAddressUseCase {
+public class ForwardGeocodeUseCase {
 
-    private static final Logger log = LoggerFactory.getLogger(SearchAddressUseCase.class);
+    private static final Logger log = LoggerFactory.getLogger(ForwardGeocodeUseCase.class);
 
     private final GeocodingGateway geocodingGateway;
 
-    public SearchAddressUseCase(GeocodingGateway geocodingGateway) {
+    public ForwardGeocodeUseCase(GeocodingGateway geocodingGateway) {
         this.geocodingGateway = geocodingGateway;
     }
 
@@ -40,13 +40,33 @@ public class SearchAddressUseCase {
                 .defaultIfEmpty(Collections.emptyList());
     }
 
+    /**
+     * Mapeia um objeto MapboxFeatureV6 para o DTO de sugestão,
+     * incluindo as coordenadas de geometria.
+     */
     private GeocodingSuggestionDTO mapToSuggestionDTO(MapboxFeatureV6 feature) {
         var properties = feature.properties();
+        var geometry = feature.geometry();
+
+        Double longitude = null;
+        Double latitude = null;
+
+        // Extrai as coordenadas com segurança
+        if (geometry != null && "Point".equals(geometry.type()) && geometry.coordinates() != null && geometry.coordinates().size() == 2) {
+            longitude = geometry.coordinates().get(0);
+            latitude = geometry.coordinates().get(1);
+        } else {
+            log.warn("Feature '{}' is missing valid geometry or coordinates.", properties.name());
+        }
+
+        // Chama o construtor do DTO atualizado (com 6 argumentos)
         return new GeocodingSuggestionDTO(
                 properties.fullAddress(),
                 properties.featureType(),
                 properties.name(),
-                properties.context()
+                properties.context(),
+                longitude,
+                latitude
         );
     }
 

@@ -19,5 +19,4 @@ public class Locality implements Serializable {
     private static final long serialVersionUID = 1312963414644435632L;
     private Long id;
     private String name;
-    private City city;
 }

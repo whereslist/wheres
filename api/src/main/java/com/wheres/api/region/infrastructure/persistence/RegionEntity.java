@@ -36,16 +36,12 @@ public class RegionEntity {
     @Column(updatable = false, nullable = false)
     private UUID id;
 
-    private int initialPostalCodeRange;
-
-    private int finalPostalCodeRange;
-
     @Column(length = 100, nullable = false)
     @NotBlank
     private String name;
 
     /**
-     * The region code e.g. "SP" is the code for São Paulo or "CA" is the code for California.
+     * The region code e.g. "CA" is the code for California.
      */
     @Column(length = 4, nullable = false)
     @Length(min = 1, max = 4)
@@ -75,5 +71,9 @@ public class RegionEntity {
     @Column(length = 7, nullable = false)
     @Length(min = 1, max = 7)
     String regionFullCode;
+
+    private int initialPostalCodeRange;
+
+    private int finalPostalCodeRange;
 
 }

@@ -14,6 +14,8 @@
 /** Width utility classes for containerClass */
 .width-auto { flex: 0 1 auto; }
 .width-fill { flex: 1 1 0; }
+.width-5  { flex: 0 0 calc(5% - 14px); }
+.width-10 { flex: 0 0 calc(10% - 13px); }
 .width-25 { flex: 0 0 calc(25% - 12px); }
 .width-33 { flex: 0 0 calc(33.33% - 11px); }
 .width-50 { flex: 0 0 calc(50% - 8px); }

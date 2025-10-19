@@ -13,10 +13,12 @@ import org.mapstruct.Mapping;
 )
 public interface StreetMapper {
 
+    @Mapping(source ="cityEntity", target = "city")
     @Mapping(source = "localityEntity", target = "locality")
     @Mapping(source = "postalCodeEntity", target = "postalCode")
     Street toDomain(StreetEntity entity);
 
+    @Mapping(source = "city", target = "cityEntity")
     @Mapping(source = "locality", target = "localityEntity")
     @Mapping(source = "postalCode", target = "postalCodeEntity")
     StreetEntity toEntity(Street street);

@@ -96,6 +96,9 @@ export class ControlAutocompleteComponent implements OnInit {
     if (!data) {
       return '';
     }
+    if (typeof data === 'string') {
+      return data;
+    }
     const displayKey = this.field.displayBy || 'name';
     return data[displayKey] || '';
   }

@@ -3,4 +3,6 @@ export interface GeocodingSuggestionDto {
   featureType: string;
   name: string;
   context: any;
+  latitude: number;
+  longitude: number;
 }

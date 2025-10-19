@@ -6,7 +6,6 @@ import com.wheres.api.locality.infrastructure.mapper.LocalityMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import java.util.List;
 import java.util.Optional;
 
 @Validated
@@ -28,19 +27,4 @@ public class JpaLocalityRepository implements LocalityRepository {
                 .map(localityMapper::toDomain);
     }
 
-    @Override
-    public Optional<Locality> findByNameAndCityId(String name, Long cityId) {
-        return springDataLocalityRepository
-                .findByNameAndCityId(name, cityId)
-                .map(localityMapper::toDomain);
-    }
-
-    @Override
-    public List<Locality> listByCityId(Long cityId) {
-        return springDataLocalityRepository
-                .findByCityId(cityId)
-                .stream()
-                .map(localityMapper::toDomain)
-                .toList();
-    }
 }

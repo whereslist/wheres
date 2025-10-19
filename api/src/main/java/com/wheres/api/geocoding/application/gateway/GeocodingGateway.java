@@ -5,4 +5,5 @@ import reactor.core.publisher.Mono;
 
 public interface GeocodingGateway {
     Mono<MapboxResponseV6> search(String query, String country, String language, String types);
+    Mono<MapboxResponseV6> reverse(Double longitude, Double latitude, String country, String language, String types);
 }

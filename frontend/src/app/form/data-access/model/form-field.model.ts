@@ -35,9 +35,19 @@ export interface SearchDataSource {
 }
 
 /**
+ * @interface ReverseGeocodeDataSource
+ * Defines a data source for reverse geocoding (coordinates -> address).
+ * The `search` function receives longitude and latitude and returns an Observable of results.
+ */
+export interface ReverseGeocodeDataSource {
+  type: 'reverse-geocode';
+  search: (longitude: number, latitude: number) => Observable<any[]>;
+}
+
+/**
  * A union type representing all possible data source configurations for a form field.
  */
-export type FieldDataSource = StaticDataSource | RemoteDataSource | SearchDataSource;
+export type FieldDataSource = StaticDataSource | RemoteDataSource | SearchDataSource | ReverseGeocodeDataSource;
 
 /**
  * @interface Option
@@ -89,10 +99,11 @@ export interface FormFieldModel {
 
   /** Configuration for mapping address fields when using a 'map' type field. */
   mapUpdateFields?: {
-    address?: string; // ex: 'address'
-    city?: string;    // ex: 'city'
-    state?: string;   // ex: 'state'
-    zipCode?: string; // ex: 'zipCode'
+    fullAddress?: string; // ex: 'address'
+    street?: string;
+    place?: string;    // ex: 'city'
+    region?: string;   // ex: 'state'
+    postcode?: string; // ex: 'zipCode'
   };
 
   /** The property name on the option object to use for tracking in *ngFor loops (defaults to 'id'). */

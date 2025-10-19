@@ -42,13 +42,4 @@ public class LocalityEntity {
     @NotBlank(message = "The name of the locality cannot be blank")
     private String name;
 
-    /**
-     * The city of the locality.
-     */
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "city_id", nullable = false)
-    @NotNull(message = "The city cannot be null")
-    @Valid
-    private CityEntity cityEntity;
-
 }

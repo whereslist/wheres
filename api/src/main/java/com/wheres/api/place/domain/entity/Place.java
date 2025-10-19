@@ -81,8 +81,7 @@ public class Place {
     public boolean isOpen() {
         return Optional.ofNullable(this.getAddress())
                 .map(Address::getStreet)
-                .map(Street::getLocality)
-                .map(Locality::getCity)
+                .map(Street::getCity)
                 .map(City::getTimeZone)
                 .map(TimeZone::getName)
                 .map(timezoneName -> weeklyOpeningHours.isOpen(timezoneName))
