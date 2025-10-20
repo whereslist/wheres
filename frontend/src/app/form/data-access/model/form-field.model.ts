@@ -20,7 +20,7 @@ export interface StaticDataSource {
  */
 export interface RemoteDataSource {
   type: 'remote';
-  load: () => Observable<any[]>;
+  load: (dependencyValue?: any) => Observable<any[]>;
 }
 
 /**
@@ -31,7 +31,7 @@ export interface RemoteDataSource {
  */
 export interface SearchDataSource {
   type: 'remote-search';
-  search: (query: string) => Observable<any[]>;
+  search: (query: string, dependencyValue?: any) => Observable<any[]>;
 }
 
 /**
@@ -99,11 +99,14 @@ export interface FormFieldModel {
 
   /** Configuration for mapping address fields when using a 'map' type field. */
   mapUpdateFields?: {
-    fullAddress?: string; // ex: 'address'
+    fullAddress?: string;
     street?: string;
-    place?: string;    // ex: 'city'
-    region?: string;   // ex: 'state'
-    postcode?: string; // ex: 'zipCode'
+    postcode?: string;
+    place?: string;
+    region?: string;
+    regionCode?: string;
+    country?: string;
+    countryCode?: string;
   };
 
   /** The property name on the option object to use for tracking in *ngFor loops (defaults to 'id'). */
@@ -142,6 +145,12 @@ export interface FormFieldModel {
   /** If true, the form control will be disabled on initialization. */
   disabled?: boolean;
 
-  /** For checkbox groups, this contains an array of sub-field configurations. */
+  /**
+   * ( O nome de outro controle no mesmo FormGroup do qual este campo depende.
+   * O valor deste controle será passado para o dataSource.search.
+   */
+  dependsOn?: string;
+
+  /** For checkbox groups, this contains an array of subfield configurations. */
   fields?: FormFieldModel[];
 }

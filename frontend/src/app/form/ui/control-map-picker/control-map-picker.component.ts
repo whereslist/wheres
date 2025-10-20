@@ -36,29 +36,20 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     if (!environment.MAPBOX_TOKEN) {
-      console.error('Mapbox Access Token não está configurado!');
       return;
     }
 
     this.map = new Map({
       container: this.mapContainer.nativeElement,
-      style: 'mapbox://styles/alefmemtav/cmgwspx9f000p01s380pt4sih', // Estilo do mapa
+      style: 'mapbox://styles/alefmemtav/cmgwspx9f000p01s380pt4sih',
       center: [-47.9297, -15.7797], // Coordenadas de Brasília (Exemplo)
       zoom: 12,
       accessToken: environment.MAPBOX_TOKEN,
       customAttribution: '© Wheres'
     });
 
-    // Adiciona o listener de clique
     this.map.on('click', (e) => {
       const {lng, lat} = e.lngLat;
-
-      // Adiciona/move o marcador
-      if (this.marker) {
-        this.marker.setLngLat([lng, lat]);
-      } else {
-        this.marker = new Marker().setLngLat([lng, lat]).addTo(this.map!);
-      }
       this.updateMapPosition(lng, lat);
       this.reverseGeocode(lng, lat);
     });
@@ -66,7 +57,6 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    // Limpa o mapa da memória
     this.map?.remove();
   }
 
@@ -92,10 +82,7 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy {
     addressControl.valueChanges.pipe(
       takeUntilDestroyed(this.destroyRef) // Gerencia o unsubscribe automaticamente
     ).subscribe(value => {
-      // O 'displayFn' do autocomplete faz com que o valor seja um objeto
-      // A string do 'reverseGeocode' não tem 'latitude'
       if (typeof value === 'object' && value !== null && value.latitude && value.longitude) {
-        // Encontramos um objeto DTO com coordenadas!
         console.log('Autocomplete mudou, atualizando mapa:', value);
         this.updateMapPosition(value.longitude, value.latitude, true); // Passa 'true' para não re-chamar o reverseGeocode
       }
@@ -172,17 +159,23 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy {
 
     const fullAddress = result.fullAddress;
     const street = context.street?.name;
+    const postcode = context.postcode?.name;
     const place = context.place?.name;
     const region = context.region?.name;
-    const postcode = context.postcode?.name;
+    const regionCode = context.region?.region_code;
+    const country = context.country?.name;
+    const countryCode = context.country?.country_code_alpha_3;
 
     const valuesToPatch: { [key: string]: any } = {};
 
     if (fieldMapping.fullAddress && fullAddress) valuesToPatch[fieldMapping.fullAddress] = fullAddress;
     if (fieldMapping.street && street) valuesToPatch[fieldMapping.street] = street;
+    if (fieldMapping.postcode && postcode) valuesToPatch[fieldMapping.postcode] = postcode;
     if (fieldMapping.place && place) valuesToPatch[fieldMapping.place] = place;
     if (fieldMapping.region && region) valuesToPatch[fieldMapping.region] = region;
-    if (fieldMapping.postcode && postcode) valuesToPatch[fieldMapping.postcode] = postcode;
+    if (fieldMapping.countryCode && countryCode) valuesToPatch[fieldMapping.countryCode] = countryCode;
+    if (fieldMapping.country && country) valuesToPatch[fieldMapping.country] = country;
+    if (fieldMapping.regionCode && regionCode) valuesToPatch[fieldMapping.regionCode] = regionCode;
 
     if (Object.keys(valuesToPatch).length > 0) {
       console.log('Formulário atualizado com:', valuesToPatch);

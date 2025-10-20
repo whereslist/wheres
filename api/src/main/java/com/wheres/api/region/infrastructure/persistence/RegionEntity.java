@@ -19,7 +19,10 @@ import java.util.UUID;
  * @since 1.0
  */
 @Entity
-@Table(name = "regions")
+@Table(name = "regions", indexes = {
+        @Index(name = "idx_regions_name", columnList = "name"),
+        @Index(name = "idx_regions_region_code", columnList = "region_code")
+})
 @Getter
 @Setter
 @AllArgsConstructor
@@ -36,8 +39,8 @@ public class RegionEntity {
     @Column(updatable = false, nullable = false)
     private UUID id;
 
-    @Column(length = 100, nullable = false)
-    @NotBlank
+    @Column(length = 120, nullable = false)
+    @NotBlank(message = "The region name cannot be empty")
     private String name;
 
     /**
@@ -51,7 +54,7 @@ public class RegionEntity {
     /**
      * The country of the region.
      */
-    @ManyToOne(optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "country_id", nullable = false)
     @NotNull(message = "The country cannot be null")
     @Valid
@@ -68,12 +71,8 @@ public class RegionEntity {
     /**
      * (Optional) The full region code .e.g. "NYC" is the code for New York City.
      */
-    @Column(length = 7, nullable = false)
+    @Column(length = 7)
     @Length(min = 1, max = 7)
     String regionFullCode;
-
-    private int initialPostalCodeRange;
-
-    private int finalPostalCodeRange;
 
 }

@@ -5,11 +5,12 @@ import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
-import {Observable} from "rxjs";
+import {Observable, of} from "rxjs";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {CategoryService} from "../../../category/data-access/category.service";
 import {CountryService} from "../../../country/data-access/country.service";
 import {GeocodingService} from "../../../geocoding/data-access/geocoding.service";
+import {RegionService} from "../../../region/data-access/region.service";
 
 @Component({
   selector: 'app-create-place',
@@ -65,18 +66,46 @@ export class CreatePlaceComponent {
         ]
       },
       {
-        name: 'country',
+        name: 'countryCode',
         type: 'autocomplete',
         label: 'País',
         iconPrefix: 'flag',
         appearance: 'fill',
         row: 'address-row',
-        containerClass: 'field-container width-25',
-        disabled: true,
+        containerClass: 'field-container',
         dataSource: {
           type: 'remote',
           load: () => this.countryService.list()
         },
+        trackBy: 'countryCode',
+        displayBy: 'name',
+        validators: [
+          {type: 'required'}
+        ]
+      },
+      {
+        name: 'regionCode',
+        type: 'autocomplete',
+        label: 'Estado',
+        iconPrefix: 'map',
+        appearance: 'fill',
+        row: 'address-row',
+        disabled: true,
+        dependsOn: 'countryCode',
+        dataSource: {
+          type: 'remote',
+          load: (country: any) => {
+            if (!country || !country.countryCode) {
+              return of([]);
+            }
+            return this.regionService.listByCountry(country.countryCode);
+          }
+        },
+        trackBy: 'id',
+        displayBy: 'name',
+        validators: [
+          {type: 'required'}
+        ]
       },
       {
         name: 'street',
@@ -88,8 +117,7 @@ export class CreatePlaceComponent {
         dataSource: {
           type: 'remote-search',
           search: (q: string) => this.geocodingService.forwardGeocoding(q,
-            'BR',
-            'pt',
+            'BR', undefined,
             'street'
           )
         },
@@ -103,13 +131,15 @@ export class CreatePlaceComponent {
         dataSource: {
           type: 'reverse-geocode',
           search: (lng: number, lat: number) =>
-            this.geocodingService.reverseGeocoding(lng, lat, 'BR', 'pt', 'street')
+            this.geocodingService.reverseGeocoding(lng, lat, 'BR', undefined, 'street')
         },
         mapUpdateFields: {
           fullAddress: 'street',
           place: 'city',
-          region: 'state',
-          postcode: 'postcode'
+          region: 'region',
+          regionCode: 'regionCode',
+          country: 'country',
+          countryCode: 'countryCode'
         }
       },
       {
@@ -149,6 +179,7 @@ export class CreatePlaceComponent {
   private categoryService = inject(CategoryService);
   private geocodingService = inject(GeocodingService);
   private countryService = inject(CountryService);
+  private regionService = inject(RegionService);
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
 

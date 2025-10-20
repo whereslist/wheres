@@ -20,8 +20,8 @@ public interface SpringDataRegionRepository extends JpaRepository<RegionEntity, 
     @Query("SELECT DISTINCT r FROM RegionEntity r " +
             "LEFT JOIN FETCH r.countryEntity c " +
             "LEFT JOIN FETCH r.textEntity t " +
-            "WHERE c.countryCodeAlpha2 = :countryCode")
-    List<RegionEntity> findAllByCountryCodeAlpha2(@Param("countryCode") String countryCode);
+            "WHERE c.countryCodeAlpha3 = :countryCode")
+    List<RegionEntity> findAllByCountryCodeAlpha3(@Param("countryCode") String countryCode);
 
     @Query("SELECT tr FROM TranslationEntity tr " +
             "JOIN FETCH tr.textEntity " +
@@ -35,9 +35,9 @@ public interface SpringDataRegionRepository extends JpaRepository<RegionEntity, 
     @Query(
             "SELECT r FROM RegionEntity r "
                     + "JOIN FETCH r.countryEntity c "
-                    + "WHERE r.regionCode = :regionCode AND c.countryCodeAlpha2 = :countryCode"
+                    + "WHERE r.regionCode = :regionCode AND c.countryCodeAlpha3 = :countryCode"
     )
-    Optional<RegionEntity> findByRegionCodeAndCountry_CountryCodeAlpha2(
+    Optional<RegionEntity> findByRegionCodeAndCountry_CountryCodeAlpha3(
             @Param("regionCode") String regionCode,
             @Param("countryCode") String countryCode
     );

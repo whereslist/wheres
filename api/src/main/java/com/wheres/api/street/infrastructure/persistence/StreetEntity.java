@@ -36,17 +36,17 @@ public class StreetEntity {
     private Long id;
 
     /**
-     * The name of the street, e.g., 4th, de mayo.
+     * The name of the street, e.g., "4th", "de mayo".
      */
-    @Column(length = 60, nullable = false)
-    @Length(min = 1, max = 60)
+    @Column(length = 120, nullable = false)
+    @Length(min = 1, max = 120)
     @NotBlank(message = "The name of the street cannot be blank")
     private String name;
 
     /**
      * The city of the locality.
      */
-    @ManyToOne(optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "city_id", nullable = false)
     @NotNull(message = "The city cannot be null")
     @Valid
@@ -55,7 +55,7 @@ public class StreetEntity {
     /**
      * (Optional) The locality of the street.
      */
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "locality_id")
     @Valid
     private LocalityEntity localityEntity;
@@ -63,7 +63,7 @@ public class StreetEntity {
     /**
      * (Optional) The neighborhood of the street.
      */
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "neighborhood_id")
     @Valid
     private NeighborhoodEntity neighborhoodEntity;
@@ -71,7 +71,7 @@ public class StreetEntity {
     /**
      * (Optional) The postal code.
      */
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "postal_code_id")
     @Valid
     private PostalCodeEntity postalCodeEntity;

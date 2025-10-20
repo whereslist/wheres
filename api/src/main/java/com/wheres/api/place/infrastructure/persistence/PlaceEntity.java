@@ -23,7 +23,7 @@ import java.io.Serializable;
  * @since 1.0
  */
 @Entity
-@Table(name = "places", indexes = @Index(name = "idx_name", columnList = "name"))
+@Table(name = "places", indexes = @Index(name = "idx_places_name", columnList = "name"))
 @Getter
 @Setter
 @AllArgsConstructor
@@ -56,15 +56,15 @@ public class PlaceEntity implements Serializable {
     /**
      * The alias of the entity.
      */
-    @OneToOne(cascade = CascadeType.ALL, optional = false)
-    @NotNull(message = "The alias cannot be null")
     @JoinColumn(name = "alias_id", nullable = false)
+    @NotNull(message = "The alias cannot be null")
+    @OneToOne(cascade = CascadeType.ALL, optional = false)
     private AliasEntity aliasEntity;
 
     /**
      * The category of the place.
      */
-    @JoinColumn(name = "category_id")
+    @JoinColumn(name = "category_id", nullable = false)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @NotNull(message = "The category cannot be null")
     @Valid
@@ -97,7 +97,8 @@ public class PlaceEntity implements Serializable {
     @AttributeOverrides({
             @AttributeOverride(
                     name = "closedDayEntities",
-                    column = @Column(name = "placeId"))
+                    column = @Column(name = "placeId")
+            )
     })
     @Embedded
     @Valid

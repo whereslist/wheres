@@ -7,6 +7,8 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
+import java.math.BigDecimal;
+
 /**
  * Individual residential or business addresses.
  *
@@ -14,7 +16,9 @@ import org.hibernate.validator.constraints.Length;
  * @since 1.0
  */
 @Entity
-@Table(name = "addresses")
+@Table(name = "addresses", indexes = {
+        @Index(name = "idx_address_coords", columnList = "latitude, longitude")
+})
 @Getter
 @Setter
 @AllArgsConstructor
@@ -33,10 +37,28 @@ public class AddressEntity {
     /**
      * The street, with name, locality, postal code.
      */
-    @ManyToOne(optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "street_id", nullable = false)
     @NotNull(message = "The street cannot be null")
     @Valid
     private StreetEntity streetEntity;
+
+    /**
+     * The latitude of the address.
+     */
+    @Column(nullable = false, precision = 9, scale = 6)
+    private BigDecimal latitude;
+
+    /**
+     * The longitude of the address.
+     */
+    @Column(nullable = false, precision = 9, scale = 6)
+    private BigDecimal longitude;
+
+    /**
+     * The full formatted address, e.g., "123 Main St, Springfield, IL 62701, USA".
+     */
+    private String formattedAddress;
 
     /**
      * (Optional) The number of the address.

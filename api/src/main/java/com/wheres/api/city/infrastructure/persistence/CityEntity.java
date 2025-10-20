@@ -38,21 +38,21 @@ public class CityEntity {
     /**
      * The name of the city.
      */
-    @Column(length = 60, nullable = false)
-    @Length(min = 1, max = 60)
+    @Column(length = 120, nullable = false)
+    @Length(min = 1, max = 120)
     @NotBlank(message = "The name of the city cannot be blank")
     private String name;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "time_zone_id")
-    @NotNull
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "time_zone_id", nullable = false)
+    @NotNull(message = "The time zone cannot be null")
     @Valid
     private TimeZoneEntity timeZoneEntity;
 
     /**
      * The region of the city.
      */
-    @ManyToOne(optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "region_id", nullable = false)
     @NotNull(message = "The region cannot be null")
     @Valid

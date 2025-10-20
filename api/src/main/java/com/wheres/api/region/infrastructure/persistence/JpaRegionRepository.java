@@ -23,13 +23,13 @@ public class JpaRegionRepository implements RegionRepository {
     @Override
     public Optional<Region> findByRegionCodeAndCountryCode(String regionCode, String countryCode) {
         return springDataRegionRepository
-                .findByRegionCodeAndCountry_CountryCodeAlpha2(regionCode, countryCode)
+                .findByRegionCodeAndCountry_CountryCodeAlpha3(regionCode, countryCode)
                 .map(regionMapper::toDomain);
     }
 
     @Override
     public List<Region> listByCountryCodeAndLanguageCode(String countryCode, String languageCode) {
-        var regionEntities = springDataRegionRepository.findAllByCountryCodeAlpha2(countryCode);
+        var regionEntities = springDataRegionRepository.findAllByCountryCodeAlpha3(countryCode);
 
         if (regionEntities.isEmpty()) {
             return Collections.emptyList();

@@ -1,17 +1,17 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { StateResponse } from './state-response';
+import { RegionResponseDto } from './region-response.dto';
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
-export class StateService {
+export class RegionService {
     private url = environment.BASE_URL;
 
     constructor(private httpClient: HttpClient) { }
 
-    listByCountry(countryId: number): Observable<StateResponse[]> {
-        return this.httpClient.get<StateResponse[]>(`${this.url}/public/states/by-country/${countryId}`);
+    listByCountry(countryCode: string): Observable<RegionResponseDto[]> {
+        return this.httpClient.get<RegionResponseDto[]>(`${this.url}/public/regions/by-country/${countryCode}`);
     }
 
 }
