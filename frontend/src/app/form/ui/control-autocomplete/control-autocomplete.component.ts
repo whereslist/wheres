@@ -9,6 +9,7 @@ import {
   catchError,
   combineLatest,
   distinctUntilChanged,
+  map, // <--- IMPORTADO
   Observable,
   of,
   startWith,
@@ -46,13 +47,17 @@ export class ControlAutocompleteComponent implements OnInit {
   /** The configuration object for this specific field. */
   @Input() field!: FormFieldModel;
 
-  /** An Observable stream of filtered items to be displayed in the autocomplete panel. */
-  public filteredItems$!: Observable<any[]>;
   private dependentDataList$ = new BehaviorSubject<any[]>([]);
   private nonDependentDataList$ = new BehaviorSubject<any[]>([]);
   private destroyRef = inject(DestroyRef);
   private sharedLanguageService = inject(SharedLanguageService);
   private myControl!: AbstractControl;
+
+  /** An Observable stream of filtered items to be displayed in the autocomplete panel. */
+  public filteredItems$!: Observable<any[]>;
+
+  // Armazena os nomes das dependências para uso posterior
+  private dependencyNames: string[] = [];
 
   /**
    * Initializes the component by setting up the reactive stream for filtering
@@ -63,58 +68,97 @@ export class ControlAutocompleteComponent implements OnInit {
     const dataSource = this.field.dataSource;
     this.myControl = this.formGroup.controls[this.field.name];
 
+    // Normaliza 'dependsOn' para sempre ser um array
+    this.dependencyNames = this.field.dependsOn
+      ? (Array.isArray(this.field.dependsOn) ? this.field.dependsOn : [this.field.dependsOn])
+      : [];
+
     // --- Stream Setup ---
     const query$ = this.myControl.valueChanges.pipe(
       startWith(this.myControl.value || ''),
-      // Log query changes
       tap(query => console.log(`Query changed for ${this.field.name}:`, query))
     );
 
-    let dependency$: Observable<any> = of(null); // Default: no dependency
+    // Este Observable emitirá um objeto com os valores das dependências (ex: {country: ..., region: ...}) ou null.
+    let dependency$: Observable<{ [key: string]: any } | null>;
 
     // --- Dependency Handling ---
-    if (this.field.dependsOn) {
-      const dependencyControl = this.formGroup.get(this.field.dependsOn);
-      if (dependencyControl) {
-        dependency$ = dependencyControl.valueChanges.pipe(
-          startWith(dependencyControl.value),
-          distinctUntilChanged(), // Avoid unnecessary reloads if value doesn't change
-          tap(depValue => console.log(`Dependency ${this.field.dependsOn} changed for ${this.field.name}:`, depValue)),
-          // Clear current field when dependency changes
-          tap(() => this.myControl.setValue('', {emitEvent: false}))
-        );
+    if (this.dependencyNames.length > 0) {
+      const dependencyStreams$ = this.dependencyNames.map(depName => {
+        const control = this.formGroup.get(depName);
+        if (!control) {
+          console.warn(`Dependency control "${depName}" not found for "${this.field.name}"`);
+          return of(null); // Emite null se o controle não existir
+        }
+        // Monitora cada controle, começando com seu valor atual
+        return control.valueChanges.pipe(startWith(control.value));
+      });
 
-        // Enable/Disable based on dependency
-        dependency$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(depValue => {
-          if (depValue) this.myControl.enable({emitEvent: false});
-          else this.myControl.disable({emitEvent: false});
-        });
+      // Stream que emite o estado completo das dependências
+      const dependencyState$ = combineLatest(dependencyStreams$).pipe(
+        map(values => {
+          const depValueMap: { [key: string]: any } = {};
+          let allDependenciesMet = true; // Verifica se *todas* as dependências têm valor
 
-        // Load dependent data (ONLY for 'remote' type)
-        if (dataSource?.type === 'remote') {
-          dependency$.pipe(
-            takeUntilDestroyed(this.destroyRef),
-            // Only proceed if dependency has a value
-            filter(depValue => !!depValue),
-            switchMap(depValue => {
-              console.log(`Loading dependent remote data for ${this.field.name} with depValue:`, depValue);
-              return (dataSource as RemoteDataSource).load(depValue).pipe(
+          values.forEach((value, index) => {
+            const name = this.dependencyNames[index];
+            depValueMap[name] = value;
+            if (!value) { // Se QUALQUER dependência for nula/falsy
+              allDependenciesMet = false;
+            }
+          });
+
+          return { map: depValueMap, allMet: allDependenciesMet };
+        }),
+        distinctUntilChanged((prev, curr) => JSON.stringify(prev.map) === JSON.stringify(curr.map)),
+        tap(depState => {
+          console.log(`Dependencies changed for ${this.field.name}:`, depState.map);
+
+          // Limpa o valor atual QUANDO as dependências mudam
+          this.myControl.setValue('', { emitEvent: false });
+
+          // Habilita/Desabilita baseado em TODAS as dependências
+          if (depState.allMet) {
+            this.myControl.enable({ emitEvent: false });
+          } else {
+            this.myControl.disable({ emitEvent: false });
+          }
+        })
+      );
+
+      // Load dependent data (ONLY for 'remote' type)
+      if (dataSource?.type === 'remote') {
+        dependencyState$.pipe(
+          takeUntilDestroyed(this.destroyRef),
+          // Só prossegue se todas as dependências tiverem valor
+          switchMap(depState => {
+            if (depState.allMet) {
+              console.log(`Loading dependent remote data for ${this.field.name} with deps:`, depState.map);
+              // Passa o MAPA de dependências para a função load
+              return (dataSource as RemoteDataSource).load(depState.map).pipe(
                 catchError((err) => {
                   console.error(`Error loading dependent remote data for ${this.field.name}:`, err);
-                  return of([]); // Return empty on error
+                  return of([]); // Retorna vazio em caso de erro
                 })
               );
-            })
-          ).subscribe(data => {
-            console.log(`Loaded dependent data for ${this.field.name}:`, data);
-            this.dependentDataList$.next(data); // Update the BehaviorSubject
-          });
-        }
-      } else { /* ... warning ... */
+            } else {
+              return of([]); // Dependências não atendidas, envia lista vazia
+            }
+          })
+        ).subscribe(data => {
+          console.log(`Loaded dependent data for ${this.field.name}:`, data);
+          this.dependentDataList$.next(data); // Atualiza o BehaviorSubject
+        });
       }
+
+      // O stream principal (dependency$) deve emitir apenas o MAPA
+      dependency$ = dependencyState$.pipe(map(state => state.map));
+
     } else {
       // No dependency: Enable field and load non-dependent data
-      this.myControl.enable({emitEvent: false});
+      this.myControl.enable({ emitEvent: false });
+      dependency$ = of(null); // Default: no dependency
+
       if (dataSource?.type === 'remote') {
         (dataSource as RemoteDataSource).load().pipe(
           takeUntilDestroyed(this.destroyRef),
@@ -135,30 +179,50 @@ export class ControlAutocompleteComponent implements OnInit {
     // --- Filtering Logic ---
     this.filteredItems$ = combineLatest([
       query$,
-      dependency$, // Include dependency$ to trigger pipeline on its change
+      dependency$, // Este agora é o Observable<{[key: string]: any} | null>
       // Choose the correct data source based on dependency and type
-      this.field.dependsOn && dataSource?.type === 'remote'
+      this.dependencyNames.length > 0 && dataSource?.type === 'remote'
         ? this.dependentDataList$
         : this.nonDependentDataList$ // Handles non-dependent 'remote' and 'static'
     ]).pipe(
-      // Removed distinctUntilChanged for debugging, might be needed later
-      // distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)),
+      // *** NEW TAP OPERATOR TO AUTO-SELECT OBJECT ***
+      tap(([query, dependencyValueMap, dataList]) => {
+        // (Lógica de auto-seleção permanece a mesma)
+        if (typeof query === 'string' && query && typeof this.myControl.value === 'string') {
+          const displayKey = this.field.displayBy || 'name';
+          const matchingItem = dataList.find(item =>
+            item && typeof item[displayKey] === 'string'
+            && item[displayKey].toLowerCase() === query.toLowerCase()
+          );
 
-      // Log the combined values before filtering/searching
-      tap(([query, dependencyValue, dataList]) => console.log(`Pipeline Triggered (${this.field.name}) - Query:`, query, `Dependency:`, dependencyValue, `Current DataList:`, dataList)),
-
-      // --- SwitchMap for Data Fetching (remote-search) or Local Filtering ---
-      switchMap(([query, dependencyValue, dataList]) => {
-        const queryString = (typeof query === 'object' && query !== null)
-          ? query[this.field.displayBy || 'name'] || ''
-          : query || '';
+          if (matchingItem) {
+            console.log(`Auto-selecting object for string "${query}" in ${this.field.name}:`, matchingItem);
+            this.myControl.setValue(matchingItem, {emitEvent: false});
+            this.myControl.markAsDirty();
+          }
+        }
+      }),
+      switchMap(([query, dependencyValueMap, dataList]) => {
+        const currentQueryValue = this.myControl.value;
+        const queryString = (typeof currentQueryValue === 'object' && currentQueryValue !== null)
+          ? currentQueryValue[this.field.displayBy || 'name'] || ''
+          : currentQueryValue || '';
 
         // Handle remote-search first (network call)
         if (dataSource?.type === 'remote-search') {
-          console.log(`Executing remote search (${this.field.name}) - Query: '${queryString}', Dependency:`, dependencyValue);
-          const searchResult$ = this.field.dependsOn
-            ? (dataSource as SearchDataSource).search(queryString, dependencyValue)
-            : (dataSource as SearchDataSource).search(queryString);
+
+          // Verifica se todas as dependências (se houver) estão atendidas
+          const allDepsMet = this.dependencyNames.length === 0 ||
+            (!!dependencyValueMap && this.dependencyNames.every(name => !!dependencyValueMap[name]));
+
+          if (!allDepsMet) {
+            console.log(`Remote search (${this.field.name}) skipped: Dependencies not met.`);
+            return of([]); // Não busca se as dependências não estiverem prontas
+          }
+
+          console.log(`Executing remote search (${this.field.name}) - Query: '${queryString}', Dependencies:`, dependencyValueMap);
+          // Passa o mapa de dependências (ou undefined se o mapa for nulo)
+          const searchResult$ = (dataSource as SearchDataSource).search(queryString, dependencyValueMap ?? undefined);
 
           return searchResult$.pipe(
             tap(results => console.log(`Remote search results (${this.field.name}):`, results)),
@@ -167,9 +231,7 @@ export class ControlAutocompleteComponent implements OnInit {
               return of([]);
             })
           );
-        }
-        // Handle local filtering for 'static' and 'remote'
-        else {
+        } else { // Handle local filtering for 'static' and 'remote'
           const filterValue = (queryString || '').toLowerCase();
           if (!filterValue) {
             console.log(`Local filter (${this.field.name}): Empty query, returning full list:`, dataList);
@@ -178,7 +240,8 @@ export class ControlAutocompleteComponent implements OnInit {
 
           const displayKey = this.field.displayBy || 'name';
           const filtered = dataList.filter(item =>
-            item && typeof item[displayKey] === 'string' && item[displayKey].toLowerCase().includes(filterValue)
+            item && typeof item[displayKey] === 'string'
+            && item[displayKey].toLowerCase().includes(filterValue)
           );
           console.log(`Local filter result (${this.field.name}) for '${filterValue}':`, filtered);
           return of(filtered);
@@ -215,24 +278,47 @@ export class ControlAutocompleteComponent implements OnInit {
       takeUntilDestroyed(this.destroyRef),
       distinctUntilChanged()
     ).subscribe(() => {
-      // Reload data or re-trigger filtering if language affects options
       console.log(`Language change detected for ${this.field.name}, re-triggering value.`);
-      // Re-emitting the value might be necessary if options change based on language
+
+      // Re-emitting the value to trigger re-filtering
       const control = this.formGroup.controls[this.field.name];
       control.setValue(control.value);
 
-      // Consider reloading data if 'remote' or 'remote-search' is language-dependent
-      // Example for dependent remote:
-      if (this.field.dependsOn && this.field.dataSource?.type === 'remote') {
-        const depControl = this.formGroup.get(this.field.dependsOn);
-        if (depControl?.value) {
-          (this.field.dataSource as RemoteDataSource).load(depControl.value).pipe(
+      // --- Recarregar dados dependendo da linguagem ---
+
+      // Exemplo para 'remote' com dependências
+      if (this.dependencyNames.length > 0 && this.field.dataSource?.type === 'remote') {
+        const depValueMap: { [key: string]: any } = {};
+        let allDepsMet = true;
+
+        // Constrói o mapa de dependências a partir dos valores atuais do form
+        this.dependencyNames.forEach(depName => {
+          const depControl = this.formGroup.get(depName);
+          const value = depControl?.value;
+          if (!depControl || !value) {
+            allDepsMet = false;
+          }
+          depValueMap[depName] = value;
+        });
+
+        if (allDepsMet) {
+          (this.field.dataSource as RemoteDataSource).load(depValueMap).pipe(
             catchError(() => of([]))
           ).subscribe(data => this.dependentDataList$.next(data));
+        } else {
+          this.dependentDataList$.next([]); // Limpa a lista se as dependências não estiverem prontas
         }
       }
-      // Add similar logic for non-dependent remote if needed
+      // Exemplo para 'remote' sem dependências
+      else if (this.dependencyNames.length === 0 && this.field.dataSource?.type === 'remote') {
+        (this.field.dataSource as RemoteDataSource).load().pipe(
+          catchError(() => of([]))
+        ).subscribe(data => this.nonDependentDataList$.next(data));
+      }
+
+      // 'remote-search' e 'static' não precisam de recarga aqui,
+      // pois 'remote-search' recarrega a cada digitação
+      // e 'static' (se for traduzido) deveria ser tratado em um nível superior (reconstruindo o form)
     });
   }
-
 }

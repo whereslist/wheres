@@ -25,8 +25,8 @@ public class ForwardGeocodeUseCase {
         this.geocodingGateway = geocodingGateway;
     }
 
-    public Mono<List<GeocodingSuggestionDTO>> execute(String query, String country, String language, String types) {
-        return geocodingGateway.search(query, country, language, types)
+    public Mono<List<GeocodingSuggestionDTO>> execute(String query, String countryCode, String regionCode, String language, String types) {
+        return geocodingGateway.search(query, countryCode, regionCode, language, types)
                 .map(response -> {
                     if (response == null || response.features() == null || response.features().isEmpty()) {
                         log.info("Geocoding gateway returned an empty response for query: '{}'", query);

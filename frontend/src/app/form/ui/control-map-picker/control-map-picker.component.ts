@@ -31,8 +31,9 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy {
   @ViewChild('map') mapContainer!: ElementRef;
   private zone = inject(NgZone);
   private destroyRef = inject(DestroyRef);
-  map?: Map;
-  marker?: Marker;
+
+  public map?: Map;
+  public marker?: Marker;
 
   ngAfterViewInit(): void {
     if (!environment.MAPBOX_TOKEN) {
@@ -42,7 +43,7 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy {
     this.map = new Map({
       container: this.mapContainer.nativeElement,
       style: 'mapbox://styles/alefmemtav/cmgwspx9f000p01s380pt4sih',
-      center: [-47.9297, -15.7797], // Coordenadas de Brasília (Exemplo)
+      center: [-47.9297, -15.7797],
       zoom: 12,
       accessToken: environment.MAPBOX_TOKEN,
       customAttribution: '© Wheres'
@@ -64,7 +65,6 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy {
    * "Escuta" as mudanças no campo de endereço (autocomplete) e atualiza o mapa.
    */
   private listenToAddressChanges(): void {
-    // Pega o nome do campo de endereço (ex: 'street')
     const addressControlName = this.field.mapUpdateFields?.fullAddress;
 
     if (!addressControlName) {
@@ -78,25 +78,23 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    // Escuta as mudanças de valor
     addressControl.valueChanges.pipe(
-      takeUntilDestroyed(this.destroyRef) // Gerencia o unsubscribe automaticamente
+      takeUntilDestroyed(this.destroyRef)
     ).subscribe(value => {
       if (typeof value === 'object' && value !== null && value.latitude && value.longitude) {
         console.log('Autocomplete mudou, atualizando mapa:', value);
-        this.updateMapPosition(value.longitude, value.latitude, true); // Passa 'true' para não re-chamar o reverseGeocode
+        this.updateMapPosition(value.longitude, value.latitude, true);
       }
     });
   }
 
   /**
-   * (NOVA FUNÇÃO) Centraliza a lógica de mover o marcador e o mapa.
+   * Centraliza a lógica de mover o marcador e o mapa.
    */
   private updateMapPosition(lng: number, lat: number, flyTo: boolean = false): void {
     if (!this.map) return;
 
     if (flyTo) {
-      // 'flyTo' dá uma animação suave
       this.map.flyTo({center: [lng, lat], zoom: 16});
     }
 
@@ -111,7 +109,6 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy {
    * Chama a API de Geocoding do Mapbox para transformar Coordenadas em Endereço.
    */
   reverseGeocode(lng: number, lat: number) {
-
     // Verifica se o dataSource do tipo correto foi fornecido
     const dataSource = this.field.dataSource as ReverseGeocodeDataSource;
     if (dataSource?.type !== 'reverse-geocode' || !dataSource.search) {
@@ -122,7 +119,6 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy {
     dataSource.search(lng, lat)
       .subscribe({
         next: (suggestions) => {
-          // 3. ENVOLVA A ATUALIZAÇÃO NO zone.run()
           // Isso força o Angular a rodar a detecção de mudanças
           this.zone.run(() => {
             if (suggestions && suggestions.length > 0) {

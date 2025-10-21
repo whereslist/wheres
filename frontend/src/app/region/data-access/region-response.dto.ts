@@ -1,4 +1,4 @@
 export interface RegionResponseDto {
-    id: number;
+    regionCode: string;
     name: string;
 }

@@ -20,7 +20,7 @@ export interface StaticDataSource {
  */
 export interface RemoteDataSource {
   type: 'remote';
-  load: (dependencyValue?: any) => Observable<any[]>;
+  load: (dependencies?: { [key: string]: any }) => Observable<any[]>;
 }
 
 /**
@@ -31,7 +31,7 @@ export interface RemoteDataSource {
  */
 export interface SearchDataSource {
   type: 'remote-search';
-  search: (query: string, dependencyValue?: any) => Observable<any[]>;
+  search: (query: string, dependencies?: { [key: string]: any }) => Observable<any[]>;
 }
 
 /**
@@ -146,10 +146,10 @@ export interface FormFieldModel {
   disabled?: boolean;
 
   /**
-   * ( O nome de outro controle no mesmo FormGroup do qual este campo depende.
-   * O valor deste controle será passado para o dataSource.search.
+   * Os nomes de outros controles no mesmo FormGroup dos quais este campo depende.
+   * Os valores destes controles (chaveados pelos nomes) serão passados para o dataSource.
    */
-  dependsOn?: string;
+  dependsOn?: string | string[];
 
   /** For checkbox groups, this contains an array of subfield configurations. */
   fields?: FormFieldModel[];

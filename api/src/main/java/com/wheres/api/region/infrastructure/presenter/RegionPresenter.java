@@ -1,6 +1,7 @@
 package com.wheres.api.region.infrastructure.presenter;
 
 import com.wheres.api.region.application.dto.RegionDTO;
+import com.wheres.api.region.application.dto.RegionResponseDTO;
 import com.wheres.api.region.domain.entity.Region;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
@@ -37,6 +38,23 @@ public class RegionPresenter {
         }
         return regions.stream()
                 .map(this::toDTO)
+                .toList();
+    }
+
+    public RegionResponseDTO toResponseDTO(Region region) {
+        if (region == null) {
+            return null;
+        }
+        Locale currentUserLocale = LocaleContextHolder.getLocale();
+        return new RegionResponseDTO(region.getRegionCode(), region.getName(currentUserLocale));
+    }
+
+    public List<RegionResponseDTO> toResponseDTO(List<Region> regions) {
+        if (regions == null) {
+            return List.of();
+        }
+        return regions.stream()
+                .map(this::toResponseDTO)
                 .toList();
     }
 

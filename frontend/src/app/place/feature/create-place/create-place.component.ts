@@ -44,13 +44,13 @@ export class CreatePlaceComponent {
       {
         name: 'description',
         type: 'text',
-        label: 'Descrição',
+        label: 'Descrição (Opcional)',
         hideLabel: true,
         iconPrefix: 'description',
         appearance: 'fill'
       },
       {
-        name: 'categoryId',
+        name: 'category',
         type: 'autocomplete',
         label: 'Categoria',
         iconPrefix: 'folder',
@@ -66,7 +66,7 @@ export class CreatePlaceComponent {
         ]
       },
       {
-        name: 'countryCode',
+        name: 'country',
         type: 'autocomplete',
         label: 'País',
         iconPrefix: 'flag',
@@ -84,24 +84,25 @@ export class CreatePlaceComponent {
         ]
       },
       {
-        name: 'regionCode',
+        name: 'region',
         type: 'autocomplete',
         label: 'Estado',
         iconPrefix: 'map',
         appearance: 'fill',
         row: 'address-row',
         disabled: true,
-        dependsOn: 'countryCode',
+        dependsOn: 'country',
         dataSource: {
           type: 'remote',
-          load: (country: any) => {
+          load: (dependencies?: { [key: string]: any }) => {
+            const country = dependencies?.['country'];
             if (!country || !country.countryCode) {
               return of([]);
             }
             return this.regionService.listByCountry(country.countryCode);
           }
         },
-        trackBy: 'id',
+        trackBy: 'countryCode',
         displayBy: 'name',
         validators: [
           {type: 'required'}
@@ -114,12 +115,26 @@ export class CreatePlaceComponent {
         iconPrefix: 'place',
         appearance: 'fill',
         row: 'address-row',
+        dependsOn: ['country', 'region'],
         dataSource: {
           type: 'remote-search',
-          search: (q: string) => this.geocodingService.forwardGeocoding(q,
-            'BR', undefined,
-            'street'
-          )
+          search: (query: string, dependencies?: { [key: string]: any }) => {
+            const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2;
+            const regionCode = dependencies?.['region']?.regionCode;
+            if (!countryCodeAlpha2) {
+              return of([]);
+            }
+            if (!regionCode) {
+              return of([]);
+            }
+            return this.geocodingService.forwardGeocoding(
+              query,
+              countryCodeAlpha2.toLowerCase(),
+              regionCode.toLowerCase(),
+              'pt',
+              'street',
+            );
+          }
         },
         trackBy: 'fullAddress',
         displayBy: 'fullAddress',
@@ -131,15 +146,18 @@ export class CreatePlaceComponent {
         dataSource: {
           type: 'reverse-geocode',
           search: (lng: number, lat: number) =>
-            this.geocodingService.reverseGeocoding(lng, lat, 'BR', undefined, 'street')
+            this.geocodingService.reverseGeocoding(
+              lng, lat,
+              undefined,
+              undefined,
+              'street'
+            )
         },
         mapUpdateFields: {
           fullAddress: 'street',
           place: 'city',
           region: 'region',
-          regionCode: 'regionCode',
           country: 'country',
-          countryCode: 'countryCode'
         }
       },
       {
@@ -187,12 +205,12 @@ export class CreatePlaceComponent {
     return this.placeService.create(data as NewPlaceDto);
   };
 
-  onSuccess = () => {
+  public onSuccess = () => {
     this._snackBar.open('Lugar criado com sucesso.', 'Ok');
     this.navigationService.navigate('/login');
   };
 
-  onError = () => {
+  public onError = () => {
     this._snackBar.open('Falha ao criar um lugar.', 'Fechar');
   };
 }

@@ -54,7 +54,7 @@ public class CreatePlaceUseCase {
                 .aliasType(AliasType.PLACE)
                 .build();
 
-        var category = findCategoryByIdUseCase.execute(dto.categoryId());
+        var category = findCategoryByIdUseCase.execute(dto.category().id());
 
         var profile = Profile.builder()
                 .name(dto.name())

@@ -1,4 +1,7 @@
 package com.wheres.api.region.application.dto;
 
-public record RegionResponseDTO(String name) {
+public record RegionResponseDTO(
+        String regionCode,
+        String name
+) {
 }

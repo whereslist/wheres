@@ -35,7 +35,7 @@ public class MapboxClient implements GeocodingGateway {
         this.accessToken = accessToken;
     }
 
-    public Mono<MapboxResponseV6> search(String query, String country, String language, String types) {
+    public Mono<MapboxResponseV6> search(String query, String countryCode, String regionCode, String language, String types) {
         final String effectiveTypes = (types != null && !types.isBlank())
                 ? types
                 : "country,region,postcode,district,place,locality,neighborhood,street,address";
@@ -47,8 +47,11 @@ public class MapboxClient implements GeocodingGateway {
                                     .queryParam("autocomplete", false)
                                     .queryParam("access_token", this.accessToken)
                                     .queryParam("types", effectiveTypes);
-                            if (country != null && !country.isBlank()) {
-                                uriBuilder.queryParam("country", country);
+                            if (countryCode != null && !countryCode.isBlank()) {
+                                uriBuilder.queryParam("country", countryCode);
+                            }
+                            if (regionCode != null && !regionCode.isBlank()) {
+                                uriBuilder.queryParam("region", regionCode);
                             }
                             if (language != null && !language.isBlank()) {
                                 uriBuilder.queryParam("language", language);

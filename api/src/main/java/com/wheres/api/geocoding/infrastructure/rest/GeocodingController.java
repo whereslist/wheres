@@ -30,7 +30,8 @@ public class GeocodingController {
     @GetMapping("/forward")
     public Mono<ResponseEntity<List<GeocodingSuggestionDTO>>> forwardGeocoding(
             @RequestParam String q,
-            @RequestParam(required = false) String country,
+            @RequestParam(required = false) String countryCode,
+            @RequestParam(required = false) String regionCode,
             @RequestParam(required = false) String language,
             @RequestParam(required = false) String types
     ) {
@@ -39,8 +40,8 @@ public class GeocodingController {
             return Mono.just(ResponseEntity.badRequest().build());
         }
 
-        log.info("Starting address search for query='{}', country='{}', language='{}', types='{}'", q, country, language, types);
-        return forwardGeocodeUseCase.execute(q, country, language, types)
+        log.info("Starting address search for query='{}', countryCode='{}', regionCode='{}, language='{}', types='{}'", q, countryCode, regionCode, language, types);
+        return forwardGeocodeUseCase.execute(q, countryCode, regionCode, language, types)
                 .map(suggestions -> {
                             if (suggestions.isEmpty()) {
                                 log.info("No suggestions found for query: '{}'", q);

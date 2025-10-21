@@ -11,15 +11,16 @@ export class GeocodingService {
   constructor(private httpClient: HttpClient) {
   }
 
-  forwardGeocoding(q: string, country?: string, language?: string, types?: string): Observable<GeocodingSuggestionDto[]> {
+  forwardGeocoding(q: string, countryCode?: string, regionCode?: string, language?: string, types?: string): Observable<GeocodingSuggestionDto[]> {
     const params: any = {q};
-    if (country) params.country = country;
+    if (countryCode) params.countryCode = countryCode;
+    if (regionCode) params.regionCode = regionCode;
     if (language) params.language = language;
     if (types) params.types = types;
     return this.httpClient.get<GeocodingSuggestionDto[]>(`${this.url}/public/geocoding/forward`, {params});
   }
 
-  reverseGeocoding(longitude: number, latitude: number, country?: string, language?: string, types?: string): Observable<GeocodingSuggestionDto[]>{
+  reverseGeocoding(longitude: number, latitude: number, country?: string, language?: string, types?: string): Observable<GeocodingSuggestionDto[]> {
     const params: any = {longitude, latitude};
     if (country) params.country = country;
     if (language) params.language = language;
