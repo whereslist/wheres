@@ -114,14 +114,16 @@ export class ControlAutocompleteComponent implements OnInit {
         tap(depState => {
           console.log(`Dependencies changed for ${this.field.name}:`, depState.map);
 
-          // Limpa o valor atual QUANDO as dependências mudam
-          this.myControl.setValue('', { emitEvent: false });
-
           // Habilita/Desabilita baseado em TODAS as dependências
           if (depState.allMet) {
+            // Dependências atendidas (ex: 'region' foi de null para 'Goiás')
+            // APENAS HABILITE. Não limpe o valor.
             this.myControl.enable({ emitEvent: false });
           } else {
+            // Dependências NÃO atendidas (ex: 'region' foi de 'Goiás' para null)
+            // AGORA SIM: Desabilite E LIMPE o valor.
             this.myControl.disable({ emitEvent: false });
+            this.myControl.setValue('', { emitEvent: false }); // <-- VALOR MOVIDO PARA CÁ
           }
         })
       );

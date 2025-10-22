@@ -102,7 +102,7 @@ export class CreatePlaceComponent {
             return this.regionService.listByCountry(country.countryCode);
           }
         },
-        trackBy: 'countryCode',
+        trackBy: 'regionCode',
         displayBy: 'name',
         validators: [
           {type: 'required'}
@@ -116,6 +116,7 @@ export class CreatePlaceComponent {
         appearance: 'fill',
         row: 'address-row',
         dependsOn: ['country', 'region'],
+        disabled: true,
         dataSource: {
           type: 'remote-search',
           search: (query: string, dependencies?: { [key: string]: any }) => {
@@ -143,6 +144,8 @@ export class CreatePlaceComponent {
         name: 'locationPicker',
         type: 'map',
         label: 'Encontre no mapa',
+        dependsOn: 'region',
+        disabled: true,
         dataSource: {
           type: 'reverse-geocode',
           search: (lng: number, lat: number) =>
@@ -156,8 +159,6 @@ export class CreatePlaceComponent {
         mapUpdateFields: {
           fullAddress: 'street',
           place: 'city',
-          region: 'region',
-          country: 'country',
         }
       },
       {
