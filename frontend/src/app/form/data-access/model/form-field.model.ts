@@ -82,6 +82,9 @@ export interface FormFieldModel {
   /** An identifier used to group multiple fields into a single visual row in the form layout. */
   row?: string;
 
+  /** If true, the form will be hidden. */
+  hide?: boolean;
+
   /** If true, the <mat-label> outside the mat-form-field will be hidden. */
   hideLabel?: boolean;
 
@@ -103,9 +106,7 @@ export interface FormFieldModel {
     street?: string;
     postcode?: string;
     place?: string;
-    region?: string;
     regionCode?: string;
-    country?: string;
     countryCode?: string;
   };
 
@@ -146,8 +147,8 @@ export interface FormFieldModel {
   disabled?: boolean;
 
   /**
-   * Os nomes de outros controles no mesmo FormGroup dos quais este campo depende.
-   * Os valores destes controles (chaveados pelos nomes) serão passados para o dataSource.
+   * Names of other controls in the same FormGroup that this field depends on.
+   * The values of those controls (keyed by their names) will be passed to the dataSource.
    */
   dependsOn?: string | string[];
 

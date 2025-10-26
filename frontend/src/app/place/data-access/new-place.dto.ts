@@ -1,13 +1,14 @@
-import { AddressRequest } from "../../address/data-access/model/address-request";
+import {NewAddressDto} from "../../address/data-access/model/new-address.dto";
+import {CategoryDto} from "../../category/data-access/model/category.dto";
 
 export interface NewPlaceDto {
-    name: string;
-    description: string;
-    address: AddressRequest;
-    categoryId: number;
-    isCommercial: boolean;
-    isMobile: boolean;
-    isNature: boolean;
-    isResidence: boolean;
-    isPublicSpace: boolean;
+  name: string;
+  category: CategoryDto;
+  address?: NewAddressDto;
+  description?: string;
+  isCommercial?: boolean;
+  isMobile?: boolean;
+  isNature?: boolean;
+  isResidence?: boolean;
+  isPublicSpace?: boolean;
 }

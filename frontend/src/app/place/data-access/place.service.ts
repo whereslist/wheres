@@ -3,7 +3,7 @@ import {Injectable} from '@angular/core';
 import {environment} from 'src/environments/environment';
 import {NewPlaceDto} from './new-place.dto';
 import {Observable} from 'rxjs';
-import {CategoryResponse} from '../../category/model/category-response';
+import {CategoryDto} from '../../category/data-access/model/category.dto';
 
 @Injectable({providedIn: 'root'})
 export class PlaceService {
@@ -17,8 +17,8 @@ export class PlaceService {
     return this.httpClient.get<any>(`${this.url}/private/places`)
   }
 
-  getCategoryByPlace(aliasName: string): Observable<CategoryResponse> {
-    return this.httpClient.get<CategoryResponse>(`${this.url}/protected/places/${aliasName}/category`);
+  getCategoryByPlace(aliasName: string): Observable<CategoryDto> {
+    return this.httpClient.get<CategoryDto>(`${this.url}/protected/places/${aliasName}/category`);
   }
 
   getPhotoUrlByPlace(aliasName: string): Observable<string> {

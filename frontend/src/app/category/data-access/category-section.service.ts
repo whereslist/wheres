@@ -2,7 +2,7 @@ import {Injectable} from "@angular/core";
 import {environment} from "../../../environments/environment";
 import {HttpClient} from "@angular/common/http";
 import {Observable} from "rxjs";
-import {CategorySectionResponse} from "../model/category-section-response";
+import {CategorySectionResponse} from "./model/category-section-response";
 
 @Injectable({providedIn: 'root'})
 export class CategorySectionService {

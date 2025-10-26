@@ -11,6 +11,7 @@ import {CategoryService} from "../../../category/data-access/category.service";
 import {CountryService} from "../../../country/data-access/country.service";
 import {GeocodingService} from "../../../geocoding/data-access/geocoding.service";
 import {RegionService} from "../../../region/data-access/region.service";
+import {NewAddressDto} from "../../../address/data-access/model/new-address.dto";
 
 @Component({
   selector: 'app-create-place',
@@ -109,9 +110,9 @@ export class CreatePlaceComponent {
         ]
       },
       {
-        name: 'street',
+        name: 'address',
         type: 'autocomplete',
-        label: 'Rua',
+        label: 'Endereço',
         iconPrefix: 'place',
         appearance: 'fill',
         row: 'address-row',
@@ -121,17 +122,20 @@ export class CreatePlaceComponent {
           type: 'remote-search',
           search: (query: string, dependencies?: { [key: string]: any }) => {
             const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2;
-            const regionCode = dependencies?.['region']?.regionCode;
+            const regionShortCode = dependencies?.['region']?.regionShortCode;
+            if(!query) {
+              return of([]);
+            }
             if (!countryCodeAlpha2) {
               return of([]);
             }
-            if (!regionCode) {
+            if (!regionShortCode) {
               return of([]);
             }
             return this.geocodingService.forwardGeocoding(
               query,
               countryCodeAlpha2.toLowerCase(),
-              regionCode.toLowerCase(),
+              regionShortCode.toLowerCase(),
               'pt',
               'street',
             );
@@ -153,11 +157,11 @@ export class CreatePlaceComponent {
               lng, lat,
               undefined,
               undefined,
-              'street'
+              'country,region,postcode,district,place,locality,neighborhood,street,address'
             )
         },
         mapUpdateFields: {
-          fullAddress: 'street',
+          fullAddress: 'address',
           place: 'city',
         }
       },
@@ -203,8 +207,70 @@ export class CreatePlaceComponent {
   private _snackBar = inject(MatSnackBar);
 
   public saveData = (data: any): Observable<any> => {
-    return this.placeService.create(data as NewPlaceDto);
+    // Transforma o 'data' bruto do formulário no DTO esperado
+    const placeDto: NewPlaceDto = this.transformFormData(data);
+    console.log('DTO a ser enviado para o serviço:', placeDto);
+
+    // Envia o DTO correto para o serviço
+    return this.placeService.create(placeDto);
   };
+
+  /**
+   * 3. Adicione o método de transformação
+   * Este método mapeia o JSON de exemplo para o NewPlaceDto
+   */
+  private transformFormData(data: any): NewPlaceDto {
+
+    // O campo 'address' do formulário contém a sugestão do geocoding
+    // (Vamos assumir que seu 'GeocodingSuggestionDto' foi atualizado
+    // para incluir latitude e longitude, como mostra seu JSON de exemplo)
+    const addressSuggestion = data.address;
+
+    let newAddress: NewAddressDto | undefined = undefined;
+
+    // Verifica se o usuário selecionou um endereço do autocomplete/mapa
+    if (addressSuggestion && typeof addressSuggestion === 'object') {
+      const context = addressSuggestion.context || {};
+
+      newAddress = {
+        // Coordenadas (do seu JSON de exemplo)
+        latitude: addressSuggestion.latitude,
+        longitude: addressSuggestion.longitude,
+
+        // Dados do nível superior do formulário
+        countryCode: data.country?.countryCode,
+        regionCode: (data.region as any)?.regionCode, // 'region' está no seu JSON de exemplo
+
+        // Dados da sugestão de endereço
+        formattedAddress: addressSuggestion.fullAddress,
+        streetName: addressSuggestion.name, // 'name' da feature de rua
+
+        // Dados do 'context' da sugestão
+        postalCode: context.postcode?.name,
+        districtName: context.district?.name,
+        cityName: context.place?.name, // Mapbox V6 usa 'place' para cidade
+        localityName: context.locality?.name,
+        neighborhoodName: context.neighborhood?.name
+      };
+    }
+
+    // Monta o DTO final
+    const newPlace: NewPlaceDto = {
+      name: data.name,
+      description: data.description,
+      category: data.category, // 'category' já parece estar no formato correto
+      address: newAddress,
+
+      // Normaliza os booleans (converte "" ou null para false, e true para true)
+      isCommercial: !!data.isCommercial,
+      isMobile: !!data.isMobile,
+      isNature: !!data.isNature,
+      isResidence: !!data.isResidence,
+      isPublicSpace: !!data.isPublicSpace
+    };
+
+    return newPlace;
+  }
 
   public onSuccess = () => {
     this._snackBar.open('Lugar criado com sucesso.', 'Ok');

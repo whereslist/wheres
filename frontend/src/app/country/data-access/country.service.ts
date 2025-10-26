@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { CountryResponseDto } from './country-response.dto';
+import { CountryResponseDto } from './model/country-response.dto';
 import { Observable } from 'rxjs';
 
 @Injectable({

@@ -1,4 +1,4 @@
-export interface CategoryResponse {
+export interface CategoryDto {
     id: number;
     name: string;
 }

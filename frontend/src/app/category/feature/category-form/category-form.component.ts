@@ -5,7 +5,7 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Observable, map, startWith } from 'rxjs';
-import { CategoryResponse } from '../../model/category-response';
+import { CategoryDto } from '../../data-access/model/category.dto';
 import { CategoryService } from '../../data-access/category.service';
 
 @Component({
@@ -26,8 +26,8 @@ export class CategoryFormComponent implements OnInit {
   @Output() categoryIdSubmit = new EventEmitter<number>();
 
   categoryForm!: FormGroup;
-  filteredCategories: Observable<CategoryResponse[]> = new Observable<CategoryResponse[]>();
-  categories: CategoryResponse[] = [];
+  filteredCategories: Observable<CategoryDto[]> = new Observable<CategoryDto[]>();
+  categories: CategoryDto[] = [];
 
   private categoryService = inject(CategoryService);
 
@@ -58,12 +58,12 @@ export class CategoryFormComponent implements OnInit {
 
   }
 
-  private _filter(value: string): CategoryResponse[] {
+  private _filter(value: string): CategoryDto[] {
     const filterValue = value.toLowerCase();
     return this.categories.filter(category => category['name'].toLowerCase().includes(filterValue));
   }
 
-  displayCategory(data: CategoryResponse): string {
+  displayCategory(data: CategoryDto): string {
     return data && data.name ? data.name : '';
   }
 

@@ -1,4 +1,4 @@
-import {CategoryResponse} from "../../category/model/category-response";
+import {CategoryDto} from "../../category/data-access/model/category.dto";
 import {OpeningHourResponse} from "../../opening-hour/data-access/model/opening-hour-response";
 
 export interface PlaceResponse {
@@ -6,7 +6,7 @@ export interface PlaceResponse {
   photoUrl?: string;
   aliasName: string;
   description: string;
-  category: CategoryResponse;
+  category: CategoryDto;
   isOpen: boolean;
   isCommercial: boolean;
   isMobile: boolean;

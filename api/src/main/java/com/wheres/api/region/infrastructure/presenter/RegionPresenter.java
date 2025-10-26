@@ -46,7 +46,7 @@ public class RegionPresenter {
             return null;
         }
         Locale currentUserLocale = LocaleContextHolder.getLocale();
-        return new RegionResponseDTO(region.getRegionCode(), region.getName(currentUserLocale));
+        return new RegionResponseDTO(region.getRegionCode(), region.getRegionShortCode(), region.getName(currentUserLocale));
     }
 
     public List<RegionResponseDTO> toResponseDTO(List<Region> regions) {
