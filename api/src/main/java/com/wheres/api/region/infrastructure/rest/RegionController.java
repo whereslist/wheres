@@ -1,6 +1,6 @@
 package com.wheres.api.region.infrastructure.rest;
 
-import com.wheres.api.region.application.dto.RegionResponseDTO;
+import com.wheres.api.region.application.dto.RegionDTO;
 import com.wheres.api.region.application.usecase.ListRegionByCountryAndLanguageUseCase;
 import com.wheres.api.region.infrastructure.presenter.RegionPresenter;
 import org.springframework.http.ResponseEntity;
@@ -24,9 +24,9 @@ public class RegionController {
     }
 
     @GetMapping("/by-country/{countryCode}")
-    public ResponseEntity<List<RegionResponseDTO>> listByCountryAndLanguage(@PathVariable String countryCode) {
+    public ResponseEntity<List<RegionDTO>> listByCountryAndLanguage(@PathVariable String countryCode) {
         var domains = listRegionByLanguageAndCountryUseCase.execute(countryCode);
-        var dto = regionPresenter.toResponseDTO(domains);
+        var dto = regionPresenter.toDTO(domains);
         return ResponseEntity.ok(dto);
     }
 
