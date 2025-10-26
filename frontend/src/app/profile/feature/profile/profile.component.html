@@ -1,59 +1,22 @@
-@if (data) {
+@if (state.data()) {
   <section class="profile-container">
-    <div class="profile-info">
-      <header class="profile-header">
-        <h2>
-          @if (config.showBackButton) {
-            <app-button
-              (action)="goBack()"
-              [appearance]="'default'"
-              [icon]="'arrow_back'"
-              [style]="'icon'"
-            ></app-button>
-          }
-          {{ data.profile.name }}
-        </h2>
-        @if (config.showIsOpen) {
-          <app-is-open
-            [isOpen]="data.isOpen"
-            [openingHoursByDay]="data.openingHoursByDay"
-          >
-          </app-is-open>
-        }
-        <div class="button-group">
-          <!-- @if (isCurrentUser) {
-             <app-button
-               [appearance]="'default'"
-               [link]="'/my-creations'"
-               [style]="'basic'"
-               [text]="'Minhas criações'">
-             </app-button>
-           }-->
-          @if (this.isLoggedIn && config.showFollowButton) {
-            <app-button
-              [text]="followButtonText"
-              [appearance]="'default'"
-              [theme]="{'--btn-bg-color': 'rgb(242, 242, 242)', '--btn-border': 'none'}"
-              (action)="followButtonAction()"
-              [style]="'basic'">
-            </app-button>
-          }
-        </div>
-        <ng-content select="[extraHeader]"></ng-content>
-      </header>
-      @if (config.showCategory) {
-        <span class="profile-category">{{ data.category.name }}</span>
-      }
-      <span class="profile-alias">&amp;{{ data.aliasName }}</span>
-      @if (data.profile.description) {
-        <p class="profile-description">{{ data.profile.description }}</p>
-      }
+
+    <app-profile-header
+      [config]="config"
+      [data]="state.data()"
+      [isLoggedIn]="state.isLoggedIn()"
+      [followButtonText]="state.followButtonText()"
+      (onBack)="state.goBack()"
+      (onFollow)="state.followButtonAction()"
+    >
+      <ng-content select="[extraHeader]"></ng-content>
+    </app-profile-header>
+
+    <div class="profile-body-container">
+      <app-profile-body [config]="config" [data]="state.data()">
+      </app-profile-body>
     </div>
-    <div class="profile-body">
-      <div class="info-container">
-      </div>
-      <app-avatar [name]="data.profile.name" [photoUrl]="data.profile.photoUrl"></app-avatar>
-    </div>
+
   </section>
 
   @if (config.panels?.length) {
@@ -64,12 +27,4 @@
       <ng-content select="[panelContent]"></ng-content>
     </profile-panel>
   }
-
-
-  <!-- @if (config.showTabs) {
-     <profile-tab>
-     </profile-tab>
-   }-->
-
 }
-

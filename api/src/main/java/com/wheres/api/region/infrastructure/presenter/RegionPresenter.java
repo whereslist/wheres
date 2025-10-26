@@ -22,7 +22,7 @@ public class RegionPresenter {
             return null;
         }
         Locale currentUserLocale = LocaleContextHolder.getLocale();
-        return new RegionDTO(region.getRegionShortCode(), region.getName(currentUserLocale));
+        return new RegionDTO(region.getRegionCode(), region.getRegionShortCode(), region.getName(currentUserLocale));
     }
 
     /**

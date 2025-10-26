@@ -1,4 +1,5 @@
 export interface RegionResponseDto {
-    regionShortCode: string;
-    name: string;
+  regionCode: string;
+  regionShortCode: string;
+  name: string;
 }

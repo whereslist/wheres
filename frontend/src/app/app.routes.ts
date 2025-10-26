@@ -14,6 +14,8 @@ import {QuestionsValidationComponent} from './core/feature/questions-validation/
 import {ChangePasswordComponent} from './core/feature/change-password/change-password.component';
 import {AboutComponent} from './core/ui/about/about.component';
 import {PageNotFoundComponent} from './core/ui/page-not-found/page-not-found.component';
+import {profileRedirectGuard} from "./core/data-access/profile-redirect.guard";
+import {aliasTypeResolver} from "./core/data-access/alias-type.resolver";
 
 export const APP_ROUTES: Routes = [
   {
@@ -74,7 +76,7 @@ export const APP_ROUTES: Routes = [
     data: {isLoggedInRequired: true, layout: 'main'}
   },
   {
-    path: 'profile', title: 'Profile', component: ProfilePersonComponent, canActivate: [authGuard],
+    path: 'profile', title: 'Profile', component: ProfilePersonComponent, canActivate: [profileRedirectGuard],
     data: {isLoggedInRequired: true, layout: 'main'}
   },
   {
@@ -86,6 +88,9 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: ':aliasName', title: 'Profile', component: ProfileOperatorComponent, canActivate: [authGuard],
+    resolve: {
+      aliasType: aliasTypeResolver
+    },
     data: {isPublic: true, layout: 'main'}
   },
   {

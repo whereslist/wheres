@@ -1,0 +1,43 @@
+<div class="profile-info-container">
+
+  <header class="profile-header">
+    <h2>
+      @if (config.showBackButton) {
+        <app-button
+          (action)="onBack.emit()"
+          [appearance]="'default'"
+          [icon]="'arrow_back'"
+          [style]="'icon'"
+        ></app-button>
+      }
+      {{ data.profile.name }}
+    </h2>
+    @if (config.showIsOpen) {
+      <app-is-open
+        [isOpen]="data.isOpen"
+        [openingHoursByDay]="data.openingHoursByDay"
+      >
+      </app-is-open>
+    }
+    <div class="button-group">
+      @if (isLoggedIn && config.showFollowButton) {
+        <app-button
+          [text]="followButtonText"
+          (action)="onFollow.emit()"
+          [style]="'basic'"
+          [appearance]="'default'"
+          [theme]="{'--btn-bg-color': 'rgb(242, 242, 242)', '--btn-border': 'none'}">
+        </app-button>
+      }
+    </div>
+    <ng-content select="[extraHeader]"></ng-content>
+  </header>
+
+  @if (config.showCategory) {
+    <span class="profile-category">{{ data.category.name }}</span>
+  }
+  <span class="profile-alias">&amp;{{ data.aliasName }}</span>
+  @if (data.profile.description) {
+    <p class="profile-description">{{ data.profile.description }}</p>
+  }
+</div>

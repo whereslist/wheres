@@ -1,9 +1,11 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {PersonService} from '../../../person/data-access/person.service';
 import {ProfileComponent} from "../profile/profile.component";
 import {ProfileData} from "../../data-access/profile-data";
 import {ProfileConfig} from "../../data-access/profile-config";
 import {Panel} from "../../data-access/profile-panel.enum";
+import {ProfileStateService} from "../../data-access/profile-state.service";
+import {ActivatedRoute} from "@angular/router";
 
 @Component({
     selector: 'app-profile-person',
@@ -13,9 +15,11 @@ import {Panel} from "../../data-access/profile-panel.enum";
     templateUrl: './profile-person.component.html',
     styleUrl: './profile-person.component.css'
 })
-export class ProfilePersonComponent {
+export class ProfilePersonComponent implements OnInit {
 
+  private profileState = inject(ProfileStateService);
   private personService = inject(PersonService);
+  private route = inject(ActivatedRoute);
 
   profileConfig: ProfileConfig = {
     panels: [Panel.Schedule, Panel.Announcement, Panel.Activity, Panel.Event, Panel.Product, Panel.Service],
@@ -25,8 +29,12 @@ export class ProfilePersonComponent {
   };
 
   fetchData: ProfileData = {
-    getCurrent: () => this.personService.getCurrentPerson(),
     loadByAliasName: (aliasName: string) => this.personService.findByAliasName(aliasName)
+  }
+
+  ngOnInit(): void {
+    const aliasName = this.route.snapshot.params['aliasName'];
+    this.profileState.loadProfile(aliasName, this.fetchData);
   }
 
 }

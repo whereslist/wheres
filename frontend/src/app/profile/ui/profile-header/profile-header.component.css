@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.profile-info-container {
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 70px;
+}
+
+.profile-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.profile-alias {
+  font-size: 18px;
+  color: #777;
+  display: block;
+  margin-top: 2px;
+}
+
+.profile-description {
+  font-size: 15px;
+  color: #262626;
+  line-height: 1.5;
+  word-break: break-word;
+  margin-top: 10px;
+}
+
+.profile-category {
+  font-style: italic;
+  font-size: 18px;
+  color: #777;
+  display: block;
+  margin-top: 8px;
+}

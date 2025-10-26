@@ -1,6 +1,6 @@
-@if (aliasType == "PERSON") {
+@if (aliasType() == "PERSON") {
   <app-profile-person></app-profile-person>
-} @else if (aliasType == "PLACE") {
+} @else if (aliasType() == "PLACE") {
   <app-profile-place></app-profile-place>
 } @else {
 }

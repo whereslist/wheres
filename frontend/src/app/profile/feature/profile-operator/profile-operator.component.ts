@@ -1,40 +1,30 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {AliasService} from '../../../alias/data-access/alias.service';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {ProfilePersonComponent} from '../profile-person/profile-person.component';
 import {ProfilePlaceComponent} from '../profile-place/profile-place.component';
-import {NavigationService} from "../../../shared/data-access/navigation.service";
+import {ProfileStateService} from "../../data-access/profile-state.service";
 
 @Component({
-    selector: 'profile-operator',
-    imports: [
-        ProfilePersonComponent,
-        ProfilePlaceComponent
-    ],
-    templateUrl: './profile-operator.component.html',
-    styleUrl: './profile-operator.component.css'
+  selector: 'app-profile-operator',
+  imports: [
+    ProfilePersonComponent,
+    ProfilePlaceComponent
+  ],
+  templateUrl: './profile-operator.component.html',
+  styleUrl: './profile-operator.component.css',
+  providers: [ProfileStateService]
 })
 export class ProfileOperatorComponent implements OnInit {
 
-  private aliasService = inject(AliasService);
-  private navigationService = inject(NavigationService)
-
-  aliasType!: string;
-
-  constructor(private route: ActivatedRoute) {
-  }
+  private route = inject(ActivatedRoute);
+  public aliasType = signal<string>('');
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
-      const aliasName = params['aliasName'];
-      this.aliasService.findAliasByName(aliasName).subscribe({
-        next: data => {
-          this.aliasType = data.aliasType
-        },
-        error: () => {
-          this.navigationService.navigate('/page-not-found');
-        }
-      });
+    this.route.data.subscribe(data => {
+      const aliasTypeValue = data['aliasType'] as string | undefined;
+      if (aliasTypeValue) {
+        this.aliasType.set(aliasTypeValue);
+      }
     });
   }
 }

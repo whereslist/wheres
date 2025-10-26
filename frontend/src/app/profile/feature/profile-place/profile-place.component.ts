@@ -1,21 +1,25 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {PlaceService} from '../../../place/data-access/place.service';
 import {ProfileConfig} from "../../data-access/profile-config";
 import {ProfileData} from "../../data-access/profile-data";
 import {ProfileComponent} from "../profile/profile.component";
 import {Panel} from "../../data-access/profile-panel.enum";
+import {ActivatedRoute} from "@angular/router";
+import {ProfileStateService} from "../../data-access/profile-state.service";
 
 @Component({
-    selector: 'app-profile-place',
-    imports: [
-        ProfileComponent
-    ],
-    templateUrl: './profile-place.component.html',
-    styleUrl: './profile-place.component.css'
+  selector: 'app-profile-place',
+  imports: [
+    ProfileComponent
+  ],
+  templateUrl: './profile-place.component.html',
+  styleUrl: './profile-place.component.css'
 })
-export class ProfilePlaceComponent {
+export class ProfilePlaceComponent implements OnInit {
 
+  private profileState = inject(ProfileStateService);
   private placeService = inject(PlaceService);
+  private route = inject(ActivatedRoute);
 
   profileConfig: ProfileConfig = {
     panels: [Panel.Schedule, Panel.Announcement, Panel.Activity, Panel.Event, Panel.Product, Panel.Service],
@@ -28,6 +32,11 @@ export class ProfilePlaceComponent {
 
   fetchData: ProfileData = {
     loadByAliasName: (aliasName: string) => this.placeService.findByAliasName(aliasName),
+  }
+
+  ngOnInit(): void {
+    const aliasName = this.route.snapshot.params['aliasName'];
+    this.profileState.loadProfile(aliasName, this.fetchData);
   }
 
 }

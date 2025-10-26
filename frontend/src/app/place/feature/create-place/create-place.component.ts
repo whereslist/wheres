@@ -121,8 +121,8 @@ export class CreatePlaceComponent {
         dataSource: {
           type: 'remote-search',
           search: (query: string, dependencies?: { [key: string]: any }) => {
-            const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2.toLowerCase();
-            const regionShortCode = dependencies?.['region']?.regionShortCode.toLowerCase();
+            const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2;
+            const regionShortCode = dependencies?.['region']?.regionShortCode;
             if (!query) {
               return of([]);
             }
@@ -134,8 +134,8 @@ export class CreatePlaceComponent {
             }
             return this.geocodingService.forwardGeocoding(
               query,
-              countryCodeAlpha2,
-              regionShortCode,
+              countryCodeAlpha2.toLowerCase(),
+              regionShortCode.toLowerCase(),
               'street',
             );
           }
@@ -210,54 +210,40 @@ export class CreatePlaceComponent {
   };
 
   private transformFormData(data: any): NewPlaceDto {
-
-    // O campo 'address' do formulário contém a sugestão do geocoding
-    // (Vamos assumir que seu 'GeocodingSuggestionDto' foi atualizado
-    // para incluir latitude e longitude, como mostra seu JSON de exemplo)
     const addressSuggestion = data.address;
-
+    let streetName = '';
+    if(addressSuggestion.featureType === 'street') {
+      streetName = addressSuggestion.name;
+    }
     let newAddress: NewAddressDto | undefined = undefined;
-
-    // Verifica se o usuário selecionou um endereço do autocomplete/mapa
     if (addressSuggestion && typeof addressSuggestion === 'object') {
       const context = addressSuggestion.context || {};
-
       newAddress = {
-        // Coordenadas (do seu JSON de exemplo)
         latitude: addressSuggestion.latitude,
         longitude: addressSuggestion.longitude,
-
-        // Dados do nível superior do formulário
         countryCode: data.country?.countryCode,
-        regionCode: (data.region as any)?.regionCode, // 'region' está no seu JSON de exemplo
-
-        // Dados da sugestão de endereço
+        regionCode: data.region?.regiontCode,
         formattedAddress: addressSuggestion.fullAddress,
-        streetName: addressSuggestion.name, // 'name' da feature de rua
-
-        // Dados do 'context' da sugestão
+        streetName: streetName,
         postalCode: context.postcode?.name,
         districtName: context.district?.name,
-        cityName: context.place?.name, // Mapbox V6 usa 'place' para cidade
+        cityName: context.place?.name,
         localityName: context.locality?.name,
         neighborhoodName: context.neighborhood?.name
       };
     }
 
-    const newPlace: NewPlaceDto = {
+    return {
       name: data.name,
       description: data.description,
       category: data.category,
       address: newAddress,
-
       isCommercial: !!data.isCommercial,
       isMobile: !!data.isMobile,
       isNature: !!data.isNature,
       isResidence: !!data.isResidence,
       isPublicSpace: !!data.isPublicSpace
     };
-
-    return newPlace;
   }
 
   public onSuccess = () => {
