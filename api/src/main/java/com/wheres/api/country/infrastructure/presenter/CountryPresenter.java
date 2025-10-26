@@ -23,7 +23,7 @@ public class CountryPresenter {
             return null;
         }
         Locale currentUserLocale = LocaleContextHolder.getLocale();
-        return new CountryDTO(country.getId(), country.getName(currentUserLocale));
+        return new CountryDTO(country.getCountryCode(), country.getName(currentUserLocale));
     }
 
     /**
@@ -52,7 +52,7 @@ public class CountryPresenter {
             return null;
         }
         Locale currentUserLocale = LocaleContextHolder.getLocale();
-        return new CountryResponseDTO(country.getCountryCodeAlpha3(), country.getCountryCodeAlpha2(), country.getName(currentUserLocale));
+        return new CountryResponseDTO(country.getCountryCode(), country.getCountryCodeAlpha2(), country.getName(currentUserLocale));
     }
 
     /**

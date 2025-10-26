@@ -36,7 +36,7 @@ public class StreetEntity {
     private Long id;
 
     /**
-     * The name of the street, e.g., "4th", "de mayo".
+     * The preferred name of the street, e.g., "4th", "de mayo".
      */
     @Column(length = 120, nullable = false)
     @Length(min = 1, max = 120)

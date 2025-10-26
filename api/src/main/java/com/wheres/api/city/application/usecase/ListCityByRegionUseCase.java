@@ -16,7 +16,7 @@ public class ListCityByRegionUseCase {
         this.cityRepository = cityRepository;
     }
 
-    public List<City> execute(Long regionId) {
-        return cityRepository.listByRegionId(regionId);
+    public List<City> execute(String regionCode) {
+        return cityRepository.listByRegionCode(regionCode);
     }
 }

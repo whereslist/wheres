@@ -22,8 +22,8 @@ public class JpaPostalCodeRepository implements PostalCodeRepository {
     }
 
     @Override
-    public Optional<PostalCode> findByCodeAndCountryId(String code, UUID countryId) {
-        return springDataPostalCodeRepository.findByCodeAndCountryId(code, countryId)
+    public Optional<PostalCode> findByCodeAndCountryCode(String code, String countryCode) {
+        return springDataPostalCodeRepository.findByCodeAndCountryCode(code, countryCode)
                 .map(postalCodeMapper::toDomain);
     }
 

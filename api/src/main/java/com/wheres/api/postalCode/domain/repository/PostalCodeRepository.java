@@ -6,7 +6,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface PostalCodeRepository {
-    Optional<PostalCode> findByCodeAndCountryId(String code, UUID countryId);
+    Optional<PostalCode> findByCodeAndCountryCode(String code, String countryCode);
 
     PostalCode save(PostalCode postalCode);
 }

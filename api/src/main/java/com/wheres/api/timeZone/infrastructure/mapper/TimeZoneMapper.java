@@ -1,7 +1,7 @@
-package com.wheres.api.timezone.infrastructure.mapper;
+package com.wheres.api.timeZone.infrastructure.mapper;
 
-import com.wheres.api.timezone.domain.entity.TimeZone;
-import com.wheres.api.timezone.infrastructure.persistence.TimeZoneEntity;
+import com.wheres.api.timeZone.domain.entity.TimeZone;
+import com.wheres.api.timeZone.infrastructure.persistence.TimeZoneEntity;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")

@@ -9,8 +9,6 @@ import lombok.*;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.validator.constraints.Length;
 
-import java.util.UUID;
-
 /**
  * The country where a resource is located.
  * Generally recognized countries or, in some cases like Hong Kong, an area of quasi-national administrative
@@ -25,38 +23,30 @@ import java.util.UUID;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@EqualsAndHashCode(of = "id")
-@ToString(of = {"id"})
+@EqualsAndHashCode(of = "countryCode")
+@ToString(of = {"countryCode"})
 public class CountryEntity {
+
     /**
-     * The unique identifier of the country.
+     * ISO 3166-1 alpha-3 country code or extended regional variants.
+     * Examples: "USA", "GBR", regional variants like "GB-ENG" or custom codes such as "GG-HRM".
+     * Serves as the primary identifier for the country.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(updatable = false, nullable = false)
-    private UUID id;
+    @Column(name = "country_code", length = 6, nullable = false, updatable = false, unique = true)
+    @Length(min = 3, max = 6)
+    @NaturalId
+    @NotBlank(message = "The country code cannot be empty")
+    private String countryCode;
 
     /**
      * Country code, according to ISO 3166-1 alpha 2 e.g., "US" is the code for the United States of America.
      * Some codes are not unique, since some territories share the same alpha-2 code.
      */
-    @Column(length = 2, nullable = false)
+    @Column(name = "country_code_alpha2", length = 2, nullable = false)
     @Length(min = 2, max = 2)
     @NotBlank(message = "The country code cannot be empty")
     private String countryCodeAlpha2;
-
-    /**
-     * Country code according to ISO 3166-1 alpha-3 (e.g., "USA").
-     * Although the official alpha-3 code is three letters, some systems
-     * use extended or exceptional codes. Examples: "GB-ENG" (regional),
-     * or creations like "GG-HRM". This field accepts codes
-     * with length between 3 and 6 characters to accommodate those cases.
-     */
-    @Column(length = 3, nullable = false, unique = true)
-    @Length(min = 3, max = 6)
-    @NaturalId
-    @NotBlank(message = "The country code cannot be empty")
-    private String countryCodeAlpha3;
 
     /**
      * The text.

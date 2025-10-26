@@ -1,16 +1,18 @@
 package com.wheres.api.city.domain.repository;
 
 import com.wheres.api.city.domain.entity.City;
+import com.wheres.api.region.domain.entity.Region;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface CityRepository {
 
-    List<City> listByRegionId(Long regionId);
+    List<City> listByRegion(Region region);
 
-    Optional<City> findById(Long cityId);
+    List<City> listByRegionCode(String regionCode);
 
-    Optional<City> findByNameAndRegionCode(String name, String regionCode);
+    Optional<City> findByNameIgnoreCaseAndRegion(String name, Region region);
 
+    City save(City city);
 }

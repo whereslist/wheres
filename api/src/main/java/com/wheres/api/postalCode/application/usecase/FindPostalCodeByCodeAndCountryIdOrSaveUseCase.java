@@ -1,6 +1,6 @@
 package com.wheres.api.postalCode.application.usecase;
 
-import com.wheres.api.country.application.usecase.FindCountryByIdUseCase;
+import com.wheres.api.country.application.usecase.FindCountryByCountryCodeUseCase;
 import com.wheres.api.postalCode.application.dto.PostalCodeDTO;
 import com.wheres.api.postalCode.domain.entity.PostalCode;
 import com.wheres.api.postalCode.domain.repository.PostalCodeRepository;
@@ -11,21 +11,21 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 public class FindPostalCodeByCodeAndCountryIdOrSaveUseCase {
     private final PostalCodeRepository postalCodeRepository;
-    private final FindCountryByIdUseCase findCountryByIdUseCase;
+    private final FindCountryByCountryCodeUseCase findCountryByCountryCodeUseCase;
 
     public FindPostalCodeByCodeAndCountryIdOrSaveUseCase(PostalCodeRepository postalCodeRepository,
-                                                         FindCountryByIdUseCase findCountryByIdUseCase) {
+                                                         FindCountryByCountryCodeUseCase findCountryByCountryCodeUseCase) {
         this.postalCodeRepository = postalCodeRepository;
-        this.findCountryByIdUseCase = findCountryByIdUseCase;
+        this.findCountryByCountryCodeUseCase = findCountryByCountryCodeUseCase;
     }
 
     public PostalCode execute(PostalCodeDTO dto) {
-        return postalCodeRepository.findByCodeAndCountryId(dto.code(), dto.countryId())
+        return postalCodeRepository.findByCodeAndCountryCode(dto.code(), dto.countryCode())
                 .orElseGet(() -> createNewPostalCode(dto));
     }
 
     private PostalCode createNewPostalCode(PostalCodeDTO dto) {
-        var country = findCountryByIdUseCase.execute(dto.countryId());
+        var country = findCountryByCountryCodeUseCase.execute(dto.countryCode());
 
         var newPostalCode = PostalCode.builder()
                 .code(dto.code())

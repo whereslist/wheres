@@ -1,9 +1,10 @@
 package com.wheres.api.address.infrastructure.persistence;
 
+import com.wheres.api.country.infrastructure.persistence.CountryEntity;
+import com.wheres.api.region.infrastructure.persistence.RegionEntity;
 import com.wheres.api.street.infrastructure.persistence.StreetEntity;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
@@ -35,13 +36,11 @@ public class AddressEntity {
     private Long id;
 
     /**
-     * The street, with name, locality, postal code.
+     * The country of the address.
      */
+    @JoinColumn(name = "country_code", nullable = false)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "street_id", nullable = false)
-    @NotNull(message = "The street cannot be null")
-    @Valid
-    private StreetEntity streetEntity;
+    private CountryEntity countryEntity;
 
     /**
      * The latitude of the address.
@@ -56,7 +55,22 @@ public class AddressEntity {
     private BigDecimal longitude;
 
     /**
-     * The full formatted address, e.g., "123 Main St, Springfield, IL 62701, USA".
+     * (Optional) The street, with name, locality, postal code.
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "street_id")
+    @Valid
+    private StreetEntity streetEntity;
+
+    /**
+     * (Optional) The region of the address.
+     */
+    @JoinColumn(name = "region_code")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private RegionEntity regionEntity;
+
+    /**
+     * (Optional) The full formatted address, e.g., "123 Main St, Springfield, IL 62701, USA".
      */
     private String formattedAddress;
 

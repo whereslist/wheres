@@ -11,13 +11,13 @@ import java.util.UUID;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@EqualsAndHashCode(of = "id")
-@ToString(of = {"id"})
+@EqualsAndHashCode(of = "regionCode")
+@ToString(of = {"regionCode", "name"})
 public class Region {
-    UUID id;
-    String name;
-    Country country;
     String regionCode;
+    String name;
+    String regionShortCode;
+    Country country;
     Text text;
     String regionFullCode;
 

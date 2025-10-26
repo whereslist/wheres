@@ -1,8 +1,6 @@
 package com.wheres.api.place.domain.entity;
 
 import com.wheres.api.address.domain.entity.Address;
-import com.wheres.api.locality.domain.entity.Locality;
-import com.wheres.api.street.domain.entity.Street;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.city.domain.entity.City;
@@ -13,7 +11,8 @@ import com.wheres.api.place.domain.model.PlaceFilter;
 import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
 import com.wheres.api.shared.feature.domain.entity.PhoneNumber;
 import com.wheres.api.shared.feature.domain.entity.Profile;
-import com.wheres.api.timezone.domain.entity.TimeZone;
+import com.wheres.api.street.domain.entity.Street;
+import com.wheres.api.timeZone.domain.entity.TimeZone;
 import lombok.*;
 
 import java.util.*;
@@ -83,8 +82,8 @@ public class Place {
                 .map(Address::getStreet)
                 .map(Street::getCity)
                 .map(City::getTimeZone)
-                .map(TimeZone::getName)
-                .map(timezoneName -> weeklyOpeningHours.isOpen(timezoneName))
+                .map(TimeZone::getTimeZone)
+                .map(timeZone -> weeklyOpeningHours.isOpen(timeZone))
                 .orElse(false);
     }
 

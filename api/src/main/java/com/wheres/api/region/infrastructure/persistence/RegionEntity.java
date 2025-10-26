@@ -9,11 +9,10 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
-import java.util.UUID;
-
 /**
  * The region where a resource is located.
  * Top-level subnational administrative features, such as states in the United States or provinces in Canada or China.
+ * See: ISO 3166-2 for more details.
  *
  * @author Pedro Lucas
  * @since 1.0
@@ -27,38 +26,42 @@ import java.util.UUID;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@EqualsAndHashCode(of = "id")
-@ToString(of = {"id"})
+@EqualsAndHashCode(of = "regionCode")
+@ToString(of = {"regionCode", "name"})
 public class RegionEntity {
 
     /**
-     * The unique identifier of the region.
+     * The region code e.g. "CA" is the code for California.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(updatable = false, nullable = false)
-    private UUID id;
+    @Column(name = "region_code", length = 10, nullable = false, updatable = false, unique = true)
+    @Length(min = 1, max = 10)
+    @NotBlank(message = "The region code cannot be empty")
+    String regionCode;
 
+    /**
+     * The preferred name of the region.
+     */
     @Column(length = 120, nullable = false)
     @NotBlank(message = "The region name cannot be empty")
     private String name;
 
     /**
-     * The region code e.g. "CA" is the code for California.
-     */
-    @Column(length = 4, nullable = false)
-    @Length(min = 1, max = 4)
-    @NotBlank(message = "The region code cannot be empty")
-    String regionCode;
-
-    /**
      * The country of the region.
      */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "country_id", nullable = false)
+    @JoinColumn(name = "country_code", nullable = false)
     @NotNull(message = "The country cannot be null")
     @Valid
     private CountryEntity countryEntity;
+
+    /**
+     * The region code within the country e.g. "GO" for Goiás.
+     */
+    @Column(name = "region_short_code", length = 7, nullable = false)
+    @Length(min = 1, max = 7)
+    @NotBlank(message = "The region short code cannot be empty")
+    private String regionShortCode;
 
     /**
      * (Optional) The text.

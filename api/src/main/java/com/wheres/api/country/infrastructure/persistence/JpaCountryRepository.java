@@ -7,7 +7,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @Repository
 public class JpaCountryRepository implements CountryRepository {
@@ -17,11 +16,6 @@ public class JpaCountryRepository implements CountryRepository {
     public JpaCountryRepository(SpringDataCountryRepository springDataCountryRepository, CountryMapper countryMapper) {
         this.springDataCountryRepository = springDataCountryRepository;
         this.countryMapper = countryMapper;
-    }
-
-
-    public Optional<Country> findById(UUID id) {
-        return springDataCountryRepository.findById(id).map(countryMapper::toDomain);
     }
 
     public Optional<Country> findByCountryCode(String countryCode) {

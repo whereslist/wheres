@@ -12,7 +12,5 @@ public interface CountryRepository {
 
     List<Country> listByLanguageCode(String languageCode);
 
-    Optional<Country> findById(UUID id);
-
     Optional<Country> findByCountryCode(String countryCode);
 }

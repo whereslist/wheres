@@ -1,28 +1,20 @@
 package com.wheres.api.address.infrastructure.rest;
 
-import com.wheres.api.address.application.dto.AddressDTO;
-import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.application.usecase.FindAddressByIdUseCase;
 import com.wheres.api.address.domain.entity.Address;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api")
 public class AddressController {
-    private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
     private final FindAddressByIdUseCase findAddressByIdUseCase;
 
-    public AddressController(FindOrCreateAddressUseCase findOrCreateAddressUseCase,
-                             FindAddressByIdUseCase findAddressByIdUseCase) {
-        this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
+    public AddressController(FindAddressByIdUseCase findAddressByIdUseCase) {
         this.findAddressByIdUseCase = findAddressByIdUseCase;
-    }
-
-    @PostMapping("/auth/addresses")
-    public ResponseEntity<Void> create(@RequestBody AddressDTO dto) {
-        findOrCreateAddressUseCase.execute(dto);
-        return ResponseEntity.status(201).build();
     }
 
     @GetMapping("/public/addresses/{addressId}")

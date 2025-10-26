@@ -81,7 +81,7 @@ public class PlaceEntity implements Serializable {
      * (Optional) The address of the place.
      */
     @JoinColumn(name = "address_id")
-    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToOne
     @Valid
     private AddressEntity addressEntity;
 

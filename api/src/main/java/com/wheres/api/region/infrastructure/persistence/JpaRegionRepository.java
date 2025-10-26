@@ -1,5 +1,7 @@
 package com.wheres.api.region.infrastructure.persistence;
 
+import com.wheres.api.country.domain.entity.Country;
+import com.wheres.api.country.infrastructure.mapper.CountryMapper;
 import com.wheres.api.region.domain.entity.Region;
 import com.wheres.api.region.domain.repository.RegionRepository;
 import com.wheres.api.region.infrastructure.mapper.RegionMapper;
@@ -13,17 +15,22 @@ import java.util.Optional;
 @Repository
 public class JpaRegionRepository implements RegionRepository {
     private final SpringDataRegionRepository springDataRegionRepository;
+    private final CountryMapper countryMapper;
     private final RegionMapper regionMapper;
 
-    public JpaRegionRepository(SpringDataRegionRepository springDataRegionRepository, RegionMapper regionMapper) {
+    public JpaRegionRepository(SpringDataRegionRepository springDataRegionRepository,
+                               CountryMapper countryMapper,
+                               RegionMapper regionMapper) {
         this.springDataRegionRepository = springDataRegionRepository;
+        this.countryMapper = countryMapper;
         this.regionMapper = regionMapper;
     }
 
     @Override
-    public Optional<Region> findByRegionCodeAndCountryCode(String regionCode, String countryCode) {
+    public Optional<Region> findByRegionCodeAndCountry(String regionCode, Country country) {
+        var countryEntity = countryMapper.toEntity(country);
         return springDataRegionRepository
-                .findByRegionCodeAndCountry_CountryCodeAlpha3(regionCode, countryCode)
+                .findByRegionCodeAndCountryEntity(regionCode, countryEntity)
                 .map(regionMapper::toDomain);
     }
 
