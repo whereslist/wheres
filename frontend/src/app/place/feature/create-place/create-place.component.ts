@@ -103,7 +103,7 @@ export class CreatePlaceComponent {
             return this.regionService.listByCountry(country.countryCode);
           }
         },
-        trackBy: 'regionCode',
+        trackBy: 'regionShortCode',
         displayBy: 'name',
         validators: [
           {type: 'required'}
@@ -121,9 +121,9 @@ export class CreatePlaceComponent {
         dataSource: {
           type: 'remote-search',
           search: (query: string, dependencies?: { [key: string]: any }) => {
-            const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2;
-            const regionShortCode = dependencies?.['region']?.regionShortCode;
-            if(!query) {
+            const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2.toLowerCase();
+            const regionShortCode = dependencies?.['region']?.regionShortCode.toLowerCase();
+            if (!query) {
               return of([]);
             }
             if (!countryCodeAlpha2) {
@@ -134,9 +134,8 @@ export class CreatePlaceComponent {
             }
             return this.geocodingService.forwardGeocoding(
               query,
-              countryCodeAlpha2.toLowerCase(),
-              regionShortCode.toLowerCase(),
-              'pt',
+              countryCodeAlpha2,
+              regionShortCode,
               'street',
             );
           }
@@ -155,7 +154,6 @@ export class CreatePlaceComponent {
           search: (lng: number, lat: number) =>
             this.geocodingService.reverseGeocoding(
               lng, lat,
-              undefined,
               undefined,
               'country,region,postcode,district,place,locality,neighborhood,street,address'
             )
@@ -207,18 +205,10 @@ export class CreatePlaceComponent {
   private _snackBar = inject(MatSnackBar);
 
   public saveData = (data: any): Observable<any> => {
-    // Transforma o 'data' bruto do formulário no DTO esperado
     const placeDto: NewPlaceDto = this.transformFormData(data);
-    console.log('DTO a ser enviado para o serviço:', placeDto);
-
-    // Envia o DTO correto para o serviço
     return this.placeService.create(placeDto);
   };
 
-  /**
-   * 3. Adicione o método de transformação
-   * Este método mapeia o JSON de exemplo para o NewPlaceDto
-   */
   private transformFormData(data: any): NewPlaceDto {
 
     // O campo 'address' do formulário contém a sugestão do geocoding
@@ -254,14 +244,12 @@ export class CreatePlaceComponent {
       };
     }
 
-    // Monta o DTO final
     const newPlace: NewPlaceDto = {
       name: data.name,
       description: data.description,
-      category: data.category, // 'category' já parece estar no formato correto
+      category: data.category,
       address: newAddress,
 
-      // Normaliza os booleans (converte "" ou null para false, e true para true)
       isCommercial: !!data.isCommercial,
       isMobile: !!data.isMobile,
       isNature: !!data.isNature,

@@ -25,8 +25,8 @@ public class ReverseGeocodeUseCase {
         this.geocodingGateway = geocodingGateway;
     }
 
-    public Mono<List<GeocodingSuggestionDTO>> execute(Double longitude, Double latitude, String country, String language, String types) {
-        return geocodingGateway.reverse(longitude, latitude, country, language, types)
+    public Mono<List<GeocodingSuggestionDTO>> execute(Double longitude, Double latitude, String country, String types) {
+        return geocodingGateway.reverse(longitude, latitude, country, types)
                 .map(response -> {
                     if (response == null || response.features() == null || response.features().isEmpty()) {
                         log.info("Geocoding gateway returned an empty response for coords: [{},{}]", longitude, latitude);

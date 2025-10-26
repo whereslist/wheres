@@ -22,6 +22,7 @@ public class GeocodingController {
 
     private final ForwardGeocodeUseCase forwardGeocodeUseCase;
     private final ReverseGeocodeUseCase reverseGeocodeUseCase;
+
     public GeocodingController(ForwardGeocodeUseCase forwardGeocodeUseCase, ReverseGeocodeUseCase reverseGeocodeUseCase) {
         this.forwardGeocodeUseCase = forwardGeocodeUseCase;
         this.reverseGeocodeUseCase = reverseGeocodeUseCase;
@@ -32,7 +33,6 @@ public class GeocodingController {
             @RequestParam String q,
             @RequestParam(required = false) String countryCode,
             @RequestParam(required = false) String regionCode,
-            @RequestParam(required = false) String language,
             @RequestParam(required = false) String types
     ) {
         if (q == null || q.isBlank()) {
@@ -40,8 +40,8 @@ public class GeocodingController {
             return Mono.just(ResponseEntity.badRequest().build());
         }
 
-        log.info("Starting address search for query='{}', countryCode='{}', regionCode='{}, language='{}', types='{}'", q, countryCode, regionCode, language, types);
-        return forwardGeocodeUseCase.execute(q, countryCode, regionCode, language, types)
+        log.info("Starting address search for query='{}', countryCode='{}', regionCode='{}, types='{}'", q, countryCode, regionCode, types);
+        return forwardGeocodeUseCase.execute(q, countryCode, regionCode, types)
                 .map(suggestions -> {
                             if (suggestions.isEmpty()) {
                                 log.info("No suggestions found for query: '{}'", q);
@@ -58,7 +58,6 @@ public class GeocodingController {
             @RequestParam Double longitude,
             @RequestParam Double latitude,
             @RequestParam(required = false) String country,
-            @RequestParam(required = false) String language,
             @RequestParam(required = false) String types
     ) {
         if (longitude == null || latitude == null) {
@@ -66,10 +65,10 @@ public class GeocodingController {
             return Mono.just(ResponseEntity.badRequest().build());
         }
 
-        log.info("Starting reverse geocode for coords=[{},{}], country='{}', language='{}', types='{}'",
-                longitude, latitude, country, language, types);
+        log.info("Starting reverse geocode for coords=[{},{}], country='{}', types='{}'",
+                longitude, latitude, country, types);
 
-        return reverseGeocodeUseCase.execute(longitude, latitude, country, language, types)
+        return reverseGeocodeUseCase.execute(longitude, latitude, country, types)
                 .map(suggestions -> {
                     if (suggestions.isEmpty()) {
                         log.info("No suggestions found for coords: [{},{}]", longitude, latitude);
