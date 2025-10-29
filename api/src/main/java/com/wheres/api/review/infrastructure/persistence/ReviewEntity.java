@@ -1,10 +1,13 @@
-package com.wheres.api.review;
+package com.wheres.api.review.infrastructure.persistence;
 
+import com.wheres.api.person.infrastructure.persistence.PersonEntity;
 import com.wheres.api.shared.enumerator.PriceRange;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import lombok.*;
+
+import java.util.UUID;
 
 /**
  * The review about a resource given by a person. Can be null.
@@ -20,14 +23,14 @@ import lombok.*;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @ToString(of = "id")
-public class Review {
+public class ReviewEntity {
 
     /**
      * The unique identifier of the review.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     /**
      * The rating between 1 and 10 given by a person.
@@ -44,7 +47,14 @@ public class Review {
     private PriceRange priceRange;
 
     /**
-     * A commentary given by a person, with a max limit of 120 characters.
+     * (Optional) A commentary given by a person, with a max limit of 120 characters.
      */
     private String commentary;
+
+    /**
+     * The person who made the review.
+     */
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "person_id", nullable = false)
+    private PersonEntity personEntity;
 }

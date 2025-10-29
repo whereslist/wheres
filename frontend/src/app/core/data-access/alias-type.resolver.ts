@@ -1,4 +1,3 @@
-// src/app/features/profile/guards/alias-type.resolver.ts
 import {inject} from '@angular/core';
 import {ResolveFn} from '@angular/router';
 import {AliasService} from '../../alias/data-access/alias.service';

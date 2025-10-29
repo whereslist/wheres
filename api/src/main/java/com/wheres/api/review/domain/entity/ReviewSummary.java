@@ -1,13 +1,10 @@
-package com.wheres.api.shared.feature.infrastructure.persistence;
+package com.wheres.api.review.domain.entity;
 
-import com.wheres.api.review.Review;
 import com.wheres.api.shared.enumerator.PriceRange;
 import com.wheres.api.shared.exception.ArgumentNullException;
 import com.wheres.api.shared.exception.CollectionEmptyException;
 import com.wheres.api.shared.exception.CollectionNullException;
 import com.wheres.api.shared.exception.ElementNotFoundException;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,49 +16,24 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 
-/**
- * Represents the evaluation information for a resource. The evaluation contains
- * the average score, average price range, and a list of reviews given by
- * clients.
- * Can be null.
- *
- * @author Pedro Lucas
- * @since 1.0
- */
-@Embeddable
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class EvaluationEmbeddable {
-
-    /**
-     * (Optional) The reviews given by the clients.
-     */
-    @Getter
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+public class ReviewSummary {
     private List<Review> reviews = new ArrayList<>();
-
-    /**
-     * (Optional) The average of the ratings from the reviews.
-     */
-    @Max(value = 10, message = "The score must be at most 10")
     private Integer score;
-
-    /**
-     * (Optional) The average of the price ranges from the reviews.
-     */
-    @Column(length = 20)
     private String priceRange;
 
     /**
      * Updates the score to an integer average of the score.
      */
     private void updateScore() {
-        this.score = new BigDecimal(this.reviews.stream().mapToInt(Review::getRating).sum())
-                .divide(new BigDecimal(reviews.size()), RoundingMode.HALF_UP).intValue();
+        this.score = new BigDecimal(this.reviews.stream()
+                .mapToInt(Review::getRating).sum())
+                .divide(new BigDecimal(reviews.size()), RoundingMode.HALF_UP)
+                .intValue();
     }
 
     /**
@@ -78,7 +50,7 @@ public class EvaluationEmbeddable {
         PriceRange mostFrequentPriceRange = null;
         int maxCount = 0;
 
-        for (Entry<PriceRange, Integer> entry : priceRangeCount.entrySet()) {
+        for (Map.Entry<PriceRange, Integer> entry : priceRangeCount.entrySet()) {
             if (entry.getValue() > maxCount) {
                 mostFrequentPriceRange = entry.getKey();
                 maxCount = entry.getValue();
@@ -89,7 +61,7 @@ public class EvaluationEmbeddable {
         }
     }
 
-    public void addEvaluation(Review review) {
+    public void addReview(Review review) {
         if (review == null) {
             throw new ArgumentNullException("Review");
         }
@@ -101,7 +73,7 @@ public class EvaluationEmbeddable {
         updatePriceRange();
     }
 
-    public void removeEvaluation(Review review) {
+    public void removeReview(Review review) {
         if (review == null) {
             throw new ArgumentNullException("Review");
         }
@@ -119,5 +91,4 @@ public class EvaluationEmbeddable {
         updateScore();
         updatePriceRange();
     }
-
 }

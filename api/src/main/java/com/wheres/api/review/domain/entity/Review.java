@@ -1,0 +1,22 @@
+package com.wheres.api.review.domain.entity;
+
+import com.wheres.api.person.domain.entity.Person;
+import com.wheres.api.shared.enumerator.PriceRange;
+import lombok.*;
+
+import java.util.UUID;
+
+@Getter
+@Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = {"id"})
+public class Review {
+    private UUID id;
+    private Integer rating;
+    private PriceRange priceRange;
+    private String commentary;
+    private Person person;
+}

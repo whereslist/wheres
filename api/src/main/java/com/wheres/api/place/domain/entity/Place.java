@@ -9,6 +9,8 @@ import com.wheres.api.openingHour.domain.entity.OpeningHour;
 import com.wheres.api.openingHour.domain.entity.WeeklyOpeningHours;
 import com.wheres.api.place.domain.model.PlaceFilter;
 import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
+import com.wheres.api.review.domain.entity.Review;
+import com.wheres.api.review.domain.entity.ReviewSummary;
 import com.wheres.api.shared.feature.domain.entity.PhoneNumber;
 import com.wheres.api.shared.feature.domain.entity.Profile;
 import com.wheres.api.street.domain.entity.Street;
@@ -32,6 +34,7 @@ public class Place {
     private Category category = new Category();
     private WeeklyOpeningHours weeklyOpeningHours = new WeeklyOpeningHours();
     private PlaceFilter placeFilter = new PlaceFilter();
+    private ReviewSummary reviewSummary = new ReviewSummary();
 
     public String getDescription() {
         return this.profile.getDescription();
@@ -102,4 +105,9 @@ public class Place {
     public void addClosedDay(ClosedDay closedDay) {
         this.weeklyOpeningHours.addClosedDay(closedDay);
     }
+
+    public void addReview(Review review) {
+        this.reviewSummary.addReview(review);
+    }
+
 }

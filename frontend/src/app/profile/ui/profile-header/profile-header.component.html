@@ -8,18 +8,30 @@
           [appearance]="'default'"
           [icon]="'arrow_back'"
           [style]="'icon'"
-        ></app-button>
+        >
+        </app-button>
       }
       {{ data.profile.name }}
+      @if (config.showCategory) {
+        <span class="profile-category">{{ data.category }}</span>
+      }
+      @if (config.showPriceRange) {
+        <app-price-range
+          [data]="data"
+        >
+        </app-price-range>
+      }
     </h2>
-    @if (config.showIsOpen) {
-      <app-is-open
-        [isOpen]="data.isOpen"
-        [openingHoursByDay]="data.openingHoursByDay"
-      >
-      </app-is-open>
-    }
+
     <div class="button-group">
+
+      @if (config.showIsOpen) {
+        <app-is-open
+          [isOpen]="data.isOpen"
+          [openingHoursByDay]="data.openingHoursByDay"
+        >
+        </app-is-open>
+      }
       @if (isLoggedIn && config.showFollowButton) {
         <app-button
           [text]="followButtonText"
@@ -31,13 +43,7 @@
       }
     </div>
     <ng-content select="[extraHeader]"></ng-content>
+
   </header>
 
-  @if (config.showCategory) {
-    <span class="profile-category">{{ data.category.name }}</span>
-  }
-  <span class="profile-alias">&amp;{{ data.aliasName }}</span>
-  @if (data.profile.description) {
-    <p class="profile-description">{{ data.profile.description }}</p>
-  }
 </div>

@@ -1,12 +1,12 @@
 import {Component, inject, Input} from '@angular/core';
 import {CommonModule} from "@angular/common";
-import {ProfilePanelsComponent} from "../../ui/profile-panel/profile-panel.component";
+import {ProfilePanelsComponent} from "../profile-panel/profile-panel.component";
 import {ProfileData} from "../../data-access/profile-data";
 import {ProfileConfig} from "../../data-access/profile-config";
 import {Panel} from "../../data-access/profile-panel.enum";
 import {ProfileStateService} from "../../data-access/profile-state.service";
-import {ProfileBodyComponent} from "../../ui/profile-body/profile-body.component";
-import {ProfileHeaderComponent} from "../../ui/profile-header/profile-header.component";
+import {ProfileBodyComponent} from "../profile-body/profile-body.component";
+import {ProfileHeaderComponent} from "../profile-header/profile-header.component";
 
 @Component({
   selector: 'app-profile',
@@ -30,6 +30,5 @@ export class ProfileComponent {
   onPanelSelected(panel: Panel) {
     this.activePanel = this.activePanel === panel ? null : panel;
   }
-
 
 }

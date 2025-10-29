@@ -5,7 +5,7 @@ import {CommonModule} from "@angular/common";
 import {Panel} from "../../data-access/profile-panel.enum";
 
 @Component({
-    selector: 'profile-panel',
+    selector: 'app-profile-panel',
     imports: [
         CommonModule,
         MatExpansionModule,

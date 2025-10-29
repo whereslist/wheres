@@ -1,9 +1,7 @@
-import {Component, Input} from '@angular/core';
+import {Component} from '@angular/core';
 import {MatDividerModule} from "@angular/material/divider";
 import {MatTabsModule} from "@angular/material/tabs";
 import {CommonModule} from "@angular/common";
-import {ProfilePostListComponent} from "../../feature/profile-post-list/profile-post-list.component";
-import {Observable} from "rxjs";
 
 interface TabConfig {
   label: string;
@@ -11,15 +9,14 @@ interface TabConfig {
 }
 
 @Component({
-    selector: 'profile-tab',
-    imports: [
-        CommonModule,
-        MatTabsModule,
-        MatDividerModule,
-        ProfilePostListComponent
-    ],
-    templateUrl: './profile-tab.component.html',
-    styleUrl: './profile-tab.component.css'
+  selector: 'app-profile-tab',
+  imports: [
+    CommonModule,
+    MatTabsModule,
+    MatDividerModule,
+  ],
+  templateUrl: './profile-tab.component.html',
+  styleUrl: './profile-tab.component.css'
 })
 export class ProfileTabsComponent {
 }

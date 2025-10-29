@@ -6,6 +6,11 @@ export interface ProfileConfig {
   extraHeaderContent?: any;
   showBackButton?: boolean;
   showFollowButton?: boolean;
-  showIsOpen?:boolean;
+  showContact?: boolean;
+  showReviews?: boolean;
+  showPriceRange?: boolean;
+  showAddress?: boolean;
+  showIsOpen?: boolean;
+  showOpeningHours?: boolean;
   showCategory?: boolean;
 }

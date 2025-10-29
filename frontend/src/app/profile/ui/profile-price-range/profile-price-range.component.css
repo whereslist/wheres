@@ -1,0 +1,12 @@
+.price-range {
+  margin-left: 10px;
+  font-weight: 500;
+  font-size: 18px;
+  text-transform: capitalize;
+}
+
+.price-cheap { color:  #f77f00; }
+.price-economical { color: #f9c74f; }
+.price-fair { color:  #6a994e; }
+.price-refined { color: #4B0082; }
+.price-high_standard { color: #7b2cbf; }

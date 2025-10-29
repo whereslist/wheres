@@ -2,7 +2,7 @@ import {Component, inject, OnInit} from '@angular/core';
 import {PlaceService} from '../../../place/data-access/place.service';
 import {ProfileConfig} from "../../data-access/profile-config";
 import {ProfileData} from "../../data-access/profile-data";
-import {ProfileComponent} from "../profile/profile.component";
+import {ProfileComponent} from "../../ui/profile/profile.component";
 import {Panel} from "../../data-access/profile-panel.enum";
 import {ActivatedRoute} from "@angular/router";
 import {ProfileStateService} from "../../data-access/profile-state.service";
@@ -26,6 +26,10 @@ export class ProfilePlaceComponent implements OnInit {
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,
+    showReviews: true,
+    showPriceRange: true,
+    showOpeningHours: true,
+    showAddress: true,
     showIsOpen: true,
     showCategory: true
   };

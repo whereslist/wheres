@@ -1,6 +1,6 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {PersonService} from '../../../person/data-access/person.service';
-import {ProfileComponent} from "../profile/profile.component";
+import {ProfileComponent} from "../../ui/profile/profile.component";
 import {ProfileData} from "../../data-access/profile-data";
 import {ProfileConfig} from "../../data-access/profile-config";
 import {Panel} from "../../data-access/profile-panel.enum";

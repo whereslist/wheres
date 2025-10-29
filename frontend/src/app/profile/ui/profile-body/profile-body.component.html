@@ -1,7 +1,29 @@
-<div class="profile-avatar-container">
+<div class="profile-left-column">
 
-  <div class="info-container">
+  <span class="profile-alias">&amp;{{ data.aliasName }}</span>
+
+  @if (data.profile.description) {
+    <p class="profile-description">{{ data.profile.description }}</p>
+  }
+
+  @if (config.showAddress) {
+    <div class="profile-address">
+      <mat-icon [fontSet]="'material-icons-outlined'">location_on</mat-icon>
+      {{ data.addressFormatted }}
+    </div>
+  }
+</div>
+
+<div class="profile-right-column">
+
+  @if (config.showReviews) {
+    <app-profile-summary-review
+      [data]="data"
+    >
+    </app-profile-summary-review>
+  }
+
+  <div class="profile-avatar">
+    <app-avatar [name]="data.profile.name" [photoUrl]="data.profile.photoUrl"></app-avatar>
   </div>
-
-  <app-avatar [name]="data.profile.name" [photoUrl]="data.profile.photoUrl"></app-avatar>
 </div>

@@ -1,17 +1,17 @@
 <div
   class="avatar-container"
   [ngStyle]="{
-  'width': width,
-  'height': height,
-  'border-radius': borderRadius
+    'width': width,
+    'height': height,
+    'border-radius': borderRadius
   }"
 >
   @if (photoUrl) {
     <img [ngSrc]="photoUrl" fill priority alt="{{name}}">
   } @else {
     <div class="default-avatar" [ngStyle]="{
-    'font-size': computedFontSize,
-    'background-color': '#f99c57'
+      'font-size': computedFontSize,
+      'background-color': '#f99c57'
     }">
       {{ firstLetter }}
     </div>

@@ -1,7 +1,7 @@
 import {Component, Input} from '@angular/core';
 
 @Component({
-    selector: 'opening-hour-list',
+    selector: 'app-opening-hour-list',
     imports: [],
     templateUrl: './opening-hour-list.component.html',
     styleUrl: './opening-hour-list.component.css'

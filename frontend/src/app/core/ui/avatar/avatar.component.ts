@@ -1,17 +1,13 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {NgOptimizedImage, NgStyle} from "@angular/common";
+import { Component, Input, OnInit } from '@angular/core';
+import { NgOptimizedImage, NgStyle } from '@angular/common';
 
 @Component({
   selector: 'app-avatar',
-  imports: [
-    NgOptimizedImage,
-    NgStyle
-  ],
+  imports: [NgOptimizedImage, NgStyle],
   templateUrl: './avatar.component.html',
   styleUrl: './avatar.component.css'
 })
 export class AvatarComponent implements OnInit {
-
   @Input() name: string | null = '';
   @Input() photoUrl?: string | null = '';
   @Input() mode?: string = 'view';
@@ -21,15 +17,45 @@ export class AvatarComponent implements OnInit {
 
   public firstLetter: string = '';
   public computedFontSize: string = '';
+  public computedColor: string = '#f99c57';
+
+  private readonly PALETTE: string[] = [
+    '#f99c57',
+    '#ffb780',
+    '#ff8a3d',
+    '#ff6f3c',
+    '#ffcc9a',
+
+    '#ff7a2d',
+    '#ff8c42',
+    '#ff9e56',
+    '#ffb86b',
+    '#ffd2a6',
+
+    '#ffd166',
+    '#fff4ec',
+    '#ffead6',
+    '#ffd2a6',
+    '#ffc089',
+    '#ffd7b5',
+    '#c6f6d5'
+  ];
+
+  private colorCache: Record<string, string> = {};
 
   ngOnInit(): void {
     this.firstLetter = this.getFirstLetter(this.name);
     this.computedFontSize = this.getFontSize();
+    this.computedColor = this.getColorForChar(this.firstLetter);
   }
 
   public getFirstLetter(name: string | null): string {
     if (!name) return '';
-    return name.charAt(0).toUpperCase();
+    // trim and return the first unicode codepoint (handles non-latin)
+    const s = name.trim();
+    if (!s) return '';
+    const cp = Array.from(s)[0]; // spreads by unicode codepoints
+    return cp.toUpperCase();
   }
 
   public getFontSize(): string {
@@ -47,4 +73,20 @@ export class AvatarComponent implements OnInit {
     return `${size}px`;
   }
 
+  // O(1) deterministic mapping from a unicode char to a color from PALETTE
+  private getColorForChar(ch: string): string {
+    if (!ch) return '#bdbdbd'; // neutral grey for empty
+    if (this.colorCache[ch]) return this.colorCache[ch];
+
+    // get first code point
+    const cp = ch.codePointAt(0) || 0;
+
+    // multiplicative hashing (fast, deterministic, spreads bits)
+    const hash = (cp * 2654435761) >>> 0; // Knuth's multiplicative constant
+    const idx = hash % this.PALETTE.length;
+
+    const color = this.PALETTE[idx];
+    this.colorCache[ch] = color;
+    return color;
+  }
 }

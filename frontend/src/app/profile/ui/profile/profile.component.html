@@ -20,11 +20,11 @@
   </section>
 
   @if (config.panels?.length) {
-    <profile-panel
+    <app-profile-panel
       [panels]="config.panels || []"
       [activePanel]="activePanel"
       (panelSelected)="onPanelSelected($event)">
       <ng-content select="[panelContent]"></ng-content>
-    </profile-panel>
+    </app-profile-panel>
   }
 }

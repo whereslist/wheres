@@ -1,12 +1,10 @@
 package com.wheres.api.place.infrastructure.presenter;
 
-import com.wheres.api.category.application.dto.CategoryDTO;
 import com.wheres.api.place.application.dto.PlaceFilterDTO;
 import com.wheres.api.place.application.dto.PlaceProfileResponseDTO;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
@@ -26,8 +24,8 @@ public class PlacePresenter {
         if (place == null) {
             return null;
         }
-
-        String securePhotoUrl = generateSecurePhotoUrl(place.getPhotoUrl());
+        String photoUrl = place.getPhotoUrl() != null ? place.getPhotoUrl() : null;
+        String securePhotoUrl = photoUrl != null ? generateSecurePhotoUrl(photoUrl) : null;
 
         var profileDto = new ProfileDTO(
                 place.getName(),
@@ -35,10 +33,6 @@ public class PlacePresenter {
                 securePhotoUrl
         );
         Locale currentUserLocale = LocaleContextHolder.getLocale();
-        var categoryDto = new CategoryDTO(
-                place.getCategoryId(),
-                place.getCategoryName(currentUserLocale)
-        );
 
         var filterDto = new PlaceFilterDTO(
                 place.getPlaceFilter().isCommercial(),
@@ -51,7 +45,8 @@ public class PlacePresenter {
         return new PlaceProfileResponseDTO(
                 profileDto,
                 place.getAliasName(),
-                categoryDto,
+                place.getCategoryName(currentUserLocale),
+                place.getAddress().getFormattedAddress(),
                 place.isOpen(),
                 filterDto,
                 place.getOpeningHours()

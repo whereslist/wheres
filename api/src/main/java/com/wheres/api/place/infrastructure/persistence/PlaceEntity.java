@@ -1,11 +1,11 @@
 package com.wheres.api.place.infrastructure.persistence;
 
-import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.category.infrastructure.persistence.CategoryEntity;
 import com.wheres.api.openingHour.infrastructure.persistence.WeeklyOpeningHoursEmbeddable;
 import com.wheres.api.placeOwner.infrastructure.persistence.PlaceOwnerEntity;
+import com.wheres.api.review.infrastructure.persistence.ReviewSummaryEmbeddable;
 import com.wheres.api.shared.feature.infrastructure.persistence.PhoneNumberEmbeddable;
 import com.wheres.api.shared.feature.infrastructure.persistence.ProfileEmbeddable;
 import jakarta.persistence.*;
@@ -97,7 +97,7 @@ public class PlaceEntity implements Serializable {
     @AttributeOverrides({
             @AttributeOverride(
                     name = "closedDayEntities",
-                    column = @Column(name = "placeId")
+                    column = @Column(name = "place_id")
             )
     })
     @Embedded
@@ -109,7 +109,13 @@ public class PlaceEntity implements Serializable {
      */
     @Embedded
     @Valid
-    @JsonUnwrapped
     private PlaceFilterEmbeddable placeFilter = new PlaceFilterEmbeddable();
+
+    /**
+     * (Optional) The evaluation summary of the place, such as average score and price range.
+     */
+    @Embedded
+    @Valid
+    private ReviewSummaryEmbeddable evaluation = new ReviewSummaryEmbeddable();
 
 }

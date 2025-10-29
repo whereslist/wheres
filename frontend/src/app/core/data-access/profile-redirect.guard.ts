@@ -1,4 +1,3 @@
-// src/app/features/profile/guards/profile-redirect.guard.ts
 import {inject} from '@angular/core';
 import {CanActivateFn, Router} from '@angular/router';
 import {map, take} from 'rxjs/operators';

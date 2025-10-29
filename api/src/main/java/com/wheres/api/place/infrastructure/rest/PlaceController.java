@@ -1,10 +1,11 @@
 package com.wheres.api.place.infrastructure.rest;
 
-import com.wheres.api.place.application.dto.PlaceProfileResponseDTO;
 import com.wheres.api.place.application.dto.NewPlaceDTO;
+import com.wheres.api.place.application.dto.PlaceProfileResponseDTO;
 import com.wheres.api.place.application.dto.UpdatePlaceDetailsRequestDTO;
 import com.wheres.api.place.application.usecase.*;
 import com.wheres.api.place.infrastructure.presenter.PlacePresenter;
+import com.wheres.api.review.application.dto.NewReviewRequestDTO;
 import com.wheres.api.shared.validation.annotation.ValidImageFile;
 import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
@@ -26,6 +27,7 @@ public class PlaceController {
     private final UploadPlacePhotoUseCase uploadPlacePhotoUseCase;
     private final CreatePlaceUseCase createPlaceUseCase;
     private final UpdatePlaceDetailsUseCase updatePlaceDetailsUseCase;
+    private final AddPlaceReviewUseCase addPlaceReviewUseCase;
     private final DeletePlaceUseCase deletePlaceUseCase;
     private final PlacePresenter placePresenter;
 
@@ -34,6 +36,7 @@ public class PlaceController {
                            UploadPlacePhotoUseCase uploadPlacePhotoUseCase,
                            CreatePlaceUseCase createPlaceUseCase,
                            UpdatePlaceDetailsUseCase updatePlaceDetailsUseCase,
+                           AddPlaceReviewUseCase addPlaceReviewUseCase,
                            DeletePlaceUseCase deletePlaceUseCase,
                            PlacePresenter placePresenter) {
         this.findPlaceByAliasNameUseCase = findPlaceByAliasNameUseCase;
@@ -41,6 +44,7 @@ public class PlaceController {
         this.uploadPlacePhotoUseCase = uploadPlacePhotoUseCase;
         this.createPlaceUseCase = createPlaceUseCase;
         this.updatePlaceDetailsUseCase = updatePlaceDetailsUseCase;
+        this.addPlaceReviewUseCase = addPlaceReviewUseCase;
         this.deletePlaceUseCase = deletePlaceUseCase;
         this.placePresenter = placePresenter;
     }
@@ -84,6 +88,21 @@ public class PlaceController {
     @PostMapping("/auth/places")
     public ResponseEntity<Void> create(@RequestBody(required = false) @Valid NewPlaceDTO dto) {
         createPlaceUseCase.execute(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @PostMapping("/auth/places/{aliasName}/reviews")
+    public ResponseEntity<Void> addReview(
+            @PathVariable(required = false) @NotBlank String aliasName,
+            @RequestBody(required = false) @Valid NewReviewRequestDTO dto) {
+
+        addPlaceReviewUseCase.execute(
+                aliasName,
+                dto.rating(),
+                dto.commentary(),
+                dto.priceRange()
+        );
+
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
