@@ -4,6 +4,7 @@ import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.shared.enumerator.PriceRange;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Getter
@@ -18,5 +19,7 @@ public class Review {
     private Integer rating;
     private PriceRange priceRange;
     private String commentary;
+    private LocalDate createdAt;
+    private LocalDate updatedAt;
     private Person person;
 }

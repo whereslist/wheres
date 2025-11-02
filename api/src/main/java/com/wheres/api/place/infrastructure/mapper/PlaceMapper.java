@@ -7,6 +7,7 @@ import com.wheres.api.openingHour.infrastructure.mapper.WeeklyOpeningHourMapper;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
 import com.wheres.api.placeOwner.infrastructure.mapper.PlaceOwnerMapper;
+import com.wheres.api.review.infrastructure.mapper.ReviewSummaryMapper;
 import com.wheres.api.shared.feature.infrastructure.mapper.PhoneNumberMapper;
 import com.wheres.api.shared.feature.infrastructure.mapper.ProfileMapper;
 import org.mapstruct.InheritInverseConfiguration;
@@ -23,7 +24,8 @@ import org.mapstruct.Mapping;
                 PhoneNumberMapper.class,
                 CategoryMapper.class,
                 WeeklyOpeningHourMapper.class,
-                PlaceFilterMapper.class
+                PlaceFilterMapper.class,
+                ReviewSummaryMapper.class
         }
 )
 public interface PlaceMapper {
@@ -32,6 +34,7 @@ public interface PlaceMapper {
     @Mapping(source = "placeOwnerEntity", target = "placeOwner")
     @Mapping(source = "addressEntity", target = "address")
     @Mapping(source = "categoryEntity", target = "category")
+    @Mapping(source = "reviewSummary", target = "reviewSummary")
     Place toDomain(PlaceEntity entity);
 
     @InheritInverseConfiguration

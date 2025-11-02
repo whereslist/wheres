@@ -24,12 +24,12 @@ import java.util.Map;
 public class ReviewSummary {
     private List<Review> reviews = new ArrayList<>();
     private Integer score;
-    private String priceRange;
+    private PriceRange priceRange;
 
     /**
      * Updates the score to an integer average of the score.
      */
-    private void updateScore() {
+    public void updateScore() {
         this.score = new BigDecimal(this.reviews.stream()
                 .mapToInt(Review::getRating).sum())
                 .divide(new BigDecimal(reviews.size()), RoundingMode.HALF_UP)
@@ -39,11 +39,11 @@ public class ReviewSummary {
     /**
      * Updates the price range.
      */
-    private void updatePriceRange() {
+    public void updatePriceRange() {
         Map<PriceRange, Integer> priceRangeCount = new HashMap<>();
 
-        for (Review evaluation : this.reviews) {
-            PriceRange currentPriceRange = evaluation.getPriceRange();
+        for (Review r : this.reviews) {
+            PriceRange currentPriceRange = r.getPriceRange();
             priceRangeCount.put(currentPriceRange, priceRangeCount.getOrDefault(currentPriceRange, 0) + 1);
         }
 
@@ -57,7 +57,7 @@ public class ReviewSummary {
             }
         }
         if (mostFrequentPriceRange != null) {
-            this.priceRange = mostFrequentPriceRange.toString();
+            this.priceRange = mostFrequentPriceRange;
         }
     }
 

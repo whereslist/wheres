@@ -116,6 +116,6 @@ public class PlaceEntity implements Serializable {
      */
     @Embedded
     @Valid
-    private ReviewSummaryEmbeddable evaluation = new ReviewSummaryEmbeddable();
+    private ReviewSummaryEmbeddable reviewSummary= new ReviewSummaryEmbeddable();
 
 }

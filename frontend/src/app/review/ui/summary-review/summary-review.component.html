@@ -4,7 +4,7 @@
       {{ data.reviewSummary.reviews?.length || 0 }} avaliações
     </span>
 
-  @if (data.reviewSummary.score !== null && data.reviewSummary.score > 0) {
+  @if (data.reviewSummary.score !== null) {
     <div class="review-score">
         <span class="score-stars">
           @for (starIcon of getStars(data.reviewSummary.score); track $index) {

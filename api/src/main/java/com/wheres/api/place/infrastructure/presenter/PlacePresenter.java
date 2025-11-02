@@ -3,6 +3,9 @@ package com.wheres.api.place.infrastructure.presenter;
 import com.wheres.api.place.application.dto.PlaceFilterDTO;
 import com.wheres.api.place.application.dto.PlaceProfileResponseDTO;
 import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.review.application.dto.ReviewDTO;
+import com.wheres.api.review.domain.entity.Review;
+import com.wheres.api.review.infrastructure.presenter.ReviewPresenter;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -14,10 +17,12 @@ import java.util.Locale;
 @Component
 public class PlacePresenter {
 
+    private final ReviewPresenter reviewPresenter;
     private final StorageGateway storageGateway;
 
-    public PlacePresenter(StorageGateway storageGateway) {
+    public PlacePresenter(StorageGateway storageGateway, ReviewPresenter reviewPresenter) {
         this.storageGateway = storageGateway;
+        this.reviewPresenter = reviewPresenter;
     }
 
     public PlaceProfileResponseDTO toPlaceProfileResponseDTO(Place place) {
@@ -42,6 +47,8 @@ public class PlacePresenter {
                 place.getPlaceFilter().isPublicSpace()
         );
 
+        var reviewSummaryDto = reviewPresenter.toReviewSummaryDTO(place.getReviewSummary());
+
         return new PlaceProfileResponseDTO(
                 profileDto,
                 place.getAliasName(),
@@ -49,8 +56,13 @@ public class PlacePresenter {
                 place.getAddress().getFormattedAddress(),
                 place.isOpen(),
                 filterDto,
-                place.getOpeningHours()
+                place.getOpeningHours(),
+                reviewSummaryDto
         );
+    }
+
+    public ReviewDTO toReviewDTO(Review review) {
+        return reviewPresenter.toReviewDTO(review);
     }
 
     private String generateSecurePhotoUrl(String photoPath) {

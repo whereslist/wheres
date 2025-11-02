@@ -6,6 +6,7 @@ import com.wheres.api.place.application.dto.UpdatePlaceDetailsRequestDTO;
 import com.wheres.api.place.application.usecase.*;
 import com.wheres.api.place.infrastructure.presenter.PlacePresenter;
 import com.wheres.api.review.application.dto.NewReviewRequestDTO;
+import com.wheres.api.review.application.dto.ReviewDTO;
 import com.wheres.api.shared.validation.annotation.ValidImageFile;
 import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
@@ -27,7 +28,9 @@ public class PlaceController {
     private final UploadPlacePhotoUseCase uploadPlacePhotoUseCase;
     private final CreatePlaceUseCase createPlaceUseCase;
     private final UpdatePlaceDetailsUseCase updatePlaceDetailsUseCase;
-    private final AddPlaceReviewUseCase addPlaceReviewUseCase;
+    private final SavePlaceReviewUseCase savePlaceReviewUseCase;
+    private final GetMyReviewForPlaceUseCase getMyReviewForPlaceUseCase;
+    private final DeletePlaceReviewUseCase deletePlaceReviewUseCase;
     private final DeletePlaceUseCase deletePlaceUseCase;
     private final PlacePresenter placePresenter;
 
@@ -36,7 +39,9 @@ public class PlaceController {
                            UploadPlacePhotoUseCase uploadPlacePhotoUseCase,
                            CreatePlaceUseCase createPlaceUseCase,
                            UpdatePlaceDetailsUseCase updatePlaceDetailsUseCase,
-                           AddPlaceReviewUseCase addPlaceReviewUseCase,
+                           SavePlaceReviewUseCase savePlaceReviewUseCase,
+                           GetMyReviewForPlaceUseCase getMyReviewForPlaceUseCase,
+                           DeletePlaceReviewUseCase deletePlaceReviewUseCase,
                            DeletePlaceUseCase deletePlaceUseCase,
                            PlacePresenter placePresenter) {
         this.findPlaceByAliasNameUseCase = findPlaceByAliasNameUseCase;
@@ -44,13 +49,16 @@ public class PlaceController {
         this.uploadPlacePhotoUseCase = uploadPlacePhotoUseCase;
         this.createPlaceUseCase = createPlaceUseCase;
         this.updatePlaceDetailsUseCase = updatePlaceDetailsUseCase;
-        this.addPlaceReviewUseCase = addPlaceReviewUseCase;
+        this.savePlaceReviewUseCase = savePlaceReviewUseCase;
+        this.getMyReviewForPlaceUseCase = getMyReviewForPlaceUseCase;
+        this.deletePlaceReviewUseCase = deletePlaceReviewUseCase;
         this.deletePlaceUseCase = deletePlaceUseCase;
         this.placePresenter = placePresenter;
     }
 
     @GetMapping("/public/places/by-alias/{aliasName}")
-    public ResponseEntity<PlaceProfileResponseDTO> findByAliasName(@PathVariable(required = false) @NotBlank String aliasName) {
+    public ResponseEntity<PlaceProfileResponseDTO> findByAliasName(
+            @PathVariable(required = false) @NotBlank String aliasName) {
         var placeDomain = findPlaceByAliasNameUseCase.execute(aliasName);
         var dto = placePresenter.toPlaceProfileResponseDTO(placeDomain);
         return ResponseEntity.ok(dto);
@@ -66,15 +74,17 @@ public class PlaceController {
     }
 
     @PatchMapping("/protected/places/{aliasName}/patch-name")
-    public ResponseEntity<Void> patchPlaceDetails(@PathVariable(required = false) @NotBlank String aliasName,
-                                                  @RequestBody(required = false) @Valid UpdatePlaceDetailsRequestDTO dto) {
+    public ResponseEntity<Void> patchPlaceDetails(
+            @PathVariable(required = false) @NotBlank String aliasName,
+            @RequestBody(required = false) @Valid UpdatePlaceDetailsRequestDTO dto) {
         updatePlaceDetailsUseCase.execute(aliasName, dto);
         return ResponseEntity.ok().build();
     }
 
     @PatchMapping("/protected/places/{aliasName}/upload-photo")
-    public ResponseEntity<PlaceProfileResponseDTO> uploadPhoto(@PathVariable(required = false) @NotBlank String aliasName,
-                                                               @RequestParam("file") @ValidImageFile MultipartFile file) throws IOException {
+    public ResponseEntity<PlaceProfileResponseDTO> uploadPhoto(
+            @PathVariable(required = false) @NotBlank String aliasName,
+            @RequestParam("file") @ValidImageFile MultipartFile file) throws IOException {
         FileInput fileInput = new FileInput(
                 file.getInputStream(),
                 file.getOriginalFilename(),
@@ -91,12 +101,12 @@ public class PlaceController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    @PostMapping("/auth/places/{aliasName}/reviews")
+    @PostMapping("/auth/places/{aliasName}/review")
     public ResponseEntity<Void> addReview(
             @PathVariable(required = false) @NotBlank String aliasName,
             @RequestBody(required = false) @Valid NewReviewRequestDTO dto) {
 
-        addPlaceReviewUseCase.execute(
+        savePlaceReviewUseCase.execute(
                 aliasName,
                 dto.rating(),
                 dto.commentary(),
@@ -104,6 +114,23 @@ public class PlaceController {
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @DeleteMapping("/auth/places/{aliasName}/review")
+    public ResponseEntity<Void> deleteReview(
+            @PathVariable(required = false) @NotBlank String aliasName) {
+
+        deletePlaceReviewUseCase.execute(aliasName);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/auth/places/{aliasName}/my-review")
+    public ResponseEntity<ReviewDTO> getMyReview(
+            @PathVariable(required = false) @NotBlank String aliasName) {
+
+        var review = getMyReviewForPlaceUseCase.execute(aliasName);
+        var dto = placePresenter.toReviewDTO(review);
+        return ResponseEntity.ok(dto);
     }
 
 }

@@ -7,6 +7,7 @@ import com.wheres.api.city.domain.entity.City;
 import com.wheres.api.openingHour.domain.entity.ClosedDay;
 import com.wheres.api.openingHour.domain.entity.OpeningHour;
 import com.wheres.api.openingHour.domain.entity.WeeklyOpeningHours;
+import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.place.domain.model.PlaceFilter;
 import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
 import com.wheres.api.review.domain.entity.Review;
@@ -106,8 +107,33 @@ public class Place {
         this.weeklyOpeningHours.addClosedDay(closedDay);
     }
 
+    public Optional<Review> findReviewByPerson(Person person) {
+        if (this.reviewSummary == null || this.reviewSummary.getReviews() == null) {
+            return Optional.empty();
+        }
+        return this.reviewSummary.getReviews().stream()
+                .filter(review -> review.getPerson().getId().equals(person.getId()))
+                .findFirst();
+    }
+
     public void addReview(Review review) {
+        if (this.reviewSummary == null) {
+            this.reviewSummary = new ReviewSummary();
+        }
         this.reviewSummary.addReview(review);
     }
 
+    public void removeReview(Review review) {
+        if (this.reviewSummary == null) {
+            return;
+        }
+        this.reviewSummary.removeReview(review);
+    }
+
+    public void updateReviewSummary() {
+        if (this.reviewSummary != null) {
+            this.reviewSummary.updateScore();
+            this.reviewSummary.updatePriceRange();
+        }
+    }
 }

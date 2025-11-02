@@ -1,5 +1,6 @@
 package com.wheres.api.review.infrastructure.persistence;
 
+import com.wheres.api.shared.enumerator.PriceRange;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import lombok.AllArgsConstructor;
@@ -42,6 +43,6 @@ public class ReviewSummaryEmbeddable {
      * (Optional) The average of the price ranges from the reviews.
      */
     @Column(length = 20)
-    private String priceRange;
+    private PriceRange priceRange;
 
 }

@@ -1,12 +1,16 @@
 package com.wheres.api.review.infrastructure.persistence;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.wheres.api.person.infrastructure.persistence.PersonEntity;
 import com.wheres.api.shared.enumerator.PriceRange;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.PastOrPresent;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.util.UUID;
 
 /**
@@ -33,10 +37,10 @@ public class ReviewEntity {
     private UUID id;
 
     /**
-     * The rating between 1 and 10 given by a person.
+     * The note between 1 and 10 given by a person.
      */
-    @Max(value = 10, message = "The score must be at most 10")
-    @Min(value = 1, message = "The score must be at least 1")
+    @Max(value = 10, message = "The note must be at most 10")
+    @Min(value = 1, message = "The note must be at least 1")
     private Integer rating;
 
     /**
@@ -50,6 +54,22 @@ public class ReviewEntity {
      * (Optional) A commentary given by a person, with a max limit of 120 characters.
      */
     private String commentary;
+
+    /**
+     * The creation date of the review. Must be in the past or present.
+     */
+    @Column(columnDefinition = "DATE", length = 10, nullable = false)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    @PastOrPresent(message = "The date of creation must be in the past or present.")
+    private LocalDate createdAt;
+
+    /**
+     * (Optional) The last update date of the review. Must be in the future or present.
+     */
+    @Column(columnDefinition = "DATE", length = 10)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    @FutureOrPresent(message = "The date of update must be in the future or present.")
+    private LocalDate updatedAt;
 
     /**
      * The person who made the review.
