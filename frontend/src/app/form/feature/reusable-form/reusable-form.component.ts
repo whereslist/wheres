@@ -11,6 +11,7 @@ import {ControlTextInputComponent} from "../../ui/control-text-input/control-tex
 import {ControlMapPickerComponent} from "../../ui/control-map-picker/control-map-picker.component";
 import {ControlStarRatingComponent} from "../../ui/control-star-rating/control-star-rating.component";
 import {ControlTextAreaComponent} from "../../ui/control-text-area/control-text-area.component";
+import {ControlSliderComponent} from "../../ui/control-slider/control-slider.component";
 
 @Component({
   selector: 'app-reusable-form',
@@ -24,7 +25,8 @@ import {ControlTextAreaComponent} from "../../ui/control-text-area/control-text-
     ControlTextInputComponent,
     ControlMapPickerComponent,
     ControlStarRatingComponent,
-    ControlTextAreaComponent
+    ControlTextAreaComponent,
+    ControlSliderComponent
   ],
   templateUrl: './reusable-form.component.html',
   styleUrls: ['./reusable-form.component.css']

@@ -1,4 +1,13 @@
 <div [formGroup]="formGroup">
+
+  @if (!field.hideLabel) {
+    <mat-label>{{ field.label }}</mat-label>
+  }
+
+  @if (field.hintTop) {
+    <mat-hint align="start" class="hint">{{ field.hintTop }}</mat-hint>
+  }
+
   <mat-radio-group [formControlName]="field.name">
     @for (option of options; track option.value) {
       <mat-radio-button [value]="option.value">
@@ -7,4 +16,14 @@
     }
   </mat-radio-group>
 
+  @if (field.hintText) {
+    <mat-hint align="end">{{ field.hintText }}</mat-hint>
+  }
+
+  @if (!field.hideMessageValidation) {
+    <app-form-error
+      [formGroup]="formGroup"
+      [field]="field">
+    </app-form-error>
+  }
 </div>

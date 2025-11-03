@@ -1,11 +1,11 @@
 <div [formGroup]="formGroup">
+  @if (!field.hideLabel) {
+    <mat-label>{{ field.label }}</mat-label>
+  }
+  @if (field.hintTop) {
+    <mat-hint align="start" class="hint">{{ field.hintTop }}</mat-hint>
+  }
   <mat-form-field [appearance]="field.appearance || 'outline'" class="full-width">
-    @if (!field.hideLabel) {
-      <mat-label>{{ field.label }}</mat-label>
-    }
-    @if (field.hintTop) {
-      <mat-hint align="start" class="hint">{{ field.hintTop }}</mat-hint>
-    }
     @if (field.iconPrefix) {
       <app-icon [name]="field.iconPrefix" matPrefix></app-icon>
     }
@@ -14,6 +14,7 @@
       matInput
       #input
       [rows]="field.rows || 3"
+      [placeholder]="field.placeholder || ''"
       [attr.maxlength]="field.maxlength ? field.maxlength : null"
       [formControlName]="field.name"
     ></textarea>

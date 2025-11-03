@@ -1,0 +1,31 @@
+<div [formGroup]="formGroup">
+  @if (!field.hideLabel) {
+    <mat-label>{{ field.label }}</mat-label>
+  }
+  @if (field.hintTop) {
+    <mat-hint align="start" class="hint">{{ field.hintTop }}</mat-hint>
+  }
+
+  <mat-slider
+    [min]="field.sliderMin ?? 0"
+    [max]="field.sliderMax ?? 100"
+    [step]="field.sliderStep ?? 1"
+    [discrete]="field.sliderDiscrete ?? false"
+    [showTickMarks]="field.sliderShowTickMarks ?? false"
+    [displayWith]="field.sliderDisplayWith ?? defaultDisplayWith">
+
+    <input matSliderThumb [formControlName]="field.name">
+
+  </mat-slider>
+
+  @if (field.hintText) {
+    <mat-hint align="end">{{ field.hintText }}</mat-hint>
+  }
+
+  @if (!field.hideMessageValidation) {
+    <app-form-error
+      [formGroup]="formGroup"
+      [field]="field">
+    </app-form-error>
+  }
+</div>

@@ -1,0 +1,32 @@
+/* control-slider.component.css */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* Garante que o slider ocupe o espaço do container */
+.full-width {
+  width: 100%;
+  padding: 8px 0; /* Adiciona um padding vertical para espaçamento */
+}
+
+/* Força o label a se comportar como um bloco (similar ao de outros campos) */
+mat-label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500; /* Ajuste conforme seu design system */
+}
+
+/* Estilo para a dica superior (copiado do padrão) */
+.hint {
+  font-size: 75%;
+  opacity: 0.7;
+  display: block;
+}
+
+/* Garante que a dica inferior e o erro fiquem alinhados */
+mat-hint,
+app-form-error {
+  display: block;
+}

@@ -7,16 +7,14 @@
       [isLoggedIn]="state.isLoggedIn()"
       [followButtonText]="state.followButtonText()"
       (onBack)="state.goBack()"
-      (onFollow)="state.followButtonAction()"
-    >
+      (onFollow)="state.followButtonAction()">
       <ng-content select="[extraHeader]"></ng-content>
     </app-profile-header>
 
     <div class="profile-body-container">
       <app-profile-body
         [config]="config"
-        [data]="state.data()"
-      >
+        [data]="state.data()">
       </app-profile-body>
     </div>
 

@@ -68,7 +68,19 @@ export interface FormFieldModel {
   name: string;
 
   /** The type of input control to render. */
-  type: 'text' | 'date' | 'password' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio' | 'photo' | 'map' | 'rating';
+  type:
+    'text' |
+    'date' |
+    'password' |
+    'select' |
+    'autocomplete' |
+    'checkbox' |
+    'textarea' |
+    'radio' |
+    'photo' |
+    'map' |
+    'rating' |
+    'slider';
 
   /** The text that appears as the label for the form field. */
   label: string;
@@ -160,4 +172,29 @@ export interface FormFieldModel {
 
   /** For checkbox groups, this contains an array of subfield configurations. */
   fields?: FormFieldModel[];
+
+  /** (Slider) O valor mínimo do slider. Padrão: 0 */
+  sliderMin?: number;
+
+  /** (Slider) O valor máximo do slider. Padrão: 100 */
+  sliderMax?: number;
+
+  /** (Slider) O incremento (passo) do slider. Padrão: 1.
+   * Também define o intervalo dos 'ticks' se sliderShowTickMarks for true. */
+  sliderStep?: number;
+
+  /** (Slider) Se 'true', exibe o "thumb label" (balão com valor) ao interagir.
+   * (Substitui a antiga 'thumbLabel'). Padrão: false */
+  sliderDiscrete?: boolean;
+
+  /** (Slider) Se 'true', exibe os 'ticks' (marcas) no slider, baseados no 'sliderStep'.
+   * (Substitui a antiga 'tickInterval'). Padrão: false */
+  sliderShowTickMarks?: boolean;
+
+  /** * (Slider) Uma função para formatar o valor antes de exibi-lo no "thumb label".
+   * Recebe o valor numérico e deve retornar a string ou número a ser exibido.
+   * Requer 'sliderDiscrete: true' para ter efeito.
+   */
+  sliderDisplayWith?: (value: number) => string;
+
 }

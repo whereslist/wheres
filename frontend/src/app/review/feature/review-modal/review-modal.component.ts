@@ -52,18 +52,21 @@ export class ReviewModalComponent implements OnInit {
       {
         name: 'rating',
         label: 'Sua nota (1-10)',
-        type: 'rating', // O tipo que criamos (app-control-star-rating)
+        type: 'rating',
         validators: [{type: 'required'}]
       },
       {
         name: 'priceRange',
-        appearance: 'fill',
         label: 'Faixa de Preço',
-        type: 'select',
-        dataSource: {
-          type: 'static',
-          data: Object.values(PriceRange).map(value => ({id: value, name: value}))
-        },
+        type: 'radio',
+        defaultValue: PriceRange.Fair,
+        options: [
+          { value: PriceRange.Cheap, label: 'Barato' },
+          { value: PriceRange.Economical, label: 'Econômico' },
+          { value: PriceRange.Fair, label: 'Justo' },
+          { value: PriceRange.Refined, label: 'Refinado' },
+          { value: PriceRange.High_Standard, label: 'Alto Padrão' }
+        ],
         validators: [{type: 'required'}]
       },
       {
@@ -72,6 +75,7 @@ export class ReviewModalComponent implements OnInit {
         rows: 2,
         maxlength: 120,
         label: 'Comentário (Opcional)',
+        hideLabel: true,
         type: 'textarea',
         placeholder: 'Descreva sua experiência...',
         validators: [{type: 'maxLength', value: 120}]

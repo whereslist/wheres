@@ -40,6 +40,12 @@
               [field]="field">
             </app-control-select>
           }
+          @case ('slider') {
+            <app-control-slider
+              [formGroup]="form"
+              [field]="field">
+            </app-control-slider>
+          }
           @case ('checkbox') {
             <app-control-checkbox
               [formGroup]="form"
