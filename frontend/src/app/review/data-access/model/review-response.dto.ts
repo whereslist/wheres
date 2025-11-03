@@ -1,13 +1,18 @@
+import {PriceRange} from "./price-range.enum";
+
+/**
+ * Data Transfer Object representing a review response.
+ */
 export interface ReviewResponseDto {
   id: string;
-  note: number;
+  rating: number;
+  priceRange: PriceRange;
   comment: string;
   createdAt: string;
   updatedAt: string;
   reviewer: {
-    id: string;
-    firstName: string;
-    lastName: string;
+    name: string;
+    aliasName: string;
     avatarUrl: string | null;
   };
 }

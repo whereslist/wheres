@@ -68,10 +68,13 @@ export interface FormFieldModel {
   name: string;
 
   /** The type of input control to render. */
-  type: 'text' | 'date' | 'password' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio' | 'photo' | 'map';
+  type: 'text' | 'date' | 'password' | 'select' | 'autocomplete' | 'checkbox' | 'textarea' | 'radio' | 'photo' | 'map' | 'rating';
 
   /** The text that appears as the label for the form field. */
   label: string;
+
+  /** The maximum number of characters allowed in the input field. */
+  maxlength?: number;
 
   /** The Material Form Field appearance style. Defaults to 'outline' if not specified. */
   appearance?: 'outline' | 'fill';
@@ -81,6 +84,9 @@ export interface FormFieldModel {
 
   /** An identifier used to group multiple fields into a single visual row in the form layout. */
   row?: string;
+
+  /** For 'textarea' fields, specifies the number of visible text lines. */
+  rows?: number;
 
   /** If true, the form will be hidden. */
   hide?: boolean;

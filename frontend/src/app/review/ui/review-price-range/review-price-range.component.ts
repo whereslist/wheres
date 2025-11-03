@@ -1,19 +1,16 @@
 import {Component, Input} from "@angular/core";
-import {LowerCasePipe, NgClass, NgStyle} from "@angular/common";
-import {MatChip, MatChipSet} from "@angular/material/chips";
+import {NgStyle} from "@angular/common";
+import {MatChip} from "@angular/material/chips";
 
 @Component({
-  selector: 'app-price-range',
+  selector: 'app-review-price-range',
   imports: [
-    NgClass,
-    LowerCasePipe,
     MatChip,
-    MatChipSet,
     NgStyle
   ],
-  templateUrl: './profile-price-range.component.html',
-  styleUrl: './profile-price-range.component.css'
+  templateUrl: './review-price-range.component.html',
+  styleUrl: './review-price-range.component.css'
 })
-export class ProfilePriceRangeComponent {
+export class ReviewPriceRangeComponent {
   @Input() data: any;
 }

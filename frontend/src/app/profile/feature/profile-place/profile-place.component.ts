@@ -6,23 +6,25 @@ import {ProfileComponent} from "../../ui/profile/profile.component";
 import {Panel} from "../../data-access/profile-panel.enum";
 import {ActivatedRoute} from "@angular/router";
 import {ProfileStateService} from "../../data-access/profile-state.service";
+import {ProfileReviewsComponent} from "../../../review/feature/profile-reviews/profile-reviews.component";
 
 @Component({
   selector: 'app-profile-place',
   imports: [
-    ProfileComponent
+    ProfileComponent,
+    ProfileReviewsComponent
   ],
   templateUrl: './profile-place.component.html',
   styleUrl: './profile-place.component.css'
 })
 export class ProfilePlaceComponent implements OnInit {
 
-  private profileState = inject(ProfileStateService);
+  protected profileState = inject(ProfileStateService);
   private placeService = inject(PlaceService);
   private route = inject(ActivatedRoute);
 
   profileConfig: ProfileConfig = {
-    panels: [Panel.Schedule, Panel.Announcement, Panel.Activity, Panel.Event, Panel.Product, Panel.Service],
+    panels: [Panel.Review, Panel.Announcement, Panel.Activity, Panel.Event, Panel.Product, Panel.Service],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,
@@ -43,4 +45,9 @@ export class ProfilePlaceComponent implements OnInit {
     this.profileState.loadProfile(aliasName, this.fetchData);
   }
 
+  get activePanel(): Panel | null {
+    return this.profileState.activePanel();
+  }
+
+  protected readonly Panel = Panel;
 }

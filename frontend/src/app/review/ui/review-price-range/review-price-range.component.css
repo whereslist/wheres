@@ -5,8 +5,8 @@
   text-transform: capitalize;
 }
 
-.price-cheap{ color:  #f77f00; }
-.price-economical { color: #f9c74f; }
-.price-fair { color:  #6a994e; }
-.price-refined { color: #4B0082; }
-.price-high_standard { color: #7b2cbf; }
+.price-value.CHEAP{ color:  #f77f00; }
+.price-value.ECONOMICAL { color: #f9c74f; }
+.price-value.FAIR { color:  #6a994e; }
+.price-value.REFINED { color: #4B0082; }
+.price-value.HIGH_STANDARD { color: #7b2cbf; }

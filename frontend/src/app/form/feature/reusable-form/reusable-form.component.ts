@@ -9,6 +9,8 @@ import {ControlRadioGroupComponent} from "../../ui/control-radio-group/control-r
 import {ControlSelectComponent} from "../../ui/control-select/control-select.component";
 import {ControlTextInputComponent} from "../../ui/control-text-input/control-text-input.component";
 import {ControlMapPickerComponent} from "../../ui/control-map-picker/control-map-picker.component";
+import {ControlStarRatingComponent} from "../../ui/control-star-rating/control-star-rating.component";
+import {ControlTextAreaComponent} from "../../ui/control-text-area/control-text-area.component";
 
 @Component({
   selector: 'app-reusable-form',
@@ -20,7 +22,9 @@ import {ControlMapPickerComponent} from "../../ui/control-map-picker/control-map
     ControlRadioGroupComponent,
     ControlSelectComponent,
     ControlTextInputComponent,
-    ControlMapPickerComponent
+    ControlMapPickerComponent,
+    ControlStarRatingComponent,
+    ControlTextAreaComponent
   ],
   templateUrl: './reusable-form.component.html',
   styleUrls: ['./reusable-form.component.css']

@@ -1,0 +1,41 @@
+/* base */
+.chip-base {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  border-radius: 16px;
+  font-size: 18px;
+  transition: background-color 0.12s ease;
+}
+
+/* ícone */
+.chip-icon {
+  font-size: 18px;
+  margin-right: 6px;
+}
+
+/* texto */
+.chip-label {
+  line-height: 1;
+  cursor: pointer; !important;
+}
+
+/* clicável */
+.chip-clickable { cursor: pointer; }
+.chip-clickable:hover { filter: brightness(1.03); }
+
+:host ::ng-deep .mat-mdc-chip .mdc-evolution-chip__text-label {
+  color: inherit !important;
+}
+
+:host ::ng-deep .mat-mdc-chip {
+  cursor: pointer !important;
+}
+
+:host ::ng-deep .mat-mdc-chip.chip-clickable {
+  cursor: pointer;
+}
+
+
+
+

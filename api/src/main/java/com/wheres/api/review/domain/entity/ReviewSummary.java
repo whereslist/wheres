@@ -30,6 +30,10 @@ public class ReviewSummary {
      * Updates the score to an integer average of the score.
      */
     public void updateScore() {
+        if (this.reviews == null || this.reviews.isEmpty()) {
+            this.score = null;
+            return;
+        }
         this.score = new BigDecimal(this.reviews.stream()
                 .mapToInt(Review::getRating).sum())
                 .divide(new BigDecimal(reviews.size()), RoundingMode.HALF_UP)
@@ -40,6 +44,10 @@ public class ReviewSummary {
      * Updates the price range.
      */
     public void updatePriceRange() {
+        if (this.reviews == null || this.reviews.isEmpty()) {
+            this.priceRange = null;
+            return;
+        }
         Map<PriceRange, Integer> priceRangeCount = new HashMap<>();
 
         for (Review r : this.reviews) {

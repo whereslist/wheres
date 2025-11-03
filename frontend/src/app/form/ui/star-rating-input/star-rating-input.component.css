@@ -1,0 +1,14 @@
+.star-rating-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* Permite quebrar a linha em telas menores */
+  gap: 4px;
+}
+
+.star-icon {
+  cursor: pointer;
+  color: #FFC107; /* Cor das estrelas do seu summary */
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}

@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Editar sua Avaliação' : 'Sua Avaliação' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="formManager.form" (ngSubmit)="submit()">
+
+    <app-reusable-form
+      [form]="formManager.form"
+      [fields]="formConfig.fields">
+    </app-reusable-form>
+
+  </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  @if (isEditMode) {
+    <button mat-button color="warn" (click)="onDelete()" [disabled]="isLoading">
+      Excluir
+    </button>
+  }
+
+  <div style="flex: 1 1 auto;"></div>
+
+  <button mat-button mat-dialog-close [disabled]="isLoading">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="submit()" [disabled]="isLoading">
+    {{ isEditMode ? 'Salvar' : 'Enviar' }}
+  </button>
+
+</mat-dialog-actions>

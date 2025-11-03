@@ -1,15 +1,15 @@
-// profile-header.component.ts
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
 import {ProfileConfig} from '../../data-access/profile-config';
-import {ButtonComponent} from '../../../button/ui/button/button.component';
-import {IsOpenComponent} from '../../../opening-hour/ui/is-open/is-open.component';
+import {ButtonComponent} from '../../../shared/ui/button/ui/button/button.component';
 import {MatIconModule} from "@angular/material/icon";
 import {CommonModule} from '@angular/common';
-import {ProfilePriceRangeComponent} from "../profile-price-range/profile-price-range.component";
+import {ChipComponent} from "../../../shared/ui/chip/chip.component";
+import {MatDialog} from "@angular/material/dialog";
+import {OpeningHourDialogComponent} from "../../../opening-hour/ui/opening-hour-dialog/opening-hour-dialog.component";
 
 @Component({
   selector: 'app-profile-header',
-  imports: [CommonModule, ButtonComponent, IsOpenComponent, MatIconModule, ProfilePriceRangeComponent],
+  imports: [CommonModule, ButtonComponent, MatIconModule, ChipComponent],
   templateUrl: './profile-header.component.html',
   styleUrl: './profile-header.component.css'
 })
@@ -21,5 +21,31 @@ export class ProfileHeaderComponent {
 
   @Output() onBack = new EventEmitter<void>();
   @Output() onFollow = new EventEmitter<void>();
+
+  readonly dialog = inject(MatDialog);
+
+  openOpeningHoursDialog() {
+    this.dialog.open(OpeningHourDialogComponent, {
+      data: {openingHoursByDay: this.data.openingHoursByDay},
+      backdropClass: 'mat-dialog-container'
+    });
+  }
+
+  getPriceColor(range: string): string {
+    switch (range) {
+      case 'CHEAP':
+        return '#f77f00';
+      case 'ECONOMICAL':
+        return '#f9c74f';
+      case 'FAIR':
+        return '#6a994e';
+      case 'REFINED':
+        return '#4B0082';
+      case 'HIGH_STANDARD':
+        return '#7b2cbf';
+      default:
+        return '#777';
+    }
+  }
 
 }

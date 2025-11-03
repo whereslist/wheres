@@ -5,7 +5,7 @@
   @if (field.hintTop) {
     <mat-hint align="start" class="hint">{{ field.hintTop }}</mat-hint>
   }
-  <mat-form-field [appearance]="field.appearance!" class="full-width">
+  <mat-form-field [appearance]="field.appearance || 'outline'" class="full-width">
     <mat-label>{{ field.label }}</mat-label>
     <select
       matNativeControl

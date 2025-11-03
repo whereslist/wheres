@@ -1,0 +1,20 @@
+<div class="reviews-container">
+  <h4>O que as pessoas dizem</h4>
+  @if (data.reviewSummary?.reviews?.length) {
+    <ul class="reviews-list">
+      @for (review of data.reviewSummary.reviews; track review.id) {
+        <li class="review-item">
+          <div class="review-author">
+            <strong>{{ review.reviewer.name }}</strong>
+            <span>({{ review.reviewer.aliasName }})</span>
+          </div>
+          <div class="review-body">
+            <p>{{ review.commentary }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>Este local ainda não tem avaliações. Seja o primeiro a avaliar!</p>
+  }
+</div>

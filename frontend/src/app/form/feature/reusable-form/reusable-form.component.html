@@ -46,6 +46,12 @@
               [field]="field">
             </app-control-checkbox>
           }
+          @case('textarea') {
+            <app-control-text-area
+              [formGroup]="form"
+              [field]="field">
+            </app-control-text-area>
+          }
           @case ('photo') {
             <app-control-photo
               [photoUrl]="form.get(field.name)?.value"
@@ -57,6 +63,12 @@
               [formGroup]="form"
               [field]="field">
             </app-control-map-picker>
+          }
+          @case ('rating') {
+            <app-control-star-rating
+              [formGroup]="form"
+              [field]="field">
+            </app-control-star-rating>
           }
         }
       </div>

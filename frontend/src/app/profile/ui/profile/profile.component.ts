@@ -25,10 +25,13 @@ export class ProfileComponent {
   @Input() config!: ProfileConfig;
 
   public state = inject(ProfileStateService);
-  public activePanel: Panel | null = null;
+
+  get activePanel(): Panel | null {
+    return this.state.activePanel();
+  }
 
   onPanelSelected(panel: Panel) {
-    this.activePanel = this.activePanel === panel ? null : panel;
+    this.state.selectPanel(panel);
   }
 
 }

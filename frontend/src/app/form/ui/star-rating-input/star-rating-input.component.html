@@ -1,0 +1,10 @@
+<div class="star-rating-container" (mouseleave)="onHoverOut()">
+  @for (star of ratingArray; track star) {
+    <mat-icon
+      class="star-icon"
+      (mouseenter)="onHover(star)"
+      (click)="onRate(star)">
+      {{ getIcon(star) }}
+    </mat-icon>
+  }
+</div>

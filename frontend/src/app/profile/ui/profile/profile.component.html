@@ -13,7 +13,10 @@
     </app-profile-header>
 
     <div class="profile-body-container">
-      <app-profile-body [config]="config" [data]="state.data()">
+      <app-profile-body
+        [config]="config"
+        [data]="state.data()"
+      >
       </app-profile-body>
     </div>
 
@@ -24,7 +27,10 @@
       [panels]="config.panels || []"
       [activePanel]="activePanel"
       (panelSelected)="onPanelSelected($event)">
-      <ng-content select="[panelContent]"></ng-content>
     </app-profile-panel>
+
+    <section class="panel-content-container">
+      <ng-content select="[panelContent]"></ng-content>
+    </section>
   }
 }

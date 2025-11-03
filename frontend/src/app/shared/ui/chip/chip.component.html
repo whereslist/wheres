@@ -1,0 +1,12 @@
+<mat-chip
+  class="chip-base"
+  [class.chip-clickable]="clickable"
+  [ngStyle]="{ 'background-color': color, 'color': textColor }"
+  (click)="onClick()"
+  [matTooltip]="tooltip || null"
+>
+  @if (icon) {
+    <mat-icon class="chip-icon">{{ icon }}</mat-icon>
+  }
+  <span>{{ label }}</span>
+</mat-chip>

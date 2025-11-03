@@ -7,7 +7,7 @@ import {PlaceService} from '../../../place/data-access/place.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {MatRipple} from "@angular/material/core";
 import {SelectionPlaceService} from "../../../place/data-access/selection-place.service";
-import {ButtonComponent} from "../../../button/ui/button/button.component";
+import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.component";
 
 @Component({
   selector: 'my-place',

@@ -2,36 +2,52 @@
 
   <header class="profile-header">
     <h2>
+      <!-- Back Button -->
       @if (config.showBackButton) {
         <app-button
           (action)="onBack.emit()"
           [appearance]="'default'"
           [icon]="'arrow_back'"
-          [style]="'icon'"
-        >
+          [style]="'icon'">
         </app-button>
       }
+
+      <!-- Profile Name -->
       {{ data.profile.name }}
+
+      <!-- Category -->
       @if (config.showCategory) {
-        <span class="profile-category">{{ data.category }}</span>
+        <span class="profile-category">
+          {{ data.category }}
+        </span>
       }
-      @if (config.showPriceRange) {
-        <app-price-range
-          [data]="data"
-        >
-        </app-price-range>
+
+      <!-- Price Range -->
+      @if (config.showPriceRange && data.reviewSummary?.priceRange) {
+        <app-chip
+          [label]="data.reviewSummary?.priceRangeLabel"
+          [color]="'transparent'"
+          [textColor]="getPriceColor(data.reviewSummary?.priceRange)">
+        </app-chip>
+
       }
     </h2>
 
     <div class="button-group">
 
+      <!-- Is Open Indicator -->
       @if (config.showIsOpen) {
-        <app-is-open
-          [isOpen]="data.isOpen"
-          [openingHoursByDay]="data.openingHoursByDay"
-        >
-        </app-is-open>
+        <app-chip
+          label="{{ data.isOpen ? 'Aberto' : 'Fechado' }}"
+          [color]="'transparent'"
+          [textColor]="data.isOpen ? '#57c15c' : '#DC362EFF'"
+          [clickable]="true"
+          tooltip="Ver horários"
+          (clicked)="openOpeningHoursDialog()">
+        </app-chip>
       }
+
+      <!-- Follow Button -->
       @if (isLoggedIn && config.showFollowButton) {
         <app-button
           [text]="followButtonText"
@@ -41,6 +57,7 @@
           [theme]="{'--btn-bg-color': 'rgb(242, 242, 242)', '--btn-border': 'none'}">
         </app-button>
       }
+
     </div>
     <ng-content select="[extraHeader]"></ng-content>
 

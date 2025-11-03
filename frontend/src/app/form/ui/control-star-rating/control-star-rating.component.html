@@ -1,0 +1,17 @@
+<div [formGroup]="formGroup">
+
+  @if (!field.hideLabel) {
+    <mat-label>{{ field.label }}</mat-label>
+  }
+
+  <app-star-rating-input
+    [formControlName]="field.name">
+  </app-star-rating-input>
+
+  @if (!field.hideMessageValidation) {
+    <app-form-error
+      [formGroup]="formGroup"
+      [field]="field">
+    </app-form-error>
+  }
+</div>

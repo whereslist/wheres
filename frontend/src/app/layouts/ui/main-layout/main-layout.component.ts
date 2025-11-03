@@ -9,7 +9,7 @@ import {NavbarComponent} from "../../../core/ui/navbar/navbar.component";
 import {LayoutService} from "../../data-access/layout.service";
 import {Observable} from "rxjs";
 import {BottomNavComponent} from "../../../core/ui/bottom-nav/bottom-nav.component";
-import {FabButtonConfigModel} from "../../../button/data-access/model/fab-button-config.model";
+import {FabButtonConfigModel} from "../../../shared/ui/button/data-access/model/fab-button-config.model";
 
 @Component({
   selector: 'app-main-layout',

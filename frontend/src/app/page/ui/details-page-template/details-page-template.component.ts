@@ -2,7 +2,7 @@ import {Component, inject, Input, OnInit} from '@angular/core';
 import {ReusableFormComponent} from "../../../form/feature/reusable-form/reusable-form.component";
 import {ReactiveFormsModule} from "@angular/forms";
 import {MatButton} from "@angular/material/button";
-import {ButtonComponent} from "../../../button/ui/button/button.component";
+import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.component";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 import {FormManager} from "../../../form/data-access/form-manager.service";
 import {PageConfigModel} from "../../data-access/model/page-config.model";

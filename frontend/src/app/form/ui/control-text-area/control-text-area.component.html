@@ -1,0 +1,40 @@
+<div [formGroup]="formGroup">
+  <mat-form-field [appearance]="field.appearance || 'outline'" class="full-width">
+    @if (!field.hideLabel) {
+      <mat-label>{{ field.label }}</mat-label>
+    }
+    @if (field.hintTop) {
+      <mat-hint align="start" class="hint">{{ field.hintTop }}</mat-hint>
+    }
+    @if (field.iconPrefix) {
+      <app-icon [name]="field.iconPrefix" matPrefix></app-icon>
+    }
+
+    <textarea
+      matInput
+      #input
+      [rows]="field.rows || 3"
+      [attr.maxlength]="field.maxlength ? field.maxlength : null"
+      [formControlName]="field.name"
+    ></textarea>
+    @if (field.iconSuffix) {
+      <app-icon [name]="field.iconSuffix" matSuffix></app-icon>
+    }
+    @if (field.hintNumber) {
+      <mat-hint align="end">
+        {{ input.value.length || 0 }} / {{ field.hintNumber }}
+      </mat-hint>
+    }
+
+    @if (field.hintText) {
+      <mat-hint align="end">{{ field.hintText }}</mat-hint>
+    }
+  </mat-form-field>
+  @if (!field.hideMessageValidation) {
+    <app-form-error
+      [formGroup]="formGroup"
+      [field]="field">
+    </app-form-error>
+  }
+
+</div>

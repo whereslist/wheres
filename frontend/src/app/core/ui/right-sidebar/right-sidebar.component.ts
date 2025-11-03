@@ -2,8 +2,8 @@ import {Component, inject, Input} from '@angular/core';
 import {LayoutService} from "../../../layouts/data-access/layout.service";
 import {Observable} from "rxjs";
 import {AsyncPipe} from "@angular/common";
-import {ButtonComponent} from "../../../button/ui/button/button.component";
-import {ButtonConfigModel} from "../../../button/data-access/model/button-config.model";
+import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.component";
+import {ButtonConfigModel} from "../../../shared/ui/button/data-access/model/button-config.model";
 
 @Component({
   selector: 'app-right-sidebar',

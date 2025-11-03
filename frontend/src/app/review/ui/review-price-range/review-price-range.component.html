@@ -1,7 +1,6 @@
-@if (data.reviewSummary?.priceRange) {
-    <mat-chip [ngStyle]="{'background-color': 'transparent'}">
-      <span class="price-range" [ngClass]="'price-cheap'">
-        {{ data.reviewSummary.priceRangeLabel }}
+<mat-chip [ngStyle]="{'background-color': 'transparent'}">
+      <span class="price-range">
+          <span class="price-value {{ data.reviewSummary?.priceRange }}">{{ data.reviewSummary?.priceRangeLabel }}</span>
       </span>
-    </mat-chip>
-}
+</mat-chip>
+

@@ -1,4 +1,31 @@
 <app-profile
   [fetchData]="fetchData"
   [config]="profileConfig">
+
+  <div panelContent>
+    @switch (activePanel) {
+
+      @case (Panel.Review) {
+        <app-profile-reviews
+          [data]="profileState.data()">
+        </app-profile-reviews>
+      }
+      @case (Panel.Announcement) {
+        <div><p>Painel de Anúncios</p></div>
+      }
+      @case (Panel.Activity) {
+        <div><p>Painel de Atividades</p></div>
+      }
+      @case (Panel.Event) {
+        <div><p>Painel de Eventos</p></div>
+      }
+      @case (Panel.Product) {
+        <div><p>Painel de Produtos</p></div>
+      }
+      @case (Panel.Service) {
+        <div><p>Painel de Serviços</p></div>
+      }
+
+    }
+  </div>
 </app-profile>

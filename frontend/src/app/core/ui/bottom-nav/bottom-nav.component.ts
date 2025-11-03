@@ -1,5 +1,5 @@
 import {Component, Input} from '@angular/core';
-import {ButtonComponent} from "../../../button/ui/button/button.component";
+import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.component";
 
 @Component({
   selector: 'app-bottom-nav',

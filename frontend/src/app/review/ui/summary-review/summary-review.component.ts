@@ -1,18 +1,19 @@
-import {Component, Input} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {MatIconModule} from "@angular/material/icon";
 import {DecimalPipe} from "@angular/common";
 
 @Component({
-  selector: 'app-profile-summary-review',
+  selector: 'app-summary-review',
   imports: [
     MatIconModule,
     DecimalPipe
   ],
-  templateUrl: './profile-summary-review.component.html',
-  styleUrl: './profile-summary-review.component.css'
+  templateUrl: './summary-review.component.html',
+  styleUrl: './summary-review.component.css'
 })
-export class ProfileSummaryReviewComponent {
+export class SummaryReviewComponent {
   @Input() data: any;
+  @Output() clicked = new EventEmitter<void>();
 
   public getStars(averageNote: number): string[] {
     const score = averageNote / 2;
@@ -27,5 +28,9 @@ export class ProfileSummaryReviewComponent {
       }
     }
     return stars;
+  }
+
+  public onClick(): void {
+    this.clicked.emit();
   }
 }
