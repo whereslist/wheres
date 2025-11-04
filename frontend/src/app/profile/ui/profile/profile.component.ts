@@ -1,20 +1,20 @@
 import {Component, inject, Input} from '@angular/core';
 import {CommonModule} from "@angular/common";
-import {ProfilePanelsComponent} from "../profile-panel/profile-panel.component";
-import {ProfileData} from "../../data-access/profile-data";
-import {ProfileConfig} from "../../data-access/profile-config";
-import {Panel} from "../../data-access/profile-panel.enum";
+import {ProfileTeethComponent} from "../profile-teeth/profile-teeth.component";
+import {ProfileData} from "../../data-access/model/profile-data";
+import {ProfileConfigModel} from "../../data-access/model/profile-config.model";
+import {ProfileTooth} from "../../data-access/model/profile-tooth.enum";
 import {ProfileStateService} from "../../data-access/profile-state.service";
-import {ProfileBodyComponent} from "../profile-body/profile-body.component";
+import {ProfileFaceComponent} from "../profile-face/profile-face.component";
 import {ProfileHeaderComponent} from "../profile-header/profile-header.component";
 
 @Component({
   selector: 'app-profile',
   imports: [
     CommonModule,
-    ProfilePanelsComponent,
-    ProfileBodyComponent,
-    ProfileHeaderComponent
+    ProfileFaceComponent,
+    ProfileHeaderComponent,
+    ProfileTeethComponent
   ],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css'
@@ -22,15 +22,15 @@ import {ProfileHeaderComponent} from "../profile-header/profile-header.component
 export class ProfileComponent {
 
   @Input() fetchData!: ProfileData;
-  @Input() config!: ProfileConfig;
+  @Input() config!: ProfileConfigModel;
 
   public state = inject(ProfileStateService);
 
-  get activePanel(): Panel | null {
+  get activePanel(): ProfileTooth | null {
     return this.state.activePanel();
   }
 
-  onPanelSelected(panel: Panel) {
+  onPanelSelected(panel: ProfileTooth) {
     this.state.selectPanel(panel);
   }
 

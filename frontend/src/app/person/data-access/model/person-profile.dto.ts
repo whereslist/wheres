@@ -1,4 +1,4 @@
-import {ProfileDto} from "../../../profile/data-access/profile.dto";
+import {ProfileDto} from "../../../profile/data-access/model/profile.dto";
 
 export interface PersonProfileDto {
   profile: ProfileDto;

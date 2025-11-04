@@ -1,42 +1,10 @@
-<div class="profile-left-column">
-
-  <!-- Profile Name -->
-  <span class="profile-alias">&amp;{{ data.aliasName }}</span>
-
-  <!-- Profile Full Name -->
-  @if (data.profile.description) {
-    <p class="profile-description">{{ data.profile.description }}</p>
-  }
-
-  <!-- Profile Address -->
-  @if (config.showAddress) {
-    <div class="profile-address">
-      <app-button
-        link="/settings"
-        icon="location_on"
-        [linkUnderline]="true"
-        appearance="default"
-        text="{{data.addressFormatted}}">
-      </app-button>
-    </div>
-  }
-</div>
-
-<div class="profile-right-column">
-
-  <!-- Profile Reviews Summary -->
-  @if (config.showReviews) {
-    <app-summary-review
-      [data]="data"
-      (clicked)="openReviewModal()">
-    </app-summary-review>
-  }
-
-  <!-- Profile Avatar -->
-  <div class="profile-avatar">
-    <app-avatar
-      [name]="data.profile.name"
-      [photoUrl]="data.profile.photoUrl">
-    </app-avatar>
-  </div>
-</div>
+<section>
+  <mat-tab-group  animationDuration="0ms">
+    <mat-tab label="Postagens">
+    </mat-tab>
+    <mat-tab label="Respostas">
+    </mat-tab>
+    <mat-tab label="Compartilhado">
+    </mat-tab>
+  </mat-tab-group>
+</section>

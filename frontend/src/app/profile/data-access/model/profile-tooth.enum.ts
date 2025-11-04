@@ -1,4 +1,4 @@
-export enum Panel {
+export enum ProfileTooth {
   Schedule = 'Schedule',
   Announcement = 'Announcement',
   Activity = 'Activity',

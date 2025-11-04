@@ -1,5 +1,5 @@
 import {Component, inject, Input} from '@angular/core';
-import {LayoutService} from "../../../layouts/data-access/layout.service";
+import {LayoutService} from "../../../layout/data-access/layout.service";
 import {Observable} from "rxjs";
 import {AsyncPipe} from "@angular/common";
 import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.component";

@@ -3,7 +3,7 @@ import {MatChipsModule} from "@angular/material/chips";
 import {MatTooltipModule} from "@angular/material/tooltip";
 import {MatDialog} from "@angular/material/dialog";
 import {NgStyle} from "@angular/common";
-import {OpeningHourDialogComponent} from "../opening-hour-dialog/opening-hour-dialog.component";
+import {OpeningHourDialogComponent} from "../opening-hours-modal/opening-hour-dialog.component";
 
 @Component({
   selector: 'app-is-open',

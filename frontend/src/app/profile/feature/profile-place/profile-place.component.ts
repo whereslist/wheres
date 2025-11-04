@@ -1,18 +1,16 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {PlaceService} from '../../../place/data-access/place.service';
-import {ProfileConfig} from "../../data-access/profile-config";
-import {ProfileData} from "../../data-access/profile-data";
+import {ProfileConfigModel} from "../../data-access/model/profile-config.model";
+import {ProfileData} from "../../data-access/model/profile-data";
 import {ProfileComponent} from "../../ui/profile/profile.component";
-import {Panel} from "../../data-access/profile-panel.enum";
+import {ProfileTooth} from "../../data-access/model/profile-tooth.enum";
 import {ActivatedRoute} from "@angular/router";
 import {ProfileStateService} from "../../data-access/profile-state.service";
-import {ProfileReviewsComponent} from "../../../review/feature/profile-reviews/profile-reviews.component";
 
 @Component({
   selector: 'app-profile-place',
   imports: [
-    ProfileComponent,
-    ProfileReviewsComponent
+    ProfileComponent
   ],
   templateUrl: './profile-place.component.html',
   styleUrl: './profile-place.component.css'
@@ -23,8 +21,8 @@ export class ProfilePlaceComponent implements OnInit {
   private placeService = inject(PlaceService);
   private route = inject(ActivatedRoute);
 
-  profileConfig: ProfileConfig = {
-    panels: [Panel.Review, Panel.Announcement, Panel.Activity, Panel.Event, Panel.Product, Panel.Service],
+  profileConfig: ProfileConfigModel = {
+    panels: [ProfileTooth.Review, ProfileTooth.Announcement, ProfileTooth.Activity, ProfileTooth.Event, ProfileTooth.Product, ProfileTooth.Service],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,
@@ -45,9 +43,4 @@ export class ProfilePlaceComponent implements OnInit {
     this.profileState.loadProfile(aliasName, this.fetchData);
   }
 
-  get activePanel(): Panel | null {
-    return this.profileState.activePanel();
-  }
-
-  protected readonly Panel = Panel;
 }

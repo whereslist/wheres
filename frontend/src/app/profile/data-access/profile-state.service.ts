@@ -1,11 +1,10 @@
-// src/app/features/profile/data-access/profile-state.service.ts
 import {computed, inject, Injectable, signal} from '@angular/core';
 import {Title} from '@angular/platform-browser';
 import {catchError, EMPTY, of, tap} from 'rxjs';
 import {NavigationService} from "../../shared/data-access/navigation.service";
-import {ProfileData} from "./profile-data";
+import {ProfileData} from "./model/profile-data";
 import {SharedAccountService} from "../../account/data-access/shared-account.service";
-import {Panel} from "./profile-panel.enum";
+import {ProfileTooth} from "./model/profile-tooth.enum";
 import {PlaceService} from "../../place/data-access/place.service";
 import {ReviewResponseDto} from "../../review/data-access/model/review-response.dto";
 
@@ -17,7 +16,7 @@ export class ProfileStateService {
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
 
-  readonly activePanel = signal<Panel | null>(null);
+  readonly activePanel = signal<ProfileTooth | null>(null);
 
   private readonly _data = signal<any>(null);
   private readonly _isLoggedIn = signal<boolean>(false);
@@ -77,7 +76,7 @@ export class ProfileStateService {
     }
   }
 
-  public selectPanel(panel: Panel) {
+  public selectPanel(panel: ProfileTooth) {
     this.activePanel.set(this.activePanel() === panel ? null : panel);
   }
 

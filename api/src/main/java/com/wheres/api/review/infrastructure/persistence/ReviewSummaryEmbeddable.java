@@ -30,7 +30,7 @@ public class ReviewSummaryEmbeddable {
     /**
      * (Optional) The reviews given by the clients.
      */
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     private List<ReviewEntity> reviewEntities = new ArrayList<>();
 
     /**

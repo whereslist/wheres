@@ -1,9 +1,9 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {PersonService} from '../../../person/data-access/person.service';
 import {ProfileComponent} from "../../ui/profile/profile.component";
-import {ProfileData} from "../../data-access/profile-data";
-import {ProfileConfig} from "../../data-access/profile-config";
-import {Panel} from "../../data-access/profile-panel.enum";
+import {ProfileData} from "../../data-access/model/profile-data";
+import {ProfileConfigModel} from "../../data-access/model/profile-config.model";
+import {ProfileTooth} from "../../data-access/model/profile-tooth.enum";
 import {ProfileStateService} from "../../data-access/profile-state.service";
 import {ActivatedRoute} from "@angular/router";
 
@@ -21,8 +21,8 @@ export class ProfilePersonComponent implements OnInit {
   private personService = inject(PersonService);
   private route = inject(ActivatedRoute);
 
-  profileConfig: ProfileConfig = {
-    panels: [Panel.Schedule, Panel.Announcement, Panel.Activity, Panel.Event, Panel.Product, Panel.Service],
+  profileConfig: ProfileConfigModel = {
+    panels: [ProfileTooth.Schedule, ProfileTooth.Announcement, ProfileTooth.Activity, ProfileTooth.Event, ProfileTooth.Product, ProfileTooth.Service],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true

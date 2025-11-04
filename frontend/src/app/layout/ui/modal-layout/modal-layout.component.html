@@ -1,0 +1,21 @@
+@if (showCloseButton) {
+  <button mat-icon-button class="modal-close-button" mat-dialog-close>
+    <mat-icon>close</mat-icon>
+  </button>
+}
+
+<h2 mat-dialog-title>{{ title }}</h2>
+
+<mat-dialog-content class="modal-content">
+  <ng-content select="[modal-content]"></ng-content>
+</mat-dialog-content>
+
+<mat-dialog-actions class="modal-actions">
+
+  <ng-content select="[modal-action-start]"></ng-content>
+
+  <div style="flex: 1 1 auto;"></div>
+
+  <ng-content select="[modal-action-end]"></ng-content>
+
+</mat-dialog-actions>

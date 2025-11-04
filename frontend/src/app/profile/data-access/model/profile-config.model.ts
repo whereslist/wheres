@@ -1,7 +1,7 @@
-import {Panel} from "./profile-panel.enum";
+import {ProfileTooth} from "./profile-tooth.enum";
 
-export interface ProfileConfig {
-  panels?: Panel[];
+export interface ProfileConfigModel {
+  panels?: ProfileTooth[];
   showTabs?: boolean;
   extraHeaderContent?: any;
   showBackButton?: boolean;

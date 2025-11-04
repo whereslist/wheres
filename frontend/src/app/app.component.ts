@@ -5,10 +5,10 @@ import {SharedAccountService} from "./account/data-access/shared-account.service
 import {LocalStorageService} from "./shared/data-access/local-storage.service";
 import {map, mergeMap} from "rxjs";
 import {filter} from "rxjs/operators";
-import {MainLayoutComponent} from "./layouts/ui/main-layout/main-layout.component";
-import {PublicLayoutComponent} from "./layouts/ui/public-layout/public-layout.component";
-import {SettingsLayoutComponent} from "./layouts/ui/settings-layout/settings-layout.component";
-import {LayoutService} from "./layouts/data-access/layout.service";
+import {MainLayoutComponent} from "./layout/ui/main-layout/main-layout.component";
+import {PublicLayoutComponent} from "./layout/ui/public-layout/public-layout.component";
+import {SettingsLayoutComponent} from "./layout/ui/settings-layout/settings-layout.component";
+import {LayoutService} from "./layout/data-access/layout.service";
 import {BreakpointObserver, Breakpoints} from "@angular/cdk/layout";
 
 @Component({

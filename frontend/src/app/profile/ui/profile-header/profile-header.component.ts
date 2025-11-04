@@ -1,11 +1,11 @@
 import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
-import {ProfileConfig} from '../../data-access/profile-config';
+import {ProfileConfigModel} from '../../data-access/model/profile-config.model';
 import {ButtonComponent} from '../../../shared/ui/button/ui/button/button.component';
 import {MatIconModule} from "@angular/material/icon";
 import {CommonModule} from '@angular/common';
 import {ChipComponent} from "../../../shared/ui/chip/chip.component";
 import {MatDialog} from "@angular/material/dialog";
-import {OpeningHourDialogComponent} from "../../../opening-hour/ui/opening-hour-dialog/opening-hour-dialog.component";
+import {OpeningHourDialogComponent} from "../../../opening-hour/ui/opening-hours-modal/opening-hour-dialog.component";
 
 @Component({
   selector: 'app-profile-header',
@@ -14,7 +14,7 @@ import {OpeningHourDialogComponent} from "../../../opening-hour/ui/opening-hour-
   styleUrl: './profile-header.component.css'
 })
 export class ProfileHeaderComponent {
-  @Input() config!: ProfileConfig;
+  @Input() config!: ProfileConfigModel;
   @Input() data: any;
   @Input() isLoggedIn: boolean = false;
   @Input() followButtonText: string = '';

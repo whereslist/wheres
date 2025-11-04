@@ -1,30 +1,25 @@
-<h2 mat-dialog-title>{{ isEditMode ? 'Editar sua Avaliação' : 'Sua Avaliação' }}</h2>
+<app-modal-layout [title]="isEditMode ? 'Editar sua Avaliação' : 'Sua Avaliação'">
 
-<mat-dialog-content>
-  <form [formGroup]="formManager.form" (ngSubmit)="submit()">
-
-    <app-reusable-form
-      [form]="formManager.form"
-      [fields]="formConfig.fields">
-    </app-reusable-form>
-
-  </form>
-
-</mat-dialog-content>
-
-<mat-dialog-actions align="end">
+  <div modal-content>
+    <form [formGroup]="formManager.form" (ngSubmit)="submit()">
+      <app-reusable-form
+        [form]="formManager.form"
+        [fields]="formConfig.fields">
+      </app-reusable-form>
+    </form>
+  </div>
 
   @if (isEditMode) {
-    <button mat-button color="warn" (click)="onDelete()" [disabled]="isLoading">
+    <button modal-action-start mat-button color="warn" (click)="onDelete()" [disabled]="isLoading">
       Excluir
     </button>
   }
 
-  <div style="flex: 1 1 auto;"></div>
-
-  <button mat-button mat-dialog-close [disabled]="isLoading">Cancelar</button>
-  <button mat-flat-button color="primary" (click)="submit()" [disabled]="isLoading">
+  <button modal-action-end mat-button mat-dialog-close [disabled]="isLoading">
+    Cancelar
+  </button>
+  <button modal-action-end mat-flat-button color="primary" (click)="submit()" [disabled]="isLoading">
     {{ isEditMode ? 'Salvar' : 'Enviar' }}
   </button>
 
-</mat-dialog-actions>
+</app-modal-layout>

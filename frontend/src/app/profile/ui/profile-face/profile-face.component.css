@@ -1,0 +1,84 @@
+ :host {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px; /* Aumentei o gap */
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+/* ============================
+  COLUNA DA ESQUERDA (TEXTOS)
+ ============================ */
+.profile-left-column {
+  flex: 1; /* Ocupa o espaço disponível */
+  min-width: 250px; /* Garante que o texto não seja espremido */
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Espaçamento entre alias, descrição e endereço */
+}
+
+/* --- Estilos movidos do header.css --- */
+.profile-alias {
+  font-size: 18px;
+  color: #777;
+  display: block;
+}
+
+.profile-description {
+  font-size: 15px;
+  color: #262626;
+  line-height: 1.5;
+  word-break: break-word;
+  margin: 0; /* Reset da margem */
+}
+/* --- Fim dos estilos movidos --- */
+
+.profile-address {
+  font-size: 16px;
+  display: flex; /* Mudei para flex para alinhar melhor o ícone */
+  align-items: center;
+  color: #555;
+
+  mat-icon {
+    font-size: 18px; /* Ícone um pouco maior */
+    margin-right: 6px;
+  }
+}
+
+/* ============================
+  COLUNA DA DIREITA (VISUAL)
+ ============================ */
+.profile-right-column {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centraliza o bloco de review e o avatar */
+  gap: 16px; /* Espaço entre as reviews e o avatar */
+}
+
+.profile-avatar {
+  /* O app-avatar já deve ter seu tamanho definido */
+}
+
+/* ============================
+  RESPONSIVIDADE (Celular)
+ ============================ */
+@media (max-width: 600px) {
+  :host {
+    /* O avatar/reviews (right-column) irá para o topo */
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  /* Os textos (left-column) irão para baixo e serão centralizados */
+  .profile-left-column {
+    width: 100%;
+    text-align: center;
+    align-items: center; /* Centraliza o conteúdo (como o endereço) */
+  }
+
+  .profile-address {
+    justify-content: center; /* Centraliza o ícone e o texto do endereço */
+  }
+}
