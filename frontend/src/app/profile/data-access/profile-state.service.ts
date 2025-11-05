@@ -16,18 +16,19 @@ export class ProfileStateService {
   readonly activePanel = signal<ProfileTooth | null>(null);
 
   private readonly _data = signal<any>(null);
-  private readonly _currentAliasName = signal<string | null>(null);
+  private readonly _currentUserAliasName = signal<string | null>(null);
   private readonly _currentFetchData = signal<ProfileData | null>(null);
+  private readonly _viewedProfileAliasName = signal<string | null>(null);
 
   public readonly isLoggedIn = this.sharedAccountService.isLoggedIn;
   public readonly data = this._data.asReadonly();
   public readonly isCurrentUser = computed<boolean>(() => {
-      return this.isLoggedIn() &&
-        this._data() &&
-        this._currentAliasName() === this._data().aliasName;
+      if (!this.isLoggedIn() || !this._currentUserAliasName() || !this._viewedProfileAliasName()) {
+        return false;
+      }
+      return this._currentUserAliasName() === this._viewedProfileAliasName();
     }
   );
-
   public readonly followButtonText = computed<string>(() => {
     return this.isCurrentUser() ? 'Editar' : 'Seguir';
   });
@@ -35,21 +36,22 @@ export class ProfileStateService {
   constructor() {
     this.sharedAccountService.user$.subscribe(user => {
       if (user) {
-        this._currentAliasName.set(user.user.aliasName);
+        this._currentUserAliasName.set(user.user.aliasName);
       } else {
-        this._currentAliasName.set(null);
+        this._currentUserAliasName.set(null);
       }
     });
   }
 
   public loadProfile(aliasName: string, fetchData: ProfileData): void {
+    this._viewedProfileAliasName.set(aliasName);
     this._currentFetchData.set(fetchData);
 
     this._internalLoadProfile(aliasName, fetchData);
   }
 
   public reloadProfile(): void {
-    const alias = this._currentAliasName();
+    const alias = this._viewedProfileAliasName();
     const fetcher = this._currentFetchData();
     if (alias && fetcher) {
       this._internalLoadProfile(alias, fetcher);
