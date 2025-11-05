@@ -1,0 +1,16 @@
+<app-modal-layout>
+
+  <div modal-title class="dialog-title">
+    <mat-icon>schedule</mat-icon>
+    <span>Horário de funcionamento</span>
+  </div>
+
+  <div modal-content>
+    <app-opening-hour-list [openingHoursByDay]="this.data.openingHoursByDay"></app-opening-hour-list>
+  </div>
+
+  <button modal-action-end mat-button mat-dialog-close class="close-button">
+    Fechar
+  </button>
+
+</app-modal-layout>

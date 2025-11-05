@@ -5,7 +5,7 @@ import {MatIconModule} from "@angular/material/icon";
 import {CommonModule} from '@angular/common';
 import {ChipComponent} from "../../../shared/ui/chip/chip.component";
 import {MatDialog} from "@angular/material/dialog";
-import {OpeningHourDialogComponent} from "../../../opening-hour/ui/opening-hours-modal/opening-hour-dialog.component";
+import {OpeningHoursModalComponent} from "../../../opening-hour/ui/opening-hours-modal/opening-hours-modal.component";
 
 @Component({
   selector: 'app-profile-header',
@@ -25,7 +25,7 @@ export class ProfileHeaderComponent {
   readonly dialog = inject(MatDialog);
 
   openOpeningHoursDialog() {
-    this.dialog.open(OpeningHourDialogComponent, {
+    this.dialog.open(OpeningHoursModalComponent, {
       data: {openingHoursByDay: this.data.openingHoursByDay},
       backdropClass: 'mat-dialog-container'
     });

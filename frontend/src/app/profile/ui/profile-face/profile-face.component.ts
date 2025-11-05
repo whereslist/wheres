@@ -4,7 +4,9 @@ import {ProfileConfigModel} from "../../data-access/model/profile-config.model";
 import {SummaryReviewComponent} from "../../../review/ui/summary-review/summary-review.component";
 import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.component";
 import {MatDialog} from "@angular/material/dialog";
-import {ReviewModalComponent} from "../../../review/feature/review-modal/review-modal.component";
+import {
+  CreateUpdateReviewModalComponent
+} from "../../../review/feature/create-update-review-modal/create-update-review-modal.component";
 import {ProfileStateService} from "../../data-access/profile-state.service";
 
 @Component({
@@ -31,7 +33,7 @@ export class ProfileFaceComponent {
 
     if (!this.profileState.isLoggedIn() || !placeData) return;
 
-    const dialogRef = this.dialog.open(ReviewModalComponent, {
+    const dialogRef = this.dialog.open(CreateUpdateReviewModalComponent, {
       width: '500px',
       data: {
         placeAliasName: placeData.aliasName,

@@ -1,33 +1,33 @@
 import {Component, inject, Inject, OnInit} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogClose, MatDialogRef} from '@angular/material/dialog';
+import {MAT_DIALOG_DATA, MatDialogClose, MatDialogModule, MatDialogRef} from '@angular/material/dialog';
 import {FormManager} from "../../../form/data-access/form-manager.service";
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Observable} from "rxjs";
 import {PlaceService} from "../../../place/data-access/place.service";
 import {PriceRange} from "../../data-access/model/price-range.enum";
 import {ReusableFormComponent} from "../../../form/feature/reusable-form/reusable-form.component";
-import {MatButton} from "@angular/material/button";
+import {MatButton, MatButtonModule} from "@angular/material/button";
 import {ReactiveFormsModule} from "@angular/forms";
 import {ModalLayoutComponent} from "../../../layout/ui/modal-layout/modal-layout.component";
 
 @Component({
-  selector: 'app-review-modal',
-  templateUrl: './review-modal.component.html',
-  styleUrls: ['./review-modal.component.css'],
+  selector: 'app-create-update-review-modal',
+  templateUrl: './create-update-review-modal.component.html',
+  styleUrls: ['./create-update-review-modal.component.css'],
   imports: [
     ReusableFormComponent,
-    MatButton,
-    MatDialogClose,
+    MatDialogModule,
+    MatButtonModule,
     ReactiveFormsModule,
     ModalLayoutComponent
   ],
   providers: [FormManager]
 })
-export class ReviewModalComponent implements OnInit {
+export class CreateUpdateReviewModalComponent implements OnInit {
 
   public formManager: FormManager = inject(FormManager);
   private placeService: PlaceService = inject(PlaceService);
-  private dialogRef: MatDialogRef<ReviewModalComponent> = inject(MatDialogRef);
+  private dialogRef: MatDialogRef<CreateUpdateReviewModalComponent> = inject(MatDialogRef);
   @Inject(MAT_DIALOG_DATA) public data: any = inject(MAT_DIALOG_DATA);
 
   public formConfig: FormConfigModel = {fields: []};

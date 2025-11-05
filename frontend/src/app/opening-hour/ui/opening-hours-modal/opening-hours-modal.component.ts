@@ -3,19 +3,21 @@ import {MatButtonModule} from "@angular/material/button";
 import {MAT_DIALOG_DATA, MatDialogModule} from "@angular/material/dialog";
 import {OpeningHourListComponent} from "../opening-hour-list/opening-hour-list.component";
 import {MatIconModule} from "@angular/material/icon";
+import {ModalLayoutComponent} from "../../../layout/ui/modal-layout/modal-layout.component";
 
 @Component({
     selector: 'app-opening-hours-modal',
-    imports: [
-        MatDialogModule,
-        MatButtonModule,
-        MatIconModule,
-        OpeningHourListComponent
-    ],
-    templateUrl: './opening-hour-dialog.component.html',
-    styleUrl: './opening-hour-dialog.component.css',
+  imports: [
+    MatDialogModule,
+    MatButtonModule,
+    MatIconModule,
+    OpeningHourListComponent,
+    ModalLayoutComponent
+  ],
+    templateUrl: './opening-hours-modal.component.html',
+    styleUrl: './opening-hours-modal.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class OpeningHourDialogComponent {
+export class OpeningHoursModalComponent {
   constructor(@Inject(MAT_DIALOG_DATA) public data: { openingHoursByDay: any }) {}
 }
