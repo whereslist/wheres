@@ -1,6 +1,5 @@
 <div class="bottom-nav-container">
   <app-button
-    style="basic"
     link="/feed"
     icon="home"
     text="Início"
@@ -8,7 +7,6 @@
   </app-button>
 
   <app-button
-    style="basic"
     link="/persons"
     icon="people"
     text="Pessoas"
@@ -16,16 +14,14 @@
   </app-button>
 
   <app-button
-    style="basic"
     link="/places"
     icon="location_on"
     text="Lugares"
     [isMobile]="true">
   </app-button>
 
-  @if (isLoggedIn) {
+  @if (isLoggedIn()) {
     <app-button
-      style="basic"
       link="/profile"
       icon="person"
       text="Perfil"

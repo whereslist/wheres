@@ -1,36 +1,33 @@
 import {computed, inject, Injectable, signal} from '@angular/core';
 import {Title} from '@angular/platform-browser';
-import {catchError, EMPTY, of, tap} from 'rxjs';
+import {catchError, EMPTY, tap} from 'rxjs';
 import {NavigationService} from "../../shared/data-access/navigation.service";
 import {ProfileData} from "./model/profile-data";
 import {SharedAccountService} from "../../account/data-access/shared-account.service";
 import {ProfileTooth} from "./model/profile-tooth.enum";
-import {PlaceService} from "../../place/data-access/place.service";
-import {ReviewResponseDto} from "../../review/data-access/model/review-response.dto";
 
 @Injectable()
 export class ProfileStateService {
 
   private sharedAccountService = inject(SharedAccountService);
-  private placeService = inject(PlaceService);
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
 
   readonly activePanel = signal<ProfileTooth | null>(null);
 
   private readonly _data = signal<any>(null);
-  private readonly _isLoggedIn = signal<boolean>(false);
   private readonly _currentAliasName = signal<string | null>(null);
   private readonly _currentFetchData = signal<ProfileData | null>(null);
-  private readonly _currentUserReview = signal<ReviewResponseDto | null>(null);
 
-  public readonly currentUserReview = this._currentUserReview.asReadonly();
-  public readonly hasCurrentUserReview = computed<boolean>(() => !!this._currentUserReview());
+  public readonly isLoggedIn = this.sharedAccountService.isLoggedIn;
   public readonly data = this._data.asReadonly();
-  public readonly isLoggedIn = this._isLoggedIn.asReadonly();
   public readonly isCurrentUser = computed<boolean>(() => {
-    return this.isLoggedIn() && this._data() && this._currentAliasName() === this._data().aliasName;
-  });
+      return this.isLoggedIn() &&
+        this._data() &&
+        this._currentAliasName() === this._data().aliasName;
+    }
+  );
+
   public readonly followButtonText = computed<string>(() => {
     return this.isCurrentUser() ? 'Editar' : 'Seguir';
   });
@@ -38,22 +35,18 @@ export class ProfileStateService {
   constructor() {
     this.sharedAccountService.user$.subscribe(user => {
       if (user) {
-        this._isLoggedIn.set(true);
         this._currentAliasName.set(user.user.aliasName);
       } else {
-        this._isLoggedIn.set(false);
         this._currentAliasName.set(null);
       }
     });
   }
 
   public loadProfile(aliasName: string, fetchData: ProfileData): void {
-    this._currentAliasName.set(aliasName);
     this._currentFetchData.set(fetchData);
 
     this._internalLoadProfile(aliasName, fetchData);
   }
-
 
   public reloadProfile(): void {
     const alias = this._currentAliasName();
@@ -62,7 +55,6 @@ export class ProfileStateService {
       this._internalLoadProfile(alias, fetcher);
     }
   }
-
 
   public goBack(): void {
     this.navigationService.back();
@@ -82,7 +74,6 @@ export class ProfileStateService {
 
   private _internalLoadProfile(aliasName: string, fetchData: ProfileData): void {
     this._data.set(null);
-    this._currentUserReview.set(null);
 
     fetchData.loadByAliasName(aliasName).pipe(
       tap(data => this.handleData(data)),
@@ -91,14 +82,6 @@ export class ProfileStateService {
         return EMPTY;
       })
     ).subscribe();
-
-    if (this.isLoggedIn()) {
-      this.placeService.getReviewForCurrentUser(aliasName).pipe(
-        catchError(() => of(null))
-      ).subscribe(review => {
-        this._currentUserReview.set(review);
-      });
-    }
   }
 
   private performFollowAction(): void {

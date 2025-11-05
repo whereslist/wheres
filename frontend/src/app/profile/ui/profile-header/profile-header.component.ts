@@ -6,6 +6,7 @@ import {CommonModule} from '@angular/common';
 import {ChipComponent} from "../../../shared/ui/chip/chip.component";
 import {MatDialog} from "@angular/material/dialog";
 import {OpeningHoursModalComponent} from "../../../opening-hour/ui/opening-hours-modal/opening-hours-modal.component";
+import {SharedAccountService} from "../../../account/data-access/shared-account.service";
 
 @Component({
   selector: 'app-profile-header',
@@ -16,7 +17,6 @@ import {OpeningHoursModalComponent} from "../../../opening-hour/ui/opening-hours
 export class ProfileHeaderComponent {
   @Input() config!: ProfileConfigModel;
   @Input() data: any;
-  @Input() isLoggedIn: boolean = false;
   @Input() followButtonText: string = '';
 
   @Output() onBack = new EventEmitter<void>();
@@ -24,9 +24,15 @@ export class ProfileHeaderComponent {
 
   readonly dialog = inject(MatDialog);
 
+  private sharedAccountService = inject(SharedAccountService);
+
+  isLoggedIn = this.sharedAccountService.isLoggedIn;
+
   openOpeningHoursDialog() {
     this.dialog.open(OpeningHoursModalComponent, {
-      data: {openingHoursByDay: this.data.openingHoursByDay},
+      data: {
+        openingHoursByDay: this.data.openingHoursByDay
+      },
       backdropClass: 'mat-dialog-container'
     });
   }

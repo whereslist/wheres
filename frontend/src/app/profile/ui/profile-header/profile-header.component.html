@@ -48,7 +48,7 @@
       }
 
       <!-- Follow Button -->
-      @if (isLoggedIn && config.showFollowButton) {
+      @if (isLoggedIn() && config.showFollowButton) {
         <app-button
           [text]="followButtonText"
           (action)="onFollow.emit()"

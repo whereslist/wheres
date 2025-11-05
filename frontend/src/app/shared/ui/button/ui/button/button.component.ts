@@ -1,10 +1,11 @@
 import {Component, EventEmitter, HostBinding, Input, Output} from '@angular/core';
-import {ButtonAppearance, ButtonStyle, ButtonTheme} from "../../data-access/model/button-config.model";
+
 import {MatIconModule} from "@angular/material/icon";
 import {MatButtonModule} from "@angular/material/button";
 import {CommonModule} from "@angular/common";
 import {RouterLink, RouterLinkActive} from "@angular/router";
 import {MatBadgeModule} from "@angular/material/badge";
+import {ButtonAppearanceType, ButtonStyleType, ButtonThemeType} from "../../data-access/model/button-config.model";
 
 @Component({
   selector: 'app-button',
@@ -24,8 +25,8 @@ export class ButtonComponent {
   @Input() text: string = '';
   @Input() icon?: string;
   @Input() link?: string;
-  @Input() theme?: ButtonTheme = {};
-  @Input() style: ButtonStyle = 'basic';
+  @Input() theme?: ButtonThemeType = {};
+  @Input() style: ButtonStyleType = 'basic';
   @Input() iconFontSet: string = 'material-icons-outlined';
   @Input() badge: string = '';
   @Input() color: string = '';
@@ -36,7 +37,7 @@ export class ButtonComponent {
   @Input() isMobile = false;
   @Input() exactLink = false;
   @Input() linkUnderline: boolean = false;
-  @Input() appearance: ButtonAppearance = 'default';
+  @Input() appearance: ButtonAppearanceType = 'default';
   @Output() action = new EventEmitter<void>();
 
   @HostBinding('style')

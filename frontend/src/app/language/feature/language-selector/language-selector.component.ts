@@ -1,4 +1,4 @@
-import {Component, inject, Input, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {LanguageDto} from "../../data-access/model/language.dto";
 import {LanguageService} from "../../data-access/language.service";
 import {FormControl, ReactiveFormsModule} from "@angular/forms";
@@ -6,16 +6,14 @@ import {LocalStorageService} from "../../../shared/data-access/local-storage.ser
 import {SharedLanguageService} from "../../data-access/shared-language.service";
 
 @Component({
-    selector: 'language-selector',
-    imports: [
-        ReactiveFormsModule
-    ],
-    templateUrl: './language-selector.component.html',
-    styleUrl: './language-selector.component.css'
+  selector: 'app-language-selector',
+  imports: [
+    ReactiveFormsModule
+  ],
+  templateUrl: './language-selector.component.html',
+  styleUrl: './language-selector.component.css'
 })
 export class LanguageSelectorComponent implements OnInit {
-
-  @Input() isLoggedIn!: boolean;
 
   languages: LanguageDto[] = [];
   selectedLanguage = new FormControl('');

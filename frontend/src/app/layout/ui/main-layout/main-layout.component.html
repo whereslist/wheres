@@ -3,23 +3,18 @@
   <app-navbar class="grid-navbar"></app-navbar>
 
   <app-left-sidebar
-    class="grid-left-sidebar"
-    [isLoggedIn]="(user$ | async) !== null">
+    class="grid-left-sidebar">
   </app-left-sidebar>
 
   <main class="grid-content">
-    <!--@if (user$ | async) {
-      <app-fab-button [actions]="mapActions" (actionClick)="handleFabAction($event)"></app-fab-button>
-    }-->
     <router-outlet></router-outlet>
   </main>
 
   <app-right-sidebar
-    class="grid-right-sidebar"
-    [isLoggedIn]="(user$ | async) !== null">
+    class="grid-right-sidebar">
   </app-right-sidebar>
 
   @if (isMobile$ | async) {
-    <app-bottom-nav [isLoggedIn]="(user$ | async) !== null"></app-bottom-nav>
+    <app-bottom-nav></app-bottom-nav>
   }
 </div>

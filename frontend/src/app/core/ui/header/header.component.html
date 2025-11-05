@@ -17,38 +17,20 @@
       </div>
       <!-- Right container -->
       <div class="right-container">
-        @if (!isLoggedIn) {
+        @if (!isLoggedIn()) {
           @if (mustShowRegisterLink()) {
             <button mat-flat-button routerLink="/register">Cadastrar</button>
           }
           @if (mustShowLoginLink()) {
             <button mat-flat-button routerLink="/login">Entrar</button>
           }
-        } @else if (isLoggedIn) {
-          <!-- Messages
-          <button mat-icon-button [matMenuTriggerFor]="messages" class="icon-button-small"
-                  matTooltip="Mensagens">
-            <mat-icon fontSet="material-icons-outlined">mail</mat-icon>
-          </button>
-          <mat-menu #messages="matMenu">
-            <p>Você ainda não tem mensagens :(</p>
-          </mat-menu>
-          -->
-            <!-- Notifications
-            <button mat-icon-button [matMenuTriggerFor]="notifications" class="icon-button-small"
-                    matTooltip="Notificações">
-              <mat-icon fontSet="material-icons-outlined">notifications</mat-icon>
-            </button>
-            <mat-menu #notifications="matMenu">
-              <p>Você ainda não tem notificações :(</p>
-            </mat-menu>
-            -->
-            <!--Profile-->
+        } @else if (isLoggedIn()) {
+          <!--Profile-->
           <button mat-icon-button [matMenuTriggerFor]="menu" class="icon-button-small" matTooltip="Perfil">
-            @if (user) {
+            @if (user()) {
               <app-avatar
-                [name]="user.user.name"
-                [photoUrl]="user.user.photoUrl"
+                [name]="user()!.user.name"
+                [photoUrl]="user()!.user.photoUrl"
                 width="40px"
                 height="40px"
                 borderRadius="50%">
@@ -60,59 +42,12 @@
               <mat-icon fontSet="material-icons-outlined">account_circle</mat-icon>
               Meu perfil
             </button>
-            <!--
-            @if (mustShowSettingsLink()) {
-              <button mat-menu-item routerLink="/settings">
-                <mat-icon fontSet="material-icons-outlined">settings</mat-icon>
-                Configurações
-              </button>
-            }
-            -->
-            <!--
-            @if (mustShowMyCreationsLink()) {
-              <button mat-menu-item routerLink="/my-creations">
-                <mat-icon fontSet="material-icons-outlined">manage_accounts</mat-icon>
-                Gerenciar criações
-              </button>
-            }
-            -->
             <mat-divider></mat-divider>
             <button mat-menu-item (click)="logout()">
               Sair
               <mat-icon fontSet="material-icons-outlined">logout</mat-icon>
             </button>
           </mat-menu>
-          <!--
-          <button mat-icon-button [matMenuTriggerFor]="apps" class="icon-button-small"
-                  matTooltip="Gerencie suas criações">
-            <mat-icon fontSet="material-icons-outlined">apps</mat-icon>
-          </button>
-          -->
-            <!--
-            <mat-menu #apps="matMenu">
-              <button mat-menu-item routerLink="/create/create-place">
-                <mat-icon fontSet="material-icons-outlined">location_on</mat-icon>
-                Meus lugares
-              </button>
-              <button mat-menu-item routerLink="/create/new-event">
-                <mat-icon fontSet="material-icons-outlined">event_available</mat-icon>
-                Meus eventos
-              </button>
-              <button mat-menu-item routerLink="/create/new-service">
-                <mat-icon fontSet="material-icons-outlined">build</mat-icon>
-                Meus serviços
-              </button>
-              <button mat-menu-item routerLink="/create/new-product">
-                <mat-icon fontSet="material-icons-outlined">local_offer</mat-icon>
-                Meus produtos
-              </button>
-              <button mat-menu-item routerLink="/create/new-adv">
-                <mat-icon fontSet="material-icons-outlined">post_add</mat-icon>
-                Meus anúncios
-              </button>
-            </mat-menu>
-            -->
-
         }
       </div>
     </div>

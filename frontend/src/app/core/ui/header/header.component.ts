@@ -13,30 +13,29 @@ import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 import {AvatarComponent} from "../avatar/avatar.component";
 import {SharedAccountService} from "../../../account/data-access/shared-account.service";
 import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {AuthenticationStatusDto} from "../../../authentication/data-access/model/authentication-status-dto";
 import {MatTooltipModule} from "@angular/material/tooltip";
 import {AuthenticationService} from "../../../authentication/data-access/authentication.service";
 
 @Component({
-    selector: 'app-header',
-    imports: [
-        CommonModule,
-        MatToolbarModule,
-        SearchInputComponent,
-        RouterLink,
-        MatButton,
-        MatDivider,
-        MatMenuItem,
-        MatButtonModule,
-        MatMenuModule,
-        MatDividerModule,
-        MatIconModule,
-        MatTooltipModule,
-        MatSlideToggleModule,
-        AvatarComponent
-    ],
-    templateUrl: './header.component.html',
-    styleUrl: './header.component.css'
+  selector: 'app-header',
+  imports: [
+    CommonModule,
+    MatToolbarModule,
+    SearchInputComponent,
+    RouterLink,
+    MatButton,
+    MatDivider,
+    MatMenuItem,
+    MatButtonModule,
+    MatMenuModule,
+    MatDividerModule,
+    MatIconModule,
+    MatTooltipModule,
+    MatSlideToggleModule,
+    AvatarComponent
+  ],
+  templateUrl: './header.component.html',
+  styleUrl: './header.component.css'
 })
 export class HeaderComponent implements OnInit {
 
@@ -45,11 +44,12 @@ export class HeaderComponent implements OnInit {
   private navigationService = inject(NavigationService);
   themeService: ThemeService = inject(ThemeService);
 
+  isLoggedIn = this.sharedAccountService.isLoggedIn;
+  user = this.sharedAccountService.currentUser;
   query!: string;
-  isLoggedIn: boolean = false;
   isLoading = false;
   currentRoute: string = '';
-  user: AuthenticationStatusDto | null = null;
+
 
   constructor(private router: Router,
               private route: ActivatedRoute) {
@@ -58,12 +58,7 @@ export class HeaderComponent implements OnInit {
   ngOnInit(): void {
 
     this.currentRoute = this.router.url;
-
-    this.sharedAccountService.user$.subscribe(user => {
-      this.user = user;
-      this.isLoading = true;
-      this.isLoggedIn = !!user;
-    });
+    this.isLoading = true;
 
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
@@ -95,7 +90,7 @@ export class HeaderComponent implements OnInit {
   }
 
   goToHome(): void {
-    if (this.isLoggedIn) {
+    if (this.isLoggedIn()) {
       this.navigationService.navigate('/feed');
     } else {
       this.navigationService.navigate('/home');

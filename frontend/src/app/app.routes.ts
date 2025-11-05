@@ -28,63 +28,58 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'login', title: 'Login', component: LoginComponent, canActivate: [authGuard],
-    data: {layout: 'public'}
+    data: {isGuestOnly: true, layout: 'public'}
   },
   {
     path: 'register', title: 'Register', component: CreateAccountComponent, canActivate: [authGuard],
-    data: {layout: 'public'}
+    data: {isGuestOnly: true, layout: 'public'}
   },
   {
     path: 'find-account', title: 'Find account', component: FindAccountComponent, canActivate: [authGuard],
-    data: {layout: 'public'}
+    data: {isGuestOnly: true, layout: 'public'}
   },
   {
     path: 'questions-validation',
     title: 'Questions validation',
     component: QuestionsValidationComponent,
     canActivate: [authGuard],
-    data: {layout: 'public'}
+    data: {isGuestOnly: true, layout: 'public'}
   },
   {
     path: 'change-password', title: 'Change password', component: ChangePasswordComponent, canActivate: [authGuard],
-    data: {layout: 'public'}
+    data: {isGuestOnly: true, layout: 'public'}
   },
   {
     path: 'page-not-found', title: 'Page not found', component: PageNotFoundComponent, canActivate: [authGuard],
-    data: {layout: 'public'}
+    data: {isPublic: true, layout: 'public'}
   },
   {
     path: 'create',
     loadChildren: () => import('./creations/create.routes').then(r => r.CREATE_ROUTES),
     canActivateChild: [authGuard],
-    data: {isLoggedInRequired: true, layout: 'main'}
-  },
-  {
-    path: 'my-creations',
-    loadChildren: () => import('./creations/creations.routes').then(r => r.CREATION_ROUTES),
-    canActivateChild: [authGuard],
-    data: {isLoggedInRequired: true, layout: 'public'}
+    data: {isPublic: false, layout: 'main'}
   },
   {
     path: 'settings',
     loadChildren: () => import('./setting/settings.routes').then(r => r.SETTINGS_ROUTES),
     canActivateChild: [authGuard],
-    data: {isLoggedInRequired: true, layout: 'settings'}
+    data: {isPublic: false, layout: 'settings'}
   },
   {
     path: 'feed', title: 'Feed', component: FeedComponent, canActivate: [authGuard],
-    data: {isLoggedInRequired: true, layout: 'main'}
+    data: {isPublic: false, layout: 'main'}
   },
   {
     path: 'profile', title: 'Profile', component: ProfilePersonComponent, canActivate: [profileRedirectGuard],
-    data: {isLoggedInRequired: true, layout: 'main'}
+    data: {isPublic: false, layout: 'main'}
   },
   {
-    path: 'about', title: 'Wheres', component: AboutComponent, canActivate: [authGuard]
+    path: 'about', title: 'Wheres', component: AboutComponent, canActivate: [authGuard],
+    data: {isGuestOnly: true}
   },
   {
     path: 'home', title: 'Wheres', component: HomeComponent, canActivate: [authGuard],
-    data: {layout: 'main'}
+    data: {isGuestOnly: true, layout: 'main'}
   },
   {
     path: ':aliasName', title: 'Profile', component: ProfileOperatorComponent, canActivate: [authGuard],
@@ -95,6 +90,7 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: '', title: 'Wheres', component: AboutComponent, canActivate: [authGuard],
+    data: {isGuestOnly: true}
   },
   {
     path: '**', component: PageNotFoundComponent, canActivate: [authGuard],

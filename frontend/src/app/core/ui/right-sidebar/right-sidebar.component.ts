@@ -1,9 +1,10 @@
-import {Component, inject, Input} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {LayoutService} from "../../../layout/data-access/layout.service";
 import {Observable} from "rxjs";
 import {AsyncPipe} from "@angular/common";
 import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.component";
 import {ButtonConfigModel} from "../../../shared/ui/button/data-access/model/button-config.model";
+import {SharedAccountService} from "../../../account/data-access/shared-account.service";
 
 @Component({
   selector: 'app-right-sidebar',
@@ -16,9 +17,10 @@ import {ButtonConfigModel} from "../../../shared/ui/button/data-access/model/but
 })
 export class RightSidebarComponent {
 
-  @Input() isLoggedIn: boolean = false;
   private layoutService = inject(LayoutService);
+  private sharedAccountService = inject(SharedAccountService);
 
+  isLoggedIn = this.sharedAccountService.isLoggedIn;
   isSidebarCollapsed$: Observable<boolean> = this.layoutService.isSidebarCollapsed$;
 
   sidebarItems: ButtonConfigModel[] = [
@@ -38,12 +40,12 @@ export class RightSidebarComponent {
       text: 'Favoritos',
       style: "basic",
       link: '/favorities',
-      requiresAuth: true
+      mustBeAuthenticated: true
     }
   ];
 
   get filteredSidebarItems(): ButtonConfigModel[] {
-    return this.sidebarItems.filter(item => !item.requiresAuth || this.isLoggedIn);
+    return this.sidebarItems.filter(item => !item.mustBeAuthenticated || this.isLoggedIn());
   }
 
 }

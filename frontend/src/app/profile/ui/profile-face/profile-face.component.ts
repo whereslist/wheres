@@ -1,4 +1,4 @@
-import {Component, inject, Input} from '@angular/core';
+import {Component, inject, Input, OnInit, signal} from '@angular/core';
 import {AvatarComponent} from '../../../core/ui/avatar/avatar.component';
 import {ProfileConfigModel} from "../../data-access/model/profile-config.model";
 import {SummaryReviewComponent} from "../../../review/ui/summary-review/summary-review.component";
@@ -8,6 +8,10 @@ import {
   CreateUpdateReviewModalComponent
 } from "../../../review/feature/create-update-review-modal/create-update-review-modal.component";
 import {ProfileStateService} from "../../data-access/profile-state.service";
+import {ReviewResponseDto} from "../../../review/data-access/model/review-response.dto";
+import {SharedAccountService} from "../../../account/data-access/shared-account.service";
+import {PlaceService} from "../../../place/data-access/place.service";
+import {catchError, of} from "rxjs";
 
 @Component({
   selector: 'app-profile-face',
@@ -19,24 +23,43 @@ import {ProfileStateService} from "../../data-access/profile-state.service";
   templateUrl: './profile-face.component.html',
   styleUrl: './profile-face.component.css'
 })
-export class ProfileFaceComponent {
+export class ProfileFaceComponent implements OnInit {
 
   @Input() config!: ProfileConfigModel;
   @Input() data: any;
 
   private profileState = inject(ProfileStateService);
   private dialog = inject(MatDialog);
+  private placeService = inject(PlaceService);
+  private sharedAccountService = inject(SharedAccountService);
+
+  private readonly _currentUserReview = signal<ReviewResponseDto | null>(null);
+  public readonly currentUserReview = this._currentUserReview.asReadonly();
+
+  ngOnInit(): void {
+    if (this.config.showReviews && this.sharedAccountService.isLoggedIn()) {
+      this.loadCurrentUserReview();
+    }
+  }
+
+  private loadCurrentUserReview(): void {
+    this.placeService.getReviewForCurrentUser(this.data.aliasName).pipe(
+      catchError(() => of(null))
+    ).subscribe(review => {
+      this._currentUserReview.set(review);
+    });
+  }
 
   public openReviewModal(): void {
-    const placeData = this.profileState.data();
-    const currentReview = this.profileState.currentUserReview();
+    const currentReview = this.currentUserReview();
+    const isLoggedIn = this.sharedAccountService.isLoggedIn();
 
-    if (!this.profileState.isLoggedIn() || !placeData) return;
+    if (!isLoggedIn || !this.data) return;
 
     const dialogRef = this.dialog.open(CreateUpdateReviewModalComponent, {
       width: '500px',
       data: {
-        placeAliasName: placeData.aliasName,
+        placeAliasName: this.data.aliasName,
         existingReview: currentReview
       },
       backdropClass: 'mat-dialog-container'
@@ -44,6 +67,7 @@ export class ProfileFaceComponent {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result === true) {
+        this.loadCurrentUserReview();
         this.profileState.reloadProfile();
       }
     });

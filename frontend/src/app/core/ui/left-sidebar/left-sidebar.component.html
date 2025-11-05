@@ -36,7 +36,7 @@
       </app-button>
     </div>
   }
-  @if(this.isLoggedIn){
+  @if(this.isLoggedIn()){
     <app-button
       [icon]="this.isMoreSectionExpanded() ? 'expand_less' : 'more_horiz'"
       [appearance]="'pill'"

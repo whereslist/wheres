@@ -1,8 +1,8 @@
-export type ButtonTheme = {
+export type ButtonThemeType = {
   [key: string]: string;
 };
 
-export type ButtonStyle =
+export type ButtonStyleType =
   | 'basic'
   | 'elevated'
   | 'filled'
@@ -13,33 +13,33 @@ export type ButtonStyle =
   | 'mini-fab'
   | 'extended-fab';
 
-export type ButtonAppearance = 'default' | 'pill';
+export type ButtonAppearanceType = 'default' | 'pill';
 
-interface BaseButtonConfig {
+interface BaseButtonConfigModel {
   text: string;
   icon?: string;
-  appearance?: ButtonAppearance;
+  appearance?: ButtonAppearanceType;
   iconFontSet?: string;
   color?: string;
   disabled?: boolean;
-  style?: ButtonStyle;
-  theme?: ButtonTheme;
+  style?: ButtonStyleType;
+  theme?: ButtonThemeType;
   isCollapsed?: boolean;
   isMobile?: boolean;
   badge?: string;
-  requiresAuth?: boolean;
+  mustBeAuthenticated?: boolean;
 }
 
-export interface LinkButtonConfig extends BaseButtonConfig {
+export interface LinkButtonConfigModel extends BaseButtonConfigModel {
   type: 'link';
   link: string;
   linkUnderline?: boolean;
   exactLink?: boolean;
 }
 
-export interface ActionButtonConfig extends BaseButtonConfig {
+export interface ActionButtonConfigModel extends BaseButtonConfigModel {
   type: 'action';
   action: () => void;
 }
 
-export type ButtonConfigModel = LinkButtonConfig | ActionButtonConfig;
+export type ButtonConfigModel = LinkButtonConfigModel | ActionButtonConfigModel;

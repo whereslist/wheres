@@ -1,6 +1,7 @@
-import {Component, Input} from '@angular/core';
+import {Component, inject, Input} from '@angular/core';
 import {Router, RouterLink} from '@angular/router';
 import {LanguageSelectorComponent} from "../../../language/feature/language-selector/language-selector.component";
+import {SharedAccountService} from "../../../account/data-access/shared-account.service";
 
 @Component({
     selector: 'app-footer',
@@ -13,7 +14,9 @@ import {LanguageSelectorComponent} from "../../../language/feature/language-sele
 })
 export class FooterComponent {
 
-  @Input() isLoggedIn!: boolean;
+  private sharedAccountService = inject(SharedAccountService);
+
+  isLoggedIn = this.sharedAccountService.isLoggedIn;
   currentRoute: string = '';
 
   constructor(private router: Router) {

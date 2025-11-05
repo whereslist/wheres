@@ -1,5 +1,6 @@
-import {Component, Input} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.component";
+import {SharedAccountService} from "../../../account/data-access/shared-account.service";
 
 @Component({
   selector: 'app-bottom-nav',
@@ -8,5 +9,7 @@ import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.compon
   styleUrl: './bottom-nav.component.css'
 })
 export class BottomNavComponent {
-  @Input() isLoggedIn: boolean = false;
+  private sharedAccountService = inject(SharedAccountService);
+
+  isLoggedIn = this.sharedAccountService.isLoggedIn;
 }

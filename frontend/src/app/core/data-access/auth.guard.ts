@@ -6,7 +6,7 @@ import {NavigationService} from "../../shared/data-access/navigation.service";
 import {AuthenticationService} from "../../authentication/data-access/authentication.service";
 
 export const authGuard: CanActivateFn = (route, state) => {
-  const isLoggedInRequired = route.data?.['isLoggedInRequired'] ?? false;
+  const isGuestOnly = route.data?.['isGuestOnly'] ?? false;
   const isPublic = route.data?.['isPublic'] ?? false;
   const authenticationService = inject(AuthenticationService);
   const navigationService = inject(NavigationService);
@@ -16,12 +16,11 @@ export const authGuard: CanActivateFn = (route, state) => {
     map(({isAuthenticated, user}) => {
       if (isAuthenticated && user) {
         sharedAccountService.setAccount({isAuthenticated, user});
-
-        if (isLoggedInRequired || isPublic) {
-          return true;
-        } else {
+        if (isGuestOnly) {
           navigationService.navigate('/feed');
           return false;
+        } else {
+          return true;
         }
       } else {
         sharedAccountService.clearAccount();
@@ -30,11 +29,10 @@ export const authGuard: CanActivateFn = (route, state) => {
             localStorage.removeItem(key);
           }
         });
-        if (isLoggedInRequired) {
-          navigationService.navigate('/login');
-          return false;
+        if (isGuestOnly) {
+          return true;
         }
-        return true;
+        return !!isPublic;
       }
     })
   );

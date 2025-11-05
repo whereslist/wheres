@@ -4,6 +4,7 @@ import {LayoutService} from "../../../layout/data-access/layout.service";
 import {AsyncPipe} from "@angular/common";
 import {ButtonConfigModel} from "../../../shared/ui/button/data-access/model/button-config.model";
 import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.component";
+import {SharedAccountService} from "../../../account/data-access/shared-account.service";
 
 @Component({
   selector: 'app-left-sidebar',
@@ -16,9 +17,10 @@ import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.compon
 })
 export class LeftSidebarComponent {
 
-  @Input() isLoggedIn!: boolean;
   private layoutService = inject(LayoutService);
+  private sharedAccountService = inject(SharedAccountService);
 
+  isLoggedIn = this.sharedAccountService.isLoggedIn;
   isSidebarCollapsed$: Observable<boolean> = this.layoutService.isSidebarCollapsed$;
   isMoreSectionExpanded = signal(false);
 
@@ -37,14 +39,14 @@ export class LeftSidebarComponent {
           text: 'Perfil',
           style: "basic",
           link: '/profile',
-          requiresAuth: true
+          mustBeAuthenticated: true
         }
       ];
     }
   );
 
   filteredSidebarItems = computed(() => {
-    return this.sidebarItems().filter(item => !item.requiresAuth || this.isLoggedIn);
+    return this.sidebarItems().filter(item => !item.mustBeAuthenticated || this.isLoggedIn());
   });
 
   toggleMoreSection(): void {

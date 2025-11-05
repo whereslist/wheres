@@ -2,10 +2,10 @@
   <div class="left-container">
   </div>
   <div class="center-container">
-    <language-selector [isLoggedIn]="isLoggedIn"></language-selector>
+    <app-language-selector></app-language-selector>
   </div>
   <div class="right-container">
-    @if (!isLoggedIn) {
+    @if (!isLoggedIn()) {
       @if (mustShowAboutLink()) {
         <a class="footer-margin-right" routerLink="/about">Sobre</a>
       }
