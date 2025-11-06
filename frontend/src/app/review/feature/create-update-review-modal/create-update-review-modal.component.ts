@@ -64,7 +64,6 @@ export class CreateUpdateReviewModalComponent implements OnInit {
         rows: 2,
         maxlength: 120,
         label: 'Comentário (Opcional)',
-        hideLabel: true,
         type: 'textarea',
         placeholder: 'Descreva sua experiência...',
         validators: [{type: 'maxLength', value: 120}]

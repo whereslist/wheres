@@ -1,4 +1,70 @@
-<app-profile
-  [fetchData]="fetchData"
-  [config]="profileConfig">
+<!-- 1. O 'app-profile' continua sendo o frame principal -->
+<app-profile [fetchData]="fetchData" [config]="profileConfig">
+
+  <!-- 2. Este 'div' é PROJETADO para dentro do 'ng-content[panelContent]' do profile.component.html -->
+  <div panelContent>
+
+    <!-- 3. O @switch reage ao Signal do painel ativo, que vem do state -->
+    @switch (profileState.activePanel()) {
+
+      <!-- EXEMPLO PARA "PRODUTOS" -->
+      @case (ProfileTooth.Product) {
+        <app-profile-panel-loader
+          [panelType]="ProfileTooth.Product"
+          >  <!-- [fetchDataFn]="fetchProductsFn" --> <!-- Descomente quando o serviço estiver pronto -->
+          <!--
+            4. Esta é a parte mais legal.
+            Este 'ng-template' define *como* o 'panel-loader' deve renderizar cada item.
+            '#item' corresponde ao @ContentChild('item') no loader.
+            'let-product' é o item individual da lista 'items()'.
+          -->
+        <ng-template #item let-product>
+          <!-- Você coloca seu card *específico* aqui (ex: card quadrado) -->
+          <!-- <app-product-card [product]="product"></app-product-card> -->
+          <div class="mock-card product-card">
+            Card de Produto (Quadrado) para {{ product.name }}
+          </div>
+        </ng-template>
+
+        </app-profile-panel-loader>
+      }
+
+      <!-- EXEMPLO PARA "SERVIÇOS" -->
+      @case (ProfileTooth.Service) {
+        <app-profile-panel-loader
+          [panelType]="ProfileTooth.Service"
+          >       <!-- [fetchDataFn]="fetchServicesFn" --> <!-- Descomente quando o serviço estiver pronto -->
+
+        <ng-template #item let-service>
+          <!-- Aqui você renderiza um card *diferente* (ex: retangular) -->
+          <!-- <app-service-card [service]="service"></app-service-card> -->
+          <div class="mock-card service-card">
+            Card de Serviço (Retangular) para {{ service.name }}
+          </div>
+        </ng-template>
+
+        </app-profile-panel-loader>
+      }
+
+      <!-- Outros painéis que você quer implementar -->
+      @case (ProfileTooth.Review) {
+        <app-profile-panel-loader [panelType]="ProfileTooth.Review">
+          <ng-template #item let-review>
+            <div class="mock-card">Review: {{ review.commentary }}</div>
+          </ng-template>
+        </app-profile-panel-loader>
+      }
+
+      @case (ProfileTooth.Event) {
+        <app-profile-panel-loader [panelType]="ProfileTooth.Event">
+          <ng-template #item let-event>
+            <div class="mock-card">Evento: {{ event.name }}</div>
+          </ng-template>
+        </app-profile-panel-loader>
+      }
+
+      <!-- ...e assim por diante para todos os seus painéis -->
+
+    }
+  </div>
 </app-profile>

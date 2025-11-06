@@ -1,0 +1,49 @@
+<!-- O "esqueleto" do painel que você pediu -->
+<mat-expansion-panel [expanded]="expanded" class="profile-panel">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      <!-- Título do painel (ex: "Produtos") -->
+      <strong>{{ getTitle() }}</strong>
+      <span class="panel-total-count">({{ totalElements() }})</span>
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <!-- 1. Estado de Carregamento (Inicial) -->
+  @if (isLoading() && items().length === 0) {
+    <div class="panel-state-container">
+      <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+    </div>
+  } @else if (error()) { <!-- 2. Estado de Erro -->
+    <div class="panel-state-container panel-error">
+      <p>{{ error() }}</p>
+      <button mat-button (click)="loadData()">Tentar Novamente</button>
+    </div>
+  } @else if (items().length === 0) {  <!-- 3. Estado Vazio (Carregou com sucesso, mas veio 0 itens) -->
+    <div class="panel-state-container">
+      <p>Nenhum item encontrado.</p>
+    </div>
+  } @else {   <!-- 4. Conteúdo Carregado (Itens) -->
+    <div class="panel-content">
+      <!-- Aqui é onde a mágica acontece -->
+      <!-- O 'ng-container' itera sobre os 'items' -->
+      <!-- O 'ng-template' usa o 'itemTemplate' que o *pai* (profile-place) definiu -->
+      @for (item of items(); track item) {
+        <ng-container
+          [ngTemplateOutlet]="itemTemplate"
+          [ngTemplateOutletContext]="{ $implicit: item }">
+        </ng-container>
+      }
+    </div>
+
+    <!-- Botão de Paginação "Carregar Mais" -->
+    <div class="panel-actions">
+      @if (isLoading() && items().length > 0) {
+        <mat-progress-spinner mode="indeterminate" diameter="30"></mat-progress-spinner>
+      } @else if (hasMorePages) {
+        <button mat-flat-button color="primary" (click)="loadMore()">
+          Carregar Mais
+        </button>
+      }
+    </div>
+  }
+</mat-expansion-panel>
