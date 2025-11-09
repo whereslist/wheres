@@ -74,6 +74,36 @@ export class ProfileStateService {
     this.activePanel.set(this.activePanel() === panel ? null : panel);
   }
 
+  public shareProfile(): void {
+    const data = this.data();
+    if (!data) return;
+
+    console.log(`Lógica para COMPARTILHAR o perfil ${data.aliasName}`);
+    // Ex: Lógica com navigator.share
+  }
+
+  public favoriteProfile(): void {
+    if (this.isCurrentUser() || !this.isLoggedIn()) return; // Não pode favoritar a si mesmo
+
+    const data = this.data();
+    if (!data) return;
+
+    console.log(`Lógica para FAVORITAR o perfil ${data.aliasName}`);
+    // Ex: Chamar um favoriteService.toggleFavorite(data.id)
+  }
+
+  public reportProfile(): void {
+    if (this.isCurrentUser() || !this.isLoggedIn()) return; // Não pode denunciar a si mesmo
+
+    const data = this.data();
+    if (!data) return;
+
+    console.log(`Lógica para DENUNCIAR o perfil ${data.aliasName}`);
+    // Ex: Abrir um modal de denúncia
+  }
+
+  // --- Fim dos novos métodos ---
+
   private _internalLoadProfile(aliasName: string, fetchData: ProfileData): void {
     this._data.set(null);
 

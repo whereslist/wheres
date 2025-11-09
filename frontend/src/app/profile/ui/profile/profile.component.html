@@ -5,8 +5,12 @@
       [config]="config"
       [data]="state.data()"
       [followButtonText]="state.followButtonText()"
+      [isCurrentUser]="state.isCurrentUser()"
       (onBack)="state.goBack()"
-      (onFollow)="state.followButtonAction()">
+      (onFollow)="state.followButtonAction()"
+      (onShare)="state.shareProfile()"
+      (onFavorite)="state.favoriteProfile()"
+      (onReport)="state.reportProfile()">
       <ng-content select="[extraHeader]"></ng-content>
     </app-profile-header>
 

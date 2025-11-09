@@ -148,6 +148,11 @@ mat-expansion-panel {
   box-shadow: none !important;
 }
 
+.mat-mdc-menu-panel {
+  box-shadow: none !important;
+  border: 1px solid #f2f2f2 !important;
+}
+
 .mat-mdc-dialog-surface {
   border-radius: 20px !important;
 }

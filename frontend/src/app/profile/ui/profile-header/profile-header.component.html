@@ -58,6 +58,44 @@
         </app-button>
       }
 
+      <!-- Action Menu (only for other users) -->
+      @if (isLoggedIn() && !isCurrentUser) {
+        <button
+          class="action-menu-button"
+          [matMenuTriggerFor]="profileMenu"
+          [ngStyle]="{
+            'background-color': isFavorite ? '#1cd14f' : '#f2f2f2',
+            'color': isFavorite ? '#fff' : '#555'
+          }"
+          aria-label="Mais opções">
+
+          <mat-icon>{{ isFavorite ? 'favorite' : 'favorite_border' }}</mat-icon>
+          <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+
+        <mat-menu #profileMenu="matMenu">
+          <button mat-menu-item (click)="toggleFavorite()">
+            <mat-icon>{{ isFavorite ? 'favorite' : 'favorite_border' }}</mat-icon>
+            {{ isFavorite ? 'Desfavoritar' : 'Favoritar' }}
+          </button>
+          <button mat-menu-item (click)="shareProfile()">
+            <mat-icon [fontSet]="'material-icons-outlined'">share</mat-icon>
+            Compartilhar
+          </button>
+          <button mat-menu-item (click)="openReportModal()">
+            <mat-icon [fontSet]="'material-icons-outlined'">flag</mat-icon>
+            Denunciar
+          </button>
+        </mat-menu>
+      }
+
+      <!-- Share Button (only for current user) -->
+      @if (isLoggedIn() && isCurrentUser) {
+        <button class="action-menu-button share-only" (click)="shareProfile()">
+          <mat-icon>share</mat-icon>
+        </button>
+      }
+
     </div>
     <ng-content select="[extraHeader]"></ng-content>
 

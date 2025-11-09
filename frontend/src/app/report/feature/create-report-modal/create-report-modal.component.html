@@ -1,0 +1,15 @@
+<app-modal-layout [title]="'Denunciar perfil'">
+
+  <div modal-content>
+    <form [formGroup]="formManager.form" (ngSubmit)="submit()">
+      <app-reusable-form
+        [form]="formManager.form"
+        [fields]="formConfig.fields">
+      </app-reusable-form>
+    </form>
+  </div>
+
+    <button modal-action-end mat-button mat-dialog-close (click)="cancel()" [disabled]="isLoading">Cancelar</button>
+    <button modal-action-end mat-flat-button color="primary" (click)="submit()" [disabled]="isLoading">Enviar</button>
+
+</app-modal-layout>
