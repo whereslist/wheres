@@ -6,6 +6,7 @@ import com.wheres.api.placeOwner.infrastructure.mapper.PlaceOwnerMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class JpaPlaceOwnerRepository implements PlaceOwnerRepository {
@@ -26,7 +27,7 @@ public class JpaPlaceOwnerRepository implements PlaceOwnerRepository {
     }
 
     @Override
-    public Optional<PlaceOwner> findByAccountId(Long accountId) {
+    public Optional<PlaceOwner> findByAccountId(UUID accountId) {
         return springDataPlaceOwnerRepository
                 .findByAccountId(accountId)
                 .map(placeOwnerMapper::toDomain);

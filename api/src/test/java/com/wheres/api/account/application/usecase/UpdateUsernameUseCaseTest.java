@@ -15,6 +15,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 
+import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -43,8 +45,9 @@ class UpdateUsernameUseCaseTest {
     @BeforeEach
     void setUp() {
         // Create a mock account to be returned by GetCurrentAccountUseCase
+        UUID id = UUID.randomUUID();
         mockAccount = new Account();
-        mockAccount.setId(1L);
+        mockAccount.setId(id);
         mockAccount.setUsername("oldusername@email.com");
         mockAccount.setFirstName("Jane");
         mockAccount.setLastName("Doe");

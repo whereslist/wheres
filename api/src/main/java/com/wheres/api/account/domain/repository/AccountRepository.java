@@ -3,6 +3,7 @@ package com.wheres.api.account.domain.repository;
 import com.wheres.api.account.domain.entity.Account;
 
 import java.util.Optional;
+import java.util.UUID;
 
 public interface AccountRepository {
 
@@ -10,9 +11,9 @@ public interface AccountRepository {
 
     Optional<Account> findByUsername(String username);
 
-    Optional<Account> findById(Long id);
+    Optional<Account> findById(UUID id);
 
-    void deleteById(Long id);
+    void deleteById(UUID id);
 
     boolean existsByUsername(String username);
 }

@@ -13,6 +13,7 @@ import org.hibernate.validator.constraints.Length;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * The Account entity represents a user account in the application.
@@ -34,8 +35,9 @@ public class AccountEntity {
      * The unique identifier for the account.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(updatable = false, nullable = false)
+    private UUID id;
 
     /**
      * The username for authentication. Must contain only letters and optional numbers.

@@ -17,6 +17,7 @@ import org.springframework.test.context.ActiveProfiles;
 
 import java.time.LocalDate;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -113,7 +114,7 @@ class SpringDataPersonRepositoryTest {
     @DisplayName("findByAccountId should return empty when account ID does not exist")
     void findByAccountId_whenAccountDoesNotExist_shouldReturnEmpty() {
         // Act
-        Optional<PersonEntity> foundPerson = personRepository.findByAccountId(999L); // A non-existent ID
+        Optional<PersonEntity> foundPerson = personRepository.findByAccountId(UUID.randomUUID()); // A non-existent ID
 
         // Assert
         assertThat(foundPerson).isNotPresent();

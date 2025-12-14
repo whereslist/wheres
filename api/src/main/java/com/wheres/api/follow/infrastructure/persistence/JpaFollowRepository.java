@@ -1,0 +1,58 @@
+package com.wheres.api.follow.infrastructure.persistence;
+
+import com.wheres.api.follow.domain.entity.Follow;
+import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.follow.domain.repository.FollowRepository;
+import com.wheres.api.follow.infrastructure.mapper.FollowMapper;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+@Repository
+public class JpaFollowRepository implements FollowRepository {
+    private final SpringDataFollowRepository springDataFollowRepository;
+    private final FollowMapper followMapper;
+
+    public JpaFollowRepository(SpringDataFollowRepository springDataFollowRepository,
+                               FollowMapper followMapper) {
+        this.springDataFollowRepository = springDataFollowRepository;
+        this.followMapper = followMapper;
+    }
+
+    @Override
+    public Optional<Follow> findByFollowerAndTarget(UUID followerId, TargetType type, UUID targetId) {
+        return springDataFollowRepository.findByFollowerIdAndTargetTypeAndTargetId(followerId, type.name(), targetId)
+                .map(followMapper::toDomain);
+    }
+
+    @Override
+    public Follow save(Follow follow) {
+        FollowEntity e = followMapper.toEntity(follow);
+        FollowEntity saved = springDataFollowRepository.save(e);
+        return followMapper.toDomain(saved);
+    }
+
+    @Override
+    public void deleteByFollowerAndTarget(UUID followerId, TargetType type, UUID targetId) {
+        springDataFollowRepository.deleteByFollowerIdAndTargetTypeAndTargetId(followerId, type.name(), targetId);
+    }
+
+    @Override
+    public List<Follow> findByFollower(UUID followerId, int page, int size) {
+        return springDataFollowRepository.findByFollowerId(followerId, PageRequest.of(page, size))
+                .stream()
+                .map(followMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Follow> findFollowers(TargetType type, UUID targetId, int page, int size) {
+        return springDataFollowRepository.findByTargetTypeAndTargetId(type.name(), targetId, PageRequest.of(page, size))
+                .stream()
+                .map(followMapper::toDomain)
+                .toList();
+    }
+}

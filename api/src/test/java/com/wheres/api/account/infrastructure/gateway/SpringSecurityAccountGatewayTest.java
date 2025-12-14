@@ -16,6 +16,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
@@ -40,10 +41,10 @@ class SpringSecurityAccountGatewayTest {
     @DisplayName("Should return account when principal is a valid CustomUserDetails")
     void getSessionAccount_whenPrincipalIsValid_shouldReturnAccount() {
         // Arrange
-
+        UUID id = UUID.randomUUID();
         // 1. Create the Account domain
         Account accountDomain = new Account();
-        accountDomain.setId(1L);
+        accountDomain.setId(id);
         accountDomain.setUsername("testuser@email.com");
 
         // 2. Create the CustomUserDetails principal

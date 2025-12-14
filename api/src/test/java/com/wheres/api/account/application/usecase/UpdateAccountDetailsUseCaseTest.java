@@ -15,6 +15,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 
+import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.*;
@@ -41,8 +43,9 @@ class UpdateAccountDetailsUseCaseTest {
 
     @BeforeEach
     void setUp() {
+        UUID id = UUID.randomUUID();
         var mockAccount = new Account();
-        mockAccount.setId(1L);
+        mockAccount.setId(id);
         mockAccount.setFirstName("InitialFirstName");
         mockAccount.setLastName("InitialLastName");
         mockAccount.setUsername("testuser@email.com");

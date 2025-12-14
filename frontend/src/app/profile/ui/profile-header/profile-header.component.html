@@ -69,16 +69,18 @@
           }"
           aria-label="Mais opções">
 
-          <mat-icon>{{ isFavorite ? 'favorite' : 'favorite_border' }}</mat-icon>
+          <mat-icon>{{ isFavorite ? 'star' : 'star_outline' }}</mat-icon>
           <mat-icon>arrow_drop_down</mat-icon>
         </button>
 
         <mat-menu #profileMenu="matMenu">
           <button mat-menu-item (click)="toggleFavorite()">
-            <mat-icon>{{ isFavorite ? 'favorite' : 'favorite_border' }}</mat-icon>
+            <mat-icon [ngStyle]="{ 'color': isFavorite ? '#e6584e' : 'inherit' }">
+              {{ isFavorite ? 'favorite' : 'favorite_border' }}
+            </mat-icon>
             {{ isFavorite ? 'Desfavoritar' : 'Favoritar' }}
           </button>
-          <button mat-menu-item (click)="shareProfile()">
+          <button mat-menu-item (click)="openShareModal()">
             <mat-icon [fontSet]="'material-icons-outlined'">share</mat-icon>
             Compartilhar
           </button>
@@ -91,7 +93,7 @@
 
       <!-- Share Button (only for current user) -->
       @if (isLoggedIn() && isCurrentUser) {
-        <button class="action-menu-button share-only" (click)="shareProfile()">
+        <button class="action-menu-button share-only" (click)="openShareModal()">
           <mat-icon>share</mat-icon>
         </button>
       }

@@ -9,6 +9,7 @@ import java.io.Serial;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * CustomUserDetails implements the UserDetails interface for Spring Security
@@ -24,6 +25,10 @@ public record CustomUserDetails(Account account) implements UserDetails {
      */
     @Serial
     private static final long serialVersionUID = -6676620567638122748L;
+
+    public UUID getId() {
+        return account.getId();
+    }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

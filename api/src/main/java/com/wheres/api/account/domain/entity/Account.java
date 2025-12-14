@@ -28,7 +28,7 @@ public class Account implements Serializable {
      */
     @Serial
     private static final long serialVersionUID = 221625420706334299L;
-    private Long id;
+    private UUID id;
     private String username;
     private String password;
     private String firstName;

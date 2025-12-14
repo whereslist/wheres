@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class JpaPersonRepository implements PersonRepository {
@@ -28,7 +29,7 @@ public class JpaPersonRepository implements PersonRepository {
     }
 
     @Override
-    public Optional<Person> findByAccountId(Long accountId) {
+    public Optional<Person> findByAccountId(UUID accountId) {
         return springDataPersonRepository.findByAccountId(accountId)
                 .map(personMapper::toDomain);
     }

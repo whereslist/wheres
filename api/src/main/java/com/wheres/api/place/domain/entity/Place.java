@@ -69,7 +69,7 @@ public class Place {
         this.alias.setAliasName(aliasName);
     }
 
-    public Long getPlaceOwnerAccountId() {
+    public UUID getPlaceOwnerAccountId() {
         return this.placeOwner.getAccount().getId();
     }
 

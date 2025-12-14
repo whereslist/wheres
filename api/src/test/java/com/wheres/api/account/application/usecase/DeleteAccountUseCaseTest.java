@@ -13,6 +13,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
@@ -34,7 +36,7 @@ class DeleteAccountUseCaseTest {
     private AccountRepository accountRepository;
 
     private Account mockAccount;
-    private final Long MOCK_ACCOUNT_ID = 123L;
+    private static final UUID MOCK_ACCOUNT_ID = UUID.randomUUID();
 
     @BeforeEach
     void setUp() {
@@ -55,7 +57,7 @@ class DeleteAccountUseCaseTest {
             // Since deleteById returns void, we don't need to mock a return value.
             // Mockito will do nothing by default, which is what we want.
 
-            ArgumentCaptor<Long> idCaptor = ArgumentCaptor.forClass(Long.class);
+            ArgumentCaptor<UUID> idCaptor = ArgumentCaptor.forClass(UUID.class);
 
             // Act
             deleteAccountUseCase.execute();
@@ -68,7 +70,7 @@ class DeleteAccountUseCaseTest {
             verify(accountRepository).deleteById(idCaptor.capture());
 
             // 3. Assert that the ID passed to deleteById was the correct one.
-            Long capturedId = idCaptor.getValue();
+            UUID capturedId = idCaptor.getValue();
             assertEquals(MOCK_ACCOUNT_ID, capturedId, "The ID passed for deletion should match the current account's ID.");
         }
 
@@ -85,7 +87,7 @@ class DeleteAccountUseCaseTest {
             }, "Should propagate AccountNotFoundException when the user is not found.");
 
             // 2. Verify that the delete operation was never called.
-            verify(accountRepository, never()).deleteById(anyLong());
+            verify(accountRepository, never()).deleteById(any(UUID.class));
         }
     }
 }

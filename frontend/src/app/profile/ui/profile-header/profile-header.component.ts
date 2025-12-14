@@ -7,9 +7,10 @@ import {ChipComponent} from "../../../shared/ui/chip/chip.component";
 import {MatDialog} from "@angular/material/dialog";
 import {OpeningHoursModalComponent} from "../../../opening-hour/ui/opening-hours-modal/opening-hours-modal.component";
 import {SharedAccountService} from "../../../account/data-access/shared-account.service";
-import {MatIconButton} from "@angular/material/button";
 import {MatMenuModule} from "@angular/material/menu";
 import {CreateReportModalComponent} from "../../../report/feature/create-report-modal/create-report-modal.component";
+import {MatSnackBar} from "@angular/material/snack-bar";
+import {ProfileShareModalComponent} from "../../feature/profile-share-modal/profile-share-modal.component";
 
 @Component({
   selector: 'app-profile-header',
@@ -31,7 +32,7 @@ export class ProfileHeaderComponent {
   @Output() onReport = new EventEmitter<void>();
 
   readonly dialog = inject(MatDialog);
-
+  readonly snackBar = inject(MatSnackBar);
   private sharedAccountService = inject(SharedAccountService);
 
   isLoggedIn = this.sharedAccountService.isLoggedIn;
@@ -65,7 +66,8 @@ export class ProfileHeaderComponent {
   openReportModal(): void {
     this.dialog.open(CreateReportModalComponent, {
       width: '480px',
-      data: { entityAliasName: this.data.aliasName }
+      data: {entityAliasName: this.data.aliasName},
+      backdropClass: 'mat-dialog-container'
     }).afterClosed().subscribe((result) => {
       if (result) {
         // feedback, reload, toast etc.
@@ -78,6 +80,19 @@ export class ProfileHeaderComponent {
     this.onFavorite.emit(this.isFavorite);
   }
 
+  openShareModal(): void {
+    this.dialog.open(ProfileShareModalComponent, {
+      width: '100%',
+      maxWidth: '480px', // Estilo mobile-friendly
+      panelClass: 'bottom-sheet-dialog-mobile', // Opcional: classe para animar vindo de baixo no mobile
+      data: {
+        aliasName: this.data.aliasName,
+        profileName: this.data.profile.name
+      },
+      backdropClass: 'mat-dialog-container'
+    });
+  }
+
   shareProfile() {
     const url = `${location.origin}/${this.data.aliasName}`;
     if ((navigator as any).share) {
@@ -85,11 +100,17 @@ export class ProfileHeaderComponent {
         title: this.data.profile.name,
         text: 'Confira este perfil!',
         url,
-      }).catch(() => {});
+      }).catch(() => {
+        this.snackBar.open('Não foi possível compartilhar', '', { duration: 3000 });
+      });
     } else {
-      navigator.clipboard.writeText(url);
-      alert('Link copiado!');
+      navigator.clipboard.writeText(url)
+        .then(() => {
+          this.snackBar.open('Link copiado!', '', { duration: 1000 });
+        })
+        .catch(() => {
+          this.snackBar.open('Erro ao copiar link', '', { duration: 3000 });
+        });
     }
   }
-
 }

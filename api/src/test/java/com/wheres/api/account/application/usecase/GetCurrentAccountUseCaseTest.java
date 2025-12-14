@@ -12,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
@@ -33,8 +34,9 @@ class GetCurrentAccountUseCaseTest {
         @DisplayName("Should return account when gateway finds a session account")
         void execute_whenAccountExistsInSession_shouldReturnAccount() {
             // Arrange
+            UUID id = UUID.randomUUID();
             Account expectedAccount = new Account();
-            expectedAccount.setId(1L);
+            expectedAccount.setId(id);
             expectedAccount.setUsername("current_user");
 
             when(accountGateway.getSessionAccount()).thenReturn(Optional.of(expectedAccount));

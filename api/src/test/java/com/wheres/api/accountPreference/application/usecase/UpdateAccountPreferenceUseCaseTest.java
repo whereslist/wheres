@@ -17,6 +17,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
@@ -55,7 +57,7 @@ class UpdateAccountPreferenceUseCaseTest {
         mockPreference.setLanguage(initialLanguage);
 
         mockAccount = new Account();
-        mockAccount.setId(100L);
+        mockAccount.setId(UUID.randomUUID());
         mockAccount.setAccountPreference(mockPreference);
 
         // Common arrangement for all tests

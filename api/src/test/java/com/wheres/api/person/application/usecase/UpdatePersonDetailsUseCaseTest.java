@@ -21,8 +21,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.util.List;
+import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -58,7 +60,7 @@ class UpdatePersonDetailsUseCaseTest {
         mockPerson.setAlias(mockAlias);
 
         mockAccount = new Account();
-        mockAccount.setId(1L);
+        mockAccount.setId(UUID.randomUUID());
         mockAccount.setPerson(mockPerson);
 
         // Common arrangement for all tests

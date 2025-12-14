@@ -20,6 +20,7 @@ import org.springframework.context.ApplicationEventPublisher;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -48,7 +49,7 @@ class UploadPersonPhotoUseCaseTest {
     void setUp() {
         mockPerson = new Person();
         mockAccount = new Account();
-        mockAccount.setId(1L);
+        mockAccount.setId(UUID.randomUUID());
         mockAccount.setPerson(mockPerson);
     }
 

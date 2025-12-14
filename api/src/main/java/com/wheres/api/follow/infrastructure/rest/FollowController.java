@@ -1,0 +1,40 @@
+package com.wheres.api.follow.infrastructure.rest;
+
+import com.wheres.api.follow.application.usecase.FollowUseCase;
+import com.wheres.api.follow.application.usecase.UnfollowUseCase;
+import com.wheres.api.follow.domain.entity.TargetType;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/public/follows")
+public class FollowController {
+    private final FollowUseCase followUseCase;
+    private final UnfollowUseCase unfollowUseCase;
+
+    public FollowController(FollowUseCase followUseCase,
+                            UnfollowUseCase unfollowUseCase) {
+        this.followUseCase = followUseCase;
+        this.unfollowUseCase = unfollowUseCase;
+    }
+
+    @PostMapping("/{targetType}/{targetId}")
+    public ResponseEntity<Void> follow(@AuthenticationPrincipal UUID userId,
+                                       @PathVariable String targetType,
+                                       @PathVariable UUID targetId) {
+        followUseCase.execute(userId, TargetType.valueOf(targetType.toUpperCase()), targetId);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @DeleteMapping("/{targetType}/{targetId}")
+    public ResponseEntity<Void> unfollow(@AuthenticationPrincipal UUID userId,
+                                         @PathVariable String targetType,
+                                         @PathVariable UUID targetId) {
+        unfollowUseCase.execute(userId, TargetType.valueOf(targetType.toUpperCase()), targetId);
+        return ResponseEntity.noContent().build();
+    }
+}

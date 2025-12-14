@@ -60,7 +60,7 @@ class UpdateAccountSecurityDetailsUseCaseTest {
         mockSecurityDetails.setPinCode("encoded_old_pin");
 
         mockAccount = new Account();
-        mockAccount.setId(100L);
+        mockAccount.setId(UUID.randomUUID());
         mockAccount.setAccountSecurityDetail(mockSecurityDetails);
 
         newNationality = new Nationality();

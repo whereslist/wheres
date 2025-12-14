@@ -16,6 +16,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.verify;
@@ -48,8 +50,9 @@ class UpdatePasswordUseCaseTest {
 
     @BeforeEach
     void setUp() {
+        UUID id = UUID.randomUUID();
         mockAccount = new Account();
-        mockAccount.setId(1L);
+        mockAccount.setId(id);
         mockAccount.setUsername("test_user");
         mockAccount.setPassword("old_encoded_password");
     }

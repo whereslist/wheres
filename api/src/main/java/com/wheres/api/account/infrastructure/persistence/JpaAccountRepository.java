@@ -6,6 +6,7 @@ import com.wheres.api.account.infrastructure.mapper.AccountMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class JpaAccountRepository implements AccountRepository {
@@ -33,13 +34,13 @@ public class JpaAccountRepository implements AccountRepository {
     }
 
     @Override
-    public Optional<Account> findById(Long id) {
+    public Optional<Account> findById(UUID id) {
         return springDataAccountRepository.findById(id)
                 .map(accountMapper::toDomain);
     }
 
     @Override
-    public void deleteById(Long id) {
+    public void deleteById(UUID id) {
         springDataAccountRepository.deleteById(id);
     }
 
