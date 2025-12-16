@@ -91,8 +91,8 @@
         </mat-menu>
       }
 
-      <!-- Share Button (only for current user) -->
-      @if (isLoggedIn() && isCurrentUser) {
+      <!-- Share Button (only if is not authenticated or is current user) -->
+      @if (!isLoggedIn() || isCurrentUser) {
         <button class="action-menu-button share-only" (click)="openShareModal()">
           <mat-icon>share</mat-icon>
         </button>
