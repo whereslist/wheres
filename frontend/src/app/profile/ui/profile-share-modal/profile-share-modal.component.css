@@ -182,3 +182,27 @@
   width: 16px;
   height: 16px;
 }
+
+.print-cta-container {
+  width: 100%;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px dashed #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.cta-text {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+}
+
+.btn-print-access {
+  width: 100%;
+  border-radius: 50px;
+  padding: 8px 0;
+}

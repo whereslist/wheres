@@ -18,6 +18,14 @@
     </div>
 
     <div class="social-section">
+
+      <button class="social-item" (click)="copyLink()">
+        <div class="icon-circle copy-link">
+          <mat-icon fontSet="material-icons-outlined">{{ copied ? 'check' : 'link' }}</mat-icon>
+        </div>
+        <span class="label">{{ copied ? 'Link copiado!' : 'Copiar link' }}</span>
+      </button>
+
       <button class="social-item" (click)="shareTo('whatsapp')">
         <div class="icon-circle whatsapp">
           <mat-icon fontSet="material-icons-outlined">chat</mat-icon>
@@ -47,22 +55,13 @@
       </button>
     </div>
 
-    <div class="divider-container">
-      <div class="line"></div>
-      <span class="text">ou copie o link</span>
-      <div class="line"></div>
-    </div>
+    <div class="print-cta-container">
+      <p class="cta-text">Deseja baixar ou imprimir?</p>
 
-    <div class="copy-link-wrapper" (click)="copyLink()" role="button" aria-live="polite">
-      <div class="link-text">{{ shareUrl }}</div>
-      <div class="copy-action">
-        @if(copied){
-          <mat-icon>check</mat-icon>
-        }@else{
-          <mat-icon>content_copy</mat-icon>
-        }
-        <span>{{ copied ? 'Copiado' : 'Copiar' }}</span>
-      </div>
+      <button mat-flat-button color="primary" class="btn-print-access" (click)="goToPrintPage()">
+        <mat-icon>print</mat-icon>
+        Abrir versão para impressão
+      </button>
     </div>
 
   </div>

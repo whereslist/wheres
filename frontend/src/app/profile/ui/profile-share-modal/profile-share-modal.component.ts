@@ -6,6 +6,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {ModalLayoutComponent} from "../../../layout/ui/modal-layout/modal-layout.component";
 import {QRCodeComponent} from "angularx-qrcode";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-profile-share-modal',
@@ -23,6 +24,7 @@ import {QRCodeComponent} from "angularx-qrcode";
 export class ProfileShareModalComponent {
   private dialogRef = inject(MatDialogRef<ProfileShareModalComponent>);
   private snackBar = inject(MatSnackBar);
+  private router = inject(Router);
   copied: boolean = false;
 
   @Inject(MAT_DIALOG_DATA) public data: { aliasName: string; profileName: string } = inject(MAT_DIALOG_DATA);
@@ -31,10 +33,9 @@ export class ProfileShareModalComponent {
 
   copyLink(): void {
     navigator.clipboard.writeText(this.shareUrl).then(() => {
-      if(!this.copied){
-        this.copied = !this.copied;
-      }
+      this.copied = true;
       this.snackBar.open('Link copiado', 'OK', {duration: 2000});
+      setTimeout(() => { this.copied = false; }, 2000);
     }).catch(() => {
       this.snackBar.open('Erro ao copiar link.', 'Fechar', {duration: 2000});
     });
@@ -63,6 +64,11 @@ export class ProfileShareModalComponent {
     }
 
     window.open(shareLink, '_blank');
+  }
+
+  goToPrintPage(): void {
+    this.dialogRef.close();
+    this.router.navigate([`/${this.data.aliasName}/qr`]);
   }
 
   close(): void {
