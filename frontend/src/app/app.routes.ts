@@ -16,6 +16,7 @@ import {AboutComponent} from './core/ui/about/about.component';
 import {PageNotFoundComponent} from './core/ui/page-not-found/page-not-found.component';
 import {profileRedirectGuard} from "./core/data-access/profile-redirect.guard";
 import {aliasTypeResolver} from "./core/data-access/alias-type.resolver";
+import {ProfileQrPageComponent} from "./profile/ui/profile-qr-page/profile-qr-page.component";
 
 export const APP_ROUTES: Routes = [
   {
@@ -87,6 +88,13 @@ export const APP_ROUTES: Routes = [
       aliasType: aliasTypeResolver
     },
     data: {isPublic: true, layout: 'main'}
+  },
+  {
+    path: ':aliasName/qr', title: 'Profile', component: ProfileQrPageComponent, canActivate: [authGuard],
+    resolve: {
+      aliasType: aliasTypeResolver
+    },
+    data: {isPublic: true }
   },
   {
     path: '', title: 'Wheres', component: AboutComponent, canActivate: [authGuard],

@@ -23,16 +23,18 @@ import {QRCodeComponent} from "angularx-qrcode";
 export class ProfileShareModalComponent {
   private dialogRef = inject(MatDialogRef<ProfileShareModalComponent>);
   private snackBar = inject(MatSnackBar);
+  copied: boolean = false;
 
-  // Recebemos o alias ou a URL completa
   @Inject(MAT_DIALOG_DATA) public data: { aliasName: string; profileName: string } = inject(MAT_DIALOG_DATA);
 
-  // Constrói a URL completa
   shareUrl: string = `${window.location.origin}/${this.data.aliasName}`;
 
   copyLink(): void {
     navigator.clipboard.writeText(this.shareUrl).then(() => {
-      this.snackBar.open('Link copiado para a área de transferência!', 'OK', {duration: 2000});
+      if(!this.copied){
+        this.copied = !this.copied;
+      }
+      this.snackBar.open('Link copiado', 'OK', {duration: 2000});
     }).catch(() => {
       this.snackBar.open('Erro ao copiar link.', 'Fechar', {duration: 2000});
     });

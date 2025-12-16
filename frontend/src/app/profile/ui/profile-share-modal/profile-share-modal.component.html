@@ -1,0 +1,72 @@
+<app-modal-layout [title]="'Compartilhar perfil'">
+
+  <div modal-content class="share-content">
+
+    <div class="qr-card">
+      <div class="qr-wrapper">
+        <qrcode
+          [qrdata]="shareUrl"
+          [width]="200"
+          [errorCorrectionLevel]="'H'"
+          [margin]="0">
+        </qrcode>
+        <div class="qr-center-text">W</div>
+      </div>
+      <div class="profile-tag">
+        <span class="at-symbol">&amp;</span>{{ data.aliasName }}
+      </div>
+    </div>
+
+    <div class="social-section">
+      <button class="social-item" (click)="shareTo('whatsapp')">
+        <div class="icon-circle whatsapp">
+          <mat-icon fontSet="material-icons-outlined">chat</mat-icon>
+        </div>
+        <span class="label">WhatsApp</span>
+      </button>
+
+      <button class="social-item" (click)="shareTo('twitter')">
+        <div class="icon-circle twitter">
+          <mat-icon fontSet="material-icons-outlined">alternate_email</mat-icon>
+        </div>
+        <span class="label">X</span>
+      </button>
+
+      <button class="social-item" (click)="shareTo('facebook')">
+        <div class="icon-circle facebook">
+          <mat-icon fontSet="material-icons-outlined">facebook</mat-icon>
+        </div>
+        <span class="label">Facebook</span>
+      </button>
+
+      <button class="social-item" (click)="shareTo('linkedin')">
+        <div class="icon-circle linkedin">
+          <mat-icon fontSet="material-icons-outlined">work</mat-icon>
+        </div>
+        <span class="label">LinkedIn</span>
+      </button>
+    </div>
+
+    <div class="divider-container">
+      <div class="line"></div>
+      <span class="text">ou copie o link</span>
+      <div class="line"></div>
+    </div>
+
+    <div class="copy-link-wrapper" (click)="copyLink()" role="button" aria-live="polite">
+      <div class="link-text">{{ shareUrl }}</div>
+      <div class="copy-action">
+        @if(copied){
+          <mat-icon>check</mat-icon>
+        }@else{
+          <mat-icon>content_copy</mat-icon>
+        }
+        <span>{{ copied ? 'Copiado' : 'Copiar' }}</span>
+      </div>
+    </div>
+
+  </div>
+
+  <button modal-action-end mat-button (click)="close()">Fechar</button>
+
+</app-modal-layout>

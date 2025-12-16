@@ -10,7 +10,7 @@ import {SharedAccountService} from "../../../account/data-access/shared-account.
 import {MatMenuModule} from "@angular/material/menu";
 import {CreateReportModalComponent} from "../../../report/feature/create-report-modal/create-report-modal.component";
 import {MatSnackBar} from "@angular/material/snack-bar";
-import {ProfileShareModalComponent} from "../../feature/profile-share-modal/profile-share-modal.component";
+import {ProfileShareModalComponent} from "../profile-share-modal/profile-share-modal.component";
 
 @Component({
   selector: 'app-profile-header',

@@ -1,0 +1,58 @@
+<div class="qr-page-container">
+
+  @if (profileData(); as data) {
+    <div class="printable-card" id="qrCard">
+      <div class="brand-header">
+        <app-logo></app-logo>
+      </div>
+
+      <div class="qr-wrapper-large">
+        <qrcode
+          [qrdata]="qrData()"
+          [width]="300"
+          [errorCorrectionLevel]="'H'"
+          [margin]="0">
+        </qrcode>
+        <div class="qr-center-logo">W</div>
+      </div>
+
+      <h3 class="profile-name">{{ data.profile?.name || data.name }}</h3>
+
+      <p class="profile-alias">&amp;{{ data.aliasName }}</p>
+
+      <p class="scan-instruction">Escaneie para ver o perfil completo</p>
+    </div>
+  } @else {
+    <div class="loading-state">Carregando...</div>
+  }
+
+  <div class="actions-panel no-print">
+    <app-button
+      [text]="'Imprimir'"
+      [style]="'filled'"
+      [color]="'primary'"
+      [appearance]="'default'"
+      [icon]="'print'"
+      (action)=printPage()>
+    </app-button>
+
+    <app-button
+      [text]="'Salvar imagem'"
+      [style]="'outlined'"
+      [color]="'#333'"
+      [appearance]="'default'"
+      [icon]="'download'"
+      (action)=downloadImage()>
+    </app-button>
+
+    <app-button
+      [text]="'Voltar ao perfil'"
+      [style]="'basic'"
+      [color]="'#333'"
+      [appearance]="'default'"
+      (action)=goBack()>
+    </app-button>
+
+  </div>
+
+</div>
