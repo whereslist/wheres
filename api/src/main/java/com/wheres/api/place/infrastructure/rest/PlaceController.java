@@ -59,8 +59,8 @@ public class PlaceController {
     @GetMapping("/public/places/by-alias/{aliasName}")
     public ResponseEntity<PlaceProfileResponseDTO> findByAliasName(
             @PathVariable(required = false) @NotBlank String aliasName) {
-        var placeDomain = findPlaceByAliasNameUseCase.execute(aliasName);
-        var dto = placePresenter.toPlaceProfileResponseDTO(placeDomain);
+        var result = findPlaceByAliasNameUseCase.execute(aliasName);
+        var dto = placePresenter.toPlaceProfileResponseDTO(result.place(), result.isFollowing());
         return ResponseEntity.ok(dto);
     }
 
@@ -90,8 +90,8 @@ public class PlaceController {
                 file.getOriginalFilename(),
                 file.getContentType()
         );
-        var placeUpdated = uploadPlacePhotoUseCase.execute(aliasName, fileInput);
-        var dto = placePresenter.toPlaceProfileResponseDTO(placeUpdated);
+        var result = uploadPlacePhotoUseCase.execute(aliasName, fileInput);
+        var dto = placePresenter.toPlaceProfileResponseDTO(result.place(), result.isFollowing());
         return ResponseEntity.ok(dto);
     }
 

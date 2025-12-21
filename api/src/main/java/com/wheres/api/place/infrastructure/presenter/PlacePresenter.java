@@ -25,7 +25,7 @@ public class PlacePresenter {
         this.reviewPresenter = reviewPresenter;
     }
 
-    public PlaceProfileResponseDTO toPlaceProfileResponseDTO(Place place) {
+    public PlaceProfileResponseDTO toPlaceProfileResponseDTO(Place place, boolean isFollowing) {
         if (place == null) {
             return null;
         }
@@ -57,7 +57,8 @@ public class PlacePresenter {
                 place.isOpen(),
                 filterDto,
                 place.getOpeningHours(),
-                reviewSummaryDto
+                reviewSummaryDto,
+                isFollowing
         );
     }
 
