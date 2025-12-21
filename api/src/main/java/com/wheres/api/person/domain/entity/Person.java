@@ -8,6 +8,7 @@ import lombok.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -20,7 +21,7 @@ public class Person implements Serializable {
      */
     @Serial
     private static final long serialVersionUID = -7743987892433662397L;
-    private Long id;
+    private UUID id;
     private Profile profile = new Profile();
     private Alias alias = new Alias();
     private Account account;

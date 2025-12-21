@@ -26,7 +26,7 @@ import java.util.*;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Place {
-    private Long id;
+    private UUID id;
     private Profile profile;
     private Alias alias;
     private PlaceOwner placeOwner;

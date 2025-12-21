@@ -35,9 +35,14 @@ public class JpaPersonRepository implements PersonRepository {
     }
 
     @Override
-    public Optional<Person> findById(Long id) {
+    public Optional<Person> findById(UUID id) {
         return springDataPersonRepository.findById(id)
                 .map(personMapper::toDomain);
+    }
+
+    @Override
+    public Optional<UUID> findIdByAliasName(String aliasName) {
+        return springDataPersonRepository.findIdByAliasEntity_AliasName(aliasName);
     }
 
     @Override

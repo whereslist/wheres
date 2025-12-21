@@ -4,6 +4,8 @@ import jakarta.persistence.Id;
 import lombok.*;
 import org.springframework.data.elasticsearch.annotations.Document;
 
+import java.util.UUID;
+
 @Document(indexName = "places")
 @Getter
 @Setter
@@ -13,7 +15,7 @@ import org.springframework.data.elasticsearch.annotations.Document;
 @ToString(of = {"id", "name"})
 public class PlaceDocument {
     @Id
-    private Long id;
+    private UUID id;
     private String aliasName;
     private String name;
     private String description;

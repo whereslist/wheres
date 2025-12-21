@@ -4,15 +4,18 @@ import com.wheres.api.place.domain.entity.Place;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface PlaceRepository {
     Place save(Place place);
 
-    Optional<Place> findById(Long id);
+    Optional<Place> findById(UUID id);
 
     Optional<Place> findByAliasName(String aliasName);
 
-    List<Place> listByOwner(Long accountId);
+    Optional<UUID> findIdByAliasName(String aliasName);
+
+    List<Place> listByOwner(UUID accountId);
 
     void delete(Place place);
 }

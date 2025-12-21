@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @Validated
@@ -16,8 +17,8 @@ public class FindPlacesByOwnerUseCase {
         this.placeRepository = placeRepository;
     }
 
-    public List<Place> execute() {
-        return placeRepository.listByOwner(1L);
+    public List<Place> execute(UUID ownerId) {
+        return placeRepository.listByOwner(ownerId); // Temporary ownerId
     }
 
 }

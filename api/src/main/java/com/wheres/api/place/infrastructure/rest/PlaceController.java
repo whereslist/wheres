@@ -64,14 +64,14 @@ public class PlaceController {
         return ResponseEntity.ok(dto);
     }
 
-    @GetMapping("/protected/places")
-    public ResponseEntity<List<PlaceProfileResponseDTO>> listPlacesByOwner() {
-        var placesDomain = findPlacesByOwnerUseCase.execute();
-        var dto = placesDomain.stream()
-                .map(placePresenter::toPlaceProfileResponseDTO)
-                .toList();
-        return ResponseEntity.ok(dto);
-    }
+    //@GetMapping("/protected/places")
+    //public ResponseEntity<List<PlaceProfileResponseDTO>> listPlacesByOwner() {
+    //    var placesDomain = findPlacesByOwnerUseCase.execute();
+    //    var dto = placesDomain.stream()
+    //            .map(placePresenter::toPlaceProfileResponseDTO)
+    //            .toList();
+    //    return ResponseEntity.ok(dto);
+    //}
 
     @PatchMapping("/protected/places/{aliasName}/patch-name")
     public ResponseEntity<Void> patchPlaceDetails(

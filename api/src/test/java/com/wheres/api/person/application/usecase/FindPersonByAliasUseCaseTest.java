@@ -12,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
@@ -36,7 +37,7 @@ class FindPersonByAliasUseCaseTest {
             // Arrange
             String aliasName = "existing_alias";
             Person expectedPerson = new Person();
-            expectedPerson.setId(1L);
+            expectedPerson.setId(UUID.randomUUID());
             when(personRepository.findByAliasName(aliasName)).thenReturn(Optional.of(expectedPerson));
 
             // Act

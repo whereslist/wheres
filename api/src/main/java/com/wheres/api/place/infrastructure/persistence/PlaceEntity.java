@@ -15,6 +15,7 @@ import lombok.*;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.UUID;
 
 /**
  * Represents a place, which can be a commercial, non-commercial, mobile, nature, a public space and a residence.
@@ -42,8 +43,8 @@ public class PlaceEntity implements Serializable {
      * The unique identifier of the entity.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     /**
      * The profile of the entity.
@@ -116,6 +117,6 @@ public class PlaceEntity implements Serializable {
      */
     @Embedded
     @Valid
-    private ReviewSummaryEmbeddable reviewSummary= new ReviewSummaryEmbeddable();
+    private ReviewSummaryEmbeddable reviewSummary = new ReviewSummaryEmbeddable();
 
 }

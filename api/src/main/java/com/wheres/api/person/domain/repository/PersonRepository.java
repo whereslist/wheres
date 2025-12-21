@@ -8,11 +8,13 @@ import java.util.UUID;
 
 public interface PersonRepository {
 
-    Optional<Person> findById(Long id);
+    Optional<Person> findById(UUID id);
 
     Optional<Person> findByAliasName(String aliasName);
 
     Optional<Person> findByAccountId(UUID accountId);
+
+    Optional<UUID> findIdByAliasName(String aliasName);
 
     List<Person> findAll();
 

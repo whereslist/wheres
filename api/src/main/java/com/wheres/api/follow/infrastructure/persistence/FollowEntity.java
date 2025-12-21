@@ -22,7 +22,7 @@ import java.util.UUID;
 @ToString(of = "id")
 public class FollowEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     @Column(name = "follower_id", nullable = false)
     private UUID followerId;

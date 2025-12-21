@@ -6,8 +6,9 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
-public interface SpringDataPlaceRepository extends JpaRepository<PlaceEntity, Long> {
+public interface SpringDataPlaceRepository extends JpaRepository<PlaceEntity, UUID> {
 
     @Query(
             "SELECT p FROM PlaceEntity p "
@@ -18,9 +19,16 @@ public interface SpringDataPlaceRepository extends JpaRepository<PlaceEntity, Lo
 
     @Query(
             "SELECT p FROM PlaceEntity p "
+                    + "JOIN FETCH p.aliasEntity a "
+                    + "WHERE p.id = :id"
+    )
+    Optional<UUID> findIdByAliasEntity_AliasName(String aliasName);
+
+    @Query(
+            "SELECT p FROM PlaceEntity p "
                     + "JOIN FETCH p.placeOwnerEntity po "
                     + "JOIN FETCH po.accountEntity a "
                     + "WHERE a.id = :accountId"
     )
-    List<PlaceEntity> findAllByAccountId(@Param("accountId") Long accountId);
+    List<PlaceEntity> findAllByAccountId(@Param("accountId") UUID accountId);
 }

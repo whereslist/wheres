@@ -12,6 +12,7 @@ import jakarta.validation.constraints.PastOrPresent;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 @Entity
 @Table(name = "persons", indexes = @Index(name = "idx_name", columnList = "name"))
@@ -27,8 +28,8 @@ public class PersonEntity {
      * The unique identifier of the entity.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     /**
      * The profile of the entity.

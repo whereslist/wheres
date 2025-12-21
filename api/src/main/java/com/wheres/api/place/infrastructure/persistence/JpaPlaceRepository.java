@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class JpaPlaceRepository implements PlaceRepository {
@@ -34,13 +35,18 @@ public class JpaPlaceRepository implements PlaceRepository {
     }
 
     @Override
-    public Optional<Place> findById(Long id) {
+    public Optional<Place> findById(UUID id) {
         return springDataPlaceRepository.findById(id)
                 .map(placeMapper::toDomain);
     }
 
     @Override
-    public List<Place> listByOwner(Long accountId) {
+    public Optional<UUID> findIdByAliasName(String aliasName) {
+        return springDataPlaceRepository.findIdByAliasEntity_AliasName(aliasName);
+    }
+
+    @Override
+    public List<Place> listByOwner(UUID accountId) {
         return springDataPlaceRepository.findAllByAccountId(accountId)
                 .stream()
                 .map(placeMapper::toDomain)

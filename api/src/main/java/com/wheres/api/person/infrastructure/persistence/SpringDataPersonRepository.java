@@ -2,11 +2,12 @@ package com.wheres.api.person.infrastructure.persistence;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.Optional;
 import java.util.UUID;
 
-public interface SpringDataPersonRepository extends JpaRepository<PersonEntity, Long> {
+public interface SpringDataPersonRepository extends JpaRepository<PersonEntity, UUID> {
     @Query("SELECT p FROM PersonEntity p "
            + "JOIN FETCH p.aliasEntity a "
            + "WHERE a.aliasName = :aliasName")
@@ -16,4 +17,9 @@ public interface SpringDataPersonRepository extends JpaRepository<PersonEntity, 
            + "JOIN FETCH p.accountEntity a "
            + "WHERE a.id = :accountId")
     Optional<PersonEntity> findByAccountId(UUID accountId);
+
+    @Query("SELECT p.id FROM PersonEntity p "
+           + "JOIN p.aliasEntity a "
+           + "WHERE a.aliasName = :aliasName")
+    Optional<UUID> findIdByAliasEntity_AliasName(@Param("aliasName") String aliasName);
 }

@@ -22,19 +22,19 @@ public class FollowController {
         this.unfollowUseCase = unfollowUseCase;
     }
 
-    @PostMapping("/{targetType}/{targetId}")
+    @PostMapping("/{targetType}/{aliasName}")
     public ResponseEntity<Void> follow(@AuthenticationPrincipal UUID userId,
                                        @PathVariable String targetType,
-                                       @PathVariable UUID targetId) {
-        followUseCase.execute(userId, TargetType.valueOf(targetType.toUpperCase()), targetId);
+                                       @PathVariable String aliasName) {
+        followUseCase.execute(userId, TargetType.valueOf(targetType.toUpperCase()), aliasName);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    @DeleteMapping("/{targetType}/{targetId}")
+    @DeleteMapping("/{targetType}/{aliasName}")
     public ResponseEntity<Void> unfollow(@AuthenticationPrincipal UUID userId,
                                          @PathVariable String targetType,
-                                         @PathVariable UUID targetId) {
-        unfollowUseCase.execute(userId, TargetType.valueOf(targetType.toUpperCase()), targetId);
+                                         @PathVariable String aliasName) {
+        unfollowUseCase.execute(userId, TargetType.valueOf(targetType.toUpperCase()), aliasName);
         return ResponseEntity.noContent().build();
     }
 }

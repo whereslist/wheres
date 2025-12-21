@@ -8,7 +8,7 @@ VALUES (1, 'johndoe', 'PERSON');
 
 -- =========== PERSONS ===========
 INSERT INTO persons (id, name, description, photo_url, alias_id, account_id, created_at, expires_at)
-VALUES (1, 'John Doe', 'Default developer account profile', null, 1, '425a1323-1353-4c73-8d14-a6d6720bfee6', '2025-10-08', '2035-10-08');
+VALUES ('21bb4747-d716-45da-951f-a950c1270414', 'John Doe', 'Default developer account profile', null, 1, '425a1323-1353-4c73-8d14-a6d6720bfee6', '2025-10-08', '2035-10-08');
 
 -- =========== ACCOUNT SECURITY DETAILS ===========
 INSERT INTO account_security_details (id, account_id, date_of_birth, gender, nationality_id, pin_code)
