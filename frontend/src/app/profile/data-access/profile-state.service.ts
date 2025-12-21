@@ -5,6 +5,7 @@ import {NavigationService} from "../../shared/data-access/navigation.service";
 import {ProfileData} from "./model/profile-data";
 import {SharedAccountService} from "../../account/data-access/shared-account.service";
 import {ProfileTooth} from "./model/profile-tooth.enum";
+import {FollowService} from "../../follow/data-access/follow.service";
 
 @Injectable()
 export class ProfileStateService {
@@ -12,11 +13,15 @@ export class ProfileStateService {
   private sharedAccountService = inject(SharedAccountService);
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
+  private followService = inject(FollowService);
 
   readonly activePanel = signal<ProfileTooth | null>(null);
 
+  private readonly _isFollowing = signal<boolean>(false);
+  public readonly isFollowing = this._isFollowing.asReadonly();
   private readonly _data = signal<any>(null);
   private readonly _currentUserAliasName = signal<string | null>(null);
+  private readonly _currentAliasType = signal<string | null>(null);
   private readonly _currentFetchData = signal<ProfileData | null>(null);
   private readonly _viewedProfileAliasName = signal<string | null>(null);
 
@@ -29,8 +34,10 @@ export class ProfileStateService {
       return this._currentUserAliasName() === this._viewedProfileAliasName();
     }
   );
+
   public readonly followButtonText = computed<string>(() => {
-    return this.isCurrentUser() ? 'Editar' : 'Seguir';
+    if (this.isCurrentUser()) return 'Editar';
+    return this.isFollowing() ? 'Seguindo' : 'Seguir';
   });
 
   constructor() {
@@ -41,6 +48,10 @@ export class ProfileStateService {
         this._currentUserAliasName.set(null);
       }
     });
+  }
+
+  public setTargetType(type: string): void {
+    this._currentAliasType.set(type);
   }
 
   public loadProfile(aliasName: string, fetchData: ProfileData): void {
@@ -117,11 +128,28 @@ export class ProfileStateService {
   }
 
   private performFollowAction(): void {
-    console.log(`Lógica para seguir o usuário ${this.data()?.aliasName} executada!`);
+    const data = this.data();
+    const type = this._currentAliasType(); // Você pode extrair isso do ProfileOperator ou da URL
+    const alias = this._viewedProfileAliasName();
+
+    if (!data || !alias || !type) return;
+
+    if (this.isFollowing()) {
+      this.followService.unfollow(type, alias).subscribe({
+        next: () => this._isFollowing.set(false),
+        error: (err) => console.error('Erro ao dar unfollow', err)
+      });
+    } else {
+      this.followService.follow(type, alias).subscribe({
+        next: () => this._isFollowing.set(true),
+        error: (err) => console.error('Erro ao seguir', err)
+      });
+    }
   }
 
   private handleData(data: any): void {
     this._data.set(data);
+    this._isFollowing.set(data.isFollowing);
     this.titleService.setTitle(`${data.profile.name} (&${data.aliasName}) ~ Wheres`);
   }
 

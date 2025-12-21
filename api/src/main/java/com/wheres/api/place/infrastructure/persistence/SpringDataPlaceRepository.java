@@ -18,11 +18,11 @@ public interface SpringDataPlaceRepository extends JpaRepository<PlaceEntity, UU
     Optional<PlaceEntity> findByAliasName(@Param("aliasName") String aliasName);
 
     @Query(
-            "SELECT p FROM PlaceEntity p "
-                    + "JOIN FETCH p.aliasEntity a "
-                    + "WHERE p.id = :id"
+            "SELECT p.id FROM PlaceEntity p "
+                    + "JOIN p.aliasEntity a "
+                    + "WHERE a.aliasName = :aliasName"
     )
-    Optional<UUID> findIdByAliasEntity_AliasName(String aliasName);
+    Optional<UUID> findIdByAliasEntity_AliasName(@Param("aliasName") String aliasName);
 
     @Query(
             "SELECT p FROM PlaceEntity p "

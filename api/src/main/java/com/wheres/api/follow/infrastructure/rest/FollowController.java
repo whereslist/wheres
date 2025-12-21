@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/public/follows")
+@RequestMapping("/api/public/follows")
 public class FollowController {
     private final FollowUseCase followUseCase;
     private final UnfollowUseCase unfollowUseCase;
@@ -23,7 +23,7 @@ public class FollowController {
     }
 
     @PostMapping("/{targetType}/{aliasName}")
-    public ResponseEntity<Void> follow(@AuthenticationPrincipal UUID userId,
+    public ResponseEntity<Void> follow(@AuthenticationPrincipal(expression = "account.id") UUID userId,
                                        @PathVariable String targetType,
                                        @PathVariable String aliasName) {
         followUseCase.execute(userId, TargetType.valueOf(targetType.toUpperCase()), aliasName);
@@ -31,7 +31,7 @@ public class FollowController {
     }
 
     @DeleteMapping("/{targetType}/{aliasName}")
-    public ResponseEntity<Void> unfollow(@AuthenticationPrincipal UUID userId,
+    public ResponseEntity<Void> unfollow(@AuthenticationPrincipal(expression = "account.id") UUID userId,
                                          @PathVariable String targetType,
                                          @PathVariable String aliasName) {
         unfollowUseCase.execute(userId, TargetType.valueOf(targetType.toUpperCase()), aliasName);

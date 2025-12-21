@@ -17,6 +17,7 @@ import {ProfileStateService} from "../../data-access/profile-state.service";
 export class ProfileOperatorComponent implements OnInit {
 
   private route = inject(ActivatedRoute);
+  private profileState = inject(ProfileStateService);
   public aliasType = signal<string>('');
 
   ngOnInit(): void {
@@ -24,6 +25,7 @@ export class ProfileOperatorComponent implements OnInit {
       const aliasTypeValue = data['aliasType'] as string | undefined;
       if (aliasTypeValue) {
         this.aliasType.set(aliasTypeValue);
+        this.profileState.setTargetType(aliasTypeValue);
       }
     });
   }

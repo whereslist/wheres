@@ -18,7 +18,9 @@ public class Follow {
     private Instant createdAt;
 
     public Follow(UUID id, UUID followerId, TargetType targetType, UUID targetId, Instant createdAt) {
-        if (followerId == null || targetType == null || targetId == null) throw new IllegalArgumentException();
+        if (followerId == null) throw new IllegalArgumentException("Follower ID cannot be null");
+        if (targetType == null) throw new IllegalArgumentException("Target Type cannot be null");
+        if (targetId == null) throw new IllegalArgumentException("Target ID cannot be null");
         this.id = id;
         this.followerId = followerId;
         this.targetType = targetType;

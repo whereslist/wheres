@@ -83,8 +83,8 @@ export class ProfileHeaderComponent {
   openShareModal(): void {
     this.dialog.open(ProfileShareModalComponent, {
       width: '100%',
-      maxWidth: '480px', // Estilo mobile-friendly
-      panelClass: 'bottom-sheet-dialog-mobile', // Opcional: classe para animar vindo de baixo no mobile
+      maxWidth: '480px',
+      panelClass: 'bottom-sheet-dialog-mobile',
       data: {
         aliasName: this.data.aliasName,
         profileName: this.data.profile.name
@@ -93,24 +93,4 @@ export class ProfileHeaderComponent {
     });
   }
 
-  shareProfile() {
-    const url = `${location.origin}/${this.data.aliasName}`;
-    if ((navigator as any).share) {
-      (navigator as any).share({
-        title: this.data.profile.name,
-        text: 'Confira este perfil!',
-        url,
-      }).catch(() => {
-        this.snackBar.open('Não foi possível compartilhar', '', { duration: 3000 });
-      });
-    } else {
-      navigator.clipboard.writeText(url)
-        .then(() => {
-          this.snackBar.open('Link copiado!', '', { duration: 1000 });
-        })
-        .catch(() => {
-          this.snackBar.open('Erro ao copiar link', '', { duration: 3000 });
-        });
-    }
-  }
 }
