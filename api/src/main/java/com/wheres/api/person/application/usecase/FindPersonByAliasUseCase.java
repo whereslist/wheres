@@ -1,20 +1,41 @@
 package com.wheres.api.person.application.usecase;
 
+import com.wheres.api.account.domain.gateway.AccountGateway;
+import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.follow.domain.repository.FollowRepository;
+import com.wheres.api.person.application.dto.PersonOutput;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
+import com.wheres.api.place.application.dto.PlaceOutput;
 import com.wheres.api.shared.exception.RecordNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
 public class FindPersonByAliasUseCase {
     private final PersonRepository personRepository;
+    private final FollowRepository followRepository;
+    private final AccountGateway accountGateway;
 
-    public FindPersonByAliasUseCase(PersonRepository personRepository) {
+    public FindPersonByAliasUseCase(PersonRepository personRepository,
+                                    FollowRepository followRepository,
+                                    AccountGateway accountGateway) {
         this.personRepository = personRepository;
+        this.followRepository = followRepository;
+        this.accountGateway = accountGateway;
     }
 
-    public Person execute(String aliasName) {
-        return personRepository.findByAliasName(aliasName)
+    public PersonOutput execute(String aliasName) {
+        Person person = personRepository.findByAliasName(aliasName)
                 .orElseThrow(() -> new RecordNotFoundException(aliasName));
+
+        boolean isFollowing = accountGateway.getSessionAccount()
+                .map(account -> followRepository.findByFollowerAndTarget(
+                        account.getId(),
+                        TargetType.PERSON,
+                        person.getId()
+                ).isPresent())
+                .orElse(false);
+
+        return new PersonOutput(person, isFollowing);
     }
 }

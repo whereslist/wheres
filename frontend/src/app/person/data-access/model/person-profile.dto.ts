@@ -5,4 +5,5 @@ export interface PersonProfileDto {
   aliasName: string;
   createdAt: string;
   expiresAt: string;
+  isFollowing: boolean;
 }

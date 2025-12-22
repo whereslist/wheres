@@ -17,6 +17,7 @@ import {PageNotFoundComponent} from './core/ui/page-not-found/page-not-found.com
 import {profileRedirectGuard} from "./core/data-access/profile-redirect.guard";
 import {aliasTypeResolver} from "./core/data-access/alias-type.resolver";
 import {ProfileQrPageComponent} from "./profile/ui/profile-qr-page/profile-qr-page.component";
+import {FollowingListComponent} from "./follow/feature/following-list/following-list.component";
 
 export const APP_ROUTES: Routes = [
   {
@@ -59,6 +60,10 @@ export const APP_ROUTES: Routes = [
     loadChildren: () => import('./creations/create.routes').then(r => r.CREATE_ROUTES),
     canActivateChild: [authGuard],
     data: {isPublic: false, layout: 'main'}
+  },
+  {
+    path: 'following', title: 'Quem eu sigo', component: FollowingListComponent, canActivate: [authGuard],
+    data: { isPublic: false, layout: 'main' }
   },
   {
     path: 'settings',

@@ -1,0 +1,49 @@
+<div class="following-container">
+  <header class="page-header">
+    <h1>Seguindo</h1>
+    <p>Gerencie as pessoas e lugares que você acompanha.</p>
+  </header>
+
+  <mat-tab-group fitInkBarToContent  mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="200ms">
+    <mat-tab label="Pessoas ({{ people().length }})">
+      <div class="list-grid">
+        @for (person of people(); track person.aliasName) {
+          <ng-container *ngTemplateOutlet="itemCard; context: { $implicit: person }"></ng-container>
+        } @empty {
+          <div class="empty-state">Você ainda não segue nenhuma pessoa.</div>
+        }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Lugares ({{ places().length }})">
+      <div class="list-grid">
+        @for (place of places(); track place.aliasName) {
+          <ng-container *ngTemplateOutlet="itemCard; context: { $implicit: place }"></ng-container>
+        } @empty {
+          <div class="empty-state">Você ainda não segue nenhum lugar.</div>
+        }
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>
+
+<ng-template #itemCard let-item>
+  <div class="follow-card">
+    <app-avatar
+      [name]="item.name"
+      [photoUrl]="item.photoUrl"
+      [width]="'80px'"
+      [height]="'80px'">
+    </app-avatar>
+
+    <div class="item-info">
+      <h3>{{ item.name }}</h3>
+      <span>&amp;{{ item.aliasName }} • {{ item.category }}</span>
+    </div>
+
+    <button class="unfollow-btn" (click)="onUnfollow(item)">
+      <span class="text-following">Seguindo</span>
+      <span class="text-unfollow">Deixar de seguir</span>
+    </button>
+  </div>
+</ng-template>

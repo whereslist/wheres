@@ -28,6 +28,13 @@
       >
         Segurança
       </mat-list-item>
+      <mat-list-item
+        (click)="isMobile && drawer.close()"
+        routerLink="/settings/following"
+        routerLinkActive="active-link"
+      >
+        Seguindo
+      </mat-list-item>
     </mat-nav-list>
   </mat-drawer>
 

@@ -18,12 +18,14 @@ export class LanguageSelectorComponent implements OnInit {
   languages: LanguageDto[] = [];
   selectedLanguage = new FormControl('');
 
+  private readonly LANG_KEY = 'ws_lang';
+
   private languageService = inject(LanguageService);
   private sharedLanguageService = inject(SharedLanguageService);
   private localStorageService = inject(LocalStorageService);
 
   ngOnInit() {
-    let storedLanguage = this.localStorageService.getItem('ws_lang');
+    let storedLanguage = this.localStorageService.getItem(this.LANG_KEY);
     if (!storedLanguage) {
       storedLanguage = navigator.languages ? navigator.languages[0] : navigator.language;
     }
@@ -37,7 +39,7 @@ export class LanguageSelectorComponent implements OnInit {
 
   changeLanguage(event: any) {
     const selectedLang = event.target.value;
-    this.localStorageService.setItem('ws_lang', selectedLang);
+    this.localStorageService.setItem(this.LANG_KEY, selectedLang);
     this.languageService.selectLanguage(selectedLang).subscribe(() => {
       this.sharedLanguageService.changeLanguage(selectedLang);
     });

@@ -3,6 +3,7 @@ package com.wheres.api.person.infrastructure.rest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.account.domain.entity.Account;
+import com.wheres.api.person.application.dto.PersonOutput;
 import com.wheres.api.person.application.dto.PersonResponseDTO;
 import com.wheres.api.person.application.dto.UpdatePersonDetailsRequestDTO;
 import com.wheres.api.person.application.usecase.FindPersonByAliasUseCase;
@@ -59,8 +60,8 @@ class PersonControllerTest {
     void findByAliasName_whenPersonExists_shouldReturnOk() throws Exception {
         // Arrange
         String alias = "test_alias";
-        when(findPersonByAliasUseCase.execute(alias)).thenReturn(new Person());
-        when(personPresenter.toPersonProfileResponseDTO(any())).thenReturn(null); // DTO can be null for this check
+        when(findPersonByAliasUseCase.execute(alias)).thenReturn(new PersonOutput(new Person(), false));
+        when(personPresenter.toPersonProfileResponseDTO(any(), false)).thenReturn(null); // DTO can be null for this check
 
         // Act & Assert
         mockMvc.perform(get("/api/public/persons/by-alias/{aliasName}", alias))

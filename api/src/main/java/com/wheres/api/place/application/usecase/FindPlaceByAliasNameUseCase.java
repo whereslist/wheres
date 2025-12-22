@@ -3,7 +3,7 @@ package com.wheres.api.place.application.usecase;
 import com.wheres.api.account.domain.gateway.AccountGateway;
 import com.wheres.api.follow.domain.entity.TargetType;
 import com.wheres.api.follow.domain.repository.FollowRepository;
-import com.wheres.api.place.application.dto.FindPlaceOutput;
+import com.wheres.api.place.application.dto.PlaceOutput;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.shared.exception.RecordNotFoundException;
@@ -25,7 +25,7 @@ public class FindPlaceByAliasNameUseCase {
         this.accountGateway = accountGateway;
     }
 
-    public FindPlaceOutput execute(String aliasName) {
+    public PlaceOutput execute(String aliasName) {
         Place place = placeRepository.findByAliasName(aliasName)
                 .orElseThrow(() -> new RecordNotFoundException(aliasName));
 
@@ -37,6 +37,6 @@ public class FindPlaceByAliasNameUseCase {
                 ).isPresent())
                 .orElse(false);
 
-        return new FindPlaceOutput(place, isFollowing);
+        return new PlaceOutput(place, isFollowing);
     }
 }

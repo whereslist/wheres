@@ -5,6 +5,7 @@ import {AsyncPipe} from "@angular/common";
 import {ButtonConfigModel} from "../../../shared/ui/button/data-access/model/button-config.model";
 import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.component";
 import {SharedAccountService} from "../../../account/data-access/shared-account.service";
+import {LocalStorageService} from "../../../shared/data-access/local-storage.service";
 
 @Component({
   selector: 'app-left-sidebar',
@@ -18,12 +19,16 @@ import {SharedAccountService} from "../../../account/data-access/shared-account.
 export class LeftSidebarComponent {
 
   private layoutService = inject(LayoutService);
+  private localStorageService = inject(LocalStorageService);
   private sharedAccountService = inject(SharedAccountService);
+
+  private readonly STORAGE_KEY = 'ws_lsme';
 
   isLoggedIn = this.sharedAccountService.isLoggedIn;
   isSidebarCollapsed$: Observable<boolean> = this.layoutService.isSidebarCollapsed$;
-  isMoreSectionExpanded = signal(false);
-
+  isMoreSectionExpanded = signal<boolean>(
+    this.localStorageService.getItem(this.STORAGE_KEY) === 'true'
+  );
   sidebarItems = computed<ButtonConfigModel[]>(() => {
       return [
         {type: 'link', appearance: 'pill', icon: 'home', text: 'Início', style: "basic", link: '/feed', exactLink: true},
@@ -51,5 +56,9 @@ export class LeftSidebarComponent {
 
   toggleMoreSection(): void {
     this.isMoreSectionExpanded.update(value => !value);
+    this.localStorageService.setItem(
+      this.STORAGE_KEY,
+      this.isMoreSectionExpanded().toString()
+    );
   }
 }

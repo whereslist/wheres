@@ -3,7 +3,7 @@ package com.wheres.api.place.application.usecase;
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.follow.domain.entity.TargetType;
 import com.wheres.api.follow.domain.repository.FollowRepository;
-import com.wheres.api.place.application.dto.FindPlaceOutput;
+import com.wheres.api.place.application.dto.PlaceOutput;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.shared.exception.AccessForbiddenException;
 import com.wheres.api.shared.exception.RecordNotFoundException;
@@ -32,7 +32,7 @@ public class UploadPlacePhotoUseCase {
     }
 
     @Transactional
-    public FindPlaceOutput execute(String placeAlias, FileInput fileInput) {
+    public PlaceOutput execute(String placeAlias, FileInput fileInput) {
         var account = getCurrentAccountUseCase.execute();
         var place = placeRepository.findByAliasName(placeAlias)
                 .orElseThrow(() -> new RecordNotFoundException(placeAlias));
@@ -60,7 +60,7 @@ public class UploadPlacePhotoUseCase {
                 place.getId()
         ).isPresent();
 
-        return new FindPlaceOutput(place, isFollowing);
+        return new PlaceOutput(place, isFollowing);
     }
 
 }

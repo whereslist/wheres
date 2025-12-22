@@ -1,0 +1,43 @@
+import {Component, computed, inject, OnInit, signal} from '@angular/core';
+import {FollowingDTO} from "../../data-access/model/following.dto";
+import {FollowService} from "../../data-access/follow.service";
+import {CommonModule} from "@angular/common";
+import {MatTabsModule} from "@angular/material/tabs";
+import {MatIconModule} from "@angular/material/icon";
+import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
+
+@Component({
+  selector: 'app-following-list',
+  imports: [
+    CommonModule,
+    MatTabsModule,
+    MatIconModule,
+    AvatarComponent
+  ],
+  templateUrl: './following-list.component.html',
+  styleUrl: './following-list.component.css'
+})
+export class FollowingListComponent implements OnInit {
+  private followService = inject(FollowService);
+
+  private _following = signal<FollowingDTO[]>([]);
+
+  people = computed(() => this._following().filter(i => i.type === 'PERSON'));
+  places = computed(() => this._following().filter(i => i.type === 'PLACE'));
+
+  ngOnInit() {
+    this.loadData();
+  }
+
+  loadData() {
+    this.followService.getFollowing().subscribe(list => this._following.set(list));
+  }
+
+  onUnfollow(item: FollowingDTO) {
+    this.followService.unfollow(item.type, item.aliasName).subscribe({
+      next: () => {
+        this._following.update(list => list.filter(i => i.aliasName !== item.aliasName));
+      }
+    });
+  }
+}

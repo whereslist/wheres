@@ -7,6 +7,7 @@ import java.time.LocalDate;
 public record PersonProfileResponseDTO(
         ProfileDTO profile,
         String aliasName,
-        LocalDate createdAt
+        LocalDate createdAt,
+        boolean isFollowing
 ) {
 }

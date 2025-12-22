@@ -1,0 +1,78 @@
+/* following-list.component.css */
+.following-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.page-header p {
+  color: #777;
+  margin-bottom: 24px;
+}
+
+.list-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.follow-card {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  transition: transform 0.2s;
+}
+
+.follow-card img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 16px;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-info h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.item-info span {
+  font-size: 13px;
+  color: #888;
+}
+
+/* Botão de Unfollow com efeito de Hover dinâmico */
+.unfollow-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  background: #f8f8f8;
+  font-weight: 500;
+  cursor: pointer;
+  min-width: 130px;
+  transition: all 0.2s;
+}
+
+.unfollow-btn .text-unfollow { display: none; }
+
+.unfollow-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+.unfollow-btn:hover .text-following { display: none; }
+.unfollow-btn:hover .text-unfollow { display: inline; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}

@@ -1,5 +1,6 @@
 package com.wheres.api.person.application.usecase;
 
+import com.wheres.api.person.application.dto.PersonOutput;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.shared.exception.RecordNotFoundException;
@@ -41,11 +42,11 @@ class FindPersonByAliasUseCaseTest {
             when(personRepository.findByAliasName(aliasName)).thenReturn(Optional.of(expectedPerson));
 
             // Act
-            Person actualPerson = findPersonByAliasUseCase.execute(aliasName);
+            PersonOutput output = findPersonByAliasUseCase.execute(aliasName);
 
             // Assert
-            assertNotNull(actualPerson);
-            assertEquals(expectedPerson, actualPerson);
+            assertNotNull(output);
+            assertEquals(expectedPerson, output.person());
             verify(personRepository).findByAliasName(aliasName);
         }
 

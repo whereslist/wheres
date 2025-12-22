@@ -34,6 +34,15 @@
         text="Crie algo"
         [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
       </app-button>
+
+      <app-button
+        link="/following"
+        icon="people"
+        appearance="pill"
+        [linkUnderline]="false"
+        text="Seguindo"
+        [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+      </app-button>
     </div>
   }
   @if(this.isLoggedIn()){

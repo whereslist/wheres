@@ -2,11 +2,9 @@ package com.wheres.api.city.infrastructure.presenter;
 
 import com.wheres.api.city.application.dto.CityDTO;
 import com.wheres.api.city.domain.entity.City;
-import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.Locale;
 
 @Component
 public class CityPresenter {
