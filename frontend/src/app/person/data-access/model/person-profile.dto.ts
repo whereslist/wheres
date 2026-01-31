@@ -6,4 +6,6 @@ export interface PersonProfileDto {
   createdAt: string;
   expiresAt: string;
   isFollowing: boolean;
+  followersCount: number;
+  followingCount: number;
 }

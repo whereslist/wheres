@@ -1,106 +1,106 @@
 <div class="profile-info-container">
-
   <header class="profile-header">
-    <h2>
-      <!-- Back Button -->
-      @if (config.showBackButton) {
-        <app-button
-          (action)="onBack.emit()"
-          [appearance]="'default'"
-          [icon]="'arrow_back'"
-          [style]="'icon'">
-        </app-button>
-      }
+    <div class="header-left-content">
+      <h2>
+        <!-- Back Button -->
+        @if (config.showBackButton) {
+          <app-button
+            (action)="onBack.emit()"
+            [appearance]="'default'"
+            [icon]="'arrow_back'"
+            [style]="'icon'">
+          </app-button>
+        }
 
-      <!-- Profile Name -->
-      {{ data.profile.name }}
+        <!-- Profile Name -->
+        {{ data.profile.name }}
 
-      <!-- Category -->
-      @if (config.showCategory) {
-        <span class="profile-category">
-          {{ data.category }}
-        </span>
-      }
+        <!-- Category -->
+        @if (config.showCategory) {
+          <span class="profile-category">
+            {{ data.category }}
+          </span>
+        }
 
-      <!-- Price Range -->
-      @if (config.showPriceRange && data.reviewSummary?.priceRange) {
-        <app-chip
-          [label]="data.reviewSummary?.priceRangeLabel"
-          [color]="'transparent'"
-          [textColor]="getPriceColor(data.reviewSummary?.priceRange)">
-        </app-chip>
+        <!-- Price Range -->
+        @if (config.showPriceRange && data.reviewSummary?.priceRange) {
+          <app-chip
+            [label]="data.reviewSummary?.priceRangeLabel"
+            [color]="'transparent'"
+            [textColor]="getPriceColor(data.reviewSummary?.priceRange)">
+          </app-chip>
+        }
+      </h2>
+    </div>
 
-      }
-    </h2>
+    <div class="header-right-content">
+      <div class="button-group">
 
-    <div class="button-group">
+        <!-- Is Open Indicator -->
+        @if (config.showIsOpen) {
+          <app-chip
+            label="{{ data.isOpen ? 'Aberto' : 'Fechado' }}"
+            [color]="'transparent'"
+            [textColor]="data.isOpen ? '#57c15c' : '#DC362EFF'"
+            [clickable]="true"
+            tooltip="Ver horários"
+            (clicked)="openOpeningHoursDialog()">
+          </app-chip>
+        }
 
-      <!-- Is Open Indicator -->
-      @if (config.showIsOpen) {
-        <app-chip
-          label="{{ data.isOpen ? 'Aberto' : 'Fechado' }}"
-          [color]="'transparent'"
-          [textColor]="data.isOpen ? '#57c15c' : '#DC362EFF'"
-          [clickable]="true"
-          tooltip="Ver horários"
-          (clicked)="openOpeningHoursDialog()">
-        </app-chip>
-      }
+        <!-- Follow Button -->
+        @if (isLoggedIn() && config.showFollowButton) {
+          <app-button
+            [text]="followButtonText"
+            (action)="onFollow.emit()"
+            [style]="'basic'"
+            [appearance]="'default'"
+            [theme]="{'--btn-bg-color': 'rgb(242, 242, 242)', '--btn-border': 'none'}">
+          </app-button>
+        }
 
-      <!-- Follow Button -->
-      @if (isLoggedIn() && config.showFollowButton) {
-        <app-button
-          [text]="followButtonText"
-          (action)="onFollow.emit()"
-          [style]="'basic'"
-          [appearance]="'default'"
-          [theme]="{'--btn-bg-color': 'rgb(242, 242, 242)', '--btn-border': 'none'}">
-        </app-button>
-      }
+        <!-- Action Menu (only for other users) -->
+        @if (isLoggedIn() && !isCurrentUser) {
+          <button
+            class="action-menu-button"
+            [matMenuTriggerFor]="profileMenu"
+            [ngStyle]="{
+              'background-color': isFavorite ? '#1cd14f' : '#f2f2f2',
+              'color': isFavorite ? '#fff' : '#555'
+            }"
+            aria-label="Mais opções">
 
-      <!-- Action Menu (only for other users) -->
-      @if (isLoggedIn() && !isCurrentUser) {
-        <button
-          class="action-menu-button"
-          [matMenuTriggerFor]="profileMenu"
-          [ngStyle]="{
-            'background-color': isFavorite ? '#1cd14f' : '#f2f2f2',
-            'color': isFavorite ? '#fff' : '#555'
-          }"
-          aria-label="Mais opções">
-
-          <mat-icon>{{ isFavorite ? 'star' : 'star_outline' }}</mat-icon>
-          <mat-icon>arrow_drop_down</mat-icon>
-        </button>
-
-        <mat-menu #profileMenu="matMenu">
-          <button mat-menu-item (click)="toggleFavorite()">
-            <mat-icon [ngStyle]="{ 'color': isFavorite ? '#e6584e' : 'inherit' }">
-              {{ isFavorite ? 'favorite' : 'favorite_border' }}
-            </mat-icon>
-            {{ isFavorite ? 'Desfavoritar' : 'Favoritar' }}
+            <mat-icon>{{ isFavorite ? 'star' : 'star_outline' }}</mat-icon>
+            <mat-icon>arrow_drop_down</mat-icon>
           </button>
-          <button mat-menu-item (click)="openShareModal()">
-            <mat-icon [fontSet]="'material-icons-outlined'">share</mat-icon>
-            Compartilhar
-          </button>
-          <button mat-menu-item (click)="openReportModal()">
-            <mat-icon [fontSet]="'material-icons-outlined'">flag</mat-icon>
-            Denunciar
-          </button>
-        </mat-menu>
-      }
 
-      <!-- Share Button (only if is not authenticated or is current user) -->
-      @if (!isLoggedIn() || isCurrentUser) {
-        <button class="action-menu-button share-only" (click)="openShareModal()">
-          <mat-icon>share</mat-icon>
-        </button>
-      }
+          <mat-menu #profileMenu="matMenu">
+            <button mat-menu-item (click)="toggleFavorite()">
+              <mat-icon [ngStyle]="{ 'color': isFavorite ? '#e6584e' : 'inherit' }">
+                {{ isFavorite ? 'favorite' : 'favorite_border' }}
+              </mat-icon>
+              {{ isFavorite ? 'Desfavoritar' : 'Favoritar' }}
+            </button>
+            <button mat-menu-item (click)="openShareModal()">
+              <mat-icon [fontSet]="'material-icons-outlined'">share</mat-icon>
+              Compartilhar
+            </button>
+            <button mat-menu-item (click)="openReportModal()">
+              <mat-icon [fontSet]="'material-icons-outlined'">flag</mat-icon>
+              Denunciar
+            </button>
+          </mat-menu>
+        }
+
+        <!-- Share Button (only if is not authenticated or is current user) -->
+        @if (!isLoggedIn() || isCurrentUser) {
+          <button class="action-menu-button share-only" (click)="openShareModal()">
+            <mat-icon>share</mat-icon>
+          </button>
+        }
+      </div>
 
     </div>
-    <ng-content select="[extraHeader]"></ng-content>
 
   </header>
-
 </div>

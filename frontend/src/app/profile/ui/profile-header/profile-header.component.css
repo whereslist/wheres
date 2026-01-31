@@ -4,15 +4,10 @@
   width: 100%;
 }
 
-.profile-info-container {
-}
-
 .profile-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
 
   h2 {
     margin: 0;
@@ -21,7 +16,7 @@
 }
 
 .button-group {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 20px;
 }
@@ -33,13 +28,13 @@
   color: #777;
 }
 
-.profile-alias {
-  font-size: 18px;
-  color: #777;
-  display: block;
+.header-right-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
 }
 
-/* Adicione isso ao final de profile-header.component.css */
 .action-menu-button {
   display: inline-flex;
   align-items: center;
@@ -77,3 +72,10 @@
   }
 }
 
+::ng-deep [extraHeader] {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  flex-shrink: 0;
+  width: auto !important;
+}

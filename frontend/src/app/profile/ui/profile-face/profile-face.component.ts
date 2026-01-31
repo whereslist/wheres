@@ -12,13 +12,15 @@ import {ReviewResponseDto} from "../../../review/data-access/model/review-respon
 import {SharedAccountService} from "../../../account/data-access/shared-account.service";
 import {PlaceService} from "../../../place/data-access/place.service";
 import {catchError, of} from "rxjs";
+import {ChipComponent} from "../../../shared/ui/chip/chip.component";
 
 @Component({
   selector: 'app-profile-face',
   imports: [
     AvatarComponent,
     SummaryReviewComponent,
-    ButtonComponent
+    ButtonComponent,
+    ChipComponent
   ],
   templateUrl: './profile-face.component.html',
   styleUrl: './profile-face.component.css'

@@ -2,7 +2,18 @@
 
   <!-- Profile Name -->
   <span class="profile-alias">&amp;{{ data.aliasName }}</span>
+  <div class="metrics-row">
+    <div class="profile-stats">
+          <span class="stat-item">
+            <strong>{{ data.followersCount ?? 0 }}</strong> seguidores
+          </span>
+      <span class="stat-divider">•</span>
+      <span class="stat-item">
+            <strong>{{ data.followingCount ?? 0 }}</strong> seguindo
+          </span>
+    </div>
 
+  </div>
   <!-- Profile Full Name -->
   @if (data.profile.description) {
     <p class="profile-description">{{ data.profile.description }}</p>
