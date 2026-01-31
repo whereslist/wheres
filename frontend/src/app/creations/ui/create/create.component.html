@@ -6,10 +6,15 @@
       <div
         class="option-card"
         [class.selected]="item.value === selected"
-        (click)="selectOption(item.value)">
+        [class.disabled]="item.disabled"
+        (click)="!item.disabled && selectOption(item)"
+        [attr.aria-disabled]="item.disabled">
         <div class="icon">{{ item.icon }}</div>
         <h3>{{ item.title }}</h3>
         <p>{{ item.desc }}</p>
+        @if(item.disabled){
+          <div class="coming-soon">Em breve...</div>
+        }
       </div>
     }
   </div>
