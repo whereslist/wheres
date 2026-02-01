@@ -1,13 +1,24 @@
-import {Component, inject} from '@angular/core';
-import {Observable} from "rxjs";
-import {MatSnackBar} from '@angular/material/snack-bar';
-import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
-import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
-import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
-import {NavigationService} from 'src/app/shared/data-access/navigation.service';
-import {EventService} from "../../data-access/event.service";
-import {NewEventDto} from "../../data-access/model/new-event.dto";
-import {EventType} from "../../data-access/model/event-type.enum";
+import { Component, inject } from '@angular/core';
+import { Observable, throwError } from "rxjs";
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PageConfigModel } from "../../../page/data-access/model/page-config.model";
+import { FormConfigModel } from "../../../form/data-access/model/form-config.model";
+import { DynamicPageComponent } from "../../../page/ui/dynamic-page/dynamic-page.component";
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
+import { EventService } from "../../data-access/event.service";
+import { NewEventDto } from "../../data-access/model/new-event.dto";
+import { EventType } from "../../data-access/model/event-type.enum";
+
+export interface EventTypeOption {
+  value: EventType;
+  label: string;
+}
+
+export const EVENT_TYPES: EventTypeOption[] = [
+  { value: EventType.PRESENTIAL, label: 'Presencial' },
+  { value: EventType.ONLINE, label: 'Online' },
+  { value: EventType.HYBRID, label: 'Híbrido' }
+];
 
 @Component({
   selector: 'app-create-event',
@@ -35,7 +46,7 @@ export class CreateEventComponent {
         appearance: 'fill',
         iconPrefix: 'event',
         validators: [
-          {type: 'required'}
+          { type: 'required' }
         ],
       },
       {
@@ -53,13 +64,14 @@ export class CreateEventComponent {
         label: 'Tipo de evento',
         iconPrefix: 'category',
         appearance: 'fill',
-        options: [
-          {value: EventType.PRESENTIAL, label: 'Presencial'},
-          {value: EventType.ONLINE, label: 'Online'},
-          {value: EventType.HYBRID, label: 'Híbrido'}
-        ],
+        dataSource: {
+          type: 'static',
+          data: EVENT_TYPES
+        },
+        trackBy: 'value',
+        displayBy: 'label',
         validators: [
-          {type: 'required'}
+          { type: 'required' }
         ]
       },
       {
@@ -69,7 +81,7 @@ export class CreateEventComponent {
         iconPrefix: 'schedule',
         appearance: 'fill',
         validators: [
-          {type: 'required'}
+          { type: 'required' }
         ]
       },
       {
@@ -103,8 +115,12 @@ export class CreateEventComponent {
   private _snackBar = inject(MatSnackBar);
 
   public saveData = (data: any): Observable<any> => {
-    const eventDto: NewEventDto = this.transformFormData(data);
-    return this.eventService.create(eventDto);
+    try {
+      const eventDto: NewEventDto = this.transformFormData(data);
+      return this.eventService.create(eventDto);
+    } catch (err) {
+      return throwError(() => err);
+    }
   };
 
   private formatToIsoDateTime(value: any): string | undefined {
@@ -121,12 +137,26 @@ export class CreateEventComponent {
   }
 
   private transformFormData(data: any): NewEventDto {
+    const start = this.formatToIsoDateTime(data.startDate);
+    if (!start) {
+      // Ensure startDate is provided and valid; the DTO requires a string.
+      throw new Error('Data de início inválida ou ausente');
+    }
+
+    // Normalize eventType: the select field may provide either the enum value
+    // directly (EventType) or an option object { value, label }.
+    const eventTypeValue = data?.eventType?.value ?? data?.eventType;
+    if (!eventTypeValue) {
+      // The backend expects an EventType value; reject if absent.
+      throw new Error('Tipo de evento inválido ou ausente');
+    }
+
     return {
       title: data.title,
       description: data.description,
-      startDate: this.formatToIsoDateTime(data.startDate),
+      startDate: start,
       endDate: this.formatToIsoDateTime(data.endDate),
-      eventType: data.eventType,
+      eventType: eventTypeValue,
       capacity: data.capacity ? parseInt(data.capacity, 10) : undefined,
       externalUrl: data.externalUrl
     };
