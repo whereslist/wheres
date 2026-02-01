@@ -26,7 +26,8 @@ import java.util.UUID;
 @Entity
 @Table(name = "events", indexes = {
         @Index(name = "idx_events_start_date", columnList = "startDate"),
-        @Index(name = "idx_events_status", columnList = "status")
+        @Index(name = "idx_events_status", columnList = "status"),
+        @Index(name = "idx_events_owner", columnList = "owner_account_id")
 })
 @Getter
 @Setter
@@ -51,6 +52,10 @@ public class EventEntity implements Serializable {
     @NotNull(message = "The alias cannot be null")
     @OneToOne(cascade = CascadeType.ALL, optional = false)
     private AliasEntity aliasEntity;
+
+    @Column(name = "owner_account_id", nullable = false)
+    @NotNull(message = "The owner account ID cannot be null")
+    private UUID ownerAccountId;
 
     @Column(name = "start_date", nullable = false)
     @NotNull(message = "The start date cannot be null")
