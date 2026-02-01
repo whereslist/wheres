@@ -48,7 +48,7 @@ public class EventController {
     }
 
     @PostMapping("/auth/events")
-    public ResponseEntity<Void> create(@RequestBody(required = false) @Valid NewEventDTO dto) {
+    public ResponseEntity<Void> create(@RequestBody() @Valid NewEventDTO dto) {
         createEventUseCase.execute(dto);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }

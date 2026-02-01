@@ -148,9 +148,16 @@ public class Event implements Serializable {
         if (this.startDate == null) {
             return false;
         }
+        // If explicitly finished or canceled, it's not happening
+        if (this.status == EventStatus.FINISHED || this.status == EventStatus.CANCELED) {
+            return false;
+        }
         LocalDateTime now = LocalDateTime.now();
-        boolean hasStarted = now.isAfter(this.startDate);
-        boolean notEnded = this.endDate == null || now.isBefore(this.endDate);
+        // started if now >= startDate
+        boolean hasStarted = !now.isBefore(this.startDate);
+        // not ended if no endDate is provided or now <= endDate
+        boolean notEnded = this.endDate == null || !now.isAfter(this.endDate);
+        // treat published events without an endDate as ongoing once started
         return hasStarted && notEnded && this.status == EventStatus.PUBLISHED;
     }
 
