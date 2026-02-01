@@ -1,29 +1,33 @@
  :host {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px; /* Aumentei o gap */
-  width: 100%;
-  flex-wrap: wrap;
-}
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-start;
+   gap: 20px;
+   /* Aumentei o gap */
+   width: 100%;
+   flex-wrap: wrap;
+ }
 
-/* ============================
+ /* ============================
   COLUNA DA ESQUERDA (TEXTOS)
  ============================ */
-.profile-left-column {
-  flex: 1; /* Ocupa o espaço disponível */
-  min-width: 250px; /* Garante que o texto não seja espremido */
-  display: flex;
-  flex-direction: column;
-  gap: 12px; /* Espaçamento entre alias, descrição e endereço */
-}
+ .profile-left-column {
+   flex: 1;
+   /* Ocupa o espaço disponível */
+   min-width: 250px;
+   /* Garante que o texto não seja espremido */
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+   /* Espaçamento entre alias, descrição e endereço */
+ }
 
-/* --- Estilos movidos do header.css --- */
-.profile-alias {
-  font-size: 18px;
-  color: #777;
-  display: block;
-}
+ /* --- Estilos movidos do header.css --- */
+ .profile-alias {
+   font-size: 18px;
+   color: #777;
+   display: block;
+ }
 
  .profile-stats-row {
    display: flex;
@@ -37,7 +41,8 @@
 
  .stat-block {
    display: flex;
-   flex-direction: column; /* Estilo Instagram: Número em cima, texto embaixo */
+   flex-direction: column;
+   /* Estilo Instagram: Número em cima, texto embaixo */
    align-items: flex-start;
    cursor: pointer;
  }
@@ -60,59 +65,119 @@
    background-color: #eee;
  }
 
+ .event-details-row {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   margin: 8px 0;
+   /* Espaçamento entre métricas e bio */
+ }
+
+ .detail-item {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   color: #555;
+   /* Cor um pouco mais suave que a bio */
+   font-size: 14px;
+ }
+
+ .detail-item mat-icon {
+   font-size: 18px;
+   width: 18px;
+   height: 18px;
+   color: #777;
+ }
 
  .profile-description {
    margin-top: 8px;
    font-size: 15px;
    color: #262626;
  }
-/* --- Fim dos estilos movidos --- */
 
-.profile-address {
-  font-size: 16px;
-  display: flex; /* Mudei para flex para alinhar melhor o ícone */
-  align-items: center;
-  color: #555;
 
-  mat-icon {
-    font-size: 18px; /* Ícone um pouco maior */
-    margin-right: 6px;
-  }
-}
+ .profile-address {
+   font-size: 16px;
+   display: flex;
+   align-items: center;
+   color: #555;
 
-/* ============================
+   mat-icon {
+     font-size: 18px;
+     margin-right: 6px;
+   }
+ }
+
+ /* ============================
   COLUNA DA DIREITA (VISUAL)
  ============================ */
-.profile-right-column {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center; /* Centraliza o bloco de review e o avatar */
-  gap: 16px; /* Espaço entre as reviews e o avatar */
-}
+ .profile-right-column {
+   flex-shrink: 0;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   /* Centraliza o bloco de review e o avatar */
+   gap: 16px;
+   /* Espaço entre as reviews e o avatar */
+ }
 
-.profile-avatar {
-  /* O app-avatar já deve ter seu tamanho definido */
-}
+ .profile-avatar {
+   /* O app-avatar já deve ter seu tamanho definido */
+ }
 
-/* ============================
+ .event-date-badge {
+   background: white;
+   border: 1px solid #ddd;
+   border-radius: 8px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   width: 50px;
+   overflow: hidden;
+   margin-bottom: -40px;
+   /* Sobrepõe levemente o avatar ou fica logo acima */
+   z-index: 2;
+   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+ }
+
+ .event-date-badge .month {
+   background: #DC362E;
+   color: white;
+   font-size: 10px;
+   font-weight: bold;
+   width: 100%;
+   text-align: center;
+   padding: 2px 0;
+   text-transform: uppercase;
+ }
+
+ .event-date-badge .day {
+   font-size: 18px;
+   font-weight: bold;
+   color: #333;
+   padding: 4px 0;
+ }
+
+ /* ============================
   RESPONSIVIDADE (Celular)
  ============================ */
-@media (max-width: 600px) {
-  :host {
-    /* O avatar/reviews (right-column) irá para o topo */
-    flex-direction: column-reverse;
-    align-items: center;
-  }
+ @media (max-width: 600px) {
+   :host {
+     /* O avatar/reviews (right-column) irá para o topo */
+     flex-direction: column-reverse;
+     align-items: center;
+   }
 
-  /* Os textos (left-column) irão para baixo e serão centralizados */
-  .profile-left-column {
-    width: 100%;
-    text-align: center;
-    align-items: center; /* Centraliza o conteúdo (como o endereço) */
-  }
+   /* Os textos (left-column) irão para baixo e serão centralizados */
+   .profile-left-column {
+     width: 100%;
+     text-align: center;
+     align-items: center;
+     /* Centraliza o conteúdo (como o endereço) */
+   }
 
-  .profile-address {
-    justify-content: center; /* Centraliza o ícone e o texto do endereço */
-  }
-}
+   .profile-address {
+     justify-content: center;
+     /* Centraliza o ícone e o texto do endereço */
+   }
+ }

@@ -35,6 +35,7 @@ export class ProfilePlaceComponent implements OnInit {
     showOpeningHours: true,
     showAddress: true,
     showIsOpen: true,
+    showStatus: false,
     showCategory: true
   };
 

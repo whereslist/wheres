@@ -12,13 +12,18 @@ import { ReviewResponseDto } from "../../../review/data-access/model/review-resp
 import { SharedAccountService } from "../../../account/data-access/shared-account.service";
 import { PlaceService } from "../../../place/data-access/place.service";
 import { catchError, of } from "rxjs";
+import { DatePipe, LowerCasePipe } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-profile-face',
   imports: [
     AvatarComponent,
     SummaryReviewComponent,
-    ButtonComponent
+    ButtonComponent,
+    MatIconModule,
+    LowerCasePipe,
+    DatePipe
   ],
   templateUrl: './profile-face.component.html',
   styleUrl: './profile-face.component.css'

@@ -3,33 +3,51 @@
   <!-- Profile Name -->
   <span class="profile-alias">&amp;{{ data.aliasName }}</span>
   <div class="metrics-row">
+    @if (!data.startDate) {
     <div class="profile-stats">
-          <span class="stat-item">
-            <strong>{{ data.followersCount ?? 0 }}</strong> seguidores
-          </span>
+      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> seguidores</span>
       <span class="stat-divider">•</span>
-      <span class="stat-item">
-            <strong>{{ data.followingCount ?? 0 }}</strong> seguindo
-          </span>
+      <span class="stat-item"><strong>{{ data.followingCount ?? 0 }}</strong> seguindo</span>
     </div>
+    }
+    @else {
+    <div class="profile-stats">
+      <span class="stat-item"><strong>{{ data.confirmedCount ?? 0 }}</strong> confirmados</span>
+      @if (data.capacity) {
+      <span class="stat-divider">•</span>
+      <span class="stat-item"><strong>{{ data.capacity - data.confirmedCount }}</strong> vagas restantes</span>
+      }
+    </div>
+    }
+    @if (data.startDate) {
+    <div class="event-details-row">
+      <div class="detail-item">
+        <mat-icon>calendar_today</mat-icon>
+        <span>{{ data.startDate | date:'EEEE, dd/MM' }} às {{ data.startDate | date:'HH:mm' }}</span>
+      </div>
 
+      @if (data.type) {
+      <div class="detail-item">
+        <mat-icon>{{ data.type === 'ONLINE' ? 'videocam' : 'groups' }}</mat-icon>
+        <span>Evento {{ data.type | lowercase }}</span>
+      </div>
+      }
+    </div>
+    }
   </div>
   <!-- Profile Full Name -->
   @if (data.profile.description) {
-    <p class="profile-description">{{ data.profile.description }}</p>
+  <p class="profile-description">{{ data.profile.description }}</p>
   }
 
   <!-- Profile Address -->
-  @if (config.showAddress) {
-    <div class="profile-address">
-      <app-button
-        link="/settings"
-        icon="location_on"
-        [linkUnderline]="true"
-        appearance="default"
-        text="{{data.addressFormatted}}">
-      </app-button>
-    </div>
+  @if (config.showAddress && data.addressFormatted) {
+  <div class="profile-address">
+    <app-button [link]="data.placeAliasName ? '/' + data.placeAliasName : undefined"
+      [icon]="data.placeAliasName ? 'store' : 'location_on'" [linkUnderline]="true" appearance="default"
+      [text]="data.addressFormatted">
+    </app-button>
+  </div>
   }
 </div>
 
@@ -37,19 +55,24 @@
 
   <!-- Profile Reviews Summary -->
   @if (config.showReviews) {
-    <app-summary-review
-      [data]="data"
-      (clicked)="openReviewModal()">
-    </app-summary-review>
+  <app-summary-review [data]="data" (clicked)="openReviewModal()">
+  </app-summary-review>
   }
-
+  @if (data.startDate) {
+  <div class="event-time-indicator">
+    <div class="date-badge">
+      <span class="month">{{ data.startDate | date:'MMM' }}</span>
+      <span class="day">{{ data.startDate | date:'dd' }}</span>
+    </div>
+    <span class="time-label">
+      <mat-icon>access_time</mat-icon>
+      {{ data.startDate | date:'HH:mm' }}
+    </span>
+  </div>
+  }
   <!-- Profile Avatar -->
   <div class="profile-avatar">
-    <app-avatar
-      [name]="data.profile.name"
-      [width]="'260px'"
-      [height]="'260px'"
-      [photoUrl]="data.profile.photoUrl">
+    <app-avatar [name]="data.profile.name" [width]="'260px'" [height]="'260px'" [photoUrl]="data.profile.photoUrl">
     </app-avatar>
   </div>
 </div>

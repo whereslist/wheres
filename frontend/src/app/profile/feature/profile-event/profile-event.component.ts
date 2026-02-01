@@ -35,6 +35,7 @@ export class ProfileEventComponent implements OnInit {
     showOpeningHours: false,
     showAddress: true,
     showIsOpen: false,
+    showStatus: true,
     showCategory: false
   };
 

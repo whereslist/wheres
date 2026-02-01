@@ -1,4 +1,4 @@
-import {ProfileTooth} from "./profile-tooth.enum";
+import { ProfileTooth } from "./profile-tooth.enum";
 
 export interface ProfileConfigModel {
   panels?: ProfileTooth[];
@@ -11,6 +11,7 @@ export interface ProfileConfigModel {
   showPriceRange?: boolean;
   showAddress?: boolean;
   showIsOpen?: boolean;
+  showStatus?: boolean;
   showOpeningHours?: boolean;
   showCategory?: boolean;
 }
