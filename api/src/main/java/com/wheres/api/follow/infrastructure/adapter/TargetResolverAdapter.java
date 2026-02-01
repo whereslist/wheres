@@ -1,5 +1,6 @@
 package com.wheres.api.follow.infrastructure.adapter;
 
+import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.follow.domain.entity.TargetType;
 import com.wheres.api.follow.domain.port.TargetResolverPort;
 import com.wheres.api.person.domain.repository.PersonRepository;
@@ -14,11 +15,14 @@ public class TargetResolverAdapter implements TargetResolverPort {
 
     private final PersonRepository personRepository;
     private final PlaceRepository placeRepository;
+    private final EventRepository eventRepository;
 
     public TargetResolverAdapter(PersonRepository personRepository,
-                                 PlaceRepository placeRepository) {
+                                 PlaceRepository placeRepository,
+                                 EventRepository eventRepository) {
         this.personRepository = personRepository;
         this.placeRepository = placeRepository;
+        this.eventRepository = eventRepository;
     }
 
     @Override
@@ -28,7 +32,8 @@ public class TargetResolverAdapter implements TargetResolverPort {
                     .orElseThrow(() -> new RecordNotFoundException("Person not found"));
             case PLACE -> placeRepository.findIdByAliasName(aliasName)
                     .orElseThrow(() -> new RecordNotFoundException("Place not found"));
-            case EVENT -> throw new UnsupportedOperationException("Event target type is not supported yet");
+            case EVENT -> eventRepository.findIdByAliasName(aliasName)
+                    .orElseThrow(() -> new RecordNotFoundException("Event not found"));
         };
     }
 }

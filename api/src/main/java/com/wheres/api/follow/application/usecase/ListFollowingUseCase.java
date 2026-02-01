@@ -1,5 +1,6 @@
 package com.wheres.api.follow.application.usecase;
 
+import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.follow.application.dto.FollowingDTO;
 import com.wheres.api.follow.application.dto.FollowingOutput;
 import com.wheres.api.follow.domain.entity.Follow;
@@ -20,13 +21,16 @@ public class ListFollowingUseCase {
     private final FollowRepository followRepository;
     private final PersonRepository personRepository;
     private final PlaceRepository placeRepository;
+    private final EventRepository eventRepository;
 
     public ListFollowingUseCase(FollowRepository followRepository,
                                 PersonRepository personRepository,
-                                PlaceRepository placeRepository) {
+                                PlaceRepository placeRepository,
+                                EventRepository eventRepository) {
         this.followRepository = followRepository;
         this.personRepository = personRepository;
         this.placeRepository = placeRepository;
+        this.eventRepository = eventRepository;
     }
 
     public List<FollowingOutput> execute(UUID followerId, int page, int size) {
@@ -39,7 +43,9 @@ public class ListFollowingUseCase {
             case PLACE -> placeRepository.findById(follow.getTargetId())
                     .map(p -> new FollowingOutput(p.getAliasName(), p.getName(), p.getPhotoUrl(), TargetType.PLACE, p))
                     .orElse(null);
-            case EVENT -> null;
+            case EVENT -> eventRepository.findById(follow.getTargetId())
+                    .map(e -> new FollowingOutput(e.getAliasName(), e.getName(), e.getPhotoUrl(), TargetType.EVENT, e))
+                    .orElse(null);
         }).filter(Objects::nonNull).toList();
     }
 }
