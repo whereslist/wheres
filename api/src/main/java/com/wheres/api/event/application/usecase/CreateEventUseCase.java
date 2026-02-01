@@ -1,0 +1,75 @@
+package com.wheres.api.event.application.usecase;
+
+import com.wheres.api.alias.application.usecase.CheckAliasAvailabilityUseCase;
+import com.wheres.api.alias.domain.entity.Alias;
+import com.wheres.api.alias.domain.model.AliasType;
+import com.wheres.api.alias.domain.service.AliasGenerator;
+import com.wheres.api.event.application.dto.NewEventDTO;
+import com.wheres.api.event.domain.entity.Event;
+import com.wheres.api.event.domain.model.EventStatus;
+import com.wheres.api.event.domain.repository.EventRepository;
+import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.shared.feature.domain.entity.Profile;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Use case for creating a new event.
+ */
+@Service
+public class CreateEventUseCase {
+
+    private final EventRepository eventRepository;
+    private final PlaceRepository placeRepository;
+    private final CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase;
+    private final AliasGenerator aliasGenerator;
+
+    public CreateEventUseCase(
+            EventRepository eventRepository,
+            PlaceRepository placeRepository,
+            CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase,
+            AliasGenerator aliasGenerator) {
+        this.eventRepository = eventRepository;
+        this.placeRepository = placeRepository;
+        this.checkAliasAvailabilityUseCase = checkAliasAvailabilityUseCase;
+        this.aliasGenerator = aliasGenerator;
+    }
+
+    @Transactional
+    public Event execute(NewEventDTO dto) {
+        String aliasName;
+        do {
+            aliasName = aliasGenerator.generateFromName(dto.title(), "event");
+        } while (!checkAliasAvailabilityUseCase.execute(aliasName));
+
+        var alias = Alias.builder()
+                .aliasName(aliasName)
+                .aliasType(AliasType.EVENT)
+                .build();
+
+        var profile = Profile.builder()
+                .name(dto.title())
+                .description(dto.description())
+                .build();
+
+        Place place = null;
+        if (dto.placeId() != null) {
+            place = placeRepository.findById(dto.placeId()).orElse(null);
+        }
+
+        var newEvent = Event.builder()
+                .profile(profile)
+                .alias(alias)
+                .startDate(dto.startDate())
+                .endDate(dto.endDate())
+                .eventType(dto.eventType())
+                .status(EventStatus.PUBLISHED)
+                .capacity(dto.capacity())
+                .externalUrl(dto.externalUrl())
+                .place(place)
+                .build();
+
+        return eventRepository.save(newEvent);
+    }
+}

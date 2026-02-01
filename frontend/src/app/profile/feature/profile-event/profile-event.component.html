@@ -1,0 +1,25 @@
+<app-profile [fetchData]="fetchData" [config]="profileConfig">
+
+  <div panelContent>
+
+    @switch (profileState.activePanel()) {
+
+      @case (ProfileTooth.Schedule) {
+        <app-profile-panel-loader [panelType]="ProfileTooth.Schedule">
+          <ng-template #item let-schedule>
+            <div class="mock-card">Programação: {{ schedule.name }}</div>
+          </ng-template>
+        </app-profile-panel-loader>
+      }
+
+      @case (ProfileTooth.Activity) {
+        <app-profile-panel-loader [panelType]="ProfileTooth.Activity">
+          <ng-template #item let-activity>
+            <div class="mock-card">Atividade: {{ activity.name }}</div>
+          </ng-template>
+        </app-profile-panel-loader>
+      }
+
+    }
+  </div>
+</app-profile>

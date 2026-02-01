@@ -2,13 +2,15 @@ import {Component, inject, OnInit, signal} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {ProfilePersonComponent} from '../profile-person/profile-person.component';
 import {ProfilePlaceComponent} from '../profile-place/profile-place.component';
+import {ProfileEventComponent} from '../profile-event/profile-event.component';
 import {ProfileStateService} from "../../data-access/profile-state.service";
 
 @Component({
   selector: 'app-profile-operator',
   imports: [
     ProfilePersonComponent,
-    ProfilePlaceComponent
+    ProfilePlaceComponent,
+    ProfileEventComponent
   ],
   templateUrl: './profile-operator.component.html',
   styleUrl: './profile-operator.component.css',

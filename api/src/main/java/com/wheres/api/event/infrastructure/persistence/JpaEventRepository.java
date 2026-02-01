@@ -1,0 +1,91 @@
+package com.wheres.api.event.infrastructure.persistence;
+
+import com.wheres.api.event.domain.entity.Event;
+import com.wheres.api.event.domain.model.EventStatus;
+import com.wheres.api.event.domain.repository.EventRepository;
+import com.wheres.api.event.infrastructure.mapper.EventMapper;
+import org.springframework.stereotype.Repository;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * JPA implementation of EventRepository.
+ */
+@Repository
+public class JpaEventRepository implements EventRepository {
+
+    private final SpringDataEventRepository springDataEventRepository;
+    private final EventMapper eventMapper;
+
+    public JpaEventRepository(
+            SpringDataEventRepository springDataEventRepository,
+            EventMapper eventMapper) {
+        this.springDataEventRepository = springDataEventRepository;
+        this.eventMapper = eventMapper;
+    }
+
+    @Override
+    public Event save(Event event) {
+        EventEntity eventEntity = eventMapper.toEntity(event);
+        EventEntity savedEntity = springDataEventRepository.save(eventEntity);
+        return eventMapper.toDomain(savedEntity);
+    }
+
+    @Override
+    public Optional<Event> findById(UUID id) {
+        return springDataEventRepository.findById(id)
+                .map(eventMapper::toDomain);
+    }
+
+    @Override
+    public Optional<Event> findByAliasName(String aliasName) {
+        return springDataEventRepository.findByAliasName(aliasName)
+                .map(eventMapper::toDomain);
+    }
+
+    @Override
+    public Optional<UUID> findIdByAliasName(String aliasName) {
+        return springDataEventRepository.findIdByAliasEntity_AliasName(aliasName);
+    }
+
+    @Override
+    public List<Event> findAllActiveEvents() {
+        return springDataEventRepository.findAllActiveEvents()
+                .stream()
+                .map(eventMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Event> findByStatus(EventStatus status) {
+        return springDataEventRepository.findByStatus(status)
+                .stream()
+                .map(eventMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Event> findByPlaceId(UUID placeId) {
+        return springDataEventRepository.findByPlaceId(placeId)
+                .stream()
+                .map(eventMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Event> findUpcomingEvents(LocalDateTime afterDate) {
+        return springDataEventRepository.findUpcomingEvents(afterDate)
+                .stream()
+                .map(eventMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public void delete(Event event) {
+        EventEntity eventEntity = eventMapper.toEntity(event);
+        springDataEventRepository.delete(eventEntity);
+    }
+}

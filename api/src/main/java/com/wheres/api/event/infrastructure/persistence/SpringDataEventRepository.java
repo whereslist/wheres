@@ -1,0 +1,56 @@
+package com.wheres.api.event.infrastructure.persistence;
+
+import com.wheres.api.event.domain.model.EventStatus;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * Spring Data JPA repository for EventEntity.
+ */
+public interface SpringDataEventRepository extends JpaRepository<EventEntity, UUID> {
+
+    @Query(
+            "SELECT e FROM EventEntity e "
+                    + "JOIN FETCH e.aliasEntity a "
+                    + "WHERE a.aliasName = :aliasName"
+    )
+    Optional<EventEntity> findByAliasName(@Param("aliasName") String aliasName);
+
+    @Query(
+            "SELECT e.id FROM EventEntity e "
+                    + "JOIN e.aliasEntity a "
+                    + "WHERE a.aliasName = :aliasName"
+    )
+    Optional<UUID> findIdByAliasEntity_AliasName(@Param("aliasName") String aliasName);
+
+    @Query(
+            "SELECT e FROM EventEntity e "
+                    + "WHERE e.endDate > CURRENT_TIMESTAMP "
+                    + "AND e.status = 'PUBLISHED' "
+                    + "ORDER BY e.startDate ASC"
+    )
+    List<EventEntity> findAllActiveEvents();
+
+    List<EventEntity> findByStatus(EventStatus status);
+
+    @Query(
+            "SELECT e FROM EventEntity e "
+                    + "WHERE e.placeEntity.id = :placeId "
+                    + "ORDER BY e.startDate ASC"
+    )
+    List<EventEntity> findByPlaceId(@Param("placeId") UUID placeId);
+
+    @Query(
+            "SELECT e FROM EventEntity e "
+                    + "WHERE e.startDate > :afterDate "
+                    + "AND e.status IN ('PUBLISHED', 'DRAFT') "
+                    + "ORDER BY e.startDate ASC"
+    )
+    List<EventEntity> findUpcomingEvents(@Param("afterDate") LocalDateTime afterDate);
+}
