@@ -90,22 +90,6 @@ export class CreateEventComponent {
         label: 'Data de término (Opcional)',
         iconPrefix: 'schedule',
         appearance: 'fill'
-      },
-      {
-        name: 'capacity',
-        type: 'text',
-        label: 'Capacidade máxima (Opcional)',
-        hideLabel: true,
-        iconPrefix: 'people',
-        appearance: 'fill'
-      },
-      {
-        name: 'externalUrl',
-        type: 'text',
-        label: 'Link externo (Opcional)',
-        hideLabel: true,
-        iconPrefix: 'link',
-        appearance: 'fill'
       }
     ]
   };
