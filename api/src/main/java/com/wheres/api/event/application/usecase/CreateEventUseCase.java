@@ -1,5 +1,7 @@
 package com.wheres.api.event.application.usecase;
 
+import com.wheres.api.account.domain.entity.Account;
+import com.wheres.api.account.domain.gateway.AccountGateway;
 import com.wheres.api.alias.application.usecase.CheckAliasAvailabilityUseCase;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
@@ -16,6 +18,8 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 /**
  * Use case for creating a new event.
  */
@@ -27,22 +31,29 @@ public class CreateEventUseCase {
     private final CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase;
     private final AliasGenerator aliasGenerator;
     private final ApplicationEventPublisher eventPublisher;
+    private final AccountGateway accountGateway;
 
     public CreateEventUseCase(
             EventRepository eventRepository,
             PlaceRepository placeRepository,
             CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase,
             AliasGenerator aliasGenerator,
-            ApplicationEventPublisher eventPublisher) {
+            ApplicationEventPublisher eventPublisher,
+            AccountGateway accountGateway) {
         this.eventRepository = eventRepository;
         this.placeRepository = placeRepository;
         this.checkAliasAvailabilityUseCase = checkAliasAvailabilityUseCase;
         this.aliasGenerator = aliasGenerator;
         this.eventPublisher = eventPublisher;
+        this.accountGateway = accountGateway;
     }
 
     @Transactional
     public Event execute(NewEventDTO dto) {
+        UUID ownerAccountId = accountGateway.getSessionAccount()
+                .map(Account::getId)
+                .orElseThrow(() -> new IllegalStateException("User must be authenticated to create an event"));
+
         String aliasName;
         do {
             aliasName = aliasGenerator.generateFromName(dto.title(), "event");
@@ -66,6 +77,7 @@ public class CreateEventUseCase {
         var newEvent = Event.builder()
                 .profile(profile)
                 .alias(alias)
+                .ownerAccountId(ownerAccountId)
                 .startDate(dto.startDate())
                 .endDate(dto.endDate())
                 .eventType(dto.eventType())

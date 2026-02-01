@@ -36,6 +36,7 @@ public class Event implements Serializable {
     private UUID id;
     private Profile profile;
     private Alias alias;
+    private UUID ownerAccountId;
     private LocalDateTime startDate;
     private LocalDateTime endDate;
     private EventType eventType;
