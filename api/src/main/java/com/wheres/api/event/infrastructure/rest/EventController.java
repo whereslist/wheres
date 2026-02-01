@@ -41,7 +41,7 @@ public class EventController {
 
     @GetMapping("/public/events/by-alias/{aliasName}")
     public ResponseEntity<EventProfileResponseDTO> findByAliasName(
-            @PathVariable(required = false) @NotBlank String aliasName) {
+            @PathVariable() @NotBlank String aliasName) {
         var result = findEventByAliasNameUseCase.execute(aliasName);
         var dto = eventPresenter.toEventProfileResponseDTO(result.event(), result.isFollowing(), result.isConfirmed());
         return ResponseEntity.ok(dto);
@@ -55,14 +55,14 @@ public class EventController {
 
     @PostMapping("/auth/events/{aliasName}/confirm")
     public ResponseEntity<Void> confirmParticipation(
-            @PathVariable(required = false) @NotBlank String aliasName) {
+            @PathVariable() @NotBlank String aliasName) {
         confirmEventParticipationUseCase.execute(aliasName);
         return ResponseEntity.ok().build();
     }
 
     @DeleteMapping("/auth/events/{aliasName}/confirm")
     public ResponseEntity<Void> cancelParticipation(
-            @PathVariable(required = false) @NotBlank String aliasName) {
+            @PathVariable() @NotBlank String aliasName) {
         cancelEventParticipationUseCase.execute(aliasName);
         return ResponseEntity.noContent().build();
     }

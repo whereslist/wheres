@@ -1,12 +1,12 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {PlaceService} from '../../../place/data-access/place.service';
-import {ProfileConfigModel} from "../../data-access/model/profile-config.model";
-import {ProfileData} from "../../data-access/model/profile-data";
-import {ProfileComponent} from "../../ui/profile/profile.component";
-import {ProfileTooth} from "../../data-access/model/profile-tooth.enum";
-import {ActivatedRoute} from "@angular/router";
-import {ProfileStateService} from "../../data-access/profile-state.service";
-import {ProfilePanelLoaderComponent} from "../../ui/profile-panel-loader/profile-panel-loader.component";
+import { Component, inject, OnInit } from '@angular/core';
+import { PlaceService } from '../../../place/data-access/place.service';
+import { ProfileConfigModel } from "../../data-access/model/profile-config.model";
+import { ProfileData } from "../../data-access/model/profile-data";
+import { ProfileComponent } from "../../ui/profile/profile.component";
+import { ProfileTooth } from "../../data-access/model/profile-tooth.enum";
+import { ActivatedRoute } from "@angular/router";
+import { ProfileStateService } from "../../data-access/profile-state.service";
+import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
 
 @Component({
   selector: 'app-profile-place',
@@ -26,7 +26,7 @@ export class ProfilePlaceComponent implements OnInit {
   private aliasName!: string;
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Review, ProfileTooth.Announcement, ProfileTooth.Activity, ProfileTooth.Event, ProfileTooth.Product, ProfileTooth.Service],
+    panels: [ProfileTooth.Review, ProfileTooth.Event, ProfileTooth.Product, ProfileTooth.Service],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,

@@ -1,12 +1,12 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {ActivatedRoute} from "@angular/router";
-import {ProfileComponent} from "../../ui/profile/profile.component";
-import {ProfileConfigModel} from "../../data-access/model/profile-config.model";
-import {ProfileData} from "../../data-access/model/profile-data";
-import {ProfileStateService} from "../../data-access/profile-state.service";
-import {ProfileTooth} from "../../data-access/model/profile-tooth.enum";
-import {EventService} from "../../../event/data-access/event.service";
-import {ProfilePanelLoaderComponent} from "../../ui/profile-panel-loader/profile-panel-loader.component";
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from "@angular/router";
+import { ProfileComponent } from "../../ui/profile/profile.component";
+import { ProfileConfigModel } from "../../data-access/model/profile-config.model";
+import { ProfileData } from "../../data-access/model/profile-data";
+import { ProfileStateService } from "../../data-access/profile-state.service";
+import { ProfileTooth } from "../../data-access/model/profile-tooth.enum";
+import { EventService } from "../../../event/data-access/event.service";
+import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
 
 @Component({
   selector: 'app-profile-event',
@@ -26,7 +26,7 @@ export class ProfileEventComponent implements OnInit {
   private aliasName!: string;
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Schedule, ProfileTooth.Activity],
+    panels: [ProfileTooth.Schedule],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,
