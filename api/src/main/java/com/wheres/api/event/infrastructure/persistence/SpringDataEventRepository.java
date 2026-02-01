@@ -31,7 +31,7 @@ public interface SpringDataEventRepository extends JpaRepository<EventEntity, UU
 
     @Query(
             "SELECT e FROM EventEntity e "
-                    + "WHERE e.endDate > CURRENT_TIMESTAMP "
+                    + "WHERE (e.endDate IS NULL OR e.endDate > CURRENT_TIMESTAMP) "
                     + "AND e.status = 'PUBLISHED' "
                     + "ORDER BY e.startDate ASC"
     )

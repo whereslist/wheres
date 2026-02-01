@@ -136,14 +136,21 @@ public class Event implements Serializable {
 
     /**
      * Determines if the event is currently happening.
+     * An event is considered happening if:
+     * - Status is ONGOING, OR
+     * - Current time is after startDate and (before endDate OR endDate is null)
      */
     public boolean isHappening() {
         if (this.status == EventStatus.ONGOING) {
             return true;
         }
+        if (this.startDate == null) {
+            return false;
+        }
         LocalDateTime now = LocalDateTime.now();
-        return this.startDate != null && this.endDate != null &&
-                now.isAfter(this.startDate) && now.isBefore(this.endDate);
+        boolean hasStarted = now.isAfter(this.startDate);
+        boolean notEnded = this.endDate == null || now.isBefore(this.endDate);
+        return hasStarted && notEnded && this.status == EventStatus.PUBLISHED;
     }
 
     /**

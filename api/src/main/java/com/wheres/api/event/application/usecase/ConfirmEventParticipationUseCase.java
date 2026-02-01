@@ -1,5 +1,6 @@
 package com.wheres.api.event.application.usecase;
 
+import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.gateway.AccountGateway;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.domain.repository.EventRepository;
@@ -31,7 +32,7 @@ public class ConfirmEventParticipationUseCase {
                 .orElseThrow(() -> new RecordNotFoundException(aliasName));
 
         UUID accountId = accountGateway.getSessionAccount()
-                .map(account -> account.getId())
+                .map(Account::getId)
                 .orElseThrow(() -> new IllegalStateException("User must be authenticated"));
 
         if (event.isPastEvent()) {
