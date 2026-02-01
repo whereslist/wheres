@@ -9,4 +9,5 @@ export interface NewEventDto {
   capacity?: number;
   externalUrl?: string;
   placeId?: string;
+  placeAliasName?: string;
 }
