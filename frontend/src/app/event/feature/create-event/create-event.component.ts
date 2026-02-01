@@ -107,12 +107,25 @@ export class CreateEventComponent {
     return this.eventService.create(eventDto);
   };
 
+  private formatToIsoDateTime(value: any): string | undefined {
+    if (!value) {
+      return undefined;
+    }
+
+    const date = value instanceof Date ? value : new Date(value);
+    if (isNaN(date.getTime())) {
+      return undefined;
+    }
+
+    return date.toISOString();
+  }
+
   private transformFormData(data: any): NewEventDto {
     return {
       title: data.title,
       description: data.description,
-      startDate: data.startDate,
-      endDate: data.endDate,
+      startDate: this.formatToIsoDateTime(data.startDate),
+      endDate: this.formatToIsoDateTime(data.endDate),
       eventType: data.eventType,
       capacity: data.capacity ? parseInt(data.capacity, 10) : undefined,
       externalUrl: data.externalUrl
