@@ -126,7 +126,8 @@ public class Event implements Serializable {
         if (capacity == null || capacity <= 0) {
             return false;
         }
-        return confirmedParticipantsIds.size() >= capacity;
+        int confirmedCount = (confirmedParticipantsIds == null) ? 0 : confirmedParticipantsIds.size();
+        return confirmedCount >= capacity;
     }
 
     /**
