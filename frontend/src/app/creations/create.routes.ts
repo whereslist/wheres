@@ -1,6 +1,7 @@
 import {Routes} from "@angular/router";
 import {CreateComponent} from "./ui/create/create.component";
 import {CreatePlaceComponent} from "../place/feature/create-place/create-place.component";
+import {CreateEventComponent} from "../event/feature/create-event/create-event.component";
 
 export const CREATE_ROUTES: Routes = [
   {
@@ -9,6 +10,10 @@ export const CREATE_ROUTES: Routes = [
   },
   {
     path: 'place', title: 'New place', component: CreatePlaceComponent,
+    data: {layout: 'main'}
+  },
+  {
+    path: 'event', title: 'New event', component: CreateEventComponent,
     data: {layout: 'main'}
   }
 ]

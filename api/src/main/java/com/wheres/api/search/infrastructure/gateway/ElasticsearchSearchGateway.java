@@ -27,7 +27,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
 
     private static final Logger log = LoggerFactory.getLogger(ElasticsearchSearchGateway.class);
     private static final int PAGE_SIZE = 15;
-    private static final List<String> DEFAULT_INDICES = List.of("persons", "places");
+    private static final List<String> DEFAULT_INDICES = List.of("persons", "places", "events");
 
     private final ElasticsearchClient elasticsearchClient;
     private final SearchProviderRegistry providerRegistry;

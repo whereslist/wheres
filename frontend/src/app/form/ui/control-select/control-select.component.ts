@@ -1,12 +1,12 @@
-import {ChangeDetectionStrategy, Component, DestroyRef, inject, Input, OnInit} from '@angular/core';
-import {FormGroup, FormsModule, ReactiveFormsModule} from "@angular/forms";
-import {FormFieldModel} from "../../data-access/model/form-field.model";
-import {MatFormField, MatHint, MatLabel} from "@angular/material/form-field";
-import {MatInput} from "@angular/material/input";
-import {debounceTime, distinctUntilChanged} from "rxjs";
-import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
-import {IconComponent} from "../../../shared/ui/icon/icon.component";
-import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
+import { FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { FormFieldModel } from "../../data-access/model/form-field.model";
+import { MatFormField, MatHint, MatLabel } from "@angular/material/form-field";
+import { MatInput } from "@angular/material/input";
+import { debounceTime, distinctUntilChanged } from "rxjs";
+import { SharedLanguageService } from "../../../language/data-access/shared-language.service";
+import { IconComponent } from "../../../shared/ui/icon/icon.component";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 /**
  * Renders a native HTML `<select>` element within a Material Form Field.
@@ -36,6 +36,10 @@ export class ControlSelectComponent implements OnInit {
   @Input() field!: FormFieldModel;
   /** Holds the array of items to be displayed as options in the select dropdown. */
   public items: any[] = [];
+  /** Key used to extract the option value (defaults to 'id'). */
+  public trackByKey = 'id';
+  /** Key used to extract the option display label (defaults to 'name'). */
+  public displayByKey = 'name';
 
   private destroyRef = inject(DestroyRef);
   private sharedLanguageService = inject(SharedLanguageService);
@@ -45,6 +49,11 @@ export class ControlSelectComponent implements OnInit {
    * subscribes to language changes to allow for dynamic translations.
    */
   ngOnInit(): void {
+    // Initialize mapping keys from field configuration (if present) so templates
+    // can render arbitrary shapes like { value, label } or { id, name }.
+    this.trackByKey = this.field?.trackBy ?? 'id';
+    this.displayByKey = this.field?.displayBy ?? 'name';
+
     this.fetchItems();
     this.subscribeToLanguageChanges();
   }

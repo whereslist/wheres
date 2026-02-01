@@ -1,18 +1,19 @@
-import {Component, inject, Input, OnInit, signal} from '@angular/core';
-import {AvatarComponent} from '../../../core/ui/avatar/avatar.component';
-import {ProfileConfigModel} from "../../data-access/model/profile-config.model";
-import {SummaryReviewComponent} from "../../../review/ui/summary-review/summary-review.component";
-import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.component";
-import {MatDialog} from "@angular/material/dialog";
+import { Component, inject, Input, OnInit, signal } from '@angular/core';
+import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
+import { ProfileConfigModel } from "../../data-access/model/profile-config.model";
+import { SummaryReviewComponent } from "../../../review/ui/summary-review/summary-review.component";
+import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
+import { MatDialog } from "@angular/material/dialog";
 import {
   CreateUpdateReviewModalComponent
 } from "../../../review/feature/create-update-review-modal/create-update-review-modal.component";
-import {ProfileStateService} from "../../data-access/profile-state.service";
-import {ReviewResponseDto} from "../../../review/data-access/model/review-response.dto";
-import {SharedAccountService} from "../../../account/data-access/shared-account.service";
-import {PlaceService} from "../../../place/data-access/place.service";
-import {catchError, of} from "rxjs";
-import {ChipComponent} from "../../../shared/ui/chip/chip.component";
+import { ProfileStateService } from "../../data-access/profile-state.service";
+import { ReviewResponseDto } from "../../../review/data-access/model/review-response.dto";
+import { SharedAccountService } from "../../../account/data-access/shared-account.service";
+import { PlaceService } from "../../../place/data-access/place.service";
+import { catchError, of } from "rxjs";
+import { DatePipe, LowerCasePipe } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-profile-face',
@@ -20,7 +21,9 @@ import {ChipComponent} from "../../../shared/ui/chip/chip.component";
     AvatarComponent,
     SummaryReviewComponent,
     ButtonComponent,
-    ChipComponent
+    MatIconModule,
+    LowerCasePipe,
+    DatePipe
   ],
   templateUrl: './profile-face.component.html',
   styleUrl: './profile-face.component.css'

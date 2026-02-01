@@ -25,6 +25,8 @@ import java.util.*;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@EqualsAndHashCode(of = {"id"})
+@ToString(of = {"id"})
 public class Place {
     private UUID id;
     private Profile profile;

@@ -1,5 +1,8 @@
 package com.wheres.api.shared.config;
 
+import com.wheres.api.event.domain.entity.Event;
+import com.wheres.api.event.domain.repository.EventRepository;
+import com.wheres.api.eventDocument.domain.repository.EventDocumentRepository;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.personDocument.domain.repository.PersonDocumentRepository;
@@ -29,14 +32,20 @@ public class ElasticsearchDevInitializer {
     private final MappingContext<? extends ElasticsearchPersistentEntity<?>, ElasticsearchPersistentProperty> mappingContext;
     private final PersonRepository personRepository;
     private final PersonDocumentRepository personDocumentRepository;
+    private final EventRepository eventRepository;
+    private final EventDocumentRepository eventDocumentRepository;
 
     public ElasticsearchDevInitializer(ElasticsearchOperations elasticsearchOperations,
                                        PersonRepository personRepository,
-                                       PersonDocumentRepository personDocumentRepository) {
+                                       PersonDocumentRepository personDocumentRepository,
+                                       EventRepository eventRepository,
+                                       EventDocumentRepository eventDocumentRepository) {
         this.elasticsearchOperations = elasticsearchOperations;
         this.mappingContext = elasticsearchOperations.getElasticsearchConverter().getMappingContext();
         this.personRepository = personRepository;
         this.personDocumentRepository = personDocumentRepository;
+        this.eventRepository = eventRepository;
+        this.eventDocumentRepository = eventDocumentRepository;
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -71,6 +80,12 @@ public class ElasticsearchDevInitializer {
         if (!peopleFromDb.isEmpty()) {
             personDocumentRepository.saveAll(peopleFromDb);
             logger.info("{} Person entities were synchronized to Elasticsearch.", peopleFromDb.size());
+        }
+
+        List<Event> eventsFromDb = eventRepository.findAllActiveEvents();
+        if (!eventsFromDb.isEmpty()) {
+            eventDocumentRepository.saveAll(eventsFromDb);
+            logger.info("{} Event entities were synchronized to Elasticsearch.", eventsFromDb.size());
         }
 
         logger.info("Data synchronization for Elasticsearch completed.");

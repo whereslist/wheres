@@ -1,10 +1,9 @@
 # Docker Compose for the development environment of "Wheres" application.
 # Pedro Lucas Garcia, 2025
 # Since 1.0
-version: '3.8'
+version: "3.8"
 
 services:
-
   # --- Elasticsearch Service ---
   es01:
     container_name: wheres-es01-dev
@@ -46,8 +45,8 @@ services:
           "curl -s -u elastic:${ELASTIC_PASSWORD} http://localhost:9200 | grep -q 'You Know, for Search'",
         ]
       interval: 10s # How often to run the check.
-      timeout: 10s  # How long to wait for a response.
-      retries: 12   # How many times to retry before marking as unhealthy.
+      timeout: 10s # How long to wait for a response.
+      retries: 12 # How many times to retry before marking as unhealthy.
 
   # --- Redis Service ---
   # An in-memory data store, often used for caching and session management.
@@ -58,7 +57,8 @@ services:
     image: redis:${REDIS_VERSION}
     ports:
       # Maps default Redis port 6379 to the same port on the host.
-      - "6379:6379"
+      # Changed host port to 6380 to avoid conflicts if host already uses 6379.
+      - "6380:6379"
 
   # --- Frontend Web Service ---
   web:
@@ -102,6 +102,7 @@ services:
       # Mounts the local backend source code into the container.
       # This allows Spring DevTools to detect changes and trigger a hot-reload.
       - ./api:/app
+      - target:/app/target
       # Mounts the local Maven repository cache into the container.
       # This speeds up subsequent builds by avoiding re-downloading dependencies.
       - ~/.m2:/root/.m2
@@ -132,5 +133,6 @@ services:
 
 # Defines the named volumes used by the services.
 volumes:
+  target:
   esdata01:
     driver: local # Specifies the local volume driver.

@@ -1,19 +1,19 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {PersonService} from '../../../person/data-access/person.service';
-import {ProfileComponent} from "../../ui/profile/profile.component";
-import {ProfileData} from "../../data-access/model/profile-data";
-import {ProfileConfigModel} from "../../data-access/model/profile-config.model";
-import {ProfileTooth} from "../../data-access/model/profile-tooth.enum";
-import {ProfileStateService} from "../../data-access/profile-state.service";
-import {ActivatedRoute} from "@angular/router";
+import { Component, inject, OnInit } from '@angular/core';
+import { PersonService } from '../../../person/data-access/person.service';
+import { ProfileComponent } from "../../ui/profile/profile.component";
+import { ProfileData } from "../../data-access/model/profile-data";
+import { ProfileConfigModel } from "../../data-access/model/profile-config.model";
+import { ProfileTooth } from "../../data-access/model/profile-tooth.enum";
+import { ProfileStateService } from "../../data-access/profile-state.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
-    selector: 'app-profile-person',
-    imports: [
-        ProfileComponent
-    ],
-    templateUrl: './profile-person.component.html',
-    styleUrl: './profile-person.component.css'
+  selector: 'app-profile-person',
+  imports: [
+    ProfileComponent
+  ],
+  templateUrl: './profile-person.component.html',
+  styleUrl: './profile-person.component.css'
 })
 export class ProfilePersonComponent implements OnInit {
 
@@ -22,7 +22,7 @@ export class ProfilePersonComponent implements OnInit {
   private route = inject(ActivatedRoute);
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Schedule, ProfileTooth.Announcement, ProfileTooth.Activity, ProfileTooth.Event, ProfileTooth.Product, ProfileTooth.Service],
+    panels: [ProfileTooth.Schedule, ProfileTooth.Event, ProfileTooth.Product, ProfileTooth.Service],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true
