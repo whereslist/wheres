@@ -2,6 +2,8 @@ package com.wheres.api.event.application.usecase;
 
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.gateway.AccountGateway;
+import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
+import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.application.usecase.CheckAliasAvailabilityUseCase;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
@@ -32,6 +34,7 @@ public class CreateEventUseCase {
     private final AliasGenerator aliasGenerator;
     private final ApplicationEventPublisher eventPublisher;
     private final AccountGateway accountGateway;
+    private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
 
     public CreateEventUseCase(
             EventRepository eventRepository,
@@ -39,13 +42,15 @@ public class CreateEventUseCase {
             CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase,
             AliasGenerator aliasGenerator,
             ApplicationEventPublisher eventPublisher,
-            AccountGateway accountGateway) {
+            AccountGateway accountGateway,
+            FindOrCreateAddressUseCase findOrCreateAddressUseCase) {
         this.eventRepository = eventRepository;
         this.placeRepository = placeRepository;
         this.checkAliasAvailabilityUseCase = checkAliasAvailabilityUseCase;
         this.aliasGenerator = aliasGenerator;
         this.eventPublisher = eventPublisher;
         this.accountGateway = accountGateway;
+        this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
     }
 
     @Transactional
@@ -77,10 +82,10 @@ public class CreateEventUseCase {
             place = placeRepository.findByAliasName(dto.placeAliasName()).orElse(null);
         }
 
-        // Use manual address if no place was found/selected
-        String manualAddress = null;
-        if (place == null && dto.manualAddress() != null && !dto.manualAddress().isBlank()) {
-            manualAddress = dto.manualAddress();
+        // Create address from geocoding data if no place was selected
+        Address address = null;
+        if (place == null && dto.address() != null) {
+            address = findOrCreateAddressUseCase.execute(dto.address());
         }
 
         var newEvent = Event.builder()
@@ -94,7 +99,7 @@ public class CreateEventUseCase {
                 .capacity(dto.capacity())
                 .externalUrl(dto.externalUrl())
                 .place(place)
-                .manualAddress(manualAddress)
+                .address(address)
                 .build();
 
         Event savedEvent = eventRepository.save(newEvent);

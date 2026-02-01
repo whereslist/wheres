@@ -1,5 +1,6 @@
 package com.wheres.api.event.infrastructure.mapper;
 
+import com.wheres.api.address.infrastructure.mapper.AddressMapper;
 import com.wheres.api.alias.infrastructure.mapper.AliasMapper;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.infrastructure.persistence.EventEntity;
@@ -17,13 +18,15 @@ import org.mapstruct.Mapping;
         uses = {
                 ProfileMapper.class,
                 AliasMapper.class,
-                PlaceMapper.class
+                PlaceMapper.class,
+                AddressMapper.class
         }
 )
 public interface EventMapper {
 
     @Mapping(source = "aliasEntity", target = "alias")
     @Mapping(source = "placeEntity", target = "place")
+    @Mapping(source = "addressEntity", target = "address")
     Event toDomain(EventEntity entity);
 
     @InheritInverseConfiguration

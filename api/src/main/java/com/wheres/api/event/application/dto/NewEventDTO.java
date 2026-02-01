@@ -1,6 +1,8 @@
 package com.wheres.api.event.application.dto;
 
+import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.event.domain.model.EventType;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -32,6 +34,7 @@ public record NewEventDTO(
 
         String placeAliasName,
 
-        String manualAddress
+        @Valid
+        NewAddressDTO address
 ) {
 }

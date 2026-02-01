@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Observable, throwError, map } from "rxjs";
+import { Observable, throwError, map, forkJoin, of, catchError } from "rxjs";
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageConfigModel } from "../../../page/data-access/model/page-config.model";
 import { FormConfigModel } from "../../../form/data-access/model/form-config.model";
@@ -9,6 +9,9 @@ import { EventService } from "../../data-access/event.service";
 import { NewEventDto } from "../../data-access/model/new-event.dto";
 import { EventType } from "../../data-access/model/event-type.enum";
 import { SearchService } from "../../../search/data-access/search.service";
+import { CountryService } from "../../../country/data-access/country.service";
+import { RegionService } from "../../../region/data-access/region.service";
+import { GeocodingService } from "../../../geocoding/data-access/geocoding.service";
 
 export interface EventTypeOption {
   value: EventType;
@@ -21,6 +24,22 @@ export const EVENT_TYPES: EventTypeOption[] = [
   { value: EventType.HYBRID, label: 'Híbrido' }
 ];
 
+/**
+ * Unified location result that can be either a Place or a geocoded Address
+ */
+export interface LocationResult {
+  /** Display name: place name + address for places, just address for geocoded */
+  displayName: string;
+  /** Secondary line for display (address for places, empty for geocoded) */
+  displaySecondary: string;
+  /** True if this is an existing Place, false if geocoded address */
+  isPlace: boolean;
+  /** Place alias name (only for places) */
+  placeAliasName?: string;
+  /** Full geocoding data (only for new addresses) */
+  geocodingData?: any;
+}
+
 @Component({
   selector: 'app-create-event',
   imports: [
@@ -32,6 +51,9 @@ export const EVENT_TYPES: EventTypeOption[] = [
 export class CreateEventComponent {
 
   private searchService = inject(SearchService);
+  private countryService = inject(CountryService);
+  private regionService = inject(RegionService);
+  private geocodingService = inject(GeocodingService);
 
   public readonly pageConfig: PageConfigModel = {
     type: 'details',
@@ -78,28 +100,60 @@ export class CreateEventComponent {
         ]
       },
       {
-        name: 'place',
+        name: 'country',
         type: 'autocomplete',
-        label: 'Local do evento (Opcional)',
-        iconPrefix: 'place',
+        label: 'País',
+        iconPrefix: 'flag',
         appearance: 'fill',
-        placeholder: 'Buscar um lugar cadastrado...',
+        row: 'location-row',
+        containerClass: 'field-container',
         dataSource: {
-          type: 'remote-search',
-          search: (query: string) => this.searchPlaces(query)
+          type: 'remote',
+          load: () => this.countryService.list()
         },
-        trackBy: 'aliasName',
+        trackBy: 'countryCode',
         displayBy: 'name',
-        hintText: 'Busque um lugar ou preencha o endereço manualmente abaixo'
+        hintText: 'Selecione o país para buscar endereços'
       },
       {
-        name: 'manualAddress',
-        type: 'text',
-        label: 'Endereço manual (se não encontrou um lugar)',
-        hideLabel: true,
-        iconPrefix: 'location_on',
+        name: 'region',
+        type: 'autocomplete',
+        label: 'Estado',
+        iconPrefix: 'map',
         appearance: 'fill',
-        placeholder: 'Ex: Rua das Flores, 123 - Centro, São Paulo'
+        row: 'location-row',
+        disabled: true,
+        dependsOn: 'country',
+        dataSource: {
+          type: 'remote',
+          load: (dependencies?: { [key: string]: any }) => {
+            const country = dependencies?.['country'];
+            if (!country || !country.countryCode) {
+              return of([]);
+            }
+            return this.regionService.listByCountry(country.countryCode);
+          }
+        },
+        trackBy: 'regionShortCode',
+        displayBy: 'name'
+      },
+      {
+        name: 'location',
+        type: 'autocomplete',
+        label: 'Local do evento',
+        iconPrefix: 'place',
+        appearance: 'fill',
+        dependsOn: ['country', 'region'],
+        disabled: true,
+        placeholder: 'Buscar lugar cadastrado ou digitar endereço...',
+        dataSource: {
+          type: 'remote-search',
+          search: (query: string, dependencies?: { [key: string]: any }) => 
+            this.searchUnifiedLocations(query, dependencies)
+        },
+        trackBy: 'displayName',
+        displayBy: 'displayName',
+        hintText: 'Busca lugares cadastrados e endereços'
       },
       {
         name: 'startDate',
@@ -125,15 +179,60 @@ export class CreateEventComponent {
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
 
-  private searchPlaces(query: string): Observable<any[]> {
+  /**
+   * Unified search that combines:
+   * 1. Places from Elasticsearch (existing registered places)
+   * 2. Addresses from Geocoding API (new addresses)
+   * 
+   * For Places: shows "Place Name - Address"
+   * For Geocoded addresses: shows just the address
+   */
+  private searchUnifiedLocations(query: string, dependencies?: { [key: string]: any }): Observable<LocationResult[]> {
     if (!query || query.trim().length < 2) {
-      return new Observable(subscriber => subscriber.next([]));
+      return of([]);
     }
-    return this.searchService.autoSuggestionSearch(query, 0).pipe(
+
+    const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2;
+    const regionShortCode = dependencies?.['region']?.regionShortCode;
+
+    // Search places from Elasticsearch (always)
+    const places$ = this.searchService.autoSuggestionSearch(query, 0).pipe(
       map(response => {
-        // Filter only places from the search results
-        return (response.results || []).filter((item: any) => item.type === 'places');
-      })
+        const places = (response.results || []).filter((item: any) => item.type === 'places');
+        return places.map((place: any): LocationResult => ({
+          displayName: place.addressFormatted 
+            ? `${place.name} - ${place.addressFormatted}` 
+            : place.name,
+          displaySecondary: place.addressFormatted || '',
+          isPlace: true,
+          placeAliasName: place.aliasName
+        }));
+      }),
+      catchError(() => of([]))
+    );
+
+    // Search addresses from Geocoding API (only if country and region are selected)
+    let geocoding$: Observable<LocationResult[]> = of([]);
+    if (countryCodeAlpha2 && regionShortCode) {
+      geocoding$ = this.geocodingService.forwardGeocoding(
+        query,
+        countryCodeAlpha2.toLowerCase(),
+        regionShortCode.toLowerCase(),
+        'street'
+      ).pipe(
+        map(addresses => addresses.map((addr: any): LocationResult => ({
+          displayName: addr.fullAddress,
+          displaySecondary: '',
+          isPlace: false,
+          geocodingData: addr
+        }))),
+        catchError(() => of([]))
+      );
+    }
+
+    // Combine both results: places first, then geocoded addresses
+    return forkJoin([places$, geocoding$]).pipe(
+      map(([places, addresses]) => [...places, ...addresses])
     );
   }
 
@@ -162,23 +261,53 @@ export class CreateEventComponent {
   private transformFormData(data: any): NewEventDto {
     const start = this.formatToIsoDateTime(data.startDate);
     if (!start) {
-      // Ensure startDate is provided and valid; the DTO requires a string.
       throw new Error('Data de início inválida ou ausente');
     }
 
-    // Normalize eventType: the select field may provide either the enum value
-    // directly (EventType) or an option object { value, label }.
     const eventTypeValue = data?.eventType?.value ?? data?.eventType;
     if (!eventTypeValue) {
-      // The backend expects an EventType value; reject if absent.
       throw new Error('Tipo de evento inválido ou ausente');
     }
 
-    // Extract placeAliasName from the selected place object if present
-    const placeAliasName = data?.place?.aliasName ?? undefined;
+    // Extract location data from the unified location field
+    const location: LocationResult | undefined = data?.location;
+    
+    let placeAliasName: string | undefined;
+    let address: any | undefined;
 
-    // Use manual address if no place was selected
-    const manualAddress = !placeAliasName && data?.manualAddress ? data.manualAddress : undefined;
+    if (location) {
+      if (location.isPlace) {
+        // User selected an existing place
+        placeAliasName = location.placeAliasName;
+      } else if (location.geocodingData) {
+        // User selected a geocoded address - build the address DTO
+        const geo = location.geocodingData;
+        const context = geo.context || {};
+        
+        // Get country and region from form dependencies
+        const countryCode = data?.country?.countryCode;
+        const regionCode = data?.region?.regionShortCode;
+        
+        let streetName = '';
+        if (geo.featureType === 'street') {
+          streetName = geo.name;
+        }
+        
+        address = {
+          latitude: geo.latitude,
+          longitude: geo.longitude,
+          countryCode: countryCode,
+          regionCode: regionCode,
+          formattedAddress: geo.fullAddress,
+          streetName: streetName,
+          postalCode: context.postcode?.name,
+          districtName: context.district?.name,
+          cityName: context.place?.name,
+          localityName: context.locality?.name,
+          neighborhoodName: context.neighborhood?.name
+        };
+      }
+    }
 
     return {
       title: data.title,
@@ -189,7 +318,7 @@ export class CreateEventComponent {
       capacity: data.capacity ? parseInt(data.capacity, 10) : undefined,
       externalUrl: data.externalUrl,
       placeAliasName: placeAliasName,
-      manualAddress: manualAddress
+      address: address
     };
   }
 

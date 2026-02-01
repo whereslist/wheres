@@ -1,5 +1,6 @@
 package com.wheres.api.event.infrastructure.persistence;
 
+import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.event.domain.model.EventStatus;
 import com.wheres.api.event.domain.model.EventType;
@@ -84,8 +85,9 @@ public class EventEntity implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     private PlaceEntity placeEntity;
 
-    @Column(name = "manual_address")
-    private String manualAddress;
+    @JoinColumn(name = "address_id")
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private AddressEntity addressEntity;
 
     @ElementCollection
     @CollectionTable(name = "event_participants", joinColumns = @JoinColumn(name = "event_id"))

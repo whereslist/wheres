@@ -1,5 +1,6 @@
 package com.wheres.api.event.domain.entity;
 
+import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.event.domain.model.EventStatus;
 import com.wheres.api.event.domain.model.EventType;
@@ -44,7 +45,8 @@ public class Event implements Serializable {
     private Integer capacity;
     private String externalUrl;
     private Place place;
-    private String manualAddress;
+    /** Address for events not linked to a registered Place */
+    private Address address;
 
     @Builder.Default
     private Set<UUID> confirmedParticipantsIds = new HashSet<>();
@@ -221,12 +223,15 @@ public class Event implements Serializable {
     }
 
     /**
-     * Gets the formatted address from the associated place or the manual address.
+     * Gets the formatted address from the associated place or the event's own address.
      */
     public String getAddressFormatted() {
         if (place != null && place.getAddress() != null) {
             return place.getAddress().getFormattedAddress();
         }
-        return manualAddress;
+        if (address != null) {
+            return address.getFormattedAddress();
+        }
+        return null;
     }
 }
