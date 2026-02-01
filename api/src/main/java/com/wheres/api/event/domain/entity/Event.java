@@ -44,6 +44,7 @@ public class Event implements Serializable {
     private Integer capacity;
     private String externalUrl;
     private Place place;
+    private String manualAddress;
 
     @Builder.Default
     private Set<UUID> confirmedParticipantsIds = new HashSet<>();
@@ -220,12 +221,12 @@ public class Event implements Serializable {
     }
 
     /**
-     * Gets the formatted address from the associated place.
+     * Gets the formatted address from the associated place or the manual address.
      */
     public String getAddressFormatted() {
         if (place != null && place.getAddress() != null) {
             return place.getAddress().getFormattedAddress();
         }
-        return null;
+        return manualAddress;
     }
 }

@@ -89,7 +89,17 @@ export class CreateEventComponent {
           search: (query: string) => this.searchPlaces(query)
         },
         trackBy: 'aliasName',
-        displayBy: 'name'
+        displayBy: 'name',
+        hintText: 'Busque um lugar ou preencha o endereço manualmente abaixo'
+      },
+      {
+        name: 'manualAddress',
+        type: 'text',
+        label: 'Endereço manual (se não encontrou um lugar)',
+        hideLabel: true,
+        iconPrefix: 'location_on',
+        appearance: 'fill',
+        placeholder: 'Ex: Rua das Flores, 123 - Centro, São Paulo'
       },
       {
         name: 'startDate',
@@ -167,6 +177,9 @@ export class CreateEventComponent {
     // Extract placeAliasName from the selected place object if present
     const placeAliasName = data?.place?.aliasName ?? undefined;
 
+    // Use manual address if no place was selected
+    const manualAddress = !placeAliasName && data?.manualAddress ? data.manualAddress : undefined;
+
     return {
       title: data.title,
       description: data.description,
@@ -175,7 +188,8 @@ export class CreateEventComponent {
       eventType: eventTypeValue,
       capacity: data.capacity ? parseInt(data.capacity, 10) : undefined,
       externalUrl: data.externalUrl,
-      placeAliasName: placeAliasName
+      placeAliasName: placeAliasName,
+      manualAddress: manualAddress
     };
   }
 

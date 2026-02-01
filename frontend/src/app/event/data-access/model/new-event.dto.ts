@@ -10,4 +10,5 @@ export interface NewEventDto {
   externalUrl?: string;
   placeId?: string;
   placeAliasName?: string;
+  manualAddress?: string;
 }

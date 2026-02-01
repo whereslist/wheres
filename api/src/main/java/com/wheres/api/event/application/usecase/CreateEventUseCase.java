@@ -77,6 +77,12 @@ public class CreateEventUseCase {
             place = placeRepository.findByAliasName(dto.placeAliasName()).orElse(null);
         }
 
+        // Use manual address if no place was found/selected
+        String manualAddress = null;
+        if (place == null && dto.manualAddress() != null && !dto.manualAddress().isBlank()) {
+            manualAddress = dto.manualAddress();
+        }
+
         var newEvent = Event.builder()
                 .profile(profile)
                 .alias(alias)
@@ -88,6 +94,7 @@ public class CreateEventUseCase {
                 .capacity(dto.capacity())
                 .externalUrl(dto.externalUrl())
                 .place(place)
+                .manualAddress(manualAddress)
                 .build();
 
         Event savedEvent = eventRepository.save(newEvent);

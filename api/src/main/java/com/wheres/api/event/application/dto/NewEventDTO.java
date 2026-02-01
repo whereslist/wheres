@@ -30,6 +30,8 @@ public record NewEventDTO(
 
         UUID placeId,
 
-        String placeAliasName
+        String placeAliasName,
+
+        String manualAddress
 ) {
 }

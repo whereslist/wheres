@@ -84,6 +84,9 @@ public class EventEntity implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     private PlaceEntity placeEntity;
 
+    @Column(name = "manual_address")
+    private String manualAddress;
+
     @ElementCollection
     @CollectionTable(name = "event_participants", joinColumns = @JoinColumn(name = "event_id"))
     @Column(name = "account_id")
