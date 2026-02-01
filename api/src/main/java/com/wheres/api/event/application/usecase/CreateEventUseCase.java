@@ -6,11 +6,13 @@ import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.alias.domain.service.AliasGenerator;
 import com.wheres.api.event.application.dto.NewEventDTO;
 import com.wheres.api.event.domain.entity.Event;
+import com.wheres.api.event.domain.event.EventSavedEvent;
 import com.wheres.api.event.domain.model.EventStatus;
 import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.shared.feature.domain.entity.Profile;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,16 +26,19 @@ public class CreateEventUseCase {
     private final PlaceRepository placeRepository;
     private final CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase;
     private final AliasGenerator aliasGenerator;
+    private final ApplicationEventPublisher eventPublisher;
 
     public CreateEventUseCase(
             EventRepository eventRepository,
             PlaceRepository placeRepository,
             CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase,
-            AliasGenerator aliasGenerator) {
+            AliasGenerator aliasGenerator,
+            ApplicationEventPublisher eventPublisher) {
         this.eventRepository = eventRepository;
         this.placeRepository = placeRepository;
         this.checkAliasAvailabilityUseCase = checkAliasAvailabilityUseCase;
         this.aliasGenerator = aliasGenerator;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -70,6 +75,8 @@ public class CreateEventUseCase {
                 .place(place)
                 .build();
 
-        return eventRepository.save(newEvent);
+        Event savedEvent = eventRepository.save(newEvent);
+        eventPublisher.publishEvent(new EventSavedEvent(savedEvent));
+        return savedEvent;
     }
 }
