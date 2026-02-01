@@ -59,6 +59,10 @@ public class CreateEventUseCase {
                 .map(Account::getId)
                 .orElseThrow(() -> new IllegalStateException("User must be authenticated to create an event"));
 
+        if (dto.startDate() != null && dto.endDate() != null && dto.endDate().isBefore(dto.startDate())) {
+            throw new IllegalArgumentException("End date must be after start date");
+        }
+
         String aliasName;
         do {
             aliasName = aliasGenerator.generateFromName(dto.title(), "event");

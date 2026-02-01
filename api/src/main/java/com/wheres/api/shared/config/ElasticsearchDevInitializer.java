@@ -84,7 +84,7 @@ public class ElasticsearchDevInitializer {
 
         List<Event> eventsFromDb = eventRepository.findAllActiveEvents();
         if (!eventsFromDb.isEmpty()) {
-            eventsFromDb.forEach(eventDocumentRepository::save);
+            eventDocumentRepository.saveAll(eventsFromDb);
             logger.info("{} Event entities were synchronized to Elasticsearch.", eventsFromDb.size());
         }
 
