@@ -69,9 +69,12 @@ public class CreateEventUseCase {
                 .description(dto.description())
                 .build();
 
+        // Resolve place by ID or by alias name
         Place place = null;
         if (dto.placeId() != null) {
             place = placeRepository.findById(dto.placeId()).orElse(null);
+        } else if (dto.placeAliasName() != null && !dto.placeAliasName().isBlank()) {
+            place = placeRepository.findByAliasName(dto.placeAliasName()).orElse(null);
         }
 
         var newEvent = Event.builder()

@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Observable, throwError } from "rxjs";
+import { Observable, throwError, map } from "rxjs";
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageConfigModel } from "../../../page/data-access/model/page-config.model";
 import { FormConfigModel } from "../../../form/data-access/model/form-config.model";
@@ -8,6 +8,7 @@ import { NavigationService } from 'src/app/shared/data-access/navigation.service
 import { EventService } from "../../data-access/event.service";
 import { NewEventDto } from "../../data-access/model/new-event.dto";
 import { EventType } from "../../data-access/model/event-type.enum";
+import { SearchService } from "../../../search/data-access/search.service";
 
 export interface EventTypeOption {
   value: EventType;
@@ -29,6 +30,8 @@ export const EVENT_TYPES: EventTypeOption[] = [
   styleUrl: './create-event.component.css'
 })
 export class CreateEventComponent {
+
+  private searchService = inject(SearchService);
 
   public readonly pageConfig: PageConfigModel = {
     type: 'details',
@@ -75,6 +78,20 @@ export class CreateEventComponent {
         ]
       },
       {
+        name: 'place',
+        type: 'autocomplete',
+        label: 'Local do evento (Opcional)',
+        iconPrefix: 'place',
+        appearance: 'fill',
+        placeholder: 'Buscar um lugar cadastrado...',
+        dataSource: {
+          type: 'remote-search',
+          search: (query: string) => this.searchPlaces(query)
+        },
+        trackBy: 'aliasName',
+        displayBy: 'name'
+      },
+      {
         name: 'startDate',
         type: 'date',
         label: 'Data de início',
@@ -97,6 +114,18 @@ export class CreateEventComponent {
   private eventService = inject(EventService);
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
+
+  private searchPlaces(query: string): Observable<any[]> {
+    if (!query || query.trim().length < 2) {
+      return new Observable(subscriber => subscriber.next([]));
+    }
+    return this.searchService.autoSuggestionSearch(query, 0).pipe(
+      map(response => {
+        // Filter only places from the search results
+        return (response.results || []).filter((item: any) => item.type === 'places');
+      })
+    );
+  }
 
   public saveData = (data: any): Observable<any> => {
     try {
@@ -135,6 +164,9 @@ export class CreateEventComponent {
       throw new Error('Tipo de evento inválido ou ausente');
     }
 
+    // Extract placeAliasName from the selected place object if present
+    const placeAliasName = data?.place?.aliasName ?? undefined;
+
     return {
       title: data.title,
       description: data.description,
@@ -142,7 +174,8 @@ export class CreateEventComponent {
       endDate: this.formatToIsoDateTime(data.endDate),
       eventType: eventTypeValue,
       capacity: data.capacity ? parseInt(data.capacity, 10) : undefined,
-      externalUrl: data.externalUrl
+      externalUrl: data.externalUrl,
+      placeAliasName: placeAliasName
     };
   }
 

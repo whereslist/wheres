@@ -37,6 +37,13 @@ export class ProfileStateService {
 
   public readonly followButtonText = computed<string>(() => {
     if (this.isCurrentUser()) return 'Editar';
+    
+    // For events, use different terminology
+    const entityType = this._currentAliasType();
+    if (entityType === 'EVENT') {
+      return this.isFollowing() ? 'Confirmei Presença' : 'Tenho Interesse';
+    }
+    
     return this.isFollowing() ? 'Seguindo' : 'Seguir';
   });
 
