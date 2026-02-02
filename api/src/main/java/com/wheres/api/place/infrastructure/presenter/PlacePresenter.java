@@ -75,19 +75,21 @@ public class PlacePresenter {
 
         AddressResponseDTO.CountryDTO countryDto = null;
         if (address.getCountry() != null) {
-            countryDto = new AddressResponseDTO.CountryDTO(
-                    address.getCountry().getCountryCode(),
-                    address.getCountry().getCountryCodeAlpha2(),
-                    address.getCountry().getName()
-            );
+        var locale = LocaleContextHolder.getLocale();
+        countryDto = new AddressResponseDTO.CountryDTO(
+            address.getCountry().getCountryCode(),
+            address.getCountry().getCountryCodeAlpha2(),
+            address.getCountry().getName(locale)
+        );
         }
 
         AddressResponseDTO.RegionDTO regionDto = null;
         if (address.getRegion() != null) {
-            regionDto = new AddressResponseDTO.RegionDTO(
-                    address.getRegion().getRegionShortCode(),
-                    address.getRegion().getName()
-            );
+        var locale = LocaleContextHolder.getLocale();
+        regionDto = new AddressResponseDTO.RegionDTO(
+            address.getRegion().getRegionShortCode(),
+            address.getRegion().getName(locale)
+        );
         }
 
         return new AddressResponseDTO(

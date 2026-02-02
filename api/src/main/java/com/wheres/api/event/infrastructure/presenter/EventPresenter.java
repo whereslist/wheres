@@ -5,6 +5,7 @@ import com.wheres.api.event.application.dto.EventProfileResponseDTO;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
@@ -66,22 +67,24 @@ public class EventPresenter {
             return null;
         }
 
-        AddressResponseDTO.CountryDTO countryDto = null;
-        if (address.getCountry() != null) {
-            countryDto = new AddressResponseDTO.CountryDTO(
-                    address.getCountry().getCountryCode(),
-                    address.getCountry().getCountryCodeAlpha2(),
-                    address.getCountry().getName()
-            );
-        }
+    AddressResponseDTO.CountryDTO countryDto = null;
+    if (address.getCountry() != null) {
+        var locale = LocaleContextHolder.getLocale();
+        countryDto = new AddressResponseDTO.CountryDTO(
+            address.getCountry().getCountryCode(),
+            address.getCountry().getCountryCodeAlpha2(),
+            address.getCountry().getName(locale)
+        );
+    }
 
         AddressResponseDTO.RegionDTO regionDto = null;
-        if (address.getRegion() != null) {
-            regionDto = new AddressResponseDTO.RegionDTO(
-                    address.getRegion().getRegionShortCode(),
-                    address.getRegion().getName()
-            );
-        }
+    if (address.getRegion() != null) {
+        var locale = LocaleContextHolder.getLocale();
+        regionDto = new AddressResponseDTO.RegionDTO(
+            address.getRegion().getRegionShortCode(),
+            address.getRegion().getName(locale)
+        );
+    }
 
         return new AddressResponseDTO(
                 address.getId(),
