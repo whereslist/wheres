@@ -14,11 +14,34 @@ export interface PlaceFilterDTO {
   isPublicSpace: boolean;
 }
 
+export interface AddressCountryDTO {
+  countryCode: string;
+  countryCodeAlpha2: string;
+  name: string;
+}
+
+export interface AddressRegionDTO {
+  regionShortCode: string;
+  name: string;
+}
+
+export interface AddressResponseDTO {
+  id: number;
+  formattedAddress: string;
+  latitude: number;
+  longitude: number;
+  number?: string;
+  unitNumber?: string;
+  country?: AddressCountryDTO;
+  region?: AddressRegionDTO;
+}
+
 export interface PlaceResponse {
   profile: PlaceProfileDTO;
   aliasName: string;
   category: string;
   addressFormatted: string;
+  address?: AddressResponseDTO;
   isOpen: boolean;
   filter: PlaceFilterDTO;
   openingHours: Record<number, OpeningHourResponse[]>;

@@ -1,6 +1,28 @@
 import {EventStatus} from './event-status.enum';
 import {EventType} from './event-type.enum';
 
+export interface AddressCountryDTO {
+  countryCode: string;
+  countryCodeAlpha2: string;
+  name: string;
+}
+
+export interface AddressRegionDTO {
+  regionShortCode: string;
+  name: string;
+}
+
+export interface AddressResponseDTO {
+  id: number;
+  formattedAddress: string;
+  latitude: number;
+  longitude: number;
+  number?: string;
+  unitNumber?: string;
+  country?: AddressCountryDTO;
+  region?: AddressRegionDTO;
+}
+
 export interface EventProfileResponse {
   profile: {
     name: string;
@@ -18,6 +40,7 @@ export interface EventProfileResponse {
   placeAliasName: string | null;
   placeName: string | null;
   addressFormatted: string | null;
+  address?: AddressResponseDTO;
   isPast: boolean;
   isFull: boolean;
   isHappening: boolean;

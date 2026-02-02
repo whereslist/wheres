@@ -168,14 +168,14 @@ export class UpdatePlaceComponent implements OnInit {
       address: [{value: '', disabled: true}]
     });
 
-    // Load countries
-    this.loadCountries();
+    // Load countries and pre-fill location
+    this.loadCountriesAndPrefill();
     
     // Setup address search
     this.setupAddressSearch();
   }
 
-  private loadCountries(): void {
+  private loadCountriesAndPrefill(): void {
     this.countries$ = this.countryService.list();
     this.filteredCountries$ = this.addressForm.get('country')!.valueChanges.pipe(
       startWith(''),
@@ -188,6 +188,51 @@ export class UpdatePlaceComponent implements OnInit {
         );
       })
     );
+
+    // Pre-fill country and region from existing place address
+    if (this.place?.address?.country) {
+      this.countryService.list().subscribe(countries => {
+        const existingCountryCode = this.place?.address?.country?.countryCode;
+        const matchingCountry = countries.find(c => c.countryCode === existingCountryCode);
+        if (matchingCountry) {
+          this.selectedCountry = matchingCountry;
+          this.addressForm.get('country')!.setValue(matchingCountry);
+          
+          // Enable and load regions
+          this.addressForm.get('region')!.enable();
+          this.regions$ = this.regionService.listByCountry(matchingCountry.countryCode);
+          this.filteredRegions$ = this.addressForm.get('region')!.valueChanges.pipe(
+            startWith(''),
+            switchMap(value => {
+              const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
+              return this.regions$.pipe(
+                map(regions => regions.filter(r => 
+                  r.name.toLowerCase().includes(filterValue)
+                ))
+              );
+            })
+          );
+
+          // Pre-fill region
+          if (this.place?.address?.region) {
+            this.regionService.listByCountry(matchingCountry.countryCode).subscribe(regions => {
+              const existingRegionCode = this.place?.address?.region?.regionShortCode;
+              const matchingRegion = regions.find(r => r.regionShortCode === existingRegionCode);
+              if (matchingRegion) {
+                this.selectedRegion = matchingRegion;
+                this.addressForm.get('region')!.setValue(matchingRegion);
+                
+                // Enable address field and show current address
+                this.addressForm.get('address')!.enable();
+                if (this.place?.addressFormatted) {
+                  this.addressForm.get('address')!.setValue(this.place.addressFormatted);
+                }
+              }
+            });
+          }
+        }
+      });
+    }
   }
 
   onCountrySelected(country: CountryResponseDto): void {

@@ -1,5 +1,6 @@
 package com.wheres.api.event.infrastructure.presenter;
 
+import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.event.application.dto.EventProfileResponseDTO;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
@@ -34,6 +35,9 @@ public class EventPresenter {
                 securePhotoUrl
         );
 
+        // Build address response DTO
+        var addressDto = buildAddressResponseDTO(event);
+
         return new EventProfileResponseDTO(
                 profileDto,
                 event.getAliasName(),
@@ -47,11 +51,47 @@ public class EventPresenter {
                 event.getPlaceAliasName(),
                 event.getPlaceName(),
                 event.getAddressFormatted(),
+                addressDto,
                 event.isPastEvent(),
                 event.isFull(),
                 event.isHappening(),
                 isFollowing,
                 isConfirmed
+        );
+    }
+
+    private AddressResponseDTO buildAddressResponseDTO(Event event) {
+        var address = event.getAddress();
+        if (address == null) {
+            return null;
+        }
+
+        AddressResponseDTO.CountryDTO countryDto = null;
+        if (address.getCountry() != null) {
+            countryDto = new AddressResponseDTO.CountryDTO(
+                    address.getCountry().getCountryCode(),
+                    address.getCountry().getCountryCodeAlpha2(),
+                    address.getCountry().getName()
+            );
+        }
+
+        AddressResponseDTO.RegionDTO regionDto = null;
+        if (address.getRegion() != null) {
+            regionDto = new AddressResponseDTO.RegionDTO(
+                    address.getRegion().getRegionShortCode(),
+                    address.getRegion().getName()
+            );
+        }
+
+        return new AddressResponseDTO(
+                address.getId(),
+                address.getFormattedAddress(),
+                address.getLatitude(),
+                address.getLongitude(),
+                address.getNumber(),
+                address.getUnitNumber(),
+                countryDto,
+                regionDto
         );
     }
 
