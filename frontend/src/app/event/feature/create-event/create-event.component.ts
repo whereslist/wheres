@@ -50,6 +50,12 @@ export interface LocationResult {
 })
 export class CreateEventComponent {
 
+  /** Regex to match datetime-local format (YYYY-MM-DDTHH:mm or YYYY-MM-DDTHH:mm:ss) */
+  private static readonly DATE_TIME_LOCAL_REGEX = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/;
+  
+  /** Regex to match date-only format (YYYY-MM-DD) */
+  private static readonly DATE_ONLY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
   private searchService = inject(SearchService);
   private countryService = inject(CountryService);
   private regionService = inject(RegionService);
@@ -310,12 +316,10 @@ export class CreateEventComponent {
     // string (no timezone). Accept and normalize it.
     if (typeof value === 'string') {
       // Accept both date-only and datetime-local inputs.
-      const dateTimeLocalRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/;
-      const dateOnlyRegex = /^\d{4}-\d{2}-\d{2}$/;
-      if (dateTimeLocalRegex.test(value)) {
+      if (CreateEventComponent.DATE_TIME_LOCAL_REGEX.test(value)) {
         // Ensure seconds present
         return value.length === 16 ? value + ':00' : value;
-      } else if (dateOnlyRegex.test(value)) {
+      } else if (CreateEventComponent.DATE_ONLY_REGEX.test(value)) {
         // Convert date-only to start of day
         return value + 'T00:00:00';
       }
@@ -334,14 +338,20 @@ export class CreateEventComponent {
     return undefined;
   }
 
+  /**
+   * Pads a number with leading zeros to ensure it has at least 2 digits.
+   */
+  private padNumber(n: number): string {
+    return n.toString().padStart(2, '0');
+  }
+
   private toLocalDateTimeString(d: Date): string {
-    const pad = (n: number) => n.toString().padStart(2, '0');
     const year = d.getFullYear();
-    const month = pad(d.getMonth() + 1);
-    const day = pad(d.getDate());
-    const hours = pad(d.getHours());
-    const minutes = pad(d.getMinutes());
-    const seconds = pad(d.getSeconds());
+    const month = this.padNumber(d.getMonth() + 1);
+    const day = this.padNumber(d.getDate());
+    const hours = this.padNumber(d.getHours());
+    const minutes = this.padNumber(d.getMinutes());
+    const seconds = this.padNumber(d.getSeconds());
     return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
   }
 

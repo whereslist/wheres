@@ -1,7 +1,7 @@
 import {Component, inject, Input, OnInit} from '@angular/core';
 import {FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {MatStepperModule} from '@angular/material/stepper';
-import {MatButton, MatIconButton} from '@angular/material/button';
+import {MatButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
 import {Observable} from 'rxjs';
 import {ReusableFormComponent} from '../../../form/feature/reusable-form/reusable-form.component';
@@ -33,7 +33,6 @@ import {ButtonComponent} from '../../../shared/ui/button/ui/button/button.compon
   imports: [
     MatStepperModule,
     MatButton,
-    MatIconButton,
     MatIcon,
     ReactiveFormsModule,
     ReusableFormComponent,
@@ -130,7 +129,23 @@ export class StepperPageTemplateComponent implements OnInit {
   }
 
   /**
-   * Validates the current step before allowing navigation to next step.
+   * Checks if a step is valid (all fields pass validation).
+   * This is a pure check without side effects.
+   */
+  isStepValid(stepIndex: number): boolean {
+    const step = this.orderedSteps[stepIndex];
+    if (!step) return true;
+
+    const stepFieldsList = this.getFieldsForStep(step.stepNumber);
+    return stepFieldsList.every(field => {
+      const control = this.form.get(field.name);
+      return !control || control.valid;
+    });
+  }
+
+  /**
+   * Validates the current step and marks fields as touched.
+   * Used when trying to navigate to the next step.
    */
   validateStep(stepIndex: number): boolean {
     const step = this.orderedSteps[stepIndex];

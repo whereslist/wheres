@@ -91,7 +91,8 @@
                     type="button"
                     matStepperNext
                     class="step-nav-button"
-                    [disabled]="!validateStep(i)"
+                    [disabled]="!isStepValid(i)"
+                    (click)="validateStep(i)"
                   >
                     Próximo
                     <mat-icon>arrow_forward</mat-icon>
