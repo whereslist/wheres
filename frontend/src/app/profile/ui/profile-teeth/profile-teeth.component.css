@@ -24,8 +24,9 @@
 }
 
 .button-panel.active {
-  background-color: #3a4a54;
-  /* softer slate instead of pure black */
-  color: #f5f7f9;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  background-color: #e9f3ff;
+  /* tom mais suave e menos esverdeado */
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(11, 102, 178, 0.08);
+  /* sombra levemente mais suave */
 }
