@@ -16,13 +16,13 @@
 
 /* texto */
 .chip-label {
-  line-height: 1;
-  cursor: pointer; !important;
+  line-height: 1.2;
+  cursor: pointer;
 }
 
-/* clicável */
+/* clicável - sutil affordance */
 .chip-clickable { cursor: pointer; }
-.chip-clickable:hover { filter: brightness(1.03); }
+.chip-clickable:hover { filter: brightness(0.97); }
 
 :host ::ng-deep .mat-mdc-chip .mdc-evolution-chip__text-label {
   color: inherit !important;
