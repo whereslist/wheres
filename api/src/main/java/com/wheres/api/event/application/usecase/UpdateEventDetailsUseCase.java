@@ -75,7 +75,7 @@ public class UpdateEventDetailsUseCase {
             event.setExternalUrl(dto.externalUrl());
         }
 
-        eventPublisher.publishEvent(new EventSavedEvent(event));
-        eventRepository.save(event);
+        Event saved = eventRepository.save(event);
+        eventPublisher.publishEvent(new EventSavedEvent(saved));
     }
 }

@@ -4,8 +4,9 @@ import com.wheres.api.event.domain.event.EventDeletedEvent;
 import com.wheres.api.event.domain.event.EventSavedEvent;
 import com.wheres.api.eventDocument.application.usecase.DeleteEventDocumentUseCase;
 import com.wheres.api.eventDocument.application.usecase.IndexEventUseCase;
-import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.event.TransactionPhase;
+import org.springframework.transaction.event.TransactionalEventListener;
 
 @Component
 public class EventEventListener {
@@ -19,12 +20,12 @@ public class EventEventListener {
         this.deleteEventDocumentUseCase = deleteEventDocumentUseCase;
     }
 
-    @EventListener
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void handleEventSavedEvent(EventSavedEvent event) {
         indexEventUseCase.execute(event.event());
     }
 
-    @EventListener
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void handleEventDeletedEvent(EventDeletedEvent event) {
         deleteEventDocumentUseCase.execute(event.event().getId());
     }

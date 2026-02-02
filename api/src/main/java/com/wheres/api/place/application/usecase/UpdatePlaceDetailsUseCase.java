@@ -91,7 +91,7 @@ public class UpdatePlaceDetailsUseCase {
             filter.setPublicSpace(dto.isPublicSpace());
         }
 
-        eventPublisher.publishEvent(new PlaceSavedEvent(place));
-        placeRepository.save(place);
+        Place savedPlace = placeRepository.save(place);
+        eventPublisher.publishEvent(new PlaceSavedEvent(savedPlace));
     }
 }

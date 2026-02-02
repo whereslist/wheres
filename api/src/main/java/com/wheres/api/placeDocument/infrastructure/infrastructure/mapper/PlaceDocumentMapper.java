@@ -17,5 +17,6 @@ public interface PlaceDocumentMapper {
     @Mapping(source = "profile.name", target = "name")
     @Mapping(source = "profile.description", target = "description")
     @Mapping(source = "alias.aliasName", target = "aliasName")
+    @Mapping(source = "id", target = "id")
     PlaceDocument toDocument(Place place);
 }
