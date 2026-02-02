@@ -1,5 +1,7 @@
 package com.wheres.api.place.application.dto;
 
+import java.util.UUID;
+
 public record UpdatePlaceDetailsRequestDTO(
         String aliasName,
         String name,
@@ -9,6 +11,6 @@ public record UpdatePlaceDetailsRequestDTO(
         boolean isNature,
         boolean isResidence,
         boolean isPublicSpace,
-        Long categoryId
+        UUID categoryId
 ) {
 }
