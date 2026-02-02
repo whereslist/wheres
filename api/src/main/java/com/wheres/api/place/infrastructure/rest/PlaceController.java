@@ -1,5 +1,6 @@
 package com.wheres.api.place.infrastructure.rest;
 
+import com.wheres.api.openingHour.application.dto.OpeningHourDTO;
 import com.wheres.api.place.application.dto.NewPlaceDTO;
 import com.wheres.api.place.application.dto.PlaceProfileResponseDTO;
 import com.wheres.api.place.application.dto.UpdatePlaceDetailsRequestDTO;
@@ -30,6 +31,7 @@ public class PlaceController {
     private final UploadPlacePhotoUseCase uploadPlacePhotoUseCase;
     private final CreatePlaceUseCase createPlaceUseCase;
     private final UpdatePlaceDetailsUseCase updatePlaceDetailsUseCase;
+    private final UpdatePlaceOpeningHoursUseCase updatePlaceOpeningHoursUseCase;
     private final SavePlaceReviewUseCase savePlaceReviewUseCase;
     private final GetMyReviewForPlaceUseCase getMyReviewForPlaceUseCase;
     private final DeletePlaceReviewUseCase deletePlaceReviewUseCase;
@@ -41,6 +43,7 @@ public class PlaceController {
                            UploadPlacePhotoUseCase uploadPlacePhotoUseCase,
                            CreatePlaceUseCase createPlaceUseCase,
                            UpdatePlaceDetailsUseCase updatePlaceDetailsUseCase,
+                           UpdatePlaceOpeningHoursUseCase updatePlaceOpeningHoursUseCase,
                            SavePlaceReviewUseCase savePlaceReviewUseCase,
                            GetMyReviewForPlaceUseCase getMyReviewForPlaceUseCase,
                            DeletePlaceReviewUseCase deletePlaceReviewUseCase,
@@ -51,6 +54,7 @@ public class PlaceController {
         this.uploadPlacePhotoUseCase = uploadPlacePhotoUseCase;
         this.createPlaceUseCase = createPlaceUseCase;
         this.updatePlaceDetailsUseCase = updatePlaceDetailsUseCase;
+        this.updatePlaceOpeningHoursUseCase = updatePlaceOpeningHoursUseCase;
         this.savePlaceReviewUseCase = savePlaceReviewUseCase;
         this.getMyReviewForPlaceUseCase = getMyReviewForPlaceUseCase;
         this.deletePlaceReviewUseCase = deletePlaceReviewUseCase;
@@ -134,6 +138,14 @@ public class PlaceController {
         var review = getMyReviewForPlaceUseCase.execute(aliasName);
         var dto = placePresenter.toReviewDTO(review);
         return ResponseEntity.ok(dto);
+    }
+
+    @PutMapping("/protected/places/{aliasName}/opening-hours")
+    public ResponseEntity<Void> updateOpeningHours(
+            @PathVariable(required = false) @NotBlank String aliasName,
+            @RequestBody(required = false) @Valid List<OpeningHourDTO> openingHours) {
+        updatePlaceOpeningHoursUseCase.execute(aliasName, openingHours);
+        return ResponseEntity.ok().build();
     }
 
 }

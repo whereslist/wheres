@@ -79,6 +79,13 @@ export class PlaceService {
     return this.httpClient.patch<void>(`${this.url}/protected/places/${aliasName}/patch-name`, data);
   }
 
+  /**
+   * Update place opening hours
+   */
+  updateOpeningHours(aliasName: string, openingHours: OpeningHourDto[]): Observable<void> {
+    return this.httpClient.put<void>(`${this.url}/protected/places/${aliasName}/opening-hours`, openingHours);
+  }
+
 }
 
 /**
@@ -93,4 +100,13 @@ export interface UpdatePlaceDetailsDto {
   isResidence?: boolean;
   isPublicSpace?: boolean;
   categoryId?: number;
+}
+
+/**
+ * DTO for opening hour
+ */
+export interface OpeningHourDto {
+  dayOfWeek: number;
+  openingTime: string;
+  closingTime: string;
 }

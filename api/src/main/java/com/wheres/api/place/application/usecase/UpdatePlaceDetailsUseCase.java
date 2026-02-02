@@ -2,9 +2,11 @@ package com.wheres.api.place.application.usecase;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.alias.application.usecase.ValidateAliasUniquenessUseCase;
+import com.wheres.api.category.application.usecase.FindCategoryByIdUseCase;
 import com.wheres.api.place.application.dto.UpdatePlaceDetailsRequestDTO;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.event.PlaceSavedEvent;
+import com.wheres.api.place.domain.model.PlaceFilter;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.shared.exception.AccessForbiddenException;
 import com.wheres.api.shared.exception.RecordNotFoundException;
@@ -21,16 +23,19 @@ public class UpdatePlaceDetailsUseCase {
     private final PlaceRepository placeRepository;
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
     private final ValidateAliasUniquenessUseCase validateAliasUniquenessUseCase;
+    private final FindCategoryByIdUseCase findCategoryByIdUseCase;
     private final ApplicationEventPublisher eventPublisher;
 
     public UpdatePlaceDetailsUseCase(
             PlaceRepository placeRepository,
             GetCurrentAccountUseCase getCurrentAccountUseCase,
             ValidateAliasUniquenessUseCase validateAliasUniquenessUseCase,
+            FindCategoryByIdUseCase findCategoryByIdUseCase,
             ApplicationEventPublisher eventPublisher) {
         this.placeRepository = placeRepository;
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
         this.validateAliasUniquenessUseCase = validateAliasUniquenessUseCase;
+        this.findCategoryByIdUseCase = findCategoryByIdUseCase;
         this.eventPublisher = eventPublisher;
     }
 
@@ -57,6 +62,25 @@ public class UpdatePlaceDetailsUseCase {
             validateAliasUniquenessUseCase.execute(dto.aliasName());
             place.setAliasName(dto.aliasName());
         }
+
+        // Update category if provided
+        if (dto.categoryId() != null) {
+            var category = findCategoryByIdUseCase.execute(dto.categoryId());
+            place.setCategory(category);
+        }
+
+        // Update place filter characteristics
+        PlaceFilter filter = place.getPlaceFilter();
+        if (filter == null) {
+            filter = new PlaceFilter();
+            place.setPlaceFilter(filter);
+        }
+        filter.setIsCommercial(dto.isCommercial());
+        filter.setIsMobile(dto.isMobile());
+        filter.setIsNature(dto.isNature());
+        filter.setIsResidence(dto.isResidence());
+        filter.setIsPublicSpace(dto.isPublicSpace());
+
         eventPublisher.publishEvent(new PlaceSavedEvent(place));
         placeRepository.save(place);
     }

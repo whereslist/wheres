@@ -1,16 +1,64 @@
 .dialog-title {
-  font-size: 1.5rem;
-  font-weight: bold;
+  font-size: 1.25rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hours-list {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+
+.hour-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f5f5f5;
+  margin-bottom: 8px;
+}
+
+.hour-item .day-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.hour-item .time-range {
+  color: #666;
+}
+
+.empty-message {
+  color: #888;
   text-align: center;
+  padding: 16px;
 }
 
-.dialog-content {
-  width: 350px;
-  color: #4B4B4B;
+.add-form h4 {
+  margin: 0 0 12px 0;
+  font-weight: 500;
 }
 
-.close-button {
-  color: #4a90e2;
-  font-weight: bold;
-  border-radius: 20px !important;
+.form-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.day-select {
+  flex: 1;
+  min-width: 140px;
+}
+
+.time-input {
+  width: 100px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
 }

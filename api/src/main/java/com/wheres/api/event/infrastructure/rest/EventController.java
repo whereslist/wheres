@@ -2,19 +2,26 @@ package com.wheres.api.event.infrastructure.rest;
 
 import com.wheres.api.event.application.dto.EventProfileResponseDTO;
 import com.wheres.api.event.application.dto.NewEventDTO;
+import com.wheres.api.event.application.dto.UpdateEventDetailsRequestDTO;
 import com.wheres.api.event.application.usecase.CancelEventParticipationUseCase;
 import com.wheres.api.event.application.usecase.ConfirmEventParticipationUseCase;
 import com.wheres.api.event.application.usecase.CreateEventUseCase;
 import com.wheres.api.event.application.usecase.FindEventByAliasNameUseCase;
 import com.wheres.api.event.application.usecase.FindEventsByOwnerUseCase;
+import com.wheres.api.event.application.usecase.UpdateEventDetailsUseCase;
+import com.wheres.api.event.application.usecase.UploadEventPhotoUseCase;
 import com.wheres.api.event.infrastructure.presenter.EventPresenter;
+import com.wheres.api.shared.validation.annotation.ValidImageFile;
+import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 
@@ -28,6 +35,8 @@ public class EventController {
     private final CreateEventUseCase createEventUseCase;
     private final FindEventByAliasNameUseCase findEventByAliasNameUseCase;
     private final FindEventsByOwnerUseCase findEventsByOwnerUseCase;
+    private final UpdateEventDetailsUseCase updateEventDetailsUseCase;
+    private final UploadEventPhotoUseCase uploadEventPhotoUseCase;
     private final ConfirmEventParticipationUseCase confirmEventParticipationUseCase;
     private final CancelEventParticipationUseCase cancelEventParticipationUseCase;
     private final EventPresenter eventPresenter;
@@ -36,12 +45,16 @@ public class EventController {
             CreateEventUseCase createEventUseCase,
             FindEventByAliasNameUseCase findEventByAliasNameUseCase,
             FindEventsByOwnerUseCase findEventsByOwnerUseCase,
+            UpdateEventDetailsUseCase updateEventDetailsUseCase,
+            UploadEventPhotoUseCase uploadEventPhotoUseCase,
             ConfirmEventParticipationUseCase confirmEventParticipationUseCase,
             CancelEventParticipationUseCase cancelEventParticipationUseCase,
             EventPresenter eventPresenter) {
         this.createEventUseCase = createEventUseCase;
         this.findEventByAliasNameUseCase = findEventByAliasNameUseCase;
         this.findEventsByOwnerUseCase = findEventsByOwnerUseCase;
+        this.updateEventDetailsUseCase = updateEventDetailsUseCase;
+        this.uploadEventPhotoUseCase = uploadEventPhotoUseCase;
         this.confirmEventParticipationUseCase = confirmEventParticipationUseCase;
         this.cancelEventParticipationUseCase = cancelEventParticipationUseCase;
         this.eventPresenter = eventPresenter;
@@ -83,5 +96,27 @@ public class EventController {
             @PathVariable() @NotBlank String aliasName) {
         cancelEventParticipationUseCase.execute(aliasName);
         return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/protected/events/{aliasName}/patch-details")
+    public ResponseEntity<Void> patchEventDetails(
+            @PathVariable(required = false) @NotBlank String aliasName,
+            @RequestBody(required = false) @Valid UpdateEventDetailsRequestDTO dto) {
+        updateEventDetailsUseCase.execute(aliasName, dto);
+        return ResponseEntity.ok().build();
+    }
+
+    @PatchMapping("/protected/events/{aliasName}/upload-photo")
+    public ResponseEntity<EventProfileResponseDTO> uploadPhoto(
+            @PathVariable(required = false) @NotBlank String aliasName,
+            @RequestParam("file") @ValidImageFile MultipartFile file) throws IOException {
+        FileInput fileInput = new FileInput(
+                file.getInputStream(),
+                file.getOriginalFilename(),
+                file.getContentType()
+        );
+        var result = uploadEventPhotoUseCase.execute(aliasName, fileInput);
+        var dto = eventPresenter.toEventProfileResponseDTO(result.event(), result.isFollowing(), result.isConfirmed());
+        return ResponseEntity.ok(dto);
     }
 }

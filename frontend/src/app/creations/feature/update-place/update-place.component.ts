@@ -46,6 +46,19 @@ export class UpdatePlaceComponent implements OnInit {
   isSaving = false;
   hasOpeningHours = false;
 
+  // Helper getters for nested properties
+  get placeName(): string {
+    return this.place?.profile?.name || this.place?.name || '';
+  }
+
+  get placePhotoUrl(): string | undefined {
+    return this.place?.profile?.photoUrl || this.place?.photoUrl;
+  }
+
+  get placeOpeningHours(): Record<number, unknown[]> | undefined {
+    return this.place?.openingHours || this.place?.openingHoursByDay;
+  }
+
   ngOnInit(): void {
     // Try to get the place from selection service first
     this.place = this.selectionPlaceService.getItem();
@@ -82,20 +95,29 @@ export class UpdatePlaceComponent implements OnInit {
   }
 
   private initializeForm(): void {
+    // Use the nested structure from the API response
+    const name = this.place?.profile?.name || this.place?.name || '';
+    const description = this.place?.profile?.description || this.place?.description || '';
+    const isCommercial = this.place?.filter?.isCommercial ?? this.place?.isCommercial ?? false;
+    const isMobile = this.place?.filter?.isMobile ?? this.place?.isMobile ?? false;
+    const isNature = this.place?.filter?.isNature ?? this.place?.isNature ?? false;
+    const isResidence = this.place?.filter?.isResidence ?? this.place?.isResidence ?? false;
+    const isPublicSpace = this.place?.filter?.isPublicSpace ?? this.place?.isPublicSpace ?? false;
+
     this.editForm = this.fb.group({
-      name: [this.place?.name || '', Validators.required],
-      description: [this.place?.description || ''],
-      isCommercial: [this.place?.isCommercial || false],
-      isMobile: [this.place?.isMobile || false],
-      isNature: [this.place?.isNature || false],
-      isResidence: [this.place?.isResidence || false],
-      isPublicSpace: [this.place?.isPublicSpace || false]
+      name: [name, Validators.required],
+      description: [description],
+      isCommercial: [isCommercial],
+      isMobile: [isMobile],
+      isNature: [isNature],
+      isResidence: [isResidence],
+      isPublicSpace: [isPublicSpace]
     });
   }
 
   private updateHasOpeningHours(): void {
-    this.hasOpeningHours = !!(this.place?.openingHoursByDay && 
-      Object.keys(this.place.openingHoursByDay).length > 0);
+    const openingHours = this.place?.openingHours || this.place?.openingHoursByDay;
+    this.hasOpeningHours = !!(openingHours && Object.keys(openingHours).length > 0);
   }
 
   goBack(): void {
@@ -121,8 +143,15 @@ export class UpdatePlaceComponent implements OnInit {
     this.placeService.uploadPhotoMultipart(this.place.aliasName, file).subscribe({
       next: (response: PlaceResponse) => {
         this.isSaving = false;
-        if (this.place && response?.photoUrl) {
-          this.place.photoUrl = response.photoUrl;
+        if (this.place) {
+          // Update photo URL from nested response structure
+          const newPhotoUrl = response?.profile?.photoUrl || response?.photoUrl;
+          if (newPhotoUrl) {
+            if (this.place.profile) {
+              this.place.profile.photoUrl = newPhotoUrl;
+            }
+            this.place.photoUrl = newPhotoUrl;
+          }
         }
         this.snackBar.open('Foto atualizada com sucesso!', 'Ok', {duration: 3000});
       },
@@ -135,9 +164,29 @@ export class UpdatePlaceComponent implements OnInit {
 
   openOpeningHoursModal(): void {
     if (!this.place) return;
-    this.dialog.open(OpeningHoursModalComponent, {
-      data: {openingHoursByDay: this.place.openingHoursByDay},
+    const openingHours = this.place.openingHours || this.place.openingHoursByDay;
+    const dialogRef = this.dialog.open(OpeningHoursModalComponent, {
+      data: {openingHoursByDay: openingHours, aliasName: this.place.aliasName},
       width: '500px'
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && this.place) {
+        // Save the opening hours to the backend
+        this.isSaving = true;
+        this.placeService.updateOpeningHours(this.place.aliasName, result).subscribe({
+          next: () => {
+            this.isSaving = false;
+            // Reload place data to get updated hours
+            this.loadPlaceByAlias(this.place!.aliasName);
+            this.snackBar.open('Horários atualizados com sucesso!', 'Ok', {duration: 3000});
+          },
+          error: () => {
+            this.isSaving = false;
+            this.snackBar.open('Erro ao atualizar horários', 'Fechar', {duration: 3000});
+          }
+        });
+      }
     });
   }
 
