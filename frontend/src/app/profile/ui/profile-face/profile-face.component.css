@@ -2,8 +2,8 @@
    display: flex;
    justify-content: space-between;
    align-items: flex-start;
-   gap: 20px;
-   /* Aumentei o gap */
+   gap: 24px;
+   /* Espaçamento equilibrado */
    width: 100%;
    flex-wrap: wrap;
  }
@@ -93,6 +93,7 @@
    margin-top: 8px;
    font-size: 15px;
    color: #262626;
+   line-height: 1.5;
  }
 
 

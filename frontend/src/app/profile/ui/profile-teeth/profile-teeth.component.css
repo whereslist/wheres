@@ -3,13 +3,15 @@
   flex-wrap: wrap;
   justify-content: space-evenly;
   margin: 20px;
+  gap: 8px;
 }
 
 .button-panel {
   background-color: rgb(242, 242, 242);
   font-size: 16px;
   max-width: 150px;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.2s ease;
+  border-radius: 8px;
 }
 
 .button-panel.active {

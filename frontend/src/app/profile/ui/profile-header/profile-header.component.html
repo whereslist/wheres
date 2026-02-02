@@ -33,7 +33,7 @@
         <!-- Is Open Indicator -->
         @if (config.showIsOpen) {
         <app-chip label="{{ data.isOpen ? 'Aberto' : 'Fechado' }}" [color]="'transparent'"
-          [textColor]="data.isOpen ? '#57c15c' : '#DC362EFF'" [clickable]="true" tooltip="Ver horários"
+          [textColor]="data.isOpen ? '#4CAF50' : '#e57373'" [clickable]="true" tooltip="Ver horários"
           (clicked)="openOpeningHoursDialog()">
         </app-chip>
         }
