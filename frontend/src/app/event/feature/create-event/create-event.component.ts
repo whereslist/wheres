@@ -148,7 +148,7 @@ export class CreateEventComponent {
         placeholder: 'Buscar lugar cadastrado ou digitar endereço...',
         dataSource: {
           type: 'remote-search',
-          search: (query: string, dependencies?: { [key: string]: any }) => 
+          search: (query: string, dependencies?: { [key: string]: any }) =>
             this.searchUnifiedLocations(query, dependencies)
         },
         trackBy: 'displayName',
@@ -157,7 +157,8 @@ export class CreateEventComponent {
       },
       {
         name: 'startDate',
-        type: 'date',
+        // Use datetime-local so users can enter both date and time manually
+        type: 'datetime-local',
         label: 'Data de início',
         iconPrefix: 'schedule',
         appearance: 'fill',
@@ -167,7 +168,7 @@ export class CreateEventComponent {
       },
       {
         name: 'endDate',
-        type: 'date',
+        type: 'datetime-local',
         label: 'Data de término (Opcional)',
         iconPrefix: 'schedule',
         appearance: 'fill'
@@ -200,8 +201,8 @@ export class CreateEventComponent {
       map(response => {
         const places = (response.results || []).filter((item: any) => item.type === 'places');
         return places.map((place: any): LocationResult => ({
-          displayName: place.addressFormatted 
-            ? `${place.name} - ${place.addressFormatted}` 
+          displayName: place.addressFormatted
+            ? `${place.name} - ${place.addressFormatted}`
             : place.name,
           displaySecondary: place.addressFormatted || '',
           isPlace: true,
@@ -250,12 +251,44 @@ export class CreateEventComponent {
       return undefined;
     }
 
-    const date = value instanceof Date ? value : new Date(value);
-    if (isNaN(date.getTime())) {
-      return undefined;
+    // If the control provided a 'datetime-local' string (e.g. '2026-02-01T18:30'),
+    // it's already in local date-time format and backend expects a LocalDateTime-like
+    // string (no timezone). Accept and normalize it.
+    if (typeof value === 'string') {
+      // Accept both date-only and datetime-local inputs.
+      const dateTimeLocalRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/;
+      const dateOnlyRegex = /^\d{4}-\d{2}-\d{2}$/;
+      if (dateTimeLocalRegex.test(value)) {
+        // Ensure seconds present
+        return value.length === 16 ? value + ':00' : value;
+      } else if (dateOnlyRegex.test(value)) {
+        // Convert date-only to start of day
+        return value + 'T00:00:00';
+      }
+      // Fallback: try parsing to Date and then format as local LocalDateTime string
+      const parsed = new Date(value);
+      if (isNaN(parsed.getTime())) {
+        return undefined;
+      }
+      return this.toLocalDateTimeString(parsed);
     }
 
-    return date.toISOString();
+    if (value instanceof Date) {
+      return this.toLocalDateTimeString(value);
+    }
+
+    return undefined;
+  }
+
+  private toLocalDateTimeString(d: Date): string {
+    const pad = (n: number) => n.toString().padStart(2, '0');
+    const year = d.getFullYear();
+    const month = pad(d.getMonth() + 1);
+    const day = pad(d.getDate());
+    const hours = pad(d.getHours());
+    const minutes = pad(d.getMinutes());
+    const seconds = pad(d.getSeconds());
+    return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
   }
 
   private transformFormData(data: any): NewEventDto {
@@ -271,7 +304,7 @@ export class CreateEventComponent {
 
     // Extract location data from the unified location field
     const location: LocationResult | undefined = data?.location;
-    
+
     let placeAliasName: string | undefined;
     let address: any | undefined;
 
@@ -283,16 +316,16 @@ export class CreateEventComponent {
         // User selected a geocoded address - build the address DTO
         const geo = location.geocodingData;
         const context = geo.context || {};
-        
+
         // Get country and region from form dependencies
         const countryCode = data?.country?.countryCode;
         const regionCode = data?.region?.regionShortCode;
-        
+
         let streetName = '';
         if (geo.featureType === 'street') {
           streetName = geo.name;
         }
-        
+
         address = {
           latitude: geo.latitude,
           longitude: geo.longitude,

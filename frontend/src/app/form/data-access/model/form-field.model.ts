@@ -1,6 +1,6 @@
-import {ValidatorConfigModel} from "./validator-config.model";
-import {Observable} from "rxjs";
-import {AsyncValidatorConfigModel} from "./async-validator-config.model";
+import { ValidatorConfigModel } from "./validator-config.model";
+import { Observable } from "rxjs";
+import { AsyncValidatorConfigModel } from "./async-validator-config.model";
 
 /**
  * @interface StaticDataSource
@@ -69,18 +69,19 @@ export interface FormFieldModel {
 
   /** The type of input control to render. */
   type:
-    'text' |
-    'date' |
-    'password' |
-    'select' |
-    'autocomplete' |
-    'checkbox' |
-    'textarea' |
-    'radio' |
-    'photo' |
-    'map' |
-    'rating' |
-    'slider';
+  'text' |
+  'date' |
+  'datetime-local' |
+  'password' |
+  'select' |
+  'autocomplete' |
+  'checkbox' |
+  'textarea' |
+  'radio' |
+  'photo' |
+  'map' |
+  'rating' |
+  'slider';
 
   /** The text that appears as the label for the form field. */
   label: string;
