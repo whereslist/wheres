@@ -1,13 +1,13 @@
 package com.wheres.api.event.application.usecase;
 
 import com.wheres.api.address.application.dto.NewAddressDTO;
-import com.wheres.api.address.domain.model.Address;
-import com.wheres.api.address.domain.repository.AddressRepository;
+import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.event.application.dto.UpdateEventAddressDTO;
-import com.wheres.api.event.application.event.EventSavedEvent;
-import com.wheres.api.event.domain.model.Event;
+import com.wheres.api.event.domain.event.EventSavedEvent;
+import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.domain.repository.EventRepository;
-import com.wheres.api.place.domain.model.Place;
+import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +25,7 @@ public class UpdateEventAddressUseCase {
 
     private final EventRepository eventRepository;
     private final PlaceRepository placeRepository;
-    private final AddressRepository addressRepository;
+    private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
     private final ApplicationEventPublisher eventPublisher;
 
     @Transactional
@@ -34,7 +34,7 @@ public class UpdateEventAddressUseCase {
                 .orElseThrow(() -> new EntityNotFoundException("Event not found: " + aliasName));
 
         // Verify ownership
-        if (event.getOrganizer() == null || !event.getOrganizer().getAccount().getId().equals(accountId)) {
+        if (event.getOwnerAccountId() == null || !event.getOwnerAccountId().equals(accountId)) {
             throw new AccessDeniedException("You are not the organizer of this event");
         }
 
@@ -52,25 +52,11 @@ public class UpdateEventAddressUseCase {
             event.setPlace(place);
             event.setAddress(place.getAddress());
         } else if (dto.address() != null) {
-            // Event has a standalone address
-            NewAddressDTO addressDTO = dto.address();
-            Address newAddress = Address.builder()
-                    .formatted(addressDTO.formattedAddress())
-                    .country(addressDTO.countryCode())
-                    .state(addressDTO.regionCode())
-                    .city(addressDTO.cityName())
-                    .neighborhood(addressDTO.neighborhoodName())
-                    .street(addressDTO.streetName())
-                    .number(addressDTO.number())
-                    .complement(addressDTO.unitNumber())
-                    .postalCode(addressDTO.postalCode())
-                    .latitude(addressDTO.latitude())
-                    .longitude(addressDTO.longitude())
-                    .build();
-
-            Address savedAddress = addressRepository.save(newAddress);
-            event.setPlace(null);
-            event.setAddress(savedAddress);
+        // Event has a standalone address
+        NewAddressDTO addressDTO = dto.address();
+        Address savedAddress = findOrCreateAddressUseCase.execute(addressDTO);
+        event.setPlace(null);
+        event.setAddress(savedAddress);
         }
 
         Event savedEvent = eventRepository.save(event);

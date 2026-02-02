@@ -1,10 +1,10 @@
 package com.wheres.api.place.application.usecase;
 
 import com.wheres.api.address.application.dto.NewAddressDTO;
-import com.wheres.api.address.domain.model.Address;
-import com.wheres.api.address.domain.repository.AddressRepository;
-import com.wheres.api.place.application.event.PlaceSavedEvent;
-import com.wheres.api.place.domain.model.Place;
+import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
+import com.wheres.api.place.domain.event.PlaceSavedEvent;
+import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +20,7 @@ import java.util.UUID;
 public class UpdatePlaceAddressUseCase {
 
     private final PlaceRepository placeRepository;
-    private final AddressRepository addressRepository;
+    private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
     private final ApplicationEventPublisher eventPublisher;
 
     @Transactional
@@ -29,26 +29,12 @@ public class UpdatePlaceAddressUseCase {
                 .orElseThrow(() -> new EntityNotFoundException("Place not found: " + aliasName));
 
         // Verify ownership
-        if (place.getOwner() == null || !place.getOwner().getAccount().getId().equals(accountId)) {
+        if (place.getPlaceOwner() == null || place.getPlaceOwner().getAccount() == null || !place.getPlaceOwner().getAccount().getId().equals(accountId)) {
             throw new AccessDeniedException("You are not the owner of this place");
         }
 
-        // Create new address from DTO
-        Address newAddress = Address.builder()
-                .formatted(addressDTO.formattedAddress())
-                .country(addressDTO.countryCode())
-                .state(addressDTO.regionCode())
-                .city(addressDTO.cityName())
-                .neighborhood(addressDTO.neighborhoodName())
-                .street(addressDTO.streetName())
-                .number(addressDTO.number())
-                .complement(addressDTO.unitNumber())
-                .postalCode(addressDTO.postalCode())
-                .latitude(addressDTO.latitude())
-                .longitude(addressDTO.longitude())
-                .build();
-
-        Address savedAddress = addressRepository.save(newAddress);
+        // Create or find address from DTO
+        Address savedAddress = findOrCreateAddressUseCase.execute(addressDTO);
 
         // Update place with new address
         place.setAddress(savedAddress);
