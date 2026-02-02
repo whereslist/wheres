@@ -118,7 +118,8 @@ public class CreatePlaceUseCase {
             eventPublisher.publishEvent(new AccountUpdatedEvent(savedAccount));
         }
 
-        eventPublisher.publishEvent(new PlaceSavedEvent(newPlace));
-        return placeRepository.save(newPlace);
+        Place savedPlace = placeRepository.save(newPlace);
+        eventPublisher.publishEvent(new PlaceSavedEvent(savedPlace));
+        return savedPlace;
     }
 }
