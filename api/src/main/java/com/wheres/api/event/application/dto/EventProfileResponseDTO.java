@@ -1,5 +1,6 @@
 package com.wheres.api.event.application.dto;
 
+import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.event.domain.model.EventStatus;
 import com.wheres.api.event.domain.model.EventType;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
@@ -22,6 +23,7 @@ public record EventProfileResponseDTO(
         String placeAliasName,
         String placeName,
         String addressFormatted,
+        AddressResponseDTO address,
         boolean isPast,
         boolean isFull,
         boolean isHappening,

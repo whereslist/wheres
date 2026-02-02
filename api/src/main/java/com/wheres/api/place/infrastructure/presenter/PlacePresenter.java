@@ -1,5 +1,6 @@
 package com.wheres.api.place.infrastructure.presenter;
 
+import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.place.application.dto.PlaceFilterDTO;
 import com.wheres.api.place.application.dto.PlaceProfileResponseDTO;
 import com.wheres.api.place.domain.entity.Place;
@@ -49,16 +50,61 @@ public class PlacePresenter {
 
         var reviewSummaryDto = reviewPresenter.toReviewSummaryDTO(place.getReviewSummary());
 
+        // Build address response DTO
+        var addressDto = buildAddressResponseDTO(place);
+
         return new PlaceProfileResponseDTO(
                 profileDto,
                 place.getAliasName(),
                 place.getCategoryName(currentUserLocale),
                 place.getAddress().getFormattedAddress(),
+                addressDto,
                 place.isOpen(),
                 filterDto,
                 place.getOpeningHours(),
                 reviewSummaryDto,
                 isFollowing
+        );
+    }
+
+    private AddressResponseDTO buildAddressResponseDTO(Place place) {
+        var address = place.getAddress();
+        if (address == null) {
+            return null;
+        }
+
+        AddressResponseDTO.CountryDTO countryDto = null;
+    if (address.getCountry() != null) {
+        var locale = LocaleContextHolder.getLocale();
+        countryDto = new AddressResponseDTO.CountryDTO(
+            address.getCountry().getCountryCode(),
+            address.getCountry().getCountryCodeAlpha2(),
+            address.getCountry().getName(locale)
+        );
+    }
+
+        AddressResponseDTO.RegionDTO regionDto = null;
+        var region = address.getRegion();
+        if (region == null && address.getStreet() != null && address.getStreet().getCity() != null) {
+            region = address.getStreet().getCity().getRegion();
+        }
+        if (region != null) {
+            var locale = LocaleContextHolder.getLocale();
+            regionDto = new AddressResponseDTO.RegionDTO(
+                    region.getRegionShortCode(),
+                    region.getName(locale)
+            );
+        }
+
+        return new AddressResponseDTO(
+                address.getId(),
+                address.getFormattedAddress(),
+                address.getLatitude(),
+                address.getLongitude(),
+                address.getNumber(),
+                address.getUnitNumber(),
+                countryDto,
+                regionDto
         );
     }
 

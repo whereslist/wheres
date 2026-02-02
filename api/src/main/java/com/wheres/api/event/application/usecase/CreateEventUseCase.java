@@ -1,7 +1,10 @@
 package com.wheres.api.event.application.usecase;
 
 import com.wheres.api.account.domain.entity.Account;
+import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.gateway.AccountGateway;
+import com.wheres.api.account.domain.model.Role;
+import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.application.usecase.CheckAliasAvailabilityUseCase;
@@ -34,6 +37,7 @@ public class CreateEventUseCase {
     private final AliasGenerator aliasGenerator;
     private final ApplicationEventPublisher eventPublisher;
     private final AccountGateway accountGateway;
+    private final AccountRepository accountRepository;
     private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
 
     public CreateEventUseCase(
@@ -43,6 +47,7 @@ public class CreateEventUseCase {
             AliasGenerator aliasGenerator,
             ApplicationEventPublisher eventPublisher,
             AccountGateway accountGateway,
+            AccountRepository accountRepository,
             FindOrCreateAddressUseCase findOrCreateAddressUseCase) {
         this.eventRepository = eventRepository;
         this.placeRepository = placeRepository;
@@ -50,14 +55,15 @@ public class CreateEventUseCase {
         this.aliasGenerator = aliasGenerator;
         this.eventPublisher = eventPublisher;
         this.accountGateway = accountGateway;
+        this.accountRepository = accountRepository;
         this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
     }
 
     @Transactional
     public Event execute(NewEventDTO dto) {
-        UUID ownerAccountId = accountGateway.getSessionAccount()
-                .map(Account::getId)
+        Account account = accountGateway.getSessionAccount()
                 .orElseThrow(() -> new IllegalStateException("User must be authenticated to create an event"));
+        UUID ownerAccountId = account.getId();
 
         if (dto.startDate() != null && dto.endDate() != null && dto.endDate().isBefore(dto.startDate())) {
             throw new IllegalArgumentException("End date must be after start date");
@@ -105,6 +111,14 @@ public class CreateEventUseCase {
                 .place(place)
                 .address(address)
                 .build();
+
+        // Assign EVENT_ORGANIZER role to the user if they don't have it yet
+        if (!account.getRoles().contains(Role.ROLE_EVENT_ORGANIZER)) {
+            account.addRole(Role.ROLE_EVENT_ORGANIZER);
+            Account savedAccount = accountRepository.save(account);
+            // Publish event to refresh all user sessions with updated roles
+            eventPublisher.publishEvent(new AccountUpdatedEvent(savedAccount));
+        }
 
         Event savedEvent = eventRepository.save(newEvent);
         eventPublisher.publishEvent(new EventSavedEvent(savedEvent));

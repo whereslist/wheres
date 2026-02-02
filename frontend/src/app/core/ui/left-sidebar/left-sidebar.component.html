@@ -1,59 +1,36 @@
-<div
-  class="left-sidebar-container"
-  [class.collapsed]="(isSidebarCollapsed$ | async) ?? false"
->
+<div class="left-sidebar-container" [class.collapsed]="(isSidebarCollapsed$ | async) ?? false">
   @for (item of filteredSidebarItems(); track item.text) {
-    <app-button
-      [text]="item.text"
-      [icon]="item.icon"
-      [appearance]="item.appearance ?? 'default'"
-      [theme]="item.theme"
-      [link]="item.type === 'link' ? item.link : undefined"
-      [exactLink]="item.type === 'link' ? item.exactLink ?? false : false"
-      (action)="item.type === 'action' ? item.action() : null"
-      [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
-    </app-button>
+  <app-button [text]="item.text" [icon]="item.icon" [appearance]="item.appearance ?? 'default'" [theme]="item.theme"
+    [link]="item.type === 'link' ? item.link : undefined"
+    [exactLink]="item.type === 'link' ? item.exactLink ?? false : false"
+    (action)="item.type === 'action' ? item.action() : null" [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+  </app-button>
   }
 
   @if (isMoreSectionExpanded()) {
-    <div class="expanded-section">
-      <app-button
-        link="/settings"
-        icon="settings"
-        [linkUnderline]="false"
-        appearance="pill"
-        text="Configurações"
-        [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
-      </app-button>
-
-      <app-button
-        link="/create"
-        icon="add"
-        appearance="pill"
-        [linkUnderline]="false"
-        text="Crie algo"
-        [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
-      </app-button>
-
-      <app-button
-        link="/following"
-        icon="people"
-        appearance="pill"
-        [linkUnderline]="false"
-        text="Seguindo"
-        [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
-      </app-button>
-    </div>
-  }
-  @if(this.isLoggedIn()){
-    <app-button
-      [icon]="this.isMoreSectionExpanded() ? 'expand_less' : 'more_horiz'"
-      [appearance]="'pill'"
-      [text]="this.isMoreSectionExpanded() ? 'Menos' : 'Mais'"
-      [style]="'basic'"
-      (action)="toggleMoreSection()"
+  <div class="expanded-section">
+    <app-button link="/settings" icon="settings" [linkUnderline]="false" appearance="pill" text="Configurações"
       [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
     </app-button>
+
+    <app-button link="/create" icon="add" appearance="pill" [linkUnderline]="false" text="Crie algo"
+      [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+    </app-button>
+
+    <app-button link="/my-creations" icon="folder" appearance="pill" [linkUnderline]="false" text="Minhas criações"
+      [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+    </app-button>
+
+    <app-button link="/following" icon="people" appearance="pill" [linkUnderline]="false" text="Seguindo"
+      [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+    </app-button>
+  </div>
+  }
+  @if(this.isLoggedIn()){
+  <app-button [icon]="this.isMoreSectionExpanded() ? 'expand_less' : 'more_horiz'" [appearance]="'pill'"
+    [text]="this.isMoreSectionExpanded() ? 'Menos' : 'Mais'" [style]="'basic'" (action)="toggleMoreSection()"
+    [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
+  </app-button>
   }
 
 </div>

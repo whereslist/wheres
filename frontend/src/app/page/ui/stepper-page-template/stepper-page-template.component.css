@@ -1,0 +1,242 @@
+/* Stepper Page Template Styles - Universal Edit Model */
+
+.stepper-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--mat-app-background-color, #fafafa);
+}
+
+/* Fixed Header */
+.stepper-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: var(--mat-app-surface, #ffffff);
+  border-bottom: 1px solid var(--mat-divider-color, rgba(0, 0, 0, 0.12));
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--mat-app-on-surface, rgba(0, 0, 0, 0.87));
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.save-button {
+  min-width: 100px;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 8px 24px;
+}
+
+/* Page Description */
+.page-description {
+  padding: 16px 24px;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--mat-app-on-surface-variant, rgba(0, 0, 0, 0.6));
+  background-color: var(--mat-app-surface, #ffffff);
+  border-bottom: 1px solid var(--mat-divider-color, rgba(0, 0, 0, 0.08));
+}
+
+/* Stepper Content */
+.stepper-content {
+  flex: 1;
+  padding: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Step Label Styles */
+.step-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.step-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  color: var(--mat-primary-color, #3f51b5);
+}
+
+.step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--mat-app-on-surface, rgba(0, 0, 0, 0.87));
+}
+
+.step-description {
+  font-size: 0.875rem;
+  color: var(--mat-app-on-surface-variant, rgba(0, 0, 0, 0.6));
+}
+
+/* Step Content */
+.step-content {
+  padding: 16px 0;
+}
+
+/* Step Actions */
+.step-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mat-divider-color, rgba(0, 0, 0, 0.08));
+}
+
+.step-nav-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  min-height: 44px;
+  padding: 8px 20px;
+}
+
+.submit-button {
+  min-width: 120px;
+}
+
+/* Universal Design: Large touch targets and readable text */
+::ng-deep .stepper-page {
+  /* Ensure all inputs have proper font size to prevent iOS zoom */
+  mat-form-field input,
+  mat-form-field textarea,
+  mat-form-field mat-select {
+    font-size: 1rem !important;
+  }
+
+  /* Labels always visible above fields */
+  mat-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: block;
+  }
+
+  /* Larger form fields for better accessibility */
+  mat-form-field {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  /* Better contrast for hints */
+  mat-hint {
+    font-size: 0.8125rem;
+    color: var(--mat-app-on-surface-variant, rgba(0, 0, 0, 0.6));
+  }
+
+  /* Stepper improvements */
+  .mat-vertical-stepper-header {
+    padding: 16px 24px;
+  }
+
+  .mat-vertical-content-container {
+    margin-left: 36px;
+    border-left: 2px solid var(--mat-divider-color, rgba(0, 0, 0, 0.12));
+  }
+
+  .mat-vertical-stepper-content {
+    padding: 0 16px 16px 16px;
+  }
+
+  /* Step number indicators */
+  .mat-step-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  /* Active step highlight */
+  .mat-step-header.mat-step-active {
+    background-color: rgba(var(--mat-primary-rgb, 63, 81, 181), 0.04);
+  }
+
+  /* Completed step checkmark */
+  .mat-step-icon-state-done {
+    background-color: var(--mat-primary-color, #3f51b5);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .stepper-header {
+    padding: 8px 12px;
+  }
+
+  .header-title {
+    font-size: 1.1rem;
+  }
+
+  .stepper-content {
+    padding: 16px;
+  }
+
+  .step-actions {
+    flex-direction: column;
+  }
+
+  .step-nav-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  ::ng-deep .stepper-page {
+    .mat-vertical-content-container {
+      margin-left: 24px;
+    }
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .stepper-header {
+    border-bottom-width: 2px;
+  }
+
+  .step-actions {
+    border-top-width: 2px;
+  }
+
+  ::ng-deep .stepper-page {
+    .mat-vertical-content-container {
+      border-left-width: 3px;
+    }
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  ::ng-deep .stepper-page {
+    .mat-vertical-stepper-content {
+      transition: none;
+    }
+  }
+}

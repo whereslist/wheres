@@ -4,6 +4,30 @@ import {Observable} from 'rxjs';
 import {environment} from '../../../environments/environment';
 import {EventProfileResponse} from './model/event-profile-response';
 import {NewEventDto} from './model/new-event.dto';
+import {NewAddressDto} from "../../address/data-access/model/new-address.dto";
+
+/**
+ * DTO for updating event details
+ */
+export interface UpdateEventDetailsDto {
+  name?: string;
+  description?: string;
+  aliasName?: string;
+  addressFormatted?: string;
+  startDate?: string;
+  endDate?: string;
+  capacity?: number;
+  externalUrl?: string;
+}
+
+/**
+ * DTO for updating event address/location
+ */
+export interface UpdateEventAddressDto {
+  placeId?: string;
+  placeAliasName?: string;
+  address?: NewAddressDto;
+}
 
 @Injectable({providedIn: 'root'})
 export class EventService {
@@ -11,6 +35,13 @@ export class EventService {
   private url = environment.BASE_URL;
 
   constructor(private httpClient: HttpClient) {
+  }
+
+  /**
+   * Get events owned by the current user
+   */
+  getEventsByOwner(): Observable<EventProfileResponse[]> {
+    return this.httpClient.get<EventProfileResponse[]>(`${this.url}/private/events`);
   }
 
   findByAliasName(aliasName: string): Observable<EventProfileResponse> {
@@ -21,12 +52,42 @@ export class EventService {
     return this.httpClient.post<void>(`${this.url}/auth/events`, record);
   }
 
+  /**
+   * Update event details
+   */
+  updateDetails(aliasName: string, data: UpdateEventDetailsDto): Observable<void> {
+    return this.httpClient.patch<void>(`${this.url}/protected/events/${aliasName}/patch-details`, data);
+  }
+
+  /**
+   * Upload event photo
+   */
+  uploadPhoto(aliasName: string, file: File): Observable<EventProfileResponse> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.httpClient.patch<EventProfileResponse>(
+      `${this.url}/protected/events/${aliasName}/upload-photo`,
+      formData
+    );
+  }
+
   confirmParticipation(aliasName: string): Observable<void> {
     return this.httpClient.post<void>(`${this.url}/auth/events/${aliasName}/confirm`, {});
   }
 
   cancelParticipation(aliasName: string): Observable<void> {
     return this.httpClient.delete<void>(`${this.url}/auth/events/${aliasName}/confirm`);
+  }
+
+  /**
+   * Update event address/location
+   * Can either link to an existing place or set a standalone address
+   */
+  updateAddress(aliasName: string, addressDto: UpdateEventAddressDto): Observable<EventProfileResponse> {
+    return this.httpClient.patch<EventProfileResponse>(
+      `${this.url}/protected/events/${aliasName}/address`,
+      addressDto
+    );
   }
 
 }

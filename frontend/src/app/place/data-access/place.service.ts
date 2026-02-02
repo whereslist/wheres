@@ -4,6 +4,15 @@ import {environment} from 'src/environments/environment';
 import {NewPlaceDto} from './new-place.dto';
 import {Observable} from 'rxjs';
 import {ReviewResponseDto} from "../../review/data-access/model/review-response.dto";
+import {PlaceResponse} from './place-response';
+import {NewAddressDto} from "../../address/data-access/model/new-address.dto";
+
+/**
+ * Response from photo upload endpoint
+ */
+export interface PhotoUploadResponse {
+  photoUrl: string;
+}
 
 @Injectable({providedIn: 'root'})
 export class PlaceService {
@@ -13,12 +22,12 @@ export class PlaceService {
   constructor(private httpClient: HttpClient) {
   }
 
-  getPlacesByPlaceOwner(): Observable<any> {
-    return this.httpClient.get<any>(`${this.url}/private/places`)
+  getPlacesByPlaceOwner(): Observable<PlaceResponse[]> {
+    return this.httpClient.get<PlaceResponse[]>(`${this.url}/private/places`)
   }
 
-  findByAliasName(aliasName: string): Observable<any> {
-    return this.httpClient.get<any>(`${this.url}/public/places/by-alias/${aliasName}`);
+  findByAliasName(aliasName: string): Observable<PlaceResponse> {
+    return this.httpClient.get<PlaceResponse>(`${this.url}/public/places/by-alias/${aliasName}`);
   }
 
   create(record: NewPlaceDto): Observable<NewPlaceDto> {
@@ -33,6 +42,18 @@ export class PlaceService {
       `${this.url}/protected/places/${aliasName}/upload-photo`,
       file,
       {responseType: 'text' as 'json'}
+    );
+  }
+
+  /**
+   * Upload photo using multipart form data (proper format for backend)
+   */
+  uploadPhotoMultipart(aliasName: string, file: File): Observable<PlaceResponse> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.httpClient.patch<PlaceResponse>(
+      `${this.url}/protected/places/${aliasName}/upload-photo`,
+      formData
     );
   }
 
@@ -52,4 +73,51 @@ export class PlaceService {
     return this.httpClient.get<ReviewResponseDto | null>(`${this.url}/auth/places/${aliasName}/my-review`);
   }
 
+  /**
+   * Update place details (name, description, category, characteristics)
+   */
+  updateDetails(aliasName: string, data: UpdatePlaceDetailsDto): Observable<void> {
+    return this.httpClient.patch<void>(`${this.url}/protected/places/${aliasName}/patch-name`, data);
+  }
+
+  /**
+   * Update place opening hours
+   */
+  updateOpeningHours(aliasName: string, openingHours: OpeningHourDto[]): Observable<void> {
+    return this.httpClient.put<void>(`${this.url}/protected/places/${aliasName}/opening-hours`, openingHours);
+  }
+
+  /**
+   * Update place address using NewAddressDTO
+   */
+  updateAddress(aliasName: string, address: NewAddressDto): Observable<PlaceResponse> {
+    return this.httpClient.patch<PlaceResponse>(`${this.url}/protected/places/${aliasName}/address`, address);
+  }
+
+}
+
+/**
+ * DTO for updating place details
+ */
+export interface UpdatePlaceDetailsDto {
+  name?: string;
+  description?: string;
+  aliasName?: string;
+  category?: string;
+  addressFormatted?: string;
+  isCommercial?: boolean;
+  isMobile?: boolean;
+  isNature?: boolean;
+  isResidence?: boolean;
+  isPublicSpace?: boolean;
+  categoryId?: number;
+}
+
+/**
+ * DTO for opening hour
+ */
+export interface OpeningHourDto {
+  dayOfWeek: number;
+  openingTime: string;
+  closingTime: string;
 }

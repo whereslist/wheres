@@ -212,7 +212,7 @@ export class CreatePlaceComponent {
   private transformFormData(data: any): NewPlaceDto {
     const addressSuggestion = data.address;
     let streetName = '';
-    if(addressSuggestion.featureType === 'street') {
+    if(addressSuggestion?.featureType === 'street') {
       streetName = addressSuggestion.name;
     }
     let newAddress: NewAddressDto | undefined = undefined;
@@ -248,7 +248,7 @@ export class CreatePlaceComponent {
 
   public onSuccess = () => {
     this._snackBar.open('Lugar criado com sucesso.', 'Ok');
-    this.navigationService.navigate('/login');
+    this.navigationService.navigate('/feed');
   };
 
   public onError = () => {

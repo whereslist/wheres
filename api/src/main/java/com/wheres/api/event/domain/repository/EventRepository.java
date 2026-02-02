@@ -57,6 +57,11 @@ public interface EventRepository {
     List<Event> findUpcomingEvents(LocalDateTime afterDate);
 
     /**
+     * Lists events by owner account ID.
+     */
+    List<Event> findByOwnerAccountId(UUID ownerAccountId);
+
+    /**
      * Deletes an event.
      */
     void delete(Event event);
