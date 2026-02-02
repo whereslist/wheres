@@ -1,5 +1,5 @@
 import {Component, Inject, inject} from '@angular/core';
-import {CommonModule} from '@angular/common';
+
 import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from '@angular/material/dialog';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
@@ -11,13 +11,12 @@ import {Router} from "@angular/router";
 @Component({
   selector: 'app-profile-share-modal',
   imports: [
-    CommonModule,
     MatDialogModule,
     MatButtonModule,
     MatIconModule,
     QRCodeComponent,
     ModalLayoutComponent
-  ],
+],
   templateUrl: './profile-share-modal.component.html',
   styleUrl: './profile-share-modal.component.css'
 })

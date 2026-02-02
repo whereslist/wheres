@@ -2,11 +2,11 @@
 import { Component, Input, forwardRef } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
-import { CommonModule } from '@angular/common';
+
 
 @Component({
   selector: 'app-star-rating-input',
-  imports: [CommonModule, MatIconModule],
+  imports: [MatIconModule],
   templateUrl: './star-rating-input.component.html',
   styleUrls: ['./star-rating-input.component.css'],
   providers: [

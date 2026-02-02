@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, DestroyRef, inject, Input, OnInit} from '@angular/core';
-import {AsyncPipe, CommonModule} from "@angular/common";
+import { AsyncPipe, CommonModule } from "@angular/common";
 import {AbstractControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {MatAutocompleteModule, MatAutocompleteTrigger} from "@angular/material/autocomplete";
 import {MatInputModule} from "@angular/material/input";

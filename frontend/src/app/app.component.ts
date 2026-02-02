@@ -1,6 +1,6 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {ActivatedRoute, NavigationEnd, Router, RouterOutlet} from '@angular/router';
-import {CommonModule} from "@angular/common";
+
 import {SharedAccountService} from "./account/data-access/shared-account.service";
 import {LocalStorageService} from "./shared/data-access/local-storage.service";
 import {map, mergeMap} from "rxjs";
@@ -14,12 +14,11 @@ import {BreakpointObserver, Breakpoints} from "@angular/cdk/layout";
 @Component({
   selector: 'app-root',
   imports: [
-    CommonModule,
     MainLayoutComponent,
     PublicLayoutComponent,
     RouterOutlet,
     SettingsLayoutComponent
-  ],
+],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })

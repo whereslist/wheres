@@ -1,5 +1,5 @@
 import {Component, inject, Input} from '@angular/core';
-import {CommonModule} from "@angular/common";
+
 import {ProfileTeethComponent} from "../profile-teeth/profile-teeth.component";
 import {ProfileData} from "../../data-access/model/profile-data";
 import {ProfileConfigModel} from "../../data-access/model/profile-config.model";
@@ -11,11 +11,10 @@ import {ProfileHeaderComponent} from "../profile-header/profile-header.component
 @Component({
   selector: 'app-profile',
   imports: [
-    CommonModule,
     ProfileFaceComponent,
     ProfileHeaderComponent,
     ProfileTeethComponent
-  ],
+],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css'
 })

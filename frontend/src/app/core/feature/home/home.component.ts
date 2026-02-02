@@ -1,7 +1,7 @@
 import {Component} from '@angular/core';
 
 import {MatButtonModule} from '@angular/material/button';
-import {CommonModule} from '@angular/common';
+
 import {SearchInputComponent} from '../../../search/feature/search-input/search-input.component';
 import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 
@@ -9,10 +9,9 @@ import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-lo
   selector: 'home',
   imports: [
     MatButtonModule,
-    CommonModule,
     WheresLogoComponent,
     SearchInputComponent
-  ],
+],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

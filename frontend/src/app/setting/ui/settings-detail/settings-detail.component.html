@@ -4,44 +4,46 @@
     #drawer
     [mode]="drawerMode"
     [opened]="!isMobile"
-  >
+    >
     <mat-nav-list>
       <h2 class="settings-title">Configurações</h2>
       <mat-list-item
         (click)="isMobile && drawer.close()"
         routerLink="/settings/my-account"
         routerLinkActive="active-link"
-      >
+        >
         Minha conta
       </mat-list-item>
       <mat-list-item
         (click)="isMobile && drawer.close()"
         routerLink="/settings/my-profile"
         routerLinkActive="active-link"
-      >
+        >
         Meu perfil pessoal
       </mat-list-item>
       <mat-list-item
         (click)="isMobile && drawer.close()"
         routerLink="/settings/my-security"
         routerLinkActive="active-link"
-      >
+        >
         Segurança
       </mat-list-item>
       <mat-list-item
         (click)="isMobile && drawer.close()"
         routerLink="/settings/following"
         routerLinkActive="active-link"
-      >
+        >
         Seguindo
       </mat-list-item>
     </mat-nav-list>
   </mat-drawer>
 
   <mat-drawer-content class="settings-content">
-    <button *ngIf="isMobile" mat-icon-button (click)="drawer.toggle()">
-      <mat-icon>menu</mat-icon>
-    </button>
+    @if (isMobile) {
+      <button mat-icon-button (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+    }
 
     <router-outlet></router-outlet>
   </mat-drawer-content>

@@ -7,16 +7,15 @@ import {NavigationService} from "../../../shared/data-access/navigation.service"
 import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {Observable} from "rxjs";
-import {CommonModule} from "@angular/common";
+
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {NationalityService} from "../../../nationality/data-access/nationality.service";
 
 @Component({
   selector: 'app-create-account',
   imports: [
-    CommonModule,
     DynamicPageComponent
-  ],
+],
   templateUrl: './create-account.component.html',
   styleUrl: './create-account.component.css'
 })

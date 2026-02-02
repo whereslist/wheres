@@ -17,13 +17,13 @@ import {FormFieldModel, ReverseGeocodeDataSource} from "../../data-access/model/
 import {GeocodingSuggestionDto} from "../../../geocoding/data-access/model/geocoding-suggestion.dto";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 
-import {CommonModule} from "@angular/common";
+
 import {BehaviorSubject, startWith} from "rxjs";
 
 @Component({
   selector: 'app-control-map-picker',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './control-map-picker.component.html',
   styleUrl: './control-map-picker.component.css'
 })

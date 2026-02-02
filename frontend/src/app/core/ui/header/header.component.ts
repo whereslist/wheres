@@ -1,7 +1,7 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {MatToolbarModule} from '@angular/material/toolbar';
 
-import {CommonModule} from '@angular/common';
+
 import {ActivatedRoute, NavigationEnd, Router, RouterLink} from '@angular/router';
 import {SearchInputComponent} from '../../../search/feature/search-input/search-input.component';
 import {MatButton, MatButtonModule} from "@angular/material/button";
@@ -19,7 +19,6 @@ import {AuthenticationService} from "../../../authentication/data-access/authent
 @Component({
   selector: 'app-header',
   imports: [
-    CommonModule,
     MatToolbarModule,
     SearchInputComponent,
     RouterLink,
@@ -33,7 +32,7 @@ import {AuthenticationService} from "../../../authentication/data-access/authent
     MatTooltipModule,
     MatSlideToggleModule,
     AvatarComponent
-  ],
+],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })

@@ -1,4 +1,4 @@
-import {importProvidersFrom} from '@angular/core';
+import {importProvidersFrom, provideZoneChangeDetection} from '@angular/core';
 import {bootstrapApplication, BrowserModule} from '@angular/platform-browser';
 import {AppComponent} from './app/app.component';
 
@@ -11,7 +11,7 @@ import {authInterceptor} from "./app/core/data-access/auth.interceptor";
 
 bootstrapApplication(AppComponent, {
   providers: [
-    importProvidersFrom(BrowserModule),
+    provideZoneChangeDetection(),importProvidersFrom(BrowserModule),
     provideHttpClient(withFetch(), withInterceptors([credentialInterceptor, authInterceptor])),
     provideHttpClient(withInterceptorsFromDi()),
     provideRouter(APP_ROUTES), {provide: TitleStrategy, useClass: TemplatePageTitleStrategy}

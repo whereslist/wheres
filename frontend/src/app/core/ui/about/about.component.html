@@ -26,14 +26,16 @@
 
       </div>
       <div class="features">
-        <div *ngFor="let feature of features; let i = index"
-             class="feature-card"
-             (click)="scrollToSection(i)">
-          <span class="emoji">{{ feature.emoji }}</span>
-          <h2>{{ feature.title }}</h2>
-        </div>
+        @for (feature of features; track feature; let i = $index) {
+          <div
+            class="feature-card"
+            (click)="scrollToSection(i)">
+            <span class="emoji">{{ feature.emoji }}</span>
+            <h2>{{ feature.title }}</h2>
+          </div>
+        }
         <div class="feature-card"
-             (click)="scrollToSection(3)">
+          (click)="scrollToSection(3)">
           <span class="emoji">{{ dynamicFeature.current.emoji }}</span>
           <h2>{{ dynamicFeature.current.description }}</h2>
         </div>
@@ -42,27 +44,29 @@
   </section>
 
   <!-- Feature Sections -->
-  <section *ngFor="let feature of features; let i = index"
-           #featureSection
-           class="explanation-section fade-in">
-    <div class="emoji-content">
-      <span class="large-emoji">{{ feature.emoji }}</span>
-    </div>
-    <div class="text-content">
-      <h1>{{ feature.description }}</h1>
-      <div class="examples">
-        @for (example of feature.examples; track example) {
-          <div class="example-item">
-            <h3>{{ example }}</h3>
-          </div>
-        }
+  @for (feature of features; track feature; let i = $index) {
+    <section
+      #featureSection
+      class="explanation-section fade-in">
+      <div class="emoji-content">
+        <span class="large-emoji">{{ feature.emoji }}</span>
       </div>
-    </div>
-  </section>
+      <div class="text-content">
+        <h1>{{ feature.description }}</h1>
+        <div class="examples">
+          @for (example of feature.examples; track example) {
+            <div class="example-item">
+              <h3>{{ example }}</h3>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
 
   <!-- Dynamic Feature Section -->
   <section #featureSection
-           class="explanation-section fade-in">
+    class="explanation-section fade-in">
     <div class="emoji-content">
       <div class="emoji-grid">
         @for (emoji of dynamicFeature.emojis.slice(0, 9); track emoji) {

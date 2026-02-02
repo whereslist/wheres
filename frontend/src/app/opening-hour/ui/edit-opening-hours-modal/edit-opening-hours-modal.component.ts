@@ -7,7 +7,7 @@ import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
-import {CommonModule} from '@angular/common';
+
 
 export interface OpeningHourEntry {
   dayOfWeek: number;
@@ -18,7 +18,6 @@ export interface OpeningHourEntry {
 @Component({
   selector: 'app-edit-opening-hours-modal',
   imports: [
-    CommonModule,
     MatDialogModule,
     MatButtonModule,
     MatIconModule,
@@ -27,7 +26,7 @@ export interface OpeningHourEntry {
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule
-  ],
+],
   templateUrl: './edit-opening-hours-modal.component.html',
   styleUrl: './edit-opening-hours-modal.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush

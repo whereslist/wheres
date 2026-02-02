@@ -3,7 +3,7 @@ import {RouterLink} from '@angular/router';
 import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import {MatButtonModule} from "@angular/material/button";
 import {MatIconModule} from "@angular/material/icon";
-import {CommonModule} from '@angular/common';
+
 
 interface Feature {
   emoji: string;
@@ -15,12 +15,11 @@ interface Feature {
 @Component({
     selector: 'about',
     imports: [
-        CommonModule,
-        MatButtonModule,
-        MatIconModule,
-        WheresLogoComponent,
-        RouterLink
-    ],
+    MatButtonModule,
+    MatIconModule,
+    WheresLogoComponent,
+    RouterLink
+],
     templateUrl: './about.component.html',
     styleUrl: './about.component.css'
 })
