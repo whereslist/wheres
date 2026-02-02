@@ -11,21 +11,24 @@
 
   h2 {
     margin: 0;
-    font-size: 24px;
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #1a1a1a;
   }
 }
 
 .button-group {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
 }
 
 .profile-category {
   font-weight: 400;
   margin-left: 10px;
-  font-size: 18px;
-  color: #777;
+  font-size: 1rem;
+  color: #6b6b6b;
 }
 
 .header-right-content {
@@ -42,14 +45,18 @@
   gap: 2px;
   border: none;
   border-radius: 50px;
-  height: 40px;
-  padding: 0 12px;
+  height: 44px;
+  /* Altura maior para facilitar toque */
+  padding: 0 16px;
+  /* Padding maior para UX de mobilidade */
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .action-menu-button:hover {
   filter: brightness(0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .action-menu-button mat-icon {
@@ -59,16 +66,19 @@
 }
 
 .action-menu-button.share-only {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  /* Tamanho maior para facilitar toque */
   border-radius: 50%;
   padding: 0;
   background-color: #f2f2f2;
   color: #333;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
   &:hover {
-    background-color: #d5d5d5;
+    background-color: #e8e8e8;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   }
 }
 

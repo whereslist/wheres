@@ -1,17 +1,32 @@
 .panel-container {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-evenly;
-  margin: 20px;
+  justify-content: center;
+  margin: 24px 16px;
+  gap: 10px;
 }
 
 .button-panel {
-  background-color: rgb(242, 242, 242);
-  font-size: 16px;
+  background-color: #f5f5f5;
+  font-size: 0.9375rem;
+  font-weight: 500;
   max-width: 150px;
-  transition: background-color 0.3s ease;
+  padding: 12px 24px;
+  /* Padding maior para facilitar toque (UX mobilidade) */
+  transition: all 0.2s ease;
+  border-radius: 12px;
+  /* Squircle-like - cantos mais orgânicos */
+  color: #4a4a4a;
+}
+
+.button-panel:hover {
+  background-color: #ebebeb;
 }
 
 .button-panel.active {
-  background-color: rgb(223, 223, 223);
+  background-color: #e9f3ff;
+  /* tom mais suave e menos esverdeado */
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(11, 102, 178, 0.08);
+  /* sombra levemente mais suave */
 }

@@ -5,6 +5,9 @@
   (click)="onClick()"
   [matTooltip]="tooltip || null"
 >
+  @if (pulsing) {
+    <span class="chip-pulse-indicator"></span>
+  }
   @if (icon) {
     <mat-icon class="chip-icon">{{ icon }}</mat-icon>
   }

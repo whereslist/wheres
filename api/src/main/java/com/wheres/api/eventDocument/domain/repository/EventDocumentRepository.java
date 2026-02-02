@@ -7,5 +7,7 @@ import java.util.UUID;
 public interface EventDocumentRepository {
     void save(Event event);
 
+    void saveAll(Iterable<Event> events);
+
     void delete(UUID eventId);
 }
