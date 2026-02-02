@@ -27,9 +27,9 @@ public enum Role {
      */
     ROLE_PLACE_EDITOR("place_editor"),
     /**
-     * Represents an event owner responsible for organizing events.
+     * Represents an event organizer responsible for organizing events.
      */
-    ROLE_EVENT_OWNER("event_owner"),
+    ROLE_EVENT_ORGANIZER("event_organizer"),
     /**
      * Represents an event manager who assists the event organizer in managing events.
      */

@@ -1,5 +1,9 @@
 package com.wheres.api.place.application.usecase;
 
+import com.wheres.api.account.domain.entity.Account;
+import com.wheres.api.account.domain.gateway.AccountGateway;
+import com.wheres.api.account.domain.model.Role;
+import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.alias.application.usecase.CheckAliasAvailabilityUseCase;
 import com.wheres.api.alias.domain.entity.Alias;
@@ -11,6 +15,8 @@ import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.event.PlaceSavedEvent;
 import com.wheres.api.place.domain.model.PlaceFilter;
 import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
+import com.wheres.api.placeOwner.domain.repository.PlaceOwnerRepository;
 import com.wheres.api.shared.feature.domain.entity.Profile;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -25,6 +31,9 @@ public class CreatePlaceUseCase {
     private final CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase;
     private final ApplicationEventPublisher eventPublisher;
     private final AliasGenerator aliasGenerator;
+    private final AccountGateway accountGateway;
+    private final AccountRepository accountRepository;
+    private final PlaceOwnerRepository placeOwnerRepository;
 
     public CreatePlaceUseCase(
             PlaceRepository placeRepository,
@@ -32,17 +41,26 @@ public class CreatePlaceUseCase {
             FindOrCreateAddressUseCase findOrCreateAddressUseCase,
             CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase,
             ApplicationEventPublisher eventPublisher,
-            AliasGenerator aliasGenerator) {
+            AliasGenerator aliasGenerator,
+            AccountGateway accountGateway,
+            AccountRepository accountRepository,
+            PlaceOwnerRepository placeOwnerRepository) {
         this.placeRepository = placeRepository;
         this.findCategoryByIdUseCase = findCategoryByIdUseCase;
         this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
         this.checkAliasAvailabilityUseCase = checkAliasAvailabilityUseCase;
         this.eventPublisher = eventPublisher;
         this.aliasGenerator = aliasGenerator;
+        this.accountGateway = accountGateway;
+        this.accountRepository = accountRepository;
+        this.placeOwnerRepository = placeOwnerRepository;
     }
 
     @Transactional
     public Place execute(NewPlaceDTO dto) {
+        // Get the current authenticated user
+        Account account = accountGateway.getSessionAccount()
+                .orElseThrow(() -> new IllegalStateException("User must be authenticated to create a place"));
 
         String aliasName;
         do {
@@ -63,11 +81,21 @@ public class CreatePlaceUseCase {
 
         var address = findOrCreateAddressUseCase.execute(dto.address());
 
+        // Find or create PlaceOwner for this account
+        PlaceOwner placeOwner = placeOwnerRepository.findByAccountId(account.getId())
+                .orElseGet(() -> {
+                    PlaceOwner newOwner = PlaceOwner.builder()
+                            .account(account)
+                            .build();
+                    return placeOwnerRepository.save(newOwner);
+                });
+
         var newPlace = Place.builder()
                 .profile(profile)
                 .alias(alias)
                 .category(category)
                 .address(address)
+                .placeOwner(placeOwner)
                 .build();
 
         if (dto.placeFilter() != null) {
@@ -79,6 +107,12 @@ public class CreatePlaceUseCase {
                     .isPublicSpace(dto.placeFilter().isPublicSpace())
                     .build();
             newPlace.setPlaceFilter(placeFilter);
+        }
+
+        // Assign PLACE_OWNER role to the user if they don't have it yet
+        if (!account.getRoles().contains(Role.ROLE_PLACE_OWNER)) {
+            account.addRole(Role.ROLE_PLACE_OWNER);
+            accountRepository.save(account);
         }
 
         eventPublisher.publishEvent(new PlaceSavedEvent(newPlace));
