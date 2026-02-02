@@ -59,8 +59,36 @@
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Alias (identificador único)</mat-label>
+        <input matInput formControlName="aliasName" placeholder="Ex: padaria-do-joao" />
+        <mat-hint>Este é o identificador único do lugar na URL</mat-hint>
+        @if (editForm.get('aliasName')?.hasError('required')) {
+        <mat-error>O alias é obrigatório</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
         <mat-label>Descrição</mat-label>
         <textarea matInput formControlName="description" rows="3" placeholder="Descreva seu lugar..."></textarea>
+      </mat-form-field>
+    </section>
+
+    <!-- Location Section -->
+    <section class="edit-section">
+      <h3>
+        <mat-icon>location_on</mat-icon>
+        Localização
+      </h3>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Endereço</mat-label>
+        <input matInput formControlName="addressFormatted" placeholder="Ex: Rua das Flores, 123" />
+        <mat-hint>Endereço completo do lugar</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Categoria</mat-label>
+        <input matInput formControlName="category" placeholder="Ex: Restaurante, Padaria" />
       </mat-form-field>
     </section>
 

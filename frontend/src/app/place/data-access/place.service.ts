@@ -94,6 +94,9 @@ export class PlaceService {
 export interface UpdatePlaceDetailsDto {
   name?: string;
   description?: string;
+  aliasName?: string;
+  category?: string;
+  addressFormatted?: string;
   isCommercial?: boolean;
   isMobile?: boolean;
   isNature?: boolean;

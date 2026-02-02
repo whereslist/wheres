@@ -62,8 +62,31 @@
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Alias (identificador único)</mat-label>
+        <input matInput formControlName="aliasName" placeholder="Ex: festa-aniversario-2025" />
+        <mat-hint>Este é o identificador único do evento na URL</mat-hint>
+        @if (editForm.get('aliasName')?.hasError('required')) {
+        <mat-error>O alias é obrigatório</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
         <mat-label>Descrição</mat-label>
         <textarea matInput formControlName="description" rows="3" placeholder="Descreva seu evento..."></textarea>
+      </mat-form-field>
+    </section>
+
+    <!-- Location Section -->
+    <section class="edit-section">
+      <h3>
+        <mat-icon>location_on</mat-icon>
+        Localização
+      </h3>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Endereço</mat-label>
+        <input matInput formControlName="addressFormatted" placeholder="Ex: Rua das Flores, 123" />
+        <mat-hint>Endereço onde o evento acontecerá</mat-hint>
       </mat-form-field>
     </section>
 

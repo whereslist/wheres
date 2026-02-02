@@ -11,6 +11,8 @@ import {NewEventDto} from './model/new-event.dto';
 export interface UpdateEventDetailsDto {
   name?: string;
   description?: string;
+  aliasName?: string;
+  addressFormatted?: string;
   startDate?: string;
   endDate?: string;
   capacity?: number;

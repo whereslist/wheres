@@ -64,6 +64,8 @@ export class UpdateEventComponent implements OnInit {
     this.editForm = this.fb.group({
       name: [this.event?.profile?.name || '', Validators.required],
       description: [this.event?.profile?.description || ''],
+      aliasName: [this.event?.aliasName || '', Validators.required],
+      addressFormatted: [this.event?.addressFormatted || ''],
       startDate: [this.formatDateForInput(this.event?.startDate)],
       endDate: [this.formatDateForInput(this.event?.endDate)],
       capacity: [this.event?.capacity || null],
@@ -122,6 +124,8 @@ export class UpdateEventComponent implements OnInit {
     const updateDto: UpdateEventDetailsDto = {
       name: formValue.name,
       description: formValue.description,
+      aliasName: formValue.aliasName,
+      addressFormatted: formValue.addressFormatted,
       startDate: formValue.startDate ? new Date(formValue.startDate).toISOString() : undefined,
       endDate: formValue.endDate ? new Date(formValue.endDate).toISOString() : undefined,
       capacity: formValue.capacity,
@@ -136,6 +140,8 @@ export class UpdateEventComponent implements OnInit {
         if (this.event) {
           this.event.profile.name = formValue.name;
           this.event.profile.description = formValue.description;
+          this.event.aliasName = formValue.aliasName;
+          this.event.addressFormatted = formValue.addressFormatted;
           this.event.capacity = formValue.capacity;
           this.event.externalUrl = formValue.externalUrl;
         }
