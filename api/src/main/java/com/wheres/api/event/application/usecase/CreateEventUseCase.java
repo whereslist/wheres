@@ -1,6 +1,7 @@
 package com.wheres.api.event.application.usecase;
 
 import com.wheres.api.account.domain.entity.Account;
+import com.wheres.api.account.domain.event.AccountUpdatedEvent;
 import com.wheres.api.account.domain.gateway.AccountGateway;
 import com.wheres.api.account.domain.model.Role;
 import com.wheres.api.account.domain.repository.AccountRepository;
@@ -114,7 +115,9 @@ public class CreateEventUseCase {
         // Assign EVENT_ORGANIZER role to the user if they don't have it yet
         if (!account.getRoles().contains(Role.ROLE_EVENT_ORGANIZER)) {
             account.addRole(Role.ROLE_EVENT_ORGANIZER);
-            accountRepository.save(account);
+            Account savedAccount = accountRepository.save(account);
+            // Publish event to refresh all user sessions with updated roles
+            eventPublisher.publishEvent(new AccountUpdatedEvent(savedAccount));
         }
 
         Event savedEvent = eventRepository.save(newEvent);
