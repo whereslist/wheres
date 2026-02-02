@@ -6,11 +6,11 @@ public record UpdatePlaceDetailsRequestDTO(
         String aliasName,
         String name,
         String description,
-        boolean isCommercial,
-        boolean isMobile,
-        boolean isNature,
-        boolean isResidence,
-        boolean isPublicSpace,
+        Boolean isCommercial,
+        Boolean isMobile,
+        Boolean isNature,
+        Boolean isResidence,
+        Boolean isPublicSpace,
         UUID categoryId
 ) {
 }

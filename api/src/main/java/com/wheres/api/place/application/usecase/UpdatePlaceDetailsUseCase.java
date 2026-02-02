@@ -75,11 +75,21 @@ public class UpdatePlaceDetailsUseCase {
             filter = new PlaceFilter();
             place.setPlaceFilter(filter);
         }
-    filter.setCommercial(dto.isCommercial());
-    filter.setMobile(dto.isMobile());
-    filter.setNature(dto.isNature());
-    filter.setResidence(dto.isResidence());
-    filter.setPublicSpace(dto.isPublicSpace());
+        if (dto.isCommercial() != null) {
+            filter.setCommercial(dto.isCommercial());
+        }
+        if (dto.isMobile() != null) {
+            filter.setMobile(dto.isMobile());
+        }
+        if (dto.isNature() != null) {
+            filter.setNature(dto.isNature());
+        }
+        if (dto.isResidence() != null) {
+            filter.setResidence(dto.isResidence());
+        }
+        if (dto.isPublicSpace() != null) {
+            filter.setPublicSpace(dto.isPublicSpace());
+        }
 
         eventPublisher.publishEvent(new PlaceSavedEvent(place));
         placeRepository.save(place);
