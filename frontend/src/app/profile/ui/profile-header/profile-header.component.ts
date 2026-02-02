@@ -1,16 +1,16 @@
-import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
-import {ProfileConfigModel} from '../../data-access/model/profile-config.model';
-import {ButtonComponent} from '../../../shared/ui/button/ui/button/button.component';
-import {MatIconModule} from "@angular/material/icon";
-import {CommonModule} from '@angular/common';
-import {ChipComponent} from "../../../shared/ui/chip/chip.component";
-import {MatDialog} from "@angular/material/dialog";
-import {OpeningHoursModalComponent} from "../../../opening-hour/ui/opening-hours-modal/opening-hours-modal.component";
-import {SharedAccountService} from "../../../account/data-access/shared-account.service";
-import {MatMenuModule} from "@angular/material/menu";
-import {CreateReportModalComponent} from "../../../report/feature/create-report-modal/create-report-modal.component";
-import {MatSnackBar} from "@angular/material/snack-bar";
-import {ProfileShareModalComponent} from "../profile-share-modal/profile-share-modal.component";
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import { ProfileConfigModel } from '../../data-access/model/profile-config.model';
+import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
+import { MatIconModule } from "@angular/material/icon";
+import { CommonModule } from '@angular/common';
+import { ChipComponent } from "../../../shared/ui/chip/chip.component";
+import { MatDialog } from "@angular/material/dialog";
+import { OpeningHoursModalComponent } from "../../../opening-hour/ui/opening-hours-modal/opening-hours-modal.component";
+import { SharedAccountService } from "../../../account/data-access/shared-account.service";
+import { MatMenuModule } from "@angular/material/menu";
+import { CreateReportModalComponent } from "../../../report/feature/create-report-modal/create-report-modal.component";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { ProfileShareModalComponent } from "../profile-share-modal/profile-share-modal.component";
 
 @Component({
   selector: 'app-profile-header',
@@ -66,7 +66,7 @@ export class ProfileHeaderComponent {
   openReportModal(): void {
     this.dialog.open(CreateReportModalComponent, {
       width: '480px',
-      data: {entityAliasName: this.data.aliasName},
+      data: { entityAliasName: this.data.aliasName },
       backdropClass: 'mat-dialog-container'
     }).afterClosed().subscribe((result) => {
       if (result) {
@@ -93,4 +93,31 @@ export class ProfileHeaderComponent {
     });
   }
 
+  getStatusLabel(status: string): string {
+    if (!status) return '';
+    const labels: Record<string, string> = {
+      'DRAFT': 'Rascunho',
+      'PUBLISHED': 'Confirmado',
+      'ONGOING': 'Acontecendo',
+      'FINISHED': 'Encerrado',
+      'CANCELED': 'Cancelado'
+    };
+    return labels[status] || status;
+  }
+
+  getStatusColor(status: string) {
+    switch (status) {
+      case 'PUBLISHED':
+      case 'ONGOING':
+        return { bg: '#E8F5E9', text: '#2E7D32' }; // Verde suave
+      case 'FINISHED':
+        return { bg: '#F5F5F5', text: '#616161' }; // Cinza
+      case 'CANCELED':
+        return { bg: '#FFEBEE', text: '#C62828' }; // Vermelho suave
+      case 'DRAFT':
+        return { bg: '#E3F2FD', text: '#1565C0' }; // Azul suave
+      default:
+        return { bg: '#F2F2F2', text: '#555555' };
+    }
+  }
 }
