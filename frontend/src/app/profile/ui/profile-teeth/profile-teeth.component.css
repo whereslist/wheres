@@ -1,17 +1,36 @@
 .panel-container {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-evenly;
-  margin: 20px;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 20px;
 }
 
 .button-panel {
-  background-color: rgb(242, 242, 242);
-  font-size: 16px;
+  background-color: #f7f7f7;
+  font-size: 15px;
   max-width: 150px;
-  transition: background-color 0.3s ease;
+  min-width: 100px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.button-panel:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
 .button-panel.active {
-  background-color: rgb(223, 223, 223);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.button-panel.active:hover {
+  background-color: #333333;
 }

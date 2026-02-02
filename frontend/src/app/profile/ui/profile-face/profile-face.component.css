@@ -1,183 +1,270 @@
- :host {
-   display: flex;
-   justify-content: space-between;
-   align-items: flex-start;
-   gap: 20px;
-   /* Aumentei o gap */
-   width: 100%;
-   flex-wrap: wrap;
- }
+:host {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  /* "Respiro" - espaçamento generoso entre colunas para interface luxuosa */
+  width: 100%;
+  flex-wrap: wrap;
+}
 
- /* ============================
-  COLUNA DA ESQUERDA (TEXTOS)
- ============================ */
- .profile-left-column {
-   flex: 1;
-   /* Ocupa o espaço disponível */
-   min-width: 250px;
-   /* Garante que o texto não seja espremido */
-   display: flex;
-   flex-direction: column;
-   gap: 12px;
-   /* Espaçamento entre alias, descrição e endereço */
- }
+/* ============================
+ COLUNA DA ESQUERDA (TEXTOS)
+============================ */
+.profile-left-column {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* Espaçamento generoso entre elementos */
+}
 
- /* --- Estilos movidos do header.css --- */
- .profile-alias {
-   font-size: 18px;
-   color: #777;
-   display: block;
- }
+/* --- Tipografia e Hierarquia --- */
+.profile-alias {
+  font-size: 16px;
+  color: #9a9a9a;
+  /* Cor mais suave - secundário */
+  display: block;
+  letter-spacing: 0.3px;
+  line-height: 1.4;
+}
 
- .profile-stats-row {
-   display: flex;
-   align-items: center;
-   gap: 24px;
-   margin: 8px 0;
-   padding: 12px 0;
-   border-top: 1px solid #f0f0f0;
-   border-bottom: 1px solid #f0f0f0;
- }
+.profile-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 8px 0;
+  padding: 14px 0;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+}
 
- .stat-block {
-   display: flex;
-   flex-direction: column;
-   /* Estilo Instagram: Número em cima, texto embaixo */
-   align-items: flex-start;
-   cursor: pointer;
- }
+.stat-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
 
- .stat-block strong {
-   font-size: 16px;
-   color: #000;
-   font-weight: 700;
- }
+.stat-block:hover {
+  opacity: 0.7;
+}
 
- .stat-block span {
-   font-size: 12px;
-   color: #777;
-   text-transform: lowercase;
- }
+.stat-block strong {
+  font-size: 17px;
+  color: #1a1a1a;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
 
- .stat-divider-pipe {
-   width: 1px;
-   height: 25px;
-   background-color: #eee;
- }
+.stat-block span {
+  font-size: 12px;
+  color: #888;
+  text-transform: lowercase;
+  letter-spacing: 0.2px;
+}
 
- .event-details-row {
-   display: flex;
-   flex-direction: column;
-   gap: 6px;
-   margin: 8px 0;
-   /* Espaçamento entre métricas e bio */
- }
+.stat-divider-pipe {
+  width: 1px;
+  height: 25px;
+  background-color: #eee;
+}
 
- .detail-item {
-   display: flex;
-   align-items: center;
-   gap: 8px;
-   color: #555;
-   /* Cor um pouco mais suave que a bio */
-   font-size: 14px;
- }
+.event-details-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 12px 16px;
+  background: #fafafa;
+  border-radius: 12px;
+}
 
- .detail-item mat-icon {
-   font-size: 18px;
-   width: 18px;
-   height: 18px;
-   color: #777;
- }
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #555;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  line-height: 1.5;
+}
 
- .profile-description {
-   margin-top: 8px;
-   font-size: 15px;
-   color: #262626;
- }
+.detail-item mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: #666;
+}
 
+.profile-description {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #333;
+  line-height: 1.6;
+  letter-spacing: 0.1px;
+}
 
- .profile-address {
-   font-size: 16px;
-   display: flex;
-   align-items: center;
-   color: #555;
+.profile-address {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  color: #666;
+  letter-spacing: 0.2px;
 
-   mat-icon {
-     font-size: 18px;
-     margin-right: 6px;
-   }
- }
+  mat-icon {
+    font-size: 18px;
+    margin-right: 6px;
+  }
+}
 
- /* ============================
-  COLUNA DA DIREITA (VISUAL)
- ============================ */
- .profile-right-column {
-   flex-shrink: 0;
-   display: flex;
-   flex-direction: column;
-   align-items: center;
-   /* Centraliza o bloco de review e o avatar */
-   gap: 16px;
-   /* Espaço entre as reviews e o avatar */
- }
+/* ============================
+ COLUNA DA DIREITA (VISUAL)
+============================ */
+.profile-right-column {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
 
- .profile-avatar {
-   /* O app-avatar já deve ter seu tamanho definido */
- }
+.profile-avatar {
+  /* O app-avatar já deve ter seu tamanho definido */
+}
 
- .event-date-badge {
-   background: white;
-   border: 1px solid #ddd;
-   border-radius: 8px;
-   display: flex;
-   flex-direction: column;
-   align-items: center;
-   width: 50px;
-   overflow: hidden;
-   margin-bottom: -40px;
-   /* Sobrepõe levemente o avatar ou fica logo acima */
-   z-index: 2;
-   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
- }
+/* ============================
+ EVENT TIME INDICATOR - Design de calendário elegante
+============================ */
+.event-time-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -32px;
+  z-index: 2;
+}
 
- .event-date-badge .month {
-   background: #DC362E;
-   color: white;
-   font-size: 10px;
-   font-weight: bold;
-   width: 100%;
-   text-align: center;
-   padding: 2px 0;
-   text-transform: uppercase;
- }
+.date-badge {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 64px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
- .event-date-badge .day {
-   font-size: 18px;
-   font-weight: bold;
-   color: #333;
-   padding: 4px 0;
- }
+.date-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.08);
+}
 
- /* ============================
-  RESPONSIVIDADE (Celular)
- ============================ */
- @media (max-width: 600px) {
-   :host {
-     /* O avatar/reviews (right-column) irá para o topo */
-     flex-direction: column-reverse;
-     align-items: center;
-   }
+.date-badge .month {
+  background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  padding: 6px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
 
-   /* Os textos (left-column) irão para baixo e serão centralizados */
-   .profile-left-column {
-     width: 100%;
-     text-align: center;
-     align-items: center;
-     /* Centraliza o conteúdo (como o endereço) */
-   }
+.date-badge .day {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-align: center;
+  padding: 10px 0 12px;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
 
-   .profile-address {
-     justify-content: center;
-     /* Centraliza o ícone e o texto do endereço */
-   }
- }
+.time-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+  background: #f5f5f5;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.time-label mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: #888;
+}
+
+/* Legacy event-date-badge (fallback) */
+.event-date-badge {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 50px;
+  overflow: hidden;
+  margin-bottom: -40px;
+  z-index: 2;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.event-date-badge .month {
+  background: #DC362E;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  width: 100%;
+  text-align: center;
+  padding: 2px 0;
+  text-transform: uppercase;
+}
+
+.event-date-badge .day {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  padding: 4px 0;
+}
+
+/* ============================
+ RESPONSIVIDADE (Celular)
+============================ */
+@media (max-width: 600px) {
+  :host {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .profile-left-column {
+    width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+
+  .profile-address {
+    justify-content: center;
+  }
+
+  .event-details-row {
+    align-items: center;
+  }
+
+  .date-badge {
+    width: 56px;
+  }
+
+  .date-badge .day {
+    font-size: 22px;
+    padding: 8px 0 10px;
+  }
+}

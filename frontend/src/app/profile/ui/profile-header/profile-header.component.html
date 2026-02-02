@@ -30,17 +30,24 @@
     <div class="header-right-content">
       <div class="button-group">
 
-        <!-- Is Open Indicator -->
+        <!-- Is Open Indicator (Places) - Cores pastéis elegantes -->
         @if (config.showIsOpen) {
-        <app-chip label="{{ data.isOpen ? 'Aberto' : 'Fechado' }}" [color]="'transparent'"
-          [textColor]="data.isOpen ? '#57c15c' : '#DC362EFF'" [clickable]="true" tooltip="Ver horários"
+        <app-chip 
+          [label]="data.isOpen ? 'Aberto' : 'Fechado'" 
+          [variant]="getOpenStatusVariant()"
+          [icon]="data.isOpen ? 'check_circle' : 'cancel'"
+          [clickable]="true" 
+          tooltip="Ver horários"
           (clicked)="openOpeningHoursDialog()">
         </app-chip>
         }
 
         @if(config.showStatus) {
-        <!-- Status Indicator -->
-        <app-chip [label]="data.status" [color]="'transparent'" [textColor]="'#555'"></app-chip>
+        <!-- Status Indicator (Events) - Cores pastéis elegantes -->
+        <app-chip 
+          [label]="getEventStatusLabel()" 
+          [variant]="getEventStatusVariant()">
+        </app-chip>
         }
 
         <!-- Follow Button -->

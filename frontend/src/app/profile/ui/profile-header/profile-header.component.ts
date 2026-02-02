@@ -3,7 +3,7 @@ import {ProfileConfigModel} from '../../data-access/model/profile-config.model';
 import {ButtonComponent} from '../../../shared/ui/button/ui/button/button.component';
 import {MatIconModule} from "@angular/material/icon";
 import {CommonModule} from '@angular/common';
-import {ChipComponent} from "../../../shared/ui/chip/chip.component";
+import {ChipComponent, ChipVariant} from "../../../shared/ui/chip/chip.component";
 import {MatDialog} from "@angular/material/dialog";
 import {OpeningHoursModalComponent} from "../../../opening-hour/ui/opening-hours-modal/opening-hours-modal.component";
 import {SharedAccountService} from "../../../account/data-access/shared-account.service";
@@ -60,6 +60,56 @@ export class ProfileHeaderComponent {
         return '#7b2cbf';
       default:
         return '#777';
+    }
+  }
+
+  /**
+   * Retorna a variante de chip para status de abertura (Places)
+   * Cores semânticas pastéis elegantes
+   */
+  getOpenStatusVariant(): ChipVariant {
+    return this.data.isOpen ? 'status-open' : 'status-closed';
+  }
+
+  /**
+   * Retorna a variante de chip para status de eventos
+   * Cores semânticas pastéis elegantes
+   */
+  getEventStatusVariant(): ChipVariant {
+    const status = this.data.status?.toUpperCase();
+    switch (status) {
+      case 'PUBLISHED':
+        return 'status-open';
+      case 'ONGOING':
+        return 'status-ongoing';
+      case 'FINISHED':
+      case 'CANCELED':
+        return 'status-finished';
+      case 'DRAFT':
+        return 'status-draft';
+      default:
+        return 'default';
+    }
+  }
+
+  /**
+   * Retorna o label traduzido para o status do evento
+   */
+  getEventStatusLabel(): string {
+    const status = this.data.status?.toUpperCase();
+    switch (status) {
+      case 'PUBLISHED':
+        return 'Publicado';
+      case 'ONGOING':
+        return 'Em andamento';
+      case 'FINISHED':
+        return 'Finalizado';
+      case 'CANCELED':
+        return 'Cancelado';
+      case 'DRAFT':
+        return 'Rascunho';
+      default:
+        return this.data.status || '';
     }
   }
 

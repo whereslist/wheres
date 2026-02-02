@@ -1,19 +1,23 @@
 .profile-reviews {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .profile-reviews.clickable {
   cursor: pointer;
-  border-radius: 8px;
-  padding: 4px 8px;
-  margin: -4px -8px;
-  transition: background-color 0.2s ease;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: -8px -12px;
+  transition: all 0.2s ease;
+  background-color: #fafafa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .profile-reviews.clickable:hover {
   background-color: #f5f5f5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .review-score {
@@ -23,10 +27,11 @@
 }
 
 .score-number {
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 1.3rem;
+  font-weight: 700;
   color: #98ae42;
   line-height: 1;
+  letter-spacing: -0.3px;
 }
 
 .score-stars {
@@ -41,7 +46,8 @@
 }
 
 .review-count {
-  font-size: 14px;
-  color: #777;
+  font-size: 13px;
+  color: #888;
   margin-top: 4px;
+  letter-spacing: 0.1px;
 }
