@@ -1,14 +1,35 @@
 import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatSnackBar} from '@angular/material/snack-bar';
+import {MatAutocompleteModule} from '@angular/material/autocomplete';
+import {AsyncPipe} from '@angular/common';
 import {EventService, UpdateEventDetailsDto} from '../../../event/data-access/event.service';
 import {EventProfileResponse} from '../../../event/data-access/model/event-profile-response';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {ActivatedRoute} from '@angular/router';
+import {CountryService} from '../../../country/data-access/country.service';
+import {RegionService} from '../../../region/data-access/region.service';
+import {GeocodingService} from '../../../geocoding/data-access/geocoding.service';
+import {SearchService} from '../../../search/data-access/search.service';
+import {CountryResponseDto} from '../../../country/data-access/model/country-response.dto';
+import {RegionResponseDto} from '../../../region/data-access/model/region-response.dto';
+import {Observable, of, Subject, forkJoin} from 'rxjs';
+import {debounceTime, distinctUntilChanged, switchMap, startWith, map, catchError} from 'rxjs/operators';
+
+/**
+ * Unified location result that can be either a Place or a geocoded Address
+ */
+export interface LocationResult {
+  displayName: string;
+  displaySecondary: string;
+  isPlace: boolean;
+  placeAliasName?: string;
+  geocodingData?: any;
+}
 
 @Component({
   selector: 'app-update-event',
@@ -17,7 +38,9 @@ import {ActivatedRoute} from '@angular/router';
     MatIconModule,
     MatButtonModule,
     MatFormFieldModule,
-    MatInputModule
+    MatInputModule,
+    MatAutocompleteModule,
+    AsyncPipe
   ],
   templateUrl: './update-event.component.html',
   styleUrl: './update-event.component.css'
@@ -30,11 +53,40 @@ export class UpdateEventComponent implements OnInit {
   private navigationService = inject(NavigationService);
   private snackBar = inject(MatSnackBar);
   private route = inject(ActivatedRoute);
+  private countryService = inject(CountryService);
+  private regionService = inject(RegionService);
+  private geocodingService = inject(GeocodingService);
+  private searchService = inject(SearchService);
 
   event: EventProfileResponse | null = null;
   editForm!: FormGroup;
+  addressForm!: FormGroup;
   isLoading = true;
   isSaving = false;
+  isSavingAddress = false;
+
+  // Address autocomplete data
+  countries$: Observable<CountryResponseDto[]> = of([]);
+  filteredCountries$: Observable<CountryResponseDto[]> = of([]);
+  regions$: Observable<RegionResponseDto[]> = of([]);
+  filteredRegions$: Observable<RegionResponseDto[]> = of([]);
+  locationSuggestions$: Observable<LocationResult[]> = of([]);
+  
+  private locationSearchSubject = new Subject<string>();
+  selectedCountry: CountryResponseDto | null = null;
+  selectedRegion: RegionResponseDto | null = null;
+  selectedLocation: LocationResult | null = null;
+
+  // Form control getters for template binding
+  get countryControl(): FormControl {
+    return this.addressForm.get('country') as FormControl;
+  }
+  get regionControl(): FormControl {
+    return this.addressForm.get('region') as FormControl;
+  }
+  get locationControl(): FormControl {
+    return this.addressForm.get('location') as FormControl;
+  }
 
   ngOnInit(): void {
     const aliasName = this.route.snapshot.paramMap.get('id');
@@ -65,11 +117,212 @@ export class UpdateEventComponent implements OnInit {
       name: [this.event?.profile?.name || '', Validators.required],
       description: [this.event?.profile?.description || ''],
       aliasName: [this.event?.aliasName || '', Validators.required],
-      addressFormatted: [this.event?.addressFormatted || ''],
       startDate: [this.formatDateForInput(this.event?.startDate)],
       endDate: [this.formatDateForInput(this.event?.endDate)],
       capacity: [this.event?.capacity || null],
       externalUrl: [this.event?.externalUrl || '']
+    });
+
+    // Initialize address form separately
+    this.addressForm = this.fb.group({
+      country: [''],
+      region: [{value: '', disabled: true}],
+      location: [{value: '', disabled: true}]
+    });
+
+    // Load countries
+    this.loadCountries();
+    
+    // Setup location search
+    this.setupLocationSearch();
+  }
+
+  private loadCountries(): void {
+    this.countries$ = this.countryService.list();
+    this.filteredCountries$ = this.addressForm.get('country')!.valueChanges.pipe(
+      startWith(''),
+      switchMap(value => {
+        const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
+        return this.countries$.pipe(
+          map(countries => countries.filter(c => 
+            c.name.toLowerCase().includes(filterValue)
+          ))
+        );
+      })
+    );
+  }
+
+  onCountrySelected(country: CountryResponseDto): void {
+    this.selectedCountry = country;
+    this.selectedRegion = null;
+    this.selectedLocation = null;
+    
+    // Enable region field and load regions
+    this.addressForm.get('region')!.enable();
+    this.addressForm.get('region')!.setValue('');
+    this.addressForm.get('location')!.disable();
+    this.addressForm.get('location')!.setValue('');
+    
+    this.regions$ = this.regionService.listByCountry(country.countryCode);
+    this.filteredRegions$ = this.addressForm.get('region')!.valueChanges.pipe(
+      startWith(''),
+      switchMap(value => {
+        const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
+        return this.regions$.pipe(
+          map(regions => regions.filter(r => 
+            r.name.toLowerCase().includes(filterValue)
+          ))
+        );
+      })
+    );
+  }
+
+  onRegionSelected(region: RegionResponseDto): void {
+    this.selectedRegion = region;
+    this.selectedLocation = null;
+    
+    // Enable location field
+    this.addressForm.get('location')!.enable();
+    this.addressForm.get('location')!.setValue('');
+  }
+
+  private setupLocationSearch(): void {
+    this.locationSuggestions$ = this.locationSearchSubject.pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      switchMap(query => {
+        if (!query || query.length < 2) {
+          return of([]);
+        }
+        return this.searchUnifiedLocations(query);
+      })
+    );
+  }
+
+  /**
+   * Unified search that combines Places from Elasticsearch and Addresses from Geocoding API
+   */
+  private searchUnifiedLocations(query: string): Observable<LocationResult[]> {
+    // Search places from Elasticsearch (always)
+    const places$ = this.searchService.autoSuggestionSearch(query, 0).pipe(
+      map(response => {
+        const places = (response.results || []).filter((item: any) => item.type === 'places');
+        return places.map((place: any): LocationResult => ({
+          displayName: place.addressFormatted 
+            ? `${place.name} - ${place.addressFormatted}` 
+            : place.name,
+          displaySecondary: place.addressFormatted || '',
+          isPlace: true,
+          placeAliasName: place.aliasName
+        }));
+      }),
+      catchError(() => of([]))
+    );
+
+    // Search addresses from Geocoding API (only if country and region are selected)
+    let geocoding$: Observable<LocationResult[]> = of([]);
+    if (this.selectedCountry && this.selectedRegion) {
+      geocoding$ = this.geocodingService.forwardGeocoding(
+        query,
+        this.selectedCountry.countryCodeAlpha2.toLowerCase(),
+        this.selectedRegion.regionShortCode.toLowerCase(),
+        'street'
+      ).pipe(
+        map(addresses => addresses.map((addr: any): LocationResult => ({
+          displayName: addr.fullAddress,
+          displaySecondary: '',
+          isPlace: false,
+          geocodingData: addr
+        }))),
+        catchError(() => of([]))
+      );
+    }
+
+    // Combine both results: places first, then geocoded addresses
+    return forkJoin([places$, geocoding$]).pipe(
+      map(([places, addresses]) => [...places, ...addresses])
+    );
+  }
+
+  onLocationInput(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.locationSearchSubject.next(value);
+  }
+
+  onLocationSelected(location: LocationResult): void {
+    this.selectedLocation = location;
+  }
+
+  displayCountry(country: CountryResponseDto): string {
+    return country ? country.name : '';
+  }
+
+  displayRegion(region: RegionResponseDto): string {
+    return region ? region.name : '';
+  }
+
+  displayLocation(location: LocationResult): string {
+    return location ? location.displayName : '';
+  }
+
+  saveAddress(): void {
+    if (!this.event || !this.selectedLocation) {
+      this.snackBar.open('Selecione um local válido', 'Fechar', {duration: 3000});
+      return;
+    }
+
+    this.isSavingAddress = true;
+    
+    let addressDto: any = {};
+
+    if (this.selectedLocation.isPlace) {
+      // User selected an existing place
+      addressDto = {
+        placeAliasName: this.selectedLocation.placeAliasName
+      };
+    } else if (this.selectedLocation.geocodingData && this.selectedCountry) {
+      // User selected a geocoded address
+      const geo = this.selectedLocation.geocodingData;
+      const context = geo.context || {};
+      
+      let streetName = '';
+      if (geo.featureType === 'street') {
+        streetName = geo.name;
+      }
+      
+      addressDto = {
+        address: {
+          latitude: geo.latitude,
+          longitude: geo.longitude,
+          countryCode: this.selectedCountry.countryCode,
+          regionCode: this.selectedRegion?.regionShortCode,
+          formattedAddress: geo.fullAddress,
+          streetName: streetName,
+          postalCode: context.postcode?.name,
+          districtName: context.district?.name,
+          cityName: context.place?.name,
+          localityName: context.locality?.name,
+          neighborhoodName: context.neighborhood?.name
+        }
+      };
+    }
+
+    this.eventService.updateAddress(this.event.aliasName, addressDto).subscribe({
+      next: () => {
+        this.isSavingAddress = false;
+        // Update local event object
+        if (this.event) {
+          this.event.addressFormatted = this.selectedLocation!.displayName;
+          if (this.selectedLocation!.isPlace) {
+            this.event.placeName = this.selectedLocation!.displayName.split(' - ')[0];
+          }
+        }
+        this.snackBar.open('Localização atualizada com sucesso!', 'Ok', {duration: 3000});
+      },
+      error: () => {
+        this.isSavingAddress = false;
+        this.snackBar.open('Erro ao atualizar localização', 'Fechar', {duration: 3000});
+      }
     });
   }
 
@@ -125,7 +378,6 @@ export class UpdateEventComponent implements OnInit {
       name: formValue.name,
       description: formValue.description,
       aliasName: formValue.aliasName,
-      addressFormatted: formValue.addressFormatted,
       startDate: formValue.startDate ? new Date(formValue.startDate).toISOString() : undefined,
       endDate: formValue.endDate ? new Date(formValue.endDate).toISOString() : undefined,
       capacity: formValue.capacity,
@@ -141,7 +393,6 @@ export class UpdateEventComponent implements OnInit {
           this.event.profile.name = formValue.name;
           this.event.profile.description = formValue.description;
           this.event.aliasName = formValue.aliasName;
-          this.event.addressFormatted = formValue.addressFormatted;
           this.event.capacity = formValue.capacity;
           this.event.externalUrl = formValue.externalUrl;
         }

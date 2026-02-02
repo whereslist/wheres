@@ -80,11 +80,89 @@
         Localização
       </h3>
 
+      <!-- Current Address Display -->
+      @if (place.addressFormatted) {
+      <div class="current-address">
+        <mat-icon>place</mat-icon>
+        <span>{{ place.addressFormatted }}</span>
+      </div>
+      }
+
+      <p class="section-hint">Selecione país, estado e busque o novo endereço:</p>
+
+      <!-- Country Autocomplete -->
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Endereço</mat-label>
-        <input matInput formControlName="addressFormatted" placeholder="Ex: Rua das Flores, 123" />
-        <mat-hint>Endereço completo do lugar</mat-hint>
+        <mat-label>País</mat-label>
+        <input matInput 
+               [formControl]="countryControl" 
+               [matAutocomplete]="countryAuto"
+               placeholder="Selecione o país" />
+        <mat-autocomplete #countryAuto="matAutocomplete" 
+                          [displayWith]="displayCountry"
+                          (optionSelected)="onCountrySelected($event.option.value)">
+          @for (country of filteredCountries$ | async; track country.countryCode) {
+          <mat-option [value]="country">{{ country.name }}</mat-option>
+          }
+        </mat-autocomplete>
+        <mat-icon matPrefix>flag</mat-icon>
       </mat-form-field>
+
+      <!-- Region Autocomplete -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Estado</mat-label>
+        <input matInput 
+               [formControl]="regionControl" 
+               [matAutocomplete]="regionAuto"
+               placeholder="Selecione o estado" />
+        <mat-autocomplete #regionAuto="matAutocomplete" 
+                          [displayWith]="displayRegion"
+                          (optionSelected)="onRegionSelected($event.option.value)">
+          @for (region of filteredRegions$ | async; track region.regionShortCode) {
+          <mat-option [value]="region">{{ region.name }}</mat-option>
+          }
+        </mat-autocomplete>
+        <mat-icon matPrefix>map</mat-icon>
+      </mat-form-field>
+
+      <!-- Address Search Autocomplete -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Buscar endereço</mat-label>
+        <input matInput 
+               [formControl]="addressControl" 
+               [matAutocomplete]="addressAuto"
+               (input)="onAddressInput($event)"
+               placeholder="Digite para buscar..." />
+        <mat-autocomplete #addressAuto="matAutocomplete" 
+                          [displayWith]="displayAddress"
+                          (optionSelected)="onAddressSelected($event.option.value)">
+          @for (suggestion of addressSuggestions$ | async; track suggestion.fullAddress) {
+          <mat-option [value]="suggestion">{{ suggestion.fullAddress }}</mat-option>
+          }
+        </mat-autocomplete>
+        <mat-icon matPrefix>search</mat-icon>
+        <mat-hint>Selecione país e estado para buscar endereços</mat-hint>
+      </mat-form-field>
+
+      <!-- Save Address Button -->
+      <button mat-stroked-button color="primary" type="button" 
+              [disabled]="!selectedAddress || isSavingAddress"
+              (click)="saveAddress()">
+        @if (isSavingAddress) {
+        <mat-icon class="spin">sync</mat-icon>
+        Salvando...
+        } @else {
+        <mat-icon>save</mat-icon>
+        Salvar novo endereço
+        }
+      </button>
+    </section>
+
+    <!-- Category Section -->
+    <section class="edit-section">
+      <h3>
+        <mat-icon>category</mat-icon>
+        Categoria
+      </h3>
 
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Categoria</mat-label>

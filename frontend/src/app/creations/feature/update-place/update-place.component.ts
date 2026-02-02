@@ -1,5 +1,5 @@
 import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import {MatFormFieldModule} from '@angular/material/form-field';
@@ -8,6 +8,8 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatSelectModule} from '@angular/material/select';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {MatDialog} from '@angular/material/dialog';
+import {MatAutocompleteModule} from '@angular/material/autocomplete';
+import {AsyncPipe} from '@angular/common';
 import {PlaceService, UpdatePlaceDetailsDto, OpeningHourDto} from '../../../place/data-access/place.service';
 import {PlaceResponse} from '../../../place/data-access/place-response';
 import {SelectionPlaceService} from '../../../place/data-access/selection-place.service';
@@ -15,6 +17,14 @@ import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {ActivatedRoute} from '@angular/router';
 import {EditOpeningHoursModalComponent, OpeningHourEntry} from '../../../opening-hour/ui/edit-opening-hours-modal/edit-opening-hours-modal.component';
 import {OpeningHourListComponent} from '../../../opening-hour/ui/opening-hour-list/opening-hour-list.component';
+import {CountryService} from '../../../country/data-access/country.service';
+import {RegionService} from '../../../region/data-access/region.service';
+import {GeocodingService} from '../../../geocoding/data-access/geocoding.service';
+import {CountryResponseDto} from '../../../country/data-access/model/country-response.dto';
+import {RegionResponseDto} from '../../../region/data-access/model/region-response.dto';
+import {GeocodingSuggestionDto} from '../../../geocoding/data-access/model/geocoding-suggestion.dto';
+import {Observable, of, Subject} from 'rxjs';
+import {debounceTime, distinctUntilChanged, switchMap, startWith, map} from 'rxjs/operators';
 
 @Component({
   selector: 'app-update-place',
@@ -26,6 +36,8 @@ import {OpeningHourListComponent} from '../../../opening-hour/ui/opening-hour-li
     MatInputModule,
     MatCheckboxModule,
     MatSelectModule,
+    MatAutocompleteModule,
+    AsyncPipe,
     OpeningHourListComponent
   ],
   templateUrl: './update-place.component.html',
@@ -41,12 +53,40 @@ export class UpdatePlaceComponent implements OnInit {
   private snackBar = inject(MatSnackBar);
   private dialog = inject(MatDialog);
   private route = inject(ActivatedRoute);
+  private countryService = inject(CountryService);
+  private regionService = inject(RegionService);
+  private geocodingService = inject(GeocodingService);
 
   place: PlaceResponse | null = null;
   editForm!: FormGroup;
+  addressForm!: FormGroup;
   isLoading = true;
   isSaving = false;
+  isSavingAddress = false;
   hasOpeningHours = false;
+
+  // Address autocomplete data
+  countries$: Observable<CountryResponseDto[]> = of([]);
+  filteredCountries$: Observable<CountryResponseDto[]> = of([]);
+  regions$: Observable<RegionResponseDto[]> = of([]);
+  filteredRegions$: Observable<RegionResponseDto[]> = of([]);
+  addressSuggestions$: Observable<GeocodingSuggestionDto[]> = of([]);
+  
+  private addressSearchSubject = new Subject<string>();
+  selectedCountry: CountryResponseDto | null = null;
+  selectedRegion: RegionResponseDto | null = null;
+  selectedAddress: GeocodingSuggestionDto | null = null;
+
+  // Form control getters for template binding
+  get countryControl(): FormControl {
+    return this.addressForm.get('country') as FormControl;
+  }
+  get regionControl(): FormControl {
+    return this.addressForm.get('region') as FormControl;
+  }
+  get addressControl(): FormControl {
+    return this.addressForm.get('address') as FormControl;
+  }
 
   // Helper getters for nested properties
   get placeName(): string {
@@ -114,12 +154,156 @@ export class UpdatePlaceComponent implements OnInit {
       description: [description],
       aliasName: [aliasName, Validators.required],
       category: [category],
-      addressFormatted: [addressFormatted],
       isCommercial: [isCommercial],
       isMobile: [isMobile],
       isNature: [isNature],
       isResidence: [isResidence],
       isPublicSpace: [isPublicSpace]
+    });
+
+    // Initialize address form separately
+    this.addressForm = this.fb.group({
+      country: [''],
+      region: [{value: '', disabled: true}],
+      address: [{value: '', disabled: true}]
+    });
+
+    // Load countries
+    this.loadCountries();
+    
+    // Setup address search
+    this.setupAddressSearch();
+  }
+
+  private loadCountries(): void {
+    this.countries$ = this.countryService.list();
+    this.filteredCountries$ = this.addressForm.get('country')!.valueChanges.pipe(
+      startWith(''),
+      switchMap(value => {
+        const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
+        return this.countries$.pipe(
+          map(countries => countries.filter(c => 
+            c.name.toLowerCase().includes(filterValue)
+          ))
+        );
+      })
+    );
+  }
+
+  onCountrySelected(country: CountryResponseDto): void {
+    this.selectedCountry = country;
+    this.selectedRegion = null;
+    this.selectedAddress = null;
+    
+    // Enable region field and load regions
+    this.addressForm.get('region')!.enable();
+    this.addressForm.get('region')!.setValue('');
+    this.addressForm.get('address')!.disable();
+    this.addressForm.get('address')!.setValue('');
+    
+    this.regions$ = this.regionService.listByCountry(country.countryCode);
+    this.filteredRegions$ = this.addressForm.get('region')!.valueChanges.pipe(
+      startWith(''),
+      switchMap(value => {
+        const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
+        return this.regions$.pipe(
+          map(regions => regions.filter(r => 
+            r.name.toLowerCase().includes(filterValue)
+          ))
+        );
+      })
+    );
+  }
+
+  onRegionSelected(region: RegionResponseDto): void {
+    this.selectedRegion = region;
+    this.selectedAddress = null;
+    
+    // Enable address field
+    this.addressForm.get('address')!.enable();
+    this.addressForm.get('address')!.setValue('');
+  }
+
+  private setupAddressSearch(): void {
+    this.addressSuggestions$ = this.addressSearchSubject.pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      switchMap(query => {
+        if (!query || query.length < 3 || !this.selectedCountry || !this.selectedRegion) {
+          return of([]);
+        }
+        return this.geocodingService.forwardGeocoding(
+          query,
+          this.selectedCountry.countryCodeAlpha2.toLowerCase(),
+          this.selectedRegion.regionShortCode.toLowerCase(),
+          'street'
+        );
+      })
+    );
+  }
+
+  onAddressInput(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.addressSearchSubject.next(value);
+  }
+
+  onAddressSelected(suggestion: GeocodingSuggestionDto): void {
+    this.selectedAddress = suggestion;
+  }
+
+  displayCountry(country: CountryResponseDto): string {
+    return country ? country.name : '';
+  }
+
+  displayRegion(region: RegionResponseDto): string {
+    return region ? region.name : '';
+  }
+
+  displayAddress(suggestion: GeocodingSuggestionDto): string {
+    return suggestion ? suggestion.fullAddress : '';
+  }
+
+  saveAddress(): void {
+    if (!this.place || !this.selectedAddress || !this.selectedCountry) {
+      this.snackBar.open('Selecione um endereço válido', 'Fechar', {duration: 3000});
+      return;
+    }
+
+    this.isSavingAddress = true;
+    
+    const context = this.selectedAddress.context || {};
+    let streetName = '';
+    if (this.selectedAddress.featureType === 'street') {
+      streetName = this.selectedAddress.name;
+    }
+
+    const addressDto = {
+      latitude: this.selectedAddress.latitude,
+      longitude: this.selectedAddress.longitude,
+      countryCode: this.selectedCountry.countryCode,
+      regionCode: this.selectedRegion?.regionShortCode,
+      formattedAddress: this.selectedAddress.fullAddress,
+      streetName: streetName,
+      postalCode: context.postcode?.name,
+      districtName: context.district?.name,
+      cityName: context.place?.name,
+      localityName: context.locality?.name,
+      neighborhoodName: context.neighborhood?.name
+    };
+
+    this.placeService.updateAddress(this.place.aliasName, addressDto).subscribe({
+      next: () => {
+        this.isSavingAddress = false;
+        // Update local place object
+        if (this.place) {
+          this.place.addressFormatted = this.selectedAddress!.fullAddress;
+        }
+        this.snackBar.open('Endereço atualizado com sucesso!', 'Ok', {duration: 3000});
+      },
+      error: () => {
+        this.isSavingAddress = false;
+        this.snackBar.open('Erro ao atualizar endereço', 'Fechar', {duration: 3000});
+      }
     });
   }
 
@@ -216,7 +400,6 @@ export class UpdatePlaceComponent implements OnInit {
       description: formValue.description,
       aliasName: formValue.aliasName,
       category: formValue.category,
-      addressFormatted: formValue.addressFormatted,
       isCommercial: formValue.isCommercial,
       isMobile: formValue.isMobile,
       isNature: formValue.isNature,
@@ -238,7 +421,6 @@ export class UpdatePlaceComponent implements OnInit {
           this.place.description = formValue.description;
           this.place.aliasName = formValue.aliasName;
           this.place.category = formValue.category;
-          this.place.addressFormatted = formValue.addressFormatted;
           this.place.isCommercial = formValue.isCommercial;
           this.place.isMobile = formValue.isMobile;
           this.place.isNature = formValue.isNature;
