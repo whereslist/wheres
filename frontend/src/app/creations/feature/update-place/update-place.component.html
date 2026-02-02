@@ -35,6 +35,9 @@
         @if (place.category) {
           <span class="category-badge">{{ place.category }}</span>
         }
+        @if (place.addressFormatted) {
+          <p class="address">{{ place.addressFormatted }}</p>
+        }
       </div>
     </section>
 
@@ -60,6 +63,25 @@
           <textarea matInput formControlName="description" rows="3" 
                     placeholder="Descreva seu lugar..."></textarea>
         </mat-form-field>
+      </section>
+
+      <!-- Opening Hours Section -->
+      <section class="edit-section">
+        <h3>
+          <mat-icon>schedule</mat-icon>
+          Horário de funcionamento
+        </h3>
+        
+        @if (place.openingHoursByDay && Object.keys(place.openingHoursByDay).length > 0) {
+          <app-opening-hour-list [openingHoursByDay]="place.openingHoursByDay"></app-opening-hour-list>
+        } @else {
+          <p class="empty-message">Nenhum horário de funcionamento cadastrado.</p>
+        }
+        
+        <button mat-stroked-button color="primary" type="button" (click)="openOpeningHoursModal()">
+          <mat-icon>edit</mat-icon>
+          Gerenciar horários
+        </button>
       </section>
 
       <!-- Characteristics Section -->

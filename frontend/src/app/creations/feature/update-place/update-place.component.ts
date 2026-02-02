@@ -6,26 +6,30 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatSnackBar} from '@angular/material/snack-bar';
+import {MatDialog} from '@angular/material/dialog';
 import {PlaceService, UpdatePlaceDetailsDto} from '../../../place/data-access/place.service';
 import {PlaceResponse} from '../../../place/data-access/place-response';
 import {SelectionPlaceService} from '../../../place/data-access/selection-place.service';
 import {NavigationService} from 'src/app/shared/data-access/navigation.service';
 import {ActivatedRoute} from '@angular/router';
+import {OpeningHoursModalComponent} from '../../../opening-hour/ui/opening-hours-modal/opening-hours-modal.component';
+import {OpeningHourListComponent} from '../../../opening-hour/ui/opening-hour-list/opening-hour-list.component';
 
 @Component({
-  selector: 'update-place',
+  selector: 'app-update-place',
   imports: [
     ReactiveFormsModule,
     MatIconModule,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    OpeningHourListComponent
   ],
-  templateUrl: './update-place.html',
-  styleUrl: './update-place.css'
+  templateUrl: './update-place.component.html',
+  styleUrl: './update-place.component.css'
 })
-export class UpdatePlace implements OnInit {
+export class UpdatePlaceComponent implements OnInit {
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   private fb = inject(FormBuilder);
@@ -33,6 +37,7 @@ export class UpdatePlace implements OnInit {
   private selectionPlaceService = inject(SelectionPlaceService);
   private navigationService = inject(NavigationService);
   private snackBar = inject(MatSnackBar);
+  private dialog = inject(MatDialog);
   private route = inject(ActivatedRoute);
 
   place: PlaceResponse | null = null;
@@ -105,10 +110,7 @@ export class UpdatePlace implements OnInit {
     if (!this.place) return;
 
     this.isSaving = true;
-    this.placeService.uploadPhoto({
-      aliasName: this.place.aliasName,
-      file: file
-    }).subscribe({
+    this.placeService.uploadPhotoMultipart(this.place.aliasName, file).subscribe({
       next: (response: any) => {
         this.isSaving = false;
         if (this.place && response?.photoUrl) {
@@ -120,6 +122,14 @@ export class UpdatePlace implements OnInit {
         this.isSaving = false;
         this.snackBar.open('Erro ao atualizar a foto', 'Fechar', {duration: 3000});
       }
+    });
+  }
+
+  openOpeningHoursModal(): void {
+    if (!this.place) return;
+    this.dialog.open(OpeningHoursModalComponent, {
+      data: {openingHoursByDay: this.place.openingHoursByDay},
+      width: '500px'
     });
   }
 

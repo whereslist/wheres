@@ -36,6 +36,18 @@ export class PlaceService {
     );
   }
 
+  /**
+   * Upload photo using multipart form data (proper format for backend)
+   */
+  uploadPhotoMultipart(aliasName: string, file: File): Observable<any> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.httpClient.patch<any>(
+      `${this.url}/protected/places/${aliasName}/upload-photo`,
+      formData
+    );
+  }
+
   removePhoto() {
     return this.httpClient.delete<string>(`${this.url}/auth/places/me/photo`);
   }
