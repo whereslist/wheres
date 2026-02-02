@@ -2,12 +2,14 @@ package com.wheres.api.event.infrastructure.rest;
 
 import com.wheres.api.event.application.dto.EventProfileResponseDTO;
 import com.wheres.api.event.application.dto.NewEventDTO;
+import com.wheres.api.event.application.dto.UpdateEventAddressDTO;
 import com.wheres.api.event.application.dto.UpdateEventDetailsRequestDTO;
 import com.wheres.api.event.application.usecase.CancelEventParticipationUseCase;
 import com.wheres.api.event.application.usecase.ConfirmEventParticipationUseCase;
 import com.wheres.api.event.application.usecase.CreateEventUseCase;
 import com.wheres.api.event.application.usecase.FindEventByAliasNameUseCase;
 import com.wheres.api.event.application.usecase.FindEventsByOwnerUseCase;
+import com.wheres.api.event.application.usecase.UpdateEventAddressUseCase;
 import com.wheres.api.event.application.usecase.UpdateEventDetailsUseCase;
 import com.wheres.api.event.application.usecase.UploadEventPhotoUseCase;
 import com.wheres.api.event.infrastructure.presenter.EventPresenter;
@@ -36,6 +38,7 @@ public class EventController {
     private final FindEventByAliasNameUseCase findEventByAliasNameUseCase;
     private final FindEventsByOwnerUseCase findEventsByOwnerUseCase;
     private final UpdateEventDetailsUseCase updateEventDetailsUseCase;
+    private final UpdateEventAddressUseCase updateEventAddressUseCase;
     private final UploadEventPhotoUseCase uploadEventPhotoUseCase;
     private final ConfirmEventParticipationUseCase confirmEventParticipationUseCase;
     private final CancelEventParticipationUseCase cancelEventParticipationUseCase;
@@ -46,6 +49,7 @@ public class EventController {
             FindEventByAliasNameUseCase findEventByAliasNameUseCase,
             FindEventsByOwnerUseCase findEventsByOwnerUseCase,
             UpdateEventDetailsUseCase updateEventDetailsUseCase,
+            UpdateEventAddressUseCase updateEventAddressUseCase,
             UploadEventPhotoUseCase uploadEventPhotoUseCase,
             ConfirmEventParticipationUseCase confirmEventParticipationUseCase,
             CancelEventParticipationUseCase cancelEventParticipationUseCase,
@@ -54,6 +58,7 @@ public class EventController {
         this.findEventByAliasNameUseCase = findEventByAliasNameUseCase;
         this.findEventsByOwnerUseCase = findEventsByOwnerUseCase;
         this.updateEventDetailsUseCase = updateEventDetailsUseCase;
+        this.updateEventAddressUseCase = updateEventAddressUseCase;
         this.uploadEventPhotoUseCase = uploadEventPhotoUseCase;
         this.confirmEventParticipationUseCase = confirmEventParticipationUseCase;
         this.cancelEventParticipationUseCase = cancelEventParticipationUseCase;
@@ -117,6 +122,16 @@ public class EventController {
         );
         var result = uploadEventPhotoUseCase.execute(aliasName, fileInput);
         var dto = eventPresenter.toEventProfileResponseDTO(result.event(), result.isFollowing(), result.isConfirmed());
+        return ResponseEntity.ok(dto);
+    }
+
+    @PatchMapping("/protected/events/{aliasName}/address")
+    public ResponseEntity<EventProfileResponseDTO> updateAddress(
+            @PathVariable(required = false) @NotBlank String aliasName,
+            @RequestBody(required = false) @Valid UpdateEventAddressDTO addressDTO,
+            @AuthenticationPrincipal(expression = "account.id") UUID accountId) {
+        var result = updateEventAddressUseCase.execute(aliasName, addressDTO, accountId);
+        var dto = eventPresenter.toEventProfileResponseDTO(result, false, false);
         return ResponseEntity.ok(dto);
     }
 }

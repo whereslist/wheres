@@ -4,6 +4,7 @@ import {Observable} from 'rxjs';
 import {environment} from '../../../environments/environment';
 import {EventProfileResponse} from './model/event-profile-response';
 import {NewEventDto} from './model/new-event.dto';
+import {NewAddressDto} from "../../address/data-access/model/new-address.dto";
 
 /**
  * DTO for updating event details
@@ -17,6 +18,15 @@ export interface UpdateEventDetailsDto {
   endDate?: string;
   capacity?: number;
   externalUrl?: string;
+}
+
+/**
+ * DTO for updating event address/location
+ */
+export interface UpdateEventAddressDto {
+  placeId?: string;
+  placeAliasName?: string;
+  address?: NewAddressDto;
 }
 
 @Injectable({providedIn: 'root'})
@@ -67,6 +77,17 @@ export class EventService {
 
   cancelParticipation(aliasName: string): Observable<void> {
     return this.httpClient.delete<void>(`${this.url}/auth/events/${aliasName}/confirm`);
+  }
+
+  /**
+   * Update event address/location
+   * Can either link to an existing place or set a standalone address
+   */
+  updateAddress(aliasName: string, addressDto: UpdateEventAddressDto): Observable<EventProfileResponse> {
+    return this.httpClient.patch<EventProfileResponse>(
+      `${this.url}/protected/events/${aliasName}/address`,
+      addressDto
+    );
   }
 
 }

@@ -5,6 +5,7 @@ import {NewPlaceDto} from './new-place.dto';
 import {Observable} from 'rxjs';
 import {ReviewResponseDto} from "../../review/data-access/model/review-response.dto";
 import {PlaceResponse} from './place-response';
+import {NewAddressDto} from "../../address/data-access/model/new-address.dto";
 
 /**
  * Response from photo upload endpoint
@@ -84,6 +85,13 @@ export class PlaceService {
    */
   updateOpeningHours(aliasName: string, openingHours: OpeningHourDto[]): Observable<void> {
     return this.httpClient.put<void>(`${this.url}/protected/places/${aliasName}/opening-hours`, openingHours);
+  }
+
+  /**
+   * Update place address using NewAddressDTO
+   */
+  updateAddress(aliasName: string, address: NewAddressDto): Observable<PlaceResponse> {
+    return this.httpClient.patch<PlaceResponse>(`${this.url}/protected/places/${aliasName}/address`, address);
   }
 
 }
