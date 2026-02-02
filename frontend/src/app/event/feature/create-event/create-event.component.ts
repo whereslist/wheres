@@ -50,57 +50,38 @@ export interface LocationResult {
 })
 export class CreateEventComponent {
 
-  /** Regex to match datetime-local format (YYYY-MM-DDTHH:mm or YYYY-MM-DDTHH:mm:ss) */
-  private static readonly DATE_TIME_LOCAL_REGEX = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/;
-  
-  /** Regex to match date-only format (YYYY-MM-DD) */
-  private static readonly DATE_ONLY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
-
   private searchService = inject(SearchService);
   private countryService = inject(CountryService);
   private regionService = inject(RegionService);
   private geocodingService = inject(GeocodingService);
 
   public readonly pageConfig: PageConfigModel = {
-    type: 'stepper',
-    title: 'Criar evento',
-    description: 'Preencha as informações em etapas para criar um novo evento.',
-    steps: [
-      {
-        stepNumber: 0,
-        title: 'Identidade',
-        description: 'Título e tipo do evento',
-        icon: 'event'
-      },
-      {
-        stepNumber: 1,
-        title: 'Localização e Tempo',
-        description: 'Onde e quando acontece',
-        icon: 'schedule'
-      },
-      {
-        stepNumber: 2,
-        title: 'Detalhes',
-        description: 'Informações adicionais',
-        icon: 'description'
-      }
-    ]
+    type: 'details',
+    title: 'Criar um evento',
+    description: 'Preencha as informações para criar um novo evento.',
   };
 
   public readonly formConfig: FormConfigModel = {
     fields: [
-      // Step 0: Identidade
       {
         name: 'title',
         type: 'text',
         label: 'Título do evento',
+        hideLabel: true,
         appearance: 'fill',
         iconPrefix: 'event',
-        step: 0,
         validators: [
           { type: 'required' }
         ],
-        hintText: 'Ex: Festa de Aniversário, Reunião do Clube'
+      },
+      {
+        name: 'description',
+        type: 'textarea',
+        label: 'Descrição (Opcional)',
+        hideLabel: true,
+        iconPrefix: 'description',
+        appearance: 'fill',
+        rows: 3
       },
       {
         name: 'eventType',
@@ -108,7 +89,6 @@ export class CreateEventComponent {
         label: 'Tipo de evento',
         iconPrefix: 'category',
         appearance: 'fill',
-        step: 0,
         dataSource: {
           type: 'static',
           data: EVENT_TYPES
@@ -117,10 +97,8 @@ export class CreateEventComponent {
         displayBy: 'label',
         validators: [
           { type: 'required' }
-        ],
-        hintText: 'Presencial, Online ou Híbrido'
+        ]
       },
-      // Step 1: Localização e Tempo
       {
         name: 'country',
         type: 'autocomplete',
@@ -129,7 +107,6 @@ export class CreateEventComponent {
         appearance: 'fill',
         row: 'location-row',
         containerClass: 'field-container',
-        step: 1,
         dataSource: {
           type: 'remote',
           load: () => this.countryService.list()
@@ -147,7 +124,6 @@ export class CreateEventComponent {
         row: 'location-row',
         disabled: true,
         dependsOn: 'country',
-        step: 1,
         dataSource: {
           type: 'remote',
           load: (dependencies?: { [key: string]: any }) => {
@@ -170,10 +146,9 @@ export class CreateEventComponent {
         dependsOn: ['country', 'region'],
         disabled: true,
         placeholder: 'Buscar lugar cadastrado ou digitar endereço...',
-        step: 1,
         dataSource: {
           type: 'remote-search',
-          search: (query: string, dependencies?: { [key: string]: any }) =>
+          search: (query: string, dependencies?: { [key: string]: any }) => 
             this.searchUnifiedLocations(query, dependencies)
         },
         trackBy: 'displayName',
@@ -182,56 +157,20 @@ export class CreateEventComponent {
       },
       {
         name: 'startDate',
-        // Use datetime-local so users can enter both date and time manually
-        type: 'datetime-local',
+        type: 'date',
         label: 'Data de início',
         iconPrefix: 'schedule',
         appearance: 'fill',
-        row: 'date-row',
-        containerClass: 'field-container',
-        step: 1,
         validators: [
           { type: 'required' }
         ]
       },
       {
         name: 'endDate',
-        type: 'datetime-local',
+        type: 'date',
         label: 'Data de término (Opcional)',
         iconPrefix: 'schedule',
-        appearance: 'fill',
-        row: 'date-row',
-        containerClass: 'field-container',
-        step: 1
-      },
-      // Step 2: Detalhes
-      {
-        name: 'description',
-        type: 'textarea',
-        label: 'Descrição (Opcional)',
-        iconPrefix: 'description',
-        appearance: 'fill',
-        step: 2,
-        rows: 4,
-        hintText: 'Descreva o evento com detalhes para os participantes'
-      },
-      {
-        name: 'capacity',
-        type: 'text',
-        label: 'Capacidade de pessoas (Opcional)',
-        iconPrefix: 'group',
-        appearance: 'fill',
-        step: 2,
-        hintText: 'Número máximo de participantes'
-      },
-      {
-        name: 'externalUrl',
-        type: 'text',
-        label: 'Link externo (Opcional)',
-        iconPrefix: 'link',
-        appearance: 'fill',
-        step: 2,
-        hintText: 'Link para mais informações ou inscrição'
+        appearance: 'fill'
       }
     ]
   };
@@ -261,8 +200,8 @@ export class CreateEventComponent {
       map(response => {
         const places = (response.results || []).filter((item: any) => item.type === 'places');
         return places.map((place: any): LocationResult => ({
-          displayName: place.addressFormatted
-            ? `${place.name} - ${place.addressFormatted}`
+          displayName: place.addressFormatted 
+            ? `${place.name} - ${place.addressFormatted}` 
             : place.name,
           displaySecondary: place.addressFormatted || '',
           isPlace: true,
@@ -311,48 +250,12 @@ export class CreateEventComponent {
       return undefined;
     }
 
-    // If the control provided a 'datetime-local' string (e.g. '2026-02-01T18:30'),
-    // it's already in local date-time format and backend expects a LocalDateTime-like
-    // string (no timezone). Accept and normalize it.
-    if (typeof value === 'string') {
-      // Accept both date-only and datetime-local inputs.
-      if (CreateEventComponent.DATE_TIME_LOCAL_REGEX.test(value)) {
-        // Ensure seconds present
-        return value.length === 16 ? value + ':00' : value;
-      } else if (CreateEventComponent.DATE_ONLY_REGEX.test(value)) {
-        // Convert date-only to start of day
-        return value + 'T00:00:00';
-      }
-      // Fallback: try parsing to Date and then format as local LocalDateTime string
-      const parsed = new Date(value);
-      if (isNaN(parsed.getTime())) {
-        return undefined;
-      }
-      return this.toLocalDateTimeString(parsed);
+    const date = value instanceof Date ? value : new Date(value);
+    if (isNaN(date.getTime())) {
+      return undefined;
     }
 
-    if (value instanceof Date) {
-      return this.toLocalDateTimeString(value);
-    }
-
-    return undefined;
-  }
-
-  /**
-   * Pads a number with leading zeros to ensure it has at least 2 digits.
-   */
-  private padNumber(n: number): string {
-    return n.toString().padStart(2, '0');
-  }
-
-  private toLocalDateTimeString(d: Date): string {
-    const year = d.getFullYear();
-    const month = this.padNumber(d.getMonth() + 1);
-    const day = this.padNumber(d.getDate());
-    const hours = this.padNumber(d.getHours());
-    const minutes = this.padNumber(d.getMinutes());
-    const seconds = this.padNumber(d.getSeconds());
-    return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
+    return date.toISOString();
   }
 
   private transformFormData(data: any): NewEventDto {
@@ -368,7 +271,7 @@ export class CreateEventComponent {
 
     // Extract location data from the unified location field
     const location: LocationResult | undefined = data?.location;
-
+    
     let placeAliasName: string | undefined;
     let address: any | undefined;
 
@@ -380,16 +283,16 @@ export class CreateEventComponent {
         // User selected a geocoded address - build the address DTO
         const geo = location.geocodingData;
         const context = geo.context || {};
-
+        
         // Get country and region from form dependencies
         const countryCode = data?.country?.countryCode;
         const regionCode = data?.region?.regionShortCode;
-
+        
         let streetName = '';
         if (geo.featureType === 'street') {
           streetName = geo.name;
         }
-
+        
         address = {
           latitude: geo.latitude,
           longitude: geo.longitude,

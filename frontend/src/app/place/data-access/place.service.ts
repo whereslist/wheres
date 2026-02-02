@@ -52,4 +52,25 @@ export class PlaceService {
     return this.httpClient.get<ReviewResponseDto | null>(`${this.url}/auth/places/${aliasName}/my-review`);
   }
 
+  /**
+   * Update place details (name, description, category, characteristics)
+   */
+  updateDetails(aliasName: string, data: UpdatePlaceDetailsDto): Observable<void> {
+    return this.httpClient.patch<void>(`${this.url}/protected/places/${aliasName}/patch-name`, data);
+  }
+
+}
+
+/**
+ * DTO for updating place details
+ */
+export interface UpdatePlaceDetailsDto {
+  name?: string;
+  description?: string;
+  isCommercial?: boolean;
+  isMobile?: boolean;
+  isNature?: boolean;
+  isResidence?: boolean;
+  isPublicSpace?: boolean;
+  categoryId?: number;
 }

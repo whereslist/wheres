@@ -62,6 +62,12 @@ export const APP_ROUTES: Routes = [
     data: {isPublic: false, layout: 'main'}
   },
   {
+    path: 'my-creations',
+    loadChildren: () => import('./creations/creations.routes').then(r => r.CREATION_ROUTES),
+    canActivateChild: [authGuard],
+    data: {isPublic: false, layout: 'main'}
+  },
+  {
     path: 'following', title: 'Quem eu sigo', component: FollowingListComponent, canActivate: [authGuard],
     data: { isPublic: false, layout: 'main' }
   },
