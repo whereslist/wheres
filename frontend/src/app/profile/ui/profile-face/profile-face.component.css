@@ -27,8 +27,8 @@
    font-size: 1rem;
    font-weight: 500;
    letter-spacing: -0.2px;
-   color: rgba(74, 74, 74, 0.6);
-   /* Opacidade 60% para não competir com o nome principal */
+   color: #5a5a5a;
+   /* Cinza mais escuro para acessibilidade - identificação rápida do ID */
    display: block;
  }
 
@@ -100,7 +100,8 @@
  }
 
  .profile-description {
-   margin-top: 8px;
+   margin-top: 12px;
+   /* Mais espaço entre métricas e bio para respiração visual */
    font-size: 0.9375rem;
    color: #4a4a4a;
    line-height: 1.6;
@@ -142,8 +143,8 @@
 
  .profile-avatar ::ng-deep img {
    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-   border-radius: 18px;
-   /* Squircle-like - cantos mais orgânicos e amigáveis */
+   border-radius: 22px;
+   /* Arredondamento maior para aparência mais acolhedora e moderna */
  }
 
  /* Date Badge para Eventos - Sobrepõe o Avatar */

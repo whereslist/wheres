@@ -11,7 +11,8 @@
   font-size: 0.9375rem;
   font-weight: 500;
   max-width: 150px;
-  padding: 10px 20px;
+  padding: 12px 24px;
+  /* Padding maior para facilitar toque (UX mobilidade) */
   transition: all 0.2s ease;
   border-radius: 12px;
   /* Squircle-like - cantos mais orgânicos */
