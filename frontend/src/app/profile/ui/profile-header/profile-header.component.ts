@@ -72,11 +72,18 @@ export class ProfileHeaderComponent {
   }
 
   /**
+   * Normaliza o status para uppercase para comparação
+   */
+  private getNormalizedStatus(): string {
+    return this.data.status?.toUpperCase() ?? '';
+  }
+
+  /**
    * Retorna a variante de chip para status de eventos
    * Cores semânticas pastéis elegantes
    */
   getEventStatusVariant(): ChipVariant {
-    const status = this.data.status?.toUpperCase();
+    const status = this.getNormalizedStatus();
     switch (status) {
       case 'PUBLISHED':
         return 'status-open';
@@ -96,7 +103,7 @@ export class ProfileHeaderComponent {
    * Retorna o label traduzido para o status do evento
    */
   getEventStatusLabel(): string {
-    const status = this.data.status?.toUpperCase();
+    const status = this.getNormalizedStatus();
     switch (status) {
       case 'PUBLISHED':
         return 'Publicado';
