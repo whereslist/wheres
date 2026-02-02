@@ -1,83 +1,62 @@
 @for (row of fieldRows; track $index) {
-  <div class="form-row">
-    @for (field of row; track field.name) {
-      <div [class]="field.containerClass || 'field-container'">
-        @switch (field.type) {
-          @case ('text') {
-            <app-control-text-input
-              [formGroup]="form"
-              [field]="field">
-            </app-control-text-input>
-          }
-          @case ('date') {
-            <app-control-text-input
-              [formGroup]="form"
-              [field]="field">
-            </app-control-text-input>
-          }
-          @case ('password') {
-            <app-control-password
-              [formGroup]="form"
-              [field]="field">
-            </app-control-password>
-          }
-          @case ('radio') {
-            <app-control-radio-group
-              [formGroup]="form"
-              [field]="field"
-              [options]="field.options || []">
-            </app-control-radio-group>
-          }
-          @case ('autocomplete') {
-            <app-control-autocomplete
-              [formGroup]="form"
-              [field]="field">
-            </app-control-autocomplete>
-          }
-          @case ('select') {
-            <app-control-select
-              [formGroup]="form"
-              [field]="field">
-            </app-control-select>
-          }
-          @case ('slider') {
-            <app-control-slider
-              [formGroup]="form"
-              [field]="field">
-            </app-control-slider>
-          }
-          @case ('checkbox') {
-            <app-control-checkbox
-              [formGroup]="form"
-              [field]="field">
-            </app-control-checkbox>
-          }
-          @case('textarea') {
-            <app-control-text-area
-              [formGroup]="form"
-              [field]="field">
-            </app-control-text-area>
-          }
-          @case ('photo') {
-            <app-control-photo
-              [photoUrl]="form.get(field.name)?.value"
-              (photoSelected)="onPhotoSelected($event)">
-            </app-control-photo>
-          }
-          @case ('map') {
-            <app-control-map-picker
-              [formGroup]="form"
-              [field]="field">
-            </app-control-map-picker>
-          }
-          @case ('rating') {
-            <app-control-star-rating
-              [formGroup]="form"
-              [field]="field">
-            </app-control-star-rating>
-          }
-        }
-      </div>
+<div class="form-row">
+  @for (field of row; track field.name) {
+  <div [class]="field.containerClass || 'field-container'">
+    @switch (field.type) {
+    @case ('text') {
+    <app-control-text-input [formGroup]="form" [field]="field">
+    </app-control-text-input>
+    }
+    @case ('date') {
+    <app-control-text-input [formGroup]="form" [field]="field">
+    </app-control-text-input>
+    }
+    @case ('datetime-local') {
+    <app-control-text-input [formGroup]="form" [field]="field">
+    </app-control-text-input>
+    }
+    @case ('password') {
+    <app-control-password [formGroup]="form" [field]="field">
+    </app-control-password>
+    }
+    @case ('radio') {
+    <app-control-radio-group [formGroup]="form" [field]="field" [options]="field.options || []">
+    </app-control-radio-group>
+    }
+    @case ('autocomplete') {
+    <app-control-autocomplete [formGroup]="form" [field]="field">
+    </app-control-autocomplete>
+    }
+    @case ('select') {
+    <app-control-select [formGroup]="form" [field]="field">
+    </app-control-select>
+    }
+    @case ('slider') {
+    <app-control-slider [formGroup]="form" [field]="field">
+    </app-control-slider>
+    }
+    @case ('checkbox') {
+    <app-control-checkbox [formGroup]="form" [field]="field">
+    </app-control-checkbox>
+    }
+    @case('textarea') {
+    <app-control-text-area [formGroup]="form" [field]="field">
+    </app-control-text-area>
+    }
+    @case ('photo') {
+    <app-control-photo [photoUrl]="form.get(field.name)?.value" (photoSelected)="onPhotoSelected($event)">
+    </app-control-photo>
+    }
+    @case ('map') {
+    <app-control-map-picker [formGroup]="form" [field]="field">
+    </app-control-map-picker>
+    }
+    @case ('rating') {
+    <app-control-star-rating [formGroup]="form" [field]="field">
+    </app-control-star-rating>
+    }
     }
   </div>
+  }
+</div>
 }
