@@ -6,12 +6,17 @@ import com.wheres.api.event.application.usecase.CancelEventParticipationUseCase;
 import com.wheres.api.event.application.usecase.ConfirmEventParticipationUseCase;
 import com.wheres.api.event.application.usecase.CreateEventUseCase;
 import com.wheres.api.event.application.usecase.FindEventByAliasNameUseCase;
+import com.wheres.api.event.application.usecase.FindEventsByOwnerUseCase;
 import com.wheres.api.event.infrastructure.presenter.EventPresenter;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.UUID;
 
 /**
  * REST Controller for Event operations.
@@ -22,6 +27,7 @@ public class EventController {
 
     private final CreateEventUseCase createEventUseCase;
     private final FindEventByAliasNameUseCase findEventByAliasNameUseCase;
+    private final FindEventsByOwnerUseCase findEventsByOwnerUseCase;
     private final ConfirmEventParticipationUseCase confirmEventParticipationUseCase;
     private final CancelEventParticipationUseCase cancelEventParticipationUseCase;
     private final EventPresenter eventPresenter;
@@ -29,11 +35,13 @@ public class EventController {
     public EventController(
             CreateEventUseCase createEventUseCase,
             FindEventByAliasNameUseCase findEventByAliasNameUseCase,
+            FindEventsByOwnerUseCase findEventsByOwnerUseCase,
             ConfirmEventParticipationUseCase confirmEventParticipationUseCase,
             CancelEventParticipationUseCase cancelEventParticipationUseCase,
             EventPresenter eventPresenter) {
         this.createEventUseCase = createEventUseCase;
         this.findEventByAliasNameUseCase = findEventByAliasNameUseCase;
+        this.findEventsByOwnerUseCase = findEventsByOwnerUseCase;
         this.confirmEventParticipationUseCase = confirmEventParticipationUseCase;
         this.cancelEventParticipationUseCase = cancelEventParticipationUseCase;
         this.eventPresenter = eventPresenter;
@@ -44,6 +52,16 @@ public class EventController {
             @PathVariable() @NotBlank String aliasName) {
         var result = findEventByAliasNameUseCase.execute(aliasName);
         var dto = eventPresenter.toEventProfileResponseDTO(result.event(), result.isFollowing(), result.isConfirmed());
+        return ResponseEntity.ok(dto);
+    }
+
+    @GetMapping("/private/events")
+    public ResponseEntity<List<EventProfileResponseDTO>> listEventsByOwner(
+            @AuthenticationPrincipal(expression = "account.id") UUID ownerId) {
+        var eventsDomain = findEventsByOwnerUseCase.execute(ownerId);
+        var dto = eventsDomain.stream()
+                .map(event -> eventPresenter.toEventProfileResponseDTO(event, false, false))
+                .toList();
         return ResponseEntity.ok(dto);
     }
 

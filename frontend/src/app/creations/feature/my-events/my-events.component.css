@@ -1,0 +1,17 @@
+/* My Events Component Styles */
+.margin-container {
+  margin-top: 16px;
+}
+
+mat-table {
+  width: 100%;
+}
+
+a {
+  cursor: pointer;
+  color: var(--mat-primary-color, #3f51b5);
+}
+
+a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,31 @@
+<div class="global-horizontal-container">
+  <h2>
+    <app-button
+      (action)="goBack()"
+      [appearance]="'default'"
+      [icon]="'arrow_back'"
+      [style]="'icon'"
+    ></app-button>
+    Meus eventos
+  </h2>
+  <p>Gerencie seus eventos.</p>
+  <div class="margin-container">
+    @if (eventResponse.length > 0) {
+      <mat-table [dataSource]="eventResponse">
+        <ng-container matColumnDef="name">
+          <mat-header-cell mat-header-cell *matHeaderCellDef>
+            <h4>Nome</h4>
+          </mat-header-cell>
+          <mat-cell mat-cell *matCellDef="let element">
+            <a (click)="editEvent(element)">{{ element.profile.name }} (&#64;{{ element.aliasName }})</a>
+          </mat-cell>
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row matRipple *matRowDef="let row; columns: displayedColumns;"></mat-row>
+      </mat-table>
+    } @else if (!isLoading) {
+      Você não tem nenhum evento cadastrado.
+    }
+  </div>
+</div>

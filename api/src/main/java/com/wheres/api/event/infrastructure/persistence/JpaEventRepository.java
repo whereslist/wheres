@@ -84,6 +84,14 @@ public class JpaEventRepository implements EventRepository {
     }
 
     @Override
+    public List<Event> findByOwnerAccountId(UUID ownerAccountId) {
+        return springDataEventRepository.findByOwnerAccountId(ownerAccountId)
+                .stream()
+                .map(eventMapper::toDomain)
+                .toList();
+    }
+
+    @Override
     public void delete(Event event) {
         EventEntity eventEntity = eventMapper.toEntity(event);
         springDataEventRepository.delete(eventEntity);

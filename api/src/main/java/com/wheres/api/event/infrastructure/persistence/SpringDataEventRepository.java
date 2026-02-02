@@ -53,4 +53,11 @@ public interface SpringDataEventRepository extends JpaRepository<EventEntity, UU
                     + "ORDER BY e.startDate ASC"
     )
     List<EventEntity> findUpcomingEvents(@Param("afterDate") LocalDateTime afterDate);
+
+    @Query(
+            "SELECT e FROM EventEntity e "
+                    + "WHERE e.ownerAccountId = :ownerAccountId "
+                    + "ORDER BY e.startDate DESC"
+    )
+    List<EventEntity> findByOwnerAccountId(@Param("ownerAccountId") UUID ownerAccountId);
 }
