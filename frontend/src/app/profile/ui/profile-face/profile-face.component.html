@@ -58,20 +58,21 @@
   <app-summary-review [data]="data" (clicked)="openReviewModal()">
   </app-summary-review>
   }
-  @if (data.startDate) {
-  <div class="event-time-indicator">
-    <div class="date-badge">
-      <span class="month">{{ data.startDate | date:'MMM' }}</span>
-      <span class="day">{{ data.startDate | date:'dd' }}</span>
-    </div>
-    <span class="time-label">
-      <mat-icon>access_time</mat-icon>
-      {{ data.startDate | date:'HH:mm' }}
-    </span>
-  </div>
-  }
-  <!-- Profile Avatar -->
+  
+  <!-- Profile Avatar with Date Badge overlay for Events -->
   <div class="profile-avatar">
+    @if (data.startDate) {
+    <div class="event-time-indicator">
+      <div class="date-badge">
+        <span class="month">{{ data.startDate | date:'MMM' }}</span>
+        <span class="day">{{ data.startDate | date:'dd' }}</span>
+      </div>
+      <span class="time-label">
+        <mat-icon>access_time</mat-icon>
+        {{ data.startDate | date:'HH:mm' }}
+      </span>
+    </div>
+    }
     <app-avatar [name]="data.profile.name" [width]="'260px'" [height]="'260px'" [photoUrl]="data.profile.photoUrl">
     </app-avatar>
   </div>
