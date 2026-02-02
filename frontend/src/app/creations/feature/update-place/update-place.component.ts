@@ -44,6 +44,7 @@ export class UpdatePlaceComponent implements OnInit {
   editForm!: FormGroup;
   isLoading = true;
   isSaving = false;
+  hasOpeningHours = false;
 
   ngOnInit(): void {
     // Try to get the place from selection service first
@@ -51,6 +52,7 @@ export class UpdatePlaceComponent implements OnInit {
 
     if (this.place) {
       this.initializeForm();
+      this.updateHasOpeningHours();
       this.isLoading = false;
     } else {
       // If not in selection service, try to load from route param
@@ -69,6 +71,7 @@ export class UpdatePlaceComponent implements OnInit {
       next: (place: PlaceResponse) => {
         this.place = place;
         this.initializeForm();
+        this.updateHasOpeningHours();
         this.isLoading = false;
       },
       error: () => {
@@ -88,6 +91,11 @@ export class UpdatePlaceComponent implements OnInit {
       isResidence: [this.place?.isResidence || false],
       isPublicSpace: [this.place?.isPublicSpace || false]
     });
+  }
+
+  private updateHasOpeningHours(): void {
+    this.hasOpeningHours = !!(this.place?.openingHoursByDay && 
+      Object.keys(this.place.openingHoursByDay).length > 0);
   }
 
   goBack(): void {
@@ -111,7 +119,7 @@ export class UpdatePlaceComponent implements OnInit {
 
     this.isSaving = true;
     this.placeService.uploadPhotoMultipart(this.place.aliasName, file).subscribe({
-      next: (response: any) => {
+      next: (response: PlaceResponse) => {
         this.isSaving = false;
         if (this.place && response?.photoUrl) {
           this.place.photoUrl = response.photoUrl;

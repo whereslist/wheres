@@ -4,6 +4,14 @@ import {environment} from 'src/environments/environment';
 import {NewPlaceDto} from './new-place.dto';
 import {Observable} from 'rxjs';
 import {ReviewResponseDto} from "../../review/data-access/model/review-response.dto";
+import {PlaceResponse} from './place-response';
+
+/**
+ * Response from photo upload endpoint
+ */
+export interface PhotoUploadResponse {
+  photoUrl: string;
+}
 
 @Injectable({providedIn: 'root'})
 export class PlaceService {
@@ -13,12 +21,12 @@ export class PlaceService {
   constructor(private httpClient: HttpClient) {
   }
 
-  getPlacesByPlaceOwner(): Observable<any> {
-    return this.httpClient.get<any>(`${this.url}/private/places`)
+  getPlacesByPlaceOwner(): Observable<PlaceResponse[]> {
+    return this.httpClient.get<PlaceResponse[]>(`${this.url}/private/places`)
   }
 
-  findByAliasName(aliasName: string): Observable<any> {
-    return this.httpClient.get<any>(`${this.url}/public/places/by-alias/${aliasName}`);
+  findByAliasName(aliasName: string): Observable<PlaceResponse> {
+    return this.httpClient.get<PlaceResponse>(`${this.url}/public/places/by-alias/${aliasName}`);
   }
 
   create(record: NewPlaceDto): Observable<NewPlaceDto> {
@@ -39,10 +47,10 @@ export class PlaceService {
   /**
    * Upload photo using multipart form data (proper format for backend)
    */
-  uploadPhotoMultipart(aliasName: string, file: File): Observable<any> {
+  uploadPhotoMultipart(aliasName: string, file: File): Observable<PlaceResponse> {
     const formData = new FormData();
     formData.append('file', file);
-    return this.httpClient.patch<any>(
+    return this.httpClient.patch<PlaceResponse>(
       `${this.url}/protected/places/${aliasName}/upload-photo`,
       formData
     );

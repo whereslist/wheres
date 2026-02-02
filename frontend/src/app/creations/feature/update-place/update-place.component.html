@@ -72,7 +72,7 @@
           Horário de funcionamento
         </h3>
         
-        @if (place.openingHoursByDay && Object.keys(place.openingHoursByDay).length > 0) {
+        @if (hasOpeningHours) {
           <app-opening-hour-list [openingHoursByDay]="place.openingHoursByDay"></app-opening-hour-list>
         } @else {
           <p class="empty-message">Nenhum horário de funcionamento cadastrado.</p>
