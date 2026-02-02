@@ -13,7 +13,8 @@
   max-width: 150px;
   padding: 10px 20px;
   transition: all 0.2s ease;
-  border-radius: 10px;
+  border-radius: 12px;
+  /* Squircle-like - cantos mais orgânicos */
   color: #4a4a4a;
 }
 

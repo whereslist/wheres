@@ -40,7 +40,7 @@
 
         @if(config.showStatus) {
         <app-chip [label]="getStatusLabel(data.status)" [color]="getStatusColor(data.status).bg"
-          [textColor]="getStatusColor(data.status).text">
+          [textColor]="getStatusColor(data.status).text" [pulsing]="data.isHappening || data.status === 'ONGOING'">
         </app-chip>
         }
 

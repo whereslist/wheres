@@ -3,7 +3,8 @@
   display: inline-flex;
   align-items: center;
   font-weight: 500;
-  border-radius: 20px;
+  border-radius: 22px;
+  /* Squircle-like - cantos mais orgânicos */
   font-size: 0.875rem;
   padding: 2px 4px;
   transition: all 0.15s ease;
@@ -40,6 +41,27 @@
 
 :host ::ng-deep .mat-mdc-chip.chip-clickable {
   cursor: pointer;
+}
+
+/* Indicador pulsante para status "acontecendo agora" */
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+.chip-pulse-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #4CAF50;
+  margin-right: 6px;
+  animation: pulse-dot 1.5s ease-in-out infinite;
 }
 
 
