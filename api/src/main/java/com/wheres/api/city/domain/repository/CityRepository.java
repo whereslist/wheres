@@ -14,5 +14,7 @@ public interface CityRepository {
 
     Optional<City> findByNameIgnoreCaseAndRegion(String name, Region region);
 
+    Optional<City> findByNameIgnoreCase(String name);
+
     City save(City city);
 }

@@ -33,6 +33,13 @@ public class JpaCityRepository implements CityRepository {
     }
 
     @Override
+    public Optional<City> findByNameIgnoreCase(String name) {
+        return springDataCityRepository
+                .findByNameIgnoreCase(name)
+                .map(cityMapper::toDomain);
+    }
+
+    @Override
     public List<City> listByRegion(Region region) {
         var regionEntity = regionMapper.toEntity(region);
         return springDataCityRepository

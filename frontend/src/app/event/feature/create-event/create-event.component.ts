@@ -148,7 +148,7 @@ export class CreateEventComponent {
         placeholder: 'Buscar lugar cadastrado ou digitar endereço...',
         dataSource: {
           type: 'remote-search',
-          search: (query: string, dependencies?: { [key: string]: any }) => 
+          search: (query: string, dependencies?: { [key: string]: any }) =>
             this.searchUnifiedLocations(query, dependencies)
         },
         trackBy: 'displayName',
@@ -200,8 +200,8 @@ export class CreateEventComponent {
       map(response => {
         const places = (response.results || []).filter((item: any) => item.type === 'places');
         return places.map((place: any): LocationResult => ({
-          displayName: place.addressFormatted 
-            ? `${place.name} - ${place.addressFormatted}` 
+          displayName: place.addressFormatted
+            ? `${place.name} - ${place.addressFormatted}`
             : place.name,
           displaySecondary: place.addressFormatted || '',
           isPlace: true,
@@ -271,7 +271,7 @@ export class CreateEventComponent {
 
     // Extract location data from the unified location field
     const location: LocationResult | undefined = data?.location;
-    
+
     let placeAliasName: string | undefined;
     let address: any | undefined;
 
@@ -283,16 +283,16 @@ export class CreateEventComponent {
         // User selected a geocoded address - build the address DTO
         const geo = location.geocodingData;
         const context = geo.context || {};
-        
+
         // Get country and region from form dependencies
         const countryCode = data?.country?.countryCode;
-        const regionCode = data?.region?.regionShortCode;
-        
+        const regionCode = data?.region?.regionCode;
+
         let streetName = '';
         if (geo.featureType === 'street') {
           streetName = geo.name;
         }
-        
+
         address = {
           latitude: geo.latitude,
           longitude: geo.longitude,

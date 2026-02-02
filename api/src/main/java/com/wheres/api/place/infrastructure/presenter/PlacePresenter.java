@@ -74,14 +74,14 @@ public class PlacePresenter {
         }
 
         AddressResponseDTO.CountryDTO countryDto = null;
-    if (address.getCountry() != null) {
-        var locale = LocaleContextHolder.getLocale();
-        countryDto = new AddressResponseDTO.CountryDTO(
-            address.getCountry().getCountryCode(),
-            address.getCountry().getCountryCodeAlpha2(),
-            address.getCountry().getName(locale)
-        );
-    }
+        if (address.getCountry() != null) {
+            var locale = LocaleContextHolder.getLocale();
+            countryDto = new AddressResponseDTO.CountryDTO(
+                address.getCountry().getCountryCode(),
+                address.getCountry().getCountryCodeAlpha2(),
+                address.getCountry().getName(locale)
+            );
+        }
 
         AddressResponseDTO.RegionDTO regionDto = null;
         var region = address.getRegion();

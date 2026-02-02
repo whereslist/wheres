@@ -13,5 +13,6 @@ public interface SpringDataCityRepository extends JpaRepository<CityEntity, Long
     List<CityEntity> findByRegionEntity_RegionCode(String regionCode);
 
     Optional<CityEntity> findByNameIgnoreCaseAndRegionEntity(String name, RegionEntity regionEntity);
+    Optional<CityEntity> findByNameIgnoreCase(String name);
 
 }

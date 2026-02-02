@@ -71,15 +71,15 @@ public class EventPresenter {
             return null;
         }
 
-    AddressResponseDTO.CountryDTO countryDto = null;
-    if (address.getCountry() != null) {
-        var locale = LocaleContextHolder.getLocale();
-        countryDto = new AddressResponseDTO.CountryDTO(
-            address.getCountry().getCountryCode(),
-            address.getCountry().getCountryCodeAlpha2(),
-            address.getCountry().getName(locale)
-        );
-    }
+        AddressResponseDTO.CountryDTO countryDto = null;
+        if (address.getCountry() != null) {
+            var locale = LocaleContextHolder.getLocale();
+            countryDto = new AddressResponseDTO.CountryDTO(
+                address.getCountry().getCountryCode(),
+                address.getCountry().getCountryCodeAlpha2(),
+                address.getCountry().getName(locale)
+            );
+        }
 
         AddressResponseDTO.RegionDTO regionDto = null;
         // region can be stored directly on address or inferred from street->city->region

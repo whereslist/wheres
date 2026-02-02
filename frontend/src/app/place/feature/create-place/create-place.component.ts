@@ -1,17 +1,17 @@
-import {Component, inject} from '@angular/core';
-import {NewPlaceDto} from '../../data-access/new-place.dto';
-import {PlaceService} from '../../data-access/place.service';
-import {NavigationService} from 'src/app/shared/data-access/navigation.service';
-import {MatSnackBar} from '@angular/material/snack-bar';
-import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
-import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
-import {Observable, of} from "rxjs";
-import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
-import {CategoryService} from "../../../category/data-access/category.service";
-import {CountryService} from "../../../country/data-access/country.service";
-import {GeocodingService} from "../../../geocoding/data-access/geocoding.service";
-import {RegionService} from "../../../region/data-access/region.service";
-import {NewAddressDto} from "../../../address/data-access/model/new-address.dto";
+import { Component, inject } from '@angular/core';
+import { NewPlaceDto } from '../../data-access/new-place.dto';
+import { PlaceService } from '../../data-access/place.service';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PageConfigModel } from "../../../page/data-access/model/page-config.model";
+import { FormConfigModel } from "../../../form/data-access/model/form-config.model";
+import { Observable, of } from "rxjs";
+import { DynamicPageComponent } from "../../../page/ui/dynamic-page/dynamic-page.component";
+import { CategoryService } from "../../../category/data-access/category.service";
+import { CountryService } from "../../../country/data-access/country.service";
+import { GeocodingService } from "../../../geocoding/data-access/geocoding.service";
+import { RegionService } from "../../../region/data-access/region.service";
+import { NewAddressDto } from "../../../address/data-access/model/new-address.dto";
 
 @Component({
   selector: 'app-create-place',
@@ -39,7 +39,7 @@ export class CreatePlaceComponent {
         appearance: 'fill',
         iconPrefix: 'home',
         validators: [
-          {type: 'required'}
+          { type: 'required' }
         ],
       },
       {
@@ -63,7 +63,7 @@ export class CreatePlaceComponent {
         trackBy: 'id',
         displayBy: 'name',
         validators: [
-          {type: 'required'}
+          { type: 'required' }
         ]
       },
       {
@@ -81,7 +81,7 @@ export class CreatePlaceComponent {
         trackBy: 'countryCode',
         displayBy: 'name',
         validators: [
-          {type: 'required'}
+          { type: 'required' }
         ]
       },
       {
@@ -106,7 +106,7 @@ export class CreatePlaceComponent {
         trackBy: 'regionShortCode',
         displayBy: 'name',
         validators: [
-          {type: 'required'}
+          { type: 'required' }
         ]
       },
       {
@@ -212,7 +212,7 @@ export class CreatePlaceComponent {
   private transformFormData(data: any): NewPlaceDto {
     const addressSuggestion = data.address;
     let streetName = '';
-    if(addressSuggestion?.featureType === 'street') {
+    if (addressSuggestion?.featureType === 'street') {
       streetName = addressSuggestion.name;
     }
     let newAddress: NewAddressDto | undefined = undefined;
@@ -222,7 +222,7 @@ export class CreatePlaceComponent {
         latitude: addressSuggestion.latitude,
         longitude: addressSuggestion.longitude,
         countryCode: data.country?.countryCode,
-        regionCode: data.region?.regiontCode,
+        regionCode: data.region?.regionCode,
         formattedAddress: addressSuggestion.fullAddress,
         streetName: streetName,
         postalCode: context.postcode?.name,

@@ -1,24 +1,24 @@
-import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
-import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {MatIconModule} from '@angular/material/icon';
-import {MatButtonModule} from '@angular/material/button';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatInputModule} from '@angular/material/input';
-import {MatSnackBar} from '@angular/material/snack-bar';
-import {MatAutocompleteModule} from '@angular/material/autocomplete';
-import {AsyncPipe} from '@angular/common';
-import {EventService, UpdateEventDetailsDto} from '../../../event/data-access/event.service';
-import {EventProfileResponse} from '../../../event/data-access/model/event-profile-response';
-import {NavigationService} from 'src/app/shared/data-access/navigation.service';
-import {ActivatedRoute} from '@angular/router';
-import {CountryService} from '../../../country/data-access/country.service';
-import {RegionService} from '../../../region/data-access/region.service';
-import {GeocodingService} from '../../../geocoding/data-access/geocoding.service';
-import {SearchService} from '../../../search/data-access/search.service';
-import {CountryResponseDto} from '../../../country/data-access/model/country-response.dto';
-import {RegionResponseDto} from '../../../region/data-access/model/region-response.dto';
-import {Observable, of, Subject, forkJoin} from 'rxjs';
-import {debounceTime, distinctUntilChanged, switchMap, startWith, map, catchError} from 'rxjs/operators';
+import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { AsyncPipe } from '@angular/common';
+import { EventService, UpdateEventDetailsDto } from '../../../event/data-access/event.service';
+import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
+import { ActivatedRoute } from '@angular/router';
+import { CountryService } from '../../../country/data-access/country.service';
+import { RegionService } from '../../../region/data-access/region.service';
+import { GeocodingService } from '../../../geocoding/data-access/geocoding.service';
+import { SearchService } from '../../../search/data-access/search.service';
+import { CountryResponseDto } from '../../../country/data-access/model/country-response.dto';
+import { RegionResponseDto } from '../../../region/data-access/model/region-response.dto';
+import { Observable, of, Subject, forkJoin } from 'rxjs';
+import { debounceTime, distinctUntilChanged, switchMap, startWith, map, catchError } from 'rxjs/operators';
 
 /**
  * Unified location result that can be either a Place or a geocoded Address
@@ -71,7 +71,7 @@ export class UpdateEventComponent implements OnInit {
   regions$: Observable<RegionResponseDto[]> = of([]);
   filteredRegions$: Observable<RegionResponseDto[]> = of([]);
   locationSuggestions$: Observable<LocationResult[]> = of([]);
-  
+
   private locationSearchSubject = new Subject<string>();
   selectedCountry: CountryResponseDto | null = null;
   selectedRegion: RegionResponseDto | null = null;
@@ -107,7 +107,7 @@ export class UpdateEventComponent implements OnInit {
       },
       error: () => {
         this.isLoading = false;
-        this.snackBar.open('Erro ao carregar o evento', 'Fechar', {duration: 3000});
+        this.snackBar.open('Erro ao carregar o evento', 'Fechar', { duration: 3000 });
       }
     });
   }
@@ -126,13 +126,27 @@ export class UpdateEventComponent implements OnInit {
     // Initialize address form separately
     this.addressForm = this.fb.group({
       country: [''],
-      region: [{value: '', disabled: true}],
-      location: [{value: '', disabled: true}]
+      region: [{ value: '', disabled: true }],
+      location: [{ value: '', disabled: true }]
+    });
+
+    // Sync selectedCountry when form value changes
+    this.addressForm.get('country')!.valueChanges.subscribe(value => {
+      if (value && typeof value === 'object' && value.countryCode) {
+        this.selectedCountry = value;
+      }
+    });
+
+    // Sync selectedRegion when form value changes
+    this.addressForm.get('region')!.valueChanges.subscribe(value => {
+      if (value && typeof value === 'object' && value.regionShortCode) {
+        this.selectedRegion = value;
+      }
     });
 
     // Load countries and pre-fill location
     this.loadCountriesAndPrefill();
-    
+
     // Setup location search
     this.setupLocationSearch();
   }
@@ -144,7 +158,7 @@ export class UpdateEventComponent implements OnInit {
       switchMap(value => {
         const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
         return this.countries$.pipe(
-          map(countries => countries.filter(c => 
+          map(countries => countries.filter(c =>
             c.name.toLowerCase().includes(filterValue)
           ))
         );
@@ -159,7 +173,7 @@ export class UpdateEventComponent implements OnInit {
         if (matchingCountry) {
           this.selectedCountry = matchingCountry;
           this.addressForm.get('country')!.setValue(matchingCountry);
-          
+
           // Enable and load regions
           this.addressForm.get('region')!.enable();
           this.regions$ = this.regionService.listByCountry(matchingCountry.countryCode);
@@ -168,7 +182,7 @@ export class UpdateEventComponent implements OnInit {
             switchMap(value => {
               const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
               return this.regions$.pipe(
-                map(regions => regions.filter(r => 
+                map(regions => regions.filter(r =>
                   r.name.toLowerCase().includes(filterValue)
                 ))
               );
@@ -183,7 +197,7 @@ export class UpdateEventComponent implements OnInit {
               if (matchingRegion) {
                 this.selectedRegion = matchingRegion;
                 this.addressForm.get('region')!.setValue(matchingRegion);
-                
+
                 // Enable location field and show current location
                 this.addressForm.get('location')!.enable();
                 // Show place name if linked to a place, otherwise show address
@@ -204,20 +218,20 @@ export class UpdateEventComponent implements OnInit {
     this.selectedCountry = country;
     this.selectedRegion = null;
     this.selectedLocation = null;
-    
+
     // Enable region field and load regions
     this.addressForm.get('region')!.enable();
     this.addressForm.get('region')!.setValue('');
     this.addressForm.get('location')!.disable();
     this.addressForm.get('location')!.setValue('');
-    
+
     this.regions$ = this.regionService.listByCountry(country.countryCode);
     this.filteredRegions$ = this.addressForm.get('region')!.valueChanges.pipe(
       startWith(''),
       switchMap(value => {
         const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
         return this.regions$.pipe(
-          map(regions => regions.filter(r => 
+          map(regions => regions.filter(r =>
             r.name.toLowerCase().includes(filterValue)
           ))
         );
@@ -228,7 +242,7 @@ export class UpdateEventComponent implements OnInit {
   onRegionSelected(region: RegionResponseDto): void {
     this.selectedRegion = region;
     this.selectedLocation = null;
-    
+
     // Enable location field
     this.addressForm.get('location')!.enable();
     this.addressForm.get('location')!.setValue('');
@@ -256,8 +270,8 @@ export class UpdateEventComponent implements OnInit {
       map(response => {
         const places = (response.results || []).filter((item: any) => item.type === 'places');
         return places.map((place: any): LocationResult => ({
-          displayName: place.addressFormatted 
-            ? `${place.name} - ${place.addressFormatted}` 
+          displayName: place.addressFormatted
+            ? `${place.name} - ${place.addressFormatted}`
             : place.name,
           displaySecondary: place.addressFormatted || '',
           isPlace: true,
@@ -309,18 +323,20 @@ export class UpdateEventComponent implements OnInit {
     return region ? region.name : '';
   }
 
-  displayLocation(location: LocationResult): string {
-    return location ? location.displayName : '';
+  displayLocation(location: LocationResult | string): string {
+    if (!location) return '';
+    if (typeof location === 'string') return location;
+    return location.displayName || '';
   }
 
   saveAddress(): void {
     if (!this.event || !this.selectedLocation) {
-      this.snackBar.open('Selecione um local válido', 'Fechar', {duration: 3000});
+      this.snackBar.open('Selecione um local válido', 'Fechar', { duration: 3000 });
       return;
     }
 
     this.isSavingAddress = true;
-    
+
     let addressDto: any = {};
 
     if (this.selectedLocation.isPlace) {
@@ -332,18 +348,18 @@ export class UpdateEventComponent implements OnInit {
       // User selected a geocoded address
       const geo = this.selectedLocation.geocodingData;
       const context = geo.context || {};
-      
+
       let streetName = '';
       if (geo.featureType === 'street') {
         streetName = geo.name;
       }
-      
+
       addressDto = {
         address: {
           latitude: geo.latitude,
           longitude: geo.longitude,
           countryCode: this.selectedCountry.countryCode,
-          regionCode: this.selectedRegion?.regionShortCode,
+          regionCode: this.selectedRegion?.regionCode,
           formattedAddress: geo.fullAddress,
           streetName: streetName,
           postalCode: context.postcode?.name,
@@ -365,11 +381,11 @@ export class UpdateEventComponent implements OnInit {
             this.event.placeName = this.selectedLocation!.displayName.split(' - ')[0];
           }
         }
-        this.snackBar.open('Localização atualizada com sucesso!', 'Ok', {duration: 3000});
+        this.snackBar.open('Localização atualizada com sucesso!', 'Ok', { duration: 3000 });
       },
       error: () => {
         this.isSavingAddress = false;
-        this.snackBar.open('Erro ao atualizar localização', 'Fechar', {duration: 3000});
+        this.snackBar.open('Erro ao atualizar localização', 'Fechar', { duration: 3000 });
       }
     });
   }
@@ -407,11 +423,11 @@ export class UpdateEventComponent implements OnInit {
         if (this.event && response?.profile?.photoUrl) {
           this.event.profile.photoUrl = response.profile.photoUrl;
         }
-        this.snackBar.open('Foto atualizada com sucesso!', 'Ok', {duration: 3000});
+        this.snackBar.open('Foto atualizada com sucesso!', 'Ok', { duration: 3000 });
       },
       error: () => {
         this.isSaving = false;
-        this.snackBar.open('Erro ao atualizar a foto', 'Fechar', {duration: 3000});
+        this.snackBar.open('Erro ao atualizar a foto', 'Fechar', { duration: 3000 });
       }
     });
   }
@@ -444,11 +460,11 @@ export class UpdateEventComponent implements OnInit {
           this.event.capacity = formValue.capacity;
           this.event.externalUrl = formValue.externalUrl;
         }
-        this.snackBar.open('Alterações salvas com sucesso!', 'Ok', {duration: 3000});
+        this.snackBar.open('Alterações salvas com sucesso!', 'Ok', { duration: 3000 });
       },
       error: () => {
         this.isSaving = false;
-        this.snackBar.open('Erro ao salvar alterações', 'Fechar', {duration: 3000});
+        this.snackBar.open('Erro ao salvar alterações', 'Fechar', { duration: 3000 });
       }
     });
   }
