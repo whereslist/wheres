@@ -18,6 +18,13 @@ public interface SpringDataEventRepository extends JpaRepository<EventEntity, UU
     @Query(
             "SELECT e FROM EventEntity e "
                     + "JOIN FETCH e.aliasEntity a "
+                    + "LEFT JOIN FETCH e.placeEntity p "
+                    + "LEFT JOIN FETCH p.addressEntity pa "
+                    + "LEFT JOIN FETCH e.addressEntity ae "
+                    + "LEFT JOIN FETCH ae.countryEntity ac "
+                    + "LEFT JOIN FETCH ae.regionEntity ar "
+                    + "LEFT JOIN FETCH pa.countryEntity pc "
+                    + "LEFT JOIN FETCH pa.regionEntity pr "
                     + "WHERE a.aliasName = :aliasName"
     )
     Optional<EventEntity> findByAliasName(@Param("aliasName") String aliasName);

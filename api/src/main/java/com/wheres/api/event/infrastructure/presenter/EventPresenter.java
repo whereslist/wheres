@@ -63,6 +63,10 @@ public class EventPresenter {
 
     private AddressResponseDTO buildAddressResponseDTO(Event event) {
         var address = event.getAddress();
+        // fallback to place address when event has a linked place but no own address
+        if (address == null && event.getPlace() != null) {
+            address = event.getPlace().getAddress();
+        }
         if (address == null) {
             return null;
         }
@@ -78,13 +82,18 @@ public class EventPresenter {
     }
 
         AddressResponseDTO.RegionDTO regionDto = null;
-    if (address.getRegion() != null) {
-        var locale = LocaleContextHolder.getLocale();
-        regionDto = new AddressResponseDTO.RegionDTO(
-            address.getRegion().getRegionShortCode(),
-            address.getRegion().getName(locale)
-        );
-    }
+        // region can be stored directly on address or inferred from street->city->region
+        var region = address.getRegion();
+        if (region == null && address.getStreet() != null && address.getStreet().getCity() != null) {
+            region = address.getStreet().getCity().getRegion();
+        }
+        if (region != null) {
+            var locale = LocaleContextHolder.getLocale();
+            regionDto = new AddressResponseDTO.RegionDTO(
+                    region.getRegionShortCode(),
+                    region.getName(locale)
+            );
+        }
 
         return new AddressResponseDTO(
                 address.getId(),
