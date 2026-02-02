@@ -1,8 +1,7 @@
 <mat-chip
   class="chip-base"
   [class.chip-clickable]="clickable"
-  [ngClass]="variant !== 'default' ? variant : ''"
-  [ngStyle]="variant === 'default' ? { 'background-color': color, 'color': textColor } : {}"
+  [ngStyle]="{ 'background-color': color, 'color': textColor }"
   (click)="onClick()"
   [matTooltip]="tooltip || null"
 >
