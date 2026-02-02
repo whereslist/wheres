@@ -2,8 +2,8 @@
    display: flex;
    justify-content: space-between;
    align-items: flex-start;
-   gap: 24px;
-   /* Espaçamento equilibrado */
+   gap: 32px;
+   /* Respiro generoso */
    width: 100%;
    flex-wrap: wrap;
  }
@@ -18,14 +18,16 @@
    /* Garante que o texto não seja espremido */
    display: flex;
    flex-direction: column;
-   gap: 12px;
+   gap: 16px;
    /* Espaçamento entre alias, descrição e endereço */
  }
 
  /* --- Estilos movidos do header.css --- */
  .profile-alias {
-   font-size: 18px;
-   color: #777;
+   font-size: 1rem;
+   font-weight: 600;
+   letter-spacing: -0.3px;
+   color: #4a4a4a;
    display: block;
  }
 
@@ -48,14 +50,14 @@
  }
 
  .stat-block strong {
-   font-size: 16px;
-   color: #000;
+   font-size: 1.125rem;
+   color: #1a1a1a;
    font-weight: 700;
  }
 
  .stat-block span {
-   font-size: 12px;
-   color: #777;
+   font-size: 0.8125rem;
+   color: #6b6b6b;
    text-transform: lowercase;
  }
 
@@ -68,44 +70,50 @@
  .event-details-row {
    display: flex;
    flex-direction: column;
-   gap: 6px;
-   margin: 8px 0;
-   /* Espaçamento entre métricas e bio */
+   gap: 10px;
+   margin: 12px 0;
+   padding: 12px 16px;
+   background: #fafafa;
+   border-radius: 12px;
+   border: 1px solid #f0f0f0;
  }
 
  .detail-item {
    display: flex;
    align-items: center;
-   gap: 8px;
-   color: #555;
-   /* Cor um pouco mais suave que a bio */
-   font-size: 14px;
+   gap: 10px;
+   color: #4a4a4a;
+   font-size: 0.9375rem;
+   line-height: 1.5;
  }
 
  .detail-item mat-icon {
-   font-size: 18px;
-   width: 18px;
-   height: 18px;
-   color: #777;
+   font-size: 20px;
+   width: 20px;
+   height: 20px;
+   color: #6b6b6b;
  }
 
  .profile-description {
    margin-top: 8px;
-   font-size: 15px;
-   color: #262626;
-   line-height: 1.5;
+   font-size: 0.9375rem;
+   color: #4a4a4a;
+   line-height: 1.6;
+   max-width: 520px;
  }
 
 
  .profile-address {
-   font-size: 16px;
+   font-size: 0.9375rem;
    display: flex;
    align-items: center;
-   color: #555;
+   color: #4a4a4a;
+   line-height: 1.5;
 
    mat-icon {
-     font-size: 18px;
-     margin-right: 6px;
+     font-size: 20px;
+     margin-right: 8px;
+     color: #6b6b6b;
    }
  }
 
@@ -120,12 +128,80 @@
    /* Centraliza o bloco de review e o avatar */
    gap: 16px;
    /* Espaço entre as reviews e o avatar */
+   position: relative;
  }
 
  .profile-avatar {
-   /* O app-avatar já deve ter seu tamanho definido */
+   position: relative;
  }
 
+ .profile-avatar ::ng-deep img {
+   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+   border-radius: 16px;
+ }
+
+ /* Date Badge para Eventos - Sobrepõe o Avatar */
+ .event-time-indicator {
+   position: absolute;
+   top: -8px;
+   left: -8px;
+   z-index: 5;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 4px;
+ }
+
+ .date-badge {
+   background: white;
+   border: 1px solid #eee;
+   border-radius: 10px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   width: 56px;
+   overflow: hidden;
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+ }
+
+ .date-badge .month {
+   background: #DC362E;
+   color: white;
+   font-size: 0.6875rem;
+   font-weight: 700;
+   width: 100%;
+   text-align: center;
+   padding: 4px 0;
+   text-transform: uppercase;
+   letter-spacing: 0.5px;
+ }
+
+ .date-badge .day {
+   font-size: 1.375rem;
+   font-weight: 700;
+   color: #1a1a1a;
+   padding: 6px 0;
+ }
+
+ .time-label {
+   display: flex;
+   align-items: center;
+   gap: 4px;
+   font-size: 0.75rem;
+   color: #6b6b6b;
+   background: white;
+   padding: 4px 8px;
+   border-radius: 6px;
+   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+ }
+
+ .time-label mat-icon {
+   font-size: 14px;
+   width: 14px;
+   height: 14px;
+ }
+
+ /* Legacy event-date-badge */
  .event-date-badge {
    background: white;
    border: 1px solid #ddd;
@@ -167,6 +243,7 @@
      /* O avatar/reviews (right-column) irá para o topo */
      flex-direction: column-reverse;
      align-items: center;
+     gap: 24px;
    }
 
    /* Os textos (left-column) irão para baixo e serão centralizados */
@@ -180,5 +257,10 @@
    .profile-address {
      justify-content: center;
      /* Centraliza o ícone e o texto do endereço */
+   }
+
+   .event-time-indicator {
+     top: -6px;
+     left: -6px;
    }
  }

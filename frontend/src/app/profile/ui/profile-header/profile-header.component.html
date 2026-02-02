@@ -32,15 +32,18 @@
 
         <!-- Is Open Indicator -->
         @if (config.showIsOpen) {
-        <app-chip label="{{ data.isOpen ? 'Aberto' : 'Fechado' }}" [color]="'transparent'"
-          [textColor]="data.isOpen ? '#4CAF50' : '#e57373'" [clickable]="true" tooltip="Ver horários"
+        <app-chip label="{{ data.isOpen ? 'Aberto' : 'Fechado' }}" 
+          [color]="data.isOpen ? '#e8f5e9' : '#ffebee'"
+          [textColor]="data.isOpen ? '#2e7d32' : '#c62828'" 
+          [clickable]="true" 
+          tooltip="Ver horários"
           (clicked)="openOpeningHoursDialog()">
         </app-chip>
         }
 
         @if(config.showStatus) {
         <!-- Status Indicator -->
-        <app-chip [label]="data.status" [color]="'transparent'" [textColor]="'#555'"></app-chip>
+        <app-chip [label]="data.status" [color]="'#e3f2fd'" [textColor]="'#1565c0'"></app-chip>
         }
 
         <!-- Follow Button -->

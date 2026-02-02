@@ -3,26 +3,32 @@
   display: inline-flex;
   align-items: center;
   font-weight: 500;
-  border-radius: 16px;
-  font-size: 18px;
-  transition: background-color 0.12s ease;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  padding: 2px 4px;
+  transition: all 0.15s ease;
 }
 
 /* ícone */
 .chip-icon {
-  font-size: 18px;
-  margin-right: 6px;
+  font-size: 16px;
+  margin-right: 4px;
 }
 
 /* texto */
 .chip-label {
-  line-height: 1.2;
-  cursor: pointer;
+  line-height: 1.3;
 }
 
 /* clicável - sutil affordance */
-.chip-clickable { cursor: pointer; }
-.chip-clickable:hover { filter: brightness(0.97); }
+.chip-clickable { 
+  cursor: pointer; 
+}
+
+.chip-clickable:hover { 
+  filter: brightness(0.96);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
 
 :host ::ng-deep .mat-mdc-chip .mdc-evolution-chip__text-label {
   color: inherit !important;
