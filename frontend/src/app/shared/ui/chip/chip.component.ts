@@ -1,8 +1,8 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {MatChipsModule} from '@angular/material/chips';
-import {MatIconModule} from '@angular/material/icon';
-import {NgClass, NgStyle} from '@angular/common';
-import {MatTooltipModule} from "@angular/material/tooltip";
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatIconModule } from '@angular/material/icon';
+import { NgStyle } from '@angular/common';
+import { MatTooltipModule } from "@angular/material/tooltip";
 
 @Component({
   selector: 'app-chip',
@@ -10,7 +10,6 @@ import {MatTooltipModule} from "@angular/material/tooltip";
     MatChipsModule,
     MatIconModule,
     NgStyle,
-    NgClass,
     MatTooltipModule
   ],
   templateUrl: './chip.component.html',
