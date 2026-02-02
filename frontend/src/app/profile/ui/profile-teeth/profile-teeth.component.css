@@ -23,6 +23,8 @@
 }
 
 .button-panel.active {
-  background-color: #1a1a1a;
-  color: white;
+  background-color: #3a4a54;
+  /* softer slate instead of pure black */
+  color: #f5f7f9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }

@@ -22,7 +22,7 @@ export class ProfilePersonComponent implements OnInit {
   private route = inject(ActivatedRoute);
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Schedule, ProfileTooth.Event, ProfileTooth.Product, ProfileTooth.Service],
+    panels: [ProfileTooth.Schedule, ProfileTooth.Event, ProfileTooth.Service],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true
