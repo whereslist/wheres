@@ -1,129 +1,129 @@
 <!-- Edit Event Page - Clean Airbnb-style layout -->
 <div class="edit-page">
   @if (isLoading) {
-    <div class="loading-container">
-      <p>Carregando...</p>
-    </div>
+  <div class="loading-container">
+    <p>Carregando...</p>
+  </div>
   } @else if (event) {
-    <!-- Header -->
-    <header class="edit-header">
-      <div class="header-left">
-        <button mat-icon-button (click)="goBack()" aria-label="Voltar">
-          <mat-icon>arrow_back</mat-icon>
-        </button>
-        <h1>Editar evento</h1>
-      </div>
-    </header>
+  <!-- Header -->
+  <header class="edit-header">
+    <div class="header-left">
+      <button mat-icon-button (click)="goBack()" aria-label="Voltar">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>Editar evento</h1>
+    </div>
+  </header>
 
-    <!-- Event Preview Card -->
-    <section class="event-preview">
-      <div class="preview-photo" (click)="openPhotoUpload()">
-        @if (event.profile.photoUrl) {
-          <img [src]="event.profile.photoUrl" [alt]="event.profile.name" />
-        } @else {
-          <mat-icon class="placeholder-icon">add_a_photo</mat-icon>
-        }
-        <div class="photo-overlay">
-          <mat-icon>camera_alt</mat-icon>
-          <span>Alterar foto</span>
-        </div>
-        <input #fileInput type="file" accept="image/*" hidden (change)="onPhotoSelected($event)" />
+  <!-- Event Preview Card -->
+  <section class="event-preview">
+    <div class="preview-photo" (click)="openPhotoUpload()">
+      @if (event.profile.photoUrl) {
+      <img [src]="event.profile.photoUrl" [alt]="event.profile.name" />
+      } @else {
+      <mat-icon class="placeholder-icon">add_a_photo</mat-icon>
+      }
+      <div class="photo-overlay">
+        <mat-icon>camera_alt</mat-icon>
+        <span>Alterar foto</span>
       </div>
-      <div class="preview-info">
-        <h2>{{ event.profile.name }}</h2>
-        <p class="alias">&#64;{{ event.aliasName }}</p>
-        @if (event.placeName) {
-          <p class="place">
-            <mat-icon>place</mat-icon>
-            {{ event.placeName }}
-          </p>
+      <input #fileInput type="file" accept="image/*" hidden (change)="onPhotoSelected($event)" />
+    </div>
+    <div class="preview-info">
+      <h2>{{ event.profile.name }}</h2>
+      <p class="alias">&#64;{{ event.aliasName }}</p>
+      @if (event.placeName) {
+      <p class="place">
+        <mat-icon>place</mat-icon>
+        {{ event.placeName }}
+      </p>
+      }
+      @if (event.addressFormatted) {
+      <p class="address">{{ event.addressFormatted }}</p>
+      }
+    </div>
+  </section>
+
+  <!-- Edit Form -->
+  <form [formGroup]="editForm" class="edit-form">
+    <!-- Basic Info Section -->
+    <section class="edit-section">
+      <h3>
+        <mat-icon>info</mat-icon>
+        Informações básicas
+      </h3>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nome do evento</mat-label>
+        <input matInput formControlName="name" placeholder="Ex: Festa de Aniversário" />
+        @if (editForm.get('name')?.hasError('required')) {
+        <mat-error>O nome é obrigatório</mat-error>
         }
-        @if (event.addressFormatted) {
-          <p class="address">{{ event.addressFormatted }}</p>
-        }
-      </div>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Descrição</mat-label>
+        <textarea matInput formControlName="description" rows="3" placeholder="Descreva seu evento..."></textarea>
+      </mat-form-field>
     </section>
 
-    <!-- Edit Form -->
-    <form [formGroup]="editForm" class="edit-form">
-      <!-- Basic Info Section -->
-      <section class="edit-section">
-        <h3>
-          <mat-icon>info</mat-icon>
-          Informações básicas
-        </h3>
-        
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Nome do evento</mat-label>
-          <input matInput formControlName="name" placeholder="Ex: Festa de Aniversário" />
-          @if (editForm.get('name')?.hasError('required')) {
-            <mat-error>O nome é obrigatório</mat-error>
-          }
-        </mat-form-field>
+    <!-- Date/Time Section -->
+    <section class="edit-section">
+      <h3>
+        <mat-icon>schedule</mat-icon>
+        Data e Horário
+      </h3>
 
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Descrição</mat-label>
-          <textarea matInput formControlName="description" rows="3" 
-                    placeholder="Descreva seu evento..."></textarea>
-        </mat-form-field>
-      </section>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Data/Hora de início</mat-label>
+        <input matInput type="datetime-local" formControlName="startDate" />
+      </mat-form-field>
 
-      <!-- Date/Time Section -->
-      <section class="edit-section">
-        <h3>
-          <mat-icon>schedule</mat-icon>
-          Data e Horário
-        </h3>
-        
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Data/Hora de início</mat-label>
-          <input matInput type="datetime-local" formControlName="startDate" />
-        </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Data/Hora de término</mat-label>
+        <input matInput type="datetime-local" formControlName="endDate" />
+      </mat-form-field>
+    </section>
 
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Data/Hora de término</mat-label>
-          <input matInput type="datetime-local" formControlName="endDate" />
-        </mat-form-field>
-      </section>
+    <!-- Details Section -->
+    <section class="edit-section">
+      <h3>
+        <mat-icon>settings</mat-icon>
+        Detalhes adicionais
+      </h3>
 
-      <!-- Details Section -->
-      <section class="edit-section">
-        <h3>
-          <mat-icon>settings</mat-icon>
-          Detalhes adicionais
-        </h3>
-        
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Capacidade máxima</mat-label>
-          <input matInput type="number" formControlName="capacity" placeholder="Número de participantes" />
-        </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Capacidade máxima</mat-label>
+        <input matInput type="number" formControlName="capacity" placeholder="Número de participantes" />
+      </mat-form-field>
 
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>URL externa</mat-label>
-          <input matInput formControlName="externalUrl" placeholder="https://..." />
-        </mat-form-field>
-      </section>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>URL externa</mat-label>
+        <input matInput formControlName="externalUrl" placeholder="https://..." />
+      </mat-form-field>
+    </section>
 
-      <!-- Save Button -->
-      <div class="save-container">
-        <button mat-raised-button color="primary" 
-                [disabled]="isSaving || !editForm.dirty"
-                (click)="saveChanges()">
-          @if (isSaving) {
-            <mat-icon class="spin">sync</mat-icon>
-            Salvando...
-          } @else {
-            <mat-icon>save</mat-icon>
-            Salvar alterações
-          }
-        </button>
-      </div>
-    </form>
-  } @else {
-    <div class="error-container">
-      <mat-icon>error_outline</mat-icon>
-      <p>Evento não encontrado</p>
-      <button mat-button (click)="goBack()">Voltar</button>
+    <!-- Save Button -->
+    <div class="save-container">
+      <button mat-raised-button color="primary" [disabled]="isSaving || !editForm.dirty" (click)="saveChanges()">
+        @if (isSaving) {
+        <mat-icon class="spin">sync</mat-icon>
+        } @else {
+        <mat-icon>save</mat-icon>
+        }
+        @if (isSaving) {
+        <span>Salvando...</span>
+        } @else {
+        Salvar alterações
+        }
+      </button>
     </div>
+  </form>
+  } @else {
+  <div class="error-container">
+    <mat-icon>error_outline</mat-icon>
+    <p>Evento não encontrado</p>
+    <button mat-button (click)="goBack()">Voltar</button>
+  </div>
   }
 </div>

@@ -1,144 +1,144 @@
 <!-- Edit Place Page - Clean Airbnb-style layout -->
 <div class="edit-page">
   @if (isLoading) {
-    <div class="loading-container">
-      <p>Carregando...</p>
-    </div>
+  <div class="loading-container">
+    <p>Carregando...</p>
+  </div>
   } @else if (place) {
-    <!-- Header -->
-    <header class="edit-header">
-      <div class="header-left">
-        <button mat-icon-button (click)="goBack()" aria-label="Voltar">
-          <mat-icon>arrow_back</mat-icon>
-        </button>
-        <h1>Editar lugar</h1>
-      </div>
-    </header>
+  <!-- Header -->
+  <header class="edit-header">
+    <div class="header-left">
+      <button mat-icon-button (click)="goBack()" aria-label="Voltar">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>Editar lugar</h1>
+    </div>
+  </header>
 
-    <!-- Place Preview Card -->
-    <section class="place-preview">
-      <div class="preview-photo" (click)="openPhotoUpload()">
-        @if (place.photoUrl) {
-          <img [src]="place.photoUrl" [alt]="place.name" />
-        } @else {
-          <mat-icon class="placeholder-icon">add_a_photo</mat-icon>
-        }
-        <div class="photo-overlay">
-          <mat-icon>camera_alt</mat-icon>
-          <span>Alterar foto</span>
-        </div>
-        <input #fileInput type="file" accept="image/*" hidden (change)="onPhotoSelected($event)" />
+  <!-- Place Preview Card -->
+  <section class="place-preview">
+    <div class="preview-photo" (click)="openPhotoUpload()">
+      @if (place.photoUrl) {
+      <img [src]="place.photoUrl" [alt]="place.name" />
+      } @else {
+      <mat-icon class="placeholder-icon">add_a_photo</mat-icon>
+      }
+      <div class="photo-overlay">
+        <mat-icon>camera_alt</mat-icon>
+        <span>Alterar foto</span>
       </div>
-      <div class="preview-info">
-        <h2>{{ place.name }}</h2>
-        <p class="alias">&#64;{{ place.aliasName }}</p>
-        @if (place.category) {
-          <span class="category-badge">{{ place.category }}</span>
+      <input #fileInput type="file" accept="image/*" hidden (change)="onPhotoSelected($event)" />
+    </div>
+    <div class="preview-info">
+      <h2>{{ place.name }}</h2>
+      <p class="alias">&#64;{{ place.aliasName }}</p>
+      @if (place.category) {
+      <span class="category-badge">{{ place.category }}</span>
+      }
+      @if (place.addressFormatted) {
+      <p class="address">{{ place.addressFormatted }}</p>
+      }
+    </div>
+  </section>
+
+  <!-- Edit Form -->
+  <form [formGroup]="editForm" class="edit-form">
+    <!-- Basic Info Section -->
+    <section class="edit-section">
+      <h3>
+        <mat-icon>info</mat-icon>
+        Informações básicas
+      </h3>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nome do lugar</mat-label>
+        <input matInput formControlName="name" placeholder="Ex: Padaria do João" />
+        @if (editForm.get('name')?.hasError('required')) {
+        <mat-error>O nome é obrigatório</mat-error>
         }
-        @if (place.addressFormatted) {
-          <p class="address">{{ place.addressFormatted }}</p>
-        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Descrição</mat-label>
+        <textarea matInput formControlName="description" rows="3" placeholder="Descreva seu lugar..."></textarea>
+      </mat-form-field>
+    </section>
+
+    <!-- Opening Hours Section -->
+    <section class="edit-section">
+      <h3>
+        <mat-icon>schedule</mat-icon>
+        Horário de funcionamento
+      </h3>
+
+      @if (hasOpeningHours) {
+      <app-opening-hour-list [openingHoursByDay]="place.openingHoursByDay"></app-opening-hour-list>
+      } @else {
+      <p class="empty-message">Nenhum horário de funcionamento cadastrado.</p>
+      }
+
+      <button mat-stroked-button color="primary" type="button" (click)="openOpeningHoursModal()">
+        <mat-icon>edit</mat-icon>
+        Gerenciar horários
+      </button>
+    </section>
+
+    <!-- Characteristics Section -->
+    <section class="edit-section">
+      <h3>
+        <mat-icon>tune</mat-icon>
+        Características
+      </h3>
+
+      <div class="checkbox-group">
+        <mat-checkbox formControlName="isCommercial">
+          <mat-icon>storefront</mat-icon>
+          É comercial
+        </mat-checkbox>
+
+        <mat-checkbox formControlName="isMobile">
+          <mat-icon>directions_bus</mat-icon>
+          É móvel
+        </mat-checkbox>
+
+        <mat-checkbox formControlName="isNature">
+          <mat-icon>park</mat-icon>
+          É um lugar natural
+        </mat-checkbox>
+
+        <mat-checkbox formControlName="isResidence">
+          <mat-icon>house</mat-icon>
+          É uma residência
+        </mat-checkbox>
+
+        <mat-checkbox formControlName="isPublicSpace">
+          <mat-icon>location_city</mat-icon>
+          É público
+        </mat-checkbox>
       </div>
     </section>
 
-    <!-- Edit Form -->
-    <form [formGroup]="editForm" class="edit-form">
-      <!-- Basic Info Section -->
-      <section class="edit-section">
-        <h3>
-          <mat-icon>info</mat-icon>
-          Informações básicas
-        </h3>
-        
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Nome do lugar</mat-label>
-          <input matInput formControlName="name" placeholder="Ex: Padaria do João" />
-          @if (editForm.get('name')?.hasError('required')) {
-            <mat-error>O nome é obrigatório</mat-error>
-          }
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Descrição</mat-label>
-          <textarea matInput formControlName="description" rows="3" 
-                    placeholder="Descreva seu lugar..."></textarea>
-        </mat-form-field>
-      </section>
-
-      <!-- Opening Hours Section -->
-      <section class="edit-section">
-        <h3>
-          <mat-icon>schedule</mat-icon>
-          Horário de funcionamento
-        </h3>
-        
-        @if (hasOpeningHours) {
-          <app-opening-hour-list [openingHoursByDay]="place.openingHoursByDay"></app-opening-hour-list>
+    <!-- Save Button -->
+    <div class="save-container">
+      <button mat-raised-button color="primary" [disabled]="isSaving || !editForm.dirty" (click)="saveChanges()">
+        @if (isSaving) {
+        <mat-icon class="spin">sync</mat-icon>
         } @else {
-          <p class="empty-message">Nenhum horário de funcionamento cadastrado.</p>
+        <mat-icon>save</mat-icon>
         }
-        
-        <button mat-stroked-button color="primary" type="button" (click)="openOpeningHoursModal()">
-          <mat-icon>edit</mat-icon>
-          Gerenciar horários
-        </button>
-      </section>
-
-      <!-- Characteristics Section -->
-      <section class="edit-section">
-        <h3>
-          <mat-icon>tune</mat-icon>
-          Características
-        </h3>
-        
-        <div class="checkbox-group">
-          <mat-checkbox formControlName="isCommercial">
-            <mat-icon>storefront</mat-icon>
-            É comercial
-          </mat-checkbox>
-          
-          <mat-checkbox formControlName="isMobile">
-            <mat-icon>directions_bus</mat-icon>
-            É móvel
-          </mat-checkbox>
-          
-          <mat-checkbox formControlName="isNature">
-            <mat-icon>park</mat-icon>
-            É um lugar natural
-          </mat-checkbox>
-          
-          <mat-checkbox formControlName="isResidence">
-            <mat-icon>house</mat-icon>
-            É uma residência
-          </mat-checkbox>
-          
-          <mat-checkbox formControlName="isPublicSpace">
-            <mat-icon>location_city</mat-icon>
-            É público
-          </mat-checkbox>
-        </div>
-      </section>
-
-      <!-- Save Button -->
-      <div class="save-container">
-        <button mat-raised-button color="primary" 
-                [disabled]="isSaving || !editForm.dirty"
-                (click)="saveChanges()">
-          @if (isSaving) {
-            <mat-icon class="spin">sync</mat-icon>
-            Salvando...
-          } @else {
-            <mat-icon>save</mat-icon>
-            Salvar alterações
-          }
-        </button>
-      </div>
-    </form>
-  } @else {
-    <div class="error-container">
-      <mat-icon>error_outline</mat-icon>
-      <p>Lugar não encontrado</p>
-      <button mat-button (click)="goBack()">Voltar</button>
+        @if (isSaving) {
+        <span>Salvando...</span>
+        } @else {
+        Salvar alterações
+        }
+      </button>
     </div>
+  </form>
+  } @else {
+  <div class="error-container">
+    <mat-icon>error_outline</mat-icon>
+    <p>Lugar não encontrado</p>
+    <button mat-button (click)="goBack()">Voltar</button>
+  </div>
   }
 </div>
