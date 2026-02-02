@@ -4,12 +4,14 @@ import {PageConfigModel} from "../../data-access/model/page-config.model";
 import {DetailsPageTemplateComponent} from "../details-page-template/details-page-template.component";
 import {Observable} from "rxjs";
 import {CardPageTemplateComponent} from "../card-page-template/card-page-template.component";
+import {StepperPageTemplateComponent} from "../stepper-page-template/stepper-page-template.component";
 import {NgComponentOutlet} from "@angular/common";
 
 const PAGE_REGISTRY = new Map<string, any>(
   [
     ['details', DetailsPageTemplateComponent],
-    ['card', CardPageTemplateComponent]
+    ['card', CardPageTemplateComponent],
+    ['stepper', StepperPageTemplateComponent]
   ]
 );
 

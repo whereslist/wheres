@@ -198,4 +198,11 @@ export interface FormFieldModel {
    */
   sliderDisplayWith?: (value: number) => string;
 
+  /**
+   * The step number this field belongs to when using a stepper form layout.
+   * Fields with the same step number will be grouped together in the same step.
+   * If not specified, the field will be placed in step 0 (first step).
+   */
+  step?: number;
+
 }

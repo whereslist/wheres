@@ -24,31 +24,45 @@ import {NewAddressDto} from "../../../address/data-access/model/new-address.dto"
 export class CreatePlaceComponent {
 
   public readonly pageConfig: PageConfigModel = {
-    type: 'details',
-    title: 'Adicione um local, empresa ou organização',
-    description: 'Preencha as informações para cadastrar um novo lugar.',
+    type: 'stepper',
+    title: 'Adicionar lugar',
+    description: 'Preencha as informações em etapas para cadastrar um novo lugar.',
+    steps: [
+      {
+        stepNumber: 0,
+        title: 'Identidade',
+        description: 'Nome e categoria do lugar',
+        icon: 'badge'
+      },
+      {
+        stepNumber: 1,
+        title: 'Localização',
+        description: 'Endereço e posição no mapa',
+        icon: 'place'
+      },
+      {
+        stepNumber: 2,
+        title: 'Detalhes',
+        description: 'Descrição e características',
+        icon: 'description'
+      }
+    ]
   };
 
   public readonly formConfig: FormConfigModel = {
     fields: [
+      // Step 0: Identidade
       {
         name: 'name',
         type: 'text',
         label: 'Nome do lugar',
-        hideLabel: true,
         appearance: 'fill',
         iconPrefix: 'home',
+        step: 0,
         validators: [
           {type: 'required'}
         ],
-      },
-      {
-        name: 'description',
-        type: 'text',
-        label: 'Descrição (Opcional)',
-        hideLabel: true,
-        iconPrefix: 'description',
-        appearance: 'fill'
+        hintText: 'Ex: Padaria do João, Praça Central'
       },
       {
         name: 'category',
@@ -56,6 +70,7 @@ export class CreatePlaceComponent {
         label: 'Categoria',
         iconPrefix: 'folder',
         appearance: 'fill',
+        step: 0,
         dataSource: {
           type: 'remote-search',
           search: (q: string) => this.categoryService.search(q)
@@ -64,8 +79,10 @@ export class CreatePlaceComponent {
         displayBy: 'name',
         validators: [
           {type: 'required'}
-        ]
+        ],
+        hintText: 'Selecione a categoria que melhor descreve o lugar'
       },
+      // Step 1: Localização
       {
         name: 'country',
         type: 'autocomplete',
@@ -74,6 +91,7 @@ export class CreatePlaceComponent {
         appearance: 'fill',
         row: 'address-row',
         containerClass: 'field-container',
+        step: 1,
         dataSource: {
           type: 'remote',
           load: () => this.countryService.list()
@@ -93,6 +111,7 @@ export class CreatePlaceComponent {
         row: 'address-row',
         disabled: true,
         dependsOn: 'country',
+        step: 1,
         dataSource: {
           type: 'remote',
           load: (dependencies?: { [key: string]: any }) => {
@@ -115,9 +134,9 @@ export class CreatePlaceComponent {
         label: 'Endereço',
         iconPrefix: 'place',
         appearance: 'fill',
-        row: 'address-row',
         dependsOn: ['country', 'region'],
         disabled: true,
+        step: 1,
         dataSource: {
           type: 'remote-search',
           search: (query: string, dependencies?: { [key: string]: any }) => {
@@ -142,6 +161,7 @@ export class CreatePlaceComponent {
         },
         trackBy: 'fullAddress',
         displayBy: 'fullAddress',
+        hintText: 'Digite o endereço para buscar'
       },
       {
         name: 'locationPicker',
@@ -149,6 +169,7 @@ export class CreatePlaceComponent {
         label: 'Encontre no mapa',
         dependsOn: 'region',
         disabled: true,
+        step: 1,
         dataSource: {
           type: 'reverse-geocode',
           search: (lng: number, lat: number) =>
@@ -163,35 +184,51 @@ export class CreatePlaceComponent {
           place: 'city',
         }
       },
+      // Step 2: Detalhes
+      {
+        name: 'description',
+        type: 'textarea',
+        label: 'Descrição (Opcional)',
+        iconPrefix: 'description',
+        appearance: 'fill',
+        step: 2,
+        rows: 4,
+        hintText: 'Descreva o lugar com detalhes que ajudem outras pessoas'
+      },
       {
         name: 'isCommercial',
         type: 'checkbox',
         label: 'É comercial?',
-        iconPrefix: 'storefront'
+        iconPrefix: 'storefront',
+        step: 2
       },
       {
         name: 'isMobile',
         type: 'checkbox',
         label: 'É móvel?',
-        iconPrefix: 'directions_bus'
+        iconPrefix: 'directions_bus',
+        step: 2
       },
       {
         name: 'isNature',
         type: 'checkbox',
         label: 'É um lugar natural?',
-        iconPrefix: 'park'
+        iconPrefix: 'park',
+        step: 2
       },
       {
         name: 'isResidence',
         type: 'checkbox',
         label: 'É uma residência?',
-        iconPrefix: 'house'
+        iconPrefix: 'house',
+        step: 2
       },
       {
         name: 'isPublicSpace',
         type: 'checkbox',
         label: 'É público?',
-        iconPrefix: 'location_city'
+        iconPrefix: 'location_city',
+        step: 2
       }
     ]
   };
@@ -212,7 +249,7 @@ export class CreatePlaceComponent {
   private transformFormData(data: any): NewPlaceDto {
     const addressSuggestion = data.address;
     let streetName = '';
-    if(addressSuggestion.featureType === 'street') {
+    if(addressSuggestion?.featureType === 'street') {
       streetName = addressSuggestion.name;
     }
     let newAddress: NewAddressDto | undefined = undefined;
@@ -248,7 +285,7 @@ export class CreatePlaceComponent {
 
   public onSuccess = () => {
     this._snackBar.open('Lugar criado com sucesso.', 'Ok');
-    this.navigationService.navigate('/login');
+    this.navigationService.navigate('/feed');
   };
 
   public onError = () => {

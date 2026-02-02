@@ -56,32 +56,45 @@ export class CreateEventComponent {
   private geocodingService = inject(GeocodingService);
 
   public readonly pageConfig: PageConfigModel = {
-    type: 'details',
-    title: 'Criar um evento',
-    description: 'Preencha as informações para criar um novo evento.',
+    type: 'stepper',
+    title: 'Criar evento',
+    description: 'Preencha as informações em etapas para criar um novo evento.',
+    steps: [
+      {
+        stepNumber: 0,
+        title: 'Identidade',
+        description: 'Título e tipo do evento',
+        icon: 'event'
+      },
+      {
+        stepNumber: 1,
+        title: 'Localização e Tempo',
+        description: 'Onde e quando acontece',
+        icon: 'schedule'
+      },
+      {
+        stepNumber: 2,
+        title: 'Detalhes',
+        description: 'Informações adicionais',
+        icon: 'description'
+      }
+    ]
   };
 
   public readonly formConfig: FormConfigModel = {
     fields: [
+      // Step 0: Identidade
       {
         name: 'title',
         type: 'text',
         label: 'Título do evento',
-        hideLabel: true,
         appearance: 'fill',
         iconPrefix: 'event',
+        step: 0,
         validators: [
           { type: 'required' }
         ],
-      },
-      {
-        name: 'description',
-        type: 'textarea',
-        label: 'Descrição (Opcional)',
-        hideLabel: true,
-        iconPrefix: 'description',
-        appearance: 'fill',
-        rows: 3
+        hintText: 'Ex: Festa de Aniversário, Reunião do Clube'
       },
       {
         name: 'eventType',
@@ -89,6 +102,7 @@ export class CreateEventComponent {
         label: 'Tipo de evento',
         iconPrefix: 'category',
         appearance: 'fill',
+        step: 0,
         dataSource: {
           type: 'static',
           data: EVENT_TYPES
@@ -97,8 +111,10 @@ export class CreateEventComponent {
         displayBy: 'label',
         validators: [
           { type: 'required' }
-        ]
+        ],
+        hintText: 'Presencial, Online ou Híbrido'
       },
+      // Step 1: Localização e Tempo
       {
         name: 'country',
         type: 'autocomplete',
@@ -107,6 +123,7 @@ export class CreateEventComponent {
         appearance: 'fill',
         row: 'location-row',
         containerClass: 'field-container',
+        step: 1,
         dataSource: {
           type: 'remote',
           load: () => this.countryService.list()
@@ -124,6 +141,7 @@ export class CreateEventComponent {
         row: 'location-row',
         disabled: true,
         dependsOn: 'country',
+        step: 1,
         dataSource: {
           type: 'remote',
           load: (dependencies?: { [key: string]: any }) => {
@@ -146,6 +164,7 @@ export class CreateEventComponent {
         dependsOn: ['country', 'region'],
         disabled: true,
         placeholder: 'Buscar lugar cadastrado ou digitar endereço...',
+        step: 1,
         dataSource: {
           type: 'remote-search',
           search: (query: string, dependencies?: { [key: string]: any }) =>
@@ -162,6 +181,9 @@ export class CreateEventComponent {
         label: 'Data de início',
         iconPrefix: 'schedule',
         appearance: 'fill',
+        row: 'date-row',
+        containerClass: 'field-container',
+        step: 1,
         validators: [
           { type: 'required' }
         ]
@@ -171,7 +193,39 @@ export class CreateEventComponent {
         type: 'datetime-local',
         label: 'Data de término (Opcional)',
         iconPrefix: 'schedule',
-        appearance: 'fill'
+        appearance: 'fill',
+        row: 'date-row',
+        containerClass: 'field-container',
+        step: 1
+      },
+      // Step 2: Detalhes
+      {
+        name: 'description',
+        type: 'textarea',
+        label: 'Descrição (Opcional)',
+        iconPrefix: 'description',
+        appearance: 'fill',
+        step: 2,
+        rows: 4,
+        hintText: 'Descreva o evento com detalhes para os participantes'
+      },
+      {
+        name: 'capacity',
+        type: 'text',
+        label: 'Capacidade de pessoas (Opcional)',
+        iconPrefix: 'group',
+        appearance: 'fill',
+        step: 2,
+        hintText: 'Número máximo de participantes'
+      },
+      {
+        name: 'externalUrl',
+        type: 'text',
+        label: 'Link externo (Opcional)',
+        iconPrefix: 'link',
+        appearance: 'fill',
+        step: 2,
+        hintText: 'Link para mais informações ou inscrição'
       }
     ]
   };

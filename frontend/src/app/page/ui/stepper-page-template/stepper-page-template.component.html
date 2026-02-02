@@ -1,0 +1,122 @@
+<!-- Stepper Page Template - Universal Edit Model -->
+<div class="stepper-page">
+  
+  <!-- Fixed Header with Cancel and Save -->
+  <header class="stepper-header">
+    <div class="header-left">
+      <app-button
+        (action)="goBack()"
+        [appearance]="'default'"
+        [icon]="'close'"
+        [style]="'icon'"
+        aria-label="Cancelar e voltar"
+      ></app-button>
+      <h1 class="header-title">{{ pageConfig.title }}</h1>
+    </div>
+    <div class="header-right">
+      <button 
+        mat-raised-button 
+        color="primary" 
+        class="save-button"
+        [disabled]="isSubmitting"
+        (click)="submit()"
+        aria-label="Salvar"
+      >
+        @if (isSubmitting) {
+          <span>Salvando...</span>
+        } @else {
+          <span>Salvar</span>
+        }
+      </button>
+    </div>
+  </header>
+
+  @if (pageConfig.description) {
+    <p class="page-description">{{ pageConfig.description }}</p>
+  }
+
+  <!-- Stepper Content -->
+  <div class="stepper-content">
+    <form [formGroup]="form">
+      <mat-stepper 
+        orientation="vertical" 
+        [linear]="false"
+        [selectedIndex]="currentStepIndex"
+        (selectionChange)="onStepChange($event)"
+        #stepper
+      >
+        @for (step of orderedSteps; track step.stepNumber; let i = $index) {
+          <mat-step 
+            [stepControl]="form"
+            [completed]="isStepCompleted(i)"
+            [editable]="true"
+          >
+            <ng-template matStepLabel>
+              <div class="step-label">
+                <mat-icon class="step-icon">{{ getStepIcon(step, i) }}</mat-icon>
+                <div class="step-text">
+                  <span class="step-title">{{ step.title }}</span>
+                  @if (step.description) {
+                    <span class="step-description">{{ step.description }}</span>
+                  }
+                </div>
+              </div>
+            </ng-template>
+            
+            <div class="step-content">
+              <app-reusable-form
+                [form]="form"
+                [fields]="getFieldsForStep(step.stepNumber)"
+                (photoSelected)="handlePhotoSelection($event)"
+              ></app-reusable-form>
+              
+              <!-- Step Navigation Buttons -->
+              <div class="step-actions">
+                @if (i > 0) {
+                  <button 
+                    mat-button 
+                    type="button" 
+                    matStepperPrevious
+                    class="step-nav-button"
+                  >
+                    <mat-icon>arrow_back</mat-icon>
+                    Anterior
+                  </button>
+                }
+                
+                @if (i < orderedSteps.length - 1) {
+                  <button 
+                    mat-raised-button 
+                    color="primary" 
+                    type="button"
+                    matStepperNext
+                    class="step-nav-button"
+                    [disabled]="!validateStep(i)"
+                  >
+                    Próximo
+                    <mat-icon>arrow_forward</mat-icon>
+                  </button>
+                } @else {
+                  <button 
+                    mat-raised-button 
+                    color="primary" 
+                    type="button"
+                    class="step-nav-button submit-button"
+                    [disabled]="isSubmitting"
+                    (click)="submit()"
+                  >
+                    @if (isSubmitting) {
+                      Salvando...
+                    } @else {
+                      Salvar
+                    }
+                  </button>
+                }
+              </div>
+            </div>
+          </mat-step>
+        }
+      </mat-stepper>
+    </form>
+  </div>
+</div>
