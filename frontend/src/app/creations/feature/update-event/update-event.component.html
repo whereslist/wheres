@@ -103,13 +103,9 @@
       <!-- Country Autocomplete -->
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>País</mat-label>
-        <input matInput 
-               [formControl]="countryControl" 
-               [matAutocomplete]="countryAuto"
-               placeholder="Selecione o país" />
-        <mat-autocomplete #countryAuto="matAutocomplete" 
-                          [displayWith]="displayCountry"
-                          (optionSelected)="onCountrySelected($event.option.value)">
+        <input matInput [formControl]="countryControl" [matAutocomplete]="countryAuto" placeholder="Selecione o país" />
+        <mat-autocomplete #countryAuto="matAutocomplete" [displayWith]="displayCountry"
+          (optionSelected)="onCountrySelected($event.option.value)">
           @for (country of filteredCountries$ | async; track country.countryCode) {
           <mat-option [value]="country">{{ country.name }}</mat-option>
           }
@@ -120,13 +116,9 @@
       <!-- Region Autocomplete -->
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Estado</mat-label>
-        <input matInput 
-               [formControl]="regionControl" 
-               [matAutocomplete]="regionAuto"
-               placeholder="Selecione o estado" />
-        <mat-autocomplete #regionAuto="matAutocomplete" 
-                          [displayWith]="displayRegion"
-                          (optionSelected)="onRegionSelected($event.option.value)">
+        <input matInput [formControl]="regionControl" [matAutocomplete]="regionAuto" placeholder="Selecione o estado" />
+        <mat-autocomplete #regionAuto="matAutocomplete" [displayWith]="displayRegion"
+          (optionSelected)="onRegionSelected($event.option.value)">
           @for (region of filteredRegions$ | async; track region.regionShortCode) {
           <mat-option [value]="region">{{ region.name }}</mat-option>
           }
@@ -137,14 +129,10 @@
       <!-- Location Search Autocomplete (Places + Addresses) -->
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Buscar local</mat-label>
-        <input matInput 
-               [formControl]="locationControl" 
-               [matAutocomplete]="locationAuto"
-               (input)="onLocationInput($event)"
-               placeholder="Buscar lugar cadastrado ou endereço..." />
-        <mat-autocomplete #locationAuto="matAutocomplete" 
-                          [displayWith]="displayLocation"
-                          (optionSelected)="onLocationSelected($event.option.value)">
+        <input matInput [formControl]="locationControl" [matAutocomplete]="locationAuto"
+          (input)="onLocationInput($event)" placeholder="Buscar lugar cadastrado ou endereço..." />
+        <mat-autocomplete #locationAuto="matAutocomplete" [displayWith]="displayLocation"
+          (optionSelected)="onLocationSelected($event.option.value)">
           @for (location of locationSuggestions$ | async; track location.displayName) {
           <mat-option [value]="location">
             <div class="location-option">
@@ -159,15 +147,18 @@
       </mat-form-field>
 
       <!-- Save Location Button -->
-      <button mat-stroked-button color="primary" type="button" 
-              [disabled]="!selectedLocation || isSavingAddress"
-              (click)="saveAddress()">
+      <button mat-stroked-button color="primary" type="button" [disabled]="!selectedLocation || isSavingAddress"
+        (click)="saveAddress()">
         @if (isSavingAddress) {
-        <mat-icon class="spin">sync</mat-icon>
-        Salvando...
+        <ng-container>
+          <mat-icon class="spin">sync</mat-icon>
+          Salvando...
+        </ng-container>
         } @else {
-        <mat-icon>save</mat-icon>
-        Salvar nova localização
+        <ng-container>
+          <mat-icon>save</mat-icon>
+          Salvar nova localização
+        </ng-container>
         }
       </button>
     </section>
