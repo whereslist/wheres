@@ -16,7 +16,10 @@ export class SearchService {
   }
 
   /**
-   * General search across all entity types
+   * General search across all entity types.
+   * Used by search input autocomplete and general search page.
+   * @param partialString - Search query string
+   * @param page - Page number for pagination (0-indexed)
    */
   autoSuggestionSearch(partialString: string, page: number): Observable<SearchGeneralResponseDto> {
     const params = new HttpParams()
