@@ -50,7 +50,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
     }
 
     @Override
-    public SearchResults search(String query, int page, String type) throws IOException {
+    public SearchResults search(String query, int page, String type, Boolean isOpen) throws IOException {
         // Determine which indices to search
         List<String> indicesToSearch = resolveIndices(type);
         
@@ -91,6 +91,23 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                 })
                 .filter(Objects::nonNull)
                 .toList();
+
+        // Apply isOpen filter if specified (only keeps places that match the status)
+        if (isOpen != null) {
+            results = results.stream()
+                    .filter(result -> {
+                        // Only keep places that have isOpen status
+                        if (result.isOpen() == null) {
+                            // Exclude events and persons when filtering by open status
+                            return false;
+                        }
+                        // Filter places by isOpen status
+                        return result.isOpen().equals(isOpen);
+                    })
+                    .toList();
+            // Update totalHits to reflect filtered count
+            totalHits = results.size();
+        }
 
         return new SearchResults(results, totalHits);
     }

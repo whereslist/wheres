@@ -16,12 +16,13 @@ public class SearchUseCase {
     }
 
     /**
-     * Execute search with optional type filtering.
+     * Execute search with optional type and isOpen filtering.
      * @param query Search query string
      * @param page Page number for pagination
      * @param type Optional entity type: "place", "event", or "person" (null for all types)
+     * @param isOpen Optional filter to show only open/closed places (null for no filter)
      */
-    public SearchResults execute(String query, int page, String type) throws IOException {
-        return searchGateway.search(query, page, type);
+    public SearchResults execute(String query, int page, String type, Boolean isOpen) throws IOException {
+        return searchGateway.search(query, page, type, isOpen);
     }
 }

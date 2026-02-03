@@ -31,13 +31,15 @@ public class SearchController {
      * @param query Search query string
      * @param page Page number for pagination (0-indexed)
      * @param type Optional entity type filter: "place", "event", or "person"
+     * @param isOpen Optional filter to show only open places (only applies when type=place or no type)
      */
     @GetMapping("/public/search")
     public SearchGeneralResponseDTO autoSuggestionSearch(
             @RequestParam(name = "q", defaultValue = "") String query,
             @RequestParam(name = "p", defaultValue = "0") int page,
-            @RequestParam(name = "type", required = false) String type) throws IOException {
-        var searchResults = searchUseCase.execute(query, page, type);
+            @RequestParam(name = "type", required = false) String type,
+            @RequestParam(name = "isOpen", required = false) Boolean isOpen) throws IOException {
+        var searchResults = searchUseCase.execute(query, page, type, isOpen);
         return searchPresenter.toGeneralDTO(searchResults);
     }
 
