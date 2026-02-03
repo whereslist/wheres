@@ -1,34 +1,98 @@
+/* Person card styling - teal, social theme */
 .person-details {
-  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.person-followers {
+/* Social stats */
+.person-stats {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-item mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: #00BFA5;
+}
+
+.stat-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #202124;
+}
+
+.stat-label {
   font-size: 12px;
   color: #5f6368;
 }
 
-.person-followers mat-icon {
-  font-size: 14px;
-  width: 14px;
-  height: 14px;
-  color: #5f6368;
-}
-
-.follower-count {
+/* Connect hint */
+.connect-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
   font-weight: 500;
-  color: #202124;
+  color: #00BFA5;
+  background: #E0F2F1;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.follower-label {
-  color: #5f6368;
+.connect-hint:hover {
+  background: #00BFA5;
+  color: white;
+}
+
+.connect-hint mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+/* Expanded section */
+.person-expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.expanded-info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #3c4043;
+}
+
+.expanded-info-item mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: #00BFA5;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .person-followers {
+  .person-stats {
+    gap: 8px;
+  }
+
+  .connect-hint {
+    padding: 4px 10px;
     font-size: 11px;
   }
 }

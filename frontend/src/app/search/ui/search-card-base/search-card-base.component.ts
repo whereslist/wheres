@@ -6,8 +6,8 @@ import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
 import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
 
 /**
- * Base card component with Airbnb-style aesthetics.
- * Implements Single Responsibility Principle - handles only base card display logic.
+ * Base card component combining Google/Airbnb aesthetics.
+ * Supports expandable preview (like Google Maps) instead of modal.
  */
 @Component({
   selector: 'app-search-card-base',
@@ -25,19 +25,25 @@ export class SearchCardBaseComponent {
   @Input() result!: GeneralResponseDto;
   @Input() showPreviewButton = true;
   @Input() compact = false;
+  @Input() entityColor = '#1a73e8'; // Default blue, can be customized per entity
   
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
+  @Output() expandToggle = new EventEmitter<boolean>();
 
   isHovered = false;
+  isExpanded = false;
 
   onCardClick(): void {
-    this.cardClick.emit(this.result);
+    if (!this.isExpanded) {
+      this.cardClick.emit(this.result);
+    }
   }
 
   onPreviewClick(event: Event): void {
     event.stopPropagation();
-    this.previewClick.emit(this.result);
+    this.isExpanded = !this.isExpanded;
+    this.expandToggle.emit(this.isExpanded);
   }
 
   onMouseEnter(): void {
@@ -46,6 +52,17 @@ export class SearchCardBaseComponent {
 
   onMouseLeave(): void {
     this.isHovered = false;
+  }
+
+  closeExpanded(event: Event): void {
+    event.stopPropagation();
+    this.isExpanded = false;
+    this.expandToggle.emit(false);
+  }
+
+  navigateToProfile(event: Event): void {
+    event.stopPropagation();
+    this.cardClick.emit(this.result);
   }
 
   getEntityIcon(): string {

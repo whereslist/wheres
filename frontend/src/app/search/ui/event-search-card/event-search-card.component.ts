@@ -6,7 +6,7 @@ import { SearchCardBaseComponent } from '../search-card-base/search-card-base.co
 
 /**
  * Event-specific search card with date and venue information.
- * Styled with Airbnb aesthetics focusing on event details.
+ * Uses purple/violet theme for events - festive and distinctive.
  */
 @Component({
   selector: 'app-event-search-card',
@@ -28,6 +28,9 @@ export class EventSearchCardComponent {
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
 
+  // Purple theme for events - festive and distinctive
+  eventColor = '#7C4DFF';
+
   get eventResult(): EventSearchResultDto | null {
     return this.isEventResult(this.result) ? this.result : null;
   }
@@ -44,14 +47,14 @@ export class EventSearchCardComponent {
     this.previewClick.emit(result);
   }
 
-  getEventStatus(): { label: string; class: string } {
+  getEventStatus(): { label: string; class: string; icon: string } {
     if (this.eventResult?.isHappening) {
-      return { label: 'Acontecendo agora', class: 'happening' };
+      return { label: 'Ao vivo', class: 'happening', icon: 'sensors' };
     }
     if (this.eventResult?.isPast) {
-      return { label: 'Encerrado', class: 'past' };
+      return { label: 'Encerrado', class: 'past', icon: 'event_busy' };
     }
-    return { label: 'Em breve', class: 'upcoming' };
+    return { label: 'Em breve', class: 'upcoming', icon: 'event_available' };
   }
 
   formatEventDate(dateStr: string | undefined): string {
@@ -60,6 +63,18 @@ export class EventSearchCardComponent {
     return date.toLocaleDateString('pt-BR', {
       day: 'numeric',
       month: 'short',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+
+  formatFullDate(dateStr: string | undefined): string {
+    if (!dateStr) return '';
+    const date = new Date(dateStr);
+    return date.toLocaleDateString('pt-BR', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
       year: 'numeric',
       hour: '2-digit',
       minute: '2-digit'

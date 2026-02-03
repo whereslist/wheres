@@ -6,7 +6,7 @@ import { SearchCardBaseComponent } from '../search-card-base/search-card-base.co
 
 /**
  * Person-specific search card with follower info.
- * Styled with clean profile presentation.
+ * Uses teal/cyan theme for people - social and friendly.
  */
 @Component({
   selector: 'app-person-search-card',
@@ -27,6 +27,9 @@ export class PersonSearchCardComponent {
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
 
+  // Teal theme for people - social and friendly
+  personColor = '#00BFA5';
+
   get personResult(): PersonSearchResultDto | null {
     return this.isPersonResult(this.result) ? this.result : null;
   }
@@ -44,7 +47,7 @@ export class PersonSearchCardComponent {
   }
 
   formatFollowerCount(count: number | undefined): string {
-    if (!count) return '';
+    if (!count) return '0';
     if (count >= 1000000) {
       return `${(count / 1000000).toFixed(1)}M`;
     }

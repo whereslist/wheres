@@ -1,11 +1,20 @@
 <div class="persons-search-container">
-  <!-- Search Input -->
+  <!-- Compact Search Input -->
   <div class="search-section">
-    <app-search-input 
-      [query]="query"
-      [navigateOnSearch]="false"
-      (search)="onSearch($event)">
-    </app-search-input>
+    <div class="compact-search">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input 
+        type="text" 
+        [(ngModel)]="query"
+        placeholder="Buscar pessoas..."
+        class="search-input"
+        (keyup.enter)="onSearch()">
+      @if (query) {
+        <button mat-icon-button class="clear-btn" (click)="query = ''; onSearch()">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </div>
   </div>
 
   <!-- Filters -->
@@ -18,43 +27,48 @@
   <!-- Results -->
   @if (isLoading) {
     <div class="loading-state">
-      <p>Buscando...</p>
+      <mat-icon class="loading-icon">hourglass_empty</mat-icon>
+      <p>Buscando pessoas...</p>
     </div>
   } @else if (searchResponse.results.length > 0) {
     <div class="results-section">
-      <p class="result-count">{{ searchResponse.totalHits }} resultados</p>
+      <p class="result-count">{{ searchResponse.totalHits }} pessoas encontradas</p>
       
       <div class="results-grid">
         @for (result of searchResponse.results; track result.aliasName) {
           <app-person-search-card
             [result]="result"
             [showPreview]="true"
-            (cardClick)="onCardClick($event)"
-            (previewClick)="onPreviewClick($event)">
+            (cardClick)="onCardClick($event)">
           </app-person-search-card>
         }
       </div>
 
       <!-- Pagination -->
-      <div class="pagination-container">
-        <mat-paginator
-          [length]="searchResponse.totalHits"
-          [pageSize]="pageSize"
-          [pageIndex]="currentPage"
-          [pageSizeOptions]="[12, 24, 48]"
-          [hidePageSize]="true"
-          (page)="onPageChange($event)"
-          aria-label="Selecionar página">
-        </mat-paginator>
-      </div>
+      @if (searchResponse.totalHits > pageSize) {
+        <div class="pagination-container">
+          <mat-paginator
+            [length]="searchResponse.totalHits"
+            [pageSize]="pageSize"
+            [pageIndex]="currentPage"
+            [pageSizeOptions]="[12, 24, 48]"
+            [hidePageSize]="true"
+            (page)="onPageChange($event)"
+            aria-label="Selecionar página">
+          </mat-paginator>
+        </div>
+      }
     </div>
   } @else if (query) {
     <div class="empty-state">
-      <p>Nenhum resultado para "{{ query }}"</p>
+      <mat-icon class="empty-icon">person_off</mat-icon>
+      <p>Nenhuma pessoa encontrada para "{{ query }}"</p>
     </div>
   } @else {
     <div class="initial-state">
-      <p>Digite algo para buscar</p>
+      <mat-icon class="initial-icon">groups</mat-icon>
+      <p>Conecte-se com pessoas</p>
+      <span class="hint">Use a busca acima para encontrar pessoas</span>
     </div>
   }
 </div>

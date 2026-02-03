@@ -2,18 +2,37 @@
   [result]="result"
   [compact]="compact"
   [showPreviewButton]="showPreview"
+  [entityColor]="personColor"
   (cardClick)="onCardClick($event)"
   (previewClick)="onPreviewClick($event)">
   
-  <!-- Person-specific details -->
+  <!-- Person-specific details (always visible) -->
   <div card-details class="person-details">
-    <!-- Follower Count -->
-    @if (personResult?.followerCount !== undefined) {
-      <div class="person-followers">
-        <mat-icon>people</mat-icon>
-        <span class="follower-count">{{ formatFollowerCount(personResult?.followerCount) }}</span>
-        <span class="follower-label">seguidores</span>
+    <!-- Social stats -->
+    <div class="person-stats">
+      <div class="stat-item followers">
+        <mat-icon>group</mat-icon>
+        <span class="stat-value">{{ formatFollowerCount(personResult?.followerCount) }}</span>
+        <span class="stat-label">seguidores</span>
       </div>
-    }
+    </div>
+
+    <!-- Connect button hint -->
+    <span class="connect-hint">
+      <mat-icon>person_add</mat-icon>
+      Conectar
+    </span>
+  </div>
+
+  <!-- Extended details (visible when expanded) -->
+  <div card-expanded-details class="person-expanded">
+    <div class="expanded-info-item">
+      <mat-icon>groups</mat-icon>
+      <span>{{ personResult?.followerCount || 0 }} pessoas seguem este perfil</span>
+    </div>
+    <div class="expanded-info-item">
+      <mat-icon>verified</mat-icon>
+      <span>Membro da comunidade Wheres</span>
+    </div>
   </div>
 </app-search-card-base>

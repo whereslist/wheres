@@ -5,8 +5,8 @@ import { PlaceSearchResultDto, GeneralResponseDto } from '../../data-access/mode
 import { SearchCardBaseComponent } from '../search-card-base/search-card-base.component';
 
 /**
- * Place-specific search card with Airbnb/Google Maps style.
- * Displays location, category, opening status, and ratings.
+ * Place-specific search card with warm, location-focused aesthetic.
+ * Uses orange/amber color scheme for places (Airbnb-inspired).
  */
 @Component({
   selector: 'app-place-search-card',
@@ -27,6 +27,9 @@ export class PlaceSearchCardComponent {
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
 
+  // Warm orange color for places (Airbnb-inspired)
+  placeColor = '#FF5A5F';
+
   get placeResult(): PlaceSearchResultDto | null {
     return this.isPlaceResult(this.result) ? this.result : null;
   }
@@ -46,5 +49,10 @@ export class PlaceSearchCardComponent {
   getRatingStars(): number[] {
     const rating = this.placeResult?.rating || 0;
     return Array(5).fill(0).map((_, i) => i < Math.floor(rating) ? 1 : 0);
+  }
+
+  getFormattedRating(): string {
+    const rating = this.placeResult?.rating;
+    return rating ? rating.toFixed(1) : '';
   }
 }

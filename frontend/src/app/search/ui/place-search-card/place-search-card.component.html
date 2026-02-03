@@ -2,46 +2,61 @@
   [result]="result"
   [compact]="compact"
   [showPreviewButton]="showPreview"
+  [entityColor]="placeColor"
   (cardClick)="onCardClick($event)"
   (previewClick)="onPreviewClick($event)">
   
-  <!-- Place-specific details -->
+  <!-- Place-specific details (always visible) -->
   <div card-details class="place-details">
-    <!-- Category -->
-    @if (placeResult?.category) {
-      <div class="place-category">
-        <mat-icon>category</mat-icon>
-        <span>{{ placeResult!.category }}</span>
-      </div>
-    }
+    <!-- Quick info row -->
+    <div class="place-quick-info">
+      @if (placeResult?.category) {
+        <span class="place-category">
+          <mat-icon>storefront</mat-icon>
+          {{ placeResult!.category }}
+        </span>
+      }
+      @if (placeResult?.rating) {
+        <span class="place-rating">
+          <mat-icon class="star-icon">star</mat-icon>
+          {{ getFormattedRating() }}
+          @if (placeResult!.reviewCount) {
+            <span class="review-count">({{ placeResult!.reviewCount }})</span>
+          }
+        </span>
+      }
+    </div>
     
     <!-- Address -->
     @if (placeResult?.address) {
       <div class="place-address">
-        <mat-icon>location_on</mat-icon>
+        <mat-icon>place</mat-icon>
         <span>{{ placeResult!.address }}</span>
       </div>
     }
 
-    <!-- Status and Rating Row -->
-    <div class="place-status-row">
-      <!-- Open/Closed Status -->
-      @if (placeResult?.isOpen !== undefined) {
-        <span class="status-badge" [class.open]="placeResult!.isOpen" [class.closed]="!placeResult!.isOpen">
-          {{ placeResult!.isOpen ? 'Aberto' : 'Fechado' }}
-        </span>
-      }
-      
-      <!-- Rating -->
-      @if (placeResult?.rating) {
-        <div class="place-rating">
-          <mat-icon class="star-icon">star</mat-icon>
-          <span class="rating-value">{{ placeResult!.rating | number:'1.1-1' }}</span>
-          @if (placeResult!.reviewCount) {
-            <span class="review-count">({{ placeResult!.reviewCount }})</span>
-          }
-        </div>
-      }
-    </div>
+    <!-- Status Badge -->
+    @if (placeResult?.isOpen !== undefined) {
+      <span class="status-badge" [class.open]="placeResult!.isOpen" [class.closed]="!placeResult!.isOpen">
+        <mat-icon>{{ placeResult!.isOpen ? 'check_circle' : 'cancel' }}</mat-icon>
+        {{ placeResult!.isOpen ? 'Aberto agora' : 'Fechado' }}
+      </span>
+    }
+  </div>
+
+  <!-- Extended details (visible when expanded) -->
+  <div card-expanded-details class="place-expanded">
+    @if (placeResult?.address) {
+      <div class="expanded-info-item">
+        <mat-icon>directions</mat-icon>
+        <span>{{ placeResult!.address }}</span>
+      </div>
+    }
+    @if (placeResult?.category) {
+      <div class="expanded-info-item">
+        <mat-icon>category</mat-icon>
+        <span>Categoria: {{ placeResult!.category }}</span>
+      </div>
+    }
   </div>
 </app-search-card-base>

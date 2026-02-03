@@ -2,49 +2,62 @@
   [result]="result"
   [compact]="compact"
   [showPreviewButton]="showPreview"
+  [entityColor]="eventColor"
   (cardClick)="onCardClick($event)"
   (previewClick)="onPreviewClick($event)">
   
-  <!-- Event-specific details -->
+  <!-- Event-specific details (always visible) -->
   <div card-details class="event-details">
-    <!-- Date and Time -->
-    @if (eventResult?.startDate) {
-      <div class="event-date">
-        <mat-icon>schedule</mat-icon>
-        <div class="date-info">
-          <span class="start-date">{{ formatEventDate(eventResult!.startDate) }}</span>
-          @if (eventResult!.endDate) {
-            <span class="date-separator">até</span>
-            <span class="end-date">{{ formatEventDate(eventResult!.endDate) }}</span>
-          }
-        </div>
-      </div>
-    }
+    <!-- Date and Status Row -->
+    <div class="event-quick-info">
+      @if (eventResult?.startDate) {
+        <span class="event-date-badge">
+          <mat-icon>event</mat-icon>
+          {{ formatEventDate(eventResult!.startDate) }}
+        </span>
+      }
+      
+      @let status = getEventStatus();
+      <span class="status-badge" [class]="status.class">
+        <mat-icon>{{ status.icon }}</mat-icon>
+        {{ status.label }}
+      </span>
+    </div>
 
     <!-- Venue/Place -->
     @if (eventResult?.placeName || eventResult?.address) {
       <div class="event-venue">
-        <mat-icon>location_on</mat-icon>
-        <div class="venue-info">
-          @if (eventResult?.placeName) {
-            <span class="venue-name">{{ eventResult!.placeName }}</span>
-          }
-          @if (eventResult?.address) {
-            <span class="venue-address">{{ eventResult!.address }}</span>
-          }
-        </div>
+        <mat-icon>place</mat-icon>
+        <span>{{ eventResult?.placeName || eventResult?.address }}</span>
       </div>
     }
+  </div>
 
-    <!-- Event Status Badge -->
-    <div class="event-status">
-      @let status = getEventStatus();
-      <span class="status-badge" [class]="status.class">
-        @if (status.class === 'happening') {
-          <mat-icon class="pulse-icon">fiber_manual_record</mat-icon>
-        }
-        {{ status.label }}
-      </span>
-    </div>
+  <!-- Extended details (visible when expanded) -->
+  <div card-expanded-details class="event-expanded">
+    @if (eventResult?.startDate) {
+      <div class="expanded-info-item">
+        <mat-icon>schedule</mat-icon>
+        <span>{{ formatFullDate(eventResult!.startDate) }}</span>
+      </div>
+    }
+    @if (eventResult!.endDate) {
+      <div class="expanded-info-item">
+        <mat-icon>event_busy</mat-icon>
+        <span>Até: {{ formatFullDate(eventResult!.endDate) }}</span>
+      </div>
+    }
+    @if (eventResult?.placeName) {
+      <div class="expanded-info-item">
+        <mat-icon>location_on</mat-icon>
+        <span>{{ eventResult!.placeName }}</span>
+      </div>
+    }
+    @if (eventResult?.address) {
+      <div class="expanded-info-item">
+        <mat-icon>directions</mat-icon>
+        <span>{{ eventResult!.address }}</span>
+      </div>
+    }
   </div>
 </app-search-card-base>
