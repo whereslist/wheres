@@ -35,7 +35,8 @@ export class PlaceSearchCardComponent {
   }
 
   private isPlaceResult(result: any): result is PlaceSearchResultDto {
-    return result && result.type === 'place';
+    // Backend returns 'places' (index name), frontend uses 'place'
+    return result && (result.type === 'place' || result.type === 'places');
   }
 
   onCardClick(result: GeneralResponseDto): void {

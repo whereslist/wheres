@@ -15,7 +15,13 @@ public class SearchUseCase {
         this.searchGateway = searchGateway;
     }
 
-    public SearchResults execute(String query, int page) throws IOException {
-        return searchGateway.search(query, page);
+    /**
+     * Execute search with optional type filtering.
+     * @param query Search query string
+     * @param page Page number for pagination
+     * @param type Optional entity type: "place", "event", or "person" (null for all types)
+     */
+    public SearchResults execute(String query, int page, String type) throws IOException {
+        return searchGateway.search(query, page, type);
     }
 }

@@ -26,11 +26,18 @@ public class SearchController {
         this.searchPresenter = searchPresenter;
     }
 
+    /**
+     * General search endpoint with optional type filtering.
+     * @param query Search query string
+     * @param page Page number for pagination (0-indexed)
+     * @param type Optional entity type filter: "place", "event", or "person"
+     */
     @GetMapping("/public/search")
     public SearchGeneralResponseDTO autoSuggestionSearch(
-            @RequestParam(name = "q") String query,
-            @RequestParam(name = "p", defaultValue = "0") int page) throws IOException {
-        var searchResults = searchUseCase.execute(query, page);
+            @RequestParam(name = "q", defaultValue = "") String query,
+            @RequestParam(name = "p", defaultValue = "0") int page,
+            @RequestParam(name = "type", required = false) String type) throws IOException {
+        var searchResults = searchUseCase.execute(query, page, type);
         return searchPresenter.toGeneralDTO(searchResults);
     }
 

@@ -32,6 +32,24 @@ export class SearchCardComponent {
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
 
+  /**
+   * Normalizes the entity type from backend (which returns index names like 'places')
+   * to singular form ('place') used by frontend components.
+   */
+  get normalizedType(): string {
+    const type = this.result?.type?.toLowerCase();
+    if (!type) return '';
+    
+    // Normalize plural to singular
+    const typeMap: Record<string, string> = {
+      'places': 'place',
+      'events': 'event',
+      'persons': 'person'
+    };
+    
+    return typeMap[type] || type;
+  }
+
   onCardClick(result: GeneralResponseDto): void {
     this.cardClick.emit(result);
   }

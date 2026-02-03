@@ -28,6 +28,13 @@ public class ElasticsearchSearchGateway implements SearchGateway {
     private static final Logger log = LoggerFactory.getLogger(ElasticsearchSearchGateway.class);
     private static final int PAGE_SIZE = 15;
     private static final List<String> DEFAULT_INDICES = List.of("persons", "places", "events");
+    
+    // Maps entity type (singular form) to Elasticsearch index name
+    private static final Map<String, String> TYPE_TO_INDEX = Map.of(
+            "place", "places",
+            "event", "events",
+            "person", "persons"
+    );
 
     private final ElasticsearchClient elasticsearchClient;
     private final SearchProviderRegistry providerRegistry;
@@ -38,20 +45,34 @@ public class ElasticsearchSearchGateway implements SearchGateway {
     }
 
     @Override
-    public SearchResults search(String query, int page) throws IOException {
-        if (isInvalidQuery(query)) {
-            return new SearchResults(List.of(), 0);
+    public SearchResults search(String query, int page, String type) throws IOException {
+        // Determine which indices to search
+        List<String> indicesToSearch = resolveIndices(type);
+        
+        // If query is empty, return all results from the selected indices
+        boolean isEmptyQuery = query == null || query.trim().isEmpty();
+        
+        SearchResponse<Map> response;
+        if (isEmptyQuery) {
+            // Match all documents when no query is provided
+            response = elasticsearchClient.search(s -> s
+                            .index(indicesToSearch)
+                            .query(q -> q.matchAll(m -> m))
+                            .from(page * PAGE_SIZE)
+                            .size(PAGE_SIZE),
+                    Map.class
+            );
+        } else {
+            Supplier<Query> querySupplier = buildQuerySupplier(query, "name", "description");
+            response = elasticsearchClient.search(s -> s
+                            .index(indicesToSearch)
+                            .query(querySupplier.get())
+                            .from(page * PAGE_SIZE)
+                            .size(PAGE_SIZE),
+                    Map.class
+            );
         }
-
-        Supplier<Query> querySupplier = buildQuerySupplier(query, "name", "description");
-
-        SearchResponse<Map> response = elasticsearchClient.search(s -> s
-                        .index(DEFAULT_INDICES)
-                        .query(querySupplier.get())
-                        .from(page * PAGE_SIZE)
-                        .size(PAGE_SIZE),
-                Map.class
-        );
+        
         long totalHits = response.hits().total() != null ? response.hits().total().value() : 0;
 
         List<SearchResult> results = response.hits().hits().stream()
@@ -67,6 +88,39 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                 .toList();
 
         return new SearchResults(results, totalHits);
+    }
+    
+    /**
+     * Resolves the indices to search based on the type parameter.
+     * Accepts both singular (place) and plural (places) forms.
+     * @param type Optional entity type: "place", "event", or "person"
+     * @return List of Elasticsearch index names to search
+     */
+    private List<String> resolveIndices(String type) {
+        if (type == null || type.trim().isEmpty()) {
+            return DEFAULT_INDICES;
+        }
+        
+        String normalizedType = normalizeType(type.toLowerCase().trim());
+        String indexName = TYPE_TO_INDEX.get(normalizedType);
+        if (indexName != null) {
+            return List.of(indexName);
+        }
+        
+        log.warn("Unknown entity type '{}', searching all indices", type);
+        return DEFAULT_INDICES;
+    }
+    
+    /**
+     * Normalizes type from plural to singular form.
+     */
+    private String normalizeType(String type) {
+        return switch (type) {
+            case "places" -> "place";
+            case "events" -> "event";
+            case "persons" -> "person";
+            default -> type;
+        };
     }
 
     @Override

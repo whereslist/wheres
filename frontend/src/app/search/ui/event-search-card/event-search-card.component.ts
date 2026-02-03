@@ -36,7 +36,8 @@ export class EventSearchCardComponent {
   }
 
   private isEventResult(result: any): result is EventSearchResultDto {
-    return result && result.type === 'event';
+    // Backend returns 'events' (index name), frontend uses 'event'
+    return result && (result.type === 'event' || result.type === 'events');
   }
 
   onCardClick(result: GeneralResponseDto): void {

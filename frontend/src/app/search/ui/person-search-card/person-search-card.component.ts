@@ -35,7 +35,8 @@ export class PersonSearchCardComponent {
   }
 
   private isPersonResult(result: any): result is PersonSearchResultDto {
-    return result && result.type === 'person';
+    // Backend returns 'persons' (index name), frontend uses 'person'
+    return result && (result.type === 'person' || result.type === 'persons');
   }
 
   onCardClick(result: GeneralResponseDto): void {
