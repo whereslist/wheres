@@ -179,20 +179,10 @@
 /* Cards Grid */
 .cards-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 24px;
-}
-
-@media (max-width: 1200px) {
-    .cards-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (max-width: 900px) {
-    .cards-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    width: 100%;
+    overflow: visible;
 }
 
 @media (max-width: 600px) {
@@ -203,6 +193,7 @@
 
     .creations-page {
         padding: 16px;
+        overflow-x: hidden;
     }
 
     .header-text h1 {
