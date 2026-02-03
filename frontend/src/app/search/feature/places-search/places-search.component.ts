@@ -94,6 +94,11 @@ export class PlacesSearchComponent implements OnInit, OnDestroy {
     this.executeSearch();
   }
 
+  clearSearch(): void {
+    this.query = '';
+    this.onSearch();
+  }
+
   onFilterChange(filter: SearchFilter): void {
     this.currentFilter = { ...filter, entityType: 'place' };
     this.currentPage = 0;

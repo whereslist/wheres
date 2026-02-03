@@ -93,6 +93,11 @@ export class EventsSearchComponent implements OnInit, OnDestroy {
     this.executeSearch();
   }
 
+  clearSearch(): void {
+    this.query = '';
+    this.onSearch();
+  }
+
   onFilterChange(filter: SearchFilter): void {
     this.currentFilter = { ...filter, entityType: 'event' };
     this.currentPage = 0;

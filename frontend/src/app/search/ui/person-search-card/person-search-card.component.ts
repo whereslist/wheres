@@ -47,7 +47,7 @@ export class PersonSearchCardComponent {
   }
 
   formatFollowerCount(count: number | undefined): string {
-    if (!count) return '0';
+    if (count === undefined) return '';
     if (count >= 1000000) {
       return `${(count / 1000000).toFixed(1)}M`;
     }

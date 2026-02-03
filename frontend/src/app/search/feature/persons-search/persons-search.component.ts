@@ -93,6 +93,11 @@ export class PersonsSearchComponent implements OnInit, OnDestroy {
     this.executeSearch();
   }
 
+  clearSearch(): void {
+    this.query = '';
+    this.onSearch();
+  }
+
   onFilterChange(filter: SearchFilter): void {
     this.currentFilter = { ...filter, entityType: 'person' };
     this.currentPage = 0;

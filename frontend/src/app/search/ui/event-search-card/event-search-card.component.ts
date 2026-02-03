@@ -49,7 +49,7 @@ export class EventSearchCardComponent {
 
   getEventStatus(): { label: string; class: string; icon: string } {
     if (this.eventResult?.isHappening) {
-      return { label: 'Ao vivo', class: 'happening', icon: 'sensors' };
+      return { label: 'Acontecendo agora', class: 'happening', icon: 'sensors' };
     }
     if (this.eventResult?.isPast) {
       return { label: 'Encerrado', class: 'past', icon: 'event_busy' };

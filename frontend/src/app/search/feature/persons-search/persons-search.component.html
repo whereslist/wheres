@@ -10,7 +10,7 @@
         class="search-input"
         (keyup.enter)="onSearch()">
       @if (query) {
-        <button mat-icon-button class="clear-btn" (click)="query = ''; onSearch()">
+        <button mat-icon-button class="clear-btn" (click)="clearSearch()">
           <mat-icon>close</mat-icon>
         </button>
       }
