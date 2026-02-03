@@ -3,19 +3,15 @@
   <p>Escolha o que você deseja criar e compartilhe com o mundo.</p>
   <div class="options-grid">
     @for (item of options; track item.value) {
-      <div
-        class="option-card"
-        [class.selected]="item.value === selected"
-        [class.disabled]="item.disabled"
-        (click)="!item.disabled && selectOption(item)"
-        [attr.aria-disabled]="item.disabled">
-        <div class="icon">{{ item.icon }}</div>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.desc }}</p>
-        @if(item.disabled){
-          <div class="coming-soon">Em breve...</div>
-        }
-      </div>
+    <div class="option-card" [class.selected]="item.value === selected" [class.disabled]="item.disabled"
+      (click)="!item.disabled && selectOption(item)" [attr.aria-disabled]="item.disabled">
+      <mat-icon class="icon" [style.color]="item.color">{{ item.icon }}</mat-icon>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.desc }}</p>
+      @if(item.disabled){
+      <div class="coming-soon">Em breve...</div>
+      }
+    </div>
     }
   </div>
 

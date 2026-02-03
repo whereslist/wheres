@@ -1,0 +1,29 @@
+import { EntityType } from './general-response.dto';
+
+/** Filter configuration for search operations */
+export interface SearchFilter {
+  entityType?: EntityType;
+  query?: string;
+  category?: string;
+  location?: string;
+  dateFrom?: Date;
+  dateTo?: Date;
+  isOpen?: boolean;
+  minRating?: number;      // 0-10
+  priceRange?: PriceRange;
+  sortBy?: SearchSortOption;
+}
+
+/** Price range options for filtering */
+export type PriceRange = 'CHEAP' | 'ECONOMICAL' | 'FAIR' | 'AFFORDABLE' | 'REFINED' | 'HIGH_STANDARD';
+
+/** Available sort options for search results */
+export type SearchSortOption = 'relevance' | 'name' | 'rating' | 'date' | 'distance';
+
+/** Filter chip for UI display */
+export interface FilterChip {
+  key: keyof SearchFilter;
+  label: string;
+  value: string | boolean | Date;
+  removable: boolean;
+}

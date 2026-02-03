@@ -18,6 +18,7 @@ public record PlaceProfileResponseDTO(
         PlaceFilterDTO filter,
         Map<Integer, List<OpeningHour>> openingHours,
         ReviewSummaryDTO reviewSummary,
-        boolean isFollowing
+        boolean isFollowing,
+        long followersCount
 ) {
 }

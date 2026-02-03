@@ -1,8 +1,8 @@
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChildren} from '@angular/core';
-import {RouterLink} from '@angular/router';
-import {WheresLogoComponent} from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
-import {MatButtonModule} from "@angular/material/button";
-import {MatIconModule} from "@angular/material/icon";
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChildren } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { WheresLogoComponent } from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
+import { MatButtonModule } from "@angular/material/button";
+import { MatIconModule } from "@angular/material/icon";
 
 
 interface Feature {
@@ -13,17 +13,17 @@ interface Feature {
 }
 
 @Component({
-    selector: 'about',
-    imports: [
+  selector: 'app-landing',
+  imports: [
     MatButtonModule,
     MatIconModule,
     WheresLogoComponent,
     RouterLink
-],
-    templateUrl: './about.component.html',
-    styleUrl: './about.component.css'
+  ],
+  templateUrl: './landing.component.html',
+  styleUrl: './landing.component.css'
 })
-export class AboutComponent implements OnInit, OnDestroy, AfterViewInit {
+export class LandingComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChildren('featureSection') featureSections!: QueryList<ElementRef>;
 
   features: Feature[] = [
@@ -107,7 +107,7 @@ export class AboutComponent implements OnInit, OnDestroy, AfterViewInit {
   scrollToSection(index: number): void {
     const section = this.featureSections.toArray()[index];
     if (section) {
-      section.nativeElement.scrollIntoView({behavior: 'smooth'});
+      section.nativeElement.scrollIntoView({ behavior: 'smooth' });
     }
   }
 

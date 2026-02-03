@@ -4,44 +4,70 @@
     <p>Gerencie as pessoas e lugares que você acompanha.</p>
   </header>
 
-  <mat-tab-group fitInkBarToContent  mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="200ms">
-    <mat-tab label="Pessoas ({{ people().length }})">
+  <mat-tab-group fitInkBarToContent mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="200ms">
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">person</mat-icon>
+        <span>Pessoas ({{ people().length }})</span>
+      </ng-template>
       <div class="list-grid">
         @for (person of people(); track person.aliasName) {
-          <ng-container *ngTemplateOutlet="itemCard; context: { $implicit: person }"></ng-container>
+        <ng-container *ngTemplateOutlet="itemCard; context: { $implicit: person, type: 'person' }"></ng-container>
         } @empty {
-          <div class="empty-state">Você ainda não segue nenhuma pessoa.</div>
+        <div class="empty-state">
+          <mat-icon class="empty-icon">person_off</mat-icon>
+          <h3>Nenhuma pessoa seguida</h3>
+          <p>Você ainda não segue nenhuma pessoa.</p>
+        </div>
         }
       </div>
     </mat-tab>
 
-    <mat-tab label="Lugares ({{ places().length }})">
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">place</mat-icon>
+        <span>Lugares ({{ places().length }})</span>
+      </ng-template>
       <div class="list-grid">
         @for (place of places(); track place.aliasName) {
-          <ng-container *ngTemplateOutlet="itemCard; context: { $implicit: place }"></ng-container>
+        <ng-container *ngTemplateOutlet="itemCard; context: { $implicit: place, type: 'place' }"></ng-container>
         } @empty {
-          <div class="empty-state">Você ainda não segue nenhum lugar.</div>
+        <div class="empty-state">
+          <mat-icon class="empty-icon">location_off</mat-icon>
+          <h3>Nenhum lugar seguido</h3>
+          <p>Você ainda não segue nenhum lugar.</p>
+        </div>
         }
       </div>
     </mat-tab>
   </mat-tab-group>
 </div>
 
-<ng-template #itemCard let-item>
-  <div class="follow-card">
-    <app-avatar
-      [name]="item.name"
-      [photoUrl]="item.photoUrl"
-      [width]="'80px'"
-      [height]="'80px'">
-    </app-avatar>
+<ng-template #itemCard let-item let-type="type">
+  <div class="follow-card" [class.person-card]="type === 'person'" [class.place-card]="type === 'place'"
+    (click)="goToProfile(item)">
+    <div class="avatar-wrapper">
+      <app-avatar [name]="item.name" [photoUrl]="item.photoUrl" [width]="'56px'" [height]="'56px'">
+      </app-avatar>
+      <div class="type-badge" [class.person-badge]="type === 'person'" [class.place-badge]="type === 'place'">
+        <mat-icon>{{ type === 'person' ? 'person' : 'place' }}</mat-icon>
+      </div>
+    </div>
 
     <div class="item-info">
       <h3>{{ item.name }}</h3>
-      <span>&amp;{{ item.aliasName }} • {{ item.category }}</span>
+      <span class="alias">&#64;{{ item.aliasName }}</span>
+      @if (item.category) {
+      <span class="category">
+        <mat-icon>{{ type === 'person' ? 'work' : 'category' }}</mat-icon>
+        {{ item.category }}
+      </span>
+      }
     </div>
 
-    <button class="unfollow-btn" (click)="onUnfollow(item)">
+    <button class="unfollow-btn" (click)="onUnfollow(item, $event)">
+      <mat-icon class="btn-icon following-icon">check</mat-icon>
+      <mat-icon class="btn-icon unfollow-icon">close</mat-icon>
       <span class="text-following">Seguindo</span>
       <span class="text-unfollow">Deixar de seguir</span>
     </button>

@@ -40,7 +40,7 @@ export class ProfileHeaderComponent {
   openOpeningHoursDialog() {
     this.dialog.open(OpeningHoursModalComponent, {
       data: {
-        openingHoursByDay: this.data.openingHoursByDay
+        openingHoursByDay: this.data.openingHours || this.data.openingHoursByDay
       },
       backdropClass: 'mat-dialog-container'
     });

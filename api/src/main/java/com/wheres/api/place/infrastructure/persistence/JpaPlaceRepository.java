@@ -3,6 +3,8 @@ package com.wheres.api.place.infrastructure.persistence;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.place.infrastructure.mapper.PlaceMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -11,6 +13,8 @@ import java.util.UUID;
 
 @Repository
 public class JpaPlaceRepository implements PlaceRepository {
+
+    private static final Logger logger = LoggerFactory.getLogger(JpaPlaceRepository.class);
 
     private final SpringDataPlaceRepository springDataPlaceRepository;
     private final PlaceMapper placeMapper;
@@ -49,6 +53,18 @@ public class JpaPlaceRepository implements PlaceRepository {
     public List<Place> listByOwner(UUID accountId) {
         return springDataPlaceRepository.findAllByAccountId(accountId)
                 .stream()
+                .map(placeMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Place> findAll() {
+        return springDataPlaceRepository.findAll()
+                .stream()
+                .peek(entity -> logger.debug("PlaceEntity from DB: {} - score: {}, priceRange: {}",
+                        entity.getAliasEntity() != null ? entity.getAliasEntity().getAliasName() : "unknown",
+                        entity.getReviewSummary() != null ? entity.getReviewSummary().getScore() : null,
+                        entity.getReviewSummary() != null ? entity.getReviewSummary().getPriceRange() : null))
                 .map(placeMapper::toDomain)
                 .toList();
     }

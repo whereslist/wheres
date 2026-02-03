@@ -148,9 +148,12 @@
 }
 
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-20px);
   }
@@ -169,11 +172,15 @@
 @media (max-width: 768px) {
   .about-container {
     scroll-snap-type: y proximity;
+    overflow-y: auto;
   }
 
   .hero-section {
     flex-direction: column;
     text-align: center;
+    height: auto;
+    min-height: 100vh;
+    padding: 40px 20px;
   }
 
   .logo-container,
@@ -184,17 +191,65 @@
     padding: 20px;
   }
 
+  .content div[style] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .content div[style] button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .content div[style] span {
+    text-align: center;
+    margin: 5px 0;
+  }
+
+  .features {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .feature-card {
+    width: 100px;
+    padding: 15px;
+    margin: 5px;
+  }
+
+  .feature-card .emoji {
+    font-size: 2em;
+  }
+
+  .feature-card h2 {
+    font-size: 1em;
+  }
+
   .explanation-section {
     flex-direction: column;
     text-align: center;
     padding: 40px 20px;
+    height: auto;
+    min-height: 100vh;
   }
 
   .text-content {
     padding: 30px 0;
   }
 
+  .large-emoji {
+    font-size: 5em;
+  }
+
   .examples {
     grid-template-columns: 1fr;
+  }
+
+  .emoji-grid {
+    gap: 10px;
+  }
+
+  .grid-emoji {
+    font-size: 2em;
   }
 }
