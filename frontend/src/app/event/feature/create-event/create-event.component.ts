@@ -157,7 +157,7 @@ export class CreateEventComponent {
       },
       {
         name: 'startDate',
-        type: 'date',
+        type: 'datetime-local',
         label: 'Data de início',
         iconPrefix: 'schedule',
         appearance: 'fill',
@@ -167,7 +167,7 @@ export class CreateEventComponent {
       },
       {
         name: 'endDate',
-        type: 'date',
+        type: 'datetime-local',
         label: 'Data de término (Opcional)',
         iconPrefix: 'schedule',
         appearance: 'fill'

@@ -1,14 +1,14 @@
-import {Routes} from "@angular/router";
-import {MyPlacesComponent} from "./feature/my-places/my-places.component";
-import {MyEventsComponent} from "./feature/my-events/my-events.component";
-import {CreationDetailComponent} from "./ui/creation-detail/creation-detail.component";
-import {UpdatePlaceComponent} from "./feature/update-place/update-place.component";
-import {UpdateEventComponent} from "./feature/update-event/update-event.component";
+import { Routes } from "@angular/router";
+import { MyPlacesComponent } from "./feature/my-places/my-places.component";
+import { MyEventsComponent } from "./feature/my-events/my-events.component";
+import { CreationDetailComponent } from "./ui/creation-detail/creation-detail.component";
+import { UpdatePlaceComponent } from "./feature/update-place/update-place.component";
+import { UpdateEventComponent } from "./feature/update-event/update-event.component";
 
 export const CREATION_ROUTES: Routes = [
-  {path: '', title: 'My creations', component: CreationDetailComponent},
-  {path: 'places', title: 'Places', component: MyPlacesComponent},
-  {path: 'places/:id', title: 'Edit place', component: UpdatePlaceComponent},
-  {path: 'events', title: 'Events', component: MyEventsComponent},
-  {path: 'events/:id', title: 'Edit event', component: UpdateEventComponent}
+  { path: '', title: 'My creations', component: CreationDetailComponent, data: { layout: 'main' } },
+  { path: 'places', title: 'Places', component: MyPlacesComponent, data: { layout: 'main' } },
+  { path: 'places/:id', title: 'Edit place', component: UpdatePlaceComponent, data: { layout: 'main' } },
+  { path: 'events', title: 'Events', component: MyEventsComponent, data: { layout: 'main' } },
+  { path: 'events/:id', title: 'Edit event', component: UpdateEventComponent, data: { layout: 'main' } }
 ];

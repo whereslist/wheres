@@ -1,0 +1,45 @@
+<div class="creation-card" matRipple (click)="onCardClick()">
+    <!-- Image Container -->
+    <div class="card-image-container">
+        @if (data.photoUrl) {
+        <img [src]="data.photoUrl" [alt]="data.name" class="card-image">
+        } @else {
+        <app-avatar [name]="data.name" [photoUrl]="data.photoUrl" [width]="'100%'" [height]="'100%'"
+            class="card-avatar"></app-avatar>
+        }
+
+        <!-- Status Badge -->
+        @if (data.status) {
+        <div class="status-badge" [ngClass]="getStatusClass()">
+            {{ getStatusLabel() }}
+        </div>
+        }
+
+        <!-- Edit Button Overlay -->
+        @if (showEditButton) {
+        <button class="edit-button" (click)="onEditClick($event)">
+            <mat-icon>edit</mat-icon>
+        </button>
+        }
+    </div>
+
+    <!-- Card Content -->
+    <div class="card-content">
+        <div class="card-header">
+            <h3 class="card-title">{{ data.name }}</h3>
+            @if (data.badge) {
+            <span class="card-badge">{{ data.badge }}</span>
+            }
+        </div>
+
+        <p class="card-alias">&#64;{{ data.aliasName }}</p>
+
+        @if (data.subtitle) {
+        <p class="card-subtitle">{{ data.subtitle }}</p>
+        }
+
+        @if (data.description) {
+        <p class="card-description">{{ data.description }}</p>
+        }
+    </div>
+</div>

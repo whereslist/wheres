@@ -1,24 +1,253 @@
-.cards-container {
-    display: flex;
-    justify-content: flex-start;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 60px;
-    margin-bottom: 10px;
-    text-align: center;
+/* Modern Creations Page - Airbnb Style */
+.creations-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
 }
 
-.title-container {
+/* Page Header */
+.page-header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #ebebeb;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.header-text h1 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #222;
+    margin: 0 0 8px 0;
+}
+
+.header-subtitle {
+    font-size: 16px;
+    color: #717171;
+    margin: 0;
+}
+
+.create-button {
     display: flex;
     align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.create-button mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+/* Loading State */
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    text-align: center;
+    padding: 48px 24px;
+}
+
+.empty-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #f7f7f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.empty-icon mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    color: #717171;
+}
+
+.empty-state h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #222;
+    margin: 0 0 8px 0;
+}
+
+.empty-state p {
+    font-size: 16px;
+    color: #717171;
+    margin: 0 0 24px 0;
+}
+
+.empty-state button {
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+/* Section */
+.creation-section {
+    margin-bottom: 48px;
+}
+
+.section-header {
+    display: flex;
     justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
 }
 
-.card {
-    transition: box-shadow 0.3s ease;
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-.card:hover {
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.22);
-    cursor: pointer;
+.section-title mat-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    color: #222;
+}
+
+.section-title h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #222;
+    margin: 0;
+}
+
+.section-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.see-all-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.see-all-link:hover {
+    background: #f7f7f7;
+    text-decoration: none;
+}
+
+.see-all-link mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 1200px) {
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .creations-page {
+        padding: 16px;
+    }
+
+    .header-text h1 {
+        font-size: 24px;
+    }
+
+    .section-title h2 {
+        font-size: 18px;
+    }
+
+    .create-button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Section Footer */
+.section-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.see-more-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+    background: #fff;
+    border: 1px solid #222;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.see-more-button:hover {
+    background: #f7f7f7;
+    text-decoration: none;
+}
+
+.see-more-button mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
 }

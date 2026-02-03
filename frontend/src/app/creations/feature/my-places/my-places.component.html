@@ -1,31 +1,99 @@
-<div class="global-horizontal-container">
-  <h2>
-    <app-button
-      (action)="goBack()"
-      [appearance]="'default'"
-      [icon]="'arrow_back'"
-      [style]="'icon'"
-    ></app-button>
-    Meus lugares
-  </h2>
-  <p>Gerencie seus lugares.</p>
-  <div class="margin-container">
-    @if (placeResponse.length > 0) {
-      <mat-table [dataSource]="placeResponse">
-        <ng-container matColumnDef="name">
-          <mat-header-cell mat-header-cell *matHeaderCellDef>
-            <h4>Nome</h4>
-          </mat-header-cell>
-          <mat-cell mat-cell *matCellDef="let element">
-            <a (click)="editPlace(element)">{{ element.name }} (&{{ element.aliasName }})</a>
-          </mat-cell>
-        </ng-container>
+<div class="list-page">
+  <!-- Header -->
+  <header class="page-header">
+    <div class="header-top">
+      <button mat-icon-button class="back-button" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>Meus Lugares</h1>
+    </div>
+    <p class="header-subtitle">
+      @if (isLoading) {
+      Carregando...
+      } @else {
+      {{ places.length }} {{ places.length === 1 ? 'lugar' : 'lugares' }}
+      }
+    </p>
+  </header>
 
-        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-        <mat-row matRipple *matRowDef="let row; columns: displayedColumns;"></mat-row>
-      </mat-table>
-    } @else if (!isLoading) {
-      Você não tem nenhum lugar cadastrado.
+  <!-- Filters Bar -->
+  @if (!isLoading && places.length > 0) {
+  <div class="filters-bar">
+    <div class="filter-group">
+      <!-- Sort Menu -->
+      <button mat-stroked-button [matMenuTriggerFor]="sortMenu" class="filter-button">
+        <mat-icon>sort</mat-icon>
+        {{ getSortLabel() }}
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #sortMenu="matMenu">
+        <button mat-menu-item (click)="onSortChange('name')">
+          <mat-icon>{{ sortBy === 'name' ? 'check' : '' }}</mat-icon>
+          Nome
+        </button>
+        <button mat-menu-item (click)="onSortChange('status')">
+          <mat-icon>{{ sortBy === 'status' ? 'check' : '' }}</mat-icon>
+          Status
+        </button>
+      </mat-menu>
+
+      <!-- Filter Menu -->
+      <button mat-stroked-button [matMenuTriggerFor]="filterMenu" class="filter-button">
+        <mat-icon>filter_list</mat-icon>
+        {{ getFilterLabel() }}
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #filterMenu="matMenu">
+        <button mat-menu-item (click)="onFilterChange('all')">
+          <mat-icon>{{ filterStatus === 'all' ? 'check' : '' }}</mat-icon>
+          Todos
+        </button>
+        <button mat-menu-item (click)="onFilterChange('open')">
+          <mat-icon>{{ filterStatus === 'open' ? 'check' : '' }}</mat-icon>
+          Abertos
+        </button>
+        <button mat-menu-item (click)="onFilterChange('closed')">
+          <mat-icon>{{ filterStatus === 'closed' ? 'check' : '' }}</mat-icon>
+          Fechados
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+  }
+
+  <!-- Loading State -->
+  @if (isLoading) {
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+  }
+
+  <!-- Empty State -->
+  @if (!isLoading && cards.length === 0) {
+  <div class="empty-state">
+    <div class="empty-icon">
+      <mat-icon>place</mat-icon>
+    </div>
+    @if (filterStatus !== 'all') {
+    <h2>Nenhum lugar encontrado</h2>
+    <p>Tente ajustar os filtros</p>
+    <button mat-stroked-button (click)="onFilterChange('all')">
+      Limpar filtros
+    </button>
+    } @else {
+    <h2>Nenhum lugar cadastrado</h2>
+    <p>Crie seu primeiro lugar para aparecer aqui</p>
     }
   </div>
+  }
+
+  <!-- Cards Grid -->
+  @if (!isLoading && cards.length > 0) {
+  <div class="cards-grid">
+    @for (card of cards; track card.aliasName) {
+    <app-creation-card [data]="card" (cardClick)="onCardClick($event)"
+      (editClick)="onEditClick($event)"></app-creation-card>
+    }
+  </div>
+  }
 </div>

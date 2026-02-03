@@ -1,49 +1,80 @@
-<div class="title-container">
-  <h1>Minhas criações</h1>
-  <button mat-raised-button color="warn" (click)="navigateToCreate()">Adicionar</button>
-</div>
-<p>Gerencie suas criações.</p>
-<div class="margin-container">
-  <div class="cards-container">
-    @if (!isCreations) {
-      <p>Você ainda não tem nenhuma criação.</p>
-    } @else {
-      @if (hasRolePlaceOwner$ | async) {
-        <mat-card appearance="outlined" routerLink="/my-creations/places" class="card">
-          <mat-card-content>
-            <mat-card-header>
-              <mat-card-title-group>
-                <mat-card-title>
-                  <h2>Meus lugares</h2>
-                </mat-card-title>
-                <mat-card-subtitle>
-                  <p>
-                    Visualizar seus lugares
-                  </p>
-                </mat-card-subtitle>
-              </mat-card-title-group>
-            </mat-card-header>
-          </mat-card-content>
-        </mat-card>
-      }
-      @if (hasRoleEventOwner$ | async) {
-        <mat-card appearance="outlined" routerLink="/my-creations/events" class="card">
-          <mat-card-content>
-            <mat-card-header>
-              <mat-card-title-group>
-                <mat-card-title>
-                  <h2>Meus eventos</h2>
-                </mat-card-title>
-                <mat-card-subtitle>
-                  <p>
-                    Visualizar seus eventos
-                  </p>
-                </mat-card-subtitle>
-              </mat-card-title-group>
-            </mat-card-header>
-          </mat-card-content>
-        </mat-card>
-      }
-    }
+<div class="creations-page">
+  <!-- Header -->
+  <header class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h1>Minhas Criações</h1>
+        <p class="header-subtitle">
+          @if (isLoading) {
+          Carregando suas criações...
+          } @else if (hasNoCreations) {
+          Você ainda não criou nenhum lugar ou evento
+          } @else {
+          {{ totalCreations }} {{ totalCreations === 1 ? 'criação' : 'criações' }} no total
+          }
+        </p>
+      </div>
+      <button mat-flat-button color="primary" class="create-button" (click)="navigateToCreate()">
+        <mat-icon>add</mat-icon>
+        Nova criação
+      </button>
+    </div>
+  </header>
+
+  <!-- Loading State -->
+  @if (isLoading) {
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
   </div>
+  }
+
+  <!-- Empty State -->
+  @if (hasNoCreations) {
+  <div class="empty-state">
+    <div class="empty-icon">
+      <mat-icon>inventory_2</mat-icon>
+    </div>
+    <h2>Nenhuma criação ainda</h2>
+    <p>Comece criando seu primeiro lugar ou evento</p>
+    <button mat-flat-button color="primary" (click)="navigateToCreate()">
+      <mat-icon>add</mat-icon>
+      Criar agora
+    </button>
+  </div>
+  }
+
+  <!-- Sections -->
+  @for (section of sections; track section.type) {
+  <section class="creation-section">
+    <div class="section-header">
+      <div class="section-title">
+        <mat-icon>{{ section.icon }}</mat-icon>
+        <h2>{{ section.title }}</h2>
+        <span class="section-count">{{ section.totalCount }}</span>
+      </div>
+      @if (section.hasMore) {
+      <a [routerLink]="section.routerLink" class="see-all-link">
+        Ver todos
+        <mat-icon>arrow_forward</mat-icon>
+      </a>
+      }
+    </div>
+
+    <div class="cards-grid">
+      @for (item of section.items; track item.aliasName) {
+      <app-creation-card [data]="item" (cardClick)="onCardClick($event, section)"
+        (editClick)="onEditClick($event, section)"></app-creation-card>
+      }
+    </div>
+
+    @if (section.hasMore) {
+    <div class="section-footer">
+      <a [routerLink]="section.routerLink" class="see-more-button">
+        Ver mais {{ section.totalCount - section.maxVisible }} {{ section.type === 'places' ? 'lugares' : 'eventos' }}
+        <mat-icon>chevron_right</mat-icon>
+      </a>
+    </div>
+    }
+  </section>
+  }
 </div>
