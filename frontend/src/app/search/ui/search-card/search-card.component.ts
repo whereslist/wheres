@@ -1,0 +1,42 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
+import { PlaceSearchCardComponent } from '../place-search-card/place-search-card.component';
+import { EventSearchCardComponent } from '../event-search-card/event-search-card.component';
+import { PersonSearchCardComponent } from '../person-search-card/person-search-card.component';
+import { SearchCardBaseComponent } from '../search-card-base/search-card-base.component';
+
+/**
+ * Unified search card that automatically selects the appropriate card type
+ * based on the entity type. Implements Open/Closed Principle - open for extension,
+ * closed for modification.
+ */
+@Component({
+  selector: 'app-search-card',
+  standalone: true,
+  imports: [
+    CommonModule,
+    PlaceSearchCardComponent,
+    EventSearchCardComponent,
+    PersonSearchCardComponent,
+    SearchCardBaseComponent
+  ],
+  templateUrl: './search-card.component.html',
+  styleUrl: './search-card.component.css'
+})
+export class SearchCardComponent {
+  @Input() result!: GeneralResponseDto;
+  @Input() compact = false;
+  @Input() showPreview = true;
+  
+  @Output() cardClick = new EventEmitter<GeneralResponseDto>();
+  @Output() previewClick = new EventEmitter<GeneralResponseDto>();
+
+  onCardClick(result: GeneralResponseDto): void {
+    this.cardClick.emit(result);
+  }
+
+  onPreviewClick(result: GeneralResponseDto): void {
+    this.previewClick.emit(result);
+  }
+}

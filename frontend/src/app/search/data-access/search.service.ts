@@ -3,6 +3,8 @@ import {Observable} from "rxjs";
 import { HttpClient, HttpParams } from "@angular/common/http";
 import {environment} from "../../../environments/environment";
 import {SearchGeneralResponseDto} from "./model/search-general-response.dto";
+import {EntityType} from "./model/general-response.dto";
+import {SearchFilter} from "./model/search-filter.model";
 
 @Injectable({
   providedIn: 'root'
@@ -13,11 +15,81 @@ export class SearchService {
   constructor(private httpClient: HttpClient) {
   }
 
+  /**
+   * General search across all entity types
+   */
   autoSuggestionSearch(partialString: string, page: number): Observable<SearchGeneralResponseDto> {
-
     const params = new HttpParams()
       .set('q', partialString)
       .set('p', page);
+
+    return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });
+  }
+
+  /**
+   * Search with filters and entity type
+   */
+  searchWithFilters(filter: SearchFilter, page: number): Observable<SearchGeneralResponseDto> {
+    let params = new HttpParams().set('p', page);
+
+    if (filter.query) {
+      params = params.set('q', filter.query);
+    }
+    if (filter.entityType) {
+      params = params.set('type', filter.entityType);
+    }
+    if (filter.category) {
+      params = params.set('category', filter.category);
+    }
+    if (filter.location) {
+      params = params.set('location', filter.location);
+    }
+    if (filter.isOpen !== undefined) {
+      params = params.set('isOpen', filter.isOpen.toString());
+    }
+    if (filter.sortBy) {
+      params = params.set('sortBy', filter.sortBy);
+    }
+
+    return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });
+  }
+
+  /**
+   * Search for places only
+   */
+  searchPlaces(query: string, page: number, category?: string): Observable<SearchGeneralResponseDto> {
+    let params = new HttpParams()
+      .set('q', query)
+      .set('p', page)
+      .set('type', 'place');
+
+    if (category) {
+      params = params.set('category', category);
+    }
+
+    return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });
+  }
+
+  /**
+   * Search for events only
+   */
+  searchEvents(query: string, page: number): Observable<SearchGeneralResponseDto> {
+    const params = new HttpParams()
+      .set('q', query)
+      .set('p', page)
+      .set('type', 'event');
+
+    return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });
+  }
+
+  /**
+   * Search for persons only
+   */
+  searchPersons(query: string, page: number): Observable<SearchGeneralResponseDto> {
+    const params = new HttpParams()
+      .set('q', query)
+      .set('p', page)
+      .set('type', 'person');
 
     return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });
   }

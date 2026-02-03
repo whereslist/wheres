@@ -1,0 +1,123 @@
+<div class="preview-modal">
+  <!-- Header with close button -->
+  <div class="modal-header">
+    <div class="entity-type-badge">
+      <mat-icon>{{ getEntityIcon() }}</mat-icon>
+      <span>{{ getEntityLabel() }}</span>
+    </div>
+    <button mat-icon-button (click)="close()" class="close-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Image Section -->
+  <div class="preview-image">
+    @if (result?.photoUrl) {
+      <img [src]="result.photoUrl" [alt]="result?.name">
+    } @else {
+      <app-avatar
+        [name]="result?.name!"
+        [photoUrl]="result?.photoUrl"
+        [width]="'100%'"
+        [height]="'250px'"
+        [borderRadius]="'0'">
+      </app-avatar>
+    }
+  </div>
+
+  <!-- Content -->
+  <div class="preview-content">
+    <h2 class="preview-name">{{ result?.name }}</h2>
+    <p class="preview-alias">&amp;{{ result?.aliasName }}</p>
+    
+    @if (result?.description) {
+      <p class="preview-description">{{ result.description }}</p>
+    }
+
+    <!-- Place-specific info -->
+    @if (placeResult) {
+      <div class="preview-details">
+        @if (placeResult.category) {
+          <div class="detail-item">
+            <mat-icon>category</mat-icon>
+            <span>{{ placeResult.category }}</span>
+          </div>
+        }
+        @if (placeResult.address) {
+          <div class="detail-item">
+            <mat-icon>location_on</mat-icon>
+            <span>{{ placeResult.address }}</span>
+          </div>
+        }
+        @if (placeResult.isOpen !== undefined) {
+          <div class="detail-item">
+            <mat-icon>access_time</mat-icon>
+            <span [class.open]="placeResult.isOpen" [class.closed]="!placeResult.isOpen">
+              {{ placeResult.isOpen ? 'Aberto agora' : 'Fechado' }}
+            </span>
+          </div>
+        }
+        @if (placeResult.rating) {
+          <div class="detail-item rating">
+            <mat-icon>star</mat-icon>
+            <span>{{ placeResult.rating | number:'1.1-1' }}</span>
+            @if (placeResult.reviewCount) {
+              <span class="review-count">({{ placeResult.reviewCount }} avaliações)</span>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Event-specific info -->
+    @if (eventResult) {
+      <div class="preview-details">
+        @if (eventResult.startDate) {
+          <div class="detail-item">
+            <mat-icon>event</mat-icon>
+            <span>{{ formatEventDate(eventResult.startDate) }}</span>
+          </div>
+        }
+        @if (eventResult.placeName) {
+          <div class="detail-item">
+            <mat-icon>location_on</mat-icon>
+            <span>{{ eventResult.placeName }}</span>
+          </div>
+        }
+        @if (eventResult.isHappening) {
+          <div class="detail-item status happening">
+            <mat-icon>fiber_manual_record</mat-icon>
+            <span>Acontecendo agora</span>
+          </div>
+        } @else if (eventResult.isPast) {
+          <div class="detail-item status past">
+            <span>Evento encerrado</span>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Person-specific info -->
+    @if (personResult) {
+      <div class="preview-details">
+        @if (personResult.followerCount !== undefined) {
+          <div class="detail-item">
+            <mat-icon>people</mat-icon>
+            <span>{{ personResult.followerCount }} seguidores</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Footer Actions -->
+  <div class="preview-footer">
+    <button mat-stroked-button (click)="close()">
+      Fechar
+    </button>
+    <button mat-flat-button color="primary" (click)="viewProfile()">
+      Ver perfil completo
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </div>
+</div>

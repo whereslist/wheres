@@ -1,0 +1,72 @@
+<div class="filters-container">
+  <!-- Entity Type Chips -->
+  @if (showEntityTypeFilter) {
+    <div class="filter-group entity-types">
+      @for (type of entityTypes; track type.value) {
+        <button
+          mat-stroked-button
+          class="filter-chip"
+          [class.active]="(currentFilter.entityType || '') === type.value"
+          (click)="onEntityTypeChange(type.value)">
+          @if (type.icon) {
+            <mat-icon>{{ type.icon }}</mat-icon>
+          }
+          {{ type.label }}
+        </button>
+      }
+    </div>
+  }
+
+  <div class="filter-actions">
+    <!-- Sort Menu -->
+    <button mat-stroked-button [matMenuTriggerFor]="sortMenu" class="filter-btn">
+      <mat-icon>sort</mat-icon>
+      {{ getSelectedSortLabel() }}
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    <mat-menu #sortMenu="matMenu">
+      @for (option of sortOptions; track option.value) {
+        <button mat-menu-item (click)="onSortChange(option.value)">
+          {{ option.label }}
+        </button>
+      }
+    </mat-menu>
+
+    <!-- Open Status (for places) -->
+    @if (!currentFilter.entityType || currentFilter.entityType === 'place') {
+      <button mat-stroked-button [matMenuTriggerFor]="statusMenu" class="filter-btn">
+        <mat-icon>access_time</mat-icon>
+        {{ currentFilter.isOpen === true ? 'Aberto agora' : currentFilter.isOpen === false ? 'Fechado' : 'Status' }}
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #statusMenu="matMenu">
+        <button mat-menu-item (click)="onOpenStatusChange(undefined)">Qualquer</button>
+        <button mat-menu-item (click)="onOpenStatusChange(true)">Aberto agora</button>
+        <button mat-menu-item (click)="onOpenStatusChange(false)">Fechado</button>
+      </mat-menu>
+    }
+
+    <!-- Category Filter (if categories available) -->
+    @if (categories.length > 0) {
+      <button mat-stroked-button [matMenuTriggerFor]="categoryMenu" class="filter-btn">
+        <mat-icon>category</mat-icon>
+        {{ currentFilter.category || 'Categoria' }}
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #categoryMenu="matMenu">
+        <button mat-menu-item (click)="onCategoryChange('')">Todas</button>
+        @for (category of categories; track category) {
+          <button mat-menu-item (click)="onCategoryChange(category)">{{ category }}</button>
+        }
+      </mat-menu>
+    }
+
+    <!-- Clear Filters -->
+    @if (hasActiveFilters()) {
+      <button mat-button class="clear-btn" (click)="clearFilters()">
+        <mat-icon>close</mat-icon>
+        Limpar filtros
+      </button>
+    }
+  </div>
+</div>

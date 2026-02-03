@@ -1,0 +1,59 @@
+<div 
+  class="card-container" 
+  [class.compact]="compact"
+  [class.hovered]="isHovered"
+  (click)="onCardClick()"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()">
+  
+  <!-- Image Section -->
+  <div class="card-image-section">
+    @if (result?.photoUrl) {
+      <img 
+        [src]="result.photoUrl" 
+        [alt]="result?.name"
+        class="card-image">
+    } @else {
+      <app-avatar
+        [name]="result?.name!"
+        [photoUrl]="result?.photoUrl"
+        [width]="compact ? '120px' : '100%'"
+        [height]="compact ? '120px' : '200px'"
+        [borderRadius]="'12px'">
+      </app-avatar>
+    }
+    
+    <!-- Entity Type Badge -->
+    <div class="entity-badge">
+      <mat-icon>{{ getEntityIcon() }}</mat-icon>
+      <span>{{ getEntityLabel() }}</span>
+    </div>
+
+    <!-- Preview Button Overlay -->
+    @if (showPreviewButton && isHovered) {
+      <button 
+        mat-mini-fab 
+        class="preview-button"
+        (click)="onPreviewClick($event)"
+        aria-label="Pré-visualizar">
+        <mat-icon>visibility</mat-icon>
+      </button>
+    }
+  </div>
+
+  <!-- Content Section -->
+  <div class="card-content">
+    <div class="card-header">
+      <h3 class="card-title">{{ result?.name }}</h3>
+      <span class="card-alias">&amp;{{ result?.aliasName }}</span>
+    </div>
+    
+    <!-- Description -->
+    @if (result?.description && !compact) {
+      <p class="card-description">{{ result.description }}</p>
+    }
+    
+    <!-- Slot for entity-specific content -->
+    <ng-content select="[card-details]"></ng-content>
+  </div>
+</div>

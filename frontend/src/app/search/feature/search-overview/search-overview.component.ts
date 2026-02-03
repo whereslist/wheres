@@ -1,23 +1,36 @@
-import {Component, inject, OnDestroy, OnInit} from '@angular/core';
-import {SharedResultService} from "../../data-access/shared-result.service";
-import {ActivatedRoute} from "@angular/router";
-import {SearchService} from "../../data-access/search.service";
-import {SearchResultCardComponent} from "../../ui/search-result-card/search-result-card.component";
-import {Title} from "@angular/platform-browser";
-import {Subject, take, takeUntil} from "rxjs";
-import {
-  SearchFeaturedResultCardComponent
-} from "../../ui/search-featured-result-card/search-featured-result-card.component";
-import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {MatPaginatorModule, PageEvent} from "@angular/material/paginator";
-import {SearchGeneralResponseDto} from "../../data-access/model/search-general-response.dto";
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { Title } from '@angular/platform-browser';
+import { Subject, take, takeUntil } from 'rxjs';
 
+import { SharedResultService } from '../../data-access/shared-result.service';
+import { SearchService } from '../../data-access/search.service';
+import { SearchGeneralResponseDto } from '../../data-access/model/search-general-response.dto';
+import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
+import { SearchFilter } from '../../data-access/model/search-filter.model';
+import { NavigationService } from '../../../shared/data-access/navigation.service';
+
+import { SearchCardComponent } from '../../ui/search-card/search-card.component';
+import { SearchFeaturedResultCardComponent } from '../../ui/search-featured-result-card/search-featured-result-card.component';
+import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.component';
+import { SearchPreviewModalComponent } from '../../ui/search-preview-modal/search-preview-modal.component';
+
+/**
+ * Search overview page with Airbnb-style cards and filtering.
+ * Implements clean architecture with separation of concerns.
+ */
 @Component({
   selector: 'search-overview',
+  standalone: true,
   imports: [
-    SearchResultCardComponent,
+    CommonModule,
+    MatPaginatorModule,
+    SearchCardComponent,
     SearchFeaturedResultCardComponent,
-    MatPaginatorModule
+    SearchFiltersComponent
   ],
   templateUrl: './search-overview.component.html',
   styleUrl: './search-overview.component.css'
@@ -29,18 +42,20 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
   private sharedResultService = inject(SharedResultService);
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
+  private dialog = inject(MatDialog);
 
-  searchResponse: SearchGeneralResponseDto = {results: [], totalHits: 0};
+  searchResponse: SearchGeneralResponseDto = { results: [], totalHits: 0 };
   query: string = '';
   pageSize: number = 15;
   currentPage: number = 0;
+  currentFilter: SearchFilter = {};
 
-  constructor(private route: ActivatedRoute) {
-  }
+  constructor(private route: ActivatedRoute) {}
 
   ngOnInit(): void {
     this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
       this.query = params['q'];
+      const entityType = params['type'];
 
       if (!this.query) {
         this.navigationService.navigate('/');
@@ -48,6 +63,11 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
       }
 
       this.titleService.setTitle(`${this.query} ~ Wheres`);
+      
+      // Apply entity type filter from URL if present
+      if (entityType) {
+        this.currentFilter = { ...this.currentFilter, entityType };
+      }
 
       if (this.sharedResultService.hasResults()) {
         this.sharedResultService.results$.pipe(take(1)).subscribe((data) => {
@@ -57,7 +77,7 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
           this.sharedResultService.clearResults();
         });
       } else {
-        this.executeSearch(this.query);
+        this.executeSearch();
       }
     });
   }
@@ -67,22 +87,49 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  executeSearch(query: string) {
-    this.searchService.autoSuggestionSearch(query, this.currentPage).subscribe(searchResponse => {
+  executeSearch(): void {
+    const filter: SearchFilter = { ...this.currentFilter, query: this.query };
+    this.searchService.searchWithFilters(filter, this.currentPage).subscribe(searchResponse => {
       this.searchResponse = searchResponse;
-      this.titleService.setTitle(`${query} ~ Wheres`);
+      this.titleService.setTitle(`${this.query} ~ Wheres`);
     });
   }
 
-  onPageChange(event: PageEvent) {
-    this.pageSize = event.pageSize;
-    this.currentPage = event.pageIndex;
-    if (this.searchResponse) {
-      this.searchService.autoSuggestionSearch(this.query, this.currentPage)
-        .subscribe(response => {
-          this.searchResponse = response;
-        });
-    }
+  onFilterChange(filter: SearchFilter): void {
+    this.currentFilter = filter;
+    this.currentPage = 0;
+    this.executeSearch();
   }
 
+  onPageChange(event: PageEvent): void {
+    this.pageSize = event.pageSize;
+    this.currentPage = event.pageIndex;
+    this.executeSearch();
+  }
+
+  onCardClick(result: GeneralResponseDto): void {
+    this.navigationService.navigate(result.aliasName);
+  }
+
+  onPreviewClick(result: GeneralResponseDto): void {
+    const dialogRef = this.dialog.open(SearchPreviewModalComponent, {
+      data: { result },
+      maxWidth: '500px',
+      width: '100%',
+      panelClass: 'preview-dialog'
+    });
+
+    dialogRef.afterClosed().subscribe(data => {
+      if (data?.action === 'navigate') {
+        this.navigationService.navigate(data.aliasName);
+      }
+    });
+  }
+
+  getOtherResults(): GeneralResponseDto[] {
+    if (this.currentPage === 0 && this.searchResponse.results.length > 1) {
+      return this.searchResponse.results.slice(1);
+    }
+    return this.searchResponse.results;
+  }
 }

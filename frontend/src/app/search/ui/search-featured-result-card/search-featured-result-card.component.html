@@ -1,24 +1,91 @@
-<div class="principal-card-container" (click)="onClick()">
-  <div class="principal-card-info">
-    <h2 class="principal-card-name">{{ result?.name }}</h2>
-    <span class="principal-card-alias">&amp;{{ result?.aliasName }}</span>
-    <p class="principal-card-description">{{ result?.description }}</p>
-  </div>
-  <div class="principal-card-image">
+<div class="featured-card" (click)="onClick()">
+  <!-- Image Section -->
+  <div class="featured-image">
     @if (result?.photoUrl) {
-      <img
-        [ngSrc]="result?.photoUrl!"
-        alt="image"
-        width="200"
-        height="200"
-        priority
-      >
+      <img [src]="result!.photoUrl" [alt]="result?.name" class="hero-image">
     } @else {
       <app-avatar
         [name]="result?.name!"
         [photoUrl]="result?.photoUrl"
-      >
+        [width]="'100%'"
+        [height]="'100%'"
+        [borderRadius]="'16px'">
       </app-avatar>
     }
+    
+    <!-- Entity Badge -->
+    <div class="entity-badge">
+      <mat-icon>{{ getEntityIcon() }}</mat-icon>
+      <span>{{ getEntityLabel() }}</span>
+    </div>
+    
+    <!-- Preview Button -->
+    <button mat-mini-fab class="preview-btn" (click)="onPreview($event)">
+      <mat-icon>visibility</mat-icon>
+    </button>
+  </div>
+
+  <!-- Content Section -->
+  <div class="featured-content">
+    <div class="featured-header">
+      <h2 class="featured-name">{{ result?.name }}</h2>
+      <span class="featured-alias">&amp;{{ result?.aliasName }}</span>
+    </div>
+    
+    @if (result?.description) {
+      <p class="featured-description">{{ result!.description }}</p>
+    }
+
+    <!-- Entity-specific details -->
+    <div class="featured-details">
+      @if (placeResult) {
+        @if (placeResult.category) {
+          <div class="detail-chip">
+            <mat-icon>category</mat-icon>
+            {{ placeResult.category }}
+          </div>
+        }
+        @if (placeResult.isOpen !== undefined) {
+          <div class="detail-chip" [class.open]="placeResult.isOpen" [class.closed]="!placeResult.isOpen">
+            <mat-icon>access_time</mat-icon>
+            {{ placeResult.isOpen ? 'Aberto' : 'Fechado' }}
+          </div>
+        }
+        @if (placeResult.rating) {
+          <div class="detail-chip rating">
+            <mat-icon>star</mat-icon>
+            {{ placeResult.rating | number:'1.1-1' }}
+          </div>
+        }
+      }
+      
+      @if (eventResult) {
+        @if (eventResult.startDate) {
+          <div class="detail-chip">
+            <mat-icon>schedule</mat-icon>
+            {{ formatEventDate(eventResult.startDate) }}
+          </div>
+        }
+        @if (eventResult.isHappening) {
+          <div class="detail-chip happening">
+            <mat-icon>fiber_manual_record</mat-icon>
+            Acontecendo agora
+          </div>
+        }
+      }
+      
+      @if (personResult?.followerCount) {
+        <div class="detail-chip">
+          <mat-icon>people</mat-icon>
+          {{ personResult!.followerCount }} seguidores
+        </div>
+      }
+    </div>
+
+    <!-- Call to Action -->
+    <button mat-flat-button color="primary" class="cta-btn">
+      Ver perfil
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
   </div>
 </div>

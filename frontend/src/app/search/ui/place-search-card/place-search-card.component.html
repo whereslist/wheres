@@ -1,0 +1,47 @@
+<app-search-card-base
+  [result]="result"
+  [compact]="compact"
+  [showPreviewButton]="showPreview"
+  (cardClick)="onCardClick($event)"
+  (previewClick)="onPreviewClick($event)">
+  
+  <!-- Place-specific details -->
+  <div card-details class="place-details">
+    <!-- Category -->
+    @if (placeResult?.category) {
+      <div class="place-category">
+        <mat-icon>category</mat-icon>
+        <span>{{ placeResult!.category }}</span>
+      </div>
+    }
+    
+    <!-- Address -->
+    @if (placeResult?.address) {
+      <div class="place-address">
+        <mat-icon>location_on</mat-icon>
+        <span>{{ placeResult!.address }}</span>
+      </div>
+    }
+
+    <!-- Status and Rating Row -->
+    <div class="place-status-row">
+      <!-- Open/Closed Status -->
+      @if (placeResult?.isOpen !== undefined) {
+        <span class="status-badge" [class.open]="placeResult!.isOpen" [class.closed]="!placeResult!.isOpen">
+          {{ placeResult!.isOpen ? 'Aberto' : 'Fechado' }}
+        </span>
+      }
+      
+      <!-- Rating -->
+      @if (placeResult?.rating) {
+        <div class="place-rating">
+          <mat-icon class="star-icon">star</mat-icon>
+          <span class="rating-value">{{ placeResult!.rating | number:'1.1-1' }}</span>
+          @if (placeResult!.reviewCount) {
+            <span class="review-count">({{ placeResult!.reviewCount }})</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</app-search-card-base>

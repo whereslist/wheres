@@ -7,6 +7,9 @@ import {LoginComponent} from './authentication/feature/login/login.component';
 import {CreateAccountComponent} from './account/feature/create-account/create-account.component';
 import {CategoryComponent} from './category/feature/category/category.component';
 import {SearchOverviewComponent} from "./search/feature/search-overview/search-overview.component";
+import {PlacesSearchComponent} from "./search/feature/places-search/places-search.component";
+import {EventsSearchComponent} from "./search/feature/events-search/events-search.component";
+import {PersonsSearchComponent} from "./search/feature/persons-search/persons-search.component";
 import {ProfilePersonComponent} from './profile/feature/profile-person/profile-person.component';
 import {ProfileOperatorComponent} from './profile/feature/profile-operator/profile-operator.component';
 import {FindAccountComponent} from './core/feature/find-account/find-account.component';
@@ -22,6 +25,18 @@ import {FollowingListComponent} from "./follow/feature/following-list/following-
 export const APP_ROUTES: Routes = [
   {
     path: 'search', title: 'Search', component: SearchOverviewComponent, canActivate: [authGuard],
+    data: {isPublic: true, layout: 'main'}
+  },
+  {
+    path: 'places', title: 'Lugares', component: PlacesSearchComponent, canActivate: [authGuard],
+    data: {isPublic: true, layout: 'main'}
+  },
+  {
+    path: 'events', title: 'Eventos', component: EventsSearchComponent, canActivate: [authGuard],
+    data: {isPublic: true, layout: 'main'}
+  },
+  {
+    path: 'persons', title: 'Pessoas', component: PersonsSearchComponent, canActivate: [authGuard],
     data: {isPublic: true, layout: 'main'}
   },
   {

@@ -1,0 +1,56 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { PersonSearchResultDto, GeneralResponseDto } from '../../data-access/model/general-response.dto';
+import { SearchCardBaseComponent } from '../search-card-base/search-card-base.component';
+
+/**
+ * Person-specific search card with follower info.
+ * Styled with clean profile presentation.
+ */
+@Component({
+  selector: 'app-person-search-card',
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatIconModule,
+    SearchCardBaseComponent
+  ],
+  templateUrl: './person-search-card.component.html',
+  styleUrl: './person-search-card.component.css'
+})
+export class PersonSearchCardComponent {
+  @Input() result!: PersonSearchResultDto | GeneralResponseDto;
+  @Input() compact = false;
+  @Input() showPreview = true;
+  
+  @Output() cardClick = new EventEmitter<GeneralResponseDto>();
+  @Output() previewClick = new EventEmitter<GeneralResponseDto>();
+
+  get personResult(): PersonSearchResultDto | null {
+    return this.isPersonResult(this.result) ? this.result : null;
+  }
+
+  private isPersonResult(result: any): result is PersonSearchResultDto {
+    return result && result.type === 'person';
+  }
+
+  onCardClick(result: GeneralResponseDto): void {
+    this.cardClick.emit(result);
+  }
+
+  onPreviewClick(result: GeneralResponseDto): void {
+    this.previewClick.emit(result);
+  }
+
+  formatFollowerCount(count: number | undefined): string {
+    if (!count) return '';
+    if (count >= 1000000) {
+      return `${(count / 1000000).toFixed(1)}M`;
+    }
+    if (count >= 1000) {
+      return `${(count / 1000).toFixed(1)}K`;
+    }
+    return count.toString();
+  }
+}

@@ -1,0 +1,123 @@
+.filters-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+/* Entity Type Chips */
+.filter-group.entity-types {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.filter-group.entity-types::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  border-color: #ddd;
+  transition: all 0.2s ease;
+}
+
+.filter-chip mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.filter-chip:hover {
+  border-color: #222;
+  background: #f7f7f7;
+}
+
+.filter-chip.active {
+  background: #222;
+  color: white;
+  border-color: #222;
+}
+
+.filter-chip.active mat-icon {
+  color: white;
+}
+
+/* Filter Actions */
+.filter-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  border-color: #ddd;
+  transition: all 0.2s ease;
+}
+
+.filter-btn mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: #717171;
+}
+
+.filter-btn mat-icon:last-child {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.filter-btn:hover {
+  border-color: #222;
+  background: #f7f7f7;
+}
+
+.clear-btn {
+  color: #ff5a5f;
+  font-size: 13px;
+}
+
+.clear-btn mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .filters-container {
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .filter-chip {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .filter-actions {
+    gap: 6px;
+  }
+
+  .filter-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+}
