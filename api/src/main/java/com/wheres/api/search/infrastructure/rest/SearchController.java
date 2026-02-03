@@ -32,14 +32,18 @@ public class SearchController {
      * @param page Page number for pagination (0-indexed)
      * @param type Optional entity type filter: "place", "event", or "person"
      * @param isOpen Optional filter to show only open places (only applies when type=place or no type)
+     * @param minRating Optional minimum rating filter (0-10, only applies to places)
+     * @param priceRange Optional price range filter (CHEAP, ECONOMICAL, FAIR, AFFORDABLE, REFINED, HIGH_STANDARD)
      */
     @GetMapping("/public/search")
     public SearchGeneralResponseDTO autoSuggestionSearch(
             @RequestParam(name = "q", defaultValue = "") String query,
             @RequestParam(name = "p", defaultValue = "0") int page,
             @RequestParam(name = "type", required = false) String type,
-            @RequestParam(name = "isOpen", required = false) Boolean isOpen) throws IOException {
-        var searchResults = searchUseCase.execute(query, page, type, isOpen);
+            @RequestParam(name = "isOpen", required = false) Boolean isOpen,
+            @RequestParam(name = "minRating", required = false) Integer minRating,
+            @RequestParam(name = "priceRange", required = false) String priceRange) throws IOException {
+        var searchResults = searchUseCase.execute(query, page, type, isOpen, minRating, priceRange);
         return searchPresenter.toGeneralDTO(searchResults);
     }
 

@@ -50,7 +50,8 @@ public class ElasticsearchSearchGateway implements SearchGateway {
     }
 
     @Override
-    public SearchResults search(String query, int page, String type, Boolean isOpen) throws IOException {
+    public SearchResults search(String query, int page, String type, Boolean isOpen, 
+                                 Integer minRating, String priceRange) throws IOException {
         // Determine which indices to search
         List<String> indicesToSearch = resolveIndices(type);
         
@@ -92,24 +93,63 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                 .filter(Objects::nonNull)
                 .toList();
 
-        // Apply isOpen filter if specified (only keeps places that match the status)
-        if (isOpen != null) {
+        // Apply place-specific filters (isOpen, minRating, priceRange)
+        boolean hasPlaceFilters = isOpen != null || minRating != null || priceRange != null;
+        if (hasPlaceFilters) {
+            log.debug("Applying place filters - isOpen: {}, minRating: {}, priceRange: {}", isOpen, minRating, priceRange);
+            int beforeCount = results.size();
             results = results.stream()
-                    .filter(result -> {
-                        // Only keep places that have isOpen status
-                        if (result.isOpen() == null) {
-                            // Exclude events and persons when filtering by open status
-                            return false;
-                        }
-                        // Filter places by isOpen status
-                        return result.isOpen().equals(isOpen);
-                    })
+                    .filter(result -> filterByPlaceCriteria(result, isOpen, minRating, priceRange))
                     .toList();
+            log.debug("Filtered results: {} -> {} (removed {})", beforeCount, results.size(), beforeCount - results.size());
             // Update totalHits to reflect filtered count
             totalHits = results.size();
         }
 
         return new SearchResults(results, totalHits);
+    }
+    
+    /**
+     * Filters a result by place-specific criteria. Returns true if the result should be included.
+     * Non-place results (events, persons) are excluded when any place filter is active.
+     */
+    private boolean filterByPlaceCriteria(SearchResult result, Boolean isOpen, Integer minRating, String priceRange) {
+        // Check if this is a place result by the type (index name)
+        boolean isPlace = "places".equals(result.type());
+        
+        log.debug("Filtering result: type={}, isPlace={}, rating={}, priceRange={}", 
+                  result.type(), isPlace, result.rating(), result.priceRange());
+        
+        // If it's not a place and we have place filters, exclude it
+        if (!isPlace) {
+            log.debug("Excluding non-place result");
+            return false;
+        }
+        
+        // Apply isOpen filter
+        if (isOpen != null && result.isOpen() != null && !result.isOpen().equals(isOpen)) {
+            log.debug("Excluding due to isOpen filter");
+            return false;
+        }
+        
+        // Apply minRating filter
+        if (minRating != null) {
+            if (result.rating() == null || result.rating() < minRating) {
+                log.debug("Excluding due to minRating filter: result.rating={}, minRating={}", result.rating(), minRating);
+                return false;
+            }
+        }
+        
+        // Apply priceRange filter
+        if (priceRange != null && !priceRange.isEmpty()) {
+            if (result.priceRange() == null || !result.priceRange().equalsIgnoreCase(priceRange)) {
+                log.debug("Excluding due to priceRange filter: result.priceRange={}, priceRange={}", result.priceRange(), priceRange);
+                return false;
+            }
+        }
+        
+        log.debug("Including result");
+        return true;
     }
     
     /**
@@ -206,9 +246,10 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             // Calculate isOpen dynamically by looking up the place
             Boolean isOpen = calculateIsOpen(spr.aliasName());
             
-            // Return with extended place fields including isOpen
+            // Return with extended place fields including isOpen, rating, and priceRange
             return SearchResult.forPlace(type, spr.aliasName(), spr.photoUrl(), spr.name(), 
-                                         description, spr.category(), spr.address(), isOpen);
+                                         description, spr.category(), spr.address(), isOpen,
+                                         spr.rating(), spr.priceRange());
         }
 
         log.warn("Could not convert type {} to SearchResult.", specificResult.getClass().getName());

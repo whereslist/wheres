@@ -1,10 +1,12 @@
 package com.wheres.api.place.application.usecase;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
+import com.wheres.api.place.domain.event.PlaceSavedEvent;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.review.domain.entity.Review;
 import com.wheres.api.shared.enumerator.PriceRange;
 import com.wheres.api.shared.exception.RecordNotFoundException;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -16,10 +18,14 @@ import java.util.Optional;
 @Validated
 public class SavePlaceReviewUseCase {
     private final PlaceRepository placeRepository;
+    private final ApplicationEventPublisher eventPublisher;
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
 
-    public SavePlaceReviewUseCase(PlaceRepository placeRepository, GetCurrentAccountUseCase getCurrentAccountUseCase) {
+    public SavePlaceReviewUseCase(PlaceRepository placeRepository, 
+                                   ApplicationEventPublisher eventPublisher,
+                                   GetCurrentAccountUseCase getCurrentAccountUseCase) {
         this.placeRepository = placeRepository;
+        this.eventPublisher = eventPublisher;
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
     }
 
@@ -56,6 +62,9 @@ public class SavePlaceReviewUseCase {
             place.addReview(newReview);
         }
 
-        placeRepository.save(place);
+        var savedPlace = placeRepository.save(place);
+        
+        // Publish event to re-index the place in Elasticsearch (updates rating and priceRange)
+        eventPublisher.publishEvent(new PlaceSavedEvent(savedPlace));
     }
 }

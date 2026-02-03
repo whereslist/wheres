@@ -15,6 +15,8 @@ export interface GeneralResponseDto {
   category?: string;
   address?: string;
   isOpen?: boolean;
+  rating?: number;
+  priceRange?: string;
 
   // Event-specific fields (optional, returned by backend for events)
   startDate?: string;
@@ -29,6 +31,7 @@ export interface PlaceSearchResultDto extends GeneralResponseDto {
   address?: string;
   isOpen?: boolean;
   rating?: number;
+  priceRange?: string;
   reviewCount?: number;
 }
 

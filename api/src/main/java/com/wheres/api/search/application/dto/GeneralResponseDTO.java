@@ -21,6 +21,8 @@ public record GeneralResponseDTO(
         String category,
         String address,
         Boolean isOpen,
+        Integer rating,
+        String priceRange,
         
         // Event-specific fields (optional)
         String startDate,
@@ -31,15 +33,16 @@ public record GeneralResponseDTO(
      * Constructor for base fields only (backward compatibility).
      */
     public GeneralResponseDTO(String type, String aliasName, String photoUrl, String name, String description) {
-        this(type, aliasName, photoUrl, name, description, null, null, null, null, null, null);
+        this(type, aliasName, photoUrl, name, description, null, null, null, null, null, null, null, null);
     }
     
     /**
      * Factory method for place results.
      */
     public static GeneralResponseDTO forPlace(String type, String aliasName, String photoUrl, String name, 
-                                               String description, String category, String address, Boolean isOpen) {
-        return new GeneralResponseDTO(type, aliasName, photoUrl, name, description, category, address, isOpen, null, null, null);
+                                               String description, String category, String address, Boolean isOpen,
+                                               Integer rating, String priceRange) {
+        return new GeneralResponseDTO(type, aliasName, photoUrl, name, description, category, address, isOpen, rating, priceRange, null, null, null);
     }
     
     /**
@@ -47,6 +50,6 @@ public record GeneralResponseDTO(
      */
     public static GeneralResponseDTO forEvent(String type, String aliasName, String photoUrl, String name, 
                                                String description, String startDate, String placeName, Boolean isHappening) {
-        return new GeneralResponseDTO(type, aliasName, photoUrl, name, description, null, null, null, startDate, placeName, isHappening);
+        return new GeneralResponseDTO(type, aliasName, photoUrl, name, description, null, null, null, null, null, startDate, placeName, isHappening);
     }
 }

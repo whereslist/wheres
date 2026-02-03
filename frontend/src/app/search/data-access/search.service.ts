@@ -50,6 +50,12 @@ export class SearchService {
     if (filter.isOpen !== undefined) {
       params = params.set('isOpen', filter.isOpen.toString());
     }
+    if (filter.minRating !== undefined) {
+      params = params.set('minRating', filter.minRating.toString());
+    }
+    if (filter.priceRange) {
+      params = params.set('priceRange', filter.priceRange);
+    }
     if (filter.sortBy) {
       params = params.set('sortBy', filter.sortBy);
     }
@@ -58,9 +64,16 @@ export class SearchService {
   }
 
   /**
-   * Search for places only
+   * Search for places only with optional filters
    */
-  searchPlaces(query: string, page: number, category?: string, isOpen?: boolean): Observable<SearchGeneralResponseDto> {
+  searchPlaces(
+    query: string,
+    page: number,
+    category?: string,
+    isOpen?: boolean,
+    minRating?: number,
+    priceRange?: string
+  ): Observable<SearchGeneralResponseDto> {
     let params = new HttpParams()
       .set('q', query)
       .set('p', page)
@@ -72,6 +85,14 @@ export class SearchService {
 
     if (isOpen !== undefined) {
       params = params.set('isOpen', isOpen.toString());
+    }
+
+    if (minRating !== undefined) {
+      params = params.set('minRating', minRating.toString());
+    }
+
+    if (priceRange) {
+      params = params.set('priceRange', priceRange);
     }
 
     return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });

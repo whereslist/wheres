@@ -9,8 +9,13 @@ export interface SearchFilter {
   dateFrom?: Date;
   dateTo?: Date;
   isOpen?: boolean;
+  minRating?: number;      // 0-10
+  priceRange?: PriceRange;
   sortBy?: SearchSortOption;
 }
+
+/** Price range options for filtering */
+export type PriceRange = 'CHEAP' | 'ECONOMICAL' | 'FAIR' | 'AFFORDABLE' | 'REFINED' | 'HIGH_STANDARD';
 
 /** Available sort options for search results */
 export type SearchSortOption = 'relevance' | 'name' | 'rating' | 'date' | 'distance';

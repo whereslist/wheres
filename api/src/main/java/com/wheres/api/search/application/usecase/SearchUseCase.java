@@ -16,13 +16,16 @@ public class SearchUseCase {
     }
 
     /**
-     * Execute search with optional type and isOpen filtering.
+     * Execute search with optional type, isOpen, rating and price range filtering.
      * @param query Search query string
      * @param page Page number for pagination
      * @param type Optional entity type: "place", "event", or "person" (null for all types)
      * @param isOpen Optional filter to show only open/closed places (null for no filter)
+     * @param minRating Optional minimum rating filter (0-10)
+     * @param priceRange Optional price range filter
      */
-    public SearchResults execute(String query, int page, String type, Boolean isOpen) throws IOException {
-        return searchGateway.search(query, page, type, isOpen);
+    public SearchResults execute(String query, int page, String type, Boolean isOpen, 
+                                  Integer minRating, String priceRange) throws IOException {
+        return searchGateway.search(query, page, type, isOpen, minRating, priceRange);
     }
 }

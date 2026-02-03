@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { EntityType } from '../../data-access/model/general-response.dto';
-import { SearchFilter, SearchSortOption } from '../../data-access/model/search-filter.model';
+import { SearchFilter, SearchSortOption, PriceRange } from '../../data-access/model/search-filter.model';
 
 interface FilterOption {
   label: string;
@@ -51,6 +51,25 @@ export class SearchFiltersComponent {
     { label: 'Data', value: 'date' }
   ];
 
+  // Rating filter uses 1-10 scale to match review system
+  ratingOptions: FilterOption[] = [
+    { label: 'Qualquer', value: '' },
+    { label: '3+', value: '3' },
+    { label: '5+', value: '5' },
+    { label: '7+', value: '7' },
+    { label: '9+', value: '9' }
+  ];
+
+  priceRangeOptions: FilterOption[] = [
+    { label: 'Qualquer', value: '' },
+    { label: 'Barato', value: 'CHEAP' },
+    { label: 'Econômico', value: 'ECONOMICAL' },
+    { label: 'Justo', value: 'FAIR' },
+    { label: 'Acessível', value: 'AFFORDABLE' },
+    { label: 'Refinado', value: 'REFINED' },
+    { label: 'Alto padrão', value: 'HIGH_STANDARD' }
+  ];
+
   onEntityTypeChange(type: string): void {
     const newFilter: SearchFilter = {
       ...this.currentFilter,
@@ -83,6 +102,22 @@ export class SearchFiltersComponent {
     this.filterChange.emit(newFilter);
   }
 
+  onMinRatingChange(rating: string): void {
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      minRating: rating === '' ? undefined : parseInt(rating, 10)
+    };
+    this.filterChange.emit(newFilter);
+  }
+
+  onPriceRangeChange(priceRange: string): void {
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      priceRange: priceRange === '' ? undefined : priceRange as PriceRange
+    };
+    this.filterChange.emit(newFilter);
+  }
+
   clearFilters(): void {
     this.filterChange.emit({});
   }
@@ -92,7 +127,9 @@ export class SearchFiltersComponent {
       this.currentFilter.entityType ||
       this.currentFilter.category ||
       this.currentFilter.sortBy ||
-      this.currentFilter.isOpen !== undefined
+      this.currentFilter.isOpen !== undefined ||
+      this.currentFilter.minRating !== undefined ||
+      this.currentFilter.priceRange
     );
   }
 
@@ -104,5 +141,17 @@ export class SearchFiltersComponent {
   getSelectedSortLabel(): string {
     const selected = this.sortOptions.find(s => s.value === this.currentFilter.sortBy);
     return selected?.label || 'Relevância';
+  }
+
+  getSelectedRatingLabel(): string {
+    if (this.currentFilter.minRating === undefined) return 'Avaliação';
+    const selected = this.ratingOptions.find(r => r.value === this.currentFilter.minRating?.toString());
+    return selected?.label || 'Avaliação';
+  }
+
+  getSelectedPriceLabel(): string {
+    if (!this.currentFilter.priceRange) return 'Preço';
+    const selected = this.priceRangeOptions.find(p => p.value === this.currentFilter.priceRange);
+    return selected?.label || 'Preço';
   }
 }

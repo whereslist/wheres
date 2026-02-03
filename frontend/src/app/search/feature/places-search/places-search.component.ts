@@ -72,12 +72,14 @@ export class PlacesSearchComponent implements OnInit, OnDestroy {
   executeSearch(): void {
     this.isLoading = true;
 
-    // Use the places-specific endpoint with filter
+    // Use the places-specific endpoint with all filters
     this.searchService.searchPlaces(
       this.query || '',
       this.currentPage,
       this.currentFilter.category,
-      this.currentFilter.isOpen
+      this.currentFilter.isOpen,
+      this.currentFilter.minRating,
+      this.currentFilter.priceRange
     ).subscribe({
       next: response => {
         this.searchResponse = response;

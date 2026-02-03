@@ -22,4 +22,6 @@ public class PlaceDocument {
     private String photoUrl;
     private String category;
     private String address;
+    private Integer rating;        // Score 0-10 from reviews
+    private String priceRange;     // PriceRange enum as string
 }

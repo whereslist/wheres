@@ -86,7 +86,10 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
   }
 
   executeSearch(): void {
-    const filter: SearchFilter = { ...this.currentFilter, query: this.query };
+    const filter: SearchFilter = {
+      ...this.currentFilter,
+      query: this.query
+    };
     this.searchService.searchWithFilters(filter, this.currentPage).subscribe(searchResponse => {
       this.searchResponse = searchResponse;
       this.titleService.setTitle(`${this.query} ~ Wheres`);
