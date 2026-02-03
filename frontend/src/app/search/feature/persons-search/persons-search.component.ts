@@ -14,6 +14,7 @@ import { SearchGeneralResponseDto } from '../../data-access/model/search-general
 import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
 import { SearchFilter } from '../../data-access/model/search-filter.model';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { FollowStateService } from '../../../follow/data-access/follow-state.service';
 
 import { PersonSearchCardComponent } from '../../ui/person-search-card/person-search-card.component';
 import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.component';
@@ -44,6 +45,7 @@ export class PersonsSearchComponent implements OnInit, OnDestroy {
   private searchService = inject(SearchService);
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
+  private followStateService = inject(FollowStateService);
   private router = inject(Router);
 
   searchResponse: SearchGeneralResponseDto = { results: [], totalHits: 0 };
@@ -53,11 +55,11 @@ export class PersonsSearchComponent implements OnInit, OnDestroy {
   currentFilter: SearchFilter = { entityType: 'person' };
   isLoading = false;
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute) { }
 
   ngOnInit(): void {
     this.titleService.setTitle('Pessoas ~ Wheres');
-    
+
     this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
       this.query = params['q'] || '';
       this.executeSearch();
@@ -71,11 +73,15 @@ export class PersonsSearchComponent implements OnInit, OnDestroy {
 
   executeSearch(): void {
     this.isLoading = true;
-    
+
     this.searchService.searchPersons(this.query || '', this.currentPage).subscribe({
       next: response => {
         this.searchResponse = response;
         this.isLoading = false;
+
+        // Load follow status for all persons in batch (single API call)
+        const aliases = response.results.map(r => r.aliasName);
+        this.followStateService.loadBatchFollowStatus('PERSON', aliases);
       },
       error: () => {
         this.searchResponse = { results: [], totalHits: 0 };

@@ -12,6 +12,7 @@ import { SearchGeneralResponseDto } from '../../data-access/model/search-general
 import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
 import { SearchFilter } from '../../data-access/model/search-filter.model';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { FollowStateService } from '../../../follow/data-access/follow-state.service';
 
 import { SearchCardComponent } from '../../ui/search-card/search-card.component';
 import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.component';
@@ -40,6 +41,7 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
   private sharedResultService = inject(SharedResultService);
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
+  private followStateService = inject(FollowStateService);
   private dialog = inject(MatDialog);
 
   searchResponse: SearchGeneralResponseDto = { results: [], totalHits: 0 };
@@ -93,7 +95,20 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
     this.searchService.searchWithFilters(filter, this.currentPage).subscribe(searchResponse => {
       this.searchResponse = searchResponse;
       this.titleService.setTitle(`${this.query} ~ Wheres`);
+
+      // Load follow status for persons in batch
+      this.loadFollowStatusForResults(searchResponse.results);
     });
+  }
+
+  private loadFollowStatusForResults(results: GeneralResponseDto[]): void {
+    const personAliases = results
+      .filter(r => r.type === 'person' || r.type === 'persons')
+      .map(r => r.aliasName);
+
+    if (personAliases.length > 0) {
+      this.followStateService.loadBatchFollowStatus('PERSON', personAliases);
+    }
   }
 
   onFilterChange(filter: SearchFilter): void {
