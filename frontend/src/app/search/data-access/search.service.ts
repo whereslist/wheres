@@ -1,10 +1,10 @@
-import {Injectable} from '@angular/core';
-import {Observable} from "rxjs";
+import { Injectable } from '@angular/core';
+import { Observable } from "rxjs";
 import { HttpClient, HttpParams } from "@angular/common/http";
-import {environment} from "../../../environments/environment";
-import {SearchGeneralResponseDto} from "./model/search-general-response.dto";
-import {EntityType} from "./model/general-response.dto";
-import {SearchFilter} from "./model/search-filter.model";
+import { environment } from "../../../environments/environment";
+import { SearchGeneralResponseDto } from "./model/search-general-response.dto";
+import { EntityType } from "./model/general-response.dto";
+import { SearchFilter } from "./model/search-filter.model";
 
 @Injectable({
   providedIn: 'root'
@@ -60,7 +60,7 @@ export class SearchService {
   /**
    * Search for places only
    */
-  searchPlaces(query: string, page: number, category?: string): Observable<SearchGeneralResponseDto> {
+  searchPlaces(query: string, page: number, category?: string, isOpen?: boolean): Observable<SearchGeneralResponseDto> {
     let params = new HttpParams()
       .set('q', query)
       .set('p', page)
@@ -68,6 +68,10 @@ export class SearchService {
 
     if (category) {
       params = params.set('category', category);
+    }
+
+    if (isOpen !== undefined) {
+      params = params.set('isOpen', isOpen.toString());
     }
 
     return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });

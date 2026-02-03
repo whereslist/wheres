@@ -53,11 +53,11 @@ export class PlacesSearchComponent implements OnInit, OnDestroy {
   currentFilter: SearchFilter = { entityType: 'place' };
   isLoading = false;
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute) { }
 
   ngOnInit(): void {
     this.titleService.setTitle('Lugares ~ Wheres');
-    
+
     this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
       this.query = params['q'] || '';
       this.executeSearch();
@@ -71,9 +71,14 @@ export class PlacesSearchComponent implements OnInit, OnDestroy {
 
   executeSearch(): void {
     this.isLoading = true;
-    
-    // Use the places-specific endpoint
-    this.searchService.searchPlaces(this.query || '', this.currentPage).subscribe({
+
+    // Use the places-specific endpoint with filter
+    this.searchService.searchPlaces(
+      this.query || '',
+      this.currentPage,
+      this.currentFilter.category,
+      this.currentFilter.isOpen
+    ).subscribe({
       next: response => {
         this.searchResponse = response;
         this.isLoading = false;
