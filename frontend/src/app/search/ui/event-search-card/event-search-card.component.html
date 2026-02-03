@@ -10,10 +10,10 @@
   <div card-details class="event-details">
     <!-- Date and Status Row -->
     <div class="event-quick-info">
-      @if (eventResult?.startDate) {
+      @if (startDate) {
         <span class="event-date-badge">
           <mat-icon>event</mat-icon>
-          {{ formatEventDate(eventResult!.startDate) }}
+          {{ formatEventDate(startDate) }}
         </span>
       }
       
@@ -25,38 +25,38 @@
     </div>
 
     <!-- Venue/Place -->
-    @if (eventResult?.placeName || eventResult?.address) {
+    @if (placeName || address) {
       <div class="event-venue">
         <mat-icon>place</mat-icon>
-        <span>{{ eventResult?.placeName || eventResult?.address }}</span>
+        <span>{{ placeName || address }}</span>
       </div>
     }
   </div>
 
   <!-- Extended details (visible when expanded) -->
   <div card-expanded-details class="event-expanded">
-    @if (eventResult?.startDate) {
+    @if (startDate) {
       <div class="expanded-info-item">
         <mat-icon>schedule</mat-icon>
-        <span>{{ formatFullDate(eventResult!.startDate) }}</span>
+        <span>{{ formatFullDate(startDate) }}</span>
       </div>
     }
-    @if (eventResult!.endDate) {
+    @if (endDate) {
       <div class="expanded-info-item">
         <mat-icon>event_busy</mat-icon>
-        <span>Até: {{ formatFullDate(eventResult!.endDate) }}</span>
+        <span>Até: {{ formatFullDate(endDate) }}</span>
       </div>
     }
-    @if (eventResult?.placeName) {
+    @if (placeName) {
       <div class="expanded-info-item">
         <mat-icon>location_on</mat-icon>
-        <span>{{ eventResult!.placeName }}</span>
+        <span>{{ placeName }}</span>
       </div>
     }
-    @if (eventResult?.address) {
+    @if (address) {
       <div class="expanded-info-item">
         <mat-icon>directions</mat-icon>
-        <span>{{ eventResult!.address }}</span>
+        <span>{{ address }}</span>
       </div>
     }
   </div>

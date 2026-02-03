@@ -30,8 +30,41 @@ export class PlaceSearchCardComponent {
   // Warm orange color for places (Airbnb-inspired)
   placeColor = '#FF5A5F';
 
-  get placeResult(): PlaceSearchResultDto | null {
-    return this.isPlaceResult(this.result) ? this.result : null;
+  /**
+   * Gets the category from result, supporting both PlaceSearchResultDto and GeneralResponseDto.
+   * GeneralResponseDto now includes optional category field from backend.
+   */
+  get category(): string | undefined {
+    return (this.result as any)?.category;
+  }
+
+  /**
+   * Gets the address from result, supporting both PlaceSearchResultDto and GeneralResponseDto.
+   * GeneralResponseDto now includes optional address field from backend.
+   */
+  get address(): string | undefined {
+    return (this.result as any)?.address;
+  }
+
+  /**
+   * Gets the rating from PlaceSearchResultDto.
+   */
+  get rating(): number | undefined {
+    return (this.result as PlaceSearchResultDto)?.rating;
+  }
+
+  /**
+   * Gets the review count from PlaceSearchResultDto.
+   */
+  get reviewCount(): number | undefined {
+    return (this.result as PlaceSearchResultDto)?.reviewCount;
+  }
+
+  /**
+   * Gets the isOpen status from PlaceSearchResultDto.
+   */
+  get isOpen(): boolean | undefined {
+    return (this.result as PlaceSearchResultDto)?.isOpen;
   }
 
   private isPlaceResult(result: any): result is PlaceSearchResultDto {
@@ -48,12 +81,12 @@ export class PlaceSearchCardComponent {
   }
 
   getRatingStars(): number[] {
-    const rating = this.placeResult?.rating || 0;
-    return Array(5).fill(0).map((_, i) => i < Math.floor(rating) ? 1 : 0);
+    const r = this.rating || 0;
+    return Array(5).fill(0).map((_, i) => i < Math.floor(r) ? 1 : 0);
   }
 
   getFormattedRating(): string {
-    const rating = this.placeResult?.rating;
-    return rating ? rating.toFixed(1) : '';
+    const r = this.rating;
+    return r ? r.toFixed(1) : '';
   }
 }

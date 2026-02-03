@@ -1,18 +1,29 @@
 /** Represents the type of entity in search results */
 export type EntityType = 'place' | 'event' | 'person';
+/** Represents the type as returned from backend (index names) */
+export type BackendEntityType = 'places' | 'events' | 'persons';
 
-/** Base search result with common fields */
+/** Base search result with common fields and optional entity-specific fields */
 export interface GeneralResponseDto {
-  type: EntityType | string;
+  type: EntityType | BackendEntityType | string;
   aliasName: string;
   photoUrl: string;
   name: string;
   description: string;
+  
+  // Place-specific fields (optional, returned by backend for places)
+  category?: string;
+  address?: string;
+  
+  // Event-specific fields (optional, returned by backend for events)
+  startDate?: string;
+  placeName?: string;
+  isHappening?: boolean;
 }
 
 /** Place-specific search result */
 export interface PlaceSearchResultDto extends GeneralResponseDto {
-  type: 'place';
+  type: 'place' | 'places';
   category?: string;
   address?: string;
   isOpen?: boolean;
@@ -22,7 +33,7 @@ export interface PlaceSearchResultDto extends GeneralResponseDto {
 
 /** Event-specific search result */
 export interface EventSearchResultDto extends GeneralResponseDto {
-  type: 'event';
+  type: 'event' | 'events';
   startDate?: string;
   endDate?: string;
   placeName?: string;
@@ -33,7 +44,7 @@ export interface EventSearchResultDto extends GeneralResponseDto {
 
 /** Person-specific search result */
 export interface PersonSearchResultDto extends GeneralResponseDto {
-  type: 'person';
+  type: 'person' | 'persons';
   followerCount?: number;
 }
 

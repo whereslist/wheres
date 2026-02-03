@@ -31,8 +31,47 @@ export class EventSearchCardComponent {
   // Purple theme for events - festive and distinctive
   eventColor = '#7C4DFF';
 
-  get eventResult(): EventSearchResultDto | null {
-    return this.isEventResult(this.result) ? this.result : null;
+  /**
+   * Gets the startDate from result, supporting both EventSearchResultDto and GeneralResponseDto.
+   * GeneralResponseDto now includes optional startDate field from backend.
+   */
+  get startDate(): string | undefined {
+    return (this.result as any)?.startDate;
+  }
+
+  /**
+   * Gets the endDate from EventSearchResultDto.
+   */
+  get endDate(): string | undefined {
+    return (this.result as EventSearchResultDto)?.endDate;
+  }
+
+  /**
+   * Gets the placeName from result, supporting both EventSearchResultDto and GeneralResponseDto.
+   */
+  get placeName(): string | undefined {
+    return (this.result as any)?.placeName;
+  }
+
+  /**
+   * Gets the address from EventSearchResultDto.
+   */
+  get address(): string | undefined {
+    return (this.result as EventSearchResultDto)?.address;
+  }
+
+  /**
+   * Gets the isHappening status from result.
+   */
+  get isHappening(): boolean | undefined {
+    return (this.result as any)?.isHappening;
+  }
+
+  /**
+   * Gets the isPast status from EventSearchResultDto.
+   */
+  get isPast(): boolean | undefined {
+    return (this.result as EventSearchResultDto)?.isPast;
   }
 
   private isEventResult(result: any): result is EventSearchResultDto {
@@ -49,10 +88,10 @@ export class EventSearchCardComponent {
   }
 
   getEventStatus(): { label: string; class: string; icon: string } {
-    if (this.eventResult?.isHappening) {
+    if (this.isHappening) {
       return { label: 'Acontecendo agora', class: 'happening', icon: 'sensors' };
     }
-    if (this.eventResult?.isPast) {
+    if (this.isPast) {
       return { label: 'Encerrado', class: 'past', icon: 'event_busy' };
     }
     return { label: 'Em breve', class: 'upcoming', icon: 'event_available' };

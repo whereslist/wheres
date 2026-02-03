@@ -170,11 +170,28 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         }
 
         if (specificResult instanceof SearchPlaceResult spr) {
-            String description = String.format("%s - %s", spr.category(), spr.address());
-            return new SearchResult(type, spr.aliasName(), spr.photoUrl(), spr.name(), description);
+            // Build a proper description, avoiding "null - null"
+            String description = buildPlaceDescription(spr.category(), spr.address());
+            // Return with extended place fields
+            return SearchResult.forPlace(type, spr.aliasName(), spr.photoUrl(), spr.name(), 
+                                         description, spr.category(), spr.address());
         }
 
         log.warn("Could not convert type {} to SearchResult.", specificResult.getClass().getName());
+        return null;
+    }
+    
+    /**
+     * Builds a description for a place, gracefully handling null values.
+     */
+    private String buildPlaceDescription(String category, String address) {
+        if (category != null && address != null) {
+            return String.format("%s · %s", category, address);
+        } else if (category != null) {
+            return category;
+        } else if (address != null) {
+            return address;
+        }
         return null;
     }
 
