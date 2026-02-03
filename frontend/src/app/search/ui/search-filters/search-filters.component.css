@@ -1,11 +1,11 @@
 .filters-container {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px 0;
+  gap: 12px;
+  padding: 12px 0;
 }
 
-/* Entity Type Chips */
+/* Entity Type Chips - Google style */
 .filter-group.entity-types {
   display: flex;
   gap: 8px;
@@ -23,11 +23,13 @@
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  border-radius: 24px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  border-color: #ddd;
+  border: 1px solid #dadce0;
+  background: #fff;
+  color: #3c4043;
   transition: all 0.2s ease;
 }
 
@@ -35,24 +37,25 @@
   font-size: 18px;
   width: 18px;
   height: 18px;
+  color: #5f6368;
 }
 
 .filter-chip:hover {
-  border-color: #222;
-  background: #f7f7f7;
+  background: #f1f3f4;
+  border-color: #dadce0;
 }
 
 .filter-chip.active {
-  background: #222;
-  color: white;
-  border-color: #222;
+  background: #e8f0fe;
+  color: #1a73e8;
+  border-color: #1a73e8;
 }
 
 .filter-chip.active mat-icon {
-  color: white;
+  color: #1a73e8;
 }
 
-/* Filter Actions */
+/* Filter Actions - Google style */
 .filter-actions {
   display: flex;
   gap: 8px;
@@ -65,9 +68,11 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 20px;
+  border-radius: 8px;
   font-size: 13px;
-  border-color: #ddd;
+  border: 1px solid #dadce0;
+  background: #fff;
+  color: #3c4043;
   transition: all 0.2s ease;
 }
 
@@ -75,7 +80,7 @@
   font-size: 18px;
   width: 18px;
   height: 18px;
-  color: #717171;
+  color: #5f6368;
 }
 
 .filter-btn mat-icon:last-child {
@@ -85,26 +90,27 @@
 }
 
 .filter-btn:hover {
-  border-color: #222;
-  background: #f7f7f7;
+  background: #f1f3f4;
 }
 
 .clear-btn {
-  color: #ff5a5f;
+  color: #1a73e8;
   font-size: 13px;
+  border: none;
 }
 
 .clear-btn mat-icon {
   font-size: 16px;
   width: 16px;
   height: 16px;
+  color: #1a73e8;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
   .filters-container {
-    gap: 12px;
-    padding: 12px 0;
+    gap: 8px;
+    padding: 8px 0;
   }
 
   .filter-chip {

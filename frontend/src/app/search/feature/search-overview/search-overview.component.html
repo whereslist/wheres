@@ -2,8 +2,7 @@
   @if (searchResponse.results && searchResponse.results.length > 0) {
     <!-- Search Header -->
     <div class="search-header">
-      <h1 class="search-title">Resultados para <span class="query-text">"{{ query }}"</span></h1>
-      <p class="result-count">{{ searchResponse.totalHits }} resultados encontrados</p>
+      <p class="result-count">{{ searchResponse.totalHits }} resultados para "{{ query }}"</p>
     </div>
 
     <!-- Filters -->
@@ -12,32 +11,19 @@
       (filterChange)="onFilterChange($event)">
     </app-search-filters>
 
-    <!-- Featured Result (first result on first page) -->
-    @if (currentPage === 0 && searchResponse.results.length > 0) {
-      <section class="featured-section">
-        <app-search-featured-result-card
-          [result]="searchResponse.results[0]"
-          (previewClick)="onPreviewClick($event)">
-        </app-search-featured-result-card>
-      </section>
-    }
-
-    <!-- Other Results Grid -->
-    @if (getOtherResults().length > 0) {
-      <section class="results-section">
-        <h2 class="section-title">Mais resultados</h2>
-        <div class="results-grid">
-          @for (result of getOtherResults(); track result.aliasName) {
-            <app-search-card
-              [result]="result"
-              [showPreview]="true"
-              (cardClick)="onCardClick($event)"
-              (previewClick)="onPreviewClick($event)">
-            </app-search-card>
-          }
-        </div>
-      </section>
-    }
+    <!-- Results Grid -->
+    <div class="results-section">
+      <div class="results-grid">
+        @for (result of searchResponse.results; track result.aliasName) {
+          <app-search-card
+            [result]="result"
+            [showPreview]="true"
+            (cardClick)="onCardClick($event)"
+            (previewClick)="onPreviewClick($event)">
+          </app-search-card>
+        }
+      </div>
+    </div>
 
     <!-- Pagination -->
     <div class="pagination-container">
@@ -54,10 +40,7 @@
   } @else {
     <!-- Empty State -->
     <div class="empty-state">
-      <div class="empty-icon">🔍</div>
-      <h2>Nenhum resultado encontrado</h2>
-      <p>Não encontramos resultados para "{{ query }}"</p>
-      <p class="hint">Tente usar palavras diferentes ou verifique a ortografia</p>
+      <p>Nenhum resultado para "{{ query }}"</p>
     </div>
   }
 </div>

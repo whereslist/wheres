@@ -1,15 +1,4 @@
 <div class="events-search-container">
-  <!-- Page Header -->
-  <div class="page-header">
-    <div class="header-content">
-      <mat-icon class="header-icon">event</mat-icon>
-      <div class="header-text">
-        <h1>Eventos</h1>
-        <p>Encontre eventos acontecendo perto de você</p>
-      </div>
-    </div>
-  </div>
-
   <!-- Search Input -->
   <div class="search-section">
     <app-search-input 
@@ -29,11 +18,11 @@
   <!-- Results -->
   @if (isLoading) {
     <div class="loading-state">
-      <p>Buscando eventos...</p>
+      <p>Buscando...</p>
     </div>
   } @else if (searchResponse.results.length > 0) {
     <div class="results-section">
-      <p class="result-count">{{ searchResponse.totalHits }} eventos encontrados</p>
+      <p class="result-count">{{ searchResponse.totalHits }} resultados</p>
       
       <div class="results-grid">
         @for (result of searchResponse.results; track result.aliasName) {
@@ -61,15 +50,11 @@
     </div>
   } @else if (query) {
     <div class="empty-state">
-      <div class="empty-icon">🎉</div>
-      <h2>Nenhum evento encontrado</h2>
-      <p>Tente buscar por outro nome ou data</p>
+      <p>Nenhum resultado para "{{ query }}"</p>
     </div>
   } @else {
     <div class="initial-state">
-      <div class="initial-icon">🎭</div>
-      <h2>Descubra eventos</h2>
-      <p>Use a busca acima para encontrar eventos incríveis</p>
+      <p>Digite algo para buscar</p>
     </div>
   }
 </div>

@@ -1,44 +1,43 @@
-/* Airbnb-style card with clean, modern aesthetics */
+/* Google-style card with clean aesthetics */
 .card-container {
   display: flex;
   flex-direction: column;
   background: #fff;
-  border-radius: 12px;
+  border-radius: 8px;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: box-shadow 0.2s ease;
   cursor: pointer;
+  border: 1px solid #e8eaed;
 }
 
 .card-container:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
 }
 
 .card-container.compact {
   flex-direction: row;
   align-items: center;
   padding: 12px;
-  gap: 16px;
-  border: 1px solid #f0f0f0;
+  gap: 12px;
 }
 
 .card-container.compact:hover {
-  border-color: #ddd;
+  background: #f8f9fa;
 }
 
 /* Image Section */
 .card-image-section {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 12px;
+  background: #f1f3f4;
 }
 
 .compact .card-image-section {
-  width: 120px;
-  height: 120px;
-  min-width: 120px;
+  width: 100px;
+  height: 100px;
+  min-width: 100px;
   aspect-ratio: 1;
   border-radius: 8px;
 }
@@ -47,35 +46,30 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.card-container:hover .card-image {
-  transform: scale(1.05);
 }
 
 /* Entity Type Badge */
 .entity-badge {
   position: absolute;
-  top: 12px;
-  left: 12px;
+  top: 8px;
+  left: 8px;
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 10px;
+  padding: 4px 8px;
   background: rgba(255, 255, 255, 0.95);
-  border-radius: 20px;
-  font-size: 12px;
+  border-radius: 4px;
+  font-size: 11px;
   font-weight: 500;
-  color: #333;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  color: #3c4043;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .entity-badge mat-icon {
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
-  color: #ff5a5f;
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  color: #1a73e8;
 }
 
 .compact .entity-badge {
@@ -85,11 +79,11 @@
 /* Preview Button */
 .preview-button {
   position: absolute;
-  bottom: 12px;
-  right: 12px;
+  bottom: 8px;
+  right: 8px;
   background: rgba(255, 255, 255, 0.95) !important;
-  color: #333 !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: #5f6368 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
   transform: scale(0.9);
   opacity: 0;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -102,12 +96,11 @@
 
 .preview-button:hover {
   background: #fff !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 /* Content Section */
 .card-content {
-  padding: 16px 4px;
+  padding: 12px;
   flex: 1;
 }
 
@@ -119,14 +112,14 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .card-title {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: #222;
+  font-size: 14px;
+  font-weight: 500;
+  color: #202124;
   line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -134,18 +127,18 @@
 }
 
 .compact .card-title {
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .card-alias {
-  font-size: 13px;
-  color: #717171;
+  font-size: 12px;
+  color: #5f6368;
 }
 
 .card-description {
   margin: 0;
-  font-size: 14px;
-  color: #717171;
+  font-size: 13px;
+  color: #5f6368;
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -159,26 +152,11 @@
     border-radius: 8px;
   }
 
-  .card-image-section {
-    border-radius: 8px;
-  }
-
   .card-title {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .card-description {
     -webkit-line-clamp: 2;
-  }
-
-  .entity-badge {
-    padding: 4px 8px;
-    font-size: 11px;
-  }
-
-  .entity-badge mat-icon {
-    font-size: 14px;
-    width: 14px;
-    height: 14px;
   }
 }
