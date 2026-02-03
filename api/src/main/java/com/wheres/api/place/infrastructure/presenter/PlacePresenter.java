@@ -1,6 +1,8 @@
 package com.wheres.api.place.infrastructure.presenter;
 
 import com.wheres.api.address.application.dto.AddressResponseDTO;
+import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.follow.domain.repository.FollowRepository;
 import com.wheres.api.place.application.dto.PlaceFilterDTO;
 import com.wheres.api.place.application.dto.PlaceProfileResponseDTO;
 import com.wheres.api.place.domain.entity.Place;
@@ -20,10 +22,12 @@ public class PlacePresenter {
 
     private final ReviewPresenter reviewPresenter;
     private final StorageGateway storageGateway;
+    private final FollowRepository followRepository;
 
-    public PlacePresenter(StorageGateway storageGateway, ReviewPresenter reviewPresenter) {
+    public PlacePresenter(StorageGateway storageGateway, ReviewPresenter reviewPresenter, FollowRepository followRepository) {
         this.storageGateway = storageGateway;
         this.reviewPresenter = reviewPresenter;
+        this.followRepository = followRepository;
     }
 
     public PlaceProfileResponseDTO toPlaceProfileResponseDTO(Place place, boolean isFollowing) {
@@ -53,6 +57,8 @@ public class PlacePresenter {
         // Build address response DTO
         var addressDto = buildAddressResponseDTO(place);
 
+        long followersCount = followRepository.countFollowers(TargetType.PLACE, place.getId());
+
         return new PlaceProfileResponseDTO(
                 profileDto,
                 place.getAliasName(),
@@ -63,7 +69,8 @@ public class PlacePresenter {
                 filterDto,
                 place.getOpeningHours(),
                 reviewSummaryDto,
-                isFollowing
+                isFollowing,
+                followersCount
         );
     }
 

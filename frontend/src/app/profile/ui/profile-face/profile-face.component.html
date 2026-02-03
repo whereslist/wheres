@@ -3,20 +3,26 @@
   <!-- Profile Name -->
   <span class="profile-alias">&amp;{{ data.aliasName }}</span>
   <div class="metrics-row">
-    @if (!data.startDate) {
-    <div class="profile-stats">
-      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> seguidores</span>
-      <span class="stat-divider">•</span>
-      <span class="stat-item"><strong>{{ data.followingCount ?? 0 }}</strong> seguindo</span>
-    </div>
-    }
-    @else {
+    @if (data.startDate) {
+    <!-- Events: confirmed + remaining spots -->
     <div class="profile-stats">
       <span class="stat-item"><strong>{{ data.confirmedCount ?? 0 }}</strong> confirmados</span>
       @if (data.capacity) {
       <span class="stat-divider">•</span>
       <span class="stat-item"><strong>{{ data.capacity - data.confirmedCount }}</strong> vagas restantes</span>
       }
+    </div>
+    } @else if (data.followingCount !== undefined) {
+    <!-- Persons: followers + following -->
+    <div class="profile-stats">
+      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> seguidores</span>
+      <span class="stat-divider">•</span>
+      <span class="stat-item"><strong>{{ data.followingCount ?? 0 }}</strong> seguindo</span>
+    </div>
+    } @else {
+    <!-- Places: only followers -->
+    <div class="profile-stats">
+      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> seguidores</span>
     </div>
     }
     @if (data.startDate) {
@@ -58,7 +64,7 @@
   <app-summary-review [data]="data" (clicked)="openReviewModal()">
   </app-summary-review>
   }
-  
+
   <!-- Profile Avatar with Date Badge overlay for Events -->
   <div class="profile-avatar">
     @if (data.startDate) {

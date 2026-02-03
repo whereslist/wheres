@@ -10,11 +10,12 @@ export interface GeneralResponseDto {
   photoUrl: string;
   name: string;
   description: string;
-  
+
   // Place-specific fields (optional, returned by backend for places)
   category?: string;
   address?: string;
-  
+  isOpen?: boolean;
+
   // Event-specific fields (optional, returned by backend for events)
   startDate?: string;
   placeName?: string;

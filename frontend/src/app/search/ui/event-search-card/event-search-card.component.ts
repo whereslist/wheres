@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { EventSearchResultDto, GeneralResponseDto } from '../../data-access/model/general-response.dto';
 import { SearchCardBaseComponent } from '../search-card-base/search-card-base.component';
@@ -14,8 +14,7 @@ import { SearchCardBaseComponent } from '../search-card-base/search-card-base.co
   imports: [
     CommonModule,
     MatIconModule,
-    SearchCardBaseComponent,
-    DatePipe
+    SearchCardBaseComponent
   ],
   templateUrl: './event-search-card.component.html',
   styleUrl: './event-search-card.component.css'
@@ -24,7 +23,7 @@ export class EventSearchCardComponent {
   @Input() result!: EventSearchResultDto | GeneralResponseDto;
   @Input() compact = false;
   @Input() showPreview = true;
-  
+
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
 
@@ -99,7 +98,20 @@ export class EventSearchCardComponent {
 
   formatEventDate(dateStr: string | undefined): string {
     if (!dateStr) return '';
-    const date = new Date(dateStr);
+
+    // Handle ISO date format from backend (e.g., "2026-02-15T19:00:00")
+    let date: Date;
+
+    if (dateStr.includes('T')) {
+      date = new Date(dateStr);
+    } else {
+      date = new Date(dateStr.replace(' ', 'T'));
+    }
+
+    if (isNaN(date.getTime())) {
+      return dateStr;
+    }
+
     return date.toLocaleDateString('pt-BR', {
       day: 'numeric',
       month: 'short',
@@ -110,7 +122,19 @@ export class EventSearchCardComponent {
 
   formatFullDate(dateStr: string | undefined): string {
     if (!dateStr) return '';
-    const date = new Date(dateStr);
+
+    let date: Date;
+
+    if (dateStr.includes('T')) {
+      date = new Date(dateStr);
+    } else {
+      date = new Date(dateStr.replace(' ', 'T'));
+    }
+
+    if (isNaN(date.getTime())) {
+      return dateStr;
+    }
+
     return date.toLocaleDateString('pt-BR', {
       weekday: 'long',
       day: 'numeric',

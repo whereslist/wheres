@@ -14,7 +14,6 @@ import { SearchFilter } from '../../data-access/model/search-filter.model';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 
 import { SearchCardComponent } from '../../ui/search-card/search-card.component';
-import { SearchFeaturedResultCardComponent } from '../../ui/search-featured-result-card/search-featured-result-card.component';
 import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.component';
 import { SearchPreviewModalComponent } from '../../ui/search-preview-modal/search-preview-modal.component';
 
@@ -29,7 +28,6 @@ import { SearchPreviewModalComponent } from '../../ui/search-preview-modal/searc
     CommonModule,
     MatPaginatorModule,
     SearchCardComponent,
-    SearchFeaturedResultCardComponent,
     SearchFiltersComponent
   ],
   templateUrl: './search-overview.component.html',
@@ -50,7 +48,7 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
   currentPage: number = 0;
   currentFilter: SearchFilter = {};
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute) { }
 
   ngOnInit(): void {
     this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
@@ -63,7 +61,7 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
       }
 
       this.titleService.setTitle(`${this.query} ~ Wheres`);
-      
+
       // Apply entity type filter from URL if present
       if (entityType) {
         this.currentFilter = { ...this.currentFilter, entityType };

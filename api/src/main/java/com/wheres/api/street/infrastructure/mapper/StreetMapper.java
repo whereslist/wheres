@@ -1,5 +1,6 @@
 package com.wheres.api.street.infrastructure.mapper;
 
+import com.wheres.api.city.infrastructure.mapper.CityMapper;
 import com.wheres.api.locality.infrastructure.mapper.LocalityMapper;
 import com.wheres.api.postalCode.infrastructure.mapper.PostalCodeMapper;
 import com.wheres.api.street.domain.entity.Street;
@@ -9,7 +10,7 @@ import org.mapstruct.Mapping;
 
 @Mapper(
         componentModel = "spring",
-        uses = {LocalityMapper.class, PostalCodeMapper.class}
+        uses = {CityMapper.class, LocalityMapper.class, PostalCodeMapper.class}
 )
 public interface StreetMapper {
 

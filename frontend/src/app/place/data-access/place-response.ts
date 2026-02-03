@@ -1,4 +1,4 @@
-import {OpeningHourResponse} from "../../opening-hour/data-access/model/opening-hour-response";
+import { OpeningHourResponse } from "../../opening-hour/data-access/model/opening-hour-response";
 
 export interface PlaceProfileDTO {
   name: string;
@@ -46,7 +46,8 @@ export interface PlaceResponse {
   filter: PlaceFilterDTO;
   openingHours: Record<number, OpeningHourResponse[]>;
   isFollowing: boolean;
-  
+  followersCount: number;
+
   // Convenience getters for backwards compatibility
   name?: string;
   description?: string;

@@ -1,5 +1,7 @@
 package com.wheres.api.person.infrastructure.presenter;
 
+import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.follow.domain.repository.FollowRepository;
 import com.wheres.api.person.application.dto.PersonProfileResponseDTO;
 import com.wheres.api.person.application.dto.PersonResponseDTO;
 import com.wheres.api.person.domain.entity.Person;
@@ -14,9 +16,11 @@ import java.time.Duration;
 public class PersonPresenter {
 
     private final StorageGateway storageGateway;
+    private final FollowRepository followRepository;
 
-    public PersonPresenter(StorageGateway storageGateway) {
+    public PersonPresenter(StorageGateway storageGateway, FollowRepository followRepository) {
         this.storageGateway = storageGateway;
+        this.followRepository = followRepository;
     }
 
     public PersonResponseDTO toPersonResponseDTO(Person person) {
@@ -46,11 +50,16 @@ public class PersonPresenter {
                 securePhotoUrl
         );
 
+        long followersCount = followRepository.countFollowers(TargetType.PERSON, person.getId());
+        long followingCount = followRepository.countFollowing(person.getId());
+
         return new PersonProfileResponseDTO(
                 profileDTO,
                 person.getAliasName(),
                 person.getCreatedAt(),
-                isFollowing
+                isFollowing,
+                followersCount,
+                followingCount
         );
     }
 

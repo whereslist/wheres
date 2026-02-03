@@ -41,38 +41,64 @@ export class SearchFeaturedResultCardComponent {
   }
 
   get placeResult(): PlaceSearchResultDto | null {
-    return this.result?.type === 'place' ? this.result as PlaceSearchResultDto : null;
+    const type = this.result?.type;
+    return (type === 'place' || type === 'places') ? this.result as PlaceSearchResultDto : null;
   }
 
   get eventResult(): EventSearchResultDto | null {
-    return this.result?.type === 'event' ? this.result as EventSearchResultDto : null;
+    const type = this.result?.type;
+    return (type === 'event' || type === 'events') ? this.result as EventSearchResultDto : null;
   }
 
   get personResult(): PersonSearchResultDto | null {
-    return this.result?.type === 'person' ? this.result as PersonSearchResultDto : null;
+    const type = this.result?.type;
+    return (type === 'person' || type === 'persons') ? this.result as PersonSearchResultDto : null;
   }
 
   getEntityIcon(): string {
     switch (this.result?.type) {
-      case 'place': return 'location_on';
-      case 'event': return 'event';
-      case 'person': return 'person';
+      case 'place':
+      case 'places': return 'location_on';
+      case 'event':
+      case 'events': return 'event';
+      case 'person':
+      case 'persons': return 'person';
       default: return 'search';
     }
   }
 
   getEntityLabel(): string {
     switch (this.result?.type) {
-      case 'place': return 'Lugar';
-      case 'event': return 'Evento';
-      case 'person': return 'Pessoa';
+      case 'place':
+      case 'places': return 'Lugar';
+      case 'event':
+      case 'events': return 'Evento';
+      case 'person':
+      case 'persons': return 'Pessoa';
       default: return '';
     }
   }
 
   formatEventDate(dateStr: string | undefined): string {
     if (!dateStr) return '';
-    const date = new Date(dateStr);
+
+    // Handle ISO date format from backend (e.g., "2026-02-15T19:00:00")
+    let date: Date;
+
+    // Try parsing as ISO string first
+    if (dateStr.includes('T')) {
+      date = new Date(dateStr);
+    } else {
+      // Try parsing other formats
+      date = new Date(dateStr.replace(' ', 'T'));
+    }
+
+    // Check if date is valid
+    if (isNaN(date.getTime())) {
+      console.warn('Invalid date format:', dateStr);
+      return dateStr; // Return original string if parsing fails
+    }
+
     return date.toLocaleDateString('pt-BR', {
       day: 'numeric',
       month: 'short',

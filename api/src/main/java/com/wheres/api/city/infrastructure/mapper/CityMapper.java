@@ -4,12 +4,13 @@ import com.wheres.api.city.domain.entity.City;
 import com.wheres.api.city.infrastructure.persistence.CityEntity;
 import com.wheres.api.region.infrastructure.mapper.RegionMapper;
 import com.wheres.api.text.infrastructure.mapper.TextMapper;
+import com.wheres.api.timeZone.infrastructure.mapper.TimeZoneMapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper(
         componentModel = "spring",
-        uses = {RegionMapper.class, TextMapper.class}
+        uses = {RegionMapper.class, TextMapper.class, TimeZoneMapper.class}
 )
 public interface CityMapper {
 

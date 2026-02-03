@@ -25,4 +25,6 @@ public class EventDocument {
     private LocalDateTime endDate;
     private String eventType;
     private String status;
+    private String placeName;
+    private String address;
 }

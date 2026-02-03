@@ -1,60 +1,43 @@
-<div 
-  class="card-container" 
-  [class.compact]="compact"
-  [class.hovered]="isHovered"
-  [class.expanded]="isExpanded"
-  [style.--entity-color]="entityColor"
-  (click)="onCardClick()"
-  (mouseenter)="onMouseEnter()"
+<div class="card-container" [class.compact]="compact" [class.hovered]="isHovered" [class.expanded]="isExpanded"
+  [style.--entity-color]="entityColor" (click)="onCardClick()" (mouseenter)="onMouseEnter()"
   (mouseleave)="onMouseLeave()">
-  
+
   <!-- Main Card View -->
   <div class="card-main">
     <!-- Image Section -->
     <div class="card-image-section">
-      @if (result?.photoUrl) {
-        <img 
-          [src]="result.photoUrl" 
-          [alt]="result?.name"
-          class="card-image">
+      @if (result.photoUrl) {
+      <img [src]="result.photoUrl" [alt]="result.name" class="card-image">
       } @else {
-        <app-avatar
-          [name]="result?.name!"
-          [photoUrl]="result?.photoUrl"
-          [width]="compact ? '80px' : '100%'"
-          [height]="compact ? '80px' : '160px'"
-          [borderRadius]="compact ? '8px' : '12px 12px 0 0'">
-        </app-avatar>
+      <app-avatar [name]="result.name!" [photoUrl]="result.photoUrl" [width]="compact ? '80px' : '100%'"
+        [height]="compact ? '80px' : '160px'" [borderRadius]="compact ? '8px' : '12px 12px 0 0'">
+      </app-avatar>
       }
-      
+
       <!-- Entity Type Badge -->
       @if (!compact) {
-        <div class="entity-badge">
-          <mat-icon>{{ getEntityIcon() }}</mat-icon>
-          <span>{{ getEntityLabel() }}</span>
-        </div>
+      <div class="entity-badge">
+        <mat-icon>{{ getEntityIcon() }}</mat-icon>
+        <span>{{ getEntityLabel() }}</span>
+      </div>
       }
 
       <!-- Expand/Preview Button -->
       @if (showPreviewButton && (isHovered || isExpanded)) {
-        <button 
-          mat-mini-fab 
-          class="preview-button"
-          [class.expanded]="isExpanded"
-          (click)="onPreviewClick($event)"
-          [attr.aria-label]="isExpanded ? 'Recolher' : 'Expandir'">
-          <mat-icon>{{ isExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
-        </button>
+      <button mat-mini-fab class="preview-button" [class.expanded]="isExpanded" (click)="onPreviewClick($event)"
+        [attr.aria-label]="isExpanded ? 'Recolher' : 'Expandir'">
+        <mat-icon>{{ isExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+      </button>
       }
     </div>
 
     <!-- Content Section -->
     <div class="card-content">
       <div class="card-header">
-        <h3 class="card-title">{{ result?.name }}</h3>
-        <span class="card-alias">&amp;{{ result?.aliasName }}</span>
+        <h3 class="card-title">{{ result.name }}</h3>
+        <span class="card-alias">&amp;{{ result.aliasName }}</span>
       </div>
-      
+
       <!-- Slot for entity-specific content (always visible) -->
       <ng-content select="[card-details]"></ng-content>
     </div>
@@ -62,26 +45,26 @@
 
   <!-- Expanded Preview Section (Google Maps style) -->
   @if (isExpanded) {
-    <div class="card-expanded" (click)="$event.stopPropagation()">
-      <div class="expanded-divider"></div>
-      
-      <!-- Description -->
-      @if (result?.description) {
-        <p class="expanded-description">{{ result.description }}</p>
-      }
-      
-      <!-- Slot for extended entity-specific content -->
-      <ng-content select="[card-expanded-details]"></ng-content>
-      
-      <!-- Actions -->
-      <div class="expanded-actions">
-        <button mat-flat-button color="primary" class="view-profile-btn" (click)="navigateToProfile($event)">
-          Ver perfil completo
-        </button>
-        <button mat-stroked-button class="close-btn" (click)="closeExpanded($event)">
-          Fechar
-        </button>
-      </div>
+  <div class="card-expanded" (click)="$event.stopPropagation()">
+    <div class="expanded-divider"></div>
+
+    <!-- Description -->
+    @if (result.description) {
+    <p class="expanded-description">{{ result.description }}</p>
+    }
+
+    <!-- Slot for extended entity-specific content -->
+    <ng-content select="[card-expanded-details]"></ng-content>
+
+    <!-- Actions -->
+    <div class="expanded-actions">
+      <button mat-flat-button color="primary" class="view-profile-btn" (click)="navigateToProfile($event)">
+        Ver perfil completo
+      </button>
+      <button mat-stroked-button class="close-btn" (click)="closeExpanded($event)">
+        Fechar
+      </button>
     </div>
+  </div>
   }
 </div>

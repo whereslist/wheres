@@ -4,6 +4,9 @@ import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.placeDocument.domain.entity.PlaceDocument;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.Named;
+
+import java.util.Locale;
 
 @Mapper(componentModel = "spring")
 public interface PlaceDocumentMapper {
@@ -16,7 +19,19 @@ public interface PlaceDocumentMapper {
      */
     @Mapping(source = "profile.name", target = "name")
     @Mapping(source = "profile.description", target = "description")
+    @Mapping(source = "profile.photoUrl", target = "photoUrl")
     @Mapping(source = "alias.aliasName", target = "aliasName")
     @Mapping(source = "id", target = "id")
+    @Mapping(source = "place", target = "category", qualifiedByName = "mapCategory")
+    @Mapping(source = "address.formattedAddress", target = "address")
     PlaceDocument toDocument(Place place);
+    
+    @Named("mapCategory")
+    default String mapCategory(Place place) {
+        if (place.getCategory() == null || place.getCategory().getText() == null) {
+            return null;
+        }
+        // Use English locale as default for indexing
+        return place.getCategory().getName(Locale.ENGLISH);
+    }
 }

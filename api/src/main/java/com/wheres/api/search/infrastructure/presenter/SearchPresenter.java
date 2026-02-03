@@ -37,7 +37,7 @@ public class SearchPresenter {
         String securePhotoUrl = generateSecurePhotoUrl(result.photoUrl());
         
         // Check if this is a place result (has category or address)
-        if (result.category() != null || result.address() != null) {
+        if (result.category() != null || result.address() != null || result.isOpen() != null) {
             return GeneralResponseDTO.forPlace(
                     result.type(),
                     result.aliasName(),
@@ -45,7 +45,8 @@ public class SearchPresenter {
                     result.name(),
                     result.description(),
                     result.category(),
-                    result.address()
+                    result.address(),
+                    result.isOpen()
             );
         }
         

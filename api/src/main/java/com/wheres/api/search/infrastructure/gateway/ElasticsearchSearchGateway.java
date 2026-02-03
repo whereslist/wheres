@@ -4,6 +4,7 @@ import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import co.elastic.clients.elasticsearch._types.query_dsl.Query;
 import co.elastic.clients.elasticsearch.core.SearchResponse;
 import co.elastic.clients.elasticsearch.core.search.Hit;
+import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.search.domain.entity.SearchPlaceResult;
 import com.wheres.api.search.domain.entity.SearchPlacesResults;
 import com.wheres.api.search.domain.entity.SearchResult;
@@ -38,10 +39,14 @@ public class ElasticsearchSearchGateway implements SearchGateway {
 
     private final ElasticsearchClient elasticsearchClient;
     private final SearchProviderRegistry providerRegistry;
+    private final PlaceRepository placeRepository;
 
-    public ElasticsearchSearchGateway(ElasticsearchClient elasticsearchClient, SearchProviderRegistry providerRegistry) {
+    public ElasticsearchSearchGateway(ElasticsearchClient elasticsearchClient, 
+                                       SearchProviderRegistry providerRegistry,
+                                       PlaceRepository placeRepository) {
         this.elasticsearchClient = elasticsearchClient;
         this.providerRegistry = providerRegistry;
+        this.placeRepository = placeRepository;
     }
 
     @Override
@@ -166,19 +171,48 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         String type = hit.index();
 
         if (specificResult instanceof SearchResult sr) {
+            // If it's already a SearchResult, preserve all fields but update the type
+            // This handles events which return SearchResult.forEvent() with all fields
+            if (sr.startDate() != null || sr.placeName() != null || sr.isHappening() != null) {
+                // It's an event - preserve event-specific fields
+                return SearchResult.forEvent(type, sr.aliasName(), sr.photoUrl(), sr.name(),
+                        sr.description(), sr.startDate(), sr.placeName(), sr.isHappening());
+            }
+            // Default case - return basic fields
             return new SearchResult(type, sr.aliasName(), sr.photoUrl(), sr.name(), sr.description());
         }
 
         if (specificResult instanceof SearchPlaceResult spr) {
             // Build a proper description, avoiding "null - null"
             String description = buildPlaceDescription(spr.category(), spr.address());
-            // Return with extended place fields
+            
+            // Calculate isOpen dynamically by looking up the place
+            Boolean isOpen = calculateIsOpen(spr.aliasName());
+            
+            // Return with extended place fields including isOpen
             return SearchResult.forPlace(type, spr.aliasName(), spr.photoUrl(), spr.name(), 
-                                         description, spr.category(), spr.address());
+                                         description, spr.category(), spr.address(), isOpen);
         }
 
         log.warn("Could not convert type {} to SearchResult.", specificResult.getClass().getName());
         return null;
+    }
+    
+    /**
+     * Calculates if a place is currently open by looking up the place in the database.
+     * This is calculated dynamically because it depends on the current time.
+     */
+    private Boolean calculateIsOpen(String aliasName) {
+        if (aliasName == null) return null;
+        
+        try {
+            return placeRepository.findByAliasName(aliasName)
+                    .map(place -> place.isOpen())
+                    .orElse(null);
+        } catch (Exception e) {
+            log.warn("Failed to calculate isOpen for place {}: {}", aliasName, e.getMessage());
+            return null;
+        }
     }
     
     /**

@@ -7,91 +7,87 @@
 
   <!-- Image -->
   <div class="preview-image">
-    @if (result?.photoUrl) {
-      <img [src]="result.photoUrl" [alt]="result?.name">
+    @if (result.photoUrl) {
+    <img [src]="result.photoUrl" [alt]="result.name">
     } @else {
-      <app-avatar
-        [name]="result?.name!"
-        [photoUrl]="result?.photoUrl"
-        [width]="'100%'"
-        [height]="'180px'"
-        [borderRadius]="'0'">
-      </app-avatar>
+    <app-avatar [name]="result.name!" [photoUrl]="result.photoUrl" [width]="'100%'" [height]="'180px'"
+      [borderRadius]="'0'">
+    </app-avatar>
     }
   </div>
 
   <!-- Content -->
   <div class="preview-content">
-    <h2 class="preview-name">{{ result?.name }}</h2>
-    
+    <h2 class="preview-name">{{ result.name }}</h2>
+
     <!-- Quick info row -->
     <div class="quick-info">
       <span class="entity-type">{{ getEntityLabel() }}</span>
-      <span class="alias">&amp;{{ result?.aliasName }}</span>
+      <span class="alias">&amp;{{ result.aliasName }}</span>
     </div>
 
     <!-- Place info -->
     @if (placeResult) {
-      <div class="info-list">
-        @if (placeResult.category) {
-          <div class="info-item">
-            <mat-icon>label</mat-icon>
-            <span>{{ placeResult.category }}</span>
-          </div>
-        }
-        @if (placeResult.address) {
-          <div class="info-item">
-            <mat-icon>place</mat-icon>
-            <span>{{ placeResult.address }}</span>
-          </div>
-        }
-        @if (placeResult.isOpen !== undefined) {
-          <div class="info-item">
-            <mat-icon>schedule</mat-icon>
-            <span [class.status-open]="placeResult.isOpen" [class.status-closed]="!placeResult.isOpen">
-              {{ placeResult.isOpen ? 'Aberto' : 'Fechado' }}
-            </span>
-          </div>
-        }
-        @if (placeResult.rating) {
-          <div class="info-item">
-            <mat-icon>star</mat-icon>
-            <span>{{ placeResult.rating | number:'1.1-1' }}</span>
-          </div>
-        }
+    <div class="info-list">
+      @if (placeResult.category) {
+      <div class="info-item">
+        <mat-icon>label</mat-icon>
+        <span>{{ placeResult.category }}</span>
       </div>
+      }
+      @if (placeResult.address) {
+      <div class="info-item">
+        <mat-icon>place</mat-icon>
+        <span>{{ placeResult.address }}</span>
+      </div>
+      }
+      @if (placeResult.isOpen !== undefined) {
+      <div class="info-item">
+        <mat-icon>schedule</mat-icon>
+        <span [class.status-open]="placeResult.isOpen" [class.status-closed]="!placeResult.isOpen">
+          {{ placeResult.isOpen ? 'Aberto' : 'Fechado' }}
+        </span>
+      </div>
+      }
+      @if (placeResult.rating) {
+      <div class="info-item">
+        <mat-icon>star</mat-icon>
+        <span>{{ placeResult.rating | number:'1.1-1' }}</span>
+      </div>
+      }
+    </div>
     }
 
     <!-- Event info -->
     @if (eventResult) {
-      <div class="info-list">
-        @if (eventResult.startDate) {
-          <div class="info-item">
-            <mat-icon>event</mat-icon>
-            <span>{{ formatEventDate(eventResult.startDate) }}</span>
-          </div>
-        }
-        @if (eventResult.placeName) {
-          <div class="info-item">
-            <mat-icon>place</mat-icon>
-            <span>{{ eventResult.placeName }}</span>
-          </div>
-        }
+    <div class="info-list">
+      @if (eventResult.startDate) {
+      <div class="info-item">
+        <mat-icon>event</mat-icon>
+        <span>{{ formatEventDate(eventResult.startDate) }}</span>
       </div>
+      }
+      @if (eventResult.placeName) {
+      <div class="info-item">
+        <mat-icon>place</mat-icon>
+        <span>{{ eventResult.placeName }}</span>
+      </div>
+      }
+    </div>
     }
 
     <!-- Person info -->
     @if (personResult?.followerCount !== undefined) {
-      <div class="info-list">
-        <div class="info-item">
-          <mat-icon>group</mat-icon>
-          <span>{{ personResult?.followerCount }} seguidores</span>
-        </div>
+    <div class="info-list">
+      <div class="info-item">
+        <mat-icon>group</mat-icon>
+        <span>{{ personResult?.followerCount }} seguidores</span>
       </div>
+    </div>
     }
 
-    @if (result?.description) {
-      <p class="preview-description">{{ result.description }}</p>
+    @if (result.description) {
+    <p class="preview-description">{{ result.description }}</p>
     }
   </div>
 

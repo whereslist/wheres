@@ -19,4 +19,7 @@ public class PlaceDocument {
     private String aliasName;
     private String name;
     private String description;
+    private String photoUrl;
+    private String category;
+    private String address;
 }
