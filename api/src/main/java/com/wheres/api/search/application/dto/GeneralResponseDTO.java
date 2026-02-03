@@ -34,7 +34,7 @@ public record GeneralResponseDTO(
     }
     
     /**
-     * Constructor for place results.
+     * Factory method for place results.
      */
     public static GeneralResponseDTO forPlace(String type, String aliasName, String photoUrl, String name, 
                                                String description, String category, String address) {
@@ -42,7 +42,7 @@ public record GeneralResponseDTO(
     }
     
     /**
-     * Constructor for event results.
+     * Factory method for event results.
      */
     public static GeneralResponseDTO forEvent(String type, String aliasName, String photoUrl, String name, 
                                                String description, String startDate, String placeName, Boolean isHappening) {

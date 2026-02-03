@@ -36,7 +36,7 @@ export class EventSearchCardComponent {
    * GeneralResponseDto now includes optional startDate field from backend.
    */
   get startDate(): string | undefined {
-    return (this.result as any)?.startDate;
+    return (this.result as GeneralResponseDto)?.startDate;
   }
 
   /**
@@ -50,7 +50,7 @@ export class EventSearchCardComponent {
    * Gets the placeName from result, supporting both EventSearchResultDto and GeneralResponseDto.
    */
   get placeName(): string | undefined {
-    return (this.result as any)?.placeName;
+    return (this.result as GeneralResponseDto)?.placeName;
   }
 
   /**
@@ -64,7 +64,7 @@ export class EventSearchCardComponent {
    * Gets the isHappening status from result.
    */
   get isHappening(): boolean | undefined {
-    return (this.result as any)?.isHappening;
+    return (this.result as GeneralResponseDto)?.isHappening;
   }
 
   /**
@@ -74,7 +74,7 @@ export class EventSearchCardComponent {
     return (this.result as EventSearchResultDto)?.isPast;
   }
 
-  private isEventResult(result: any): result is EventSearchResultDto {
+  private isEventResult(result: GeneralResponseDto): result is EventSearchResultDto {
     // Backend returns 'events' (index name), frontend uses 'event'
     return result && (result.type === 'event' || result.type === 'events');
   }

@@ -35,7 +35,7 @@ export class PlaceSearchCardComponent {
    * GeneralResponseDto now includes optional category field from backend.
    */
   get category(): string | undefined {
-    return (this.result as any)?.category;
+    return (this.result as GeneralResponseDto)?.category;
   }
 
   /**
@@ -43,7 +43,7 @@ export class PlaceSearchCardComponent {
    * GeneralResponseDto now includes optional address field from backend.
    */
   get address(): string | undefined {
-    return (this.result as any)?.address;
+    return (this.result as GeneralResponseDto)?.address;
   }
 
   /**
@@ -67,7 +67,7 @@ export class PlaceSearchCardComponent {
     return (this.result as PlaceSearchResultDto)?.isOpen;
   }
 
-  private isPlaceResult(result: any): result is PlaceSearchResultDto {
+  private isPlaceResult(result: GeneralResponseDto): result is PlaceSearchResultDto {
     // Backend returns 'places' (index name), frontend uses 'place'
     return result && (result.type === 'place' || result.type === 'places');
   }
@@ -81,12 +81,12 @@ export class PlaceSearchCardComponent {
   }
 
   getRatingStars(): number[] {
-    const r = this.rating || 0;
-    return Array(5).fill(0).map((_, i) => i < Math.floor(r) ? 1 : 0);
+    const ratingValue = this.rating || 0;
+    return Array(5).fill(0).map((_, i) => i < Math.floor(ratingValue) ? 1 : 0);
   }
 
   getFormattedRating(): string {
-    const r = this.rating;
-    return r ? r.toFixed(1) : '';
+    const ratingValue = this.rating;
+    return ratingValue ? ratingValue.toFixed(1) : '';
   }
 }
