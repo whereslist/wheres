@@ -2,77 +2,240 @@
 .following-container {
   max-width: 800px;
   margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #1a1a1a;
 }
 
 .page-header p {
-  color: #777;
-  margin-bottom: 24px;
+  color: #666;
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Tabs customization */
+.tab-icon {
+  margin-right: 8px;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
 }
 
 .list-grid {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-top: 20px;
+  padding-top: 24px;
 }
 
+/* Card styling */
 .follow-card {
   display: flex;
   align-items: center;
-  padding: 12px 16px;
+  padding: 16px 20px;
   background: #fff;
-  border: 1px solid #eee;
-  border-radius: 12px;
-  transition: transform 0.2s;
+  border: 1px solid #e8e8e8;
+  border-radius: 16px;
+  transition: all 0.2s ease;
+  gap: 16px;
+  cursor: pointer;
 }
 
-.follow-card img {
-  width: 50px;
-  height: 50px;
+.follow-card:hover {
+  border-color: #d0d0d0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Avatar with badge */
+.avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.type-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  object-fit: cover;
-  margin-right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
 }
 
+.type-badge mat-icon {
+  font-size: 12px;
+  width: 12px;
+  height: 12px;
+  color: #fff;
+}
+
+.person-badge {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.place-badge {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+/* Item info */
 .item-info {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .item-info h3 {
   font-size: 16px;
+  font-weight: 600;
   margin: 0;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.item-info span {
-  font-size: 13px;
+.item-info .alias {
+  font-size: 14px;
+  color: #666;
+}
+
+.item-info .category {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
   color: #888;
+  background: #f5f5f5;
+  padding: 4px 10px;
+  border-radius: 12px;
+  width: fit-content;
+  margin-top: 4px;
 }
 
-/* Botão de Unfollow com efeito de Hover dinâmico */
+.item-info .category mat-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+/* Unfollow button */
 .unfollow-btn {
-  padding: 8px 16px;
-  border-radius: 20px;
-  border: 1px solid #ddd;
-  background: #f8f8f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 24px;
+  border: 1px solid #e0e0e0;
+  background: #f8f9fa;
   font-weight: 500;
+  font-size: 14px;
   cursor: pointer;
-  min-width: 130px;
-  transition: all 0.2s;
+  min-width: 140px;
+  transition: all 0.2s ease;
+  color: #333;
 }
 
-.unfollow-btn .text-unfollow { display: none; }
+.unfollow-btn .btn-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.unfollow-btn .following-icon {
+  color: #22c55e;
+}
+
+.unfollow-btn .text-unfollow,
+.unfollow-btn .unfollow-icon {
+  display: none;
+}
 
 .unfollow-btn:hover {
-  background: #fee2e2;
+  background: #fef2f2;
   border-color: #fca5a5;
   color: #dc2626;
 }
 
-.unfollow-btn:hover .text-following { display: none; }
-.unfollow-btn:hover .text-unfollow { display: inline; }
+.unfollow-btn:hover .text-following,
+.unfollow-btn:hover .following-icon {
+  display: none;
+}
 
+.unfollow-btn:hover .text-unfollow,
+.unfollow-btn:hover .unfollow-icon {
+  display: inline-flex;
+}
+
+/* Empty state */
 .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 40px;
-  color: #999;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.empty-state .empty-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #d0d0d0;
+  margin-bottom: 16px;
+}
+
+.empty-state h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #444;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 14px;
+  color: #888;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .following-container {
+    padding: 16px 12px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .follow-card {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+  }
+
+  .item-info {
+    flex: 1 1 calc(100% - 80px);
+  }
+
+  .unfollow-btn {
+    width: 100%;
+    margin-top: 12px;
+    min-width: unset;
+  }
 }
