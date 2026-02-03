@@ -20,7 +20,7 @@
 
         <!-- Price Range -->
         @if (config.showPriceRange && data.reviewSummary?.priceRange) {
-        <app-chip [label]="data.reviewSummary?.priceRangeLabel" [color]="'transparent'"
+        <app-chip [label]="data.reviewSummary?.priceRangeLabel" [color]="'transparent'" tooltip="Faixa de preço"
           [textColor]="getPriceColor(data.reviewSummary?.priceRange)">
         </app-chip>
         }
