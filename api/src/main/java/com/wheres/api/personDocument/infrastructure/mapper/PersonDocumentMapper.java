@@ -14,15 +14,17 @@ public interface PersonDocumentMapper {
      * Converts the domain entity Person to its search document representation.
      *
      * @param person The domain entity Person.
+     * @param followerCount The number of followers.
+     * @param followingCount The number of accounts being followed.
      * @return The PersonDocument ready to be indexed.
      */
-    @Mapping(source = "id", target = "id")
-    @Mapping(source = "profile.name", target = "name")
-    @Mapping(source = "profile.description", target = "description")
-    @Mapping(source = "profile.photoUrl", target = "photoUrl")
-    @Mapping(source = "alias.aliasName", target = "aliasName")
-    PersonDocument toDocument(Person person);
-
-    List<PersonDocument> toDocument(Iterable<Person> people);
+    @Mapping(source = "person.id", target = "id")
+    @Mapping(source = "person.profile.name", target = "name")
+    @Mapping(source = "person.profile.description", target = "description")
+    @Mapping(source = "person.profile.photoUrl", target = "photoUrl")
+    @Mapping(source = "person.alias.aliasName", target = "aliasName")
+    @Mapping(source = "followerCount", target = "followerCount")
+    @Mapping(source = "followingCount", target = "followingCount")
+    PersonDocument toDocument(Person person, Long followerCount, Long followingCount);
 
 }

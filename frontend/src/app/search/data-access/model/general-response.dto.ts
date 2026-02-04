@@ -22,6 +22,10 @@ export interface GeneralResponseDto {
   startDate?: string;
   placeName?: string;
   isHappening?: boolean;
+
+  // Person-specific fields (optional, returned by backend for persons)
+  followerCount?: number;
+  followingCount?: number;
 }
 
 /** Place-specific search result */
@@ -50,6 +54,7 @@ export interface EventSearchResultDto extends GeneralResponseDto {
 export interface PersonSearchResultDto extends GeneralResponseDto {
   type: 'person' | 'persons';
   followerCount?: number;
+  followingCount?: number;
 }
 
 /** Union type for all entity search results */

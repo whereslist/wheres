@@ -19,12 +19,7 @@ public class ElasticsearchPersonDocumentRepository implements PersonDocumentRepo
 
 
     @Override
-    public void save(Person person) {
-        springDataElasticsearchPersonDocumentRepository.save(personDocumentMapper.toDocument(person));
-    }
-
-    @Override
-    public void saveAll(Iterable<Person> people){
-        springDataElasticsearchPersonDocumentRepository.saveAll(personDocumentMapper.toDocument(people));
+    public void save(Person person, Long followerCount, Long followingCount) {
+        springDataElasticsearchPersonDocumentRepository.save(personDocumentMapper.toDocument(person, followerCount, followingCount));
     }
 }

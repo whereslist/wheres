@@ -1,6 +1,7 @@
 package com.wheres.api.follow.application.usecase;
 
 import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.follow.domain.event.FollowRemovedEvent;
 import com.wheres.api.follow.domain.port.TargetResolverPort;
 import com.wheres.api.follow.domain.repository.FollowRepository;
 import org.springframework.context.ApplicationEventPublisher;
@@ -29,6 +30,6 @@ public class UnfollowUseCase {
     public void execute(UUID followerId, TargetType targetType, String aliasName) {
         var targetId = targetResolverPort.resolveId(targetType, aliasName);
         followRepository.deleteByFollowerAndTarget(followerId, targetType, targetId);
-        //eventPublisher.publishEvent(new FollowRemovedEvent(followerId, targetType, targetId));
+        eventPublisher.publishEvent(new FollowRemovedEvent(followerId, targetType, targetId));
     }
 }

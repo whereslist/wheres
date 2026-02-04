@@ -3,6 +3,8 @@ package com.wheres.api.shared.config;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.eventDocument.domain.repository.EventDocumentRepository;
+import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.follow.domain.repository.FollowRepository;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.personDocument.domain.repository.PersonDocumentRepository;
@@ -35,6 +37,7 @@ public class ElasticsearchDevInitializer {
     private final MappingContext<? extends ElasticsearchPersistentEntity<?>, ElasticsearchPersistentProperty> mappingContext;
     private final PersonRepository personRepository;
     private final PersonDocumentRepository personDocumentRepository;
+    private final FollowRepository followRepository;
     private final EventRepository eventRepository;
     private final EventDocumentRepository eventDocumentRepository;
     private final PlaceRepository placeRepository;
@@ -43,6 +46,7 @@ public class ElasticsearchDevInitializer {
     public ElasticsearchDevInitializer(ElasticsearchOperations elasticsearchOperations,
                                        PersonRepository personRepository,
                                        PersonDocumentRepository personDocumentRepository,
+                                       FollowRepository followRepository,
                                        EventRepository eventRepository,
                                        EventDocumentRepository eventDocumentRepository,
                                        PlaceRepository placeRepository,
@@ -51,6 +55,7 @@ public class ElasticsearchDevInitializer {
         this.mappingContext = elasticsearchOperations.getElasticsearchConverter().getMappingContext();
         this.personRepository = personRepository;
         this.personDocumentRepository = personDocumentRepository;
+        this.followRepository = followRepository;
         this.eventRepository = eventRepository;
         this.eventDocumentRepository = eventDocumentRepository;
         this.placeRepository = placeRepository;
@@ -87,7 +92,11 @@ public class ElasticsearchDevInitializer {
 
         List<Person> peopleFromDb = personRepository.findAll();
         if (!peopleFromDb.isEmpty()) {
-            personDocumentRepository.saveAll(peopleFromDb);
+            peopleFromDb.forEach(person -> {
+                Long followerCount = followRepository.countFollowers(TargetType.PERSON, person.getId());
+                Long followingCount = followRepository.countFollowing(person.getId());
+                personDocumentRepository.save(person, followerCount, followingCount);
+            });
             logger.info("{} Person entities were synchronized to Elasticsearch.", peopleFromDb.size());
         }
 

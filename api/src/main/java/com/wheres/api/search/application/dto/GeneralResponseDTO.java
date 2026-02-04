@@ -16,40 +16,52 @@ public record GeneralResponseDTO(
         String photoUrl,
         String name,
         String description,
-        
+
         // Place-specific fields (optional)
         String category,
         String address,
         Boolean isOpen,
         Integer rating,
         String priceRange,
-        
+
         // Event-specific fields (optional)
         String startDate,
         String placeName,
-        Boolean isHappening
+        Boolean isHappening,
+
+        // Person-specific fields (optional)
+        Long followerCount,
+        Long followingCount
 ) {
     /**
      * Constructor for base fields only (backward compatibility).
      */
     public GeneralResponseDTO(String type, String aliasName, String photoUrl, String name, String description) {
-        this(type, aliasName, photoUrl, name, description, null, null, null, null, null, null, null, null);
+        this(type, aliasName, photoUrl, name, description, null, null, null, null, null, null, null, null, null, null);
     }
-    
+
     /**
      * Factory method for place results.
      */
-    public static GeneralResponseDTO forPlace(String type, String aliasName, String photoUrl, String name, 
+    public static GeneralResponseDTO forPlace(String type, String aliasName, String photoUrl, String name,
                                                String description, String category, String address, Boolean isOpen,
                                                Integer rating, String priceRange) {
-        return new GeneralResponseDTO(type, aliasName, photoUrl, name, description, category, address, isOpen, rating, priceRange, null, null, null);
+        return new GeneralResponseDTO(type, aliasName, photoUrl, name, description, category, address, isOpen, rating, priceRange, null, null, null, null, null);
     }
-    
+
     /**
      * Factory method for event results.
      */
-    public static GeneralResponseDTO forEvent(String type, String aliasName, String photoUrl, String name, 
+    public static GeneralResponseDTO forEvent(String type, String aliasName, String photoUrl, String name,
                                                String description, String startDate, String placeName, Boolean isHappening) {
-        return new GeneralResponseDTO(type, aliasName, photoUrl, name, description, null, null, null, null, null, startDate, placeName, isHappening);
+        return new GeneralResponseDTO(type, aliasName, photoUrl, name, description, null, null, null, null, null, startDate, placeName, isHappening, null, null);
+    }
+
+    /**
+     * Factory method for person results.
+     */
+    public static GeneralResponseDTO forPerson(String type, String aliasName, String photoUrl, String name,
+                                                String description, Long followerCount, Long followingCount) {
+        return new GeneralResponseDTO(type, aliasName, photoUrl, name, description, null, null, null, null, null, null, null, null, followerCount, followingCount);
     }
 }

@@ -66,7 +66,20 @@ public class SearchPresenter {
                     result.isHappening()
             );
         }
-        
+
+        // Check if this is a person result (has followerCount/followingCount or type is persons)
+        if (result.followerCount() != null || result.followingCount() != null || "persons".equals(result.type())) {
+            return GeneralResponseDTO.forPerson(
+                    result.type(),
+                    result.aliasName(),
+                    securePhotoUrl,
+                    result.name(),
+                    result.description(),
+                    result.followerCount(),
+                    result.followingCount()
+            );
+        }
+
         // Default: return base fields only
         return new GeneralResponseDTO(
                 result.type(),

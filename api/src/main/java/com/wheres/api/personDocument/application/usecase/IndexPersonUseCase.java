@@ -1,19 +1,31 @@
 package com.wheres.api.personDocument.application.usecase;
 
+import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.follow.domain.repository.FollowRepository;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.personDocument.domain.repository.PersonDocumentRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 @Service
 public class IndexPersonUseCase {
 
-    private final PersonDocumentRepository personDocumentRepository;
+    private static final Logger logger = LoggerFactory.getLogger(IndexPersonUseCase.class);
 
-    public IndexPersonUseCase(PersonDocumentRepository personDocumentRepository) {
+    private final PersonDocumentRepository personDocumentRepository;
+    private final FollowRepository followRepository;
+
+    public IndexPersonUseCase(PersonDocumentRepository personDocumentRepository, FollowRepository followRepository) {
         this.personDocumentRepository = personDocumentRepository;
+        this.followRepository = followRepository;
     }
 
     public void execute(Person person) {
-        personDocumentRepository.save(person);
+        Long followerCount = followRepository.countFollowers(TargetType.PERSON, person.getId());
+        Long followingCount = followRepository.countFollowing(person.getId());
+        logger.info("Indexing person {} with followerCount={}, followingCount={}",
+            person.getAlias().getAliasName(), followerCount, followingCount);
+        personDocumentRepository.save(person, followerCount, followingCount);
     }
 }

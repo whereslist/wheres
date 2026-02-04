@@ -1,4 +1,4 @@
-import { Component, computed, EventEmitter, inject, Input, Output } from '@angular/core';
+import { Component, computed, EventEmitter, inject, Input, OnChanges, Output, signal, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { PersonSearchResultDto, GeneralResponseDto } from '../../data-access/model/general-response.dto';
@@ -21,7 +21,7 @@ import { FollowStateService } from '../../../follow/data-access/follow-state.ser
   templateUrl: './person-search-card.component.html',
   styleUrl: './person-search-card.component.css'
 })
-export class PersonSearchCardComponent {
+export class PersonSearchCardComponent implements OnChanges {
   private sharedAccountService = inject(SharedAccountService);
   private followStateService = inject(FollowStateService);
 
@@ -35,6 +35,16 @@ export class PersonSearchCardComponent {
   // Teal theme for people - social and friendly
   personColor = '#00BFA5';
 
+  // Local state for follower count adjustment
+  private followerCountAdjustment = signal(0);
+
+  ngOnChanges(changes: SimpleChanges): void {
+    // Reset adjustment when result changes
+    if (changes['result']) {
+      this.followerCountAdjustment.set(0);
+    }
+  }
+
   isCurrentUser = computed(() => {
     const currentUser = this.sharedAccountService.currentUser();
     return currentUser?.user?.aliasName === this.result?.aliasName;
@@ -47,6 +57,13 @@ export class PersonSearchCardComponent {
     // Trigger reactivity by reading the cache signal
     this.followStateService.followStatusCache();
     return this.followStateService.isFollowing('PERSON', this.result?.aliasName);
+  });
+
+  // Computed follower count with local adjustment
+  displayFollowerCount = computed(() => {
+    // Access directly from result since GeneralResponseDto now has followerCount
+    const baseCount = (this.result as any)?.followerCount || 0;
+    return Math.max(0, baseCount + this.followerCountAdjustment());
   });
 
   get personResult(): PersonSearchResultDto | null {
@@ -73,8 +90,10 @@ export class PersonSearchCardComponent {
 
     if (this.isFollowing()) {
       this.followStateService.unfollow('PERSON', this.result.aliasName);
+      this.followerCountAdjustment.update(v => v - 1);
     } else {
       this.followStateService.follow('PERSON', this.result.aliasName);
+      this.followerCountAdjustment.update(v => v + 1);
     }
   }
 

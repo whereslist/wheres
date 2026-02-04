@@ -20,12 +20,26 @@ public class PersonSearchProvider implements SearchProvider<SearchResult> {
     public SearchResult mapToSearchResult(Map<String, Object> source) {
         if (source == null) return null;
 
-        return new SearchResult(
+        Long followerCount = null;
+        Object followerCountObj = source.get("followerCount");
+        if (followerCountObj instanceof Number) {
+            followerCount = ((Number) followerCountObj).longValue();
+        }
+
+        Long followingCount = null;
+        Object followingCountObj = source.get("followingCount");
+        if (followingCountObj instanceof Number) {
+            followingCount = ((Number) followingCountObj).longValue();
+        }
+
+        return SearchResult.forPerson(
                 (String) source.get("type"),
                 (String) source.get("aliasName"),
                 (String) source.get("photoUrl"),
                 (String) source.get("name"),
-                (String) source.get("description")
+                (String) source.get("description"),
+                followerCount,
+                followingCount
         );
     }
 }

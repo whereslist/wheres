@@ -7,7 +7,7 @@
     <div class="person-stats">
       <div class="stat-item followers">
         <mat-icon>group</mat-icon>
-        <span class="stat-value">{{ formatFollowerCount(personResult?.followerCount || 0) }}</span>
+        <span class="stat-value">{{ formatFollowerCount(displayFollowerCount()) }}</span>
         <span class="stat-label">seguidores</span>
       </div>
     </div>
@@ -20,7 +20,7 @@
       Seguindo
       } @else {
       <mat-icon>person_add</mat-icon>
-      Conectar
+      Seguir
       }
     </button>
     }
@@ -30,7 +30,7 @@
   <div card-expanded-details class="person-expanded">
     <div class="expanded-info-item">
       <mat-icon>groups</mat-icon>
-      <span>{{ personResult?.followerCount || 0 }} pessoas seguem este perfil</span>
+      <span>{{ displayFollowerCount() }} pessoas seguem este perfil</span>
     </div>
     <div class="expanded-info-item">
       <mat-icon>verified</mat-icon>

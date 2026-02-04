@@ -73,6 +73,8 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
         this.sharedResultService.results$.pipe(take(1)).subscribe((data) => {
           if (data) {
             this.searchResponse = data;
+            // Load follow status for cached results too
+            this.loadFollowStatusForResults(data.results);
           }
           this.sharedResultService.clearResults();
         });

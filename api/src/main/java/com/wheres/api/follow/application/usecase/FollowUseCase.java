@@ -2,6 +2,7 @@ package com.wheres.api.follow.application.usecase;
 
 import com.wheres.api.follow.domain.entity.Follow;
 import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.follow.domain.event.FollowCreatedEvent;
 import com.wheres.api.follow.domain.port.TargetResolverPort;
 import com.wheres.api.follow.domain.repository.FollowRepository;
 import org.springframework.context.ApplicationEventPublisher;
@@ -33,8 +34,8 @@ public class FollowUseCase {
         var targetId = targetResolverPort.resolveId(targetType, aliasName);
         if (followRepository.findByFollowerAndTarget(followerId, targetType, targetId).isPresent()) return;
         var f = new Follow(null, followerId, targetType, targetId, Instant.now());
-        var saved = followRepository.save(f);
-        //eventPublisher.publishEvent(new FollowCreatedEvent(saved.getFollowerId(), saved.getTargetType(), saved.getTargetId()));
+        followRepository.save(f);
+        eventPublisher.publishEvent(new FollowCreatedEvent(followerId, targetType, targetId));
     }
 
 }

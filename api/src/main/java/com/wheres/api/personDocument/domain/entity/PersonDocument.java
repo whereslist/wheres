@@ -16,8 +16,11 @@ import java.util.UUID;
 public class PersonDocument {
     @Id
     private UUID id;
+    private String type = "persons";
     private String aliasName;
     private String photoUrl;
     private String name;
     private String description;
+    private Long followerCount;
+    private Long followingCount;
 }
