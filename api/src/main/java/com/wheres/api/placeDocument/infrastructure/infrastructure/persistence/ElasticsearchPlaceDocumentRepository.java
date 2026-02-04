@@ -18,8 +18,8 @@ public class ElasticsearchPlaceDocumentRepository implements PlaceDocumentReposi
     }
 
     @Override
-    public void save(Place place) {
-        springDataElasticsearchPlaceDocumentRepository.save(placeDocumentMapper.toDocument(place));
+    public void save(Place place, Long followerCount) {
+        springDataElasticsearchPlaceDocumentRepository.save(placeDocumentMapper.toDocument(place, followerCount));
     }
 
 }

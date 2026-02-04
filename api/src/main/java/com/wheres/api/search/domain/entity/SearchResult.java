@@ -39,16 +39,16 @@ public record SearchResult(
      */
     public static SearchResult forPlace(String type, String aliasName, String photoUrl, String name,
                                          String description, String category, String address, Boolean isOpen,
-                                         Integer rating, String priceRange) {
-        return new SearchResult(type, aliasName, photoUrl, name, description, category, address, isOpen, rating, priceRange, null, null, null, null, null);
+                                         Integer rating, String priceRange, Long followerCount) {
+        return new SearchResult(type, aliasName, photoUrl, name, description, category, address, isOpen, rating, priceRange, null, null, null, followerCount, null);
     }
 
     /**
      * Factory method for event results.
      */
     public static SearchResult forEvent(String type, String aliasName, String photoUrl, String name,
-                                         String description, String startDate, String placeName, Boolean isHappening) {
-        return new SearchResult(type, aliasName, photoUrl, name, description, null, null, null, null, null, startDate, placeName, isHappening, null, null);
+                                         String description, String startDate, String placeName, Boolean isHappening, Long followerCount) {
+        return new SearchResult(type, aliasName, photoUrl, name, description, null, null, null, null, null, startDate, placeName, isHappening, followerCount, null);
     }
 
     /**

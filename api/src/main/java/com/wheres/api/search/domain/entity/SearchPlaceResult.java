@@ -8,5 +8,6 @@ public record SearchPlaceResult(
         String address,
         String category,
         Integer rating,
-        String priceRange
+        String priceRange,
+        Long followerCount
 ) {}

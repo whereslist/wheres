@@ -24,4 +24,5 @@ public class PlaceDocument {
     private String address;
     private Integer rating;        // Score 0-10 from reviews
     private String priceRange;     // PriceRange enum as string
+    private Long followerCount;    // Number of users following this place
 }

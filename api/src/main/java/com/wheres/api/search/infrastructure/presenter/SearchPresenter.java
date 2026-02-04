@@ -37,8 +37,8 @@ public class SearchPresenter {
         String securePhotoUrl = generateSecurePhotoUrl(result.photoUrl());
         
         // Check if this is a place result (has category or address)
-        if (result.category() != null || result.address() != null || result.isOpen() != null 
-            || result.rating() != null || result.priceRange() != null) {
+        if (result.category() != null || result.address() != null || result.isOpen() != null
+            || result.rating() != null || result.priceRange() != null || "places".equals(result.type())) {
             return GeneralResponseDTO.forPlace(
                     result.type(),
                     result.aliasName(),
@@ -49,12 +49,13 @@ public class SearchPresenter {
                     result.address(),
                     result.isOpen(),
                     result.rating(),
-                    result.priceRange()
+                    result.priceRange(),
+                    result.followerCount()
             );
         }
-        
+
         // Check if this is an event result (has startDate or placeName)
-        if (result.startDate() != null || result.placeName() != null) {
+        if (result.startDate() != null || result.placeName() != null || "events".equals(result.type())) {
             return GeneralResponseDTO.forEvent(
                     result.type(),
                     result.aliasName(),
@@ -63,7 +64,8 @@ public class SearchPresenter {
                     result.description(),
                     result.startDate(),
                     result.placeName(),
-                    result.isHappening()
+                    result.isHappening(),
+                    result.followerCount()
             );
         }
 

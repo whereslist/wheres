@@ -231,9 +231,9 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             // If it's already a SearchResult, preserve all fields but update the type
             // This handles events which return SearchResult.forEvent() with all fields
             if (sr.startDate() != null || sr.placeName() != null || sr.isHappening() != null) {
-                // It's an event - preserve event-specific fields
+                // It's an event - preserve event-specific fields including followerCount
                 return SearchResult.forEvent(type, sr.aliasName(), sr.photoUrl(), sr.name(),
-                        sr.description(), sr.startDate(), sr.placeName(), sr.isHappening());
+                        sr.description(), sr.startDate(), sr.placeName(), sr.isHappening(), sr.followerCount());
             }
             // Check if it's a person result - preserve person-specific fields
             if (sr.followerCount() != null || sr.followingCount() != null || "persons".equals(type)) {
@@ -247,14 +247,14 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         if (specificResult instanceof SearchPlaceResult spr) {
             // Build a proper description, avoiding "null - null"
             String description = buildPlaceDescription(spr.category(), spr.address());
-            
+
             // Calculate isOpen dynamically by looking up the place
             Boolean isOpen = calculateIsOpen(spr.aliasName());
-            
-            // Return with extended place fields including isOpen, rating, and priceRange
-            return SearchResult.forPlace(type, spr.aliasName(), spr.photoUrl(), spr.name(), 
+
+            // Return with extended place fields including isOpen, rating, priceRange, and followerCount
+            return SearchResult.forPlace(type, spr.aliasName(), spr.photoUrl(), spr.name(),
                                          description, spr.category(), spr.address(), isOpen,
-                                         spr.rating(), spr.priceRange());
+                                         spr.rating(), spr.priceRange(), spr.followerCount());
         }
 
         log.warn("Could not convert type {} to SearchResult.", specificResult.getClass().getName());

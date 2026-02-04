@@ -15,18 +15,19 @@ public interface EventDocumentMapper {
      * @param event The domain entity Event.
      * @return The EventDocument ready to be indexed.
      */
-    @Mapping(source = "id", target = "id")
-    @Mapping(source = "profile.name", target = "name")
-    @Mapping(source = "profile.description", target = "description")
-    @Mapping(source = "profile.photoUrl", target = "photoUrl")
-    @Mapping(source = "alias.aliasName", target = "aliasName")
-    @Mapping(source = "startDate", target = "startDate")
-    @Mapping(source = "endDate", target = "endDate")
-    @Mapping(source = "eventType", target = "eventType")
-    @Mapping(source = "status", target = "status")
+    @Mapping(source = "event.id", target = "id")
+    @Mapping(source = "event.profile.name", target = "name")
+    @Mapping(source = "event.profile.description", target = "description")
+    @Mapping(source = "event.profile.photoUrl", target = "photoUrl")
+    @Mapping(source = "event.alias.aliasName", target = "aliasName")
+    @Mapping(source = "event.startDate", target = "startDate")
+    @Mapping(source = "event.endDate", target = "endDate")
+    @Mapping(source = "event.eventType", target = "eventType")
+    @Mapping(source = "event.status", target = "status")
     @Mapping(source = "event", target = "placeName", qualifiedByName = "mapPlaceName")
     @Mapping(source = "event", target = "address", qualifiedByName = "mapAddress")
-    EventDocument toDocument(Event event);
+    @Mapping(source = "followerCount", target = "followerCount")
+    EventDocument toDocument(Event event, Long followerCount);
     
     @Named("mapPlaceName")
     default String mapPlaceName(Event event) {

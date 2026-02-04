@@ -18,16 +18,17 @@ public interface PlaceDocumentMapper {
      * @param place The domain entity Place.
      * @return The PlaceDocument ready to be indexed.
      */
-    @Mapping(source = "profile.name", target = "name")
-    @Mapping(source = "profile.description", target = "description")
-    @Mapping(source = "profile.photoUrl", target = "photoUrl")
-    @Mapping(source = "alias.aliasName", target = "aliasName")
-    @Mapping(source = "id", target = "id")
+    @Mapping(source = "place.profile.name", target = "name")
+    @Mapping(source = "place.profile.description", target = "description")
+    @Mapping(source = "place.profile.photoUrl", target = "photoUrl")
+    @Mapping(source = "place.alias.aliasName", target = "aliasName")
+    @Mapping(source = "place.id", target = "id")
     @Mapping(source = "place", target = "category", qualifiedByName = "mapCategory")
-    @Mapping(source = "address.formattedAddress", target = "address")
-    @Mapping(source = "reviewSummary", target = "rating", qualifiedByName = "mapRating")
-    @Mapping(source = "reviewSummary", target = "priceRange", qualifiedByName = "mapPriceRange")
-    PlaceDocument toDocument(Place place);
+    @Mapping(source = "place.address.formattedAddress", target = "address")
+    @Mapping(source = "place.reviewSummary", target = "rating", qualifiedByName = "mapRating")
+    @Mapping(source = "place.reviewSummary", target = "priceRange", qualifiedByName = "mapPriceRange")
+    @Mapping(source = "followerCount", target = "followerCount")
+    PlaceDocument toDocument(Place place, Long followerCount);
     
     @Named("mapCategory")
     default String mapCategory(Place place) {

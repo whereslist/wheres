@@ -27,4 +27,5 @@ public class EventDocument {
     private String status;
     private String placeName;
     private String address;
+    private Long followerCount;    // Number of users interested in this event
 }

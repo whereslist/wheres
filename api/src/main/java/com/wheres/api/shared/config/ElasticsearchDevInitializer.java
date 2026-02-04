@@ -102,18 +102,23 @@ public class ElasticsearchDevInitializer {
 
         List<Event> eventsFromDb = eventRepository.findAllActiveEvents();
         if (!eventsFromDb.isEmpty()) {
-            eventDocumentRepository.saveAll(eventsFromDb);
+            eventsFromDb.forEach(event -> {
+                Long followerCount = followRepository.countFollowers(TargetType.EVENT, event.getId());
+                eventDocumentRepository.save(event, followerCount);
+            });
             logger.info("{} Event entities were synchronized to Elasticsearch.", eventsFromDb.size());
         }
 
         List<Place> placesFromDb = placeRepository.findAll();
         if (!placesFromDb.isEmpty()) {
             placesFromDb.forEach(place -> {
-                logger.info("Indexing place: {} - rating: {}, priceRange: {}", 
+                Long followerCount = followRepository.countFollowers(TargetType.PLACE, place.getId());
+                logger.info("Indexing place: {} - rating: {}, priceRange: {}, followerCount: {}",
                     place.getAlias().getAliasName(),
                     place.getReviewSummary() != null ? place.getReviewSummary().getScore() : null,
-                    place.getReviewSummary() != null ? place.getReviewSummary().getPriceRange() : null);
-                placeDocumentRepository.save(place);
+                    place.getReviewSummary() != null ? place.getReviewSummary().getPriceRange() : null,
+                    followerCount);
+                placeDocumentRepository.save(place, followerCount);
             });
             logger.info("{} Place entities were synchronized to Elasticsearch.", placesFromDb.size());
         }

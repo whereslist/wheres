@@ -29,6 +29,12 @@ public class EventSearchProvider implements SearchProvider<SearchResult> {
         String placeName = (String) source.get("placeName");
         Boolean isHappening = calculateIsHappening(source);
 
+        Long followerCount = null;
+        Object followerCountObj = source.get("followerCount");
+        if (followerCountObj instanceof Number) {
+            followerCount = ((Number) followerCountObj).longValue();
+        }
+
         return SearchResult.forEvent(
                 "events",
                 (String) source.get("aliasName"),
@@ -37,7 +43,8 @@ public class EventSearchProvider implements SearchProvider<SearchResult> {
                 (String) source.get("description"),
                 startDateStr,
                 placeName,
-                isHappening
+                isHappening,
+                followerCount
         );
     }
     

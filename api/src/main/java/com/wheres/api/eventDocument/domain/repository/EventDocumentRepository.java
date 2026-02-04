@@ -5,9 +5,7 @@ import com.wheres.api.event.domain.entity.Event;
 import java.util.UUID;
 
 public interface EventDocumentRepository {
-    void save(Event event);
-
-    void saveAll(Iterable<Event> events);
+    void save(Event event, Long followerCount);
 
     void delete(UUID eventId);
 }

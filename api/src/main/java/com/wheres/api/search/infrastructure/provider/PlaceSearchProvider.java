@@ -26,6 +26,12 @@ public class PlaceSearchProvider implements SearchProvider<SearchPlaceResult> {
             rating = ((Number) ratingObj).intValue();
         }
 
+        Long followerCount = null;
+        Object followerCountObj = source.get("followerCount");
+        if (followerCountObj instanceof Number) {
+            followerCount = ((Number) followerCountObj).longValue();
+        }
+
         return new SearchPlaceResult(
                 (String) source.get("type"),
                 (String) source.get("aliasName"),
@@ -34,7 +40,8 @@ public class PlaceSearchProvider implements SearchProvider<SearchPlaceResult> {
                 (String) source.get("address"),
                 (String) source.get("category"),
                 rating,
-                (String) source.get("priceRange")
+                (String) source.get("priceRange"),
+                followerCount
         );
     }
 }

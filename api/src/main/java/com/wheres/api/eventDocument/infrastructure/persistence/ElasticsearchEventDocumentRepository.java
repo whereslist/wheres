@@ -6,10 +6,6 @@ import com.wheres.api.eventDocument.infrastructure.mapper.EventDocumentMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.UUID;
-import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
-import com.wheres.api.eventDocument.domain.entity.EventDocument;
 
 @Repository
 public class ElasticsearchEventDocumentRepository implements EventDocumentRepository {
@@ -24,16 +20,8 @@ public class ElasticsearchEventDocumentRepository implements EventDocumentReposi
     }
 
     @Override
-    public void save(Event event) {
-        springDataElasticsearchEventDocumentRepository.save(eventDocumentMapper.toDocument(event));
-    }
-
-    @Override
-    public void saveAll(Iterable<Event> events) {
-        List<EventDocument> docs = StreamSupport.stream(events.spliterator(), false)
-                .map(eventDocumentMapper::toDocument)
-                .collect(Collectors.toList());
-        springDataElasticsearchEventDocumentRepository.saveAll(docs);
+    public void save(Event event, Long followerCount) {
+        springDataElasticsearchEventDocumentRepository.save(eventDocumentMapper.toDocument(event, followerCount));
     }
 
     @Override
