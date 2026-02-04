@@ -1,10 +1,11 @@
-import {Component, computed, inject, OnInit, signal} from '@angular/core';
-import {FollowingDTO} from "../../data-access/model/following.dto";
-import {FollowService} from "../../data-access/follow.service";
-import {CommonModule} from "@angular/common";
-import {MatTabsModule} from "@angular/material/tabs";
-import {MatIconModule} from "@angular/material/icon";
-import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { FollowingDTO } from "../../data-access/model/following.dto";
+import { FollowService } from "../../data-access/follow.service";
+import { CommonModule } from "@angular/common";
+import { MatTabsModule } from "@angular/material/tabs";
+import { MatIconModule } from "@angular/material/icon";
+import { AvatarComponent } from "../../../core/ui/avatar/avatar.component";
+import { NavigationService } from "../../../shared/data-access/navigation.service";
 
 @Component({
   selector: 'app-following-list',
@@ -19,6 +20,7 @@ import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
 })
 export class FollowingListComponent implements OnInit {
   private followService = inject(FollowService);
+  private navigationService = inject(NavigationService);
 
   private _following = signal<FollowingDTO[]>([]);
 
@@ -33,7 +35,12 @@ export class FollowingListComponent implements OnInit {
     this.followService.getFollowing().subscribe(list => this._following.set(list));
   }
 
-  onUnfollow(item: FollowingDTO) {
+  goToProfile(item: FollowingDTO) {
+    this.navigationService.navigate(`${item.aliasName}`);
+  }
+
+  onUnfollow(item: FollowingDTO, event: Event) {
+    event.stopPropagation();
     this.followService.unfollow(item.type, item.aliasName).subscribe({
       next: () => {
         this._following.update(list => list.filter(i => i.aliasName !== item.aliasName));

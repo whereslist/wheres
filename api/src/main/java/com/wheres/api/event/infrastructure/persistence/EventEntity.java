@@ -86,7 +86,7 @@ public class EventEntity implements Serializable {
     private PlaceEntity placeEntity;
 
     @JoinColumn(name = "address_id")
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.LAZY)
     private AddressEntity addressEntity;
 
     @ElementCollection

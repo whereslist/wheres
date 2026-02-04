@@ -1,0 +1,62 @@
+<app-search-card-base
+  [result]="result"
+  [compact]="compact"
+  [showPreviewButton]="showPreview"
+  [entityColor]="placeColor"
+  (cardClick)="onCardClick($event)"
+  (previewClick)="onPreviewClick($event)">
+  
+  <!-- Place-specific details (always visible) -->
+  <div card-details class="place-details">
+    <!-- Quick info row -->
+    <div class="place-quick-info">
+      @if (category) {
+        <span class="place-category">
+          <mat-icon>storefront</mat-icon>
+          {{ category }}
+        </span>
+      }
+      @if (rating) {
+        <span class="place-rating">
+          <mat-icon class="star-icon">star</mat-icon>
+          {{ getFormattedRating() }}
+          @if (reviewCount) {
+            <span class="review-count">({{ reviewCount }})</span>
+          }
+        </span>
+      }
+    </div>
+    
+    <!-- Address -->
+    @if (address) {
+      <div class="place-address">
+        <mat-icon>place</mat-icon>
+        <span>{{ address }}</span>
+      </div>
+    }
+
+    <!-- Status Badge -->
+    @if (isOpen !== undefined) {
+      <span class="status-badge" [class.open]="isOpen" [class.closed]="!isOpen">
+        <mat-icon>{{ isOpen ? 'check_circle' : 'cancel' }}</mat-icon>
+        {{ isOpen ? 'Aberto agora' : 'Fechado' }}
+      </span>
+    }
+  </div>
+
+  <!-- Extended details (visible when expanded) -->
+  <div card-expanded-details class="place-expanded">
+    @if (address) {
+      <div class="expanded-info-item">
+        <mat-icon>directions</mat-icon>
+        <span>{{ address }}</span>
+      </div>
+    }
+    @if (category) {
+      <div class="expanded-info-item">
+        <mat-icon>category</mat-icon>
+        <span>Categoria: {{ category }}</span>
+      </div>
+    }
+  </div>
+</app-search-card-base>

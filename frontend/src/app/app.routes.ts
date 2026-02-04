@@ -1,71 +1,86 @@
-import {Routes} from '@angular/router';
+import { Routes } from '@angular/router';
 
-import {authGuard} from './core/data-access/auth.guard';
-import {HomeComponent} from './core/feature/home/home.component';
-import {FeedComponent} from './core/feature/feed/feed.component';
-import {LoginComponent} from './authentication/feature/login/login.component';
-import {CreateAccountComponent} from './account/feature/create-account/create-account.component';
-import {CategoryComponent} from './category/feature/category/category.component';
-import {SearchOverviewComponent} from "./search/feature/search-overview/search-overview.component";
-import {ProfilePersonComponent} from './profile/feature/profile-person/profile-person.component';
-import {ProfileOperatorComponent} from './profile/feature/profile-operator/profile-operator.component';
-import {FindAccountComponent} from './core/feature/find-account/find-account.component';
-import {QuestionsValidationComponent} from './core/feature/questions-validation/questions-validation.component';
-import {ChangePasswordComponent} from './core/feature/change-password/change-password.component';
-import {AboutComponent} from './core/ui/about/about.component';
-import {PageNotFoundComponent} from './core/ui/page-not-found/page-not-found.component';
-import {profileRedirectGuard} from "./core/data-access/profile-redirect.guard";
-import {aliasTypeResolver} from "./core/data-access/alias-type.resolver";
-import {ProfileQrPageComponent} from "./profile/ui/profile-qr-page/profile-qr-page.component";
-import {FollowingListComponent} from "./follow/feature/following-list/following-list.component";
+import { authGuard } from './core/data-access/auth.guard';
+import { HomeComponent } from './core/feature/home/home.component';
+import { FeedComponent } from './core/feature/feed/feed.component';
+import { LandingComponent } from './core/ui/landing/landing.component';
+import { LoginComponent } from './authentication/feature/login/login.component';
+import { CreateAccountComponent } from './account/feature/create-account/create-account.component';
+import { CategoryComponent } from './category/feature/category/category.component';
+import { SearchOverviewComponent } from "./search/feature/search-overview/search-overview.component";
+import { ProfilePersonComponent } from './profile/feature/profile-person/profile-person.component';
+import { ProfileOperatorComponent } from './profile/feature/profile-operator/profile-operator.component';
+import { FindAccountComponent } from './core/feature/find-account/find-account.component';
+import { QuestionsValidationComponent } from './core/feature/questions-validation/questions-validation.component';
+import { ChangePasswordComponent } from './core/feature/change-password/change-password.component';
+import { PageNotFoundComponent } from './core/ui/page-not-found/page-not-found.component';
+import { profileRedirectGuard } from "./core/data-access/profile-redirect.guard";
+import { aliasTypeResolver } from "./core/data-access/alias-type.resolver";
+import { ProfileQrPageComponent } from "./profile/ui/profile-qr-page/profile-qr-page.component";
+import { FollowingListComponent } from "./follow/feature/following-list/following-list.component";
+import { PlacesSearchComponent } from './search/feature/places-search/places-search.component';
+import { EventsSearchComponent } from './search/feature/events-search/events-search.component';
+import { PersonsSearchComponent } from './search/feature/persons-search/persons-search.component';
 
 export const APP_ROUTES: Routes = [
   {
     path: 'search', title: 'Search', component: SearchOverviewComponent, canActivate: [authGuard],
-    data: {isPublic: true, layout: 'main'}
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: 'places', title: 'Lugares', component: PlacesSearchComponent, canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: 'events', title: 'Eventos', component: EventsSearchComponent, canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: 'persons', title: 'Pessoas', component: PersonsSearchComponent, canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
   },
   {
     path: 'categories', title: 'Categories', component: CategoryComponent, canActivate: [authGuard],
-    data: {isPublic: true, layout: 'public'}
+    data: { isPublic: true, layout: 'public' }
   },
   {
     path: 'login', title: 'Login', component: LoginComponent, canActivate: [authGuard],
-    data: {isGuestOnly: true, layout: 'public'}
+    data: { isGuestOnly: true, layout: 'public' }
   },
   {
     path: 'register', title: 'Register', component: CreateAccountComponent, canActivate: [authGuard],
-    data: {isGuestOnly: true, layout: 'public'}
+    data: { isGuestOnly: true, layout: 'public' }
   },
   {
     path: 'find-account', title: 'Find account', component: FindAccountComponent, canActivate: [authGuard],
-    data: {isGuestOnly: true, layout: 'public'}
+    data: { isGuestOnly: true, layout: 'public' }
   },
   {
     path: 'questions-validation',
     title: 'Questions validation',
     component: QuestionsValidationComponent,
     canActivate: [authGuard],
-    data: {isGuestOnly: true, layout: 'public'}
+    data: { isGuestOnly: true, layout: 'public' }
   },
   {
     path: 'change-password', title: 'Change password', component: ChangePasswordComponent, canActivate: [authGuard],
-    data: {isGuestOnly: true, layout: 'public'}
+    data: { isGuestOnly: true, layout: 'public' }
   },
   {
     path: 'page-not-found', title: 'Page not found', component: PageNotFoundComponent, canActivate: [authGuard],
-    data: {isPublic: true, layout: 'public'}
+    data: { isPublic: true, layout: 'public' }
   },
   {
     path: 'create',
     loadChildren: () => import('./creations/create.routes').then(r => r.CREATE_ROUTES),
     canActivateChild: [authGuard],
-    data: {isPublic: false, layout: 'main'}
+    data: { isPublic: false, layout: 'main' }
   },
   {
     path: 'my-creations',
     loadChildren: () => import('./creations/creations.routes').then(r => r.CREATION_ROUTES),
     canActivateChild: [authGuard],
-    data: {isPublic: false, layout: 'main'}
+    data: { isPublic: false, layout: 'main' }
   },
   {
     path: 'following', title: 'Quem eu sigo', component: FollowingListComponent, canActivate: [authGuard],
@@ -75,44 +90,44 @@ export const APP_ROUTES: Routes = [
     path: 'settings',
     loadChildren: () => import('./setting/settings.routes').then(r => r.SETTINGS_ROUTES),
     canActivateChild: [authGuard],
-    data: {isPublic: false, layout: 'settings'}
+    data: { isPublic: false, layout: 'settings' }
   },
   {
     path: 'feed', title: 'Feed', component: FeedComponent, canActivate: [authGuard],
-    data: {isPublic: false, layout: 'main'}
+    data: { isPublic: false, layout: 'main' }
   },
   {
     path: 'profile', title: 'Profile', component: ProfilePersonComponent, canActivate: [profileRedirectGuard],
-    data: {isPublic: false, layout: 'main'}
+    data: { isPublic: false, layout: 'main' }
   },
   {
-    path: 'about', title: 'Wheres', component: AboutComponent, canActivate: [authGuard],
-    data: {isGuestOnly: true}
+    path: 'about', title: 'Wheres', component: LandingComponent, canActivate: [authGuard],
+    data: { isGuestOnly: true }
   },
   {
     path: 'home', title: 'Wheres', component: HomeComponent, canActivate: [authGuard],
-    data: {isGuestOnly: true, layout: 'main'}
+    data: { isGuestOnly: true, layout: 'main' }
   },
   {
     path: ':aliasName', title: 'Profile', component: ProfileOperatorComponent, canActivate: [authGuard],
     resolve: {
       aliasType: aliasTypeResolver
     },
-    data: {isPublic: true, layout: 'main'}
+    data: { isPublic: true, layout: 'main' }
   },
   {
     path: ':aliasName/qr', title: 'Profile', component: ProfileQrPageComponent, canActivate: [authGuard],
     resolve: {
       aliasType: aliasTypeResolver
     },
-    data: {isPublic: true }
+    data: { isPublic: true }
   },
   {
-    path: '', title: 'Wheres', component: AboutComponent, canActivate: [authGuard],
-    data: {isGuestOnly: true}
+    path: '', title: 'Wheres', component: LandingComponent, canActivate: [authGuard],
+    data: { isGuestOnly: true }
   },
   {
     path: '**', component: PageNotFoundComponent, canActivate: [authGuard],
-    data: {isPublic: true, layout: 'public'}
+    data: { isPublic: true, layout: 'public' }
   }
 ];

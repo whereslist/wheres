@@ -6,5 +6,7 @@ public record SearchPlaceResult(
         String photoUrl,
         String name,
         String address,
-        String category
+        String category,
+        Integer rating,
+        String priceRange
 ) {}

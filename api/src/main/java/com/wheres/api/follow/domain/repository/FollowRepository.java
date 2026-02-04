@@ -17,4 +17,9 @@ public interface FollowRepository {
     List<Follow> findByFollower(UUID followerId, int page, int size);
 
     List<Follow> findFollowers(TargetType type, UUID targetId, int page, int size);
+
+    // Count methods for statistics
+    long countFollowers(TargetType type, UUID targetId);
+
+    long countFollowing(UUID followerId);
 }

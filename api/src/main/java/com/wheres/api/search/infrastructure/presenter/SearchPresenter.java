@@ -34,10 +34,44 @@ public class SearchPresenter {
     }
 
     private GeneralResponseDTO toGeneralDocumentDTO(SearchResult result) {
+        String securePhotoUrl = generateSecurePhotoUrl(result.photoUrl());
+        
+        // Check if this is a place result (has category or address)
+        if (result.category() != null || result.address() != null || result.isOpen() != null 
+            || result.rating() != null || result.priceRange() != null) {
+            return GeneralResponseDTO.forPlace(
+                    result.type(),
+                    result.aliasName(),
+                    securePhotoUrl,
+                    result.name(),
+                    result.description(),
+                    result.category(),
+                    result.address(),
+                    result.isOpen(),
+                    result.rating(),
+                    result.priceRange()
+            );
+        }
+        
+        // Check if this is an event result (has startDate or placeName)
+        if (result.startDate() != null || result.placeName() != null) {
+            return GeneralResponseDTO.forEvent(
+                    result.type(),
+                    result.aliasName(),
+                    securePhotoUrl,
+                    result.name(),
+                    result.description(),
+                    result.startDate(),
+                    result.placeName(),
+                    result.isHappening()
+            );
+        }
+        
+        // Default: return base fields only
         return new GeneralResponseDTO(
                 result.type(),
                 result.aliasName(),
-                generateSecurePhotoUrl(result.photoUrl()),
+                securePhotoUrl,
                 result.name(),
                 result.description()
         );

@@ -1,0 +1,124 @@
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { FormsModule } from '@angular/forms';
+import { Title } from '@angular/platform-browser';
+import { Subject, takeUntil } from 'rxjs';
+
+import { SearchService } from '../../data-access/search.service';
+import { SearchGeneralResponseDto } from '../../data-access/model/search-general-response.dto';
+import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
+import { SearchFilter } from '../../data-access/model/search-filter.model';
+import { NavigationService } from '../../../shared/data-access/navigation.service';
+
+import { PlaceSearchCardComponent } from '../../ui/place-search-card/place-search-card.component';
+import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.component';
+
+/**
+ * Places-specific search page with compact search input.
+ * Uses the searchPlaces endpoint for entity-specific results.
+ */
+@Component({
+  selector: 'app-places-search',
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatPaginatorModule,
+    MatIconModule,
+    MatInputModule,
+    MatButtonModule,
+    FormsModule,
+    PlaceSearchCardComponent,
+    SearchFiltersComponent
+  ],
+  templateUrl: './places-search.component.html',
+  styleUrl: './places-search.component.css'
+})
+export class PlacesSearchComponent implements OnInit, OnDestroy {
+
+  private destroy$ = new Subject<void>();
+  private searchService = inject(SearchService);
+  private titleService = inject(Title);
+  private navigationService = inject(NavigationService);
+  private router = inject(Router);
+
+  searchResponse: SearchGeneralResponseDto = { results: [], totalHits: 0 };
+  query: string = '';
+  pageSize: number = 12;
+  currentPage: number = 0;
+  currentFilter: SearchFilter = { entityType: 'place' };
+  isLoading = false;
+
+  constructor(private route: ActivatedRoute) { }
+
+  ngOnInit(): void {
+    this.titleService.setTitle('Lugares ~ Wheres');
+
+    this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
+      this.query = params['q'] || '';
+      this.executeSearch();
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  executeSearch(): void {
+    this.isLoading = true;
+
+    // Use the places-specific endpoint with all filters
+    this.searchService.searchPlaces(
+      this.query || '',
+      this.currentPage,
+      this.currentFilter.category,
+      this.currentFilter.isOpen,
+      this.currentFilter.minRating,
+      this.currentFilter.priceRange
+    ).subscribe({
+      next: response => {
+        this.searchResponse = response;
+        this.isLoading = false;
+      },
+      error: () => {
+        this.searchResponse = { results: [], totalHits: 0 };
+        this.isLoading = false;
+      }
+    });
+  }
+
+  onSearch(): void {
+    this.currentPage = 0;
+    this.router.navigate([], {
+      queryParams: { q: this.query || null },
+      queryParamsHandling: 'merge'
+    });
+    this.executeSearch();
+  }
+
+  clearSearch(): void {
+    this.query = '';
+    this.onSearch();
+  }
+
+  onFilterChange(filter: SearchFilter): void {
+    this.currentFilter = { ...filter, entityType: 'place' };
+    this.currentPage = 0;
+    this.executeSearch();
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.pageSize = event.pageSize;
+    this.currentPage = event.pageIndex;
+    this.executeSearch();
+  }
+
+  onCardClick(result: GeneralResponseDto): void {
+    this.navigationService.navigate(result.aliasName);
+  }
+}

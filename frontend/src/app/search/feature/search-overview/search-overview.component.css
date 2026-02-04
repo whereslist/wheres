@@ -1,15 +1,66 @@
-.search-horizontal-container {
+/* Main container */
+.search-container {
   display: flex;
   flex-direction: column;
-  min-height: 77%;
+  min-height: 100%;
+  padding: 0 20px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.results-container {
+/* Search Header */
+.search-header {
+  margin-bottom: 8px;
+}
+
+.result-count {
+  margin: 0;
+  font-size: 14px;
+  color: #5f6368;
+}
+
+/* Results Section */
+.results-section {
+  margin-top: 16px;
+}
+
+.results-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
 }
 
+/* Pagination */
 .pagination-container {
-  margin-top: auto;
+  margin-top: 32px;
+  padding: 16px 0;
+  border-top: 1px solid #e8eaed;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 14px;
+  color: #5f6368;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search-container {
+    padding: 0 16px;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }

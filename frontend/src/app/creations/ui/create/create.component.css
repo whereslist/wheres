@@ -29,7 +29,7 @@
 .option-card:hover {
   transform: translateY(-3px);
   border-color: #00bfff;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
 }
 
 .option-card.selected {
@@ -39,7 +39,10 @@
 
 .option-card .icon {
   font-size: 40px;
+  width: 40px;
+  height: 40px;
   margin-bottom: 10px;
+  color: #00bfff;
 }
 
 /* Disabled state */

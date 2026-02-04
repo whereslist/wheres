@@ -1,20 +1,25 @@
-import {Component, inject, Input, OnInit} from '@angular/core';
-import {FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule,} from '@angular/forms';
-import {MatIconModule} from '@angular/material/icon';
-import {SearchService} from "../../data-access/search.service";
-import {GeneralResponseDto} from "../../data-access/model/general-response.dto";
-import {distinctUntilChanged, of, switchMap} from "rxjs";
-import {MatAutocompleteModule} from "@angular/material/autocomplete";
-import {MatFormFieldModule} from "@angular/material/form-field";
-import {MatInputModule} from "@angular/material/input";
-import {MatButtonModule} from "@angular/material/button";
-import {SearchSuggestionCardComponent} from "../../ui/search-suggestion-card/search-suggestion-card.component";
-import {SharedResultService} from "../../data-access/shared-result.service";
-import {Router} from "@angular/router";
-import {SearchGeneralResponseDto} from "../../data-access/model/search-general-response.dto";
+import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
+import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { SearchService } from '../../data-access/search.service';
+import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
+import { distinctUntilChanged, of, switchMap } from 'rxjs';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { SearchSuggestionCardComponent } from '../../ui/search-suggestion-card/search-suggestion-card.component';
+import { SharedResultService } from '../../data-access/shared-result.service';
+import { Router } from '@angular/router';
+import { SearchGeneralResponseDto } from '../../data-access/model/search-general-response.dto';
 
+/**
+ * Search input component with autocomplete suggestions.
+ * Can emit search events for parent components or navigate directly.
+ */
 @Component({
   selector: 'app-search-input',
+  standalone: true,
   imports: [
     FormsModule,
     ReactiveFormsModule,
@@ -31,19 +36,22 @@ import {SearchGeneralResponseDto} from "../../data-access/model/search-general-r
 export class SearchInputComponent implements OnInit {
 
   @Input() query: string = '';
+  @Input() navigateOnSearch: boolean = true;
+  
+  @Output() search = new EventEmitter<string>();
 
   private sharedResultService = inject(SharedResultService);
   private searchService = inject(SearchService);
 
-  searchResponse: SearchGeneralResponseDto = {results: [], totalHits: 0};
+  searchResponse: SearchGeneralResponseDto = { results: [], totalHits: 0 };
   form!: FormGroup;
 
-  constructor(private formBuilder: NonNullableFormBuilder,
-              private router: Router) {
-  }
+  constructor(
+    private formBuilder: NonNullableFormBuilder,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
-
     this.form = this.formBuilder.group({
       partialString: []
     });
@@ -67,7 +75,6 @@ export class SearchInputComponent implements OnInit {
         this.searchResponse = results;
       }
     });
-
   }
 
   displaySearch(data: GeneralResponseDto | string): string {
@@ -81,7 +88,7 @@ export class SearchInputComponent implements OnInit {
     this.sharedResultService.setResults(this.searchResponse);
   }
 
-  onSearch() {
+  onSearch(): void {
     this.handleSearch(this.form.controls['partialString'].value);
   }
 
@@ -92,8 +99,12 @@ export class SearchInputComponent implements OnInit {
   handleSearch(result: any): void {
     const query = this.correctQuery(result);
     if (query && !query.startsWith(' ')) {
-      this.updateSharedResults();
-      this.router.navigate(['/search'], {queryParams: {q: query}});
+      this.search.emit(query);
+      
+      if (this.navigateOnSearch) {
+        this.updateSharedResults();
+        this.router.navigate(['/search'], { queryParams: { q: query } });
+      }
     }
   }
 
@@ -103,5 +114,4 @@ export class SearchInputComponent implements OnInit {
     }
     return result || '';
   }
-
 }

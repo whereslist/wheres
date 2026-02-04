@@ -20,13 +20,21 @@ public class PlaceSearchProvider implements SearchProvider<SearchPlaceResult> {
     public SearchPlaceResult mapToSearchResult(Map<String, Object> source) {
         if (source == null) return null;
 
+        Integer rating = null;
+        Object ratingObj = source.get("rating");
+        if (ratingObj instanceof Number) {
+            rating = ((Number) ratingObj).intValue();
+        }
+
         return new SearchPlaceResult(
                 (String) source.get("type"),
                 (String) source.get("aliasName"),
                 (String) source.get("photoUrl"),
                 (String) source.get("name"),
                 (String) source.get("address"),
-                (String) source.get("category")
+                (String) source.get("category"),
+                rating,
+                (String) source.get("priceRange")
         );
     }
 }

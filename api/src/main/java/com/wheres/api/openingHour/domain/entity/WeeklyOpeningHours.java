@@ -70,7 +70,11 @@ public class WeeklyOpeningHours {
         for (var openingHour : openingHoursForToday) {
             var openingTime = openingHour.getOpeningTime();
             var closingTime = openingHour.getClosingTime();
-            if (nowLocalTime.isAfter(openingTime) && nowLocalTime.isBefore(closingTime)) {
+            // Use !isBefore to include the exact opening time (14:00 should be considered open)
+            // Use isBefore for closing time (17:00 should be considered closed)
+            boolean isAfterOrAtOpening = !nowLocalTime.isBefore(openingTime);
+            boolean isBeforeClosing = nowLocalTime.isBefore(closingTime);
+            if (isAfterOrAtOpening && isBeforeClosing) {
                 return true;
             }
         }

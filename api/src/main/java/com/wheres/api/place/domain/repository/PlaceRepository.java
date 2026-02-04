@@ -17,5 +17,7 @@ public interface PlaceRepository {
 
     List<Place> listByOwner(UUID accountId);
 
+    List<Place> findAll();
+
     void delete(Place place);
 }

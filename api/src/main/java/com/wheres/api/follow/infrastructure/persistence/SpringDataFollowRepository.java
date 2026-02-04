@@ -15,4 +15,9 @@ public interface SpringDataFollowRepository extends JpaRepository<FollowEntity, 
     Page<FollowEntity> findByFollowerId(UUID followerId, Pageable p);
 
     Page<FollowEntity> findByTargetTypeAndTargetId(String targetType, UUID targetId, Pageable p);
+
+    // Count methods for statistics
+    long countByTargetTypeAndTargetId(String targetType, UUID targetId);
+
+    long countByFollowerId(UUID followerId);
 }
