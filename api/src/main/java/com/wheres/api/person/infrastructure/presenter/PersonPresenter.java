@@ -51,7 +51,10 @@ public class PersonPresenter {
         );
 
         long followersCount = followRepository.countFollowers(TargetType.PERSON, person.getId());
-        long followingCount = followRepository.countFollowing(person.getId());
+        // followerId is account.id, not person.id
+        long followingCount = person.getAccountId() != null
+                ? followRepository.countFollowing(person.getAccountId())
+                : 0;
 
         return new PersonProfileResponseDTO(
                 profileDTO,

@@ -25,6 +25,7 @@ public class Person implements Serializable {
     private Profile profile = new Profile();
     private Alias alias = new Alias();
     private Account account;
+    private UUID accountId;  // Used for follow queries (followerId = accountId)
     private LocalDate createdAt;
     private LocalDate expiresAt;
 

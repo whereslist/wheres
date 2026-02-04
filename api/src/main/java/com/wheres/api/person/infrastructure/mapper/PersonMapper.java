@@ -15,6 +15,7 @@ public interface PersonMapper {
 
     @Mapping(source = "aliasEntity", target = "alias")
     @Mapping(target = "account", ignore = true)
+    @Mapping(source = "accountEntity.id", target = "accountId")
     Person toDomain(PersonEntity entity);
 
     @Mapping(source = "alias", target = "aliasEntity")

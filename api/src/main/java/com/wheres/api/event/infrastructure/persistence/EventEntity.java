@@ -89,7 +89,7 @@ public class EventEntity implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     private AddressEntity addressEntity;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "event_participants", joinColumns = @JoinColumn(name = "event_id"))
     @Column(name = "account_id")
     private Set<UUID> confirmedParticipantsIds = new HashSet<>();

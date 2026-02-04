@@ -23,7 +23,10 @@ public class IndexPersonUseCase {
 
     public void execute(Person person) {
         Long followerCount = followRepository.countFollowers(TargetType.PERSON, person.getId());
-        Long followingCount = followRepository.countFollowing(person.getId());
+        // followerId is account.id, not person.id
+        Long followingCount = person.getAccountId() != null
+                ? followRepository.countFollowing(person.getAccountId())
+                : 0L;
         logger.info("Indexing person {} with followerCount={}, followingCount={}",
             person.getAlias().getAliasName(), followerCount, followingCount);
         personDocumentRepository.save(person, followerCount, followingCount);

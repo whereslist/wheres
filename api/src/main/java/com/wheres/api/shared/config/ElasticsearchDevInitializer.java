@@ -94,7 +94,10 @@ public class ElasticsearchDevInitializer {
         if (!peopleFromDb.isEmpty()) {
             peopleFromDb.forEach(person -> {
                 Long followerCount = followRepository.countFollowers(TargetType.PERSON, person.getId());
-                Long followingCount = followRepository.countFollowing(person.getId());
+                // followerId is account.id, not person.id
+                Long followingCount = person.getAccountId() != null
+                        ? followRepository.countFollowing(person.getAccountId())
+                        : 0L;
                 personDocumentRepository.save(person, followerCount, followingCount);
             });
             logger.info("{} Person entities were synchronized to Elasticsearch.", peopleFromDb.size());
