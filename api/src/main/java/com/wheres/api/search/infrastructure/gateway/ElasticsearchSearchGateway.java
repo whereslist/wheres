@@ -235,6 +235,11 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                 return SearchResult.forEvent(type, sr.aliasName(), sr.photoUrl(), sr.name(),
                         sr.description(), sr.startDate(), sr.placeName(), sr.isHappening());
             }
+            // Check if it's a person result - preserve person-specific fields
+            if (sr.followerCount() != null || sr.followingCount() != null || "persons".equals(type)) {
+                return SearchResult.forPerson(type, sr.aliasName(), sr.photoUrl(), sr.name(),
+                        sr.description(), sr.followerCount(), sr.followingCount());
+            }
             // Default case - return basic fields
             return new SearchResult(type, sr.aliasName(), sr.photoUrl(), sr.name(), sr.description());
         }
