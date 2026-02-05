@@ -2,7 +2,7 @@ import {HttpClient} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 import {environment} from 'src/environments/environment';
 import {NewPlaceDto} from './new-place.dto';
-import {Observable} from 'rxjs';
+import {map, Observable} from 'rxjs';
 import {ReviewResponseDto} from "../../review/data-access/model/review-response.dto";
 import {PlaceResponse} from './place-response';
 import {NewAddressDto} from "../../address/data-access/model/new-address.dto";
@@ -28,6 +28,17 @@ export class PlaceService {
 
   findByAliasName(aliasName: string): Observable<PlaceResponse> {
     return this.httpClient.get<PlaceResponse>(`${this.url}/public/places/by-alias/${aliasName}`);
+  }
+
+  /**
+   * Search places by query (for parent place selection)
+   */
+  search(query: string): Observable<PlaceSearchResult[]> {
+    return this.httpClient.get<{ results: PlaceSearchResult[], totalHits: number }>(`${this.url}/public/places`, {
+      params: { q: query }
+    }).pipe(
+      map(response => response.results)
+    );
   }
 
   create(record: NewPlaceDto): Observable<NewPlaceDto> {
@@ -120,4 +131,15 @@ export interface OpeningHourDto {
   dayOfWeek: number;
   openingTime: string;
   closingTime: string;
+}
+
+/**
+ * Search result for place autocomplete
+ */
+export interface PlaceSearchResult {
+  aliasName: string;
+  name: string;
+  description?: string;
+  address?: string;
+  photoUrl?: string;
 }

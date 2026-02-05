@@ -1,8 +1,10 @@
 package com.wheres.api.place.infrastructure.presenter;
 
 import com.wheres.api.address.application.dto.AddressResponseDTO;
+import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.follow.domain.entity.TargetType;
 import com.wheres.api.follow.domain.repository.FollowRepository;
+import com.wheres.api.place.application.dto.ParentPlaceDTO;
 import com.wheres.api.place.application.dto.PlaceFilterDTO;
 import com.wheres.api.place.application.dto.PlaceProfileResponseDTO;
 import com.wheres.api.place.domain.entity.Place;
@@ -54,8 +56,12 @@ public class PlacePresenter {
 
         var reviewSummaryDto = reviewPresenter.toReviewSummaryDTO(place.getReviewSummary());
 
-        // Build address response DTO
-        var addressDto = buildAddressResponseDTO(place);
+        // Build address response DTO (uses effective address which may come from parent)
+        Address effectiveAddress = place.getEffectiveAddress();
+        var addressDto = buildAddressResponseDTO(effectiveAddress);
+
+        // Build parent place DTO if exists
+        var parentPlaceDto = buildParentPlaceDTO(place.getParentPlace());
 
         long followersCount = followRepository.countFollowers(TargetType.PLACE, place.getId());
 
@@ -63,19 +69,32 @@ public class PlacePresenter {
                 profileDto,
                 place.getAliasName(),
                 place.getCategoryName(currentUserLocale),
-                place.getAddress() != null ? place.getAddress().getFormattedAddress() : null,
+                effectiveAddress != null ? effectiveAddress.getFormattedAddress() : null,
                 addressDto,
                 place.isOpen(),
                 filterDto,
                 place.getOpeningHours(),
                 reviewSummaryDto,
                 isFollowing,
-                followersCount
+                followersCount,
+                parentPlaceDto,
+                place.isAddressInherited()
         );
     }
 
-    private AddressResponseDTO buildAddressResponseDTO(Place place) {
-        var address = place.getAddress();
+    private ParentPlaceDTO buildParentPlaceDTO(Place parentPlace) {
+        if (parentPlace == null) {
+            return null;
+        }
+        Address parentAddress = parentPlace.getEffectiveAddress();
+        return new ParentPlaceDTO(
+                parentPlace.getAliasName(),
+                parentPlace.getName(),
+                parentAddress != null ? parentAddress.getFormattedAddress() : null
+        );
+    }
+
+    private AddressResponseDTO buildAddressResponseDTO(Address address) {
         if (address == null) {
             return null;
         }

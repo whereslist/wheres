@@ -19,6 +19,8 @@ public record PlaceProfileResponseDTO(
         Map<Integer, List<OpeningHour>> openingHours,
         ReviewSummaryDTO reviewSummary,
         boolean isFollowing,
-        long followersCount
+        long followersCount,
+        ParentPlaceDTO parentPlace,
+        boolean isAddressInherited
 ) {
 }

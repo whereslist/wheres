@@ -102,10 +102,10 @@ public class SearchPresenter {
 
     private PlaceDocumentResponseDTO toPlaceDocumentDTO(SearchPlaceResult result) {
         return new PlaceDocumentResponseDTO(
-                generateSecurePhotoUrl(result.photoUrl()),
+                result.aliasName(),
                 result.name(),
                 result.address(),
-                result.category()
+                generateSecurePhotoUrl(result.photoUrl())
         );
     }
 

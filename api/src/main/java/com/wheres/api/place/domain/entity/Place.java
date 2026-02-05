@@ -39,6 +39,11 @@ public class Place {
     private PlaceFilter placeFilter = new PlaceFilter();
     private ReviewSummary reviewSummary = new ReviewSummary();
 
+    /**
+     * Optional parent place (e.g., a food truck inside a mall, a store in a shopping center)
+     */
+    private Place parentPlace;
+
     public String getDescription() {
         return this.profile.getDescription();
     }
@@ -137,5 +142,43 @@ public class Place {
             this.reviewSummary.updateScore();
             this.reviewSummary.updatePriceRange();
         }
+    }
+
+    /**
+     * Gets the effective address - either from this place or inherited from parent.
+     * @return the address from this place, or from parent place if this place has no address
+     */
+    public Address getEffectiveAddress() {
+        if (this.address != null && this.address.getId() != null) {
+            return this.address;
+        }
+        if (this.parentPlace != null) {
+            return this.parentPlace.getEffectiveAddress();
+        }
+        return this.address;
+    }
+
+    /**
+     * Checks if this place has its own address or inherits from parent.
+     * @return true if the address is inherited from parent
+     */
+    public boolean isAddressInherited() {
+        return (this.address == null || this.address.getId() == null) && this.parentPlace != null;
+    }
+
+    /**
+     * Gets the parent place alias name if exists.
+     * @return the parent place alias name or null
+     */
+    public String getParentPlaceAliasName() {
+        return parentPlace != null ? parentPlace.getAliasName() : null;
+    }
+
+    /**
+     * Gets the parent place name if exists.
+     * @return the parent place name or null
+     */
+    public String getParentPlaceName() {
+        return parentPlace != null ? parentPlace.getName() : null;
     }
 }

@@ -11,4 +11,6 @@ export interface NewPlaceDto {
   isNature?: boolean;
   isResidence?: boolean;
   isPublicSpace?: boolean;
+  /** Alias name of parent place (for places inside other places) */
+  parentPlaceAliasName?: string;
 }

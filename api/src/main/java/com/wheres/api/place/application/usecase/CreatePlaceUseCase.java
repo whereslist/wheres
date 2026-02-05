@@ -80,7 +80,8 @@ public class CreatePlaceUseCase {
                 .description(dto.description())
                 .build();
 
-        var address = findOrCreateAddressUseCase.execute(dto.address());
+        // Only create address if provided (places with parent will inherit address)
+        var address = dto.address() != null ? findOrCreateAddressUseCase.execute(dto.address()) : null;
 
         // Find or create PlaceOwner for this account
         PlaceOwner placeOwner = placeOwnerRepository.findByAccountId(account.getId())
@@ -91,12 +92,20 @@ public class CreatePlaceUseCase {
                     return placeOwnerRepository.save(newOwner);
                 });
 
+        // Find parent place if specified
+        Place parentPlace = null;
+        if (dto.parentPlaceAliasName() != null && !dto.parentPlaceAliasName().isBlank()) {
+            parentPlace = placeRepository.findByAliasName(dto.parentPlaceAliasName())
+                    .orElseThrow(() -> new IllegalArgumentException("Parent place not found: " + dto.parentPlaceAliasName()));
+        }
+
         var newPlace = Place.builder()
                 .profile(profile)
                 .alias(alias)
                 .category(category)
                 .address(address)
                 .placeOwner(placeOwner)
+                .parentPlace(parentPlace)
                 .build();
 
         if (dto.placeFilter() != null) {

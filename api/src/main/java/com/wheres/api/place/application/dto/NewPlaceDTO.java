@@ -11,6 +11,7 @@ public record NewPlaceDTO(
         String description,
         CategoryDTO category,
         NewAddressDTO address,
-        @JsonUnwrapped PlaceFilterDTO placeFilter
+        @JsonUnwrapped PlaceFilterDTO placeFilter,
+        String parentPlaceAliasName
 ) {
 }

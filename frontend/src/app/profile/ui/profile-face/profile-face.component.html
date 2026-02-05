@@ -46,6 +46,15 @@
   <p class="profile-description">{{ data.profile.description }}</p>
   }
 
+  <!-- Parent Place (for places inside other places) -->
+  @if (data.parentPlace) {
+  <div class="profile-parent-place">
+    <app-button [link]="'/' + data.parentPlace.aliasName" icon="store" [linkUnderline]="true" appearance="default"
+      [text]="'Dentro de ' + data.parentPlace.name">
+    </app-button>
+  </div>
+  }
+
   <!-- Profile Address -->
   @if (config.showAddress && data.addressFormatted) {
   <div class="profile-address">

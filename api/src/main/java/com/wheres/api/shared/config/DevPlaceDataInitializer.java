@@ -113,7 +113,7 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
         );
 
         // Crystal Cove Museum
-        created += createIfNotExists(
+        Place museum = createIfNotExistsAndReturn(
                 "crystalcovemuseum",
                 "Crystal Cove Museum",
                 "Home to mysterious artifacts and the occasional villain in disguise.",
@@ -122,6 +122,19 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 california,
                 "Crystal Cove, CA"
         );
+        if (museum != null) created++;
+
+        // Scooby Snack Stand - inside the Museum (demonstrates parent-child relationship)
+        // This place inherits the address from its parent (Crystal Cove Museum)
+        if (museum != null) {
+            created += createIfNotExistsWithParent(
+                    "scoobyssnackstand",
+                    "Scooby's Snack Stand",
+                    "Zoinks! Get your Scooby Snacks here! Located inside the Crystal Cove Museum.",
+                    restaurant,
+                    museum
+            );
+        }
 
         if (created > 0) {
             logger.info("Created {} new test place(s)", created);
@@ -135,13 +148,35 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
         if (placeRepository.findByAliasName(aliasName).isPresent()) {
             return 0;
         }
-        Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress);
+        Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null);
         logger.info("Created test place: {} with alias @{} in {}", place.getName(), place.getAliasName(), formattedAddress);
         return 1;
     }
 
+    private Place createIfNotExistsAndReturn(String aliasName, String name, String description, Category category,
+                                              Country country, Region region, String formattedAddress) {
+        var existing = placeRepository.findByAliasName(aliasName);
+        if (existing.isPresent()) {
+            return existing.get();
+        }
+        Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null);
+        logger.info("Created test place: {} with alias @{} in {}", place.getName(), place.getAliasName(), formattedAddress);
+        return place;
+    }
+
+    private int createIfNotExistsWithParent(String aliasName, String name, String description, Category category,
+                                            Place parentPlace) {
+        if (placeRepository.findByAliasName(aliasName).isPresent()) {
+            return 0;
+        }
+        Place place = createTestPlaceWithParent(aliasName, name, description, category, parentPlace);
+        logger.info("Created test place: {} with alias @{} inside @{} (inherits address)",
+                place.getName(), place.getAliasName(), parentPlace.getAliasName());
+        return 1;
+    }
+
     private Place createTestPlace(String aliasName, String name, String description, Category category,
-                                  Country country, Region region, String formattedAddress) {
+                                  Country country, Region region, String formattedAddress, Place parentPlace) {
         Alias alias = Alias.builder()
                 .aliasName(aliasName)
                 .aliasType(AliasType.PLACE)
@@ -166,6 +201,34 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 .profile(profile)
                 .category(category)
                 .address(savedAddress)
+                .parentPlace(parentPlace)
+                .build();
+
+        return placeRepository.save(place);
+    }
+
+    /**
+     * Creates a place that inherits its address from a parent place.
+     * Useful for places inside other places (e.g., food court in a mall).
+     */
+    private Place createTestPlaceWithParent(String aliasName, String name, String description,
+                                            Category category, Place parentPlace) {
+        Alias alias = Alias.builder()
+                .aliasName(aliasName)
+                .aliasType(AliasType.PLACE)
+                .build();
+
+        com.wheres.api.shared.feature.domain.entity.Profile profile =
+                new com.wheres.api.shared.feature.domain.entity.Profile();
+        profile.setName(name);
+        profile.setDescription(description);
+
+        // No address - will inherit from parent
+        Place place = Place.builder()
+                .alias(alias)
+                .profile(profile)
+                .category(category)
+                .parentPlace(parentPlace)
                 .build();
 
         return placeRepository.save(place);

@@ -36,6 +36,15 @@ export interface AddressResponseDTO {
   region?: AddressRegionDTO;
 }
 
+/**
+ * Reference to a parent place (e.g., a store inside a mall)
+ */
+export interface ParentPlaceDTO {
+  aliasName: string;
+  name: string;
+  addressFormatted?: string;
+}
+
 export interface PlaceResponse {
   profile: PlaceProfileDTO;
   aliasName: string;
@@ -47,6 +56,10 @@ export interface PlaceResponse {
   openingHours: Record<number, OpeningHourResponse[]>;
   isFollowing: boolean;
   followersCount: number;
+
+  // Parent place relationship
+  parentPlace?: ParentPlaceDTO;
+  isAddressInherited: boolean;
 
   // Convenience getters for backwards compatibility
   name?: string;

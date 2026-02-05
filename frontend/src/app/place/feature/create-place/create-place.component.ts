@@ -5,13 +5,30 @@ import { NavigationService } from 'src/app/shared/data-access/navigation.service
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageConfigModel } from "../../../page/data-access/model/page-config.model";
 import { FormConfigModel } from "../../../form/data-access/model/form-config.model";
-import { Observable, of } from "rxjs";
+import { Observable, of, forkJoin, map, catchError } from "rxjs";
 import { DynamicPageComponent } from "../../../page/ui/dynamic-page/dynamic-page.component";
 import { CategoryService } from "../../../category/data-access/category.service";
 import { CountryService } from "../../../country/data-access/country.service";
 import { GeocodingService } from "../../../geocoding/data-access/geocoding.service";
 import { RegionService } from "../../../region/data-access/region.service";
 import { NewAddressDto } from "../../../address/data-access/model/new-address.dto";
+import { SearchService } from "../../../search/data-access/search.service";
+
+/**
+ * Unified location result that can be either a Place (parent) or a geocoded Address
+ */
+export interface LocationResult {
+  /** Display name: place name + address for places, just address for geocoded */
+  displayName: string;
+  /** Secondary line for display (address for places, empty for geocoded) */
+  displaySecondary: string;
+  /** True if this is an existing Place, false if geocoded address */
+  isPlace: boolean;
+  /** Place alias name (only for places - will be used as parent) */
+  placeAliasName?: string;
+  /** Full geocoding data (only for new addresses) */
+  geocodingData?: any;
+}
 
 @Component({
   selector: 'app-create-place',
@@ -80,9 +97,7 @@ export class CreatePlaceComponent {
         },
         trackBy: 'countryCode',
         displayBy: 'name',
-        validators: [
-          { type: 'required' }
-        ]
+        hintText: 'Selecione o país para buscar localizações'
       },
       {
         name: 'region',
@@ -104,64 +119,25 @@ export class CreatePlaceComponent {
           }
         },
         trackBy: 'regionShortCode',
-        displayBy: 'name',
-        validators: [
-          { type: 'required' }
-        ]
+        displayBy: 'name'
       },
       {
-        name: 'address',
+        name: 'location',
         type: 'autocomplete',
-        label: 'Endereço',
+        label: 'Localização',
         iconPrefix: 'place',
         appearance: 'fill',
-        row: 'address-row',
         dependsOn: ['country', 'region'],
         disabled: true,
+        placeholder: 'Buscar lugar existente ou digitar endereço...',
         dataSource: {
           type: 'remote-search',
-          search: (query: string, dependencies?: { [key: string]: any }) => {
-            const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2;
-            const regionShortCode = dependencies?.['region']?.regionShortCode;
-            if (!query) {
-              return of([]);
-            }
-            if (!countryCodeAlpha2) {
-              return of([]);
-            }
-            if (!regionShortCode) {
-              return of([]);
-            }
-            return this.geocodingService.forwardGeocoding(
-              query,
-              countryCodeAlpha2.toLowerCase(),
-              regionShortCode.toLowerCase(),
-              'street',
-            );
-          }
+          search: (query: string, dependencies?: { [key: string]: any }) =>
+            this.searchUnifiedLocations(query, dependencies)
         },
-        trackBy: 'fullAddress',
-        displayBy: 'fullAddress',
-      },
-      {
-        name: 'locationPicker',
-        type: 'map',
-        label: 'Encontre no mapa',
-        dependsOn: 'region',
-        disabled: true,
-        dataSource: {
-          type: 'reverse-geocode',
-          search: (lng: number, lat: number) =>
-            this.geocodingService.reverseGeocoding(
-              lng, lat,
-              undefined,
-              'country,region,postcode,district,place,locality,neighborhood,street,address'
-            )
-        },
-        mapUpdateFields: {
-          fullAddress: 'address',
-          place: 'city',
-        }
+        trackBy: 'displayName',
+        displayBy: 'displayName',
+        hintText: 'Selecione um lugar existente (será o lugar pai) ou um novo endereço'
       },
       {
         name: 'isCommercial',
@@ -201,8 +177,63 @@ export class CreatePlaceComponent {
   private geocodingService = inject(GeocodingService);
   private countryService = inject(CountryService);
   private regionService = inject(RegionService);
+  private searchService = inject(SearchService);
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
+
+  /**
+   * Unified search that combines:
+   * 1. Places from Elasticsearch (existing registered places - will be used as parent)
+   * 2. Addresses from Geocoding API (new addresses)
+   */
+  private searchUnifiedLocations(query: string, dependencies?: { [key: string]: any }): Observable<LocationResult[]> {
+    if (!query || query.trim().length < 2) {
+      return of([]);
+    }
+
+    const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2;
+    const regionShortCode = dependencies?.['region']?.regionShortCode;
+
+    // Search places from Elasticsearch (always)
+    const places$ = this.searchService.autoSuggestionSearch(query, 0).pipe(
+      map(response => {
+        const places = (response.results || []).filter((item: any) => item.type === 'places');
+        return places.map((place: any): LocationResult => ({
+          displayName: place.addressFormatted
+            ? `${place.name} - ${place.addressFormatted}`
+            : place.name,
+          displaySecondary: place.addressFormatted || '',
+          isPlace: true,
+          placeAliasName: place.aliasName
+        }));
+      }),
+      catchError(() => of([]))
+    );
+
+    // Search addresses from Geocoding API (only if country and region are selected)
+    let geocoding$: Observable<LocationResult[]> = of([]);
+    if (countryCodeAlpha2 && regionShortCode) {
+      geocoding$ = this.geocodingService.forwardGeocoding(
+        query,
+        countryCodeAlpha2.toLowerCase(),
+        regionShortCode.toLowerCase(),
+        'street'
+      ).pipe(
+        map(addresses => addresses.map((addr: any): LocationResult => ({
+          displayName: addr.fullAddress,
+          displaySecondary: '',
+          isPlace: false,
+          geocodingData: addr
+        }))),
+        catchError(() => of([]))
+      );
+    }
+
+    // Combine both results: places first, then geocoded addresses
+    return forkJoin([places$, geocoding$]).pipe(
+      map(([places, addresses]) => [...places, ...addresses])
+    );
+  }
 
   public saveData = (data: any): Observable<any> => {
     const placeDto: NewPlaceDto = this.transformFormData(data);
@@ -210,27 +241,40 @@ export class CreatePlaceComponent {
   };
 
   private transformFormData(data: any): NewPlaceDto {
-    const addressSuggestion = data.address;
-    let streetName = '';
-    if (addressSuggestion?.featureType === 'street') {
-      streetName = addressSuggestion.name;
-    }
-    let newAddress: NewAddressDto | undefined = undefined;
-    if (addressSuggestion && typeof addressSuggestion === 'object') {
-      const context = addressSuggestion.context || {};
-      newAddress = {
-        latitude: addressSuggestion.latitude,
-        longitude: addressSuggestion.longitude,
-        countryCode: data.country?.countryCode,
-        regionCode: data.region?.regionCode,
-        formattedAddress: addressSuggestion.fullAddress,
-        streetName: streetName,
-        postalCode: context.postcode?.name,
-        districtName: context.district?.name,
-        cityName: context.place?.name,
-        localityName: context.locality?.name,
-        neighborhoodName: context.neighborhood?.name
-      };
+    // Extract location data from the unified location field
+    const location: LocationResult | undefined = data?.location;
+
+    let parentPlaceAliasName: string | undefined;
+    let newAddress: NewAddressDto | undefined;
+
+    if (location) {
+      if (location.isPlace) {
+        // User selected an existing place - this becomes the parent place
+        parentPlaceAliasName = location.placeAliasName;
+      } else if (location.geocodingData) {
+        // User selected a geocoded address - build the address DTO
+        const geo = location.geocodingData;
+        const context = geo.context || {};
+
+        let streetName = '';
+        if (geo.featureType === 'street') {
+          streetName = geo.name;
+        }
+
+        newAddress = {
+          latitude: geo.latitude,
+          longitude: geo.longitude,
+          countryCode: data.country?.countryCode,
+          regionCode: data.region?.regionCode,
+          formattedAddress: geo.fullAddress,
+          streetName: streetName,
+          postalCode: context.postcode?.name,
+          districtName: context.district?.name,
+          cityName: context.place?.name,
+          localityName: context.locality?.name,
+          neighborhoodName: context.neighborhood?.name
+        };
+      }
     }
 
     return {
@@ -242,7 +286,8 @@ export class CreatePlaceComponent {
       isMobile: !!data.isMobile,
       isNature: !!data.isNature,
       isResidence: !!data.isResidence,
-      isPublicSpace: !!data.isPublicSpace
+      isPublicSpace: !!data.isPublicSpace,
+      parentPlaceAliasName: parentPlaceAliasName
     };
   }
 

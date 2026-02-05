@@ -119,4 +119,12 @@ public class PlaceEntity implements Serializable {
     @Valid
     private ReviewSummaryEmbeddable reviewSummary = new ReviewSummaryEmbeddable();
 
+    /**
+     * (Optional) The parent place of this place.
+     * Used for hierarchical relationships (e.g., a store inside a mall, a food truck in a parking lot).
+     */
+    @JoinColumn(name = "parent_place_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private PlaceEntity parentPlaceEntity;
+
 }

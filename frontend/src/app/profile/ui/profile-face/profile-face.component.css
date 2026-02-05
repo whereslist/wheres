@@ -109,6 +109,24 @@
  }
 
 
+ .profile-parent-place {
+   font-size: 0.9375rem;
+   display: flex;
+   align-items: center;
+   color: #4a4a4a;
+   line-height: 1.5;
+   padding: 8px 12px;
+   background: #f8f9fa;
+   border-radius: 8px;
+   border: 1px solid #e9ecef;
+
+   mat-icon {
+     font-size: 20px;
+     margin-right: 8px;
+     color: #6b6b6b;
+   }
+ }
+
  .profile-address {
    font-size: 0.9375rem;
    display: flex;
@@ -265,6 +283,10 @@
    .profile-address {
      justify-content: center;
      /* Centraliza o ícone e o texto do endereço */
+   }
+
+   .profile-parent-place {
+     justify-content: center;
    }
 
    .event-time-indicator {

@@ -35,9 +35,11 @@ public interface PlaceMapper {
     @Mapping(source = "addressEntity", target = "address")
     @Mapping(source = "categoryEntity", target = "category")
     @Mapping(source = "reviewSummary", target = "reviewSummary")
+    @Mapping(source = "parentPlaceEntity", target = "parentPlace")
     Place toDomain(PlaceEntity entity);
 
     @InheritInverseConfiguration
+    @Mapping(source = "parentPlace", target = "parentPlaceEntity")
     PlaceEntity toEntity(Place place);
 
 }
