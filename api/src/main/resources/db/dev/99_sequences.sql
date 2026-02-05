@@ -1,4 +1,2 @@
-ALTER TABLE aliases ALTER COLUMN id RESTART WITH 2;
-ALTER TABLE account_security_details ALTER COLUMN id RESTART WITH 2;
-ALTER TABLE account_preferences ALTER COLUMN id RESTART WITH 2;
+-- Reset sequences for tables with manual ID inserts
 ALTER TABLE cities ALTER COLUMN id RESTART WITH 2;

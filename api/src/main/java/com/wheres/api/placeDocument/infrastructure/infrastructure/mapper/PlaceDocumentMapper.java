@@ -24,7 +24,7 @@ public interface PlaceDocumentMapper {
     @Mapping(source = "place.alias.aliasName", target = "aliasName")
     @Mapping(source = "place.id", target = "id")
     @Mapping(source = "place", target = "category", qualifiedByName = "mapCategory")
-    @Mapping(source = "place.address.formattedAddress", target = "address")
+    @Mapping(source = "place", target = "address", qualifiedByName = "mapAddress")
     @Mapping(source = "place.reviewSummary", target = "rating", qualifiedByName = "mapRating")
     @Mapping(source = "place.reviewSummary", target = "priceRange", qualifiedByName = "mapPriceRange")
     @Mapping(source = "followerCount", target = "followerCount")
@@ -37,6 +37,14 @@ public interface PlaceDocumentMapper {
         }
         // Use English locale as default for indexing
         return place.getCategory().getName(Locale.ENGLISH);
+    }
+
+    @Named("mapAddress")
+    default String mapAddress(Place place) {
+        if (place.getAddress() == null) {
+            return null;
+        }
+        return place.getAddress().getFormattedAddress();
     }
 
     @Named("mapRating")

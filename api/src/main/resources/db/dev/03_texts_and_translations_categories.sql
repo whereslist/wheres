@@ -65,9 +65,15 @@ VALUES ('40ed11fb-7396-450d-bdb9-d58c1417ad58', 'pt-BR', '858e2ea0-0aa6-478a-b18
 -- =========== TEXTS FOR CATEGORIES ===========
 INSERT INTO texts (id, default_text)
 VALUES ('2dd6ea4f-76ba-4cf9-98e5-168a75896d29', 'Agriculture'),
-       ('e02d95c6-853a-4fe9-8ed2-55284549b91b', 'Water');
+       ('e02d95c6-853a-4fe9-8ed2-55284549b91b', 'Water'),
+       ('a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d', 'Detective Agency'),
+       ('b2c3d4e5-f6a7-5b6c-9d0e-1f2a3b4c5d6e', 'Restaurant'),
+       ('c3d4e5f6-a7b8-6c7d-0e1f-2a3b4c5d6e7f', 'Mansion');
 
 -- =========== TRANSLATIONS FOR CATEGORIES (pt-BR) ===========
 INSERT INTO translations(id, language_id, text_id, name)
 VALUES ('20189af2-9fdb-408c-986f-58fe511b0597', 'pt-BR', '2dd6ea4f-76ba-4cf9-98e5-168a75896d29', 'Agricultura'),
-       ('1a2e0dc6-9fdf-4098-9da3-b9333ac17ae0', 'pt-BR', 'e02d95c6-853a-4fe9-8ed2-55284549b91b', 'Água');
+       ('1a2e0dc6-9fdf-4098-9da3-b9333ac17ae0', 'pt-BR', 'e02d95c6-853a-4fe9-8ed2-55284549b91b', 'Água'),
+       ('d4e5f6a7-b8c9-7d8e-1f2a-3b4c5d6e7f8a', 'pt-BR', 'a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d', 'Agência de Detetives'),
+       ('e5f6a7b8-c9d0-8e9f-2a3b-4c5d6e7f8a9b', 'pt-BR', 'b2c3d4e5-f6a7-5b6c-9d0e-1f2a3b4c5d6e', 'Restaurante'),
+       ('f6a7b8c9-d0e1-9f0a-3b4c-5d6e7f8a9b0c', 'pt-BR', 'c3d4e5f6-a7b8-6c7d-0e1f-2a3b4c5d6e7f', 'Mansão');

@@ -63,7 +63,7 @@ public class PlacePresenter {
                 profileDto,
                 place.getAliasName(),
                 place.getCategoryName(currentUserLocale),
-                place.getAddress().getFormattedAddress(),
+                place.getAddress() != null ? place.getAddress().getFormattedAddress() : null,
                 addressDto,
                 place.isOpen(),
                 filterDto,

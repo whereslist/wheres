@@ -33,4 +33,7 @@ VALUES ('d3a89ff9-18a1-4b26-9720-ffd40298a64c', '858e2ea0-0aa6-478a-b183-a80dabb
 -- =========== CATEGORIES ===========
 INSERT INTO categories (id, section_category_id, text_id)
 VALUES ('7e33b0db-17f9-4efd-8434-a97f41350f80', 'd3a89ff9-18a1-4b26-9720-ffd40298a64c','2dd6ea4f-76ba-4cf9-98e5-168a75896d29'),
-       ('4f7d01b1-bb2d-4629-bde4-75d634deb7ce', '051cb9f2-c1dd-448a-9148-699a78848dab','e02d95c6-853a-4fe9-8ed2-55284549b91b');
+       ('4f7d01b1-bb2d-4629-bde4-75d634deb7ce', '051cb9f2-c1dd-448a-9148-699a78848dab','e02d95c6-853a-4fe9-8ed2-55284549b91b'),
+       ('1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d', 'd0756ed9-2816-4cc1-ae35-2395f94fe3a2','a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d'),
+       ('2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e', '22140db4-a5fb-4260-842f-caf8cc9095d5','b2c3d4e5-f6a7-5b6c-9d0e-1f2a3b4c5d6e'),
+       ('3c4d5e6f-7a8b-9c0d-1e2f-3a4b5c6d7e8f', 'fb176981-8353-4375-8ed1-2da233e41600','c3d4e5f6-a7b8-6c7d-0e1f-2a3b4c5d6e7f');

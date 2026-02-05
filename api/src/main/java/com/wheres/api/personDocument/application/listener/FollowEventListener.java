@@ -47,23 +47,31 @@ public class FollowEventListener {
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     @TransactionalEventListener
     public void handleFollowCreatedEvent(FollowCreatedEvent event) {
-        logger.info("FollowCreatedEvent received: followerId={}, targetType={}, targetId={}",
-            event.followerId(), event.targetType(), event.targetId());
-        // Reindex target (update followerCount)
-        reindexTarget(event.targetType(), event.targetId());
-        // Reindex follower (update followingCount)
-        reindexPersonById(event.followerId());
+        try {
+            logger.info("FollowCreatedEvent received: followerId={}, targetType={}, targetId={}",
+                event.followerId(), event.targetType(), event.targetId());
+            // Reindex target (update followerCount)
+            reindexTarget(event.targetType(), event.targetId());
+            // Reindex follower (update followingCount)
+            reindexPersonById(event.followerId());
+        } catch (Exception e) {
+            logger.error("Failed to handle FollowCreatedEvent: {}", e.getMessage());
+        }
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     @TransactionalEventListener
     public void handleFollowRemovedEvent(FollowRemovedEvent event) {
-        logger.info("FollowRemovedEvent received: followerId={}, targetType={}, targetId={}",
-            event.followerId(), event.targetType(), event.targetId());
-        // Reindex target (update followerCount)
-        reindexTarget(event.targetType(), event.targetId());
-        // Reindex follower (update followingCount)
-        reindexPersonById(event.followerId());
+        try {
+            logger.info("FollowRemovedEvent received: followerId={}, targetType={}, targetId={}",
+                event.followerId(), event.targetType(), event.targetId());
+            // Reindex target (update followerCount)
+            reindexTarget(event.targetType(), event.targetId());
+            // Reindex follower (update followingCount)
+            reindexPersonById(event.followerId());
+        } catch (Exception e) {
+            logger.error("Failed to handle FollowRemovedEvent: {}", e.getMessage());
+        }
     }
 
     private void reindexTarget(TargetType targetType, UUID targetId) {

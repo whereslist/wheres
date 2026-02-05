@@ -30,6 +30,8 @@ services:
       - xpack.security.http.ssl.enabled=false
       # Sets the license type. 'basic' is free.
       - xpack.license.self_generated.type=${ELASTIC_LICENSE}
+      # Disable disk watermarks for development (allows ES to work with low disk space)
+      - cluster.routing.allocation.disk.threshold_enabled=false
     # Sets a memory limit for the container to prevent it from consuming all host resources.
     mem_limit: ${ELASTIC_MEM_LIMIT}
     ulimits:

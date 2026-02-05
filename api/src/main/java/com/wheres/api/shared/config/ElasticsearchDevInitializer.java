@@ -24,6 +24,7 @@ import org.springframework.data.elasticsearch.core.mapping.ElasticsearchPersiste
 import org.springframework.data.elasticsearch.core.mapping.ElasticsearchPersistentProperty;
 import org.springframework.data.mapping.context.MappingContext;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -64,9 +65,15 @@ public class ElasticsearchDevInitializer {
 
     @EventListener(ApplicationReadyEvent.class)
     @Order(Ordered.LOWEST_PRECEDENCE)
+    @Transactional(readOnly = true)
     public void runAfterStartup() {
-        recreateIndices();
-        synchronizeData();
+        try {
+            recreateIndices();
+            synchronizeData();
+        } catch (Exception e) {
+            logger.error("Failed to synchronize data to Elasticsearch. The application will continue without search functionality. Error: {}", e.getMessage());
+            logger.warn("You can manually trigger re-indexing by restarting the application when Elasticsearch is fully available.");
+        }
     }
 
     private void recreateIndices() {
