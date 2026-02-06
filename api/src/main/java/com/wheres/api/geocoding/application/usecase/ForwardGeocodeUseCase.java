@@ -33,11 +33,24 @@ public class ForwardGeocodeUseCase {
                         return Collections.<GeocodingSuggestionDTO>emptyList();
                     }
                     log.debug("Mapping {} features from Mapbox response for query: '{}'", response.features().size(), query);
-                    return response.features().stream()
+                    var features = response.features().stream();
+                    if (regionCode != null && !regionCode.isBlank()) {
+                        features = features.filter(f -> matchesRegion(f, regionCode));
+                    }
+                    return features
                             .map(this::mapToSuggestionDTO)
                             .collect(Collectors.toList());
                 })
                 .defaultIfEmpty(Collections.emptyList());
+    }
+
+    private boolean matchesRegion(MapboxFeatureV6 feature, String regionCode) {
+        var props = feature.properties();
+        if (props == null || props.context() == null || props.context().region() == null) {
+            return false;
+        }
+        String featureRegionCode = props.context().region().regionCode();
+        return featureRegionCode != null && featureRegionCode.equalsIgnoreCase(regionCode);
     }
 
     /**

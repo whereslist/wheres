@@ -15,19 +15,18 @@ import { NewAddressDto } from "../../../address/data-access/model/new-address.dt
 import { SearchService } from "../../../search/data-access/search.service";
 
 /**
- * Unified location result that can be either a Place (parent) or a geocoded Address
+ * Unified location result: Place (parent), geocoded Address, or map click.
+ * Uses `fullAddress` as display property for compatibility with both
+ * autocomplete (LocationResult) and map picker (GeocodingSuggestionDto).
  */
 export interface LocationResult {
-  /** Display name: place name + address for places, just address for geocoded */
-  displayName: string;
-  /** Secondary line for display (address for places, empty for geocoded) */
+  fullAddress: string;
   displaySecondary: string;
-  /** True if this is an existing Place, false if geocoded address */
   isPlace: boolean;
-  /** Place alias name (only for places - will be used as parent) */
   placeAliasName?: string;
-  /** Full geocoding data (only for new addresses) */
   geocodingData?: any;
+  latitude?: number;
+  longitude?: number;
 }
 
 @Component({
@@ -135,9 +134,28 @@ export class CreatePlaceComponent {
           search: (query: string, dependencies?: { [key: string]: any }) =>
             this.searchUnifiedLocations(query, dependencies)
         },
-        trackBy: 'displayName',
-        displayBy: 'displayName',
-        hintText: 'Selecione um lugar existente (será o lugar pai) ou um novo endereço'
+        trackBy: 'fullAddress',
+        displayBy: 'fullAddress',
+        hintText: 'Selecione, clique no mapa, ou digite um endereço manualmente'
+      },
+      {
+        name: 'locationPicker',
+        type: 'map',
+        label: 'Encontre no mapa',
+        dependsOn: 'region',
+        disabled: true,
+        dataSource: {
+          type: 'reverse-geocode',
+          search: (lng: number, lat: number) =>
+            this.geocodingService.reverseGeocoding(
+              lng, lat,
+              undefined,
+              'country,region,postcode,district,place,locality,neighborhood,street,address'
+            )
+        },
+        mapUpdateFields: {
+          fullAddress: 'location',
+        }
       },
       {
         name: 'isCommercial',
@@ -199,7 +217,7 @@ export class CreatePlaceComponent {
       map(response => {
         const places = (response.results || []).filter((item: any) => item.type === 'places');
         return places.map((place: any): LocationResult => ({
-          displayName: place.addressFormatted
+          fullAddress: place.addressFormatted
             ? `${place.name} - ${place.addressFormatted}`
             : place.name,
           displaySecondary: place.addressFormatted || '',
@@ -220,10 +238,12 @@ export class CreatePlaceComponent {
         'street'
       ).pipe(
         map(addresses => addresses.map((addr: any): LocationResult => ({
-          displayName: addr.fullAddress,
+          fullAddress: addr.fullAddress,
           displaySecondary: '',
           isPlace: false,
-          geocodingData: addr
+          geocodingData: addr,
+          latitude: addr.latitude,
+          longitude: addr.longitude
         }))),
         catchError(() => of([]))
       );
@@ -240,41 +260,36 @@ export class CreatePlaceComponent {
     return this.placeService.create(placeDto);
   };
 
+  /**
+   * Handles 3 cases for the location field:
+   * 1. LocationResult object (from autocomplete) - has isPlace flag
+   * 2. GeocodingSuggestionDto object (from map click) - has featureType, no isPlace
+   * 3. Plain string (user typed free text without selecting) - manual address
+   */
   private transformFormData(data: any): NewPlaceDto {
-    // Extract location data from the unified location field
-    const location: LocationResult | undefined = data?.location;
+    const location = data?.location;
 
     let parentPlaceAliasName: string | undefined;
     let newAddress: NewAddressDto | undefined;
 
-    if (location) {
+    if (location && typeof location === 'object') {
       if (location.isPlace) {
-        // User selected an existing place - this becomes the parent place
+        // Case 1a: User selected an existing place from autocomplete
         parentPlaceAliasName = location.placeAliasName;
       } else if (location.geocodingData) {
-        // User selected a geocoded address - build the address DTO
-        const geo = location.geocodingData;
-        const context = geo.context || {};
-
-        let streetName = '';
-        if (geo.featureType === 'street') {
-          streetName = geo.name;
-        }
-
-        newAddress = {
-          latitude: geo.latitude,
-          longitude: geo.longitude,
-          countryCode: data.country?.countryCode,
-          regionCode: data.region?.regionCode,
-          formattedAddress: geo.fullAddress,
-          streetName: streetName,
-          postalCode: context.postcode?.name,
-          districtName: context.district?.name,
-          cityName: context.place?.name,
-          localityName: context.locality?.name,
-          neighborhoodName: context.neighborhood?.name
-        };
+        // Case 1b: User selected a geocoded address from autocomplete
+        newAddress = this.buildAddressFromGeocoding(location.geocodingData, data);
+      } else if (location.featureType) {
+        // Case 2: GeocodingSuggestionDto from map click (no isPlace, has featureType)
+        newAddress = this.buildAddressFromGeocoding(location, data);
       }
+    } else if (location && typeof location === 'string' && location.trim()) {
+      // Case 3: Free text - manual address without coordinates
+      newAddress = {
+        countryCode: data.country?.countryCode,
+        regionCode: data.region?.regionCode,
+        formattedAddress: location.trim()
+      };
     }
 
     return {
@@ -288,6 +303,29 @@ export class CreatePlaceComponent {
       isResidence: !!data.isResidence,
       isPublicSpace: !!data.isPublicSpace,
       parentPlaceAliasName: parentPlaceAliasName
+    };
+  }
+
+  private buildAddressFromGeocoding(geo: any, data: any): NewAddressDto {
+    const context = geo.context || {};
+
+    let streetName = '';
+    if (geo.featureType === 'street') {
+      streetName = geo.name;
+    }
+
+    return {
+      latitude: geo.latitude,
+      longitude: geo.longitude,
+      countryCode: data.country?.countryCode,
+      regionCode: data.region?.regionCode,
+      formattedAddress: geo.fullAddress,
+      streetName: streetName,
+      postalCode: context.postcode?.name,
+      districtName: context.district?.name,
+      cityName: context.place?.name,
+      localityName: context.locality?.name,
+      neighborhoodName: context.neighborhood?.name
     };
   }
 

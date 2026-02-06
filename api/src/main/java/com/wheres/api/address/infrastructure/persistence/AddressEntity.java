@@ -43,15 +43,15 @@ public class AddressEntity {
     private CountryEntity countryEntity;
 
     /**
-     * The latitude of the address.
+     * The latitude of the address (optional for manual addresses without geocoding).
      */
-    @Column(nullable = false, precision = 9, scale = 6)
+    @Column(precision = 9, scale = 6)
     private BigDecimal latitude;
 
     /**
-     * The longitude of the address.
+     * The longitude of the address (optional for manual addresses without geocoding).
      */
-    @Column(nullable = false, precision = 9, scale = 6)
+    @Column(precision = 9, scale = 6)
     private BigDecimal longitude;
 
     /**
