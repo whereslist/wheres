@@ -13,7 +13,7 @@
     </div>
 
     <!-- Connect button (only show if not current user) -->
-    @if (!isCurrentUser()) {
+    @if (!isCurrentUser() && this.isLoggedIn()) {
     <button class="connect-btn" [class.following]="isFollowing()" (click)="onConnect($event)">
       @if (isFollowing()) {
       <mat-icon>check</mat-icon>
