@@ -93,6 +93,16 @@ export class ProfileHeaderComponent {
     });
   }
 
+  getPlaceTypeHint(): string | null {
+    const filter = this.data?.filter;
+    if (!filter) return null;
+    const hints: string[] = [];
+    if (filter.isNature) hints.push('Natureza');
+    if (filter.isPublicSpace) hints.push('Espaço Público');
+    if (filter.isMobile) hints.push('Móvel');
+    return hints.length > 0 ? hints.join(' · ') : null;
+  }
+
   getStatusLabel(status: string): string {
     if (!status) return '';
     const labels: Record<string, string> = {

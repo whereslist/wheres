@@ -67,6 +67,16 @@ export class PlaceSearchCardComponent {
     return (this.result as PlaceSearchResultDto)?.isOpen;
   }
 
+  get placeTypeHint(): string | null {
+    const r = this.result as GeneralResponseDto;
+    if (!r) return null;
+    const hints: string[] = [];
+    if (r.isNature) hints.push('Natureza');
+    if (r.isPublicSpace) hints.push('Espaço Público');
+    if (r.isMobile) hints.push('Móvel');
+    return hints.length > 0 ? hints.join(' · ') : null;
+  }
+
   private isPlaceResult(result: GeneralResponseDto): result is PlaceSearchResultDto {
     // Backend returns 'places' (index name), frontend uses 'place'
     return result && (result.type === 'place' || result.type === 'places');

@@ -28,6 +28,11 @@ public interface PlaceDocumentMapper {
     @Mapping(source = "place.reviewSummary", target = "rating", qualifiedByName = "mapRating")
     @Mapping(source = "place.reviewSummary", target = "priceRange", qualifiedByName = "mapPriceRange")
     @Mapping(source = "followerCount", target = "followerCount")
+    @Mapping(source = "place.placeFilter.commercial", target = "commercial")
+    @Mapping(source = "place.placeFilter.mobile", target = "mobile")
+    @Mapping(source = "place.placeFilter.nature", target = "nature")
+    @Mapping(source = "place.placeFilter.residence", target = "residence")
+    @Mapping(source = "place.placeFilter.publicSpace", target = "publicSpace")
     PlaceDocument toDocument(Place place, Long followerCount);
     
     @Named("mapCategory")
@@ -41,10 +46,11 @@ public interface PlaceDocumentMapper {
 
     @Named("mapAddress")
     default String mapAddress(Place place) {
-        if (place.getAddress() == null) {
+        var address = place.getEffectiveAddress();
+        if (address == null) {
             return null;
         }
-        return place.getAddress().getFormattedAddress();
+        return address.getFormattedAddress();
     }
 
     @Named("mapRating")

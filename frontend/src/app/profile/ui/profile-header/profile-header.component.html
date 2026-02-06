@@ -11,10 +11,10 @@
         <!-- Profile Name -->
         {{ data.profile.name }}
 
-        <!-- Category -->
+        <!-- Category + Place Type -->
         @if (config.showCategory) {
         <span class="profile-category">
-          {{ data.category }}
+          {{ data.category }}@if (getPlaceTypeHint()) {<span class="place-type-hint"> · {{ getPlaceTypeHint() }}</span>}
         </span>
         }
 
@@ -30,23 +30,14 @@
     <div class="header-right-content">
       <div class="button-group">
 
-        <!-- Is Open Indicator (hidden for nature places) -->
-        @if (config.showIsOpen && !data.filter?.isNature) {
+        <!-- Is Open Indicator (hidden for pure nature places without commercial activity) -->
+        @if (config.showIsOpen && !(data.filter?.isNature && !data.filter?.isCommercial)) {
         <app-chip label="{{ data.isOpen ? 'Aberto' : 'Fechado' }}" [color]="data.isOpen ? '#e8f5e9' : '#ffebee'"
           [textColor]="data.isOpen ? '#2e7d32' : '#c62828'" [clickable]="true" tooltip="Ver horários"
           (clicked)="openOpeningHoursDialog()">
         </app-chip>
         }
 
-        @if (data.filter?.isNature) {
-        <app-chip label="Natureza" color="#E8F5E9" textColor="#2E7D32"></app-chip>
-        }
-        @if (data.filter?.isPublicSpace) {
-        <app-chip label="Espaço Público" color="#E3F2FD" textColor="#1565C0"></app-chip>
-        }
-        @if (data.filter?.isMobile) {
-        <app-chip label="Móvel" color="#FFF3E0" textColor="#E65100"></app-chip>
-        }
 
         @if(config.showStatus) {
         <app-chip [label]="getStatusLabel(data.status)" [color]="getStatusColor(data.status).bg"

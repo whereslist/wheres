@@ -17,6 +17,11 @@ export interface GeneralResponseDto {
   isOpen?: boolean;
   rating?: number;
   priceRange?: string;
+  isCommercial?: boolean;
+  isNature?: boolean;
+  isPublicSpace?: boolean;
+  isMobile?: boolean;
+  isResidence?: boolean;
 
   // Event-specific fields (optional, returned by backend for events)
   startDate?: string;

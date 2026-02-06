@@ -9,6 +9,7 @@ import com.wheres.api.category.domain.repository.CategoryRepository;
 import com.wheres.api.country.domain.entity.Country;
 import com.wheres.api.country.domain.repository.CountryRepository;
 import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.place.domain.model.PlaceFilter;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.region.domain.entity.Region;
 import com.wheres.api.region.domain.repository.RegionRepository;
@@ -33,6 +34,12 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
     private static final UUID DETECTIVE_AGENCY_CATEGORY_ID = UUID.fromString("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d");
     private static final UUID RESTAURANT_CATEGORY_ID = UUID.fromString("2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e");
     private static final UUID MANSION_CATEGORY_ID = UUID.fromString("3c4d5e6f-7a8b-9c0d-1e2f-3a4b5c6d7e8f");
+    private static final UUID MUSEUM_CATEGORY_ID = UUID.fromString("4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f9a");
+    private static final UUID BEACH_CATEGORY_ID = UUID.fromString("5e6f7a8b-9c0d-1e2f-3a4b-5c6d7e8f9a0b");
+    private static final UUID PARK_CATEGORY_ID = UUID.fromString("6f7a8b9c-0d1e-2f3a-4b5c-6d7e8f9a0b1c");
+    private static final UUID FOOD_STAND_CATEGORY_ID = UUID.fromString("7a8b9c0d-1e2f-3a4b-5c6d-7e8f9a0b1c2d");
+    private static final UUID TOUR_SERVICE_CATEGORY_ID = UUID.fromString("8b9c0d1e-2f3a-4b5c-6d7e-8f9a0b1c2d3e");
+    private static final UUID PUBLIC_SQUARE_CATEGORY_ID = UUID.fromString("9c0d1e2f-3a4b-5c6d-7e8f-9a0b1c2d3e4f");
 
     private static final String USA_COUNTRY_CODE = "USA";
     private static final String CALIFORNIA_REGION_CODE = "US-CA";
@@ -71,6 +78,18 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 .orElseThrow(() -> new RuntimeException("Restaurant category not found"));
         Category mansion = categoryRepository.findById(MANSION_CATEGORY_ID)
                 .orElseThrow(() -> new RuntimeException("Mansion category not found"));
+        Category museum = categoryRepository.findById(MUSEUM_CATEGORY_ID)
+                .orElseThrow(() -> new RuntimeException("Museum category not found"));
+        Category beach = categoryRepository.findById(BEACH_CATEGORY_ID)
+                .orElseThrow(() -> new RuntimeException("Beach category not found"));
+        Category park = categoryRepository.findById(PARK_CATEGORY_ID)
+                .orElseThrow(() -> new RuntimeException("Park category not found"));
+        Category foodStand = categoryRepository.findById(FOOD_STAND_CATEGORY_ID)
+                .orElseThrow(() -> new RuntimeException("Food Stand category not found"));
+        Category tourService = categoryRepository.findById(TOUR_SERVICE_CATEGORY_ID)
+                .orElseThrow(() -> new RuntimeException("Tour Service category not found"));
+        Category publicSquare = categoryRepository.findById(PUBLIC_SQUARE_CATEGORY_ID)
+                .orElseThrow(() -> new RuntimeException("Public Square category not found"));
 
         Country usa = countryRepository.findByCountryCode(USA_COUNTRY_CODE)
                 .orElseThrow(() -> new RuntimeException("USA country not found"));
@@ -79,7 +98,9 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
 
         int created = 0;
 
-        // Mystery Inc Headquarters
+        // --- Commercial places ---
+
+        // Mystery Inc Headquarters (commercial)
         created += createIfNotExists(
                 "mysteryinc",
                 "Mystery Inc.",
@@ -87,10 +108,11 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 detectiveAgency,
                 usa,
                 california,
-                "Crystal Cove, CA"
+                "Crystal Cove, CA",
+                PlaceFilter.builder().isCommercial(true).build()
         );
 
-        // The Malt Shop - where Shaggy and Scooby eat
+        // The Malt Shop - where Shaggy and Scooby eat (commercial)
         created += createIfNotExists(
                 "themaltshop",
                 "The Malt Shop",
@@ -98,10 +120,13 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 restaurant,
                 usa,
                 california,
-                "Crystal Cove, CA"
+                "Crystal Cove, CA",
+                PlaceFilter.builder().isCommercial(true).build()
         );
 
-        // Creepy Mansion - a typical Scooby-Doo haunted house
+        // --- Residence ---
+
+        // Creepy Mansion - a typical Scooby-Doo haunted house (residence)
         created += createIfNotExists(
                 "creepymansion",
                 "Creepy Old Mansion",
@@ -109,32 +134,104 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 mansion,
                 usa,
                 california,
-                "Outskirts of Crystal Cove, CA"
+                "Outskirts of Crystal Cove, CA",
+                PlaceFilter.builder().isResidence(true).build()
         );
 
-        // Crystal Cove Museum
-        Place museum = createIfNotExistsAndReturn(
+        // --- Public space ---
+
+        // Crystal Cove Museum (commercial + public space)
+        Place museumPlace = createIfNotExistsAndReturn(
                 "crystalcovemuseum",
                 "Crystal Cove Museum",
                 "Home to mysterious artifacts and the occasional villain in disguise.",
-                detectiveAgency,
+                museum,
                 usa,
                 california,
-                "Crystal Cove, CA"
+                "Crystal Cove, CA",
+                PlaceFilter.builder().isCommercial(true).isPublicSpace(true).build()
         );
-        if (museum != null) created++;
+        if (museumPlace != null) created++;
 
-        // Scooby Snack Stand - inside the Museum (demonstrates parent-child relationship)
-        // This place inherits the address from its parent (Crystal Cove Museum)
-        if (museum != null) {
+        // Scooby Snack Stand - inside the Museum (commercial, mobile - it's a cart!)
+        if (museumPlace != null) {
             created += createIfNotExistsWithParent(
                     "scoobyssnackstand",
                     "Scooby's Snack Stand",
                     "Zoinks! Get your Scooby Snacks here! Located inside the Crystal Cove Museum.",
-                    restaurant,
-                    museum
+                    foodStand,
+                    museumPlace,
+                    PlaceFilter.builder().isCommercial(true).isMobile(true).build()
             );
         }
+
+        // --- Nature ---
+
+        // Crystal Cove Beach (nature + public space)
+        created += createIfNotExists(
+                "crystalcovebeach",
+                "Crystal Cove Beach",
+                "The beach where the gang finds clues washed ashore. Watch out for sea monsters!",
+                beach,
+                usa,
+                california,
+                "Crystal Cove Beach, CA",
+                PlaceFilter.builder().isNature(true).isPublicSpace(true).build()
+        );
+
+        // Spooky Island Forest (nature)
+        created += createIfNotExists(
+                "spookyforest",
+                "Spooky Island Forest",
+                "A dense, foggy forest full of mysterious sounds. Scooby-Dooby-Doo, where are you?",
+                park,
+                usa,
+                california,
+                "Spooky Island, Crystal Cove, CA",
+                PlaceFilter.builder().isNature(true).build()
+        );
+
+        // --- Mobile ---
+
+        // The Mystery Machine (mobile + commercial)
+        created += createIfNotExists(
+                "mysterymachine",
+                "The Mystery Machine",
+                "The iconic van! Now offering mystery-solving tours around Crystal Cove.",
+                tourService,
+                usa,
+                california,
+                "Crystal Cove, CA",
+                PlaceFilter.builder().isCommercial(true).isMobile(true).build()
+        );
+
+        // --- Public space ---
+
+        // Crystal Cove Town Square (public space)
+        created += createIfNotExists(
+                "crystalcovesquare",
+                "Crystal Cove Town Square",
+                "The heart of Crystal Cove. Where villains are unmasked and mysteries are revealed!",
+                publicSquare,
+                usa,
+                california,
+                "Town Square, Crystal Cove, CA",
+                PlaceFilter.builder().isPublicSpace(true).build()
+        );
+
+        // --- Residence ---
+
+        // Rogers Residence (residence)
+        created += createIfNotExists(
+                "rogersresidence",
+                "Rogers Residence",
+                "Home sweet home for Shaggy and Scooby. The fridge is always empty.",
+                mansion,
+                usa,
+                california,
+                "Elm Street 42, Crystal Cove, CA",
+                PlaceFilter.builder().isResidence(true).build()
+        );
 
         if (created > 0) {
             logger.info("Created {} new test place(s)", created);
@@ -144,39 +241,40 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
     }
 
     private int createIfNotExists(String aliasName, String name, String description, Category category,
-                                   Country country, Region region, String formattedAddress) {
+                                   Country country, Region region, String formattedAddress, PlaceFilter filter) {
         if (placeRepository.findByAliasName(aliasName).isPresent()) {
             return 0;
         }
-        Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null);
+        Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null, filter);
         logger.info("Created test place: {} with alias @{} in {}", place.getName(), place.getAliasName(), formattedAddress);
         return 1;
     }
 
     private Place createIfNotExistsAndReturn(String aliasName, String name, String description, Category category,
-                                              Country country, Region region, String formattedAddress) {
+                                              Country country, Region region, String formattedAddress, PlaceFilter filter) {
         var existing = placeRepository.findByAliasName(aliasName);
         if (existing.isPresent()) {
             return existing.get();
         }
-        Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null);
+        Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null, filter);
         logger.info("Created test place: {} with alias @{} in {}", place.getName(), place.getAliasName(), formattedAddress);
         return place;
     }
 
     private int createIfNotExistsWithParent(String aliasName, String name, String description, Category category,
-                                            Place parentPlace) {
+                                            Place parentPlace, PlaceFilter filter) {
         if (placeRepository.findByAliasName(aliasName).isPresent()) {
             return 0;
         }
-        Place place = createTestPlaceWithParent(aliasName, name, description, category, parentPlace);
+        Place place = createTestPlaceWithParent(aliasName, name, description, category, parentPlace, filter);
         logger.info("Created test place: {} with alias @{} inside @{} (inherits address)",
                 place.getName(), place.getAliasName(), parentPlace.getAliasName());
         return 1;
     }
 
     private Place createTestPlace(String aliasName, String name, String description, Category category,
-                                  Country country, Region region, String formattedAddress, Place parentPlace) {
+                                  Country country, Region region, String formattedAddress, Place parentPlace,
+                                  PlaceFilter filter) {
         Alias alias = Alias.builder()
                 .aliasName(aliasName)
                 .aliasType(AliasType.PLACE)
@@ -202,6 +300,7 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 .category(category)
                 .address(savedAddress)
                 .parentPlace(parentPlace)
+                .placeFilter(filter)
                 .build();
 
         return placeRepository.save(place);
@@ -212,7 +311,7 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
      * Useful for places inside other places (e.g., food court in a mall).
      */
     private Place createTestPlaceWithParent(String aliasName, String name, String description,
-                                            Category category, Place parentPlace) {
+                                            Category category, Place parentPlace, PlaceFilter filter) {
         Alias alias = Alias.builder()
                 .aliasName(aliasName)
                 .aliasType(AliasType.PLACE)
@@ -229,6 +328,7 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 .profile(profile)
                 .category(category)
                 .parentPlace(parentPlace)
+                .placeFilter(filter)
                 .build();
 
         return placeRepository.save(place);

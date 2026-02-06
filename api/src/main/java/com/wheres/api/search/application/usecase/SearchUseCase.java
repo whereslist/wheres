@@ -24,8 +24,9 @@ public class SearchUseCase {
      * @param minRating Optional minimum rating filter (0-10)
      * @param priceRange Optional price range filter
      */
-    public SearchResults execute(String query, int page, String type, Boolean isOpen, 
-                                  Integer minRating, String priceRange) throws IOException {
-        return searchGateway.search(query, page, type, isOpen, minRating, priceRange);
+    public SearchResults execute(String query, int page, String type, Boolean isOpen,
+                                  Integer minRating, String priceRange,
+                                  Boolean isCommercial, Boolean isNature, Boolean isPublicSpace) throws IOException {
+        return searchGateway.search(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace);
     }
 }

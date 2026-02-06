@@ -42,8 +42,11 @@ public class SearchController {
             @RequestParam(name = "type", required = false) String type,
             @RequestParam(name = "isOpen", required = false) Boolean isOpen,
             @RequestParam(name = "minRating", required = false) Integer minRating,
-            @RequestParam(name = "priceRange", required = false) String priceRange) throws IOException {
-        var searchResults = searchUseCase.execute(query, page, type, isOpen, minRating, priceRange);
+            @RequestParam(name = "priceRange", required = false) String priceRange,
+            @RequestParam(name = "isCommercial", required = false) Boolean isCommercial,
+            @RequestParam(name = "isNature", required = false) Boolean isNature,
+            @RequestParam(name = "isPublicSpace", required = false) Boolean isPublicSpace) throws IOException {
+        var searchResults = searchUseCase.execute(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace);
         return searchPresenter.toGeneralDTO(searchResults);
     }
 

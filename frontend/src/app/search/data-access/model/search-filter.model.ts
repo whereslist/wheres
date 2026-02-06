@@ -11,6 +11,9 @@ export interface SearchFilter {
   isOpen?: boolean;
   minRating?: number;      // 0-10
   priceRange?: PriceRange;
+  isCommercial?: boolean;
+  isNature?: boolean;
+  isPublicSpace?: boolean;
   sortBy?: SearchSortOption;
 }
 

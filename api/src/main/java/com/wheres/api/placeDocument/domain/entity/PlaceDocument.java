@@ -25,4 +25,9 @@ public class PlaceDocument {
     private Integer rating;        // Score 0-10 from reviews
     private String priceRange;     // PriceRange enum as string
     private Long followerCount;    // Number of users following this place
+    private boolean commercial;
+    private boolean mobile;
+    private boolean nature;
+    private boolean residence;
+    private boolean publicSpace;
 }

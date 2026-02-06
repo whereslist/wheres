@@ -16,8 +16,9 @@ public interface SearchGateway {
      * @param minRating Optional minimum rating filter (0-10)
      * @param priceRange Optional price range filter
      */
-    SearchResults search(String query, int page, String type, Boolean isOpen, 
-                         Integer minRating, String priceRange) throws IOException;
+    SearchResults search(String query, int page, String type, Boolean isOpen,
+                         Integer minRating, String priceRange,
+                         Boolean isCommercial, Boolean isNature, Boolean isPublicSpace) throws IOException;
 
     SearchPlacesResults searchPlaces(String query, int page) throws IOException;
 }

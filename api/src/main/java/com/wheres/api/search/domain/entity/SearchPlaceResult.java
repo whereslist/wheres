@@ -9,5 +9,10 @@ public record SearchPlaceResult(
         String category,
         Integer rating,
         String priceRange,
-        Long followerCount
+        Long followerCount,
+        Boolean isCommercial,
+        Boolean isNature,
+        Boolean isPublicSpace,
+        Boolean isMobile,
+        Boolean isResidence
 ) {}

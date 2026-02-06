@@ -29,8 +29,10 @@
       }
     </mat-menu>
 
-    <!-- Open Status (for places) -->
-    @if (!currentFilter.entityType || currentFilter.entityType === 'place') {
+    <!-- Place-specific filters (only when type=place) -->
+    @if (currentFilter.entityType === 'place') {
+
+    <!-- Open Status -->
     <button mat-stroked-button [matMenuTriggerFor]="statusMenu" class="filter-btn">
       <mat-icon>access_time</mat-icon>
       {{ currentFilter.isOpen === true ? 'Aberto agora' : currentFilter.isOpen === false ? 'Fechado' : 'Status' }}
@@ -42,7 +44,7 @@
       <button mat-menu-item (click)="onOpenStatusChange(false)">Fechado</button>
     </mat-menu>
 
-    <!-- Rating Filter (for places) -->
+    <!-- Rating Filter -->
     <button mat-stroked-button [matMenuTriggerFor]="ratingMenu" class="filter-btn">
       <mat-icon>star</mat-icon>
       {{ getSelectedRatingLabel() }}
@@ -56,7 +58,7 @@
       }
     </mat-menu>
 
-    <!-- Price Range Filter (for places) -->
+    <!-- Price Range Filter -->
     <button mat-stroked-button [matMenuTriggerFor]="priceMenu" class="filter-btn">
       <mat-icon>attach_money</mat-icon>
       {{ getSelectedPriceLabel() }}
@@ -69,6 +71,29 @@
       </button>
       }
     </mat-menu>
+
+    <!-- Place Type Filter (grouped dropdown) -->
+    <button mat-stroked-button [matMenuTriggerFor]="placeTypeMenu" class="filter-btn"
+      [class.active]="hasPlaceTypeFilters()">
+      <mat-icon>filter_list</mat-icon>
+      {{ getPlaceTypeLabel() }}
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    <mat-menu #placeTypeMenu="matMenu">
+      <button mat-menu-item (click)="onPlaceTypeToggle('isCommercial')">
+        <mat-icon>{{ currentFilter.isCommercial ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
+        Comercial
+      </button>
+      <button mat-menu-item (click)="onPlaceTypeToggle('isNature')">
+        <mat-icon>{{ currentFilter.isNature ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
+        Natureza
+      </button>
+      <button mat-menu-item (click)="onPlaceTypeToggle('isPublicSpace')">
+        <mat-icon>{{ currentFilter.isPublicSpace ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
+        Espaço Público
+      </button>
+    </mat-menu>
+
     }
 
     <!-- Category Filter (if categories available) -->

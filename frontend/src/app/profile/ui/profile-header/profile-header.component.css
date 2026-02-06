@@ -31,6 +31,10 @@
   color: #6b6b6b;
 }
 
+.place-type-hint {
+  color: #999;
+}
+
 .header-right-content {
   display: flex;
   flex-direction: column;

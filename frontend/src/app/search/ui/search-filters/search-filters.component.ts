@@ -118,6 +118,30 @@ export class SearchFiltersComponent {
     this.filterChange.emit(newFilter);
   }
 
+  onPlaceTypeToggle(key: 'isCommercial' | 'isNature' | 'isPublicSpace'): void {
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      [key]: this.currentFilter[key] ? undefined : true
+    };
+    this.filterChange.emit(newFilter);
+  }
+
+  hasPlaceTypeFilters(): boolean {
+    return !!(
+      this.currentFilter.isCommercial ||
+      this.currentFilter.isNature ||
+      this.currentFilter.isPublicSpace
+    );
+  }
+
+  getPlaceTypeLabel(): string {
+    const active: string[] = [];
+    if (this.currentFilter.isCommercial) active.push('Comercial');
+    if (this.currentFilter.isNature) active.push('Natureza');
+    if (this.currentFilter.isPublicSpace) active.push('Espaço Público');
+    return active.length > 0 ? active.join(', ') : 'Tipo de lugar';
+  }
+
   clearFilters(): void {
     this.filterChange.emit({});
   }
@@ -129,7 +153,10 @@ export class SearchFiltersComponent {
       this.currentFilter.sortBy ||
       this.currentFilter.isOpen !== undefined ||
       this.currentFilter.minRating !== undefined ||
-      this.currentFilter.priceRange
+      this.currentFilter.priceRange ||
+      this.currentFilter.isCommercial !== undefined ||
+      this.currentFilter.isNature !== undefined ||
+      this.currentFilter.isPublicSpace !== undefined
     );
   }
 

@@ -31,6 +31,10 @@
   color: #FF5A5F;
 }
 
+.place-type-hint {
+  color: #9aa0a6;
+}
+
 .place-rating {
   display: inline-flex;
   align-items: center;

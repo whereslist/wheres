@@ -50,7 +50,12 @@ public class SearchPresenter {
                     result.isOpen(),
                     result.rating(),
                     result.priceRange(),
-                    result.followerCount()
+                    result.followerCount(),
+                    result.isCommercial(),
+                    result.isNature(),
+                    result.isPublicSpace(),
+                    result.isMobile(),
+                    result.isResidence()
             );
         }
 

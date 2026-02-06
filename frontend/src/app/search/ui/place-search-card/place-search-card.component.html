@@ -13,7 +13,7 @@
       @if (category) {
         <span class="place-category">
           <mat-icon>storefront</mat-icon>
-          {{ category }}
+          {{ category }}@if (placeTypeHint) {<span class="place-type-hint"> · {{ placeTypeHint }}</span>}
         </span>
       }
       @if (rating) {

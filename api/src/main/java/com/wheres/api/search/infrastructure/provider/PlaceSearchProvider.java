@@ -41,7 +41,12 @@ public class PlaceSearchProvider implements SearchProvider<SearchPlaceResult> {
                 (String) source.get("category"),
                 rating,
                 (String) source.get("priceRange"),
-                followerCount
+                followerCount,
+                (Boolean) source.get("commercial"),
+                (Boolean) source.get("nature"),
+                (Boolean) source.get("publicSpace"),
+                (Boolean) source.get("mobile"),
+                (Boolean) source.get("residence")
         );
     }
 }

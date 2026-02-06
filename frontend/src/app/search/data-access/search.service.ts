@@ -56,6 +56,15 @@ export class SearchService {
     if (filter.priceRange) {
       params = params.set('priceRange', filter.priceRange);
     }
+    if (filter.isCommercial !== undefined) {
+      params = params.set('isCommercial', filter.isCommercial.toString());
+    }
+    if (filter.isNature !== undefined) {
+      params = params.set('isNature', filter.isNature.toString());
+    }
+    if (filter.isPublicSpace !== undefined) {
+      params = params.set('isPublicSpace', filter.isPublicSpace.toString());
+    }
     if (filter.sortBy) {
       params = params.set('sortBy', filter.sortBy);
     }
