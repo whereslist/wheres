@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit, signal } from '@angular/core';
+import { Component, inject, Input, OnInit, signal, ViewChild } from '@angular/core';
 import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
 import { ProfileConfigModel } from "../../data-access/model/profile-config.model";
 import { SummaryReviewComponent } from "../../../review/ui/summary-review/summary-review.component";
@@ -14,6 +14,7 @@ import { PlaceService } from "../../../place/data-access/place.service";
 import { catchError, of } from "rxjs";
 import { DatePipe, LowerCasePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { ProfileMiniMapComponent } from '../profile-mini-map/profile-mini-map.component';
 
 @Component({
   selector: 'app-profile-face',
@@ -23,7 +24,8 @@ import { MatIconModule } from '@angular/material/icon';
     ButtonComponent,
     MatIconModule,
     LowerCasePipe,
-    DatePipe
+    DatePipe,
+    ProfileMiniMapComponent
   ],
   templateUrl: './profile-face.component.html',
   styleUrl: './profile-face.component.css'
@@ -32,6 +34,10 @@ export class ProfileFaceComponent implements OnInit {
 
   @Input() config!: ProfileConfigModel;
   @Input() data: any;
+
+  @ViewChild('miniMap') miniMap?: ProfileMiniMapComponent;
+
+  public readonly mapExpanded = signal(false);
 
   private profileState = inject(ProfileStateService);
   private dialog = inject(MatDialog);
@@ -53,6 +59,11 @@ export class ProfileFaceComponent implements OnInit {
     ).subscribe(review => {
       this._currentUserReview.set(review);
     });
+  }
+
+  public onAddressClick(): void {
+    this.miniMap?.toggle();
+    this.mapExpanded.set(this.miniMap?.expanded() ?? false);
   }
 
   public openReviewModal(): void {

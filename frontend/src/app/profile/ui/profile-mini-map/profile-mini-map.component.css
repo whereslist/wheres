@@ -1,0 +1,18 @@
+.mini-map-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out, margin-top 0.3s ease-in-out;
+  border-radius: 12px;
+  margin-top: 0;
+}
+
+.mini-map-wrapper.expanded {
+  max-height: 160px;
+  margin-top: 8px;
+}
+
+.mini-map-container {
+  height: 150px;
+  width: 100%;
+  border-radius: 12px;
+}

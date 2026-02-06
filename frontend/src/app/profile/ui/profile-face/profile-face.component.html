@@ -58,11 +58,33 @@
   <!-- Profile Address -->
   @if (config.showAddress && data.addressFormatted) {
   <div class="profile-address">
-    <app-button [link]="data.placeAliasName ? '/' + data.placeAliasName : undefined"
-      [icon]="data.placeAliasName ? 'store' : 'location_on'" [linkUnderline]="true" appearance="default"
+    @if (data.placeAliasName) {
+    <app-button [link]="'/' + data.placeAliasName"
+      icon="store" [linkUnderline]="true" appearance="default"
       [text]="data.addressFormatted">
     </app-button>
+    @if (data.address?.latitude && data.address?.longitude) {
+    <button class="mini-map-toggle" (click)="onAddressClick()"
+      [attr.aria-label]="mapExpanded() ? 'Ocultar mapa' : 'Mostrar mapa'"
+      [attr.aria-expanded]="mapExpanded()">
+      <mat-icon>{{ mapExpanded() ? 'expand_less' : 'expand_more' }}</mat-icon>
+    </button>
+    }
+    } @else {
+    <app-button
+      icon="location_on" [linkUnderline]="false" appearance="default"
+      [text]="data.addressFormatted"
+      (action)="onAddressClick()">
+    </app-button>
+    }
   </div>
+  @if (data.address?.latitude && data.address?.longitude) {
+  <app-profile-mini-map #miniMap
+    [latitude]="data.address.latitude"
+    [longitude]="data.address.longitude"
+    [label]="data.profile.name">
+  </app-profile-mini-map>
+  }
   }
 </div>
 
