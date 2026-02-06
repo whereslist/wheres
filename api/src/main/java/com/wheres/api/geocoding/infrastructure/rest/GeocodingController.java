@@ -33,15 +33,16 @@ public class GeocodingController {
             @RequestParam String q,
             @RequestParam(required = false) String countryCode,
             @RequestParam(required = false) String regionCode,
-            @RequestParam(required = false) String types
+            @RequestParam(required = false) String types,
+            @RequestParam(required = false) String language
     ) {
         if (q == null || q.isBlank()) {
             log.warn("Received address search request with empty query.");
             return Mono.just(ResponseEntity.badRequest().build());
         }
 
-        log.info("Starting address search for query='{}', countryCode='{}', regionCode='{}, types='{}'", q, countryCode, regionCode, types);
-        return forwardGeocodeUseCase.execute(q, countryCode, regionCode, types)
+        log.info("Starting address search for query='{}', countryCode='{}', regionCode='{}, types='{}', language='{}'", q, countryCode, regionCode, types, language);
+        return forwardGeocodeUseCase.execute(q, countryCode, regionCode, types, language)
                 .map(suggestions -> {
                             if (suggestions.isEmpty()) {
                                 log.info("No suggestions found for query: '{}'", q);
@@ -58,17 +59,18 @@ public class GeocodingController {
             @RequestParam Double longitude,
             @RequestParam Double latitude,
             @RequestParam(required = false) String country,
-            @RequestParam(required = false) String types
+            @RequestParam(required = false) String types,
+            @RequestParam(required = false) String language
     ) {
         if (longitude == null || latitude == null) {
             log.warn("Received reverse geocode request with missing coordinates.");
             return Mono.just(ResponseEntity.badRequest().build());
         }
 
-        log.info("Starting reverse geocode for coords=[{},{}], country='{}', types='{}'",
-                longitude, latitude, country, types);
+        log.info("Starting reverse geocode for coords=[{},{}], country='{}', types='{}', language='{}'",
+                longitude, latitude, country, types, language);
 
-        return reverseGeocodeUseCase.execute(longitude, latitude, country, types)
+        return reverseGeocodeUseCase.execute(longitude, latitude, country, types, language)
                 .map(suggestions -> {
                     if (suggestions.isEmpty()) {
                         log.info("No suggestions found for coords: [{},{}]", longitude, latitude);

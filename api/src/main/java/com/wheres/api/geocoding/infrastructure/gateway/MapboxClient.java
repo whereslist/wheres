@@ -35,7 +35,7 @@ public class MapboxClient implements GeocodingGateway {
         this.accessToken = accessToken;
     }
 
-    public Mono<MapboxResponseV6> search(String query, String countryCode, String regionCode, String types) {
+    public Mono<MapboxResponseV6> search(String query, String countryCode, String regionCode, String types, String language) {
         final String effectiveTypes = (types != null && !types.isBlank())
                 ? types
                 : "country,region,postcode,district,place,locality,neighborhood,street,address";
@@ -53,6 +53,9 @@ public class MapboxClient implements GeocodingGateway {
                             if (regionCode != null && !regionCode.isBlank()) {
                                 uriBuilder.queryParam("region", regionCode);
                             }
+                            if (language != null && !language.isBlank()) {
+                                uriBuilder.queryParam("language", language);
+                            }
                             return uriBuilder.build();
                         }
                 )
@@ -69,7 +72,7 @@ public class MapboxClient implements GeocodingGateway {
     }
 
     @Override
-    public Mono<MapboxResponseV6> reverse(Double longitude, Double latitude, String country, String types) {
+    public Mono<MapboxResponseV6> reverse(Double longitude, Double latitude, String country, String types, String language) {
         final String effectiveTypes = (types != null && !types.isBlank())
                 ? types
                 : "country,region,postcode,district,place,locality,neighborhood,street,address";
@@ -83,6 +86,9 @@ public class MapboxClient implements GeocodingGateway {
                                     .queryParam("types", effectiveTypes);
                             if (country != null && !country.isBlank()) {
                                 uriBuilder.queryParam("country", country);
+                            }
+                            if (language != null && !language.isBlank()) {
+                                uriBuilder.queryParam("language", language);
                             }
                             return uriBuilder.build();
                         }

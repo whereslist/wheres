@@ -44,8 +44,10 @@ export class ProfilePlaceComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.aliasName = this.route.snapshot.params['aliasName'];
-    this.profileState.loadProfile(this.aliasName, this.fetchData);
+    this.route.params.subscribe(params => {
+      this.aliasName = params['aliasName'];
+      this.profileState.loadProfile(this.aliasName, this.fetchData);
+    });
   }
 
   // 4. Defina as funções de "fetch" para cada painel

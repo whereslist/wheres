@@ -12,6 +12,7 @@ import { SearchService } from "../../../search/data-access/search.service";
 import { CountryService } from "../../../country/data-access/country.service";
 import { RegionService } from "../../../region/data-access/region.service";
 import { GeocodingService } from "../../../geocoding/data-access/geocoding.service";
+import { LocalStorageService } from "../../../shared/data-access/local-storage.service";
 
 export interface EventTypeOption {
   value: EventType;
@@ -52,6 +53,13 @@ export class CreateEventComponent {
   private countryService = inject(CountryService);
   private regionService = inject(RegionService);
   private geocodingService = inject(GeocodingService);
+  private localStorageService = inject(LocalStorageService);
+
+  private getMapboxLanguage(): string | undefined {
+    const wsLang = this.localStorageService.getItem('ws_lang');
+    if (!wsLang) return undefined;
+    return wsLang.split('-')[0];
+  }
 
   public readonly pageConfig: PageConfigModel = {
     type: 'details',
@@ -193,15 +201,14 @@ export class CreateEventComponent {
     const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2;
     const regionShortCode = dependencies?.['region']?.regionShortCode;
 
-    // Search places from Elasticsearch (always)
-    const places$ = this.searchService.autoSuggestionSearch(query, 0).pipe(
+    // Search places from Elasticsearch (only places)
+    const places$ = this.searchService.searchPlaces(query, 0).pipe(
       map(response => {
-        const places = (response.results || []).filter((item: any) => item.type === 'places');
-        return places.map((place: any): LocationResult => ({
-          fullAddress: place.addressFormatted
-            ? `${place.name} - ${place.addressFormatted}`
+        return (response.results || []).map((place: any): LocationResult => ({
+          fullAddress: place.address
+            ? `${place.name} - ${place.address}`
             : place.name,
-          displaySecondary: place.addressFormatted || '',
+          displaySecondary: place.address || '',
           isPlace: true,
           placeAliasName: place.aliasName
         }));
@@ -216,7 +223,8 @@ export class CreateEventComponent {
         query,
         countryCodeAlpha2.toLowerCase(),
         regionShortCode.toLowerCase(),
-        'street'
+        'street',
+        this.getMapboxLanguage()
       ).pipe(
         map(addresses => addresses.map((addr: any): LocationResult => ({
           fullAddress: addr.fullAddress,

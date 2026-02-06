@@ -13,6 +13,7 @@ import { GeocodingService } from "../../../geocoding/data-access/geocoding.servi
 import { RegionService } from "../../../region/data-access/region.service";
 import { NewAddressDto } from "../../../address/data-access/model/new-address.dto";
 import { SearchService } from "../../../search/data-access/search.service";
+import { LocalStorageService } from "../../../shared/data-access/local-storage.service";
 
 /**
  * Unified location result: Place (parent), geocoded Address, or map click.
@@ -150,7 +151,8 @@ export class CreatePlaceComponent {
             this.geocodingService.reverseGeocoding(
               lng, lat,
               undefined,
-              'country,region,postcode,district,place,locality,neighborhood,street,address'
+              'country,region,postcode,district,place,locality,neighborhood,street,address',
+              this.getMapboxLanguage()
             )
         },
         mapUpdateFields: {
@@ -196,8 +198,15 @@ export class CreatePlaceComponent {
   private countryService = inject(CountryService);
   private regionService = inject(RegionService);
   private searchService = inject(SearchService);
+  private localStorageService = inject(LocalStorageService);
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
+
+  private getMapboxLanguage(): string | undefined {
+    const wsLang = this.localStorageService.getItem('ws_lang');
+    if (!wsLang) return undefined;
+    return wsLang.split('-')[0];
+  }
 
   /**
    * Unified search that combines:
@@ -212,15 +221,14 @@ export class CreatePlaceComponent {
     const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2;
     const regionShortCode = dependencies?.['region']?.regionShortCode;
 
-    // Search places from Elasticsearch (always)
-    const places$ = this.searchService.autoSuggestionSearch(query, 0).pipe(
+    // Search places from Elasticsearch (only places)
+    const places$ = this.searchService.searchPlaces(query, 0).pipe(
       map(response => {
-        const places = (response.results || []).filter((item: any) => item.type === 'places');
-        return places.map((place: any): LocationResult => ({
-          fullAddress: place.addressFormatted
-            ? `${place.name} - ${place.addressFormatted}`
+        return (response.results || []).map((place: any): LocationResult => ({
+          fullAddress: place.address
+            ? `${place.name} - ${place.address}`
             : place.name,
-          displaySecondary: place.addressFormatted || '',
+          displaySecondary: place.address || '',
           isPlace: true,
           placeAliasName: place.aliasName
         }));
@@ -235,7 +243,8 @@ export class CreatePlaceComponent {
         query,
         countryCodeAlpha2.toLowerCase(),
         regionShortCode.toLowerCase(),
-        'street'
+        'street',
+        this.getMapboxLanguage()
       ).pipe(
         map(addresses => addresses.map((addr: any): LocationResult => ({
           fullAddress: addr.fullAddress,
