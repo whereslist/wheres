@@ -1,49 +1,47 @@
 package com.wheres.api.shared.enumerator;
 
+import java.math.BigDecimal;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
 /**
  * Enumeration representing different price ranges. These ranges are listed in
- * ascending order of price.
+ * ascending order of price, derived from average spent thresholds.
  *
  * @author Pedro Lucas
  * @since 1.0
  */
 public enum PriceRange {
-    /**
-     * Represents the "cheap" price range.
-     */
-    CHEAP("cheap"),
-    /**
-     * Represents the "economical" price range.
-     */
-    ECONOMICAL("economical"),
-    /**
-     * Represents the "fair" price range.
-     */
-    FAIR("fair"),
-    /**
-     * Represents the "affordable" price range.
-     */
-    AFFORDABLE("affordable"),
-    /**
-     * Represents the "refined" price range.
-     */
-    REFINED("refined"),
-    /**
-     * Represents the "high standard" price range.
-     */
-    HIGH_STANDARD("high_standard");
+    CHEAP("cheap", 0),
+    ECONOMICAL("economical", 1),
+    FAIR("fair", 2),
+    REFINED("refined", 3),
+    HIGH_STANDARD("high_standard", 4);
 
     private final String value;
+    private final int level; // Added level for ordinal comparison
 
-    PriceRange(String value) {
+    PriceRange(String value, int level) {
         this.value = value;
+        this.level = level;
     }
 
     public String getValue() {
         return value;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    // Static method to get PriceRange from level
+    public static PriceRange fromLevel(int level) {
+        for (PriceRange range : PriceRange.values()) {
+            if (range.level == level) {
+                return range;
+            }
+        }
+        throw new IllegalArgumentException("Invalid PriceRange level: " + level);
     }
 
     /**
@@ -56,4 +54,5 @@ public enum PriceRange {
         ResourceBundle bundle = ResourceBundle.getBundle("price_range", locale);
         return bundle.getString(this.value);
     }
+
 }

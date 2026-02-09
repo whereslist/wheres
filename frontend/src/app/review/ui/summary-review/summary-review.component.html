@@ -1,7 +1,7 @@
 <div class="profile-reviews clickable" (click)="onClick()">
 
     <span class="review-count">
-      {{ data.reviewSummary.reviews?.length || 0 }} avaliações
+      {{ data.reviewSummary.reviewsQuantity || 0 }} avaliações
     </span>
 
   @if (data.reviewSummary.score !== null) {

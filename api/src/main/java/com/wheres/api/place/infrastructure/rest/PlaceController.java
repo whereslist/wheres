@@ -9,10 +9,13 @@ import com.wheres.api.place.application.usecase.*;
 import com.wheres.api.place.infrastructure.presenter.PlacePresenter;
 import com.wheres.api.review.application.dto.NewReviewRequestDTO;
 import com.wheres.api.review.application.dto.ReviewDTO;
+import com.wheres.api.review.infrastructure.presenter.ReviewPresenter;
 import com.wheres.api.shared.validation.annotation.ValidImageFile;
 import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -38,7 +41,9 @@ public class PlaceController {
     private final GetMyReviewForPlaceUseCase getMyReviewForPlaceUseCase;
     private final DeletePlaceReviewUseCase deletePlaceReviewUseCase;
     private final DeletePlaceUseCase deletePlaceUseCase;
+    private final GetPlaceReviewsUseCase getPlaceReviewsUseCase;
     private final PlacePresenter placePresenter;
+    private final ReviewPresenter reviewPresenter;
 
     public PlaceController(FindPlaceByAliasNameUseCase findPlaceByAliasNameUseCase,
                            FindPlacesByOwnerUseCase findPlacesByOwnerUseCase,
@@ -51,7 +56,9 @@ public class PlaceController {
                            GetMyReviewForPlaceUseCase getMyReviewForPlaceUseCase,
                            DeletePlaceReviewUseCase deletePlaceReviewUseCase,
                            DeletePlaceUseCase deletePlaceUseCase,
-                           PlacePresenter placePresenter) {
+                           GetPlaceReviewsUseCase getPlaceReviewsUseCase,
+                           PlacePresenter placePresenter,
+                           ReviewPresenter reviewPresenter) {
         this.findPlaceByAliasNameUseCase = findPlaceByAliasNameUseCase;
         this.findPlacesByOwnerUseCase = findPlacesByOwnerUseCase;
         this.uploadPlacePhotoUseCase = uploadPlacePhotoUseCase;
@@ -63,7 +70,9 @@ public class PlaceController {
         this.getMyReviewForPlaceUseCase = getMyReviewForPlaceUseCase;
         this.deletePlaceReviewUseCase = deletePlaceReviewUseCase;
         this.deletePlaceUseCase = deletePlaceUseCase;
+        this.getPlaceReviewsUseCase = getPlaceReviewsUseCase;
         this.placePresenter = placePresenter;
+        this.reviewPresenter = reviewPresenter;
     }
 
     @GetMapping("/public/places/by-alias/{aliasName}")
@@ -121,6 +130,7 @@ public class PlaceController {
                 aliasName,
                 dto.rating(),
                 dto.commentary(),
+                dto.averageSpent(),
                 dto.priceRange()
         );
 
@@ -160,6 +170,16 @@ public class PlaceController {
         var result = updatePlaceAddressUseCase.execute(aliasName, addressDTO, accountId);
         var dto = placePresenter.toPlaceProfileResponseDTO(result, false);
         return ResponseEntity.ok(dto);
+    }
+
+    @GetMapping("/public/places/{aliasName}/reviews")
+    public ResponseEntity<Page<ReviewDTO>> getPlaceReviews(
+            @PathVariable(required = false) @NotBlank String aliasName,
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            @RequestParam(name = "size", defaultValue = "10") int size) {
+        var reviewsPage = getPlaceReviewsUseCase.execute(aliasName, PageRequest.of(page, size));
+        var dtoPage = reviewsPage.map(reviewPresenter::toReviewDTO);
+        return ResponseEntity.ok(dtoPage);
     }
 
 }

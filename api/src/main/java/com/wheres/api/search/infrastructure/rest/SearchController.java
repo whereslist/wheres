@@ -32,8 +32,8 @@ public class SearchController {
      * @param page Page number for pagination (0-indexed)
      * @param type Optional entity type filter: "place", "event", or "person"
      * @param isOpen Optional filter to show only open places (only applies when type=place or no type)
-     * @param minRating Optional minimum rating filter (0-10, only applies to places)
-     * @param priceRange Optional price range filter (CHEAP, ECONOMICAL, FAIR, AFFORDABLE, REFINED, HIGH_STANDARD)
+     * @param minRating Optional minimum rating filter (1-5, only applies to places)
+     * @param priceRange Optional price range filter (CHEAP, ECONOMICAL, FAIR, REFINED, HIGH_STANDARD)
      */
     @GetMapping("/public/search")
     public SearchGeneralResponseDTO autoSuggestionSearch(

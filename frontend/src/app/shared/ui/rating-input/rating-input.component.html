@@ -1,0 +1,12 @@
+<div class="rating-input" (mouseleave)="leaveStars()">
+  @for (star of stars; track star) {
+    <mat-icon
+      (mouseenter)="hoverStar(star)"
+      (click)="setRating(star)"
+      [class.selected]="rating >= star"
+      [class.hovered]="hoverRating >= star"
+    >
+      {{ getStarIcon(star) }}
+    </mat-icon>
+  }
+</div>

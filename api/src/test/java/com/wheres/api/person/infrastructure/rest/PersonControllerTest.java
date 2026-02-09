@@ -4,8 +4,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.person.application.dto.PersonOutput;
+import com.wheres.api.person.application.dto.PersonProfileResponseDTO; // Added missing import
+import com.wheres.api.shared.feature.application.dto.ProfileDTO; // Added ProfileDTO import
 import com.wheres.api.person.application.dto.PersonResponseDTO;
 import com.wheres.api.person.application.dto.UpdatePersonDetailsRequestDTO;
+import com.wheres.api.person.application.usecase.DeletePersonPhotoUseCase; // Added missing import
 import com.wheres.api.person.application.usecase.FindPersonByAliasUseCase;
 import com.wheres.api.person.application.usecase.UpdatePersonDetailsUseCase;
 import com.wheres.api.person.application.usecase.UploadPersonPhotoUseCase;
@@ -53,6 +56,8 @@ class PersonControllerTest {
     @MockitoBean
     private UploadPersonPhotoUseCase uploadPersonPhotoUseCase;
     @MockitoBean
+    private DeletePersonPhotoUseCase deletePersonPhotoUseCase; // Added missing MockitoBean
+    @MockitoBean
     private PersonPresenter personPresenter;
 
     @Test
@@ -61,7 +66,7 @@ class PersonControllerTest {
         // Arrange
         String alias = "test_alias";
         when(findPersonByAliasUseCase.execute(alias)).thenReturn(new PersonOutput(new Person(), false));
-        when(personPresenter.toPersonProfileResponseDTO(any(), false)).thenReturn(null); // DTO can be null for this check
+        when(personPresenter.toPersonProfileResponseDTO(any(), eq(false))).thenReturn(null); // DTO can be null for this check
 
         // Act & Assert
         mockMvc.perform(get("/api/public/persons/by-alias/{aliasName}", alias))
@@ -101,12 +106,29 @@ class PersonControllerTest {
         );
 
         when(getCurrentAccountUseCase.execute()).thenReturn(mockAccount);
-        when(personPresenter.toPersonResponseDTO(mockPerson)).thenReturn(mockDto);
+        // Create a mock ProfileDTO
+        ProfileDTO mockProfileDTO = new ProfileDTO(
+                "Current User",
+                "Description",
+                "http://example.com/photo.jpg"
+        );
+
+        // Mock the toPersonProfileResponseDTO method called by the controller
+        when(personPresenter.toPersonProfileResponseDTO(mockPerson, false)).thenReturn(
+                new PersonProfileResponseDTO(
+                        mockProfileDTO,
+                        "current_alias",
+                        LocalDate.now(), // Assuming a creation date
+                        false, // isFollowing
+                        10L,   // Assuming followersCount
+                        5L     // Assuming followingCount
+                )
+        );
 
         // Act & Assert
         mockMvc.perform(get("/api/auth/persons/me"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.name").value("Current User"))
+                .andExpect(jsonPath("$.profile.name").value("Current User")) // Corrected JSON path
                 .andExpect(jsonPath("$.aliasName").value("current_alias"));
     }
 

@@ -33,7 +33,8 @@ export class FormManager {
   handleSubmit(
     formConfig: FormConfigModel,
     saveDataFn: (data: any) => Observable<any>,
-    onSuccessFn?: () => void
+    onSuccessFn?: () => void,
+    onErrorFn?: () => void
   ): void {
     if (this.form.invalid) {
       this.formValidationService.validateAllFormFields(this.form);
@@ -66,7 +67,11 @@ export class FormManager {
         this.form.markAsPristine();
       },
       error: (err) => {
-        this._snackBar.open('Erro ao salvar.', 'Fechar');
+        if (onErrorFn) {
+          onErrorFn();
+        } else {
+          this._snackBar.open('Erro ao salvar.', 'Fechar');
+        }
         console.error(err);
       }
     });

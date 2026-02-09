@@ -71,6 +71,10 @@ export class FormFactoryService {
           return CustomValidators.matchFields(config.matchWith!);
         case 'passwordStrength':
           return CustomValidators.passwordStrength();
+        case 'min':
+          return Validators.min(config.value);
+        case 'max':
+          return Validators.max(config.value);
         default:
           throw new Error(`Validator type "${config.type}" is not supported.`);
       }

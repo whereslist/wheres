@@ -48,9 +48,12 @@ class UploadPersonPhotoUseCaseTest {
     @BeforeEach
     void setUp() {
         mockPerson = new Person();
+        mockPerson.setId(UUID.randomUUID()); // Added ID for mockPerson
         mockAccount = new Account();
         mockAccount.setId(UUID.randomUUID());
         mockAccount.setPerson(mockPerson);
+
+        // Moved accountRepository.save stubbing to where it's needed
     }
 
     @Nested
@@ -68,6 +71,14 @@ class UploadPersonPhotoUseCaseTest {
             String newPhotoPath = "persons/1/profile-photos/photo.jpg";
 
             when(storageGateway.uploadFile(any(), any())).thenReturn(newPhotoPath);
+            // Mock accountRepository.save to return the passed Account object with updated Person
+            when(accountRepository.save(any(Account.class))).thenAnswer(invocation -> {
+                Account account = invocation.getArgument(0);
+                if (account.getPerson() != null && account.getPerson().getId() == null) {
+                    account.getPerson().setId(UUID.randomUUID());
+                }
+                return account;
+            });
             ArgumentCaptor<Account> accountCaptor = ArgumentCaptor.forClass(Account.class);
 
             // Act
@@ -96,6 +107,14 @@ class UploadPersonPhotoUseCaseTest {
             String newPhotoPath = "persons/1/profile-photos/new_photo.png";
 
             when(storageGateway.uploadFile(any(), any())).thenReturn(newPhotoPath);
+            // Mock accountRepository.save to return the passed Account object with updated Person
+            when(accountRepository.save(any(Account.class))).thenAnswer(invocation -> {
+                Account account = invocation.getArgument(0);
+                if (account.getPerson() != null && account.getPerson().getId() == null) {
+                    account.getPerson().setId(UUID.randomUUID());
+                }
+                return account;
+            });
 
             // Act
             uploadPersonPhotoUseCase.execute(fileInput);

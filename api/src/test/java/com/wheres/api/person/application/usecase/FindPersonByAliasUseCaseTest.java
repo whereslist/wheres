@@ -1,6 +1,10 @@
 package com.wheres.api.person.application.usecase;
 
+import com.wheres.api.account.domain.entity.Account; // Added missing import
+import com.wheres.api.account.domain.gateway.AccountGateway; // Added missing import
 import com.wheres.api.person.application.dto.PersonOutput;
+import com.wheres.api.follow.domain.entity.TargetType; // Added missing import
+import com.wheres.api.follow.domain.repository.FollowRepository; // Added missing import
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.shared.exception.RecordNotFoundException;
@@ -12,10 +16,12 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import org.junit.jupiter.api.BeforeEach; // Added missing import
 import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any; // Added missing static import
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -27,6 +33,25 @@ class FindPersonByAliasUseCaseTest {
 
     @Mock
     private PersonRepository personRepository;
+
+    @Mock
+    private AccountGateway accountGateway; // Added mock
+
+    @Mock
+    private FollowRepository followRepository; // Added mock
+
+    private Account mockAccount;
+    private Person mockPerson;
+
+    @BeforeEach
+    void setUp() {
+        mockPerson = new Person();
+        mockPerson.setId(UUID.randomUUID());
+        mockAccount = new Account();
+        mockAccount.setId(UUID.randomUUID());
+        mockAccount.setPerson(mockPerson);
+        // Moved accountGateway.getSessionAccount() stubbing to where it's needed
+    }
 
     @Nested
     @DisplayName("Person Find By Alias Scenarios")
@@ -40,6 +65,8 @@ class FindPersonByAliasUseCaseTest {
             Person expectedPerson = new Person();
             expectedPerson.setId(UUID.randomUUID());
             when(personRepository.findByAliasName(aliasName)).thenReturn(Optional.of(expectedPerson));
+            when(accountGateway.getSessionAccount()).thenReturn(Optional.of(mockAccount)); // Added stubbing
+            when(followRepository.findByFollowerAndTarget(any(UUID.class), any(TargetType.class), any(UUID.class))).thenReturn(Optional.empty()); // Added stubbing
 
             // Act
             PersonOutput output = findPersonByAliasUseCase.execute(aliasName);

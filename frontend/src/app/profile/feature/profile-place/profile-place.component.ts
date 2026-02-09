@@ -1,18 +1,25 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from "@angular/router";
+import { Observable, map } from 'rxjs';
+
 import { PlaceService } from '../../../place/data-access/place.service';
+import { ReviewResponseDto } from '../../../review/data-access/model/review-response.dto';
 import { ProfileConfigModel } from "../../data-access/model/profile-config.model";
 import { ProfileData } from "../../data-access/model/profile-data";
-import { ProfileComponent } from "../../ui/profile/profile.component";
 import { ProfileTooth } from "../../data-access/model/profile-tooth.enum";
-import { ActivatedRoute } from "@angular/router";
 import { ProfileStateService } from "../../data-access/profile-state.service";
+import { PageModel } from '../../../shared/data-access/page.model';
+
+import { ProfileComponent } from "../../ui/profile/profile.component";
 import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
+import { ReviewCardComponent } from '../../../review/ui/review-card/review-card.component';
 
 @Component({
   selector: 'app-profile-place',
   imports: [
     ProfileComponent,
-    ProfilePanelLoaderComponent
+    ProfilePanelLoaderComponent,
+    ReviewCardComponent
   ],
   templateUrl: './profile-place.component.html',
   styleUrl: './profile-place.component.css'
@@ -54,6 +61,10 @@ export class ProfilePlaceComponent implements OnInit {
   // O 'panel-loader' chamará estas funções.
   // Elas já têm o 'aliasName' no escopo.
 
+  fetchReviewsFn = (page: number, size: number): Observable<PageModel<ReviewResponseDto>> => {
+    return this.placeService.getReviewsByAliasName(this.aliasName); // Directly return the PageModel
+  }
+
   // fetchProductsFn = (page: number, size: number): Observable<Page<any>> => {
   //   return this.productService.getProductsByAlias(this.aliasName, page, size);
   // }
@@ -61,5 +72,4 @@ export class ProfilePlaceComponent implements OnInit {
   // fetchServicesFn = (page: number, size: number): Observable<Page<any>> => {
   //   return this.serviceService.getServicesByAlias(this.aliasName, page, size);
   // }
-
 }

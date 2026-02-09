@@ -70,6 +70,7 @@ export interface FormFieldModel {
   /** The type of input control to render. */
   type:
   'text' |
+  'number' | // Added number type
   'date' |
   'datetime-local' |
   'password' |

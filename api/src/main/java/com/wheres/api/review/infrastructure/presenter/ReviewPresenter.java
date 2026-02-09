@@ -6,9 +6,12 @@ import com.wheres.api.review.application.dto.ReviewSummaryDTO;
 import com.wheres.api.review.application.dto.ReviewerDTO;
 import com.wheres.api.review.domain.entity.Review;
 import com.wheres.api.review.domain.entity.ReviewSummary;
+import com.wheres.api.shared.feature.application.dto.PriceDTO;
+import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
+import com.wheres.api.shared.enumerator.PriceRange;
 
 import java.time.Duration;
 import java.util.List;
@@ -25,22 +28,22 @@ public class ReviewPresenter {
 
     public ReviewSummaryDTO toReviewSummaryDTO(ReviewSummary summary) {
         if (summary == null) {
-            return new ReviewSummaryDTO(List.of(), null, null, null);
+            return new ReviewSummaryDTO(0, null, null, null, null); // Updated default values
         }
-
-        List<ReviewDTO> reviewDTOs = Optional.ofNullable(summary.getReviews())
-                .orElse(List.of())
-                .stream()
-                .map(this::toReviewDTO)
-                .toList();
 
         String priceRangeLabel = Optional.ofNullable(summary.getPriceRange())
                 .map(pr -> pr.getDescription(LocaleContextHolder.getLocale()))
                 .orElse(null);
 
+        PriceDTO averageSpentDTO = null;
+        if (summary.getAverageSpent() != null) {
+            averageSpentDTO = new PriceDTO(summary.getAverageSpent().getPrice(), summary.getAverageSpent().getCurrency());
+        }
+
         return new ReviewSummaryDTO(
-                reviewDTOs,
+                Optional.ofNullable(summary.getReviewsQuantity()).orElse(0),
                 summary.getScore(),
+                averageSpentDTO,
                 summary.getPriceRange(),
                 priceRangeLabel
         );
@@ -52,17 +55,13 @@ public class ReviewPresenter {
         }
 
         Person author = review.getPerson();
-        String personName = null;
-        String personPhotoUrl = null;
-        String personAliasName = null;
-
         ReviewerDTO reviewerDTO = null;
 
         if (author != null) {
-            personName = author.getProfile().getName();
-            personAliasName = author.getAliasName();
+            String personName = author.getProfile().getName();
+            String personAliasName = author.getAliasName();
             String authorPhotoPath = author.getProfile().getPhotoUrl();
-            personPhotoUrl = authorPhotoPath != null ? generateSecurePhotoUrl(authorPhotoPath) : null;
+            String personPhotoUrl = authorPhotoPath != null ? generateSecurePhotoUrl(authorPhotoPath) : null;
 
             reviewerDTO = new ReviewerDTO(
                     personName,
@@ -71,11 +70,18 @@ public class ReviewPresenter {
             );
         }
 
+        PriceDTO averageSpentDTO = null;
+        PriceEmbeddable averageSpentEmbeddable = review.getAverageSpent();
+        if (averageSpentEmbeddable != null) {
+            averageSpentDTO = new PriceDTO(averageSpentEmbeddable.getPrice(), averageSpentEmbeddable.getCurrency());
+        }
+
         return new ReviewDTO(
                 review.getId(),
                 review.getRating(),
-                review.getCommentary(),
                 review.getPriceRange(),
+                review.getCommentary(),
+                averageSpentDTO,
                 review.getCreatedAt(),
                 review.getUpdatedAt(),
                 reviewerDTO

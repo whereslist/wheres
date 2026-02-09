@@ -15,6 +15,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import java.util.UUID; // Added missing import
 import org.springframework.context.ApplicationEventPublisher;
 
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -37,10 +38,13 @@ class DeletePersonPhotoUseCaseTest {
     @BeforeEach
     void setUp() {
         mockPerson = new Person();
+        mockPerson.setId(UUID.randomUUID()); // Added ID
         mockAccount = new Account();
+        mockAccount.setId(UUID.randomUUID()); // Added ID
         mockAccount.setPerson(mockPerson);
 
         when(getCurrentAccountUseCase.execute()).thenReturn(mockAccount);
+        // Moved accountRepository.save stubbing to where it's needed
     }
 
     @Nested
@@ -54,6 +58,15 @@ class DeletePersonPhotoUseCaseTest {
             String photoPath = "photos/1/existing_photo.jpg";
             mockPerson.setPhotoUrl(photoPath);
             ArgumentCaptor<Account> accountCaptor = ArgumentCaptor.forClass(Account.class);
+
+            // Mock accountRepository.save to return the passed Account object with updated Person
+            when(accountRepository.save(any(Account.class))).thenAnswer(invocation -> {
+                Account account = invocation.getArgument(0);
+                if (account.getPerson() != null && account.getPerson().getId() == null) {
+                    account.getPerson().setId(UUID.randomUUID());
+                }
+                return account;
+            });
 
             // Act
             deletePersonPhotoUseCase.execute();

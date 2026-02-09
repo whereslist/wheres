@@ -48,9 +48,12 @@
 
       <!-- Outros painéis que você quer implementar -->
       @case (ProfileTooth.Review) {
-        <app-profile-panel-loader [panelType]="ProfileTooth.Review">
+        <app-profile-panel-loader
+          [panelType]="ProfileTooth.Review"
+          [fetchDataFn]="fetchReviewsFn"
+        >
           <ng-template #item let-review>
-            <div class="mock-card">Review: {{ review.commentary }}</div>
+            <app-review-card [review]="review"></app-review-card>
           </ng-template>
         </app-profile-panel-loader>
       }

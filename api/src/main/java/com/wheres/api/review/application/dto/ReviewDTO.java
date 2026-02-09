@@ -1,15 +1,18 @@
 package com.wheres.api.review.application.dto;
 
 import com.wheres.api.shared.enumerator.PriceRange;
+import com.wheres.api.shared.feature.application.dto.PriceDTO;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
 public record ReviewDTO(
         UUID id,
-        Integer rating,
-        String commentary,
+        Float rating,
         PriceRange priceRange,
+        String commentary,
+        PriceDTO averageSpent,
         LocalDate createdAt,
         LocalDate updatedAt,
         ReviewerDTO reviewer

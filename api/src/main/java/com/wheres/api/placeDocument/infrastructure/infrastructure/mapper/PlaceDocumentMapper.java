@@ -55,10 +55,11 @@ public interface PlaceDocumentMapper {
 
     @Named("mapRating")
     default Integer mapRating(ReviewSummary reviewSummary) {
-        if (reviewSummary == null) {
+        if (reviewSummary == null || reviewSummary.getScore() == null) {
             return null;
         }
-        return reviewSummary.getScore();
+        // Round the Double score to the nearest Integer for the PlaceDocument
+        return (int) Math.round(reviewSummary.getScore());
     }
 
     @Named("mapPriceRange")

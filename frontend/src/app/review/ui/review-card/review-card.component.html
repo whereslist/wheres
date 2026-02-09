@@ -1,0 +1,28 @@
+<div class="review-card">
+  <div class="reviewer-info">
+    @if (review.reviewer.avatarUrl) {
+      <img [src]="review.reviewer.avatarUrl" alt="Avatar" class="reviewer-avatar">
+    } @else {
+      <mat-icon class="reviewer-avatar-placeholder">account_circle</mat-icon>
+    }
+    <span class="reviewer-name">{{ review.reviewer.name || review.reviewer.aliasName }}</span>
+  </div>
+
+  <div class="review-details">
+    <app-rating-input [rating]="review.rating" [readonly]="true"></app-rating-input>
+    <div class="price-range">
+      @for (icon of getPriceRangeIcons(review.priceRange); track $index) {
+        <mat-icon>{{ icon }}</mat-icon>
+      }
+    </div>
+    @if (review.averageSpent !== null && review.averageSpent.price !== null && review.averageSpent.currency !== null) {
+      <div class="average-spent">
+        <span>Gasto médio: {{ review.averageSpent.price | currency:review.averageSpent.currency:'symbol':'1.2-2' }}</span>
+      </div>
+    }
+    <p class="comment">{{ review.comment }}</p>
+  </div>
+  <div class="review-meta">
+    <span class="created-at">{{ review.createdAt | date:'shortDate' }}</span>
+  </div>
+</div>

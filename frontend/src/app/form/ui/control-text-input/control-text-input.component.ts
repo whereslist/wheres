@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
+import {ChangeDetectionStrategy, Component, Input, OnInit} from '@angular/core';
 import {MatInputModule} from "@angular/material/input";
 import {FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {MatIconModule} from "@angular/material/icon";
@@ -18,7 +18,16 @@ import {IconComponent} from "../../../shared/ui/icon/icon.component";
   templateUrl: './control-text-input.component.html',
   styleUrl: './control-text-input.component.css'
 })
-export class ControlTextInputComponent {
+export class ControlTextInputComponent implements OnInit {
   @Input() formGroup!: FormGroup;
   @Input() field!: FormFieldModel;
+
+  public min?: number;
+
+  ngOnInit(): void {
+    const minValidator = this.field.validators?.find(v => v.type === 'min');
+    if (minValidator) {
+      this.min = minValidator.value;
+    }
+  }
 }

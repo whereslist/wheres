@@ -1,7 +1,5 @@
 package com.wheres.api;
 
-import com.wheres.api.personDocument.infrastructure.persistence.SpringDataElasticsearchPersonDocumentRepository;
-import com.wheres.api.placeDocument.infrastructure.infrastructure.persistence.SpringDataElasticsearchPlaceDocumentRepository;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -15,10 +13,6 @@ class WheresApplicationTests {
 
     @MockitoBean
     private RedisIndexedSessionRepository redisIndexedSessionRepository;
-    @MockitoBean
-    private SpringDataElasticsearchPersonDocumentRepository springDataElasticsearchPersonDocumentRepository;
-    @MockitoBean
-    private SpringDataElasticsearchPlaceDocumentRepository springDataElasticsearchPlaceDocumentRepository;
     @MockitoBean
     private StorageGateway storageGateway;
 

@@ -65,6 +65,15 @@ class UpdatePersonDetailsUseCaseTest {
 
         // Common arrangement for all tests
         when(getCurrentAccountUseCase.execute()).thenReturn(mockAccount);
+
+        // Mock accountRepository.save to return the passed Account object with updated Person
+        when(accountRepository.save(any(Account.class))).thenAnswer(invocation -> {
+            Account account = invocation.getArgument(0);
+            if (account.getPerson() != null && account.getPerson().getId() == null) {
+                account.getPerson().setId(UUID.randomUUID());
+            }
+            return account;
+        });
     }
 
     @Nested

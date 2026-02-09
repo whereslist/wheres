@@ -122,7 +122,7 @@ class AccountControllerTest {
     @Test
     @DisplayName("PATCH /auth/accounts/me/username - Should return 200 OK on successful update")
     void patchUsername_whenUsernameIsUnique_shouldReturnOk() throws Exception {
-        NewUsernameDTO dto = new NewUsernameDTO("newuniquename1");
+        NewUsernameDTO dto = new NewUsernameDTO("newuniquename1@example.com");
         doNothing().when(updateUsernameUseCase).execute(dto.username());
 
         mockMvc.perform(patch("/api/auth/accounts/me/username")

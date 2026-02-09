@@ -1,6 +1,6 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {MatIconModule} from "@angular/material/icon";
-import {DecimalPipe} from "@angular/common";
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { MatIconModule } from "@angular/material/icon";
+import { DecimalPipe } from "@angular/common";
 
 @Component({
   selector: 'app-summary-review',
@@ -16,7 +16,7 @@ export class SummaryReviewComponent {
   @Output() clicked = new EventEmitter<void>();
 
   public getStars(averageNote: number): string[] {
-    const score = averageNote / 2;
+    const score = averageNote;
     const stars = [];
     for (let i = 1; i <= 5; i++) {
       if (i <= score) {

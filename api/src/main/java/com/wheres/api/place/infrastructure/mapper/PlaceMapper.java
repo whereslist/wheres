@@ -40,6 +40,7 @@ public interface PlaceMapper {
 
     @InheritInverseConfiguration
     @Mapping(source = "parentPlace", target = "parentPlaceEntity")
+    @Mapping(source = "reviewSummary", target = "reviewSummary")
     PlaceEntity toEntity(Place place);
 
 }

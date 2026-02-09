@@ -6,11 +6,15 @@ import com.wheres.api.account.domain.model.Role;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.accountSecurityDetail.domain.entity.AccountSecurityDetail;
 import com.wheres.api.alias.domain.model.AliasType;
+import com.wheres.api.alias.application.usecase.CheckAliasAvailabilityUseCase; // Added missing import
+import com.wheres.api.alias.domain.service.AliasGenerator; // Added missing import
 import com.wheres.api.language.application.usecase.FindLanguageByLanguageCodeUseCase;
 import com.wheres.api.nationality.application.usecase.FindNationalityByIdUseCase;
 import com.wheres.api.nationality.domain.entity.Nationality;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.event.PersonSavedEvent;
+import com.wheres.api.sender.domain.gateway.EmailSenderGateway; // Added missing import
+import com.wheres.api.sender.domain.model.EmailMessage; // Added missing import
 import com.wheres.api.shared.enumerator.Gender;
 import com.wheres.api.shared.exception.ElementAlreadyPresentException;
 import org.junit.jupiter.api.BeforeEach;
@@ -59,6 +63,15 @@ class CreateAccountUseCaseTest {
     @Mock
     private ApplicationEventPublisher eventPublisher;
 
+    @Mock
+    private AliasGenerator aliasGenerator; // Added mock for AliasGenerator
+
+    @Mock
+    private CheckAliasAvailabilityUseCase checkAliasAvailabilityUseCase; // Added mock
+
+    @Mock
+    private EmailSenderGateway emailSenderGateway; // Added mock
+
     private NewAccountDTO newAccountDTO;
     private Nationality mockNationality;
 
@@ -90,9 +103,30 @@ class CreateAccountUseCaseTest {
             when(accountRepository.existsByUsername(newAccountDTO.username())).thenReturn(false);
             when(passwordEncoder.encode(newAccountDTO.password())).thenReturn("encodedPassword");
             when(findNationalityByIdUseCase.execute(newAccountDTO.nationalityId())).thenReturn(mockNationality);
+            // Mock AliasGenerator behavior
+            when(aliasGenerator.generateFromName(anyString(), anyString())).thenReturn("john.doe");
+            // Mock CheckAliasAvailabilityUseCase behavior for the do-while loop
+            when(checkAliasAvailabilityUseCase.execute(anyString())).thenReturn(true);
+
+            // Mock AccountRepository.save to return the passed Account object
+            // This ensures that 'createdAccount' in the UseCase is not null
+            when(accountRepository.save(any(Account.class))).thenAnswer(invocation -> {
+                Account account = invocation.getArgument(0);
+                // Set an ID as it would be set by the repository
+                account.setId(UUID.randomUUID());
+                // Ensure the associated Person also has an ID
+                if (account.getPerson() != null) {
+                    account.getPerson().setId(UUID.randomUUID());
+                }
+                return account;
+            });
+
 
             ArgumentCaptor<Account> accountCaptor = ArgumentCaptor.forClass(Account.class);
             ArgumentCaptor<PersonSavedEvent> eventCaptor = ArgumentCaptor.forClass(PersonSavedEvent.class);
+
+            // Mock emailSenderGateway.send to do nothing as it's a void method
+            doNothing().when(emailSenderGateway).send(any(EmailMessage.class));
 
             // Act
             createAccountUseCase.execute(newAccountDTO);

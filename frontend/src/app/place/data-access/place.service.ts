@@ -6,6 +6,8 @@ import {map, Observable} from 'rxjs';
 import {ReviewResponseDto} from "../../review/data-access/model/review-response.dto";
 import {PlaceResponse} from './place-response';
 import {NewAddressDto} from "../../address/data-access/model/new-address.dto";
+import {PageModel} from "../../shared/data-access/page.model"; // Import PageModel
+
 
 /**
  * Response from photo upload endpoint
@@ -82,6 +84,10 @@ export class PlaceService {
 
   getReviewForCurrentUser(aliasName: string): Observable<ReviewResponseDto | null> {
     return this.httpClient.get<ReviewResponseDto | null>(`${this.url}/auth/places/${aliasName}/my-review`);
+  }
+
+  getReviewsByAliasName(aliasName: string): Observable<PageModel<ReviewResponseDto>> {
+    return this.httpClient.get<PageModel<ReviewResponseDto>>(`${this.url}/public/places/${aliasName}/reviews`);
   }
 
   /**

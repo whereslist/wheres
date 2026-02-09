@@ -1,12 +1,14 @@
 <app-modal-layout [title]="isEditMode ? 'Editar sua Avaliação' : 'Sua Avaliação'">
 
   <div modal-content>
-    <form [formGroup]="formManager.form" (ngSubmit)="submit()">
-      <app-reusable-form
-        [form]="formManager.form"
-        [fields]="formConfig.fields">
-      </app-reusable-form>
-    </form>
+    @if (isFormInitialized) {
+      <form [formGroup]="formManager.form" (ngSubmit)="submit()">
+        <app-reusable-form
+          [form]="formManager.form"
+          [fields]="formConfig.fields">
+        </app-reusable-form>
+      </form>
+    }
   </div>
 
   @if (isEditMode) {
@@ -19,7 +21,11 @@
     Cancelar
   </button>
   <button modal-action-end mat-flat-button color="primary" (click)="submit()" [disabled]="isLoading">
-    {{ isEditMode ? 'Salvar' : 'Enviar' }}
+    @if (!isLoading) {
+      <span>{{ isEditMode ? 'Salvar' : 'Enviar' }}</span>
+    } @else {
+      <mat-spinner [diameter]="24"></mat-spinner>
+    }
   </button>
 
 </app-modal-layout>

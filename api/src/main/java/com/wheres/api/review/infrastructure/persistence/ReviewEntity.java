@@ -9,7 +9,9 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.PastOrPresent;
 import lombok.*;
+import org.hibernate.validator.constraints.Length;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -37,22 +39,27 @@ public class ReviewEntity {
     private UUID id;
 
     /**
-     * The note between 1 and 10 given by a person.
+     * The note between 1 and 5 given by a person.
      */
-    @Max(value = 10, message = "The note must be at most 10")
+    @Max(value = 5, message = "The note must be at most 5")
     @Min(value = 1, message = "The note must be at least 1")
-    private Integer rating;
+    private Float rating;
 
-    /**
-     * (Optional) The price range given by a person.
-     */
-    @Column(length = 20)
     @Enumerated(EnumType.STRING)
+    @Column(length = 20)
     private PriceRange priceRange;
 
     /**
-     * (Optional) A commentary given by a person, with a max limit of 120 characters.
+     * (Optional) The average amount spent by the person.
      */
+    @Column(precision = 10, scale = 2)
+    private BigDecimal averageSpent;
+
+    /**
+     * (Optional) A commentary given by a person, with a max limit of 500 characters.
+     */
+    @Column(length = 500)
+    @Length(max = 500, message = "The commentary must have at most 500 characters")
     private String commentary;
 
     /**

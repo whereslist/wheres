@@ -1,0 +1,13 @@
+.rating-input {
+  display: inline-block;
+}
+
+.rating-input mat-icon {
+  color: #ccc; /* Default star color */
+  cursor: pointer;
+}
+
+.rating-input mat-icon.selected,
+.rating-input mat-icon.hovered {
+  color: gold; /* Selected/hovered star color */
+}

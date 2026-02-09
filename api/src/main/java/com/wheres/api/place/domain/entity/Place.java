@@ -140,6 +140,7 @@ public class Place {
     public void updateReviewSummary() {
         if (this.reviewSummary != null) {
             this.reviewSummary.updateScore();
+            this.reviewSummary.updateAverageSpent();
             this.reviewSummary.updatePriceRange();
         }
     }

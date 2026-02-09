@@ -10,12 +10,12 @@
     @if (field.textPrefix) {
       <span matTextPrefix>{{ field.textPrefix }}</span>
     }
-    <input
-      matInput
-      #input
-      [type]="field.type!"
-      [formControlName]="field.name">
-    @if (field.hintNumber) {
+          <input
+            matInput
+            #input
+            [type]="field.type!"
+            [formControlName]="field.name"
+            [min]="min">    @if (field.hintNumber) {
       <mat-hint align="end">{{ input.value.length }} / {{ field.hintNumber }}</mat-hint>
     }
     @if (field.hintText) {

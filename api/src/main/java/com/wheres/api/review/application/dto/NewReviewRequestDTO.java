@@ -1,10 +1,14 @@
 package com.wheres.api.review.application.dto;
 
 import com.wheres.api.shared.enumerator.PriceRange;
+import com.wheres.api.shared.feature.application.dto.PriceDTO;
+
+import java.math.BigDecimal;
 
 public record NewReviewRequestDTO(
-        Integer rating,
+        Float rating,
+        PriceRange priceRange, // Added priceRange
         String commentary,
-        PriceRange priceRange
+        PriceDTO averageSpent
 ) {
 }

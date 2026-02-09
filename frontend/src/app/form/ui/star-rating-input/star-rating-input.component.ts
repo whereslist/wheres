@@ -18,22 +18,22 @@ import { MatIconModule } from '@angular/material/icon';
   ]
 })
 export class StarRatingInputComponent implements ControlValueAccessor {
-  // Backend expects 1..10
-  @Input() maxRating: number = 10;
+  // Backend expects 1..5
+  @Input() maxRating: number = 5; // Changed maxRating to 5
 
-  // Stored in backend scale (1..10). 0 means empty.
+  // Stored in backend scale (1..5). 0 means empty.
   rating: number = 0;
 
   // hovered display value in 0..5 (0.5 steps). 0 means no hover.
   hoveredDisplay: number = 0;
 
-  // Visible stars always 5 (each star represents 2 backend points)
+  // Visible stars always 5
   get ratingArray(): number[] {
     return Array(5).fill(0).map((_, i) => i + 1);
   }
 
   get displayRating(): number {
-    return (this.rating || 0) / 2;
+    return this.rating || 0; // displayRating is now directly the rating (1-5)
   }
 
   // ControlValueAccessor callbacks
@@ -66,7 +66,7 @@ export class StarRatingInputComponent implements ControlValueAccessor {
     this.hoveredDisplay = 0;
   }
 
-  // Click: compute display value (0.5 steps) and convert to backend (1..10)
+  // Click: compute display value (0.5 steps) and convert to backend (1..5)
   onRateFromEvent(event: MouseEvent, star: number): void {
     const target = event.currentTarget as HTMLElement;
     if (!target) return;
@@ -74,8 +74,7 @@ export class StarRatingInputComponent implements ControlValueAccessor {
     const x = event.clientX - rect.left;
     const isHalf = x < rect.width / 2;
     const display = isHalf ? star - 0.5 : star;
-    const backendValue = Math.round(display * 2); // 0..10
-    this.rating = backendValue;
+            const backendValue = display;    this.rating = backendValue;
     this.onChange(this.rating);
     this.onTouched();
   }
