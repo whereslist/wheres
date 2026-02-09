@@ -23,7 +23,7 @@ export class PlaceSearchCardComponent {
   @Input() result!: PlaceSearchResultDto | GeneralResponseDto;
   @Input() compact = false;
   @Input() showPreview = true;
-  
+
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
 

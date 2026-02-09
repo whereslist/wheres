@@ -7,7 +7,7 @@ public record SearchPlaceResult(
         String name,
         String address,
         String category,
-        Integer rating,
+        Float rating,
         String priceRange,
         Long followerCount,
         Boolean isCommercial,

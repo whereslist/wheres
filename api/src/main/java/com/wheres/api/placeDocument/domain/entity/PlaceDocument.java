@@ -22,7 +22,7 @@ public class PlaceDocument {
     private String photoUrl;
     private String category;
     private String address;
-    private Integer rating;        // Score 1-5 from reviews
+    private Double rating;        // Score 1-5 from reviews
     private String priceRange;     // PriceRange enum as string
     private Long followerCount;    // Number of users following this place
     private boolean commercial;

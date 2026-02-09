@@ -19,7 +19,6 @@
 1. **Sincronia:** Se você alterar um campo em uma entidade Java, verifique se precisa atualizar o DTO e a interface TypeScript no Angular.
 2. **Comandos de Teste:** 
    - Back-end: `./mvnw test`
-   - Front-end: `ng test`
 3. **Mensagens de Commit:** Use o padrão Conventional Commits (ex: `feat(api): add user endpoint`).
 
 ## Estrutura de Pastas Chave

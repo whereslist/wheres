@@ -20,7 +20,7 @@
         <span>Gasto médio: {{ review.averageSpent.price | currency:review.averageSpent.currency:'symbol':'1.2-2' }}</span>
       </div>
     }
-    <p class="comment">{{ review.comment }}</p>
+    <p class="comment">{{ review.commentary }}</p>
   </div>
   <div class="review-meta">
     <span class="created-at">{{ review.createdAt | date:'shortDate' }}</span>

@@ -43,6 +43,8 @@ export class RatingInputComponent {
       return 'star';
     } else if (this.rating >= star) {
       return 'star';
+    } else if (this.rating >= star - 0.5) {
+      return 'star_half';
     }
     return 'star_outline';
   }

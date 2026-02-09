@@ -27,8 +27,8 @@ import java.util.stream.Collectors;
 @NoArgsConstructor
 public class ReviewSummary {
     private List<Review> reviews = new ArrayList<>();
-    private Integer reviewsQuantity; // Added reviewsQuantity
-    private Double score; // Changed to Double
+    private Integer reviewsQuantity;
+    private Double score;
     private PriceEmbeddable averageSpent;
     private PriceRange priceRange;
 

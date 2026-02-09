@@ -21,7 +21,7 @@ public record GeneralResponseDTO(
         String category,
         String address,
         Boolean isOpen,
-        Integer rating,
+        Float rating,
         String priceRange,
         Boolean isCommercial,
         Boolean isNature,
@@ -50,7 +50,7 @@ public record GeneralResponseDTO(
      */
     public static GeneralResponseDTO forPlace(String type, String aliasName, String photoUrl, String name,
                                                String description, String category, String address, Boolean isOpen,
-                                               Integer rating, String priceRange, Long followerCount,
+                                               Float rating, String priceRange, Long followerCount,
                                                Boolean isCommercial, Boolean isNature, Boolean isPublicSpace,
                                                Boolean isMobile, Boolean isResidence) {
         return new GeneralResponseDTO(type, aliasName, photoUrl, name, description, category, address, isOpen, rating, priceRange, isCommercial, isNature, isPublicSpace, isMobile, isResidence, null, null, null, followerCount, null);

@@ -9,7 +9,7 @@ export interface ReviewResponseDto {
   rating: number;
   priceRange: PriceRange;
   averageSpent: PriceDto | null;
-  comment: string;
+  commentary: string;
   createdAt: string;
   updatedAt: string;
   reviewer: {

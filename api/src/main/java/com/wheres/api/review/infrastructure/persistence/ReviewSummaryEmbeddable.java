@@ -38,7 +38,7 @@ public class ReviewSummaryEmbeddable {
      * (Optional) The average of the ratings from the reviews.
      */
     @Max(value = 5, message = "The score must be at most 5")
-    private Integer score;
+    private Float score;
 
     /**
      * (Optional) The median of the average spent from the reviews.

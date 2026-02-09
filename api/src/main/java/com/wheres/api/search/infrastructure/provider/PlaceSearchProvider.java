@@ -20,10 +20,19 @@ public class PlaceSearchProvider implements SearchProvider<SearchPlaceResult> {
     public SearchPlaceResult mapToSearchResult(Map<String, Object> source) {
         if (source == null) return null;
 
-        Integer rating = null;
+        Float rating = null;
         Object ratingObj = source.get("rating");
-        if (ratingObj instanceof Number) {
-            rating = ((Number) ratingObj).intValue();
+        if (ratingObj instanceof Map) {
+            Object sourceValue = ((Map<?, ?>) ratingObj).get("source");
+            if (sourceValue != null) {
+                try {
+                    rating = Float.parseFloat(sourceValue.toString());
+                } catch (NumberFormatException e) {
+                    // Log or handle error if parsing fails
+                }
+            }
+        } else if (ratingObj instanceof Number) {
+            rating = ((Number) ratingObj).floatValue();
         }
 
         Long followerCount = null;
