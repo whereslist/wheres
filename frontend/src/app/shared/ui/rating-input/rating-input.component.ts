@@ -39,7 +39,6 @@ export class RatingInputComponent {
   }
 
   getStarIcon(star: number): string {
-    console.log('RatingInputComponent: getStarIcon called for star', star, 'with rating', this.rating);
     if (this.hoverRating >= star) {
       return 'star';
     } else if (this.rating >= star) {

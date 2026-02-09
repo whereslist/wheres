@@ -139,7 +139,6 @@ export class CreateUpdateReviewModalComponent implements OnInit {
   submit(): void {
     this.isLoading = true;
     const saveDataFn = (formData: any): Observable<any> => {
-      console.log('formData from FormManager:', formData);
       const payload = {
         ...formData,
         averageSpent: {
@@ -149,7 +148,6 @@ export class CreateUpdateReviewModalComponent implements OnInit {
       };
       delete payload.averageSpentPrice;
       delete payload.averageSpentCurrency;
-      console.log('payload to be sent:', payload);
       return this.placeService.saveReview(this.data.placeAliasName, payload);
     };
 
