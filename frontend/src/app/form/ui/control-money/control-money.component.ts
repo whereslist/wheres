@@ -5,13 +5,14 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { CommonModule } from '@angular/common';
 import { FormFieldModel } from '../../data-access/model/form-field.model';
 
 @Component({
     selector: 'app-control-money',
     standalone: true,
-    imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatMenuModule, MatButtonModule],
+    imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatMenuModule, MatButtonModule, MatTooltipModule],
     templateUrl: './control-money.component.html',
     styleUrls: ['./control-money.component.css']
 })
@@ -53,6 +54,13 @@ export class ControlMoneyComponent {
         control.setValue(code);
         control.markAsDirty();
         control.markAsTouched();
+    }
+
+    hasPrice(): boolean {
+        const control = this.formGroup.get(this.priceControlName);
+        if (!control) return false;
+        const val = control.value;
+        return val !== null && val !== undefined && String(val).trim() !== '';
     }
 
     onPriceBlur(): void {

@@ -2,6 +2,7 @@ package com.wheres.api.review.infrastructure.persistence;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.wheres.api.person.infrastructure.persistence.PersonEntity;
+import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import com.wheres.api.shared.enumerator.PriceRange;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.FutureOrPresent;
@@ -52,8 +53,12 @@ public class ReviewEntity {
     /**
      * (Optional) The average amount spent by the person.
      */
-    @Column(precision = 10, scale = 2)
-    private BigDecimal averageSpent;
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "price", column = @Column(name = "average_spent", precision = 10, scale = 2)),
+            @AttributeOverride(name = "currency", column = @Column(name = "average_spent_currency", length = 3))
+        })
+    PriceEmbeddable averageSpent;
 
     /**
      * (Optional) A commentary given by a person, with a max limit of 150 characters.

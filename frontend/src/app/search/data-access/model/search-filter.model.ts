@@ -18,7 +18,7 @@ export interface SearchFilter {
 }
 
 /** Price range options for filtering */
-export type PriceRange = 'CHEAP' | 'ECONOMICAL' | 'FAIR' | 'AFFORDABLE' | 'REFINED' | 'HIGH_STANDARD';
+export type PriceRange = 'CHEAP' | 'ECONOMICAL' | 'MODERATE' | 'ELEVATED' | 'EXPENSIVE';
 
 /** Available sort options for search results */
 export type SearchSortOption = 'relevance' | 'name' | 'rating' | 'date' | 'distance';

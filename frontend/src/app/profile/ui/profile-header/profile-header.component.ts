@@ -52,11 +52,11 @@ export class ProfileHeaderComponent {
         return '#f77f00';
       case 'ECONOMICAL':
         return '#f9c74f';
-      case 'FAIR':
+      case 'MODERATE':
         return '#6a994e';
-      case 'REFINED':
+      case 'ELEVATED':
         return '#4B0082';
-      case 'HIGH_STANDARD':
+      case 'EXPENSIVE':
         return '#7b2cbf';
       default:
         return '#777';

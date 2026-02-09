@@ -53,7 +53,8 @@
     <mat-menu #ratingMenu="matMenu">
       @for (option of ratingOptions; track option.value) {
       <button mat-menu-item (click)="onMinRatingChange(option.value)">
-        {{ option.label }}
+        <span class="option-label">{{ option.label }}</span>
+        <span class="option-stars" *ngIf="option.stars">{{ option.stars }}</span>
       </button>
       }
     </mat-menu>

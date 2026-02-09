@@ -14,9 +14,9 @@ import java.util.ResourceBundle;
 public enum PriceRange {
     CHEAP("cheap", 0),
     ECONOMICAL("economical", 1),
-    FAIR("fair", 2),
-    REFINED("refined", 3),
-    HIGH_STANDARD("high_standard", 4);
+    MODERATE("moderate", 2),
+    ELEVATED("elevated", 3),
+    EXPENSIVE("expensive", 4);
 
     private final String value;
     private final int level; // Added level for ordinal comparison

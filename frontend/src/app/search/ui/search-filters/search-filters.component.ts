@@ -11,6 +11,7 @@ interface FilterOption {
   label: string;
   value: string;
   icon?: string;
+  stars?: string;
 }
 
 /**
@@ -51,23 +52,23 @@ export class SearchFiltersComponent {
     { label: 'Data', value: 'date' }
   ];
 
-  // Rating filter uses 1-10 scale to match review system
+  // Rating filter uses 1-5 scale; show stars separately for styling
   ratingOptions: FilterOption[] = [
     { label: 'Qualquer', value: '' },
-    { label: '3+', value: '3' },
-    { label: '5+', value: '5' },
-    { label: '7+', value: '7' },
-    { label: '9+', value: '9' }
+    { label: '1+', value: '1', stars: '★' },
+    { label: '2+', value: '2', stars: '★★' },
+    { label: '3+', value: '3', stars: '★★★' },
+    { label: '4+', value: '4', stars: '★★★★' },
+    { label: '5', value: '5', stars: '★★★★★' }
   ];
 
   priceRangeOptions: FilterOption[] = [
     { label: 'Qualquer', value: '' },
     { label: 'Barato', value: 'CHEAP' },
     { label: 'Econômico', value: 'ECONOMICAL' },
-    { label: 'Justo', value: 'FAIR' },
-    { label: 'Acessível', value: 'AFFORDABLE' },
-    { label: 'Refinado', value: 'REFINED' },
-    { label: 'Alto padrão', value: 'HIGH_STANDARD' }
+    { label: 'Médio', value: 'MODERATE' },
+    { label: 'Elevado', value: 'ELEVATED' },
+    { label: 'Caro', value: 'EXPENSIVE' }
   ];
 
   onEntityTypeChange(type: string): void {
@@ -173,7 +174,8 @@ export class SearchFiltersComponent {
   getSelectedRatingLabel(): string {
     if (this.currentFilter.minRating === undefined) return 'Avaliação';
     const selected = this.ratingOptions.find(r => r.value === this.currentFilter.minRating?.toString());
-    return selected?.label || 'Avaliação';
+    if (!selected) return 'Avaliação';
+    return selected.stars ? `${selected.label} ${selected.stars}` : selected.label;
   }
 
   getSelectedPriceLabel(): string {

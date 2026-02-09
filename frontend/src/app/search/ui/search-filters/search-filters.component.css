@@ -89,6 +89,16 @@
   height: 16px;
 }
 
+.option-label {
+  margin-right: 8px;
+}
+
+.option-stars {
+  color: #FFD700;
+  /* gold */
+  font-weight: 600;
+}
+
 .filter-btn:hover {
   background: #f1f3f4;
 }

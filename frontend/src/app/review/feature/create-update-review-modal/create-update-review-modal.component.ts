@@ -82,9 +82,9 @@ export class CreateUpdateReviewModalComponent implements OnInit {
         options: [
           { value: PriceRange.Cheap, label: 'Barato' },
           { value: PriceRange.Economical, label: 'Econômico' },
-          { value: PriceRange.Fair, label: 'Justo' },
-          { value: PriceRange.Refined, label: 'Refinado' },
-          { value: PriceRange.High_Standard, label: 'Alto Padrão' }
+          { value: PriceRange.Moderate, label: 'Médio' },
+          { value: PriceRange.Elevated, label: 'Elevado' },
+          { value: PriceRange.Expensive, label: 'Caro' }
         ],
         validators: [{ type: 'required' }]
       },
@@ -100,7 +100,6 @@ export class CreateUpdateReviewModalComponent implements OnInit {
           price: '',
           currency: defaultCurrency
         },
-        placeholder: '50.00',
         inputMode: 'decimal',
         validators: [{ type: 'min', value: 0 }]
       },
@@ -130,15 +129,25 @@ export class CreateUpdateReviewModalComponent implements OnInit {
   submit(): void {
     this.isLoading = true;
     const saveDataFn = (formData: any): Observable<any> => {
-      const payload = {
-        ...formData,
-        averageSpent: {
-          price: formData.averageSpentPrice,
-          currency: formData.averageSpentCurrency
-        }
-      };
+      const payload: any = { ...formData };
+
+      const priceRaw = formData.averageSpentPrice;
+      const currencyRaw = formData.averageSpentCurrency;
+      const price = priceRaw === null || priceRaw === undefined || priceRaw === ''
+        ? null
+        : Number(String(priceRaw).replace(/,/g, '.'));
+      const currency = currencyRaw || null;
+
+      if (price !== null && !Number.isNaN(price) && currency) {
+        payload.averageSpent = { price, currency };
+      } else {
+        // ensure backend receives null when not provided
+        payload.averageSpent = null;
+      }
+
       delete payload.averageSpentPrice;
       delete payload.averageSpentCurrency;
+
       return this.placeService.saveReview(this.data.placeAliasName, payload);
     };
 
