@@ -1,11 +1,12 @@
 <!-- html -->
 <div class="star-rating-container" (mouseleave)="onHoverOut()">
   @for (star of ratingArray; track star) {
-    <mat-icon
-      class="star-icon"
-      (mousemove)="onHover($event, star)"
-      (click)="onRateFromEvent($event, star)">
-      {{ getIcon(star) }}
-    </mat-icon>
+  <mat-icon class="star-icon" (mousemove)="onHover($event, star)" (click)="onRateFromEvent($event, star)"
+    [class.filled]="getIcon(star) !== 'star_outline'">
+    {{ getIcon(star) }}
+  </mat-icon>
+  }
+  @if (displayRating > 0) {
+  <span class="rating-label">{{ displayRating.toFixed(1) }} - {{ getLabel(displayRating) }}</span>
   }
 </div>

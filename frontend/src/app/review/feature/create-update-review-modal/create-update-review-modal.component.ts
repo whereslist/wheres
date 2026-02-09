@@ -75,7 +75,7 @@ export class CreateUpdateReviewModalComponent implements OnInit {
       {
         name: 'priceRange',
         label: 'Faixa de Preço',
-        type: 'radio',
+        type: 'toggle-group',
         defaultValue: this.isEditMode && this.data.existingReview?.priceRange
           ? this.data.existingReview.priceRange
           : PriceRange.Cheap,
@@ -89,40 +89,31 @@ export class CreateUpdateReviewModalComponent implements OnInit {
         validators: [{ type: 'required' }]
       },
       {
-        name: 'averageSpentPrice',
+        name: 'averageSpent',
         label: 'Gasto Médio (Opcional)',
-        appearance: 'fill',
-        type: 'number',
-        placeholder: '50.00',
+        type: 'money',
         row: 'averageSpent',
-        validators: [{ type: 'min', value: 0 }]
-      },
-      {
-        name: 'averageSpentCurrency',
-        label: 'Moeda',
-        type: 'select',
-        row: 'averageSpent',
-        appearance: 'fill',
-        defaultValue: this.isEditMode && this.data.existingReview?.averageSpent?.currency
-          ? this.data.existingReview.averageSpent.currency
-          : defaultCurrency,
-        dataSource: {
-          type: 'static',
-          data: this.availableCurrencies
+        priceControlName: 'averageSpentPrice',
+        currencyControlName: 'averageSpentCurrency',
+        currencies: this.availableCurrencies,
+        defaultValue: {
+          price: '',
+          currency: defaultCurrency
         },
-        trackBy: 'value',
-        displayBy: 'label',
+        placeholder: '50.00',
+        inputMode: 'decimal',
+        validators: [{ type: 'min', value: 0 }]
       },
       {
         name: 'commentary',
         appearance: 'fill',
         rows: 2,
-        maxlength: 120,
-        hintNumber: 120,
+        maxlength: 150,
+        hintNumber: 150,
         label: 'Comentário (Opcional)',
         type: 'textarea',
         placeholder: 'Descreva sua experiência...',
-        validators: [{ type: 'maxLength', value: 120 }]
+        validators: [{ type: 'maxLength', value: 150 }]
       }
     ];
 

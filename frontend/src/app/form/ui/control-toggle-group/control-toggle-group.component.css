@@ -1,0 +1,23 @@
+.toggle-group-container {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.toggle-group-label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+mat-button-toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+mat-button-toggle {
+  flex: 1 1 auto;
+}
+
+mat-error {
+  margin-top: 0.5rem;
+}

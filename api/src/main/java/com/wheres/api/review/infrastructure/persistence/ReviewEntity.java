@@ -56,10 +56,10 @@ public class ReviewEntity {
     private BigDecimal averageSpent;
 
     /**
-     * (Optional) A commentary given by a person, with a max limit of 500 characters.
+     * (Optional) A commentary given by a person, with a max limit of 150 characters.
      */
-    @Column(length = 500)
-    @Length(max = 500, message = "The commentary must have at most 500 characters")
+    @Column(length = 150)
+    @Length(max = 150, message = "The commentary must have at most 150 characters")
     private String commentary;
 
     /**

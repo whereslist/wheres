@@ -1,4 +1,4 @@
-import {inject, Injectable} from "@angular/core";
+import { inject, Injectable } from "@angular/core";
 import {
   AbstractControl,
   AsyncValidatorFn,
@@ -8,12 +8,12 @@ import {
   ValidatorFn,
   Validators
 } from "@angular/forms";
-import {FormFieldModel} from "./model/form-field.model";
-import {ValidatorConfigModel} from "./model/validator-config.model";
-import {CustomValidators} from "./custom-validators";
-import {AliasService} from "../../alias/data-access/alias.service";
-import {AsyncValidatorConfigModel} from "./model/async-validator-config.model";
-import {catchError, map, Observable, of, switchMap, timer} from "rxjs";
+import { FormFieldModel } from "./model/form-field.model";
+import { ValidatorConfigModel } from "./model/validator-config.model";
+import { CustomValidators } from "./custom-validators";
+import { AliasService } from "../../alias/data-access/alias.service";
+import { AsyncValidatorConfigModel } from "./model/async-validator-config.model";
+import { catchError, map, Observable, of, switchMap, timer } from "rxjs";
 
 @Injectable({
   providedIn: 'root'
@@ -32,7 +32,21 @@ export class FormFactoryService {
     }
 
     const controls = fields.reduce((acc, field) => {
-      if (field.type === 'checkbox' && field.fields) {
+      // Support composite 'money' field: create two controls (price and currency)
+      if (field.type === 'money') {
+        const priceName = field.priceControlName || `${field.name}Price`;
+        const currencyName = field.currencyControlName || `${field.name}Currency`;
+        acc[priceName] = [
+          { value: field.defaultValue?.price || '', disabled: field.disabled || false },
+          this.mapValidators(field.validators || []),
+          this.mapAsyncValidators(field.asyncValidators || [])
+        ];
+        acc[currencyName] = [
+          { value: field.defaultValue?.currency || '', disabled: field.disabled || false },
+          this.mapValidators(field.validators || []),
+          this.mapAsyncValidators(field.asyncValidators || [])
+        ];
+      } else if (field.type === 'checkbox' && field.fields) {
         field.fields.forEach(subField => {
           acc[subField.name] = [
             subField.defaultValue || '',

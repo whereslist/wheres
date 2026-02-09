@@ -1,17 +1,20 @@
-import {FormGroup} from "@angular/forms";
-import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from "@angular/core";
-import {FormFieldModel} from "../../data-access/model/form-field.model";
-import {ControlAutocompleteComponent} from "../../ui/control-autocomplete/control-autocomplete.component";
-import {ControlCheckboxComponent} from "../../ui/control-checkbox/control-checkbox.component";
-import {ControlPasswordComponent} from "../../ui/control-password/control-password.component";
-import {ControlPhotoComponent} from "../../ui/control-photo/control-photo.component";
-import {ControlRadioGroupComponent} from "../../ui/control-radio-group/control-radio-group.component";
-import {ControlSelectComponent} from "../../ui/control-select/control-select.component";
-import {ControlTextInputComponent} from "../../ui/control-text-input/control-text-input.component";
-import {ControlMapPickerComponent} from "../../ui/control-map-picker/control-map-picker.component";
-import {ControlStarRatingComponent} from "../../ui/control-star-rating/control-star-rating.component";
-import {ControlTextAreaComponent} from "../../ui/control-text-area/control-text-area.component";
-import {ControlSliderComponent} from "../../ui/control-slider/control-slider.component";
+import { ControlMoneyComponent } from '../../ui/control-money/control-money.component';
+import { FormGroup } from "@angular/forms";
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from "@angular/core";
+import { FormFieldModel } from "../../data-access/model/form-field.model";
+import { ControlAutocompleteComponent } from "../../ui/control-autocomplete/control-autocomplete.component";
+import { ControlCheckboxComponent } from "../../ui/control-checkbox/control-checkbox.component";
+import { ControlPasswordComponent } from "../../ui/control-password/control-password.component";
+import { ControlPhotoComponent } from "../../ui/control-photo/control-photo.component";
+import { ControlRadioGroupComponent } from "../../ui/control-radio-group/control-radio-group.component";
+import { ControlSelectComponent } from "../../ui/control-select/control-select.component";
+import { ControlTextInputComponent } from "../../ui/control-text-input/control-text-input.component";
+import { ControlMapPickerComponent } from "../../ui/control-map-picker/control-map-picker.component";
+import { ControlStarRatingComponent } from "../../ui/control-star-rating/control-star-rating.component";
+import { ControlTextAreaComponent } from "../../ui/control-text-area/control-text-area.component";
+import { ControlSliderComponent } from "../../ui/control-slider/control-slider.component";
+
+import { ControlToggleGroupComponent } from "../../ui/control-toggle-group/control-toggle-group.component";
 
 @Component({
   selector: 'app-reusable-form',
@@ -26,7 +29,9 @@ import {ControlSliderComponent} from "../../ui/control-slider/control-slider.com
     ControlMapPickerComponent,
     ControlStarRatingComponent,
     ControlTextAreaComponent,
-    ControlSliderComponent
+    ControlSliderComponent,
+    ControlMoneyComponent,
+    ControlToggleGroupComponent
   ],
   templateUrl: './reusable-form.component.html',
   styleUrls: ['./reusable-form.component.css']

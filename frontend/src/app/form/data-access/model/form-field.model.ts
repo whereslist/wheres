@@ -70,7 +70,7 @@ export interface FormFieldModel {
   /** The type of input control to render. */
   type:
   'text' |
-  'number' | // Added number type
+  'number' |
   'date' |
   'datetime-local' |
   'password' |
@@ -82,8 +82,9 @@ export interface FormFieldModel {
   'photo' |
   'map' |
   'rating' |
-  'slider';
-
+  'slider' |
+  'toggle-group' |
+  'money';
   /** The text that appears as the label for the form field. */
   label: string;
 
@@ -159,6 +160,24 @@ export interface FormFieldModel {
 
   /** The placeholder text to display inside the input field. */
   placeholder?: string;
+
+  /** Preferred inputmode for the underlying input (helps mobile keyboards). */
+  inputMode?: string;
+
+  /** If provided, render a select control as a prefix inside the input. Name of the control in the same FormGroup. */
+  prefixSelectName?: string;
+
+  /** Options to render inside the prefix select (array of { value, label }). */
+  prefixOptions?: any[];
+
+  /** (Money) name of form control to store the numeric value. If omitted, defaults to `name + 'Price'`. */
+  priceControlName?: string;
+
+  /** (Money) name of form control to store the currency. If omitted, defaults to `name + 'Currency'`. */
+  currencyControlName?: string;
+
+  /** (Money) list of currency options to show in the currency select. Each item: { value, label }. */
+  currencies?: any[];
 
   /** The initial value for the form control. */
   defaultValue?: any;

@@ -1,14 +1,27 @@
 .star-rating-container {
   display: flex;
   align-items: center;
-  flex-wrap: wrap; /* Permite quebrar a linha em telas menores */
+  flex-wrap: wrap;
+  /* Permite quebrar a linha em telas menores */
   gap: 4px;
 }
 
 .star-icon {
   cursor: pointer;
-  color: #FFC107; /* Cor das estrelas do seu summary */
+  color: #E0E0E0;
+  /* Estrelas não selecionadas: cinza claro */
   font-size: 28px;
   width: 28px;
   height: 28px;
+}
+
+.star-icon.filled {
+  color: #FFC107;
+  /* Estrelas selecionadas/hover: dourado */
+}
+
+.rating-label {
+  margin-left: 8px;
+  font-size: 14px;
+  color: #444;
 }

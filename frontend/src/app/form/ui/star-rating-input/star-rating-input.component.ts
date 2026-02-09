@@ -36,9 +36,28 @@ export class StarRatingInputComponent implements ControlValueAccessor {
     return this.rating || 0; // displayRating is now directly the rating (1-5)
   }
 
+  getLabel(value: number): string {
+    if (!value || value <= 0) return '';
+    const rounded = Math.round(value);
+    switch (rounded) {
+      case 1:
+        return 'Muito ruim';
+      case 2:
+        return 'Ruim';
+      case 3:
+        return 'Regular';
+      case 4:
+        return 'Muito bom';
+      case 5:
+        return 'Excelente';
+      default:
+        return '';
+    }
+  }
+
   // ControlValueAccessor callbacks
-  onChange: (value: number) => void = () => {};
-  onTouched: () => void = () => {};
+  onChange: (value: number) => void = () => { };
+  onTouched: () => void = () => { };
 
   writeValue(value: number): void {
     this.rating = value || 0;
@@ -74,7 +93,7 @@ export class StarRatingInputComponent implements ControlValueAccessor {
     const x = event.clientX - rect.left;
     const isHalf = x < rect.width / 2;
     const display = isHalf ? star - 0.5 : star;
-            const backendValue = display;    this.rating = backendValue;
+    const backendValue = display; this.rating = backendValue;
     this.onChange(this.rating);
     this.onTouched();
   }

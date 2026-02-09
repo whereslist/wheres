@@ -1,0 +1,101 @@
+.money-field {
+    display: block;
+}
+
+.money-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.money-full {
+    flex: 1;
+}
+
+.money-currency {
+    min-width: 86px;
+    max-width: 140px;
+}
+
+.money-currency .mat-select-trigger {
+    padding: 0 8px;
+}
+
+/* Prefix styling: make the currency look like a grey boxed prefix glued to the input */
+.money-currency-prefix {
+    background: #f5f5f5;
+    border-radius: 4px 0 0 4px;
+    padding: 0 6px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    margin-right: 8px;
+    box-sizing: border-box;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.money-currency .mat-select-trigger {
+    padding: 0 4px;
+}
+
+/* Ensure the select trigger text is vertically centered */
+.money-currency .mat-select-trigger .mat-select-value {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+}
+
+/* Hidden actual mat-select used to drive the value */
+.money-currency-inline {
+    min-width: 56px;
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+}
+
+.money-currency-inline .mat-select-trigger {
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.money-currency-prefix {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+}
+
+.money-currency-button {
+    height: 100%;
+    min-width: 56px;
+    padding: 0 8px;
+    background: transparent;
+    border-radius: 4px 0 0 4px;
+    color: inherit;
+    text-transform: none;
+}
+
+.money-currency-button:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.money-currency-prefix .currency-code {
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.money-currency-prefix .currency-caret {
+    opacity: 0.7;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .money-currency {
+        min-width: 64px;
+    }
+
+    .money-row {
+        gap: 6px;
+    }
+}

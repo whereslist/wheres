@@ -1,6 +1,7 @@
 @for (row of fieldRows; track $index) {
 <div class="form-row">
   @for (field of row; track field.name) {
+  @if (!field.hide) {
   <div [class]="field.containerClass || 'field-container'">
     @switch (field.type) {
     @case ('text') {
@@ -59,8 +60,16 @@
     <app-control-star-rating [formGroup]="form" [field]="field">
     </app-control-star-rating>
     }
+    @case ('money') {
+    <app-control-money [formGroup]="form" [field]="field"></app-control-money>
+    }
+    @case ('toggle-group') {
+    <app-control-toggle-group [form]="form" [field]="field">
+    </app-control-toggle-group>
+    }
     }
   </div>
+  }
   }
 </div>
 }

@@ -48,4 +48,23 @@ export class RatingInputComponent {
     }
     return 'star_outline';
   }
+
+  getLabel(value: number): string {
+    if (!value || value <= 0) return '';
+    const rounded = Math.round(value);
+    switch (rounded) {
+      case 1:
+        return 'Muito ruim';
+      case 2:
+        return 'Ruim';
+      case 3:
+        return 'Regular';
+      case 4:
+        return 'Muito bom';
+      case 5:
+        return 'Excelente';
+      default:
+        return '';
+    }
+  }
 }

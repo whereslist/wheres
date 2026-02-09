@@ -1,0 +1,57 @@
+import { Component, Input } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatButtonModule } from '@angular/material/button';
+import { CommonModule } from '@angular/common';
+import { FormFieldModel } from '../../data-access/model/form-field.model';
+
+@Component({
+    selector: 'app-control-money',
+    standalone: true,
+    imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatMenuModule, MatButtonModule],
+    templateUrl: './control-money.component.html',
+    styleUrls: ['./control-money.component.css']
+})
+export class ControlMoneyComponent {
+    @Input() formGroup!: FormGroup;
+    @Input() field!: FormFieldModel;
+
+    get priceControlName(): string {
+        return this.field.priceControlName || `${this.field.name}Price`;
+    }
+
+    get currencyControlName(): string {
+        return this.field.currencyControlName || `${this.field.name}Currency`;
+    }
+
+    get currencies(): any[] {
+        return this.field.currencies || this.field.prefixOptions || [];
+    }
+
+    getSelectedCurrencyLabel(): string {
+        const val = this.formGroup.get(this.currencyControlName)?.value;
+        if (!val) return '';
+        const found = this.currencies.find(c => c.value === val);
+        return found ? found.label : val;
+    }
+
+    getSelectedCurrencyCode(): string {
+        const val = this.formGroup.get(this.currencyControlName)?.value;
+        if (!val) return '';
+        // Prefer the option value (code) or the first token of the label (e.g. 'BRL - Real')
+        const found = this.currencies.find(c => c.value === val);
+        if (found) return found.value || (typeof found.label === 'string' ? found.label.split(' - ')[0] : String(val));
+        return val;
+    }
+
+    selectCurrency(code: string): void {
+        const control = this.formGroup.get(this.currencyControlName);
+        if (!control) return;
+        control.setValue(code);
+        control.markAsDirty();
+        control.markAsTouched();
+    }
+}
