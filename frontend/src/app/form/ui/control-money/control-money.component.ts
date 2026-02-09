@@ -54,4 +54,32 @@ export class ControlMoneyComponent {
         control.markAsDirty();
         control.markAsTouched();
     }
+
+    onPriceBlur(): void {
+        const control = this.formGroup.get(this.priceControlName);
+        if (!control) return;
+        const val = control.value;
+        if (val === null || val === undefined || val === '') return;
+        const num = Number(String(val).replace(/,/g, '.'));
+        if (Number.isNaN(num)) return;
+        // format to two decimals
+        control.setValue(num.toFixed(2));
+    }
+
+    onPriceFocus(): void {
+        const control = this.formGroup.get(this.priceControlName);
+        if (!control) return;
+        const val = control.value;
+        if (val === null || val === undefined || val === '') return;
+        // when focusing, remove trailing zeros to ease editing
+        const num = Number(String(val).replace(/,/g, '.'));
+        if (Number.isNaN(num)) return;
+        // if integer like 12.00 -> show 12
+        if (Number.isInteger(num)) {
+            control.setValue(String(num));
+        } else {
+            // show minimal decimal representation
+            control.setValue(String(num));
+        }
+    }
 }

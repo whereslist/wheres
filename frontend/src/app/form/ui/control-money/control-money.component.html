@@ -1,25 +1,30 @@
-<div [formGroup]="formGroup" class="money-field">
-    <mat-form-field appearance="fill" class="money-full">
-        <div matPrefix class="money-currency-prefix">
-            <button mat-button class="money-currency-button" [matMenuTriggerFor]="currencyMenu" type="button">
-                <span class="currency-code">{{ getSelectedCurrencyCode() || (currencies[0]?.value || '') }}</span>
-                <span class="currency-caret">▾</span>
-            </button>
-        </div>
+<div [formGroup]="formGroup">
+    @if (!field.hideLabel) {
+    <mat-label>{{ field.label }}</mat-label>
+    }
+    <div class="money-field">
+        <mat-form-field appearance="fill" class="money-full">
+            <div matPrefix class="money-currency-prefix">
+                <button mat-button class="money-currency-button" [matMenuTriggerFor]="currencyMenu" type="button">
+                    <span class="currency-code">{{ getSelectedCurrencyCode() || (currencies[0]?.value || '') }}</span>
+                    <span class="currency-caret">▾</span>
+                </button>
+            </div>
 
-        <mat-menu #currencyMenu="matMenu">
-            @for (c of currencies; track c.value) {
-            <button mat-menu-item (click)="selectCurrency(c.value)">{{ c.label }}</button>
+            <mat-menu #currencyMenu="matMenu">
+                @for (c of currencies; track c.value) {
+                <button mat-menu-item (click)="selectCurrency(c.value)">{{ c.label }}</button>
+                }
+            </mat-menu>
+
+            <mat-label>{{ field.label }}</mat-label>
+
+            <input matInput [formControlName]="priceControlName" [placeholder]="field.placeholder || ''"
+                [attr.inputmode]="field.inputMode || 'decimal'" (blur)="onPriceBlur()" (focus)="onPriceFocus()">
+
+            @if (field.hintText) {
+            <mat-hint align="end">{{ field.hintText }}</mat-hint>
             }
-        </mat-menu>
-
-        <mat-label>{{ field.label }}</mat-label>
-
-        <input matInput [formControlName]="priceControlName" [placeholder]="field.placeholder || ''"
-            [attr.inputmode]="field.inputMode || 'decimal'">
-
-        @if (field.hintText) {
-        <mat-hint align="end">{{ field.hintText }}</mat-hint>
-        }
-    </mat-form-field>
+        </mat-form-field>
+    </div>
 </div>
