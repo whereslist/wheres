@@ -5,6 +5,7 @@
     <div class="money-field">
         <mat-form-field appearance="fill" class="money-full">
             <div matPrefix class="money-currency-prefix">
+                <span class="currency-symbol">{{ getCurrencySymbol() }}</span>
                 <button mat-button class="money-currency-button" [matMenuTriggerFor]="currencyMenu" type="button">
                     <span class="currency-code">{{ getSelectedCurrencyCode() || (currencies[0]?.value || '') }}</span>
                     <span class="currency-caret">▾</span>

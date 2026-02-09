@@ -82,4 +82,19 @@ export class ControlMoneyComponent {
             control.setValue(String(num));
         }
     }
+
+    getCurrencySymbol(): string {
+        const code = this.formGroup.get(this.currencyControlName)?.value || (this.currencies[0]?.value || '');
+        if (!code) return '';
+        try {
+            const parts = new Intl.NumberFormat(undefined, { style: 'currency', currency: String(code), currencyDisplay: 'symbol' }).formatToParts(1);
+            const currencyPart = parts.find(p => p.type === 'currency');
+            if (currencyPart && currencyPart.value) return currencyPart.value;
+        } catch (e) {
+            // fallback
+        }
+        // fallback mapping for common currencies
+        const map: { [k: string]: string } = { 'BRL': 'R$', 'USD': '$', 'EUR': '€', 'GBP': '£' };
+        return map[String(code)] || String(code);
+    }
 }
