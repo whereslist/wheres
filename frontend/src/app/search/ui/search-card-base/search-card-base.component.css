@@ -75,11 +75,11 @@
 }
 
 /* In expanded mode, increase photo area while keeping visual consistency. */
-.card-container.expanded:not(.compact) .card-image-section {
+.card-container.expanded.has-photo:not(.compact) .card-image-section {
   height: clamp(220px, 38vh, 300px);
 }
 
-.card-container.expanded:not(.compact) .card-image {
+.card-container.expanded.has-photo:not(.compact) .card-image {
   object-fit: cover;
   object-position: center 20%;
 }
