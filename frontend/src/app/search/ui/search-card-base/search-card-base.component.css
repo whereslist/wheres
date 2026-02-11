@@ -76,7 +76,7 @@
 
 /* In expanded mode, increase photo area while keeping visual consistency. */
 .card-container.expanded:not(.compact) .card-image-section {
-  height: clamp(200px, 32vh, 260px);
+  height: clamp(220px, 38vh, 300px);
 }
 
 .card-container.expanded:not(.compact) .card-image {

@@ -10,7 +10,7 @@
       <img [src]="result.photoUrl" [alt]="result.name" class="card-image">
       } @else {
       <app-avatar [name]="result.name!" [photoUrl]="result.photoUrl" [width]="compact ? '80px' : '100%'"
-        [height]="compact ? '80px' : '160px'" [borderRadius]="compact ? '8px' : '12px 12px 0 0'">
+        [height]="compact ? '80px' : (isExpanded ? '100%' : '160px')" [borderRadius]="compact ? '8px' : '12px 12px 0 0'">
       </app-avatar>
       }
 
