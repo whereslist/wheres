@@ -4,5 +4,6 @@ import com.wheres.api.place.domain.entity.Place;
 
 public record PlaceOutput(
         Place place,
-        boolean isFollowing
+        boolean isFollowing,
+        boolean isFavorite
 ) {}

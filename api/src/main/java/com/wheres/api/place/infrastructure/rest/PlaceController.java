@@ -79,7 +79,7 @@ public class PlaceController {
     public ResponseEntity<PlaceProfileResponseDTO> findByAliasName(
             @PathVariable(required = false) @NotBlank String aliasName) {
         var result = findPlaceByAliasNameUseCase.execute(aliasName);
-        var dto = placePresenter.toPlaceProfileResponseDTO(result.place(), result.isFollowing());
+        var dto = placePresenter.toPlaceProfileResponseDTO(result.place(), result.isFollowing(), result.isFavorite());
         return ResponseEntity.ok(dto);
     }
 
@@ -88,7 +88,7 @@ public class PlaceController {
             @AuthenticationPrincipal(expression = "account.id") UUID ownerId) {
         var placesDomain = findPlacesByOwnerUseCase.execute(ownerId);
         var dto = placesDomain.stream()
-                .map(place -> placePresenter.toPlaceProfileResponseDTO(place, false))
+                .map(place -> placePresenter.toPlaceProfileResponseDTO(place, false, false))
                 .toList();
         return ResponseEntity.ok(dto);
     }
@@ -111,7 +111,7 @@ public class PlaceController {
                 file.getContentType()
         );
         var result = uploadPlacePhotoUseCase.execute(aliasName, fileInput);
-        var dto = placePresenter.toPlaceProfileResponseDTO(result.place(), result.isFollowing());
+        var dto = placePresenter.toPlaceProfileResponseDTO(result.place(), result.isFollowing(), result.isFavorite());
         return ResponseEntity.ok(dto);
     }
 
@@ -168,7 +168,7 @@ public class PlaceController {
             @RequestBody(required = false) @Valid NewAddressDTO addressDTO,
             @AuthenticationPrincipal(expression = "account.id") UUID accountId) {
         var result = updatePlaceAddressUseCase.execute(aliasName, addressDTO, accountId);
-        var dto = placePresenter.toPlaceProfileResponseDTO(result, false);
+        var dto = placePresenter.toPlaceProfileResponseDTO(result, false, false);
         return ResponseEntity.ok(dto);
     }
 

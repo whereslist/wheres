@@ -1,0 +1,63 @@
+<section class="favorites-container">
+
+  <header class="favorites-header">
+    <div class="header-left">
+      <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'"></app-button>
+      <div>
+        <h1>Favoritos</h1>
+        <span class="favorites-count">{{ totalCount() }} no total</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="filter-chips">
+    @for (filter of filters; track filter.value) {
+    <button class="chip" [class.active]="activeFilter() === filter.value" (click)="activeFilter.set(filter.value)">
+      <mat-icon>{{ filter.icon }}</mat-icon>
+      <span>{{ filter.label }}</span>
+      <span class="chip-count">{{ filter.count() }}</span>
+    </button>
+    }
+  </nav>
+
+  <div class="favorites-list">
+    @for (item of filteredFavorites(); track item.aliasName; let i = $index) {
+    <div class="favorite-item" [style.animation-delay.ms]="i * 40" (click)="goToProfile(item)">
+      <div class="item-avatar">
+        <app-avatar
+          [name]="item.name || null"
+          [photoUrl]="item.photoUrl || null"
+          [width]="'52px'"
+          [height]="'52px'"
+          [borderRadius]="item.type === 'PERSON' ? '50%' : '14px'">
+        </app-avatar>
+      </div>
+      <div class="item-content">
+        <span class="item-name">{{ item.name }}</span>
+        <span class="item-alias">&amp;{{ item.aliasName }}</span>
+      </div>
+      <div class="item-actions">
+        <span class="type-label"
+          [class.person]="item.type === 'PERSON'"
+          [class.place]="item.type === 'PLACE'"
+          [class.event]="item.type === 'EVENT'">
+          <mat-icon>{{ getTypeIcon(item.type) }}</mat-icon>
+          {{ getTypeLabel(item.type) }}
+        </span>
+        <button class="unfavorite-btn" (click)="unfavorite($event, item)" matTooltip="Remover dos favoritos">
+          <mat-icon>favorite</mat-icon>
+        </button>
+      </div>
+    </div>
+    } @empty {
+    <div class="empty-state">
+      <div class="empty-icon-wrapper">
+        <mat-icon>{{ getEmptyIcon() }}</mat-icon>
+      </div>
+      <h3>{{ getEmptyTitle() }}</h3>
+      <p>{{ getEmptyDescription() }}</p>
+    </div>
+    }
+  </div>
+
+</section>

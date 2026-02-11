@@ -1,108 +1,147 @@
-.money-field {
-    display: block;
+.money-container {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
 }
 
-.money-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
+.money-label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
 }
 
-.money-full {
-    flex: 1;
+/* ======== INPUT WRAPPER ======== */
+.money-input-wrapper {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
 }
 
-.money-currency {
-    min-width: 86px;
-    max-width: 140px;
+.money-input-wrapper:hover {
+  border-color: #bbb;
 }
 
-.money-currency .mat-select-trigger {
-    padding: 0 8px;
+.money-input-wrapper.focused {
+  border-color: #0c7abf;
+  box-shadow: 0 0 0 3px rgba(12, 122, 191, 0.1);
 }
 
-/* Prefix styling: make the currency look like a grey boxed prefix glued to the input */
-.money-currency-prefix {
-    background: #f5f5f5;
-    border-radius: 4px 0 0 4px;
-    padding: 0 6px;
-    height: 36px;
-    display: inline-flex;
-    align-items: center;
-    margin-right: 8px;
-    box-sizing: border-box;
-    border: 1px solid rgba(0, 0, 0, 0.12);
+/* ======== CURRENCY SELECTOR ======== */
+.currency-selector {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px;
+  border: none;
+  border-right: 1px solid #eee;
+  background: #fafafa;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: #4a4a4a;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+  min-height: 48px;
 }
 
-.money-currency .mat-select-trigger {
-    padding: 0 4px;
+.currency-selector:hover:not(:disabled) {
+  background: #f0f0f0;
 }
 
-/* Ensure the select trigger text is vertically centered */
-.money-currency .mat-select-trigger .mat-select-value {
-    display: inline-flex;
-    align-items: center;
-    height: 100%;
+.currency-selector:disabled {
+  cursor: default;
 }
 
-/* Hidden actual mat-select used to drive the value */
-.money-currency-inline {
-    min-width: 56px;
-    width: auto;
-    display: inline-flex;
-    align-items: center;
+.currency-selector .currency-symbol {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #1a1a1a;
 }
 
-.money-currency-inline .mat-select-trigger {
-    padding: 0 6px;
-    display: inline-flex;
-    align-items: center;
+.currency-selector .currency-code {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6b6b6b;
 }
 
-.money-currency-prefix {
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    height: 36px;
+.currency-arrow {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: #999;
+  transition: transform 0.2s ease;
 }
 
-.money-currency-button {
-    height: 100%;
-    min-width: 56px;
-    padding: 0 8px;
-    background: transparent;
-    border-radius: 4px 0 0 4px;
-    color: inherit;
-    text-transform: none;
+/* ======== INPUT ======== */
+.input-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
 }
 
-.money-currency-button:hover {
-    background: rgba(0, 0, 0, 0.04);
+.input-area input {
+  width: 100%;
+  height: 100%;
+  min-height: 48px;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  letter-spacing: -0.2px;
 }
 
-.money-currency-prefix .currency-code {
-    font-weight: 600;
-    margin-right: 6px;
+.input-area input::placeholder {
+  color: #c0c0c0;
+  font-weight: 400;
 }
 
-.money-currency-prefix .currency-caret {
-    opacity: 0.7;
-    font-size: 12px;
+/* ======== MENU ======== */
+.menu-currency-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #f2f2f2;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  margin-right: 10px;
+  flex-shrink: 0;
 }
 
-.currency-symbol {
-    display: inline-block;
-    padding: 0 6px 0 0;
-    margin-right: 6px;
-    font-weight: 600;
+button.selected {
+  background: #f0f7fc;
 }
 
+button.selected .menu-currency-symbol {
+  background: #dceef9;
+  color: #0c7abf;
+}
+
+/* ======== HINT ======== */
+.money-hint {
+  font-size: 0.75rem;
+  color: #6b6b6b;
+  margin-top: 6px;
+  padding-left: 2px;
+}
+
+/* ======== RESPONSIVE ======== */
 @media (max-width: 600px) {
-    .money-currency {
-        min-width: 64px;
-    }
+  .input-area input {
+    font-size: 1rem;
+    padding: 0 12px;
+  }
 
-    .money-row {
-        gap: 6px;
-    }
+  .currency-selector {
+    padding: 0 10px;
+  }
 }

@@ -8,6 +8,7 @@ import com.wheres.api.event.domain.entity.Event;
 public record EventOutput(
         Event event,
         boolean isFollowing,
-        boolean isConfirmed
+        boolean isConfirmed,
+        boolean isFavorite
 ) {
 }

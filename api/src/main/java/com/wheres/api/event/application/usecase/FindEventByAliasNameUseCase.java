@@ -6,6 +6,7 @@ import com.wheres.api.event.application.dto.EventOutput;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.favorite.domain.repository.FavoriteRepository;
 import com.wheres.api.follow.domain.repository.FollowRepository;
 import com.wheres.api.shared.exception.RecordNotFoundException;
 import org.springframework.stereotype.Service;
@@ -22,14 +23,17 @@ public class FindEventByAliasNameUseCase {
 
     private final EventRepository eventRepository;
     private final FollowRepository followRepository;
+    private final FavoriteRepository favoriteRepository;
     private final AccountGateway accountGateway;
 
     public FindEventByAliasNameUseCase(
             EventRepository eventRepository,
             FollowRepository followRepository,
-            AccountGateway accountGateway) {
+            AccountGateway accountGateway,
+            FavoriteRepository favoriteRepository) {
         this.eventRepository = eventRepository;
         this.followRepository = followRepository;
+        this.favoriteRepository = favoriteRepository;
         this.accountGateway = accountGateway;
     }
 
@@ -38,11 +42,13 @@ public class FindEventByAliasNameUseCase {
                 .orElseThrow(() -> new RecordNotFoundException(aliasName));
 
         UUID accountId = accountGateway.getSessionAccount()
-                .map(Account::getId)
-                .orElse(null);
+            .map(Account::getId)
+            .orElse(null);
 
         boolean isFollowing = false;
         boolean isConfirmed = false;
+
+        boolean isFavorite = false;
 
         if (accountId != null) {
             isFollowing = followRepository.findByFollowerAndTarget(
@@ -54,6 +60,14 @@ public class FindEventByAliasNameUseCase {
             isConfirmed = event.isParticipantConfirmed(accountId);
         }
 
-        return new EventOutput(event, isFollowing, isConfirmed);
+        if (accountId != null) {
+            isFavorite = favoriteRepository.findByFollowerAndTarget(
+                    accountId,
+                    TargetType.EVENT,
+                    event.getId()
+            ).isPresent();
+        }
+
+        return new EventOutput(event, isFollowing, isConfirmed, isFavorite);
     }
 }

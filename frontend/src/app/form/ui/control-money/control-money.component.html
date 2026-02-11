@@ -1,31 +1,32 @@
-<div [formGroup]="formGroup">
+<div [formGroup]="formGroup" class="money-container">
     @if (!field.hideLabel) {
-    <mat-label>{{ field.label }}</mat-label>
+    <mat-label class="money-label">{{ field.label }}</mat-label>
     }
-    <div class="money-field">
-        <mat-form-field appearance="fill" class="money-full">
-            <div matPrefix class="money-currency-prefix">
-                <button mat-button class="money-currency-button" [matMenuTriggerFor]="currencyMenu" type="button"
-                    [disabled]="!hasPrice()" matTooltip="Informe o valor para alterar a moeda">
-                    <span class="currency-code">{{ getSelectedCurrencyCode() || (currencies[0]?.value || '') }}</span>
-                    <span class="currency-caret">▾</span>
-                </button>
-            </div>
-
-            <mat-menu #currencyMenu="matMenu">
-                @for (c of currencies; track c.value) {
-                <button mat-menu-item (click)="selectCurrency(c.value)">{{ c.label }}</button>
-                }
-            </mat-menu>
-
-            <mat-label>{{ field.label }}</mat-label>
-
-            <input matInput [formControlName]="priceControlName" [placeholder]="field.placeholder || ''"
-                [attr.inputmode]="field.inputMode || 'decimal'" (blur)="onPriceBlur()" (focus)="onPriceFocus()">
-
-            @if (field.hintText) {
-            <mat-hint align="end">{{ field.hintText }}</mat-hint>
+    <div class="money-input-wrapper" [class.focused]="isFocused" [class.has-value]="hasPrice()">
+        <button type="button" class="currency-selector" [matMenuTriggerFor]="currencyMenu"
+            [disabled]="currencies.length <= 1">
+            <span class="currency-symbol">{{ getCurrencySymbol() }}</span>
+            @if (currencies.length > 1) {
+            <span class="currency-code">{{ getSelectedCurrencyCode() }}</span>
+            <mat-icon class="currency-arrow">expand_more</mat-icon>
             }
-        </mat-form-field>
+        </button>
+        <mat-menu #currencyMenu="matMenu">
+            @for (c of currencies; track c.value) {
+            <button mat-menu-item (click)="selectCurrency(c.value)"
+                [class.selected]="c.value === getSelectedCurrencyCode()">
+                <span class="menu-currency-symbol">{{ getSymbolFor(c.value) }}</span>
+                <span>{{ c.label }}</span>
+            </button>
+            }
+        </mat-menu>
+        <div class="input-area">
+            <input [formControlName]="priceControlName" [placeholder]="field.placeholder || '0,00'"
+                [attr.inputmode]="field.inputMode || 'decimal'" (blur)="onBlur()" (focus)="onFocus()"
+                autocomplete="off">
+        </div>
     </div>
+    @if (field.hintText) {
+    <span class="money-hint">{{ field.hintText }}</span>
+    }
 </div>

@@ -1,0 +1,64 @@
+package com.wheres.api.favorite.infrastructure.persistence;
+
+import com.wheres.api.favorite.domain.entity.Favorite;
+import com.wheres.api.favorite.domain.repository.FavoriteRepository;
+import com.wheres.api.favorite.infrastructure.mapper.FavoriteMapper;
+import com.wheres.api.follow.domain.entity.TargetType;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Repository;
+
+import java.util.UUID;
+
+@Repository
+public class JpaFavoriteRepository implements FavoriteRepository {
+    private final SpringDataFavoriteRepository springDataFavoriteRepository;
+    private final FavoriteMapper favoriteMapper;
+
+    public JpaFavoriteRepository(SpringDataFavoriteRepository springDataFavoriteRepository,
+                                 FavoriteMapper favoriteMapper) {
+        this.springDataFavoriteRepository = springDataFavoriteRepository;
+        this.favoriteMapper = favoriteMapper;
+    }
+
+    @Override
+    public java.util.Optional<Favorite> findByFollowerAndTarget(UUID followerId, TargetType type, UUID targetId) {
+        return springDataFavoriteRepository.findByFollowerIdAndTargetTypeAndTargetId(followerId, type.name(), targetId)
+                .map(favoriteMapper::toDomain);
+    }
+
+    @Override
+    public Favorite save(Favorite favorite) {
+        FavoriteEntity e = favoriteMapper.toEntity(favorite);
+        FavoriteEntity saved = springDataFavoriteRepository.save(e);
+        return favoriteMapper.toDomain(saved);
+    }
+
+    @Override
+    public void deleteByFollowerAndTarget(UUID followerId, TargetType type, UUID targetId) {
+        springDataFavoriteRepository.deleteByFollowerIdAndTargetTypeAndTargetId(followerId, type.name(), targetId);
+    }
+
+    @Override
+    public Page<Favorite> findByFollowerId(UUID followerId, Pageable pageable) {
+        var page = springDataFavoriteRepository.findByFollowerId(followerId, pageable);
+        return page.map(favoriteMapper::toDomain);
+    }
+
+    @Override
+    public Page<Favorite> findFavorites(TargetType type, UUID targetId, Pageable pageable) {
+        var page = springDataFavoriteRepository.findByTargetTypeAndTargetId(type.name(), targetId, pageable);
+        return page.map(favoriteMapper::toDomain);
+    }
+
+    @Override
+    public long countFavorites(TargetType type, UUID targetId) {
+        return springDataFavoriteRepository.countByTargetTypeAndTargetId(type.name(), targetId);
+    }
+
+    @Override
+    public long countFavoriting(UUID followerId) {
+        return springDataFavoriteRepository.countByFollowerId(followerId);
+    }
+}

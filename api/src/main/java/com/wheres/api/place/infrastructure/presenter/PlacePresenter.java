@@ -32,7 +32,7 @@ public class PlacePresenter {
         this.followRepository = followRepository;
     }
 
-    public PlaceProfileResponseDTO toPlaceProfileResponseDTO(Place place, boolean isFollowing) {
+    public PlaceProfileResponseDTO toPlaceProfileResponseDTO(Place place, boolean isFollowing, boolean isFavorite) {
         if (place == null) {
             return null;
         }
@@ -76,19 +76,20 @@ public class PlacePresenter {
         long followersCount = followRepository.countFollowers(TargetType.PLACE, place.getId());
 
         return new PlaceProfileResponseDTO(
-                profileDto,
-                place.getAliasName(),
-                place.getCategoryName(currentUserLocale),
-                effectiveAddress != null ? effectiveAddress.getFormattedAddress() : null,
-                addressDto,
-                place.isOpen(),
-                filterDto,
-                place.getOpeningHours(),
-                reviewSummaryDto,
-                isFollowing,
-                followersCount,
-                parentPlaceDto,
-                place.isAddressInherited()
+            profileDto,
+            place.getAliasName(),
+            place.getCategoryName(currentUserLocale),
+            effectiveAddress != null ? effectiveAddress.getFormattedAddress() : null,
+            addressDto,
+            place.isOpen(),
+            filterDto,
+            place.getOpeningHours(),
+            reviewSummaryDto,
+            isFollowing,
+            isFavorite,
+            followersCount,
+            parentPlaceDto,
+            place.isAddressInherited()
         );
     }
 

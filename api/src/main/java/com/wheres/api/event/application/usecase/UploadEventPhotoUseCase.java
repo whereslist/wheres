@@ -65,6 +65,6 @@ public class UploadEventPhotoUseCase {
 
         boolean isConfirmed = event.isParticipantConfirmed(account.getId());
 
-        return new EventOutput(event, isFollowing, isConfirmed);
+        return new EventOutput(event, isFollowing, isConfirmed, false);
     }
 }

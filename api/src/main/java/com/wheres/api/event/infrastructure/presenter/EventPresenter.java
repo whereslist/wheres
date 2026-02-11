@@ -22,7 +22,7 @@ public class EventPresenter {
         this.storageGateway = storageGateway;
     }
 
-    public EventProfileResponseDTO toEventProfileResponseDTO(Event event, boolean isFollowing, boolean isConfirmed) {
+    public EventProfileResponseDTO toEventProfileResponseDTO(Event event, boolean isFollowing, boolean isConfirmed, boolean isFavorite) {
         if (event == null) {
             return null;
         }
@@ -57,7 +57,8 @@ public class EventPresenter {
                 event.isFull(),
                 event.isHappening(),
                 isFollowing,
-                isConfirmed
+                isConfirmed,
+                isFavorite
         );
     }
 
@@ -75,9 +76,9 @@ public class EventPresenter {
         if (address.getCountry() != null) {
             var locale = LocaleContextHolder.getLocale();
             countryDto = new AddressResponseDTO.CountryDTO(
-                address.getCountry().getCountryCode(),
-                address.getCountry().getCountryCodeAlpha2(),
-                address.getCountry().getName(locale)
+                    address.getCountry().getCountryCode(),
+                    address.getCountry().getCountryCodeAlpha2(),
+                    address.getCountry().getName(locale)
             );
         }
 

@@ -17,7 +17,7 @@
 }
 
 .page-header p {
-  color: #666;
+  color: #777;
   margin: 0;
   font-size: 15px;
 }
@@ -111,7 +111,7 @@
 
 .item-info .alias {
   font-size: 14px;
-  color: #666;
+  color: #777;
 }
 
 .item-info .category {
@@ -190,7 +190,7 @@
   justify-content: center;
   text-align: center;
   padding: 60px 20px;
-  color: #666;
+  color: #777;
 }
 
 .empty-state .empty-icon {

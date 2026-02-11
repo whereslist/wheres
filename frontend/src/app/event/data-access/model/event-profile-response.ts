@@ -1,5 +1,5 @@
-import {EventStatus} from './event-status.enum';
-import {EventType} from './event-type.enum';
+import { EventStatus } from './event-status.enum';
+import { EventType } from './event-type.enum';
 
 export interface AddressCountryDTO {
   countryCode: string;
@@ -45,5 +45,6 @@ export interface EventProfileResponse {
   isFull: boolean;
   isHappening: boolean;
   isFollowing: boolean;
+  isFavorite?: boolean;
   isConfirmed: boolean;
 }

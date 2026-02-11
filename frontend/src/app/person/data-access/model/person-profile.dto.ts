@@ -1,4 +1,4 @@
-import {ProfileDto} from "../../../profile/data-access/model/profile.dto";
+import { ProfileDto } from "../../../profile/data-access/model/profile.dto";
 
 export interface PersonProfileDto {
   profile: ProfileDto;
@@ -6,6 +6,7 @@ export interface PersonProfileDto {
   createdAt: string;
   expiresAt: string;
   isFollowing: boolean;
+  isFavorite?: boolean;
   followersCount: number;
   followingCount: number;
 }

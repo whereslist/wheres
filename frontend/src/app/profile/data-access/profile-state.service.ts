@@ -1,11 +1,12 @@
-import {computed, inject, Injectable, signal} from '@angular/core';
-import {Title} from '@angular/platform-browser';
-import {catchError, EMPTY, tap} from 'rxjs';
-import {NavigationService} from "../../shared/data-access/navigation.service";
-import {ProfileData} from "./model/profile-data";
-import {SharedAccountService} from "../../account/data-access/shared-account.service";
-import {ProfileTooth} from "./model/profile-tooth.enum";
-import {FollowService} from "../../follow/data-access/follow.service";
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { Title } from '@angular/platform-browser';
+import { catchError, EMPTY, tap } from 'rxjs';
+import { NavigationService } from "../../shared/data-access/navigation.service";
+import { ProfileData } from "./model/profile-data";
+import { SharedAccountService } from "../../account/data-access/shared-account.service";
+import { ProfileTooth } from "./model/profile-tooth.enum";
+import { FollowService } from "../../follow/data-access/follow.service";
+import { FavoriteService } from '../../favorite/data-access/favorite.service';
 
 @Injectable()
 export class ProfileStateService {
@@ -14,6 +15,7 @@ export class ProfileStateService {
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
   private followService = inject(FollowService);
+  private favoriteService = inject(FavoriteService);
 
   readonly activePanel = signal<ProfileTooth | null>(null);
 
@@ -28,22 +30,22 @@ export class ProfileStateService {
   public readonly isLoggedIn = this.sharedAccountService.isLoggedIn;
   public readonly data = this._data.asReadonly();
   public readonly isCurrentUser = computed<boolean>(() => {
-      if (!this.isLoggedIn() || !this._currentUserAliasName() || !this._viewedProfileAliasName()) {
-        return false;
-      }
-      return this._currentUserAliasName() === this._viewedProfileAliasName();
+    if (!this.isLoggedIn() || !this._currentUserAliasName() || !this._viewedProfileAliasName()) {
+      return false;
     }
+    return this._currentUserAliasName() === this._viewedProfileAliasName();
+  }
   );
 
   public readonly followButtonText = computed<string>(() => {
     if (this.isCurrentUser()) return 'Editar';
-    
+
     // For events, use different terminology
     const entityType = this._currentAliasType();
     if (entityType === 'EVENT') {
       return this.isFollowing() ? 'Confirmei Presença' : 'Tenho Interesse';
     }
-    
+
     return this.isFollowing() ? 'Seguindo' : 'Seguir';
   });
 
@@ -106,8 +108,23 @@ export class ProfileStateService {
     const data = this.data();
     if (!data) return;
 
-    console.log(`Lógica para FAVORITAR o perfil ${data.aliasName}`);
-    // Ex: Chamar um favoriteService.toggleFavorite(data.id)
+    const type = this._currentAliasType();
+    if (!type) return;
+
+    const alias = data.aliasName;
+    if (!alias) return;
+
+    if (this._data().isFavorite) {
+      this.favoriteService.unfavorite(type, alias).subscribe({
+        next: () => this._data.set({ ...this._data(), isFavorite: false }),
+        error: (err) => console.error('Erro ao desfavoritar', err)
+      });
+    } else {
+      this.favoriteService.favorite(type, alias).subscribe({
+        next: () => this._data.set({ ...this._data(), isFavorite: true }),
+        error: (err) => console.error('Erro ao favoritar', err)
+      });
+    }
   }
 
   public reportProfile(): void {

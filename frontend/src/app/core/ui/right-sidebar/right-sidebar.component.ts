@@ -1,10 +1,10 @@
-import {Component, inject} from '@angular/core';
-import {LayoutService} from "../../../layout/data-access/layout.service";
-import {Observable} from "rxjs";
-import {AsyncPipe} from "@angular/common";
-import {ButtonComponent} from "../../../shared/ui/button/ui/button/button.component";
-import {ButtonConfigModel} from "../../../shared/ui/button/data-access/model/button-config.model";
-import {SharedAccountService} from "../../../account/data-access/shared-account.service";
+import { Component, inject } from '@angular/core';
+import { LayoutService } from "../../../layout/data-access/layout.service";
+import { Observable } from "rxjs";
+import { AsyncPipe } from "@angular/common";
+import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
+import { ButtonConfigModel } from "../../../shared/ui/button/data-access/model/button-config.model";
+import { SharedAccountService } from "../../../account/data-access/shared-account.service";
 
 @Component({
   selector: 'app-right-sidebar',
@@ -39,7 +39,7 @@ export class RightSidebarComponent {
       icon: 'favorite_border',
       text: 'Favoritos',
       style: "basic",
-      link: '/favorities',
+      link: '/favorites',
       mustBeAuthenticated: true
     }
   ];

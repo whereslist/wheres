@@ -65,8 +65,8 @@ class PersonControllerTest {
     void findByAliasName_whenPersonExists_shouldReturnOk() throws Exception {
         // Arrange
         String alias = "test_alias";
-        when(findPersonByAliasUseCase.execute(alias)).thenReturn(new PersonOutput(new Person(), false));
-        when(personPresenter.toPersonProfileResponseDTO(any(), eq(false))).thenReturn(null); // DTO can be null for this check
+        when(findPersonByAliasUseCase.execute(alias)).thenReturn(new PersonOutput(new Person(), false, false));
+        when(personPresenter.toPersonProfileResponseDTO(any(), eq(false), eq(false))).thenReturn(null); // DTO can be null for this check
 
         // Act & Assert
         mockMvc.perform(get("/api/public/persons/by-alias/{aliasName}", alias))
@@ -114,12 +114,13 @@ class PersonControllerTest {
         );
 
         // Mock the toPersonProfileResponseDTO method called by the controller
-        when(personPresenter.toPersonProfileResponseDTO(mockPerson, false)).thenReturn(
+        when(personPresenter.toPersonProfileResponseDTO(mockPerson, false, false)).thenReturn(
                 new PersonProfileResponseDTO(
                         mockProfileDTO,
                         "current_alias",
                         LocalDate.now(), // Assuming a creation date
                         false, // isFollowing
+                        false, // isFavorite
                         10L,   // Assuming followersCount
                         5L     // Assuming followingCount
                 )

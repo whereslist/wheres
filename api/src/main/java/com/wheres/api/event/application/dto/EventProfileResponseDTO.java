@@ -28,6 +28,7 @@ public record EventProfileResponseDTO(
         boolean isFull,
         boolean isHappening,
         boolean isFollowing,
-        boolean isConfirmed
+        boolean isConfirmed,
+        boolean isFavorite
 ) {
 }

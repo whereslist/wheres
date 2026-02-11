@@ -41,7 +41,7 @@ public class PersonPresenter {
         );
     }
 
-    public PersonProfileResponseDTO toPersonProfileResponseDTO(Person person, boolean isFollowing) {
+    public PersonProfileResponseDTO toPersonProfileResponseDTO(Person person, boolean isFollowing, boolean isFavorite) {
         String photoUrl = person.getPhotoUrl() != null ? person.getPhotoUrl() : null;
         String securePhotoUrl = photoUrl != null ? generateSecurePhotoUrl(photoUrl) : null;
         ProfileDTO profileDTO = new ProfileDTO(
@@ -57,12 +57,13 @@ public class PersonPresenter {
                 : 0;
 
         return new PersonProfileResponseDTO(
-                profileDTO,
-                person.getAliasName(),
-                person.getCreatedAt(),
-                isFollowing,
-                followersCount,
-                followingCount
+            profileDTO,
+            person.getAliasName(),
+            person.getCreatedAt(),
+            isFollowing,
+            isFavorite,
+            followersCount,
+            followingCount
         );
     }
 

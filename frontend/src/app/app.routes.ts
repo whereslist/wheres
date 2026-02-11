@@ -18,6 +18,7 @@ import { profileRedirectGuard } from "./core/data-access/profile-redirect.guard"
 import { aliasTypeResolver } from "./core/data-access/alias-type.resolver";
 import { ProfileQrPageComponent } from "./profile/ui/profile-qr-page/profile-qr-page.component";
 import { FollowingListComponent } from "./follow/feature/following-list/following-list.component";
+import { FavoritesListComponent } from './favorite/feature/favorites-list/favorites-list.component';
 import { PlacesSearchComponent } from './search/feature/places-search/places-search.component';
 import { EventsSearchComponent } from './search/feature/events-search/events-search.component';
 import { PersonsSearchComponent } from './search/feature/persons-search/persons-search.component';
@@ -84,6 +85,10 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'following', title: 'Quem eu sigo', component: FollowingListComponent, canActivate: [authGuard],
+    data: { isPublic: false, layout: 'main' }
+  },
+  {
+    path: 'favorites', title: 'Favoritos', component: FavoritesListComponent, canActivate: [authGuard],
     data: { isPublic: false, layout: 'main' }
   },
   {

@@ -69,7 +69,7 @@ public class EventController {
     public ResponseEntity<EventProfileResponseDTO> findByAliasName(
             @PathVariable() @NotBlank String aliasName) {
         var result = findEventByAliasNameUseCase.execute(aliasName);
-        var dto = eventPresenter.toEventProfileResponseDTO(result.event(), result.isFollowing(), result.isConfirmed());
+        var dto = eventPresenter.toEventProfileResponseDTO(result.event(), result.isFollowing(), result.isConfirmed(), result.isFavorite());
         return ResponseEntity.ok(dto);
     }
 
@@ -78,7 +78,7 @@ public class EventController {
             @AuthenticationPrincipal(expression = "account.id") UUID ownerId) {
         var eventsDomain = findEventsByOwnerUseCase.execute(ownerId);
         var dto = eventsDomain.stream()
-                .map(event -> eventPresenter.toEventProfileResponseDTO(event, false, false))
+            .map(event -> eventPresenter.toEventProfileResponseDTO(event, false, false, false))
                 .toList();
         return ResponseEntity.ok(dto);
     }
@@ -121,7 +121,7 @@ public class EventController {
                 file.getContentType()
         );
         var result = uploadEventPhotoUseCase.execute(aliasName, fileInput);
-        var dto = eventPresenter.toEventProfileResponseDTO(result.event(), result.isFollowing(), result.isConfirmed());
+        var dto = eventPresenter.toEventProfileResponseDTO(result.event(), result.isFollowing(), result.isConfirmed(), result.isFavorite());
         return ResponseEntity.ok(dto);
     }
 
@@ -131,7 +131,7 @@ public class EventController {
             @RequestBody(required = false) @Valid UpdateEventAddressDTO addressDTO,
             @AuthenticationPrincipal(expression = "account.id") UUID accountId) {
         var result = updateEventAddressUseCase.execute(aliasName, addressDTO, accountId);
-        var dto = eventPresenter.toEventProfileResponseDTO(result, false, false);
+        var dto = eventPresenter.toEventProfileResponseDTO(result, false, false, false);
         return ResponseEntity.ok(dto);
     }
 }

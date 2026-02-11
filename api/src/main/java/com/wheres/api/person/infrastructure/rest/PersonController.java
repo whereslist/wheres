@@ -47,7 +47,7 @@ public class PersonController {
     @GetMapping("/public/persons/by-alias/{aliasName}")
     public ResponseEntity<PersonProfileResponseDTO> findByAliasName(@PathVariable String aliasName) {
         var result = findPersonByAliasUseCase.execute(aliasName);
-        var dto = personPresenter.toPersonProfileResponseDTO(result.person(), result.isFollowing());
+        var dto = personPresenter.toPersonProfileResponseDTO(result.person(), result.isFollowing(), result.isFavorite());
         return ResponseEntity.ok(dto);
     }
 
@@ -55,7 +55,7 @@ public class PersonController {
     public ResponseEntity<PersonProfileResponseDTO> getCurrentPerson() {
         var account = getCurrentAccountUseCase.execute();
         var person = account.getPerson();
-        var dto = personPresenter.toPersonProfileResponseDTO(person, false);
+        var dto = personPresenter.toPersonProfileResponseDTO(person, false, false);
         return ResponseEntity.ok(dto);
     }
 

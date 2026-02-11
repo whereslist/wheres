@@ -9,6 +9,7 @@ public record PersonProfileResponseDTO(
         String aliasName,
         LocalDate createdAt,
         boolean isFollowing,
+        boolean isFavorite,
         long followersCount,
         long followingCount
 ) {

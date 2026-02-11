@@ -55,6 +55,7 @@ export interface PlaceResponse {
   filter: PlaceFilterDTO;
   openingHours: Record<number, OpeningHourResponse[]>;
   isFollowing: boolean;
+  isFavorite?: boolean;
   followersCount: number;
 
   // Parent place relationship

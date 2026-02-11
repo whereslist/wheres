@@ -4,6 +4,7 @@ import com.wheres.api.person.domain.entity.Person;
 
 public record PersonOutput(
         Person person,
-        boolean isFollowing
+        boolean isFollowing,
+        boolean isFavorite
 ) {
 }

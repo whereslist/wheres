@@ -59,8 +59,7 @@ public class UploadPlacePhotoUseCase {
                 TargetType.PLACE,
                 place.getId()
         ).isPresent();
-
-        return new PlaceOutput(place, isFollowing);
+        return new PlaceOutput(place, isFollowing, false);
     }
 
 }
