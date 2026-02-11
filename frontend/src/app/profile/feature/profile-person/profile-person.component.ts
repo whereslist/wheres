@@ -33,8 +33,16 @@ export class ProfilePersonComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
-      const aliasName = params['aliasName'];
+    this.route.data.subscribe(data => {
+      if (data['aliasType'] !== 'PERSON') {
+        return;
+      }
+
+      const aliasName = this.route.snapshot.paramMap.get('aliasName');
+      if (!aliasName) {
+        return;
+      }
+
       this.profileState.loadProfile(aliasName, this.fetchData);
     });
   }
