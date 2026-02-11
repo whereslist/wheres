@@ -36,7 +36,7 @@ export class ReviewCardComponent {
 
   navigateToReviewer(): void {
     if (this.review?.reviewer?.aliasName) {
-      this.router.navigate(['/user', this.review.reviewer.aliasName]);
+      this.router.navigate(['/', this.review.reviewer.aliasName]);
     } else {
       // Optionally handle missing aliasName
       console.error('Reviewer aliasName is missing');
