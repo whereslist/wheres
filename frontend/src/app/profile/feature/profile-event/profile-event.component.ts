@@ -23,7 +23,6 @@ export class ProfileEventComponent implements OnInit {
   private eventService = inject(EventService);
   private route = inject(ActivatedRoute);
   public ProfileTooth = ProfileTooth;
-  private aliasName!: string;
 
   profileConfig: ProfileConfigModel = {
     panels: [ProfileTooth.Schedule],
@@ -44,9 +43,17 @@ export class ProfileEventComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
-      this.aliasName = params['aliasName'];
-      this.profileState.loadProfile(this.aliasName, this.fetchData);
+    this.route.data.subscribe(data => {
+      if (data['aliasType'] !== 'EVENT') {
+        return;
+      }
+
+      const aliasName = this.route.snapshot.paramMap.get('aliasName');
+      if (!aliasName) {
+        return;
+      }
+
+      this.profileState.loadProfile(aliasName, this.fetchData);
     });
   }
 

@@ -68,8 +68,17 @@ export class ProfilePlaceComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
-      this.aliasName = params['aliasName'];
+    this.route.data.subscribe(data => {
+      if (data['aliasType'] !== 'PLACE') {
+        return;
+      }
+
+      const aliasName = this.route.snapshot.paramMap.get('aliasName');
+      if (!aliasName) {
+        return;
+      }
+
+      this.aliasName = aliasName;
       this.previewReviews.set([]);
       this.totalReviews.set(0);
       this.reviewsLoading.set(false);
