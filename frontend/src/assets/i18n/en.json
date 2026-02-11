@@ -127,9 +127,11 @@
       "backToProfile": "Back to profile"
     },
     "share": {
+      "shareProfile": "Share profile",
       "linkCopied": "Link copied!",
       "copyLink": "Copy link",
       "downloadOrPrint": "Want to download or print?",
+      "openPrintVersion": "Open print version",
       "close": "Close"
     }
   },
@@ -211,7 +213,24 @@
       "name": "Name",
       "rating": "Rating",
       "date": "Date",
-      "any": "Any"
+      "any": "Any",
+      "status": "Status",
+      "openNow": "Open now",
+      "closed": "Closed",
+      "clearFilters": "Clear filters"
+    },
+    "card": {
+      "followers": "followers",
+      "following": "Following",
+      "follow": "Follow",
+      "followThisProfile": "people follow this profile",
+      "communityMember": "Wheres community member",
+      "openNow": "Open now",
+      "closed": "Closed",
+      "open": "Open",
+      "viewProfile": "View profile",
+      "viewFullProfile": "View full profile",
+      "close": "Close"
     }
   },
   "favorites": {
@@ -432,7 +451,9 @@
     "isMobile": "Is it mobile?",
     "isNature": "Is it a natural place?",
     "isResidence": "Is it a residence?",
-    "isPublic": "Is it public?"
+    "isPublic": "Is it public?",
+    "successMessage": "Place created successfully.",
+    "errorMessage": "Failed to create a place."
   },
   "createEvent": {
     "title": "Create an event",
@@ -454,11 +475,15 @@
   },
   "openingHours": {
     "title": "Edit opening hours",
+    "viewTitle": "Opening hours",
     "empty": "No opening hours registered.",
     "addHour": "Add hours",
+    "add": "Add",
+    "remove": "Remove",
     "day": "Day",
     "opens": "Opens",
     "closes": "Closes",
+    "closed": "Closed",
     "cancel": "Cancel",
     "save": "Save",
     "days": {
@@ -536,12 +561,36 @@
       "description": "Nickname is the public information used for people to find you on Wheres.",
       "footer": "When saved, you'll be found by your new nickname.",
       "aliasName": "Nickname"
+    },
+    "securityDetail": {
+      "nationality": "Nationality",
+      "updateNationality": "Update nationality",
+      "dateOfBirth": "Date of birth",
+      "updateDateOfBirth": "Update date of birth",
+      "gender": "Gender",
+      "notSpecified": "Not specified",
+      "male": "Male",
+      "female": "Female",
+      "updateGender": "Update gender",
+      "pinCode": "Pin code",
+      "updatePinCode": "Update four digit code (pin code)"
+    },
+    "personSettings": {
+      "publicInfo": "Public information",
+      "description": "Description",
+      "changeName": "Change name",
+      "changeDescription": "Change description",
+      "changeAlias": "Change nickname",
+      "alias": "Nickname",
+      "otherInfo": "Other information",
+      "accountCreatedAt": "Account created on:"
     }
   },
   "report": {
     "title": "Report profile",
     "cancel": "Cancel",
-    "submit": "Submit"
+    "submit": "Submit",
+    "description": "Description"
   },
   "pageNotFound": {
     "title": "Page not found...",
@@ -570,6 +619,12 @@
     "saveError": "Error saving.",
     "saveErrorRetry": "Error saving. Please try again."
   },
+  "header": {
+    "register": "Register",
+    "signIn": "Sign in",
+    "myProfile": "My profile",
+    "logout": "Logout"
+  },
   "photo": {
     "chooseImage": "Choose image",
     "maxSize": "Maximum 20 MB.",
@@ -579,7 +634,9 @@
     "updateSuccess": "Photo updated successfully!",
     "updateError": "Error updating photo. Please try again.",
     "removeSuccess": "Photo removed successfully!",
-    "removeError": "Error removing photo. Please try again."
+    "removeError": "Error removing photo. Please try again.",
+    "removePhoto": "Remove Photo",
+    "preview": "Image preview"
   },
   "common": {
     "loading": "Loading...",

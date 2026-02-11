@@ -127,9 +127,11 @@
       "backToProfile": "Voltar ao perfil"
     },
     "share": {
+      "shareProfile": "Compartilhar perfil",
       "linkCopied": "Link copiado!",
       "copyLink": "Copiar link",
       "downloadOrPrint": "Deseja baixar ou imprimir?",
+      "openPrintVersion": "Abrir versão para impressão",
       "close": "Fechar"
     }
   },
@@ -211,7 +213,24 @@
       "name": "Nome",
       "rating": "Avaliação",
       "date": "Data",
-      "any": "Qualquer"
+      "any": "Qualquer",
+      "status": "Status",
+      "openNow": "Aberto agora",
+      "closed": "Fechado",
+      "clearFilters": "Limpar filtros"
+    },
+    "card": {
+      "followers": "seguidores",
+      "following": "Seguindo",
+      "follow": "Seguir",
+      "followThisProfile": "pessoas seguem este perfil",
+      "communityMember": "Membro da comunidade Wheres",
+      "openNow": "Aberto agora",
+      "closed": "Fechado",
+      "open": "Aberto",
+      "viewProfile": "Ver perfil",
+      "viewFullProfile": "Ver perfil completo",
+      "close": "Fechar"
     }
   },
   "favorites": {
@@ -432,7 +451,9 @@
     "isMobile": "É móvel?",
     "isNature": "É um lugar natural?",
     "isResidence": "É uma residência?",
-    "isPublic": "É público?"
+    "isPublic": "É público?",
+    "successMessage": "Lugar criado com sucesso.",
+    "errorMessage": "Falha ao criar um lugar."
   },
   "createEvent": {
     "title": "Criar um evento",
@@ -454,11 +475,15 @@
   },
   "openingHours": {
     "title": "Editar horários de funcionamento",
+    "viewTitle": "Horário de funcionamento",
     "empty": "Nenhum horário de funcionamento cadastrado.",
     "addHour": "Adicionar horário",
+    "add": "Adicionar",
+    "remove": "Remover",
     "day": "Dia",
     "opens": "Abre",
     "closes": "Fecha",
+    "closed": "Fechado",
     "cancel": "Cancelar",
     "save": "Salvar",
     "days": {
@@ -536,12 +561,36 @@
       "description": "Apelido é a informação pública usada para as pessoas te encontrarem no Wheres.",
       "footer": "Ao salvar, você será encontrado pelo seu novo apelido.",
       "aliasName": "Apelido"
+    },
+    "securityDetail": {
+      "nationality": "Nacionalidade",
+      "updateNationality": "Atualizar nacionalidade",
+      "dateOfBirth": "Data de nascimento",
+      "updateDateOfBirth": "Atualizar data de nascimento",
+      "gender": "Gênero",
+      "notSpecified": "Não informado",
+      "male": "Masculino",
+      "female": "Feminino",
+      "updateGender": "Atualizar gênero",
+      "pinCode": "Pin code",
+      "updatePinCode": "Atualizar código de quatro dígitos (pin code)"
+    },
+    "personSettings": {
+      "publicInfo": "Informações públicas",
+      "description": "Descrição",
+      "changeName": "Alterar nome",
+      "changeDescription": "Alterar descrição",
+      "changeAlias": "Alterar apelido",
+      "alias": "Apelido",
+      "otherInfo": "Outras informações",
+      "accountCreatedAt": "Conta criada em:"
     }
   },
   "report": {
     "title": "Denunciar perfil",
     "cancel": "Cancelar",
-    "submit": "Enviar"
+    "submit": "Enviar",
+    "description": "Descrição"
   },
   "pageNotFound": {
     "title": "Página não encontrada...",
@@ -570,6 +619,12 @@
     "saveError": "Erro ao salvar.",
     "saveErrorRetry": "Erro ao salvar. Tente novamente."
   },
+  "header": {
+    "register": "Cadastrar",
+    "signIn": "Entrar",
+    "myProfile": "Meu perfil",
+    "logout": "Sair"
+  },
   "photo": {
     "chooseImage": "Escolher imagem",
     "maxSize": "Máximo 20 MB.",
@@ -579,7 +634,9 @@
     "updateSuccess": "Foto atualizada com sucesso!",
     "updateError": "Erro ao atualizar a foto. Tente novamente.",
     "removeSuccess": "Foto removida com sucesso!",
-    "removeError": "Erro ao remover a foto. Tente novamente."
+    "removeError": "Erro ao remover a foto. Tente novamente.",
+    "removePhoto": "Remover Foto",
+    "preview": "Pré-visualização da imagem"
   },
   "common": {
     "loading": "Carregando...",

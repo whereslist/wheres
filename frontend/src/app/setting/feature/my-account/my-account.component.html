@@ -1,13 +1,13 @@
 @if (indexSelected == 0) {
-  <h1>Minha conta</h1>
-  <p>Controle suas informações da conta.</p>
+  <h1>{{ 'settings.account.title' | translate }}</h1>
+  <p>{{ 'settings.account.description' | translate }}</p>
 } @else if (indexSelected == 1) {
-  <h1>Segurança</h1>
-  <p>Controle suas informações de segurança.</p>
+  <h1>{{ 'settings.account.securityTitle' | translate }}</h1>
+  <p>{{ 'settings.account.securityDescription' | translate }}</p>
 }
 <mat-tab-group fitInkBarToContent mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms"
                [selectedIndex]="indexSelected" (selectedTabChange)="onTabChanged($event)">
-  <mat-tab label="Minha conta">
+  <mat-tab [label]="'settings.account.title' | translate">
     <mat-divider></mat-divider>
     <app-account-setting></app-account-setting>
   </mat-tab>

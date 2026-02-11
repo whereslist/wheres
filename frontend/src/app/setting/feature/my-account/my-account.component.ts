@@ -3,6 +3,7 @@ import {MatTabChangeEvent, MatTabsModule} from '@angular/material/tabs';
 import {AccountSettingsComponent} from '../../../account/ui/account-settings/account-settings.component';
 import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatDividerModule} from '@angular/material/divider';
+import {TranslateModule} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-my-account',
@@ -10,7 +11,8 @@ import {MatDividerModule} from '@angular/material/divider';
     MatTabsModule,
     AccountSettingsComponent,
     MatSidenavModule,
-    MatDividerModule
+    MatDividerModule,
+    TranslateModule
   ],
   templateUrl: './my-account.component.html',
   styleUrl: 'my-account.component.css'
