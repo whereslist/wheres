@@ -66,11 +66,22 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  object-position: center;
+  transition: transform 0.3s ease, object-fit 0.3s ease;
 }
 
-.card-container:hover .card-image {
+.card-container:hover:not(.expanded) .card-image {
   transform: scale(1.05);
+}
+
+/* In expanded mode, show more of the original image without distortion. */
+.card-container.expanded:not(.compact) .card-image-section {
+  height: min(42vh, 280px);
+  background: #111;
+}
+
+.card-container.expanded:not(.compact) .card-image {
+  object-fit: contain;
 }
 
 /* Entity Type Badge */
