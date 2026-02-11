@@ -1,5 +1,6 @@
 import { Component, inject, Input, OnInit, signal, ViewChild } from '@angular/core';
 import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
+import { ProfileImageModalComponent } from '../../feature/profile-image-modal/profile-image-modal.component';
 import { ProfileConfigModel } from "../../data-access/model/profile-config.model";
 import { SummaryReviewComponent } from "../../../review/ui/summary-review/summary-review.component";
 import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
@@ -53,6 +54,24 @@ export class ProfileFaceComponent implements OnInit {
     if (this.config.showReviews && this.sharedAccountService.isLoggedIn()) {
       this.loadCurrentUserReview();
     }
+  }
+
+  public openImageViewer(): void {
+    const url = this.data?.profile?.photoUrl;
+    if (!url) return;
+    const ref = this.dialog.open(ProfileImageModalComponent, {
+      data: { photoUrl: url },
+      maxWidth: '95vw',
+      maxHeight: '95vh',
+      panelClass: 'profile-image-dialog',
+      backdropClass: 'profile-image-backdrop'
+    });
+
+    // block body scroll while modal is open
+    document.body.classList.add('profile-image-open');
+    ref.afterClosed().subscribe(() => {
+      document.body.classList.remove('profile-image-open');
+    });
   }
 
   private loadCurrentUserReview(): void {

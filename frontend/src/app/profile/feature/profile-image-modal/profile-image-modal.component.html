@@ -1,0 +1,8 @@
+<div class="image-modal-root" (click)="close()">
+    <div class="image-wrap" (click)="$event.stopPropagation()">
+        <button class="close-btn" mat-icon-button (click)="close()" aria-label="Fechar">
+            <mat-icon>close</mat-icon>
+        </button>
+        <img [src]="data.photoUrl" alt="profile image" />
+    </div>
+</div>

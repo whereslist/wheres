@@ -1,0 +1,40 @@
+.image-modal-root {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    /* backdrop handled by overlay backdrop */
+    z-index: 2102;
+}
+
+.image-wrap {
+    position: relative;
+    max-width: calc(100vw - 48px);
+    max-height: calc(100vh - 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2103;
+}
+
+.image-wrap img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    z-index: 2104;
+}
+
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+}

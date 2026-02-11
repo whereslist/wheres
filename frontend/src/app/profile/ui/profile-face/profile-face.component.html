@@ -6,23 +6,28 @@
     @if (data.startDate) {
     <!-- Events: confirmed + remaining spots -->
     <div class="profile-stats">
-      <span class="stat-item"><strong>{{ data.confirmedCount ?? 0 }}</strong> {{ 'profile.face.confirmed' | translate }}</span>
+      <span class="stat-item"><strong>{{ data.confirmedCount ?? 0 }}</strong> {{ 'profile.face.confirmed' | translate
+        }}</span>
       @if (data.capacity) {
       <span class="stat-divider">•</span>
-      <span class="stat-item"><strong>{{ data.capacity - data.confirmedCount }}</strong> {{ 'profile.face.spotsLeft' | translate }}</span>
+      <span class="stat-item"><strong>{{ data.capacity - data.confirmedCount }}</strong> {{ 'profile.face.spotsLeft' |
+        translate }}</span>
       }
     </div>
     } @else if (data.followingCount !== undefined) {
     <!-- Persons: followers + following -->
     <div class="profile-stats">
-      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> {{ 'profile.face.followers' | translate }}</span>
+      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> {{ 'profile.face.followers' | translate
+        }}</span>
       <span class="stat-divider">•</span>
-      <span class="stat-item"><strong>{{ data.followingCount ?? 0 }}</strong> {{ 'profile.face.following' | translate }}</span>
+      <span class="stat-item"><strong>{{ data.followingCount ?? 0 }}</strong> {{ 'profile.face.following' | translate
+        }}</span>
     </div>
     } @else {
     <!-- Places: only followers -->
     <div class="profile-stats">
-      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> {{ 'profile.face.followers' | translate }}</span>
+      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> {{ 'profile.face.followers' | translate
+        }}</span>
     </div>
     }
     @if (data.startDate) {
@@ -59,8 +64,7 @@
   @if (config.showAddress && data.addressFormatted) {
   <div class="profile-address">
     @if (data.placeAliasName) {
-    <app-button [link]="'/' + data.placeAliasName"
-      icon="store" [linkUnderline]="true" appearance="default"
+    <app-button [link]="'/' + data.placeAliasName" icon="store" [linkUnderline]="true" appearance="default"
       [text]="data.addressFormatted">
     </app-button>
     @if (data.address?.latitude && data.address?.longitude) {
@@ -71,17 +75,13 @@
     </button>
     }
     } @else {
-    <app-button
-      icon="location_on" [linkUnderline]="false" appearance="default"
-      [text]="data.addressFormatted"
+    <app-button icon="location_on" [linkUnderline]="false" appearance="default" [text]="data.addressFormatted"
       (action)="onAddressClick()">
     </app-button>
     }
   </div>
   @if (data.address?.latitude && data.address?.longitude) {
-  <app-profile-mini-map #miniMap
-    [latitude]="data.address.latitude"
-    [longitude]="data.address.longitude"
+  <app-profile-mini-map #miniMap [latitude]="data.address.latitude" [longitude]="data.address.longitude"
     [label]="data.profile.name">
   </app-profile-mini-map>
   }
@@ -110,7 +110,8 @@
       </span>
     </div>
     }
-    <app-avatar [name]="data.profile.name" [width]="'260px'" [height]="'260px'" [photoUrl]="data.profile.photoUrl">
+    <app-avatar class="profile-avatar-clickable" (click)="openImageViewer()" [name]="data.profile.name"
+      [width]="'260px'" [height]="'260px'" [photoUrl]="data.profile.photoUrl">
     </app-avatar>
   </div>
 </div>

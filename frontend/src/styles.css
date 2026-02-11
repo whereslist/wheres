@@ -57,7 +57,7 @@ body {
   width: 55%;
 }
 
-.global-center-container{
+.global-center-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -71,13 +71,14 @@ body {
   margin-left: 5%;
 }
 
-.button-container{
+.button-container {
   display: flex;
   justify-content: center;
   align-items: center;
   margin-top: 2%;
   margin-bottom: 2%;
 }
+
 .autocomplete {
   width: 90%;
 }
@@ -160,4 +161,39 @@ mat-expansion-panel {
 .mat-dialog-container {
   background-color: lightblue;
   opacity: 0.1 !important;
+}
+
+/* Full-screen dark backdrop used by profile image viewer */
+/* Cover all possible overlay/backdrop class names used by different Material versions */
+.profile-image-backdrop,
+.profile-image-backdrop.cdk-overlay-backdrop,
+.cdk-overlay-backdrop.profile-image-backdrop,
+.profile-image-backdrop.mat-mdc-overlay-backdrop,
+.profile-image-backdrop.mat-overlay-backdrop,
+.cdk-overlay-backdrop.profile-image-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.95) !important;
+  z-index: 2100 !important;
+}
+
+/* Ensure the overlay pane that receives the panelClass sits above the backdrop */
+.cdk-overlay-pane.profile-image-dialog {
+  z-index: 2101 !important;
+}
+
+/* Make the dialog panel transparent so our component controls visuals */
+.profile-image-dialog .mat-mdc-dialog-surface,
+.profile-image-dialog .mat-dialog-container {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  z-index: 2100 !important;
+}
+
+/* Block body scroll when image viewer is open. We toggle this class from the opener. */
+body.profile-image-open {
+  overflow: hidden !important;
 }

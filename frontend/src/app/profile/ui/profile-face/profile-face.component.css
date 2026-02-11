@@ -189,6 +189,15 @@
    /* Arredondamento maior para aparência mais acolhedora e moderna */
  }
 
+ .profile-avatar-clickable {
+   cursor: pointer;
+ }
+
+ .profile-avatar-clickable:focus {
+   outline: 2px solid rgba(0, 0, 0, 0.12);
+   outline-offset: 4px;
+ }
+
  /* Date Badge para Eventos - Sobrepõe o Avatar */
  .event-time-indicator {
    position: absolute;
