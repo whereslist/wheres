@@ -6,6 +6,8 @@ import com.wheres.api.favorite.application.dto.FavoriteOutput;
 import com.wheres.api.favorite.domain.entity.Favorite;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+import com.wheres.api.upload.domain.gateway.StorageGateway;
+import java.time.Duration;
 
 import java.util.List;
 
