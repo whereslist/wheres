@@ -6,7 +6,7 @@
   background: #fff;
   border-radius: 12px;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
   cursor: pointer;
   border: 1px solid #e0e0e0;
 }
@@ -53,7 +53,12 @@
   height: 160px;
   overflow: hidden;
   background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
-  transition: height 0.28s ease, background 0.28s ease;
+  transition: background 0.28s ease;
+}
+
+.card-container.has-photo:not(.compact) .card-image-section {
+  aspect-ratio: 16 / 9;
+  height: auto;
 }
 
 .compact .card-image-section {
@@ -76,9 +81,6 @@
 }
 
 /* In expanded mode, increase photo area while keeping visual consistency. */
-.card-container.expanded.has-photo:not(.compact) .card-image-section {
-  height: clamp(220px, 38vh, 300px);
-}
 
 .card-container.expanded.has-photo:not(.compact) .card-image {
   object-fit: cover;
@@ -186,6 +188,7 @@
     opacity: 0;
     max-height: 0;
   }
+
   to {
     opacity: 1;
     max-height: 400px;
