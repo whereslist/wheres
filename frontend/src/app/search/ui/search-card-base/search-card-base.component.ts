@@ -11,7 +11,6 @@ import { GeneralResponseDto } from '../../data-access/model/general-response.dto
  */
 @Component({
   selector: 'app-search-card-base',
-  standalone: true,
   imports: [
     CommonModule,
     MatIconModule,
@@ -26,7 +25,7 @@ export class SearchCardBaseComponent {
   @Input() showPreviewButton = true;
   @Input() compact = false;
   @Input() entityColor = '#1a73e8'; // Default blue, can be customized per entity
-  
+
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
   @Output() expandToggle = new EventEmitter<boolean>();

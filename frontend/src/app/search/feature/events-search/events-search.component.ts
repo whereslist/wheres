@@ -25,7 +25,6 @@ import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.c
  */
 @Component({
   selector: 'app-events-search',
-  standalone: true,
   imports: [
     CommonModule,
     MatPaginatorModule,
@@ -56,11 +55,11 @@ export class EventsSearchComponent implements OnInit, OnDestroy {
   currentFilter: SearchFilter = { entityType: 'event' };
   isLoading = false;
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute) { }
 
   ngOnInit(): void {
     this.titleService.setTitle(this.translate.instant('nav.events') + ' ~ Wheres');
-    
+
     this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
       this.query = params['q'] || '';
       this.executeSearch();
@@ -74,7 +73,7 @@ export class EventsSearchComponent implements OnInit, OnDestroy {
 
   executeSearch(): void {
     this.isLoading = true;
-    
+
     this.searchService.searchEvents(this.query || '', this.currentPage).subscribe({
       next: response => {
         this.searchResponse = response;

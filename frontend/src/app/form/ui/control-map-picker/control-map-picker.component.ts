@@ -10,19 +10,18 @@ import {
   OnInit,
   ViewChild
 } from '@angular/core';
-import {AbstractControl, FormGroup} from '@angular/forms';
-import {Map, Marker} from 'mapbox-gl';
-import {environment} from "../../../../environments/environment";
-import {FormFieldModel, ReverseGeocodeDataSource} from "../../data-access/model/form-field.model";
-import {GeocodingSuggestionDto} from "../../../geocoding/data-access/model/geocoding-suggestion.dto";
-import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
+import { AbstractControl, FormGroup } from '@angular/forms';
+import { Map, Marker } from 'mapbox-gl';
+import { environment } from "../../../../environments/environment";
+import { FormFieldModel, ReverseGeocodeDataSource } from "../../data-access/model/form-field.model";
+import { GeocodingSuggestionDto } from "../../../geocoding/data-access/model/geocoding-suggestion.dto";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 
-import {BehaviorSubject, startWith} from "rxjs";
+import { BehaviorSubject, startWith } from "rxjs";
 
 @Component({
   selector: 'app-control-map-picker',
-  standalone: true,
   imports: [],
   templateUrl: './control-map-picker.component.html',
   styleUrl: './control-map-picker.component.css'
@@ -66,13 +65,13 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy, OnIn
           const isDependencyMet = !!newDependencyValue;
 
           if (isDependencyMet) {
-            this.myControl.enable({emitEvent: false});
+            this.myControl.enable({ emitEvent: false });
             this.isDisabled.next(false);
           } else {
-            this.myControl.disable({emitEvent: false});
+            this.myControl.disable({ emitEvent: false });
             this.isDisabled.next(true);
             this.clearMapMarker();
-            this.myControl.setValue(null, {emitEvent: false});
+            this.myControl.setValue(null, { emitEvent: false });
           }
 
           if (isDependencyMet) {
@@ -91,7 +90,7 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy, OnIn
               const streetRegionCode = streetValue.context.region.region_code;
 
               if (newRegionShortCode && streetRegionCode && newRegionShortCode !== streetRegionCode) {
-                streetControl.setValue(null, {emitEvent: true});
+                streetControl.setValue(null, { emitEvent: true });
               }
             }
           }
@@ -102,7 +101,7 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy, OnIn
       }
     } else {
       if (!this.myControl.disabled) {
-        this.myControl.enable({emitEvent: false});
+        this.myControl.enable({ emitEvent: false });
         this.isDisabled.next(false);
       }
     }
@@ -124,7 +123,7 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy, OnIn
 
     this.map.on('click', (e) => {
       if (this.isDisabled.value) return;
-      const {lng, lat} = e.lngLat;
+      const { lng, lat } = e.lngLat;
       this.reverseGeocode(lng, lat);
     });
     this.listenToAddressChanges();
@@ -157,7 +156,7 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy, OnIn
     if (!this.map) return;
     this.zone.run(() => {
       if (flyTo) {
-        this.map!.flyTo({center: [lng, lat], zoom: 16});
+        this.map!.flyTo({ center: [lng, lat], zoom: 16 });
       }
       if (this.marker) {
         this.marker.setLngLat([lng, lat]);
@@ -188,7 +187,7 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy, OnIn
           this.zone.run(() => {
             if (!suggestions || suggestions.length === 0) {
               this.clearMapMarker();
-              this.formGroup.patchValue({street: null});
+              this.formGroup.patchValue({ street: null });
               return;
             }
 

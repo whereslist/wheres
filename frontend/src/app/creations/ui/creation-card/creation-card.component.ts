@@ -16,7 +16,6 @@ export interface CreationCardData {
 
 @Component({
     selector: 'app-creation-card',
-    standalone: true,
     imports: [
         CommonModule,
         MatIconModule,

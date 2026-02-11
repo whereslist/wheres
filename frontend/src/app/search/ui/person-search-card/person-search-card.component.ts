@@ -12,7 +12,6 @@ import { FollowStateService } from '../../../follow/data-access/follow-state.ser
  */
 @Component({
   selector: 'app-person-search-card',
-  standalone: true,
   imports: [
     CommonModule,
     MatIconModule,

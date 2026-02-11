@@ -25,7 +25,6 @@ import { SearchPreviewModalComponent } from '../../ui/search-preview-modal/searc
  */
 @Component({
   selector: 'search-overview',
-  standalone: true,
   imports: [
     CommonModule,
     MatPaginatorModule,

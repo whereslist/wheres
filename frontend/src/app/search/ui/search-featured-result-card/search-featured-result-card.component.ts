@@ -12,7 +12,6 @@ import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
  */
 @Component({
   selector: 'app-search-featured-result-card',
-  standalone: true,
   imports: [
     CommonModule,
     MatIconModule,

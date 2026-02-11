@@ -12,7 +12,6 @@ import { CreationCardComponent, CreationCardData } from '../../ui/creation-card/
 
 @Component({
   selector: 'my-place',
-  standalone: true,
   imports: [
     CommonModule,
     MatButtonModule,

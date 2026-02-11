@@ -4,7 +4,6 @@ import { NgForOf } from '@angular/common';
 
 @Component({
   selector: 'app-rating-input',
-  standalone: true,
   imports: [
     MatIconModule
   ],

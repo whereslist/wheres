@@ -19,6 +19,9 @@ export class ProfileStateService {
 
   readonly activePanel = signal<ProfileTooth | null>(null);
 
+  private readonly _isLoading = signal<boolean>(false);
+  public readonly isLoading = this._isLoading.asReadonly();
+
   private readonly _isFollowing = signal<boolean>(false);
   public readonly isFollowing = this._isFollowing.asReadonly();
   private readonly _data = signal<any>(null);
@@ -140,7 +143,7 @@ export class ProfileStateService {
   // --- Fim dos novos métodos ---
 
   private _internalLoadProfile(aliasName: string, fetchData: ProfileData): void {
-    this._data.set(null);
+    this._isLoading.set(true);
 
     fetchData.loadByAliasName(aliasName).pipe(
       tap(data => this.handleData(data)),
@@ -175,9 +178,11 @@ export class ProfileStateService {
     this._data.set(data);
     this._isFollowing.set(data.isFollowing);
     this.titleService.setTitle(`${data.profile.name} (&${data.aliasName}) ~ Wheres`);
+    this._isLoading.set(false);
   }
 
   private handleError(): void {
     this.navigationService.navigate('/page-not-found');
+    this._isLoading.set(false);
   }
 }

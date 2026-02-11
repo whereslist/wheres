@@ -8,7 +8,6 @@ import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-review-card',
-  standalone: true,
   imports: [
     RatingInputComponent,
     DatePipe,
@@ -36,6 +35,11 @@ export class ReviewCardComponent {
   }
 
   navigateToReviewer(): void {
-    this.router.navigate(['/', this.review.reviewer.aliasName]);
+    if (this.review?.reviewer?.aliasName) {
+      this.router.navigate(['/user', this.review.reviewer.aliasName]);
+    } else {
+      // Optionally handle missing aliasName
+      console.error('Reviewer aliasName is missing');
+    }
   }
 }

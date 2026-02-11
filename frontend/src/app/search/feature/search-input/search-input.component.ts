@@ -19,7 +19,6 @@ import { SearchGeneralResponseDto } from '../../data-access/model/search-general
  */
 @Component({
   selector: 'app-search-input',
-  standalone: true,
   imports: [
     FormsModule,
     ReactiveFormsModule,
@@ -37,7 +36,7 @@ export class SearchInputComponent implements OnInit {
 
   @Input() query: string = '';
   @Input() navigateOnSearch: boolean = true;
-  
+
   @Output() search = new EventEmitter<string>();
 
   private sharedResultService = inject(SharedResultService);
@@ -49,7 +48,7 @@ export class SearchInputComponent implements OnInit {
   constructor(
     private formBuilder: NonNullableFormBuilder,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.form = this.formBuilder.group({
@@ -100,7 +99,7 @@ export class SearchInputComponent implements OnInit {
     const query = this.correctQuery(result);
     if (query && !query.startsWith(' ')) {
       this.search.emit(query);
-      
+
       if (this.navigateOnSearch) {
         this.updateSharedResults();
         this.router.navigate(['/search'], { queryParams: { q: query } });

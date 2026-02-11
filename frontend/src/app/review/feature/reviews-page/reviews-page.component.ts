@@ -10,7 +10,6 @@ import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-reviews-page',
-  standalone: true,
   imports: [
     ReviewCardComponent,
     MatIconModule,

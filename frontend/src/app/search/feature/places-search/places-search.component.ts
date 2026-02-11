@@ -25,7 +25,6 @@ import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.c
  */
 @Component({
   selector: 'app-places-search',
-  standalone: true,
   imports: [
     CommonModule,
     MatPaginatorModule,

@@ -29,7 +29,6 @@ interface CreationSection {
 
 @Component({
   selector: 'creation-detail',
-  standalone: true,
   imports: [
     CommonModule,
     MatButtonModule,

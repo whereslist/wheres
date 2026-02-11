@@ -1,13 +1,13 @@
-import {Component, Inject, inject, OnInit} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from '@angular/material/dialog';
-import {FormManager} from '../../../form/data-access/form-manager.service';
-import {FormConfigModel} from '../../../form/data-access/model/form-config.model';
-import {Observable} from 'rxjs';
-import {ReactiveFormsModule} from '@angular/forms';
-import {ModalLayoutComponent} from '../../../layout/ui/modal-layout/modal-layout.component';
-import {MatButtonModule} from '@angular/material/button';
-import {ReusableFormComponent} from '../../../form/feature/reusable-form/reusable-form.component';
-import {ReportService} from "../../data-access/report.service";
+import { Component, Inject, inject, OnInit } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { FormManager } from '../../../form/data-access/form-manager.service';
+import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
+import { Observable } from 'rxjs';
+import { ReactiveFormsModule } from '@angular/forms';
+import { ModalLayoutComponent } from '../../../layout/ui/modal-layout/modal-layout.component';
+import { MatButtonModule } from '@angular/material/button';
+import { ReusableFormComponent } from '../../../form/feature/reusable-form/reusable-form.component';
+import { ReportService } from "../../data-access/report.service";
 
 export interface ReportReason {
   id: string;
@@ -15,16 +15,16 @@ export interface ReportReason {
 }
 
 export const REPORT_REASONS: ReportReason[] = [
-  {id: 'spam', name: 'Spam'},
-  {id: 'abuse', name: 'Abuso ou violência'},
-  {id: 'fraude', name: 'Fraude ou engano'},
-  {id: 'inadequado', name: 'Conteúdo inapropriado'},
-  {id: 'other', name: 'Outro'}
+  { id: 'spam', name: 'Spam' },
+  { id: 'abuse', name: 'Abuso ou violência' },
+  { id: 'fraude', name: 'Fraude ou engano' },
+  { id: 'inadequado', name: 'Conteúdo inapropriado' },
+  { id: 'other', name: 'Outro' }
 ];
 
 @Component({
   selector: 'app-create-report-modal',
-  standalone: true,
+
   imports: [
     ReusableFormComponent,
     MatDialogModule,
@@ -42,7 +42,7 @@ export class CreateReportModalComponent implements OnInit {
   private reportService = inject(ReportService);
   @Inject(MAT_DIALOG_DATA) public data: any = inject(MAT_DIALOG_DATA);
 
-  public formConfig: FormConfigModel = {fields: []};
+  public formConfig: FormConfigModel = { fields: [] };
   public isLoading = false;
 
   ngOnInit(): void {
@@ -56,7 +56,7 @@ export class CreateReportModalComponent implements OnInit {
           data: REPORT_REASONS
         },
         trackBy: 'id',
-        validators: [{type: 'required'}]
+        validators: [{ type: 'required' }]
       },
       {
         name: 'details',
@@ -64,7 +64,7 @@ export class CreateReportModalComponent implements OnInit {
         type: 'textarea',
         rows: 3,
         placeholder: 'Explique brevemente o problema...',
-        validators: [{type: 'maxLength', value: 500}]
+        validators: [{ type: 'maxLength', value: 500 }]
       }
     ];
 

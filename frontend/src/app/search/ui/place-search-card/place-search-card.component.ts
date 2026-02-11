@@ -10,7 +10,6 @@ import { SearchCardBaseComponent } from '../search-card-base/search-card-base.co
  */
 @Component({
   selector: 'app-place-search-card',
-  standalone: true,
   imports: [
     CommonModule,
     MatIconModule,

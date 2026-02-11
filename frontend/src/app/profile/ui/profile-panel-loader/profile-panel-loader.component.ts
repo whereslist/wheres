@@ -1,20 +1,19 @@
-import {Component, ContentChild, inject, Input, OnInit, signal, TemplateRef} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {MatExpansionModule} from '@angular/material/expansion';
-import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
-import {MatButtonModule} from '@angular/material/button';
-import {Observable, of} from 'rxjs';
-import {catchError, finalize, tap} from 'rxjs/operators';
-import {ProfileTooth} from '../../data-access/model/profile-tooth.enum';
-import {ProfileStateService} from '../../data-access/profile-state.service';
-import {PageModel} from "../../../shared/data-access/page.model";
-import {TranslateModule} from "@ngx-translate/core";
+import { Component, ContentChild, inject, Input, OnInit, signal, TemplateRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatButtonModule } from '@angular/material/button';
+import { Observable, of } from 'rxjs';
+import { catchError, finalize, tap } from 'rxjs/operators';
+import { ProfileTooth } from '../../data-access/model/profile-tooth.enum';
+import { ProfileStateService } from '../../data-access/profile-state.service';
+import { PageModel } from "../../../shared/data-access/page.model";
+import { TranslateModule } from "@ngx-translate/core";
 
 type FetchDataFn<T> = (page: number, size: number) => Observable<PageModel<T>>;
 
 @Component({
   selector: 'app-profile-panel-loader',
-  standalone: true,
   imports: [
     CommonModule,
     MatExpansionModule,
@@ -47,7 +46,7 @@ export class ProfilePanelLoaderComponent<T> implements OnInit {
    * O template para renderizar cada item (ex: o 'app-product-card').
    * Isso é passado pelo componente pai (ex: profile-place.component.html).
    */
-  @ContentChild('item', {read: TemplateRef}) itemTemplate!: TemplateRef<any>;
+  @ContentChild('item', { read: TemplateRef }) itemTemplate!: TemplateRef<any>;
 
   // 3. STATE SIGNALS
   private state = inject(ProfileStateService);

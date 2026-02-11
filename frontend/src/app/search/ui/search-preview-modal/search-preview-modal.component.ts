@@ -16,7 +16,6 @@ export interface SearchPreviewDialogData {
  */
 @Component({
   selector: 'app-search-preview-modal',
-  standalone: true,
   imports: [
     CommonModule,
     MatDialogModule,
@@ -28,11 +27,11 @@ export interface SearchPreviewDialogData {
   styleUrl: './search-preview-modal.component.css'
 })
 export class SearchPreviewModalComponent {
-  
+
   constructor(
     public dialogRef: MatDialogRef<SearchPreviewModalComponent>,
     @Inject(MAT_DIALOG_DATA) public data: SearchPreviewDialogData
-  ) {}
+  ) { }
 
   get result(): GeneralResponseDto {
     return this.data.result;

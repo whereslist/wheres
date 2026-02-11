@@ -1,26 +1,32 @@
-@if (state.data()) {
-<section class="profile-container">
+@if (!state.isLoading()) {
+  @if(state.data()) {
+    <section class="profile-container">
 
-  <app-profile-header [config]="config" [data]="state.data()" [isFavorite]="state.data()?.isFavorite"
-    [followButtonText]="state.followButtonText()" [isCurrentUser]="state.isCurrentUser()" (onBack)="state.goBack()"
-    (onFollow)="state.followButtonAction()" (onShare)="state.shareProfile()" (onFavorite)="state.favoriteProfile()"
-    (onReport)="state.reportProfile()">
-    <ng-content select="[extraHeader]"></ng-content>
-  </app-profile-header>
+      <app-profile-header [config]="config" [data]="state.data()" [isFavorite]="state.data()?.isFavorite"
+                          [followButtonText]="state.followButtonText()" [isCurrentUser]="state.isCurrentUser()" (onBack)="state.goBack()"
+                          (onFollow)="state.followButtonAction()" (onShare)="state.shareProfile()" (onFavorite)="state.favoriteProfile()"
+                          (onReport)="state.reportProfile()">
+        <ng-content select="[extraHeader]"></ng-content>
+      </app-profile-header>
 
-  <div class="profile-face-container">
-    <app-profile-face [config]="config" [data]="state.data()">
-    </app-profile-face>
+      <div class="profile-face-container">
+        <app-profile-face [config]="config" [data]="state.data()">
+        </app-profile-face>
+      </div>
+
+    </section>
+
+    @if (config.panels?.length) {
+      <app-profile-teeth [panels]="config.panels || []" [activePanel]="activePanel" (panelSelected)="onPanelSelected($event)">
+      </app-profile-teeth>
+
+      <section class="panel-content-container">
+        <ng-content select="[panelContent]"></ng-content>
+      </section>
+    }
+  }
+} @else {
+  <div class="loading-skeleton">
+    Loading...
   </div>
-
-</section>
-
-@if (config.panels?.length) {
-<app-profile-teeth [panels]="config.panels || []" [activePanel]="activePanel" (panelSelected)="onPanelSelected($event)">
-</app-profile-teeth>
-
-<section class="panel-content-container">
-  <ng-content select="[panelContent]"></ng-content>
-</section>
-}
 }

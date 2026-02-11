@@ -10,7 +10,6 @@ import { FormFieldModel } from '../../data-access/model/form-field.model';
 
 @Component({
     selector: 'app-control-money',
-    standalone: true,
     imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatIconModule, MatMenuModule, MatButtonModule],
     templateUrl: './control-money.component.html',
     styleUrls: ['./control-money.component.css']

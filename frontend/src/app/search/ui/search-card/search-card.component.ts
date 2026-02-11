@@ -13,7 +13,6 @@ import { SearchCardBaseComponent } from '../search-card-base/search-card-base.co
  */
 @Component({
   selector: 'app-search-card',
-  standalone: true,
   imports: [
     CommonModule,
     PlaceSearchCardComponent,
@@ -28,7 +27,7 @@ export class SearchCardComponent {
   @Input() result!: GeneralResponseDto;
   @Input() compact = false;
   @Input() showPreview = true;
-  
+
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
 
@@ -39,14 +38,14 @@ export class SearchCardComponent {
   get normalizedType(): string {
     const type = this.result?.type?.toLowerCase();
     if (!type) return '';
-    
+
     // Normalize plural to singular
     const typeMap: Record<string, string> = {
       'places': 'place',
       'events': 'event',
       'persons': 'person'
     };
-    
+
     return typeMap[type] || type;
   }
 

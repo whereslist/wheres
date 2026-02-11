@@ -11,7 +11,6 @@ import { CreationCardComponent, CreationCardData } from '../../ui/creation-card/
 
 @Component({
   selector: 'app-my-events',
-  standalone: true,
   imports: [
     CommonModule,
     MatButtonModule,
