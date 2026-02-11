@@ -1,4 +1,4 @@
-<div class="card-container" [class.compact]="compact" [class.hovered]="isHovered" [class.expanded]="isExpanded"
+<div class="card-container" [class.compact]="compact" [class.hovered]="isHovered" [class.expanded]="isExpanded" [class.has-photo]="!!result.photoUrl"
   [style.--entity-color]="entityColor" (click)="onCardClick()" (mouseenter)="onMouseEnter()"
   (mouseleave)="onMouseLeave()">
 
@@ -10,7 +10,7 @@
       <img [src]="result.photoUrl" [alt]="result.name" class="card-image">
       } @else {
       <app-avatar [name]="result.name!" [photoUrl]="result.photoUrl" [width]="compact ? '80px' : '100%'"
-        [height]="compact ? '80px' : '160px'" [borderRadius]="compact ? '8px' : '12px 12px 0 0'">
+        [height]="compact ? '80px' : (isExpanded && result.photoUrl ? '100%' : '160px')" [borderRadius]="compact ? '8px' : '12px 12px 0 0'">
       </app-avatar>
       }
 
@@ -24,7 +24,7 @@
 
       <!-- Expand/Preview Button -->
       @if (showPreviewButton && (isHovered || isExpanded)) {
-      <button mat-mini-fab class="preview-button" [class.expanded]="isExpanded" (click)="onPreviewClick($event)"
+      <button mat-mini-fab class="preview-button" [class.expanded]="isExpanded" [class.has-photo]="!!result.photoUrl" (click)="onPreviewClick($event)"
         [attr.aria-label]="isExpanded ? 'Recolher' : 'Expandir'">
         <mat-icon>{{ isExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
       </button>
