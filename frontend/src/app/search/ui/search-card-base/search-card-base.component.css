@@ -53,6 +53,7 @@
   height: 160px;
   overflow: hidden;
   background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+  transition: height 0.28s ease, background 0.28s ease;
 }
 
 .compact .card-image-section {
@@ -67,7 +68,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, object-position 0.28s ease;
 }
 
 .card-container:hover:not(.expanded) .card-image {
