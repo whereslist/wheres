@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { Title } from '@angular/platform-browser';
+import { TranslateModule } from '@ngx-translate/core';
 import { Subject, take, takeUntil } from 'rxjs';
 
 import { SharedResultService } from '../../data-access/shared-result.service';
@@ -28,6 +29,7 @@ import { SearchPreviewModalComponent } from '../../ui/search-preview-modal/searc
   imports: [
     CommonModule,
     MatPaginatorModule,
+    TranslateModule,
     SearchCardComponent,
     SearchFiltersComponent
   ],

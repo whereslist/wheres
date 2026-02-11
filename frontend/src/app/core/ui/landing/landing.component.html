@@ -5,21 +5,21 @@
       <app-logo [fontSize]="'100px'" [wave]="true"></app-logo>
     </div>
     <div class="content">
-      <h1>Encontre eventos, lugares e conecte-se com pessoas.</h1>
+      <h1>{{ 'landing.headline' | translate }}</h1>
       <div>
-        <h2>Já tem uma conta?</h2>
+        <h2>{{ 'landing.haveAccount' | translate }}</h2>
         <div style="display: flex; gap: 10px; align-items: center;">
           <button mat-fab extended style="background-color: white" routerLink="/login">
-            <h3 style="color: #4a90e2">Entrar</h3>
+            <h3 style="color: #4a90e2">{{ 'landing.signIn' | translate }}</h3>
           </button>
-          <span>Ou</span>
+          <span>{{ 'landing.or' | translate }}</span>
           <button mat-fab extended style="background-color: #4a90e2" routerLink="/register">
-            <h3 style="color: white">Criar conta pessoal</h3>
+            <h3 style="color: white">{{ 'landing.createPersonalAccount' | translate }}</h3>
           </button>
           <button mat-fab extended style="background-color: white" routerLink="/home">
             <h3 style="color: #4a90e2">
               <mat-icon>arrow_forward</mat-icon>
-              Continuar sem conta
+              {{ 'landing.continueWithoutAccount' | translate }}
             </h3>
           </button>
         </div>
@@ -71,7 +71,7 @@
       </div>
     </div>
     <div class="text-content">
-      <h1>Muito mais para descobrir</h1>
+      <h1>{{ 'landing.discoverMore' | translate }}</h1>
       <div class="examples">
         @for (example of dynamicFeature.examples; track example) {
         <div class="example-item">

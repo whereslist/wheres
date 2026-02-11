@@ -9,6 +9,7 @@ import {RouterModule} from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
 import {MatDividerModule} from '@angular/material/divider';
 import {BreakpointObserver, Breakpoints} from "@angular/cdk/layout";
+import {TranslateModule} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-setting-detail',
@@ -19,7 +20,8 @@ import {BreakpointObserver, Breakpoints} from "@angular/cdk/layout";
     MatIconModule,
     MatListModule,
     RouterModule,
-    MatDividerModule
+    MatDividerModule,
+    TranslateModule
 ],
   templateUrl: './settings-detail.component.html',
   styleUrl: './settings-detail.component.css'

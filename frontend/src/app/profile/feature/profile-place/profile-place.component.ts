@@ -1,6 +1,6 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { ActivatedRoute } from "@angular/router";
-import { Observable, map } from 'rxjs';
+import { Component, effect, inject, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, Router } from "@angular/router";
+import { Observable } from 'rxjs';
 
 import { PlaceService } from '../../../place/data-access/place.service';
 import { ReviewResponseDto } from '../../../review/data-access/model/review-response.dto';
@@ -13,13 +13,15 @@ import { PageModel } from '../../../shared/data-access/page.model';
 import { ProfileComponent } from "../../ui/profile/profile.component";
 import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
 import { ReviewCardComponent } from '../../../review/ui/review-card/review-card.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-profile-place',
   imports: [
     ProfileComponent,
     ProfilePanelLoaderComponent,
-    ReviewCardComponent
+    ReviewCardComponent,
+    TranslateModule
   ],
   templateUrl: './profile-place.component.html',
   styleUrl: './profile-place.component.css'
@@ -29,8 +31,22 @@ export class ProfilePlaceComponent implements OnInit {
   protected profileState = inject(ProfileStateService);
   private placeService = inject(PlaceService);
   private route = inject(ActivatedRoute);
-  public ProfileTooth = ProfileTooth; // Para usar o Enum no template
+  private router = inject(Router);
+  public ProfileTooth = ProfileTooth;
   private aliasName!: string;
+
+  readonly REVIEW_PREVIEW_COUNT = 3;
+  previewReviews = signal<ReviewResponseDto[]>([]);
+  totalReviews = signal<number>(0);
+  reviewsLoading = signal<boolean>(false);
+
+  constructor() {
+    effect(() => {
+      if (this.profileState.activePanel() === ProfileTooth.Review) {
+        this.onReviewPanelActivated();
+      }
+    });
+  }
 
   profileConfig: ProfileConfigModel = {
     panels: [ProfileTooth.Review, ProfileTooth.Event, ProfileTooth.Product, ProfileTooth.Service],
@@ -57,19 +73,32 @@ export class ProfilePlaceComponent implements OnInit {
     });
   }
 
-  // 4. Defina as funções de "fetch" para cada painel
-  // O 'panel-loader' chamará estas funções.
-  // Elas já têm o 'aliasName' no escopo.
-
-  fetchReviewsFn = (page: number, size: number): Observable<PageModel<ReviewResponseDto>> => {
-    return this.placeService.getReviewsByAliasName(this.aliasName); // Directly return the PageModel
+  loadPreviewReviews(): void {
+    this.reviewsLoading.set(true);
+    this.placeService.getReviewsByAliasName(this.aliasName).subscribe({
+      next: (page) => {
+        this.previewReviews.set(page.content.slice(0, this.REVIEW_PREVIEW_COUNT));
+        this.totalReviews.set(page.totalElements);
+        this.reviewsLoading.set(false);
+      },
+      error: () => {
+        this.reviewsLoading.set(false);
+      }
+    });
   }
 
-  // fetchProductsFn = (page: number, size: number): Observable<Page<any>> => {
-  //   return this.productService.getProductsByAlias(this.aliasName, page, size);
-  // }
+  onReviewPanelActivated(): void {
+    if (this.previewReviews().length === 0 && !this.reviewsLoading()) {
+      this.loadPreviewReviews();
+    }
+  }
 
-  // fetchServicesFn = (page: number, size: number): Observable<Page<any>> => {
-  //   return this.serviceService.getServicesByAlias(this.aliasName, page, size);
-  // }
+  navigateToAllReviews(): void {
+    this.router.navigate(['/', this.aliasName, 'reviews']);
+  }
+
+  // Keep for other panels that still use profile-panel-loader
+  fetchReviewsFn = (page: number, size: number): Observable<PageModel<ReviewResponseDto>> => {
+    return this.placeService.getReviewsByAliasName(this.aliasName);
+  }
 }

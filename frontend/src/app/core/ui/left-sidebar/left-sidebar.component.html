@@ -9,15 +9,15 @@
 
   @if (isMoreSectionExpanded()) {
   <div class="expanded-section">
-    <app-button link="/settings" icon="settings" [linkUnderline]="false" appearance="pill" text="Configurações"
+    <app-button link="/settings" icon="settings" [linkUnderline]="false" appearance="pill" [text]="'nav.settings' | translate"
       [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
     </app-button>
 
-    <app-button link="/create" icon="add_box" appearance="pill" [linkUnderline]="false" text="Crie algo"
+    <app-button link="/create" icon="add_box" appearance="pill" [linkUnderline]="false" [text]="'nav.createSomething' | translate"
       [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
     </app-button>
 
-    <app-button link="/my-creations" icon="inventory_2" appearance="pill" [linkUnderline]="false" text="Minhas criações"
+    <app-button link="/my-creations" icon="inventory_2" appearance="pill" [linkUnderline]="false" [text]="'nav.myCreations' | translate"
       [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
     </app-button>
 
@@ -25,7 +25,7 @@
   }
   @if(this.isLoggedIn()){
   <app-button [icon]="this.isMoreSectionExpanded() ? 'expand_less' : 'more_horiz'" [appearance]="'pill'"
-    [text]="this.isMoreSectionExpanded() ? 'Menos' : 'Mais'" [style]="'basic'" (action)="toggleMoreSection()"
+    [text]="this.isMoreSectionExpanded() ? ('nav.less' | translate) : ('nav.more' | translate)" [style]="'basic'" (action)="toggleMoreSection()"
     [isCollapsed]="(isSidebarCollapsed$ | async) ?? false">
   </app-button>
   }

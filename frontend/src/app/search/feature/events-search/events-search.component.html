@@ -6,7 +6,7 @@
       <input 
         type="text" 
         [(ngModel)]="query"
-        placeholder="Buscar eventos..."
+        [placeholder]="'search.events.placeholder' | translate"
         class="search-input"
         (keyup.enter)="onSearch()">
       @if (query) {
@@ -28,11 +28,11 @@
   @if (isLoading) {
     <div class="loading-state">
       <mat-icon class="loading-icon">hourglass_empty</mat-icon>
-      <p>Buscando eventos...</p>
+      <p>{{ 'search.events.searching' | translate }}</p>
     </div>
   } @else if (searchResponse.results.length > 0) {
     <div class="results-section">
-      <p class="result-count">{{ searchResponse.totalHits }} eventos encontrados</p>
+      <p class="result-count">{{ searchResponse.totalHits }} {{ 'search.events.found' | translate }}</p>
       
       <div class="results-grid">
         @for (result of searchResponse.results; track result.aliasName) {
@@ -62,13 +62,13 @@
   } @else if (query) {
     <div class="empty-state">
       <mat-icon class="empty-icon">event_busy</mat-icon>
-      <p>Nenhum evento encontrado para "{{ query }}"</p>
+      <p>{{ 'search.events.noResults' | translate }} "{{ query }}"</p>
     </div>
   } @else {
     <div class="initial-state">
       <mat-icon class="initial-icon">celebration</mat-icon>
-      <p>Descubra eventos na comunidade</p>
-      <span class="hint">Use a busca acima para encontrar eventos</span>
+      <p>{{ 'search.events.explore' | translate }}</p>
+      <span class="hint">{{ 'search.events.useSearch' | translate }}</span>
     </div>
   }
 </div>

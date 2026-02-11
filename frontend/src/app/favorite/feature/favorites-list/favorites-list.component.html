@@ -4,8 +4,8 @@
     <div class="header-left">
       <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'"></app-button>
       <div>
-        <h1>Favoritos</h1>
-        <span class="favorites-count">{{ totalCount() }} no total</span>
+        <h1>{{ 'favorites.title' | translate }}</h1>
+        <span class="favorites-count">{{ totalCount() }} {{ 'favorites.total' | translate }}</span>
       </div>
     </div>
   </header>
@@ -14,7 +14,7 @@
     @for (filter of filters; track filter.value) {
     <button class="chip" [class.active]="activeFilter() === filter.value" (click)="activeFilter.set(filter.value)">
       <mat-icon>{{ filter.icon }}</mat-icon>
-      <span>{{ filter.label }}</span>
+      <span>{{ filter.labelKey | translate }}</span>
       <span class="chip-count">{{ filter.count() }}</span>
     </button>
     }
@@ -44,7 +44,7 @@
           <mat-icon>{{ getTypeIcon(item.type) }}</mat-icon>
           {{ getTypeLabel(item.type) }}
         </span>
-        <button class="unfavorite-btn" (click)="unfavorite($event, item)" matTooltip="Remover dos favoritos">
+        <button class="unfavorite-btn" (click)="unfavorite($event, item)" [matTooltip]="'favorites.removeFromFavorites' | translate">
           <mat-icon>favorite</mat-icon>
         </button>
       </div>

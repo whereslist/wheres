@@ -8,6 +8,7 @@ import {catchError, finalize, tap} from 'rxjs/operators';
 import {ProfileTooth} from '../../data-access/model/profile-tooth.enum';
 import {ProfileStateService} from '../../data-access/profile-state.service';
 import {PageModel} from "../../../shared/data-access/page.model";
+import {TranslateModule} from "@ngx-translate/core";
 
 type FetchDataFn<T> = (page: number, size: number) => Observable<PageModel<T>>;
 
@@ -18,7 +19,8 @@ type FetchDataFn<T> = (page: number, size: number) => Observable<PageModel<T>>;
     CommonModule,
     MatExpansionModule,
     MatProgressSpinnerModule,
-    MatButtonModule
+    MatButtonModule,
+    TranslateModule
   ],
   templateUrl: './profile-panel-loader.component.html',
   styleUrl: './profile-panel-loader.component.css'

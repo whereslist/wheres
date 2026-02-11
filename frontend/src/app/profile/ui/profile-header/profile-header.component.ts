@@ -11,10 +11,11 @@ import { MatMenuModule } from "@angular/material/menu";
 import { CreateReportModalComponent } from "../../../report/feature/create-report-modal/create-report-modal.component";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { ProfileShareModalComponent } from "../profile-share-modal/profile-share-modal.component";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-profile-header',
-  imports: [CommonModule, ButtonComponent, MatIconModule, ChipComponent, MatMenuModule],
+  imports: [CommonModule, ButtonComponent, MatIconModule, ChipComponent, MatMenuModule, TranslateModule],
   templateUrl: './profile-header.component.html',
   styleUrl: './profile-header.component.css'
 })
@@ -34,6 +35,7 @@ export class ProfileHeaderComponent {
   readonly dialog = inject(MatDialog);
   readonly snackBar = inject(MatSnackBar);
   private sharedAccountService = inject(SharedAccountService);
+  private translate = inject(TranslateService);
 
   isLoggedIn = this.sharedAccountService.isLoggedIn;
 
@@ -97,20 +99,20 @@ export class ProfileHeaderComponent {
     const filter = this.data?.filter;
     if (!filter) return null;
     const hints: string[] = [];
-    if (filter.isNature) hints.push('Natureza');
-    if (filter.isPublicSpace) hints.push('Espaço Público');
-    if (filter.isMobile) hints.push('Móvel');
+    if (filter.isNature) hints.push(this.translate.instant('profile.header.nature'));
+    if (filter.isPublicSpace) hints.push(this.translate.instant('profile.header.publicSpace'));
+    if (filter.isMobile) hints.push(this.translate.instant('profile.header.mobile'));
     return hints.length > 0 ? hints.join(' · ') : null;
   }
 
   getStatusLabel(status: string): string {
     if (!status) return '';
     const labels: Record<string, string> = {
-      'DRAFT': 'Rascunho',
-      'PUBLISHED': 'Confirmado',
-      'ONGOING': 'Acontecendo',
-      'FINISHED': 'Encerrado',
-      'CANCELED': 'Cancelado'
+      'DRAFT': this.translate.instant('profile.header.draft'),
+      'PUBLISHED': this.translate.instant('profile.header.confirmed'),
+      'ONGOING': this.translate.instant('profile.header.happening'),
+      'FINISHED': this.translate.instant('profile.header.finished'),
+      'CANCELED': this.translate.instant('profile.header.canceled')
     };
     return labels[status] || status;
   }

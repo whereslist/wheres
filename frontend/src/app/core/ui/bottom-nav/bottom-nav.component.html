@@ -2,21 +2,21 @@
   <app-button
     link="/feed"
     icon="home"
-    text="Início"
+    [text]="'nav.home' | translate"
     [isMobile]="true">
   </app-button>
 
   <app-button
     link="/persons"
     icon="people"
-    text="Pessoas"
+    [text]="'nav.people' | translate"
     [isMobile]="true">
   </app-button>
 
   <app-button
     link="/places"
     icon="location_on"
-    text="Lugares"
+    [text]="'nav.places' | translate"
     [isMobile]="true">
   </app-button>
 
@@ -24,7 +24,7 @@
     <app-button
       link="/profile"
       icon="person"
-      text="Perfil"
+      [text]="'nav.profile' | translate"
       [isMobile]="true">
     </app-button>
   }

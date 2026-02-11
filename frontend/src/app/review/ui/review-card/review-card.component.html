@@ -1,28 +1,34 @@
 <div class="review-card">
-  <div class="reviewer-info">
-    @if (review.reviewer.avatarUrl) {
-      <img [src]="review.reviewer.avatarUrl" alt="Avatar" class="reviewer-avatar">
-    } @else {
-      <mat-icon class="reviewer-avatar-placeholder">account_circle</mat-icon>
-    }
-    <span class="reviewer-name">{{ review.reviewer.name || review.reviewer.aliasName }}</span>
+  <div class="review-header">
+    <app-avatar
+      [name]="review.reviewer.name || review.reviewer.aliasName"
+      [photoUrl]="review.reviewer.avatarUrl"
+      width="36px"
+      height="36px"
+      borderRadius="50%"
+    />
+    <div class="review-header-info">
+      <span class="reviewer-name" (click)="navigateToReviewer()">
+        {{ review.reviewer.name || review.reviewer.aliasName }}
+      </span>
+      <span class="review-date">{{ review.createdAt | date:'dd MMM yyyy' }}</span>
+    </div>
   </div>
 
-  <div class="review-details">
+  <div class="review-rating-row">
     <app-rating-input [rating]="review.rating" [readonly]="true"></app-rating-input>
-    <div class="price-range">
-      @for (icon of getPriceRangeIcons(review.priceRange); track $index) {
-        <mat-icon>{{ icon }}</mat-icon>
-      }
-    </div>
-    @if (review.averageSpent !== null && review.averageSpent.price !== null && review.averageSpent.currency !== null) {
-      <div class="average-spent">
-        <span>Gasto médio: {{ review.averageSpent.price | currency:review.averageSpent.currency:'symbol':'1.2-2' }}</span>
-      </div>
+    @if (getPriceRangeLabel(review.priceRange)) {
+      <span class="price-chip">{{ getPriceRangeLabel(review.priceRange) }}</span>
     }
-    <p class="comment">{{ review.commentary }}</p>
   </div>
-  <div class="review-meta">
-    <span class="created-at">{{ review.createdAt | date:'shortDate' }}</span>
-  </div>
+
+  @if (review.commentary) {
+    <p class="review-comment">{{ review.commentary }}</p>
+  }
+
+  @if (review.averageSpent !== null && review.averageSpent.price !== null && review.averageSpent.currency !== null) {
+    <span class="average-spent-badge">
+      {{ 'review.averageSpent' | translate }}: {{ review.averageSpent.price | currency:review.averageSpent.currency:'symbol':'1.2-2' }}
+    </span>
+  }
 </div>

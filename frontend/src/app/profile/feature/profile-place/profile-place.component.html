@@ -11,16 +11,8 @@
       @case (ProfileTooth.Product) {
         <app-profile-panel-loader
           [panelType]="ProfileTooth.Product"
-          >  <!-- [fetchDataFn]="fetchProductsFn" --> <!-- Descomente quando o serviço estiver pronto -->
-          <!--
-            4. Esta é a parte mais legal.
-            Este 'ng-template' define *como* o 'panel-loader' deve renderizar cada item.
-            '#item' corresponde ao @ContentChild('item') no loader.
-            'let-product' é o item individual da lista 'items()'.
-          -->
+          >
         <ng-template #item let-product>
-          <!-- Você coloca seu card *específico* aqui (ex: card quadrado) -->
-          <!-- <app-product-card [product]="product"></app-product-card> -->
           <div class="mock-card product-card">
             Card de Produto (Quadrado) para {{ product.name }}
           </div>
@@ -33,11 +25,9 @@
       @case (ProfileTooth.Service) {
         <app-profile-panel-loader
           [panelType]="ProfileTooth.Service"
-          >       <!-- [fetchDataFn]="fetchServicesFn" --> <!-- Descomente quando o serviço estiver pronto -->
+          >
 
         <ng-template #item let-service>
-          <!-- Aqui você renderiza um card *diferente* (ex: retangular) -->
-          <!-- <app-service-card [service]="service"></app-service-card> -->
           <div class="mock-card service-card">
             Card de Serviço (Retangular) para {{ service.name }}
           </div>
@@ -46,16 +36,27 @@
         </app-profile-panel-loader>
       }
 
-      <!-- Outros painéis que você quer implementar -->
       @case (ProfileTooth.Review) {
-        <app-profile-panel-loader
-          [panelType]="ProfileTooth.Review"
-          [fetchDataFn]="fetchReviewsFn"
-        >
-          <ng-template #item let-review>
-            <app-review-card [review]="review"></app-review-card>
-          </ng-template>
-        </app-profile-panel-loader>
+        <div class="reviews-preview">
+          @if (reviewsLoading() && previewReviews().length === 0) {
+            <div class="reviews-loading">
+              <span>{{ 'review.loading' | translate }}</span>
+            </div>
+          } @else if (previewReviews().length === 0) {
+            <div class="reviews-empty">
+              <span>{{ 'review.empty' | translate }}</span>
+            </div>
+          } @else {
+            @for (review of previewReviews(); track review.id) {
+              <app-review-card [review]="review"></app-review-card>
+            }
+            @if (totalReviews() > REVIEW_PREVIEW_COUNT) {
+              <button class="see-all-reviews" (click)="navigateToAllReviews()">
+                {{ 'review.seeAll' | translate:{ count: totalReviews() } }} &rarr;
+              </button>
+            }
+          }
+        </div>
       }
 
       @case (ProfileTooth.Event) {
@@ -65,8 +66,6 @@
           </ng-template>
         </app-profile-panel-loader>
       }
-
-      <!-- ...e assim por diante para todos os seus painéis -->
 
     }
   </div>

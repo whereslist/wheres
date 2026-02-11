@@ -5,7 +5,7 @@
       (click)="onPanelSelected(panel)"
       [ngClass]="{'button-panel active': activePanel === panel}"
       mat-flat-button>
-      {{ panel | titlecase }}
+      {{ 'profile.teeth.' + panel | translate }}
     </button>
   }
 </section>

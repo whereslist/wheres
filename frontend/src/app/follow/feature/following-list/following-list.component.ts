@@ -4,6 +4,7 @@ import { FollowService } from "../../data-access/follow.service";
 import { CommonModule } from "@angular/common";
 import { MatTabsModule } from "@angular/material/tabs";
 import { MatIconModule } from "@angular/material/icon";
+import { TranslateModule } from "@ngx-translate/core";
 import { AvatarComponent } from "../../../core/ui/avatar/avatar.component";
 import { NavigationService } from "../../../shared/data-access/navigation.service";
 
@@ -13,6 +14,7 @@ import { NavigationService } from "../../../shared/data-access/navigation.servic
     CommonModule,
     MatTabsModule,
     MatIconModule,
+    TranslateModule,
     AvatarComponent
   ],
   templateUrl: './following-list.component.html',

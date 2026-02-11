@@ -1,17 +1,20 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { ReviewResponseDto } from '../../data-access/model/review-response.dto';
-import { MatIconModule } from '@angular/material/icon';
 import { RatingInputComponent } from '../../../shared/ui/rating-input/rating-input.component';
-import { NgForOf, NgIf, DatePipe, CurrencyPipe } from '@angular/common'; // Added CurrencyPipe
+import { DatePipe, CurrencyPipe } from '@angular/common';
+import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
+import { Router } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-review-card',
   standalone: true,
   imports: [
-    MatIconModule,
     RatingInputComponent,
     DatePipe,
-    CurrencyPipe // Added CurrencyPipe
+    CurrencyPipe,
+    AvatarComponent,
+    TranslateModule
   ],
   templateUrl: './review-card.component.html',
   styleUrls: ['./review-card.component.css']
@@ -19,24 +22,20 @@ import { NgForOf, NgIf, DatePipe, CurrencyPipe } from '@angular/common'; // Adde
 export class ReviewCardComponent {
   @Input() review!: ReviewResponseDto;
 
-  getPriceRangeIcons(priceRange: string): string[] {
-    const icons: string[] = [];
+  private router = inject(Router);
+
+  getPriceRangeLabel(priceRange: string): string {
     switch (priceRange) {
-      case 'CHEAP':
-        icons.push('attach_money');
-        break;
-      case 'MODERATE':
-        icons.push('attach_money', 'attach_money');
-        break;
-      case 'EXPENSIVE':
-        icons.push('attach_money', 'attach_money', 'attach_money');
-        break;
-      case 'VERY_EXPENSIVE':
-        icons.push('attach_money', 'attach_money', 'attach_money', 'attach_money');
-        break;
-      default:
-        break;
+      case 'CHEAP': return '$';
+      case 'ECONOMICAL': return '$$';
+      case 'MODERATE': return '$$$';
+      case 'ELEVATED': return '$$$$';
+      case 'EXPENSIVE': return '$$$$$';
+      default: return '';
     }
-    return icons;
+  }
+
+  navigateToReviewer(): void {
+    this.router.navigate(['/', this.review.reviewer.aliasName]);
   }
 }

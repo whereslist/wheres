@@ -22,6 +22,7 @@ import { FavoritesListComponent } from './favorite/feature/favorites-list/favori
 import { PlacesSearchComponent } from './search/feature/places-search/places-search.component';
 import { EventsSearchComponent } from './search/feature/events-search/events-search.component';
 import { PersonsSearchComponent } from './search/feature/persons-search/persons-search.component';
+import { ReviewsPageComponent } from './review/feature/reviews-page/reviews-page.component';
 
 export const APP_ROUTES: Routes = [
   {
@@ -118,6 +119,10 @@ export const APP_ROUTES: Routes = [
     resolve: {
       aliasType: aliasTypeResolver
     },
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: ':aliasName/reviews', title: 'Avaliações', component: ReviewsPageComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {

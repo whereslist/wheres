@@ -1,0 +1,39 @@
+<div class="reviews-page">
+  <header class="reviews-header">
+    <button class="back-button" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="header-text">
+      <h1>{{ 'review.title' | translate }}</h1>
+      @if (totalElements() > 0) {
+        <span class="review-count">{{ 'review.count' | translate:{ count: totalElements() } }}</span>
+      }
+    </div>
+  </header>
+
+  <div class="reviews-list">
+    @if (isLoading() && reviews().length === 0) {
+      <div class="reviews-loading">
+        <span>{{ 'review.loading' | translate }}</span>
+      </div>
+    } @else if (reviews().length === 0) {
+      <div class="reviews-empty">
+        <span>{{ 'review.empty' | translate }}</span>
+      </div>
+    } @else {
+      @for (review of reviews(); track review.id) {
+        <app-review-card [review]="review"></app-review-card>
+      }
+
+      @if (hasMore()) {
+        <button class="load-more" (click)="loadReviews()" [disabled]="isLoading()">
+          @if (isLoading()) {
+            {{ 'review.loadingMore' | translate }}
+          } @else {
+            {{ 'review.loadMore' | translate }}
+          }
+        </button>
+      }
+    }
+  </div>
+</div>

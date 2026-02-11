@@ -2,7 +2,7 @@
   @if (searchResponse.results && searchResponse.results.length > 0) {
     <!-- Search Header -->
     <div class="search-header">
-      <p class="result-count">{{ searchResponse.totalHits }} resultados para "{{ query }}"</p>
+      <p class="result-count">{{ searchResponse.totalHits }} {{ 'search.resultsFor' | translate }} "{{ query }}"</p>
     </div>
 
     <!-- Filters -->
@@ -40,7 +40,7 @@
   } @else {
     <!-- Empty State -->
     <div class="empty-state">
-      <p>Nenhum resultado para "{{ query }}"</p>
+      <p>{{ 'search.noResultsFor' | translate }} "{{ query }}"</p>
     </div>
   }
 </div>

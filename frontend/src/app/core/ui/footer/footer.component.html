@@ -7,10 +7,10 @@
   <div class="right-container">
     @if (!isLoggedIn()) {
       @if (mustShowAboutLink()) {
-        <a class="footer-margin-right" routerLink="/about">Sobre</a>
+        <a class="footer-margin-right" routerLink="/about">{{ 'nav.about' | translate }}</a>
       }
     } @else {
-      <a class="footer-margin-right" routerLink="/create">Criar</a>
+      <a class="footer-margin-right" routerLink="/create">{{ 'nav.create' | translate }}</a>
     }
   </div>
 </div>

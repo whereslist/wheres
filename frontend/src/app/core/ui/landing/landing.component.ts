@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { WheresLogoComponent } from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
+import { TranslateModule } from "@ngx-translate/core";
 
 
 interface Feature {
@@ -18,7 +19,8 @@ interface Feature {
     MatButtonModule,
     MatIconModule,
     WheresLogoComponent,
-    RouterLink
+    RouterLink,
+    TranslateModule
   ],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css'

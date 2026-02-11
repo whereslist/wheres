@@ -2,6 +2,7 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
 import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
 import { FavoriteService } from '../../data-access/favorite.service';
@@ -12,13 +13,14 @@ type FilterType = 'ALL' | 'PERSON' | 'PLACE' | 'EVENT';
 
 @Component({
     selector: 'app-favorites-list',
-    imports: [CommonModule, MatIconModule, MatTooltipModule, AvatarComponent, ButtonComponent],
+    imports: [CommonModule, MatIconModule, MatTooltipModule, TranslateModule, AvatarComponent, ButtonComponent],
     templateUrl: './favorites-list.component.html',
     styleUrl: './favorites-list.component.css'
 })
 export class FavoritesListComponent implements OnInit {
     private favoriteService = inject(FavoriteService);
     private navigationService = inject(NavigationService);
+    private translate = inject(TranslateService);
 
     private _favorites = signal<FavoriteListDTO[]>([]);
     activeFilter = signal<FilterType>('ALL');
@@ -35,10 +37,10 @@ export class FavoritesListComponent implements OnInit {
     });
 
     filters = [
-        { value: 'ALL' as FilterType, label: 'Todos', icon: 'apps', count: this.totalCount },
-        { value: 'PERSON' as FilterType, label: 'Pessoas', icon: 'person', count: computed(() => this.people().length) },
-        { value: 'PLACE' as FilterType, label: 'Lugares', icon: 'place', count: computed(() => this.places().length) },
-        { value: 'EVENT' as FilterType, label: 'Eventos', icon: 'event', count: computed(() => this.events().length) },
+        { value: 'ALL' as FilterType, labelKey: 'favorites.all', icon: 'apps', count: this.totalCount },
+        { value: 'PERSON' as FilterType, labelKey: 'favorites.people', icon: 'person', count: computed(() => this.people().length) },
+        { value: 'PLACE' as FilterType, labelKey: 'favorites.places', icon: 'place', count: computed(() => this.places().length) },
+        { value: 'EVENT' as FilterType, labelKey: 'favorites.events', icon: 'event', count: computed(() => this.events().length) },
     ];
 
     ngOnInit() {
@@ -78,9 +80,9 @@ export class FavoritesListComponent implements OnInit {
 
     getTypeLabel(type: string): string {
         switch (type) {
-            case 'PERSON': return 'Pessoa';
-            case 'PLACE': return 'Lugar';
-            case 'EVENT': return 'Evento';
+            case 'PERSON': return this.translate.instant('favorites.person');
+            case 'PLACE': return this.translate.instant('favorites.place');
+            case 'EVENT': return this.translate.instant('favorites.event');
             default: return '';
         }
     }
@@ -96,19 +98,19 @@ export class FavoritesListComponent implements OnInit {
 
     getEmptyTitle(): string {
         switch (this.activeFilter()) {
-            case 'PERSON': return 'Nenhuma pessoa favorita';
-            case 'PLACE': return 'Nenhum lugar favorito';
-            case 'EVENT': return 'Nenhum evento favorito';
-            default: return 'Nenhum favorito ainda';
+            case 'PERSON': return this.translate.instant('favorites.emptyPerson');
+            case 'PLACE': return this.translate.instant('favorites.emptyPlace');
+            case 'EVENT': return this.translate.instant('favorites.emptyEvent');
+            default: return this.translate.instant('favorites.emptyAll');
         }
     }
 
     getEmptyDescription(): string {
         switch (this.activeFilter()) {
-            case 'PERSON': return 'Favorite pessoas para encontrar seus perfis rapidamente.';
-            case 'PLACE': return 'Favorite lugares para acessar suas informações facilmente.';
-            case 'EVENT': return 'Favorite eventos para não perder nenhum compromisso.';
-            default: return 'Explore perfis e lugares e adicione aos seus favoritos.';
+            case 'PERSON': return this.translate.instant('favorites.hintPerson');
+            case 'PLACE': return this.translate.instant('favorites.hintPlace');
+            case 'EVENT': return this.translate.instant('favorites.hintEvent');
+            default: return this.translate.instant('favorites.hintAll');
         }
     }
 }

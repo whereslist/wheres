@@ -6,7 +6,7 @@
       <input 
         type="text" 
         [(ngModel)]="query"
-        placeholder="Buscar pessoas..."
+        [placeholder]="'search.persons.placeholder' | translate"
         class="search-input"
         (keyup.enter)="onSearch()">
       @if (query) {
@@ -28,11 +28,11 @@
   @if (isLoading) {
     <div class="loading-state">
       <mat-icon class="loading-icon">hourglass_empty</mat-icon>
-      <p>Buscando pessoas...</p>
+      <p>{{ 'search.persons.searching' | translate }}</p>
     </div>
   } @else if (searchResponse.results.length > 0) {
     <div class="results-section">
-      <p class="result-count">{{ searchResponse.totalHits }} pessoas encontradas</p>
+      <p class="result-count">{{ searchResponse.totalHits }} {{ 'search.persons.found' | translate }}</p>
       
       <div class="results-grid">
         @for (result of searchResponse.results; track result.aliasName) {
@@ -62,13 +62,13 @@
   } @else if (query) {
     <div class="empty-state">
       <mat-icon class="empty-icon">person_off</mat-icon>
-      <p>Nenhuma pessoa encontrada para "{{ query }}"</p>
+      <p>{{ 'search.persons.noResults' | translate }} "{{ query }}"</p>
     </div>
   } @else {
     <div class="initial-state">
       <mat-icon class="initial-icon">groups</mat-icon>
-      <p>Conecte-se com pessoas</p>
-      <span class="hint">Use a busca acima para encontrar pessoas</span>
+      <p>{{ 'search.persons.explore' | translate }}</p>
+      <span class="hint">{{ 'search.persons.useSearch' | translate }}</span>
     </div>
   }
 </div>

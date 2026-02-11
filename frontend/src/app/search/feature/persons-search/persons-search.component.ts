@@ -7,6 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Subject, takeUntil } from 'rxjs';
 
 import { SearchService } from '../../data-access/search.service';
@@ -33,6 +34,7 @@ import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.c
     MatInputModule,
     MatButtonModule,
     FormsModule,
+    TranslateModule,
     PersonSearchCardComponent,
     SearchFiltersComponent
   ],
@@ -46,6 +48,7 @@ export class PersonsSearchComponent implements OnInit, OnDestroy {
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
   private followStateService = inject(FollowStateService);
+  private translate = inject(TranslateService);
   private router = inject(Router);
 
   searchResponse: SearchGeneralResponseDto = { results: [], totalHits: 0 };
@@ -58,7 +61,7 @@ export class PersonsSearchComponent implements OnInit, OnDestroy {
   constructor(private route: ActivatedRoute) { }
 
   ngOnInit(): void {
-    this.titleService.setTitle('Pessoas ~ Wheres');
+    this.titleService.setTitle(this.translate.instant('nav.people') + ' ~ Wheres');
 
     this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
       this.query = params['q'] || '';

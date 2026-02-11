@@ -16,11 +16,11 @@
   } @else if (error()) { <!-- 2. Estado de Erro -->
     <div class="panel-state-container panel-error">
       <p>{{ error() }}</p>
-      <button mat-button (click)="loadData()">Tentar Novamente</button>
+      <button mat-button (click)="loadData()">{{ 'profile.panel.tryAgain' | translate }}</button>
     </div>
   } @else if (items().length === 0) {  <!-- 3. Estado Vazio (Carregou com sucesso, mas veio 0 itens) -->
     <div class="panel-state-container">
-      <p>Nenhum item encontrado.</p>
+      <p>{{ 'profile.panel.noItems' | translate }}</p>
     </div>
   } @else {   <!-- 4. Conteúdo Carregado (Itens) -->
     <div class="panel-content">
@@ -41,7 +41,7 @@
         <mat-progress-spinner mode="indeterminate" diameter="30"></mat-progress-spinner>
       } @else if (hasMorePages) {
         <button mat-flat-button color="primary" (click)="loadMore()">
-          Carregar Mais
+          {{ 'profile.panel.loadMore' | translate }}
         </button>
       }
     </div>

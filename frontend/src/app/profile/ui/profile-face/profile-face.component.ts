@@ -15,6 +15,7 @@ import { catchError, of } from "rxjs";
 import { DatePipe, LowerCasePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ProfileMiniMapComponent } from '../profile-mini-map/profile-mini-map.component';
+import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-profile-face',
@@ -25,7 +26,8 @@ import { ProfileMiniMapComponent } from '../profile-mini-map/profile-mini-map.co
     MatIconModule,
     LowerCasePipe,
     DatePipe,
-    ProfileMiniMapComponent
+    ProfileMiniMapComponent,
+    TranslateModule
   ],
   templateUrl: './profile-face.component.html',
   styleUrl: './profile-face.component.css'

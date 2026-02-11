@@ -6,23 +6,23 @@
     @if (data.startDate) {
     <!-- Events: confirmed + remaining spots -->
     <div class="profile-stats">
-      <span class="stat-item"><strong>{{ data.confirmedCount ?? 0 }}</strong> confirmados</span>
+      <span class="stat-item"><strong>{{ data.confirmedCount ?? 0 }}</strong> {{ 'profile.face.confirmed' | translate }}</span>
       @if (data.capacity) {
       <span class="stat-divider">•</span>
-      <span class="stat-item"><strong>{{ data.capacity - data.confirmedCount }}</strong> vagas restantes</span>
+      <span class="stat-item"><strong>{{ data.capacity - data.confirmedCount }}</strong> {{ 'profile.face.spotsLeft' | translate }}</span>
       }
     </div>
     } @else if (data.followingCount !== undefined) {
     <!-- Persons: followers + following -->
     <div class="profile-stats">
-      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> seguidores</span>
+      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> {{ 'profile.face.followers' | translate }}</span>
       <span class="stat-divider">•</span>
-      <span class="stat-item"><strong>{{ data.followingCount ?? 0 }}</strong> seguindo</span>
+      <span class="stat-item"><strong>{{ data.followingCount ?? 0 }}</strong> {{ 'profile.face.following' | translate }}</span>
     </div>
     } @else {
     <!-- Places: only followers -->
     <div class="profile-stats">
-      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> seguidores</span>
+      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> {{ 'profile.face.followers' | translate }}</span>
     </div>
     }
     @if (data.startDate) {
@@ -35,7 +35,7 @@
       @if (data.type) {
       <div class="detail-item">
         <mat-icon>{{ data.type === 'ONLINE' ? 'videocam' : 'groups' }}</mat-icon>
-        <span>Evento {{ data.type | lowercase }}</span>
+        <span>{{ 'profile.face.event' | translate }} {{ data.type | lowercase }}</span>
       </div>
       }
     </div>
@@ -50,7 +50,7 @@
   @if (data.parentPlace) {
   <div class="profile-parent-place">
     <app-button [link]="'/' + data.parentPlace.aliasName" icon="store" [linkUnderline]="true" appearance="default"
-      [text]="'Dentro de ' + data.parentPlace.name">
+      [text]="('profile.face.within' | translate) + ' ' + data.parentPlace.name">
     </app-button>
   </div>
   }
@@ -65,7 +65,7 @@
     </app-button>
     @if (data.address?.latitude && data.address?.longitude) {
     <button class="mini-map-toggle" (click)="onAddressClick()"
-      [attr.aria-label]="mapExpanded() ? 'Ocultar mapa' : 'Mostrar mapa'"
+      [attr.aria-label]="mapExpanded() ? ('profile.face.hideMap' | translate) : ('profile.face.showMap' | translate)"
       [attr.aria-expanded]="mapExpanded()">
       <mat-icon>{{ mapExpanded() ? 'expand_less' : 'expand_more' }}</mat-icon>
     </button>

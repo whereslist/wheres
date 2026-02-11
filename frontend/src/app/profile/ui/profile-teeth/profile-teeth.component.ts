@@ -3,13 +3,15 @@ import {MatButtonModule} from "@angular/material/button";
 import {MatExpansionModule} from "@angular/material/expansion";
 import {CommonModule} from "@angular/common";
 import {ProfileTooth} from "../../data-access/model/profile-tooth.enum";
+import {TranslateModule} from "@ngx-translate/core";
 
 @Component({
     selector: 'app-profile-teeth',
     imports: [
         CommonModule,
         MatExpansionModule,
-        MatButtonModule
+        MatButtonModule,
+        TranslateModule
     ],
     templateUrl: './profile-teeth.component.html',
     styleUrl: './profile-teeth.component.css'

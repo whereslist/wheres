@@ -1,14 +1,14 @@
 <div class="following-container">
   <header class="page-header">
-    <h1>Seguindo</h1>
-    <p>Gerencie as pessoas e lugares que você acompanha.</p>
+    <h1>{{ 'following.title' | translate }}</h1>
+    <p>{{ 'following.description' | translate }}</p>
   </header>
 
   <mat-tab-group fitInkBarToContent mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="200ms">
     <mat-tab>
       <ng-template mat-tab-label>
         <mat-icon class="tab-icon">person</mat-icon>
-        <span>Pessoas ({{ people().length }})</span>
+        <span>{{ 'following.people' | translate }} ({{ people().length }})</span>
       </ng-template>
       <div class="list-grid">
         @for (person of people(); track person.aliasName) {
@@ -16,8 +16,8 @@
         } @empty {
         <div class="empty-state">
           <mat-icon class="empty-icon">person_off</mat-icon>
-          <h3>Nenhuma pessoa seguida</h3>
-          <p>Você ainda não segue nenhuma pessoa.</p>
+          <h3>{{ 'following.emptyPerson' | translate }}</h3>
+          <p>{{ 'following.hintPerson' | translate }}</p>
         </div>
         }
       </div>
@@ -26,7 +26,7 @@
     <mat-tab>
       <ng-template mat-tab-label>
         <mat-icon class="tab-icon">place</mat-icon>
-        <span>Lugares ({{ places().length }})</span>
+        <span>{{ 'following.places' | translate }} ({{ places().length }})</span>
       </ng-template>
       <div class="list-grid">
         @for (place of places(); track place.aliasName) {
@@ -34,8 +34,8 @@
         } @empty {
         <div class="empty-state">
           <mat-icon class="empty-icon">location_off</mat-icon>
-          <h3>Nenhum lugar seguido</h3>
-          <p>Você ainda não segue nenhum lugar.</p>
+          <h3>{{ 'following.emptyPlace' | translate }}</h3>
+          <p>{{ 'following.hintPlace' | translate }}</p>
         </div>
         }
       </div>
@@ -68,8 +68,8 @@
     <button class="unfollow-btn" (click)="onUnfollow(item, $event)">
       <mat-icon class="btn-icon following-icon">check</mat-icon>
       <mat-icon class="btn-icon unfollow-icon">close</mat-icon>
-      <span class="text-following">Seguindo</span>
-      <span class="text-unfollow">Deixar de seguir</span>
+      <span class="text-following">{{ 'following.followingLabel' | translate }}</span>
+      <span class="text-unfollow">{{ 'following.unfollow' | translate }}</span>
     </button>
   </div>
 </ng-template>

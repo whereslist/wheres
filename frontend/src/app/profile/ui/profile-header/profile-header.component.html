@@ -20,7 +20,7 @@
 
         <!-- Price Range (only for commercial places) -->
         @if (config.showPriceRange && data.reviewSummary?.priceRange && data.filter?.isCommercial) {
-        <app-chip [label]="data.reviewSummary?.priceRangeLabel" [color]="'transparent'" tooltip="Faixa de preço"
+        <app-chip [label]="data.reviewSummary?.priceRangeLabel" [color]="'transparent'" [tooltip]="'profile.header.priceRange' | translate"
           [textColor]="getPriceColor(data.reviewSummary?.priceRange)">
         </app-chip>
         }
@@ -32,8 +32,8 @@
 
         <!-- Is Open Indicator (hidden for pure nature places without commercial activity) -->
         @if (config.showIsOpen && !(data.filter?.isNature && !data.filter?.isCommercial)) {
-        <app-chip label="{{ data.isOpen ? 'Aberto' : 'Fechado' }}" [color]="data.isOpen ? '#e8f5e9' : '#ffebee'"
-          [textColor]="data.isOpen ? '#2e7d32' : '#c62828'" [clickable]="true" tooltip="Ver horários"
+        <app-chip [label]="data.isOpen ? ('profile.header.open' | translate) : ('profile.header.closed' | translate)" [color]="data.isOpen ? '#e8f5e9' : '#ffebee'"
+          [textColor]="data.isOpen ? '#2e7d32' : '#c62828'" [clickable]="true" [tooltip]="'profile.header.viewHours' | translate"
           (clicked)="openOpeningHoursDialog()">
         </app-chip>
         }
@@ -68,15 +68,15 @@
             <mat-icon [ngStyle]="{ 'color': isFavorite ? '#e6584e' : 'inherit' }">
               {{ isFavorite ? 'favorite' : 'favorite_border' }}
             </mat-icon>
-            {{ isFavorite ? 'Desfavoritar' : 'Favoritar' }}
+            {{ isFavorite ? ('profile.header.unfavorite' | translate) : ('profile.header.favorite' | translate) }}
           </button>
           <button mat-menu-item (click)="openShareModal()">
             <mat-icon [fontSet]="'material-icons-outlined'">share</mat-icon>
-            Compartilhar
+            {{ 'profile.header.share' | translate }}
           </button>
           <button mat-menu-item (click)="openReportModal()">
             <mat-icon [fontSet]="'material-icons-outlined'">flag</mat-icon>
-            Denunciar
+            {{ 'profile.header.report' | translate }}
           </button>
         </mat-menu>
         }
