@@ -1,6 +1,6 @@
 import { Component, effect, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
-import { Observable } from 'rxjs';
+import { finalize, Observable } from 'rxjs';
 
 import { PlaceService } from '../../../place/data-access/place.service';
 import { ReviewResponseDto } from '../../../review/data-access/model/review-response.dto';
@@ -39,6 +39,7 @@ export class ProfilePlaceComponent implements OnInit {
   previewReviews = signal<ReviewResponseDto[]>([]);
   totalReviews = signal<number>(0);
   reviewsLoading = signal<boolean>(false);
+  hasLoadedReviewPreview = signal<boolean>(false);
 
   constructor() {
     effect(() => {
@@ -69,26 +70,33 @@ export class ProfilePlaceComponent implements OnInit {
   ngOnInit(): void {
     this.route.params.subscribe(params => {
       this.aliasName = params['aliasName'];
+      this.previewReviews.set([]);
+      this.totalReviews.set(0);
+      this.reviewsLoading.set(false);
+      this.hasLoadedReviewPreview.set(false);
       this.profileState.loadProfile(this.aliasName, this.fetchData);
     });
   }
 
   loadPreviewReviews(): void {
     this.reviewsLoading.set(true);
-    this.placeService.getReviewsByAliasName(this.aliasName).subscribe({
-      next: (page) => {
-        this.previewReviews.set(page.content.slice(0, this.REVIEW_PREVIEW_COUNT));
-        this.totalReviews.set(page.totalElements);
-        this.reviewsLoading.set(false);
-      },
-      error: () => {
-        this.reviewsLoading.set(false);
-      }
-    });
+    this.placeService.getReviewsByAliasName(this.aliasName)
+      .pipe(
+        finalize(() => {
+          this.reviewsLoading.set(false);
+          this.hasLoadedReviewPreview.set(true);
+        })
+      )
+      .subscribe({
+        next: (page) => {
+          this.previewReviews.set(page.content.slice(0, this.REVIEW_PREVIEW_COUNT));
+          this.totalReviews.set(page.totalElements);
+        }
+      });
   }
 
   onReviewPanelActivated(): void {
-    if (this.previewReviews().length === 0 && !this.reviewsLoading()) {
+    if (!this.hasLoadedReviewPreview() && !this.reviewsLoading()) {
       this.loadPreviewReviews();
     }
   }
