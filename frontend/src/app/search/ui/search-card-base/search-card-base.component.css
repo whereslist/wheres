@@ -67,21 +67,21 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.3s ease, object-fit 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
 .card-container:hover:not(.expanded) .card-image {
   transform: scale(1.05);
 }
 
-/* In expanded mode, show more of the original image without distortion. */
+/* In expanded mode, increase photo area while keeping visual consistency. */
 .card-container.expanded:not(.compact) .card-image-section {
-  height: min(42vh, 280px);
-  background: #111;
+  height: clamp(200px, 32vh, 260px);
 }
 
 .card-container.expanded:not(.compact) .card-image {
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center 20%;
 }
 
 /* Entity Type Badge */
