@@ -2,23 +2,19 @@
   <!-- Image Section -->
   <div class="featured-image">
     @if (result?.photoUrl) {
-      <img [src]="result!.photoUrl" [alt]="result?.name" class="hero-image">
+    <img [src]="result!.photoUrl" [alt]="result?.name" class="hero-image">
     } @else {
-      <app-avatar
-        [name]="result?.name!"
-        [photoUrl]="result?.photoUrl"
-        [width]="'100%'"
-        [height]="'100%'"
-        [borderRadius]="'16px'">
-      </app-avatar>
+    <app-avatar [name]="result?.name!" [photoUrl]="result?.photoUrl" [width]="'100%'" [height]="'100%'"
+      [borderRadius]="'16px'">
+    </app-avatar>
     }
-    
+
     <!-- Entity Badge -->
     <div class="entity-badge">
       <mat-icon>{{ getEntityIcon() }}</mat-icon>
       <span>{{ getEntityLabel() }}</span>
     </div>
-    
+
     <!-- Preview Button -->
     <button mat-mini-fab class="preview-btn" (click)="onPreview($event)">
       <mat-icon>visibility</mat-icon>
@@ -31,60 +27,60 @@
       <h2 class="featured-name">{{ result?.name }}</h2>
       <span class="featured-alias">&amp;{{ result?.aliasName }}</span>
     </div>
-    
+
     @if (result?.description) {
-      <p class="featured-description">{{ result!.description }}</p>
+    <p class="featured-description">{{ result!.description }}</p>
     }
 
     <!-- Entity-specific details -->
     <div class="featured-details">
       @if (placeResult) {
-        @if (placeResult.category) {
-          <div class="detail-chip">
-            <mat-icon>category</mat-icon>
-            {{ placeResult.category }}
-          </div>
-        }
-        @if (placeResult.isOpen !== undefined) {
-          <div class="detail-chip" [class.open]="placeResult.isOpen" [class.closed]="!placeResult.isOpen">
-            <mat-icon>access_time</mat-icon>
-            {{ placeResult.isOpen ? 'Aberto' : 'Fechado' }}
-          </div>
-        }
-        @if (placeResult.rating) {
-          <div class="detail-chip rating">
-            <mat-icon>star</mat-icon>
-            {{ placeResult.rating | number:'1.1-1' }}
-          </div>
-        }
+      @if (placeResult.category) {
+      <div class="detail-chip">
+        <mat-icon>category</mat-icon>
+        {{ placeResult.category }}
+      </div>
       }
-      
+      @if (placeResult.isOpen !== undefined) {
+      <div class="detail-chip" [class.open]="placeResult.isOpen" [class.closed]="!placeResult.isOpen">
+        <mat-icon>access_time</mat-icon>
+        {{ placeResult.isOpen ? 'Aberto' : 'Fechado' }}
+      </div>
+      }
+      @if (placeResult.rating) {
+      <div class="detail-chip rating">
+        <mat-icon>star</mat-icon>
+        {{ placeResult.rating | number:'1.1-1' }}
+      </div>
+      }
+      }
+
       @if (eventResult) {
-        @if (eventResult.startDate) {
-          <div class="detail-chip">
-            <mat-icon>schedule</mat-icon>
-            {{ formatEventDate(eventResult.startDate) }}
-          </div>
-        }
-        @if (eventResult.isHappening) {
-          <div class="detail-chip happening">
-            <mat-icon>fiber_manual_record</mat-icon>
-            Acontecendo agora
-          </div>
-        }
+      @if (eventResult.startDate) {
+      <div class="detail-chip">
+        <mat-icon>schedule</mat-icon>
+        {{ formatEventDate(eventResult.startDate) }}
+      </div>
       }
-      
+      @if (eventResult.isHappening) {
+      <div class="detail-chip happening">
+        <mat-icon>fiber_manual_record</mat-icon>
+        {{ 'profile.header.happeningNow' | translate }}
+      </div>
+      }
+      }
+
       @if (personResult?.followerCount) {
-        <div class="detail-chip">
-          <mat-icon>people</mat-icon>
-          {{ personResult!.followerCount }} seguidores
-        </div>
+      <div class="detail-chip">
+        <mat-icon>people</mat-icon>
+        {{ personResult!.followerCount }} {{ 'search.card.followers' | translate }}
+      </div>
       }
     </div>
 
     <!-- Call to Action -->
     <button mat-flat-button color="primary" class="cta-btn">
-      Ver perfil
+      {{ 'search.card.viewProfile' | translate }}
       <mat-icon>arrow_forward</mat-icon>
     </button>
   </div>

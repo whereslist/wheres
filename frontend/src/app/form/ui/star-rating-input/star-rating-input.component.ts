@@ -1,7 +1,8 @@
 // typescript
-import { Component, Input, forwardRef } from '@angular/core';
+import { Component, Input, forwardRef, inject } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslateService } from '@ngx-translate/core';
 
 
 @Component({
@@ -27,6 +28,8 @@ export class StarRatingInputComponent implements ControlValueAccessor {
   // hovered display value in 0..5 (0.5 steps). 0 means no hover.
   hoveredDisplay: number = 0;
 
+  private translate = inject(TranslateService);
+
   // Visible stars always 5
   get ratingArray(): number[] {
     return Array(5).fill(0).map((_, i) => i + 1);
@@ -41,15 +44,15 @@ export class StarRatingInputComponent implements ControlValueAccessor {
     const rounded = Math.round(value);
     switch (rounded) {
       case 1:
-        return 'Muito ruim';
+        return this.translate.instant('rating.veryBad');
       case 2:
-        return 'Ruim';
+        return this.translate.instant('rating.bad');
       case 3:
-        return 'Regular';
+        return this.translate.instant('rating.regular');
       case 4:
-        return 'Muito bom';
+        return this.translate.instant('rating.veryGood');
       case 5:
-        return 'Excelente';
+        return this.translate.instant('rating.excellent');
       default:
         return '';
     }

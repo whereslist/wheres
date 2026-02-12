@@ -5,6 +5,7 @@ import { PersonSearchResultDto, GeneralResponseDto } from '../../data-access/mod
 import { SearchCardBaseComponent } from '../search-card-base/search-card-base.component';
 import { SharedAccountService } from '../../../account/data-access/shared-account.service';
 import { FollowStateService } from '../../../follow/data-access/follow-state.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 /**
  * Person-specific search card with follower info.
@@ -14,6 +15,7 @@ import { FollowStateService } from '../../../follow/data-access/follow-state.ser
   selector: 'app-person-search-card',
   imports: [
     CommonModule,
+    TranslateModule,
     MatIconModule,
     SearchCardBaseComponent
   ],

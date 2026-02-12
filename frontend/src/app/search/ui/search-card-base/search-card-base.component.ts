@@ -4,6 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
 import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
+import { TranslateModule } from '@ngx-translate/core';
 
 /**
  * Base card component combining Google/Airbnb aesthetics.
@@ -13,6 +14,7 @@ import { GeneralResponseDto } from '../../data-access/model/general-response.dto
   selector: 'app-search-card-base',
   imports: [
     CommonModule,
+    TranslateModule,
     MatIconModule,
     MatButtonModule,
     AvatarComponent

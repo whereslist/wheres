@@ -1,11 +1,13 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatIconModule } from "@angular/material/icon";
 import { DecimalPipe } from "@angular/common";
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-summary-review',
   imports: [
     MatIconModule,
+    TranslateModule,
     DecimalPipe
   ],
   templateUrl: './summary-review.component.html',

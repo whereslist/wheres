@@ -8,7 +8,7 @@
       <div class="stat-item followers">
         <mat-icon>group</mat-icon>
         <span class="stat-value">{{ formatFollowerCount(displayFollowerCount()) }}</span>
-        <span class="stat-label">seguidores</span>
+        <span class="stat-label">{{ 'search.card.followers' | translate }}</span>
       </div>
     </div>
 
@@ -17,10 +17,10 @@
     <button class="connect-btn" [class.following]="isFollowing()" (click)="onConnect($event)">
       @if (isFollowing()) {
       <mat-icon>check</mat-icon>
-      Seguindo
+      {{ 'profile.followButton.following' | translate }}
       } @else {
       <mat-icon>person_add</mat-icon>
-      Seguir
+      {{ 'profile.followButton.follow' | translate }}
       }
     </button>
     }

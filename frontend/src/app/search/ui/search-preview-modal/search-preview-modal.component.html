@@ -81,7 +81,7 @@
     <div class="info-list">
       <div class="info-item">
         <mat-icon>group</mat-icon>
-        <span>{{ personResult?.followerCount }} seguidores</span>
+        <span>{{ personResult?.followerCount }} {{ 'search.card.followers' | translate }}</span>
       </div>
     </div>
     }
@@ -94,7 +94,7 @@
   <!-- Action Button -->
   <div class="preview-action">
     <button mat-flat-button color="primary" (click)="viewProfile()" class="view-btn">
-      Ver perfil
+      {{ 'search.card.viewProfile' | translate }}
     </button>
   </div>
 </div>

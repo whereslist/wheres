@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { GeneralResponseDto, PlaceSearchResultDto, EventSearchResultDto, PersonSearchResultDto } from '../../data-access/model/general-response.dto';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 /**
  * Featured/hero search result card for the primary result.
@@ -14,6 +15,7 @@ import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
   selector: 'app-search-featured-result-card',
   imports: [
     CommonModule,
+    TranslateModule,
     MatIconModule,
     MatButtonModule,
     AvatarComponent

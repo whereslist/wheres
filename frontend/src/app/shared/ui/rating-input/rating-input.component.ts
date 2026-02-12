@@ -1,6 +1,7 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { NgForOf } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-rating-input',
@@ -17,6 +18,8 @@ export class RatingInputComponent {
 
   hoverRating: number = 0;
   stars: number[] = [1, 2, 3, 4, 5];
+
+  private translate = inject(TranslateService);
 
   setRating(value: number): void {
     if (this.readonly) {
@@ -53,15 +56,15 @@ export class RatingInputComponent {
     const rounded = Math.round(value);
     switch (rounded) {
       case 1:
-        return 'Muito ruim';
+        return this.translate.instant('rating.veryBad');
       case 2:
-        return 'Ruim';
+        return this.translate.instant('rating.bad');
       case 3:
-        return 'Regular';
+        return this.translate.instant('rating.regular');
       case 4:
-        return 'Muito bom';
+        return this.translate.instant('rating.veryGood');
       case 5:
-        return 'Excelente';
+        return this.translate.instant('rating.excellent');
       default:
         return '';
     }

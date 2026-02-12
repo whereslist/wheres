@@ -259,6 +259,8 @@
       "openNow": "Aberto agora",
       "closed": "Fechado",
       "open": "Aberto",
+      "expand": "Expandir",
+      "collapse": "Recolher",
       "viewProfile": "Ver perfil",
       "viewFullProfile": "Ver perfil completo",
       "close": "Fechar"

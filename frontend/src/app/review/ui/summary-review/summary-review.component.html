@@ -1,18 +1,18 @@
 <div class="profile-reviews clickable" (click)="onClick()">
 
-    <span class="review-count">
-      {{ data.reviewSummary.reviewsQuantity || 0 }} avaliações
-    </span>
+  <span class="review-count">
+    {{ data.reviewSummary.reviewsQuantity || 0 }} {{ 'review.title' | translate }}
+  </span>
 
   @if (data.reviewSummary.score !== null) {
-    <div class="review-score">
-        <span class="score-stars">
-          @for (starIcon of getStars(data.reviewSummary.score); track $index) {
-            <mat-icon>{{ starIcon }}</mat-icon>
-          }
-        </span>
-      <span class="score-number">{{ data.reviewSummary.score | number:'1.1-1' }}</span>
-    </div>
+  <div class="review-score">
+    <span class="score-stars">
+      @for (starIcon of getStars(data.reviewSummary.score); track $index) {
+      <mat-icon>{{ starIcon }}</mat-icon>
+      }
+    </span>
+    <span class="score-number">{{ data.reviewSummary.score | number:'1.1-1' }}</span>
+  </div>
   }
 
 </div>

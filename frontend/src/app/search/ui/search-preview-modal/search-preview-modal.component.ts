@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { GeneralResponseDto, PlaceSearchResultDto, EventSearchResultDto, PersonSearchResultDto } from '../../data-access/model/general-response.dto';
 import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 export interface SearchPreviewDialogData {
   result: GeneralResponseDto;
@@ -18,6 +19,7 @@ export interface SearchPreviewDialogData {
   selector: 'app-search-preview-modal',
   imports: [
     CommonModule,
+    TranslateModule,
     MatDialogModule,
     MatButtonModule,
     MatIconModule,

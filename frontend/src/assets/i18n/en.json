@@ -259,6 +259,8 @@
       "openNow": "Open now",
       "closed": "Closed",
       "open": "Open",
+      "expand": "Expand",
+      "collapse": "Collapse",
       "viewProfile": "View profile",
       "viewFullProfile": "View full profile",
       "close": "Close"
