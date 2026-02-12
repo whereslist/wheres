@@ -34,7 +34,8 @@
     <div class="event-details-row">
       <div class="detail-item">
         <mat-icon>calendar_today</mat-icon>
-        <span>{{ data.startDate | date:'EEEE, dd/MM' }} às {{ data.startDate | date:'HH:mm' }}</span>
+        <span>{{ data.startDate | localeDate:'weekdayDayMonth' }} {{ 'profile.face.at' | translate }} {{ data.startDate
+          | localeDate:'time' }}</span>
       </div>
 
       @if (data.type) {
@@ -101,12 +102,12 @@
     @if (data.startDate) {
     <div class="event-time-indicator">
       <div class="date-badge">
-        <span class="month">{{ data.startDate | date:'MMM' }}</span>
-        <span class="day">{{ data.startDate | date:'dd' }}</span>
+        <span class="month">{{ data.startDate | localeDate:'monthShort' }}</span>
+        <span class="day">{{ data.startDate | localeDate:'day' }}</span>
       </div>
       <span class="time-label">
         <mat-icon>access_time</mat-icon>
-        {{ data.startDate | date:'HH:mm' }}
+        {{ data.startDate | localeDate:'time' }}
       </span>
     </div>
     }

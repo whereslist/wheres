@@ -17,6 +17,7 @@ import { DatePipe, LowerCasePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ProfileMiniMapComponent } from '../profile-mini-map/profile-mini-map.component';
 import { TranslateModule } from "@ngx-translate/core";
+import { LocaleDatePipe } from '../../../shared/pipes/locale-date.pipe';
 
 @Component({
   selector: 'app-profile-face',
@@ -26,7 +27,7 @@ import { TranslateModule } from "@ngx-translate/core";
     ButtonComponent,
     MatIconModule,
     LowerCasePipe,
-    DatePipe,
+    LocaleDatePipe,
     ProfileMiniMapComponent,
     TranslateModule
   ],
