@@ -1,29 +1,29 @@
 <div class="margin-container">
   @if (account) {
-    <h4>Informações básicas</h4>
+    <h4>{{ 'settings.account.basicInfo' | translate }}</h4>
     <p>
       {{ account.firstName }}
       <a [routerLink]="['/settings/my-account/update-name-surname']"
          [state]="{data: { firstName: account.firstName, lastName: account.lastName }}">
-        Atualizar nome e sobrenome
+        {{ 'settings.account.updateNameSurname' | translate }}
       </a>
     </p>
-    <h4>Informações de login</h4>
+    <h4>{{ 'settings.account.loginInfo' | translate }}</h4>
     <p>
       {{ account.username }}
       <a [routerLink]="['/settings/my-account/update-username']"
          [state]="{data: {username: account.username}}">
-        Atualizar e-mail
+        {{ 'settings.account.updateEmail' | translate }}
       </a>
     </p>
     <p>
       <a routerLink="/settings/my-account/update-password">
-        Atualizar senha
+        {{ 'settings.account.updatePassword' | translate }}
       </a>
     </p>
-    <h4>Outras informações</h4>
+    <h4>{{ 'settings.account.otherInfo' | translate }}</h4>
     @if (account.isEnabled) {
-      <p>Sua conta está ativa.</p>
+      <p>{{ 'settings.account.accountActive' | translate }}</p>
     }
   }
 </div>

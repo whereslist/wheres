@@ -7,6 +7,7 @@ import {
   MatDialogRef
 } from "@angular/material/dialog";
 import {MatButtonModule} from "@angular/material/button";
+import {TranslateModule} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-photo-preview-dialog',
@@ -14,7 +15,8 @@ import {MatButtonModule} from "@angular/material/button";
     MatButtonModule,
     MatDialogContent,
     MatDialogActions,
-    MatDialogClose
+    MatDialogClose,
+    TranslateModule
   ],
   templateUrl: './photo-preview-dialog.component.html',
   styleUrl: './photo-preview-dialog.component.css'

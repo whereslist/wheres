@@ -8,10 +8,12 @@ import { APP_ROUTES } from './app/app.routes';
 import { credentialInterceptor } from './app/core/data-access/credential.interceptor';
 import { TemplatePageTitleStrategy } from "./app/shared/data-access/template-page-title-strategy";
 import { authInterceptor } from "./app/core/data-access/auth.interceptor";
-import { provideTranslateService } from '@ngx-translate/core';
-import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideTranslateService, TranslateLoader } from '@ngx-translate/core';
+import { HttpClient } from '@angular/common/http';
+import { CustomTranslateLoader } from './app/core/i18n/custom-translate-loader';
 
-const savedLang = localStorage.getItem('ws_lang') || 'pt';
+const savedLangRaw = localStorage.getItem('ws_lang') || 'en';
+const savedLang = savedLangRaw.split('-')[0];
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -20,12 +22,13 @@ bootstrapApplication(AppComponent, {
     provideHttpClient(withInterceptorsFromDi()),
     provideRouter(APP_ROUTES), { provide: TitleStrategy, useClass: TemplatePageTitleStrategy },
     provideTranslateService({
-      defaultLanguage: savedLang
+      fallbackLang: 'en'
     }),
-    provideTranslateHttpLoader({
-      prefix: './assets/i18n/',
-      suffix: '.json'
-    })
+    {
+      provide: TranslateLoader,
+      useFactory: (http: HttpClient) => new CustomTranslateLoader(http, './assets/i18n/', '.json'),
+      deps: [HttpClient]
+    }
   ]
 })
   .catch(err => console.error(err));

@@ -1,6 +1,6 @@
 <div class="create-container">
-  <h1>Comece a Criar no Wheres</h1>
-  <p>Escolha o que você deseja criar e compartilhe com o mundo.</p>
+  <h1>{{ 'create.title' | translate }}</h1>
+  <p>{{ 'create.subtitle' | translate }}</p>
   <div class="options-grid">
     @for (item of options; track item.value) {
     <div class="option-card" [class.selected]="item.value === selected" [class.disabled]="item.disabled"
@@ -9,7 +9,7 @@
       <h3>{{ item.title }}</h3>
       <p>{{ item.desc }}</p>
       @if(item.disabled){
-      <div class="coming-soon">Em breve...</div>
+      <div class="coming-soon">{{ 'create.comingSoon' | translate }}</div>
       }
     </div>
     }

@@ -14,6 +14,7 @@ import {NavigationService} from '../../../shared/data-access/navigation.service'
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {STEPPER_GLOBAL_OPTIONS} from '@angular/cdk/stepper';
 import {ButtonComponent} from '../../../shared/ui/button/ui/button/button.component';
+import {TranslateModule, TranslateService} from '@ngx-translate/core';
 
 /**
  * Stepper Page Template Component
@@ -36,7 +37,8 @@ import {ButtonComponent} from '../../../shared/ui/button/ui/button/button.compon
     MatIcon,
     ReactiveFormsModule,
     ReusableFormComponent,
-    ButtonComponent
+    ButtonComponent,
+    TranslateModule
   ],
   templateUrl: './stepper-page-template.component.html',
   styleUrl: './stepper-page-template.component.css',
@@ -58,6 +60,7 @@ export class StepperPageTemplateComponent implements OnInit {
   private formValidationService = inject(FormValidationService);
   private navigationService = inject(NavigationService);
   private snackBar = inject(MatSnackBar);
+  private translateService = inject(TranslateService);
 
   /** Main form containing all fields across all steps */
   public form!: FormGroup;
@@ -105,7 +108,7 @@ export class StepperPageTemplateComponent implements OnInit {
       const stepNumbers = Array.from(this.stepFields.keys()).sort((a, b) => a - b);
       this.orderedSteps = stepNumbers.map(num => ({
         stepNumber: num,
-        title: `Passo ${num + 1}`,
+        title: `${this.translateService.instant('form.step')} ${num + 1}`,
         description: ''
       }));
     }
@@ -193,7 +196,7 @@ export class StepperPageTemplateComponent implements OnInit {
     // Validate all steps
     if (this.form.invalid) {
       this.formValidationService.validateAllFormFields(this.form);
-      this.snackBar.open('Por favor, preencha todos os campos obrigatórios.', 'Fechar', {
+      this.snackBar.open(this.translateService.instant('form.requiredFields'), 'Ok', {
         duration: 5000
       });
       return;
@@ -228,13 +231,13 @@ export class StepperPageTemplateComponent implements OnInit {
         if (this.onSuccess) {
           this.onSuccess();
         } else {
-          this.snackBar.open('Salvo com sucesso!', 'Ok', {duration: 3000});
+          this.snackBar.open(this.translateService.instant('form.savedSuccessExcl'), 'Ok', {duration: 3000});
         }
         this.form.markAsPristine();
       },
       error: (err) => {
         this.isSubmitting = false;
-        this.snackBar.open('Erro ao salvar. Tente novamente.', 'Fechar', {duration: 5000});
+        this.snackBar.open(this.translateService.instant('form.saveErrorRetry'), 'Ok', {duration: 5000});
         console.error('Submit error:', err);
       }
     });

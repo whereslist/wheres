@@ -5,6 +5,7 @@ import {Router} from "@angular/router";
 import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {Observable} from "rxjs";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-update-date-of-birth',
@@ -13,28 +14,34 @@ import {Observable} from "rxjs";
 })
 export class UpdateDateOfBirthComponent {
 
-  public readonly pageConfig: PageConfigModel = {
-    type: 'details',
-    title: 'Atualizar data de nascimento',
-    description: 'Data de nascimento é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.',
-    footer: 'Ao salvar, você usará a nova data de nascimento para confirmar sua identidade ou recuperar sua conta.'
-  };
+  private translate = inject(TranslateService);
 
-  public readonly formConfig: FormConfigModel = {
-    fields: [
-      {
-        name: 'dateOfBirth',
-        type: 'date',
-        label: 'Data de nascimento',
-        hideLabel: true,
-        appearance: 'outline',
-        validators: [
-          {type: 'required'}
-        ],
-        iconSuffix: 'edit'
-      }
-    ]
-  };
+  public get pageConfig(): PageConfigModel {
+    return {
+      type: 'details',
+      title: this.translate.instant('settings.updateDateOfBirth.title'),
+      description: this.translate.instant('settings.updateDateOfBirth.description'),
+      footer: this.translate.instant('settings.updateDateOfBirth.footer')
+    };
+  }
+
+  public get formConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'dateOfBirth',
+          type: 'date',
+          label: this.translate.instant('settings.securityDetail.dateOfBirth'),
+          hideLabel: true,
+          appearance: 'outline',
+          validators: [
+            {type: 'required'}
+          ],
+          iconSuffix: 'edit'
+        }
+      ]
+    };
+  }
 
   public initialData: any;
 

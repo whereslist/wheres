@@ -4,6 +4,7 @@ import {PageConfigModel} from "../../../page/data-access/model/page-config.model
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {Observable} from "rxjs";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
     selector: 'app-update-password',
@@ -12,42 +13,48 @@ import {Observable} from "rxjs";
 })
 export class UpdatePasswordComponent {
 
-  public readonly pageConfig: PageConfigModel = {
-    type: 'details',
-    title: 'Atualizar senha',
-    description: 'Senha é a informação secreta usada para entrar no Wheres.',
-    footer: 'Ao salvar, você usará a sua nova senha para entrar no Wheres.'
-  };
+  private translate = inject(TranslateService);
 
-  public readonly formConfig: FormConfigModel = {
-    fields: [
-      {
-        name: 'password',
-        type: 'password',
-        label: 'Nova senha',
-        hideLabel: true,
-        appearance: 'outline',
-        validators: [
-          {type: 'required'},
-          {type: 'passwordStrength'},
-        ],
-        iconSuffix: 'edit',
-      },
-      {
-        name: 'confirmPassword',
-        type: 'password',
-        label: 'Confirme a nova senha',
-        hideLabel: true,
-        appearance: 'outline',
-        validators: [
-          {type: 'required'},
-          {type: 'passwordStrength'},
-          {type: 'matchField', matchWith: 'password', message: 'As senhas não coincidem'}
-        ],
-        iconSuffix: 'edit',
-      }
-    ],
-  };
+  public get pageConfig(): PageConfigModel {
+    return {
+      type: 'details',
+      title: this.translate.instant('settings.updatePassword.title'),
+      description: this.translate.instant('settings.updatePassword.description'),
+      footer: this.translate.instant('settings.updatePassword.footer')
+    };
+  }
+
+  public get formConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'password',
+          type: 'password',
+          label: this.translate.instant('settings.updatePassword.newPassword'),
+          hideLabel: true,
+          appearance: 'outline',
+          validators: [
+            {type: 'required'},
+            {type: 'passwordStrength'},
+          ],
+          iconSuffix: 'edit',
+        },
+        {
+          name: 'confirmPassword',
+          type: 'password',
+          label: this.translate.instant('settings.updatePassword.confirmPassword'),
+          hideLabel: true,
+          appearance: 'outline',
+          validators: [
+            {type: 'required'},
+            {type: 'passwordStrength'},
+            {type: 'matchField', matchWith: 'password', message: this.translate.instant('settings.updatePassword.passwordsMismatch')}
+          ],
+          iconSuffix: 'edit',
+        }
+      ],
+    };
+  }
 
   private accountService = inject(AccountService);
 

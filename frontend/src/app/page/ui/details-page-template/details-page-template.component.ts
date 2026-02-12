@@ -8,6 +8,7 @@ import {FormManager} from "../../../form/data-access/form-manager.service";
 import {PageConfigModel} from "../../data-access/model/page-config.model";
 import {Observable} from "rxjs";
 import {FormConfigModel} from "../../../form/data-access/model/form-config.model";
+import {TranslateModule} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-details-page-template',
@@ -15,7 +16,8 @@ import {FormConfigModel} from "../../../form/data-access/model/form-config.model
     ReusableFormComponent,
     ReactiveFormsModule,
     MatButton,
-    ButtonComponent
+    ButtonComponent,
+    TranslateModule
   ],
   templateUrl: './details-page-template.component.html',
   styleUrl: './details-page-template.component.css',

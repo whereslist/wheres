@@ -14,6 +14,7 @@ import { MatSnackBar, MatSnackBarModule } from "@angular/material/snack-bar";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { CurrencyService } from "../../../shared/data-access/currency.service";
 import { CurrencyDto } from "../../../shared/data-access/currency.model";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-create-update-review-modal',
@@ -27,7 +28,8 @@ import { CurrencyDto } from "../../../shared/data-access/currency.model";
     ModalLayoutComponent,
     MatSnackBarModule,
     MatProgressSpinnerModule,
-    CommonModule
+    CommonModule,
+    TranslateModule
   ],
   providers: [FormManager]
 })
@@ -38,6 +40,7 @@ export class CreateUpdateReviewModalComponent implements OnInit {
   private dialogRef: MatDialogRef<CreateUpdateReviewModalComponent> = inject(MatDialogRef);
   private snackBar: MatSnackBar = inject(MatSnackBar);
   private currencyService: CurrencyService = inject(CurrencyService);
+  private translate: TranslateService = inject(TranslateService);
   @Inject(MAT_DIALOG_DATA) public data: any = inject(MAT_DIALOG_DATA);
 
   public formConfig: FormConfigModel = { fields: [] };
@@ -56,7 +59,7 @@ export class CreateUpdateReviewModalComponent implements OnInit {
       },
       error => {
         console.error('Error fetching currencies:', error);
-        this.snackBar.open('Erro ao carregar moedas. Por favor, tente novamente.', 'Fechar', { duration: 5000 });
+        this.snackBar.open(this.translate.instant('review.modal.currencyError'), 'Ok', { duration: 5000 });
         this.initializeForm(); // Initialize form even if currencies fail to load
       }
     );
@@ -68,29 +71,29 @@ export class CreateUpdateReviewModalComponent implements OnInit {
     this.formConfig.fields = [
       {
         name: 'rating',
-        label: 'Sua nota (1-5)',
+        label: this.translate.instant('review.modal.ratingLabel'),
         type: 'rating',
         validators: [{ type: 'required' }]
       },
       {
         name: 'priceRange',
-        label: 'Faixa de Preço',
+        label: this.translate.instant('review.modal.priceRangeLabel'),
         type: 'toggle-group',
         defaultValue: this.isEditMode && this.data.existingReview?.priceRange
           ? this.data.existingReview.priceRange
           : PriceRange.Cheap,
         options: [
-          { value: PriceRange.Cheap, label: 'Barato' },
-          { value: PriceRange.Economical, label: 'Econômico' },
-          { value: PriceRange.Moderate, label: 'Médio' },
-          { value: PriceRange.Elevated, label: 'Elevado' },
-          { value: PriceRange.Expensive, label: 'Caro' }
+          { value: PriceRange.Cheap, label: this.translate.instant('review.priceRange.cheap') },
+          { value: PriceRange.Economical, label: this.translate.instant('review.priceRange.economical') },
+          { value: PriceRange.Moderate, label: this.translate.instant('review.priceRange.moderate') },
+          { value: PriceRange.Elevated, label: this.translate.instant('review.priceRange.elevated') },
+          { value: PriceRange.Expensive, label: this.translate.instant('review.priceRange.expensive') }
         ],
         validators: [{ type: 'required' }]
       },
       {
         name: 'averageSpent',
-        label: 'Gasto Médio (Opcional)',
+        label: this.translate.instant('review.modal.averageSpentLabel'),
         type: 'money',
         row: 'averageSpent',
         priceControlName: 'averageSpentPrice',
@@ -109,9 +112,9 @@ export class CreateUpdateReviewModalComponent implements OnInit {
         rows: 2,
         maxlength: 150,
         hintNumber: 150,
-        label: 'Comentário (Opcional)',
+        label: this.translate.instant('review.modal.commentLabel'),
         type: 'textarea',
-        placeholder: 'Descreva sua experiência...',
+        placeholder: this.translate.instant('review.modal.commentPlaceholder'),
         validators: [{ type: 'maxLength', value: 150 }]
       }
     ];
@@ -153,13 +156,13 @@ export class CreateUpdateReviewModalComponent implements OnInit {
 
     const onSuccessFn = () => {
       this.isLoading = false;
-      this.snackBar.open('Avaliação salva com sucesso!', 'Fechar', { duration: 3000 });
+      this.snackBar.open(this.translate.instant('review.modal.saveSuccess'), 'Ok', { duration: 3000 });
       this.dialogRef.close(true);
     };
 
     const onErrorFn = () => {
       this.isLoading = false;
-      this.snackBar.open('Erro ao salvar avaliação. Tente novamente.', 'Fechar', { duration: 3000 });
+      this.snackBar.open(this.translate.instant('review.modal.saveError'), 'Ok', { duration: 3000 });
     };
 
     this.formManager.handleSubmit(this.formConfig, saveDataFn, onSuccessFn, onErrorFn);
@@ -172,12 +175,12 @@ export class CreateUpdateReviewModalComponent implements OnInit {
     this.placeService.deleteReview(this.data.placeAliasName).subscribe({
       next: () => {
         this.isLoading = false;
-        this.snackBar.open('Avaliação excluída com sucesso!', 'Fechar', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('review.modal.deleteSuccess'), 'Ok', { duration: 3000 });
         this.dialogRef.close(true);
       },
       error: () => {
         this.isLoading = false;
-        this.snackBar.open('Erro ao excluir avaliação. Tente novamente.', 'Fechar', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('review.modal.deleteError'), 'Ok', { duration: 3000 });
       }
     });
   }

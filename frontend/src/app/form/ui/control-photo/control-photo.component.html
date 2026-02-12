@@ -18,7 +18,7 @@
   } @else {
     <div class="generic-preview-wrapper">
       @if (photoUrl) {
-        <img [src]="photoUrl" alt="Pré-visualização da imagem" class="preview-image"/>
+        <img [src]="photoUrl" [alt]="'photo.preview' | translate" class="preview-image"/>
       } @else {
         <div class="photo-placeholder">
           <mat-icon>add_photo_alternate</mat-icon>
@@ -28,15 +28,15 @@
   }
 
   <div class="actions-container">
-    <h4>Escolher imagem</h4>
-    <p>Máximo 20 MB.</p>
+    <h4>{{ 'photo.chooseImage' | translate }}</h4>
+    <p>{{ 'photo.maxSize' | translate }}</p>
     <div class="buttons-wrapper">
       <button mat-flat-button color="primary" (click)="fileInput.click()">
         {{ formatFileName() }}
       </button>
       @if (photoUrl) {
         <button mat-button color="warn" (click)="onRemoveClick()">
-          Remover Foto
+          {{ 'photo.removePhoto' | translate }}
         </button>
       }
     </div>

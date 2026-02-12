@@ -1,4 +1,4 @@
-<app-modal-layout [title]="'Compartilhar perfil'">
+<app-modal-layout [title]="'profile.share.shareProfile' | translate">
 
   <div modal-content class="share-content">
 
@@ -23,7 +23,7 @@
         <div class="icon-circle copy-link">
           <mat-icon fontSet="material-icons-outlined">{{ copied ? 'check' : 'link' }}</mat-icon>
         </div>
-        <span class="label">{{ copied ? 'Link copiado!' : 'Copiar link' }}</span>
+        <span class="label">{{ copied ? ('profile.share.linkCopied' | translate) : ('profile.share.copyLink' | translate) }}</span>
       </button>
 
       <button class="social-item" (click)="shareTo('whatsapp')">
@@ -50,16 +50,16 @@
     </div>
 
     <div class="print-cta-container">
-      <p class="cta-text">Deseja baixar ou imprimir?</p>
+      <p class="cta-text">{{ 'profile.share.downloadOrPrint' | translate }}</p>
 
       <button mat-flat-button color="primary" class="btn-print-access" (click)="goToPrintPage()">
         <mat-icon>print</mat-icon>
-        Abrir versão para impressão
+        {{ 'profile.share.openPrintVersion' | translate }}
       </button>
     </div>
 
   </div>
 
-  <button modal-action-end mat-button (click)="close()">Fechar</button>
+  <button modal-action-end mat-button (click)="close()">{{ 'profile.share.close' | translate }}</button>
 
 </app-modal-layout>

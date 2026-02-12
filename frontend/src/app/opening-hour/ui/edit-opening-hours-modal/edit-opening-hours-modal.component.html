@@ -2,7 +2,7 @@
 
   <div modal-title class="dialog-title">
     <mat-icon>schedule</mat-icon>
-    <span>Editar horários de funcionamento</span>
+    <span>{{ 'openingHours.title' | translate }}</span>
   </div>
 
   <div modal-content>
@@ -13,22 +13,22 @@
       <div class="hour-item">
         <span class="day-name">{{ getDayName(hour.dayOfWeek) }}</span>
         <span class="time-range">{{ hour.openingTime }} - {{ hour.closingTime }}</span>
-        <button mat-icon-button color="warn" (click)="removeHour($index)" aria-label="Remover">
+        <button mat-icon-button color="warn" (click)="removeHour($index)" [attr.aria-label]="'openingHours.remove' | translate">
           <mat-icon>delete</mat-icon>
         </button>
       </div>
       }
     </div>
     } @else {
-    <p class="empty-message">Nenhum horário de funcionamento cadastrado.</p>
+    <p class="empty-message">{{ 'openingHours.empty' | translate }}</p>
     }
 
     <!-- Add new hour form -->
     <div class="add-form">
-      <h4>Adicionar horário</h4>
+      <h4>{{ 'openingHours.addHour' | translate }}</h4>
       <form [formGroup]="addForm" class="form-row">
         <mat-form-field appearance="outline" class="day-select">
-          <mat-label>Dia</mat-label>
+          <mat-label>{{ 'openingHours.day' | translate }}</mat-label>
           <mat-select formControlName="dayOfWeek">
             @for (day of dayNames; track day.value) {
             <mat-option [value]="day.value">{{ day.label }}</mat-option>
@@ -37,16 +37,16 @@
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="time-input">
-          <mat-label>Abre</mat-label>
+          <mat-label>{{ 'openingHours.opens' | translate }}</mat-label>
           <input matInput type="time" formControlName="openingTime" />
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="time-input">
-          <mat-label>Fecha</mat-label>
+          <mat-label>{{ 'openingHours.closes' | translate }}</mat-label>
           <input matInput type="time" formControlName="closingTime" />
         </mat-form-field>
 
-        <button mat-icon-button color="primary" [disabled]="addForm.invalid" (click)="addHour()" aria-label="Adicionar">
+        <button mat-icon-button color="primary" [disabled]="addForm.invalid" (click)="addHour()" [attr.aria-label]="'openingHours.add' | translate">
           <mat-icon>add_circle</mat-icon>
         </button>
       </form>
@@ -54,8 +54,8 @@
   </div>
 
   <div modal-action-end class="action-buttons">
-    <button mat-button (click)="cancel()">Cancelar</button>
-    <button mat-raised-button color="primary" (click)="save()">Salvar</button>
+    <button mat-button (click)="cancel()">{{ 'openingHours.cancel' | translate }}</button>
+    <button mat-raised-button color="primary" (click)="save()">{{ 'openingHours.save' | translate }}</button>
   </div>
 
 </app-modal-layout>

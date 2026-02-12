@@ -5,12 +5,12 @@
         <div class="opening-hour-inputs">
           <!--Opening time-->
           <mat-form-field appearance="outline" class="opening-time">
-            <mat-label>Abre</mat-label>
+            <mat-label>{{ 'openingHours.opens' | translate }}</mat-label>
             <input type="time" matInput formControlName="openingTime">
           </mat-form-field>
           <!--Closing time-->
           <mat-form-field appearance="outline" class="closing-time">
-            <mat-label>Fecha</mat-label>
+            <mat-label>{{ 'openingHours.closes' | translate }}</mat-label>
             <input type="time" matInput formControlName="closingTime">
           </mat-form-field>
         </div>

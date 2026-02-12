@@ -15,6 +15,7 @@ import {SharedAccountService} from "../../../account/data-access/shared-account.
 import {NavigationService} from "../../../shared/data-access/navigation.service";
 import {MatTooltipModule} from "@angular/material/tooltip";
 import {AuthenticationService} from "../../../authentication/data-access/authentication.service";
+import {TranslateModule} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-header',
@@ -31,7 +32,8 @@ import {AuthenticationService} from "../../../authentication/data-access/authent
     MatIconModule,
     MatTooltipModule,
     MatSlideToggleModule,
-    AvatarComponent
+    AvatarComponent,
+    TranslateModule
 ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'

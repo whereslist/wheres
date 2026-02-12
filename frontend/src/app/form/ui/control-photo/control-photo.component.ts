@@ -5,6 +5,7 @@ import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
 import {MatIconModule} from "@angular/material/icon";
 import {PhotoPreviewDialogComponent} from "../../../shared/ui/photo-preview-dialog/photo-preview-dialog.component";
 import {MatButton} from "@angular/material/button";
+import {TranslateModule, TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-control-photo',
@@ -12,7 +13,8 @@ import {MatButton} from "@angular/material/button";
     ReactiveFormsModule,
     AvatarComponent,
     MatIconModule,
-    MatButton
+    MatButton,
+    TranslateModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './control-photo.component.html',
@@ -28,6 +30,7 @@ export class ControlPhotoComponent {
   public selectedFileSize: number | undefined = undefined;
 
   private dialog = inject(MatDialog);
+  private translate = inject(TranslateService);
 
   public onFileSelected(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0];
@@ -56,7 +59,7 @@ export class ControlPhotoComponent {
 
   public formatFileName(): string {
     return this.selectedFileName ?
-      this.selectedFileName + " (" + this.getPhotoSize() + " MB)" : 'Escolher...';
+      this.selectedFileName + " (" + this.getPhotoSize() + " MB)" : this.translate.instant('photo.chooseImage');
   }
 
   private getPhotoSize(): string {

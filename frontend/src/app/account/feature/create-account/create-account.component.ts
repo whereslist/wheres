@@ -10,6 +10,7 @@ import {Observable} from "rxjs";
 
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {NationalityService} from "../../../nationality/data-access/nationality.service";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-create-account',
@@ -25,124 +26,129 @@ export class CreateAccountComponent {
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
   private nationalityService = inject(NationalityService);
+  private translate = inject(TranslateService);
 
-  pageSteps: PageConfigModel[] = [
-    {
-      type: 'card',
-      title: WheresLogoComponent,
-      subtitle: 'Informações pessoais',
-    },
-    {
-      type: 'card',
-      title: WheresLogoComponent,
-      subtitle: 'Informações de login',
-    },
-    {
-      type: 'card',
-      title: WheresLogoComponent,
-      subtitle: 'Recuperação e termos',
-      buttonMessage: 'Cadastrar'
-    }
-  ];
+  get pageSteps(): PageConfigModel[] {
+    return [
+      {
+        type: 'card',
+        title: WheresLogoComponent,
+        subtitle: this.translate.instant('auth.register.step1'),
+      },
+      {
+        type: 'card',
+        title: WheresLogoComponent,
+        subtitle: this.translate.instant('auth.register.step2'),
+      },
+      {
+        type: 'card',
+        title: WheresLogoComponent,
+        subtitle: this.translate.instant('auth.register.step3'),
+        buttonMessage: this.translate.instant('auth.register.button')
+      }
+    ];
+  }
 
-  formSteps: FormConfigModel[] = [
-    {
-      fields: [
-        {
-          name: 'firstName',
-          type: 'text',
-          label: 'Primeiro nome',
-          appearance: 'fill',
-          validators: [
-            {type: 'required'}
-          ],
-        },
-        {
-          name: 'dateOfBirth',
-          type: 'date',
-          label: 'Data de nascimento',
-          appearance: 'fill',
-          validators: [
-            {type: 'required'}
-          ]
-        },
-        {
-          name: 'gender',
-          type: 'radio',
-          label: 'Gênero',
-          options: [
-            {value: 'F', label: 'Feminino'},
-            {value: 'M', label: 'Masculino'},
-            {value: 'N', label: 'Não informado'}
-          ],
-          validators: [
-            {type: 'required'}
-          ]
-        }
-      ]
-    },
-    {
-      fields: [
-        {
-          name: 'username',
-          type: 'text',
-          label: 'E-mail',
-          appearance: 'fill',
-          validators: [
-            {type: 'required'},
-            {type: 'minLength', value: 6}
-          ],
-          hintTop: 'O seu e-mail é único. Você sempre vai usar para entrar.'
-        },
-        {
-          name: 'nationalityId',
-          type: 'select',
-          label: 'Nacionalidade',
-          appearance: 'fill',
-          dataSource: {
-            type: 'remote',
-            load: () => this.nationalityService.list()
+  get formSteps(): FormConfigModel[] {
+    return [
+      {
+        fields: [
+          {
+            name: 'firstName',
+            type: 'text',
+            label: this.translate.instant('auth.register.firstName'),
+            appearance: 'fill',
+            validators: [
+              {type: 'required'}
+            ],
           },
-          validators: [
-            {type: 'required'}
-          ]
-        },
-      ]
-    },
-    {
-      fields: [
-        {
-          name: 'password',
-          type: 'password',
-          label: 'Senha',
-          appearance: 'fill',
-          validators: [
-            {type: 'required'},
-            {type: 'minLength', value: 6}
-          ]
-        },
-        {
-          name: 'agrees',
-          type: 'checkbox',
-          label: 'Concordo com os termos de uso',
-          validators: [
-            {type: 'requiredTrue'}
-          ]
-        }
-      ]
-    }
-  ];
+          {
+            name: 'dateOfBirth',
+            type: 'date',
+            label: this.translate.instant('auth.register.dateOfBirth'),
+            appearance: 'fill',
+            validators: [
+              {type: 'required'}
+            ]
+          },
+          {
+            name: 'gender',
+            type: 'radio',
+            label: this.translate.instant('auth.register.gender'),
+            options: [
+              {value: 'F', label: this.translate.instant('settings.securityDetail.female')},
+              {value: 'M', label: this.translate.instant('settings.securityDetail.male')},
+              {value: 'N', label: this.translate.instant('settings.securityDetail.notSpecified')}
+            ],
+            validators: [
+              {type: 'required'}
+            ]
+          }
+        ]
+      },
+      {
+        fields: [
+          {
+            name: 'username',
+            type: 'text',
+            label: this.translate.instant('auth.register.email'),
+            appearance: 'fill',
+            validators: [
+              {type: 'required'},
+              {type: 'minLength', value: 6}
+            ],
+            hintTop: this.translate.instant('auth.register.emailHint')
+          },
+          {
+            name: 'nationalityId',
+            type: 'select',
+            label: this.translate.instant('auth.register.nationality'),
+            appearance: 'fill',
+            dataSource: {
+              type: 'remote',
+              load: () => this.nationalityService.list()
+            },
+            validators: [
+              {type: 'required'}
+            ]
+          },
+        ]
+      },
+      {
+        fields: [
+          {
+            name: 'password',
+            type: 'password',
+            label: this.translate.instant('auth.register.password'),
+            appearance: 'fill',
+            validators: [
+              {type: 'required'},
+              {type: 'minLength', value: 6}
+            ]
+          },
+          {
+            name: 'agrees',
+            type: 'checkbox',
+            label: this.translate.instant('auth.register.agreeTerms'),
+            validators: [
+              {type: 'requiredTrue'}
+            ]
+          }
+        ]
+      }
+    ];
+  }
 
   public saveData = (data: any): Observable<any> => {
     return this.accountService.create(data as NewAccountDto);
   };
 
   onSuccess = () => {
-    this._snackBar.open('Conta criada com sucesso.', 'Ok');
+    this._snackBar.open(this.translate.instant('auth.register.successMessage'), 'Ok');
     this.navigationService.navigate('/login');
   };
 
   onError = () => {
-    this._snackBar.open('Falha ao criar uma conta.', 'Fechar');
+    this._snackBar.open(this.translate.instant('auth.register.errorMessage'), 'Ok');
   }
 }

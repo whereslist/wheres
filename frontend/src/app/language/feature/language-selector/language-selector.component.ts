@@ -1,10 +1,10 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {LanguageDto} from "../../data-access/model/language.dto";
-import {LanguageService} from "../../data-access/language.service";
-import {FormControl, ReactiveFormsModule} from "@angular/forms";
-import {LocalStorageService} from "../../../shared/data-access/local-storage.service";
-import {SharedLanguageService} from "../../data-access/shared-language.service";
-import {TranslateService} from "@ngx-translate/core";
+import { Component, inject, OnInit } from '@angular/core';
+import { LanguageDto } from "../../data-access/model/language.dto";
+import { LanguageService } from "../../data-access/language.service";
+import { FormControl, ReactiveFormsModule } from "@angular/forms";
+import { LocalStorageService } from "../../../shared/data-access/local-storage.service";
+import { SharedLanguageService } from "../../data-access/shared-language.service";
+import { TranslateService } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-language-selector',
@@ -31,7 +31,9 @@ export class LanguageSelectorComponent implements OnInit {
     if (!storedLanguage) {
       storedLanguage = navigator.languages ? navigator.languages[0] : navigator.language;
     }
-    this.translateService.use(storedLanguage);
+    // use base language for translate (avoid missing regional files)
+    const langForTranslate = storedLanguage.split('-')[0];
+    this.translateService.use(langForTranslate);
     this.languageService.listByLanguage().subscribe(data => {
       this.languages = data;
       if (storedLanguage) {
@@ -42,8 +44,12 @@ export class LanguageSelectorComponent implements OnInit {
 
   changeLanguage(event: any) {
     const selectedLang = event.target.value;
+    // store full code (e.g. pt-BR) so selectors and backend remain consistent
     this.localStorageService.setItem(this.LANG_KEY, selectedLang);
-    this.translateService.use(selectedLang);
+    // mark that the user explicitly chose a language on this device
+    this.localStorageService.setItem(this.LANG_KEY + '_explicit', 'true');
+    const selectedForTranslate = selectedLang.split('-')[0];
+    this.translateService.use(selectedForTranslate);
     this.languageService.selectLanguage(selectedLang).subscribe(() => {
       this.sharedLanguageService.changeLanguage(selectedLang);
     });

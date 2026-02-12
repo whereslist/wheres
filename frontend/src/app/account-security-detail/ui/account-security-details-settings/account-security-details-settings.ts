@@ -3,12 +3,14 @@ import {RouterLink} from '@angular/router';
 import {AccountService} from '../../../account/data-access/account.service';
 import {DatePipe} from '@angular/common';
 import {AccountDto} from "../../../account/data-access/model/account.dto";
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'security-information-setting',
   imports: [
     RouterLink,
-    DatePipe
+    DatePipe,
+    TranslateModule
   ],
   templateUrl: './account-security-details-settings.html',
 })

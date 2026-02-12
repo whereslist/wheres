@@ -4,6 +4,7 @@ import {MatTabChangeEvent, MatTabsModule} from '@angular/material/tabs';
 import {MatSidenavModule} from '@angular/material/sidenav';
 import {PersonSettingsComponent} from '../../../person/ui/person-settings/person-settings.component';
 import {MatDividerModule} from '@angular/material/divider';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
     selector: 'app-my-person',
@@ -11,7 +12,8 @@ import {MatDividerModule} from '@angular/material/divider';
         MatTabsModule,
         MatSidenavModule,
         PersonSettingsComponent,
-        MatDividerModule
+        MatDividerModule,
+        TranslateModule
     ],
     templateUrl: './my-person.component.html',
     styleUrl: 'my-person.component.css'

@@ -5,6 +5,7 @@ import {Router} from "@angular/router";
 import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {Observable} from "rxjs";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-update-public-name',
@@ -13,28 +14,34 @@ import {Observable} from "rxjs";
 })
 export class UpdatePublicNameComponent {
 
-  public readonly pageConfig: PageConfigModel = {
-    type: 'details',
-    title: 'Atualizar nome',
-    description: 'Nome público é o nome no seu perfil pessoal público no Wheres.',
-    footer: 'Ao salvar, seu nome será atualizado para o novo nome.'
-  };
+  private translate = inject(TranslateService);
 
-  public readonly formConfig: FormConfigModel = {
-    fields: [
-      {
-        name: 'name',
-        type: 'text',
-        label: 'Nome público',
-        hideLabel: true,
-        appearance: 'outline',
-        validators: [
-          {type: 'required'}
-        ],
-        iconSuffix: 'edit'
-      }
-    ]
-  };
+  public get pageConfig(): PageConfigModel {
+    return {
+      type: 'details',
+      title: this.translate.instant('settings.updatePublicName.title'),
+      description: this.translate.instant('settings.updatePublicName.description'),
+      footer: this.translate.instant('settings.updatePublicName.footer')
+    };
+  }
+
+  public get formConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'name',
+          type: 'text',
+          label: this.translate.instant('settings.updatePublicName.publicName'),
+          hideLabel: true,
+          appearance: 'outline',
+          validators: [
+            {type: 'required'}
+          ],
+          iconSuffix: 'edit'
+        }
+      ]
+    };
+  }
 
   public initialData: any;
 

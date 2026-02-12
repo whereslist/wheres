@@ -6,6 +6,7 @@ import {Router} from "@angular/router";
 import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {Observable} from "rxjs";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'update-nationality',
@@ -14,31 +15,37 @@ import {Observable} from "rxjs";
 })
 export class UpdateNationalityComponent {
 
-  public readonly pageConfig: PageConfigModel = {
-    type: 'details',
-    title: 'Atualizar nacionalidade',
-    description: 'Nacionalidade é a informação pessoal usada para confirmar sua identidade no Wheres.',
-    footer: 'Ao salvar, você usará a nacionalidade atualizada para confirmar sua identidade.'
-  };
+  private translate = inject(TranslateService);
 
-  public readonly formConfig: FormConfigModel = {
-    fields: [
-      {
-        name: 'nationalityId',
-        validators: [
-          {type: 'required'}
-        ],
-        appearance: 'outline',
-        type: 'select',
-        label: 'Selecione sua nacionalidade',
-        hideLabel: true,
-        dataSource: {
-          type: 'remote',
-          load: () => this.nationalityService.list()
-        },
-      }
-    ],
-  };
+  public get pageConfig(): PageConfigModel {
+    return {
+      type: 'details',
+      title: this.translate.instant('settings.updateNationality.title'),
+      description: this.translate.instant('settings.updateNationality.description'),
+      footer: this.translate.instant('settings.updateNationality.footer')
+    };
+  }
+
+  public get formConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'nationalityId',
+          validators: [
+            {type: 'required'}
+          ],
+          appearance: 'outline',
+          type: 'select',
+          label: this.translate.instant('form.selectNationality'),
+          hideLabel: true,
+          dataSource: {
+            type: 'remote',
+            load: () => this.nationalityService.list()
+          },
+        }
+      ],
+    };
+  }
 
   public initialData: any;
 

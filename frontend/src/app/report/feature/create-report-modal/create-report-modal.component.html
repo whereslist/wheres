@@ -1,4 +1,4 @@
-<app-modal-layout [title]="'Denunciar perfil'">
+<app-modal-layout [title]="'report.title' | translate">
 
   <div modal-content>
     <form [formGroup]="formManager.form" (ngSubmit)="submit()">
@@ -9,7 +9,7 @@
     </form>
   </div>
 
-    <button modal-action-end mat-button mat-dialog-close (click)="cancel()" [disabled]="isLoading">Cancelar</button>
-    <button modal-action-end mat-flat-button color="primary" (click)="submit()" [disabled]="isLoading">Enviar</button>
+    <button modal-action-end mat-button mat-dialog-close (click)="cancel()" [disabled]="isLoading">{{ 'report.cancel' | translate }}</button>
+    <button modal-action-end mat-flat-button color="primary" (click)="submit()" [disabled]="isLoading">{{ 'report.submit' | translate }}</button>
 
 </app-modal-layout>

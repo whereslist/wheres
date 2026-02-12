@@ -19,6 +19,7 @@ import {ReactiveFormsModule} from "@angular/forms";
 import {AsyncPipe, NgComponentOutlet} from "@angular/common";
 import {MatIcon} from "@angular/material/icon";
 import {FormWizardState} from "../../../form/data-access/form-wizard-state.service";
+import {TranslateModule, TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-card-page-template',
@@ -26,7 +27,7 @@ import {FormWizardState} from "../../../form/data-access/form-wizard-state.servi
     ReusableFormComponent, ReactiveFormsModule, MatIcon, MatButton, MatCard,
     MatCardContent, MatCardFooter, MatCardHeader, MatCardSubtitle,
     MatCardTitle, MatCardActions, NgComponentOutlet, MatIconButton,
-    AsyncPipe
+    AsyncPipe, TranslateModule
   ],
   templateUrl: './card-page-template.component.html',
   styleUrl: './card-page-template.component.css',
@@ -45,6 +46,7 @@ export class CardPageTemplateComponent implements OnInit, OnDestroy {
   public wizardState = inject(FormWizardState);
   private _snackBar = inject(MatSnackBar);
   private formValidationService = inject(FormValidationService);
+  private translate = inject(TranslateService);
 
   public isLastStep = false;
   private destroy$ = new Subject<void>();
@@ -100,12 +102,12 @@ export class CardPageTemplateComponent implements OnInit, OnDestroy {
         if (this.onSuccess) {
           this.onSuccess();
         } else {
-          this._snackBar.open('Salvo com sucesso.', 'Ok');
+          this._snackBar.open(this.translate.instant('form.savedSuccess'), 'Ok');
         }
         this.wizardState.markAllAsPristine();
       },
       error: (err) => {
-        this._snackBar.open('Erro ao salvar.', 'Fechar');
+        this._snackBar.open(this.translate.instant('form.saveError'), 'Ok');
         console.error(err);
       }
     });

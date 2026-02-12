@@ -64,7 +64,34 @@
     "or": "Or",
     "createPersonalAccount": "Create personal account",
     "continueWithoutAccount": "Continue without account",
-    "discoverMore": "Much more to discover"
+    "discoverMore": "Much more to discover",
+    "features": {
+      "events": {
+        "title": "Events",
+        "description": "Discover amazing events near you and connect with people who share your interests.",
+        "examples": "Parties,Shows,Meetups,Workshops"
+      },
+      "places": {
+        "title": "Places",
+        "description": "Explore the best places in your area and discover new experiences.",
+        "examples": "Restaurants,Parks,Beaches,Tourist spots"
+      },
+      "people": {
+        "title": "People",
+        "description": "Make new friends and join communities with common interests.",
+        "examples": "Groups,Communities,Friendships,Networking"
+      }
+    },
+    "dynamicFeature": {
+      "products": "Products",
+      "services": "Services",
+      "activities": "Activities",
+      "andMore": "And more",
+      "example1": "Find local products",
+      "example2": "Discover services",
+      "example3": "Join activities",
+      "example4": "And much more"
+    }
   },
   "profile": {
     "teeth": {
@@ -217,7 +244,10 @@
       "status": "Status",
       "openNow": "Open now",
       "closed": "Closed",
-      "clearFilters": "Clear filters"
+      "clearFilters": "Clear filters",
+      "commercial": "Commercial",
+      "placeType": "Place type",
+      "price": "Price"
     },
     "card": {
       "followers": "followers",
@@ -315,6 +345,8 @@
       "all": "All",
       "open": "Open",
       "closed": "Closed",
+      "recent": "Recent",
+      "noName": "No name",
       "noResults": "No places found",
       "adjustFilters": "Try adjusting the filters",
       "clearFilters": "Clear filters",
@@ -434,6 +466,23 @@
     "photoError": "Error updating photo",
     "saveSuccess": "Changes saved successfully!",
     "saveError": "Error saving changes"
+  },
+  "create": {
+    "title": "Start Creating on Wheres",
+    "subtitle": "Choose what you want to create and share with the world.",
+    "place": "Place",
+    "placeDesc": "Commercial or non-commercial",
+    "event": "Event",
+    "eventDesc": "Share your schedule",
+    "service": "Service",
+    "serviceDesc": "Offer your skills",
+    "product": "Product",
+    "productDesc": "Sell or share items",
+    "activities": "Activities",
+    "activitiesDesc": "Sports, hobbies, leisure",
+    "announcement": "Announcement",
+    "announcementDesc": "E.g.: hiring, looking for",
+    "comingSoon": "Coming soon..."
   },
   "createPlace": {
     "title": "Add a place, company or organization",
@@ -562,6 +611,28 @@
       "footer": "When saved, you'll be found by your new nickname.",
       "aliasName": "Nickname"
     },
+    "updateGender": {
+      "title": "Update gender",
+      "description": "Gender of your Wheres account.",
+      "footer": "When saved, your gender will be used to confirm your identity."
+    },
+    "updateNationality": {
+      "title": "Update nationality",
+      "description": "Nationality is the personal information used to confirm your identity on Wheres.",
+      "footer": "When saved, your updated nationality will be used to confirm your identity."
+    },
+    "updatePinCode": {
+      "title": "Update four digit code",
+      "description": "Pin code is the secret information used to recover your account and confirm your identity on Wheres.",
+      "footer": "When saved, you'll use the new code to confirm your identity or recover your account.",
+      "newPinCode": "New four digit code",
+      "numbersOnly": "The code must contain only numbers"
+    },
+    "updateDateOfBirth": {
+      "title": "Update date of birth",
+      "description": "Date of birth is the secret information used to recover your account and confirm your identity on Wheres.",
+      "footer": "When saved, you'll use the new date of birth to confirm your identity or recover your account."
+    },
     "securityDetail": {
       "nationality": "Nationality",
       "updateNationality": "Update nationality",
@@ -577,6 +648,7 @@
     },
     "personSettings": {
       "publicInfo": "Public information",
+      "publicName": "Public name",
       "description": "Description",
       "changeName": "Change name",
       "changeDescription": "Change description",
@@ -590,7 +662,13 @@
     "title": "Report profile",
     "cancel": "Cancel",
     "submit": "Submit",
-    "description": "Description"
+    "description": "Description",
+    "reason": "Reason for reporting",
+    "abuse": "Abuse or violence",
+    "fraud": "Fraud or deception",
+    "inappropriate": "Inappropriate content",
+    "other": "Other",
+    "placeholder": "Briefly explain the problem..."
   },
   "pageNotFound": {
     "title": "Page not found...",
@@ -617,7 +695,8 @@
     "savedSuccess": "Saved successfully.",
     "savedSuccessExcl": "Saved successfully!",
     "saveError": "Error saving.",
-    "saveErrorRetry": "Error saving. Please try again."
+    "saveErrorRetry": "Error saving. Please try again.",
+    "step": "Step"
   },
   "header": {
     "register": "Register",

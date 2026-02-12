@@ -1,10 +1,10 @@
 @if (indexSelected == 0) {
-  <h1>Minhas informações de segurança</h1>
-  <p>Controle suas informações de segurança.</p>
+  <h1>{{ 'settings.securityInfo.title' | translate }}</h1>
+  <p>{{ 'settings.securityInfo.description' | translate }}</p>
 }
 <mat-tab-group fitInkBarToContent mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms"
                [selectedIndex]="indexSelected" (selectedTabChange)="onTabChanged($event)">
-  <mat-tab label="Segurança">
+  <mat-tab [label]="'settings.security' | translate">
     <mat-divider></mat-divider>
     <security-information-setting></security-information-setting>
   </mat-tab>

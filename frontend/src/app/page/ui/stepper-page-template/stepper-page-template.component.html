@@ -9,7 +9,7 @@
         [appearance]="'default'"
         [icon]="'close'"
         [style]="'icon'"
-        aria-label="Cancelar e voltar"
+        [attr.aria-label]="'form.cancelAndBack' | translate"
       ></app-button>
       <h1 class="header-title">{{ pageConfig.title }}</h1>
     </div>
@@ -20,12 +20,12 @@
         class="save-button"
         [disabled]="isSubmitting"
         (click)="submit()"
-        aria-label="Salvar"
+        [attr.aria-label]="'form.save' | translate"
       >
         @if (isSubmitting) {
-          <span>Salvando...</span>
+          <span>{{ 'form.saving' | translate }}</span>
         } @else {
-          <span>Salvar</span>
+          <span>{{ 'form.save' | translate }}</span>
         }
       </button>
     </div>
@@ -80,7 +80,7 @@
                     class="step-nav-button"
                   >
                     <mat-icon>arrow_back</mat-icon>
-                    Anterior
+                    {{ 'form.previous' | translate }}
                   </button>
                 }
                 
@@ -94,7 +94,7 @@
                     [disabled]="!isStepValid(i)"
                     (click)="validateStep(i)"
                   >
-                    Próximo
+                    {{ 'form.next' | translate }}
                     <mat-icon>arrow_forward</mat-icon>
                   </button>
                 } @else {
@@ -107,9 +107,9 @@
                     (click)="submit()"
                   >
                     @if (isSubmitting) {
-                      Salvando...
+                      {{ 'form.saving' | translate }}
                     } @else {
-                      Salvar
+                      {{ 'form.save' | translate }}
                     }
                   </button>
                 }

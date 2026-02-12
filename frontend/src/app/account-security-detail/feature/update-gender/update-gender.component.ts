@@ -5,6 +5,7 @@ import {Router} from "@angular/router";
 import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {Observable} from "rxjs";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'update-gender',
@@ -13,30 +14,36 @@ import {Observable} from "rxjs";
 })
 export class UpdateGenderComponent {
 
-  public readonly pageConfig: PageConfigModel = {
-    type: 'details',
-    title: 'Atualizar gênero',
-    description: 'Gênero da sua conta no Wheres.',
-    footer: 'Ao salvar, você usará seu gênero para confirmar sua identidade.'
-  };
+  private translate = inject(TranslateService);
 
-  public readonly formConfig: FormConfigModel = {
-    fields: [
-      {
-        name: 'gender',
-        type: 'radio',
-        label: 'Selecione um gênero',
-        options: [
-          {value: 'N', label: 'Não informado'},
-          {value: 'M', label: 'Masculino'},
-          {value: 'F', label: 'Feminino'}
-        ],
-        validators: [
-          {type: 'required'}
-        ],
-      }
-    ],
-  };
+  public get pageConfig(): PageConfigModel {
+    return {
+      type: 'details',
+      title: this.translate.instant('settings.updateGender.title'),
+      description: this.translate.instant('settings.updateGender.description'),
+      footer: this.translate.instant('settings.updateGender.footer')
+    };
+  }
+
+  public get formConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'gender',
+          type: 'radio',
+          label: this.translate.instant('form.selectGender'),
+          options: [
+            {value: 'N', label: this.translate.instant('settings.securityDetail.notSpecified')},
+            {value: 'M', label: this.translate.instant('settings.securityDetail.male')},
+            {value: 'F', label: this.translate.instant('settings.securityDetail.female')}
+          ],
+          validators: [
+            {type: 'required'}
+          ],
+        }
+      ],
+    };
+  }
 
   public initialData: any;
 

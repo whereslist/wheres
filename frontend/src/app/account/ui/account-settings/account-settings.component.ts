@@ -2,11 +2,13 @@ import {Component, inject, OnInit} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {AccountService} from '../../data-access/account.service';
 import {AccountDto} from '../../data-access/model/account.dto';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-account-setting',
   imports: [
-    RouterLink
+    RouterLink,
+    TranslateModule
   ],
   templateUrl: './account-settings.component.html',
 })

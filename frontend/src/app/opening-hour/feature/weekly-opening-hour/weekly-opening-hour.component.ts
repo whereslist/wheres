@@ -4,13 +4,15 @@ import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {OpeningHourFormComponent} from '../../ui/opening-hour-form/opening-hour-form.component';
 import {ClosedDayRequest} from '../../data-access/model/closed-day-request';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
     selector: 'weekly-opening-hour',
     imports: [
         OpeningHourFormComponent,
         ReactiveFormsModule,
-        MatCheckboxModule
+        MatCheckboxModule,
+        TranslateModule
     ],
     templateUrl: './weekly-opening-hour.component.html',
     styleUrl: './weekly-opening-hour.component.css'

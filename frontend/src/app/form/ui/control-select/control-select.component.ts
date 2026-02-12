@@ -7,6 +7,7 @@ import { debounceTime, distinctUntilChanged } from "rxjs";
 import { SharedLanguageService } from "../../../language/data-access/shared-language.service";
 import { IconComponent } from "../../../shared/ui/icon/icon.component";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { TranslateModule } from "@ngx-translate/core";
 
 /**
  * Renders a native HTML `<select>` element within a Material Form Field.
@@ -22,7 +23,8 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
     MatLabel,
     ReactiveFormsModule,
     MatHint,
-    IconComponent
+    IconComponent,
+    TranslateModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './control-select.component.html',

@@ -9,6 +9,7 @@ import { PlaceService } from '../../../place/data-access/place.service';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 import { SelectionPlaceService } from '../../../place/data-access/selection-place.service';
 import { CreationCardComponent, CreationCardData } from '../../ui/creation-card/creation-card.component';
+import { TranslateService } from "@ngx-translate/core";
 
 @Component({
   selector: 'my-place',
@@ -33,6 +34,7 @@ export class MyPlacesComponent implements OnInit {
   private navigationService = inject(NavigationService);
   private selectionPlaceService = inject(SelectionPlaceService);
   private placeService = inject(PlaceService);
+  private translate = inject(TranslateService);
 
   ngOnInit(): void {
     this.loadPlaces();
@@ -73,7 +75,7 @@ export class MyPlacesComponent implements OnInit {
     }
 
     this.cards = filteredPlaces.map(place => ({
-      name: place.name || place.profile?.name || 'Sem nome',
+      name: place.name || place.profile?.name || this.translate.instant('creation.myPlaces.noName'),
       aliasName: place.aliasName,
       photoUrl: place.photoUrl || place.profile?.photoUrl,
       description: place.description || place.profile?.description,
@@ -111,17 +113,17 @@ export class MyPlacesComponent implements OnInit {
 
   getSortLabel(): string {
     switch (this.sortBy) {
-      case 'name': return 'Nome';
-      case 'recent': return 'Recente';
-      case 'status': return 'Status';
+      case 'name': return this.translate.instant('creation.myPlaces.name');
+      case 'recent': return this.translate.instant('creation.myPlaces.recent');
+      case 'status': return this.translate.instant('creation.myPlaces.status');
     }
   }
 
   getFilterLabel(): string {
     switch (this.filterStatus) {
-      case 'all': return 'Todos';
-      case 'open': return 'Abertos';
-      case 'closed': return 'Fechados';
+      case 'all': return this.translate.instant('creation.myPlaces.all');
+      case 'open': return this.translate.instant('creation.myPlaces.open');
+      case 'closed': return this.translate.instant('creation.myPlaces.closed');
     }
   }
 }

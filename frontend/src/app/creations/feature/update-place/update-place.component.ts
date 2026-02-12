@@ -25,6 +25,7 @@ import { RegionResponseDto } from '../../../region/data-access/model/region-resp
 import { GeocodingSuggestionDto } from '../../../geocoding/data-access/model/geocoding-suggestion.dto';
 import { Observable, of, Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap, startWith, map } from 'rxjs/operators';
+import { TranslateService } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-update-place',
@@ -56,6 +57,7 @@ export class UpdatePlaceComponent implements OnInit {
   private countryService = inject(CountryService);
   private regionService = inject(RegionService);
   private geocodingService = inject(GeocodingService);
+  private translate = inject(TranslateService);
 
   place: PlaceResponse | null = null;
   editForm!: FormGroup;
@@ -131,7 +133,7 @@ export class UpdatePlaceComponent implements OnInit {
       },
       error: () => {
         this.isLoading = false;
-        this.snackBar.open('Erro ao carregar o lugar', 'Fechar', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editPlace.loadError'), this.translate.instant('form.close'), { duration: 3000 });
       }
     });
   }
@@ -326,7 +328,7 @@ export class UpdatePlaceComponent implements OnInit {
 
   saveAddress(): void {
     if (!this.place || !this.selectedAddress || !this.selectedCountry) {
-      this.snackBar.open('Selecione um endereço válido', 'Fechar', { duration: 3000 });
+      this.snackBar.open(this.translate.instant('editPlace.invalidAddress'), this.translate.instant('form.close'), { duration: 3000 });
       return;
     }
 
@@ -359,11 +361,11 @@ export class UpdatePlaceComponent implements OnInit {
         if (this.place) {
           this.place.addressFormatted = this.selectedAddress!.fullAddress;
         }
-        this.snackBar.open('Endereço atualizado com sucesso!', 'Ok', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editPlace.addressSuccess'), 'Ok', { duration: 3000 });
       },
       error: () => {
         this.isSavingAddress = false;
-        this.snackBar.open('Erro ao atualizar endereço', 'Fechar', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editPlace.addressError'), this.translate.instant('form.close'), { duration: 3000 });
       }
     });
   }
@@ -406,11 +408,11 @@ export class UpdatePlaceComponent implements OnInit {
             this.place.photoUrl = newPhotoUrl;
           }
         }
-        this.snackBar.open('Foto atualizada com sucesso!', 'Ok', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editPlace.photoSuccess'), 'Ok', { duration: 3000 });
       },
       error: () => {
         this.isSaving = false;
-        this.snackBar.open('Erro ao atualizar a foto', 'Fechar', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editPlace.photoError'), this.translate.instant('form.close'), { duration: 3000 });
       }
     });
   }
@@ -439,11 +441,11 @@ export class UpdatePlaceComponent implements OnInit {
             this.isSaving = false;
             // Reload place data to get updated hours
             this.loadPlaceByAlias(this.place!.aliasName);
-            this.snackBar.open('Horários atualizados com sucesso!', 'Ok', { duration: 3000 });
+            this.snackBar.open(this.translate.instant('editPlace.hoursSuccess'), 'Ok', { duration: 3000 });
           },
           error: () => {
             this.isSaving = false;
-            this.snackBar.open('Erro ao atualizar horários', 'Fechar', { duration: 3000 });
+            this.snackBar.open(this.translate.instant('editPlace.hoursError'), this.translate.instant('form.close'), { duration: 3000 });
           }
         });
       }
@@ -488,11 +490,11 @@ export class UpdatePlaceComponent implements OnInit {
           this.place.isResidence = formValue.isResidence;
           this.place.isPublicSpace = formValue.isPublicSpace;
         }
-        this.snackBar.open('Alterações salvas com sucesso!', 'Ok', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editPlace.saveSuccess'), 'Ok', { duration: 3000 });
       },
       error: () => {
         this.isSaving = false;
-        this.snackBar.open('Erro ao salvar alterações', 'Fechar', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editPlace.saveError'), this.translate.instant('form.close'), { duration: 3000 });
       }
     });
   }

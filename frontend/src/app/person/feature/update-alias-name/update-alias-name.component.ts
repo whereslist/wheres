@@ -5,6 +5,7 @@ import {Router} from "@angular/router";
 import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {Observable} from "rxjs";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-update-alias-name',
@@ -13,29 +14,35 @@ import {Observable} from "rxjs";
 })
 export class UpdateAliasNameComponent {
 
-  public readonly pageConfig: PageConfigModel = {
-    type: 'details',
-    title: 'Atualizar apelido',
-    description: 'Apelido é a informação pública usada para as pessoas te encontrarem no Wheres.',
-    footer: 'Ao salvar, você será encontrado pelo seu novo apelido.'
-  };
+  private translate = inject(TranslateService);
 
-  public readonly formConfig: FormConfigModel = {
-    fields: [
-      {
-        name: 'aliasName',
-        type: 'text',
-        label: 'Apelido',
-        hideLabel: true,
-        appearance: 'outline',
-        validators: [
-          {type: 'required'}
-        ],
-        textPrefix: '&',
-        iconSuffix: 'edit'
-      }
-    ]
-  };
+  public get pageConfig(): PageConfigModel {
+    return {
+      type: 'details',
+      title: this.translate.instant('settings.updateAliasName.title'),
+      description: this.translate.instant('settings.updateAliasName.description'),
+      footer: this.translate.instant('settings.updateAliasName.footer')
+    };
+  }
+
+  public get formConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'aliasName',
+          type: 'text',
+          label: this.translate.instant('settings.updateAliasName.aliasName'),
+          hideLabel: true,
+          appearance: 'outline',
+          validators: [
+            {type: 'required'}
+          ],
+          textPrefix: '&',
+          iconSuffix: 'edit'
+        }
+      ]
+    };
+  }
 
   public initialData: any;
 

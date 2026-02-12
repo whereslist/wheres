@@ -14,6 +14,7 @@ import { RegionService } from "../../../region/data-access/region.service";
 import { NewAddressDto } from "../../../address/data-access/model/new-address.dto";
 import { SearchService } from "../../../search/data-access/search.service";
 import { LocalStorageService } from "../../../shared/data-access/local-storage.service";
+import { TranslateService } from "@ngx-translate/core";
 
 /**
  * Unified location result: Place (parent), geocoded Address, or map click.
@@ -40,157 +41,161 @@ export interface LocationResult {
 })
 export class CreatePlaceComponent {
 
-  public readonly pageConfig: PageConfigModel = {
-    type: 'details',
-    title: 'Adicione um local, empresa ou organização',
-    description: 'Preencha as informações para cadastrar um novo lugar.',
-  };
+  public get pageConfig(): PageConfigModel {
+    return {
+      type: 'details',
+      title: this.translate.instant('createPlace.title'),
+      description: this.translate.instant('createPlace.subtitle'),
+    };
+  }
 
-  public readonly formConfig: FormConfigModel = {
-    fields: [
-      {
-        name: 'name',
-        type: 'text',
-        label: 'Nome do lugar',
-        hideLabel: true,
-        appearance: 'fill',
-        iconPrefix: 'home',
-        validators: [
-          { type: 'required' }
-        ],
-      },
-      {
-        name: 'description',
-        type: 'text',
-        label: 'Descrição (Opcional)',
-        hideLabel: true,
-        iconPrefix: 'description',
-        appearance: 'fill'
-      },
-      {
-        name: 'category',
-        type: 'autocomplete',
-        label: 'Categoria',
-        iconPrefix: 'folder',
-        appearance: 'fill',
-        dataSource: {
-          type: 'remote-search',
-          search: (q: string) => this.categoryService.search(q)
+  public get formConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'name',
+          type: 'text',
+          label: this.translate.instant('createPlace.placeName'),
+          hideLabel: true,
+          appearance: 'fill',
+          iconPrefix: 'home',
+          validators: [
+            { type: 'required' }
+          ],
         },
-        trackBy: 'id',
-        displayBy: 'name',
-        validators: [
-          { type: 'required' }
-        ]
-      },
-      {
-        name: 'country',
-        type: 'autocomplete',
-        label: 'País',
-        iconPrefix: 'flag',
-        appearance: 'fill',
-        row: 'address-row',
-        containerClass: 'field-container',
-        dataSource: {
-          type: 'remote',
-          load: () => this.countryService.list()
+        {
+          name: 'description',
+          type: 'text',
+          label: this.translate.instant('createPlace.description'),
+          hideLabel: true,
+          iconPrefix: 'description',
+          appearance: 'fill'
         },
-        trackBy: 'countryCode',
-        displayBy: 'name',
-        hintText: 'Selecione o país para buscar localizações'
-      },
-      {
-        name: 'region',
-        type: 'autocomplete',
-        label: 'Estado',
-        iconPrefix: 'map',
-        appearance: 'fill',
-        row: 'address-row',
-        disabled: true,
-        dependsOn: 'country',
-        dataSource: {
-          type: 'remote',
-          load: (dependencies?: { [key: string]: any }) => {
-            const country = dependencies?.['country'];
-            if (!country || !country.countryCode) {
-              return of([]);
+        {
+          name: 'category',
+          type: 'autocomplete',
+          label: this.translate.instant('createPlace.category'),
+          iconPrefix: 'folder',
+          appearance: 'fill',
+          dataSource: {
+            type: 'remote-search',
+            search: (q: string) => this.categoryService.search(q)
+          },
+          trackBy: 'id',
+          displayBy: 'name',
+          validators: [
+            { type: 'required' }
+          ]
+        },
+        {
+          name: 'country',
+          type: 'autocomplete',
+          label: this.translate.instant('createPlace.country'),
+          iconPrefix: 'flag',
+          appearance: 'fill',
+          row: 'address-row',
+          containerClass: 'field-container',
+          dataSource: {
+            type: 'remote',
+            load: () => this.countryService.list()
+          },
+          trackBy: 'countryCode',
+          displayBy: 'name',
+          hintText: this.translate.instant('createPlace.locationHint')
+        },
+        {
+          name: 'region',
+          type: 'autocomplete',
+          label: this.translate.instant('createPlace.state'),
+          iconPrefix: 'map',
+          appearance: 'fill',
+          row: 'address-row',
+          disabled: true,
+          dependsOn: 'country',
+          dataSource: {
+            type: 'remote',
+            load: (dependencies?: { [key: string]: any }) => {
+              const country = dependencies?.['country'];
+              if (!country || !country.countryCode) {
+                return of([]);
+              }
+              return this.regionService.listByCountry(country.countryCode);
             }
-            return this.regionService.listByCountry(country.countryCode);
+          },
+          trackBy: 'regionShortCode',
+          displayBy: 'name'
+        },
+        {
+          name: 'location',
+          type: 'autocomplete',
+          label: this.translate.instant('createPlace.location'),
+          iconPrefix: 'place',
+          appearance: 'fill',
+          dependsOn: ['country', 'region'],
+          disabled: true,
+          placeholder: this.translate.instant('createPlace.locationPlaceholder'),
+          dataSource: {
+            type: 'remote-search',
+            search: (query: string, dependencies?: { [key: string]: any }) =>
+              this.searchUnifiedLocations(query, dependencies)
+          },
+          trackBy: 'fullAddress',
+          displayBy: 'fullAddress',
+          hintText: this.translate.instant('createPlace.locationHint')
+        },
+        {
+          name: 'locationPicker',
+          type: 'map',
+          label: this.translate.instant('createPlace.findOnMap'),
+          dependsOn: 'region',
+          disabled: true,
+          dataSource: {
+            type: 'reverse-geocode',
+            search: (lng: number, lat: number) =>
+              this.geocodingService.reverseGeocoding(
+                lng, lat,
+                undefined,
+                'country,region,postcode,district,place,locality,neighborhood,street,address',
+                this.getMapboxLanguage()
+              )
+          },
+          mapUpdateFields: {
+            fullAddress: 'location',
           }
         },
-        trackBy: 'regionShortCode',
-        displayBy: 'name'
-      },
-      {
-        name: 'location',
-        type: 'autocomplete',
-        label: 'Localização',
-        iconPrefix: 'place',
-        appearance: 'fill',
-        dependsOn: ['country', 'region'],
-        disabled: true,
-        placeholder: 'Buscar lugar existente ou digitar endereço...',
-        dataSource: {
-          type: 'remote-search',
-          search: (query: string, dependencies?: { [key: string]: any }) =>
-            this.searchUnifiedLocations(query, dependencies)
+        {
+          name: 'isCommercial',
+          type: 'checkbox',
+          label: this.translate.instant('createPlace.isCommercial'),
+          iconPrefix: 'storefront'
         },
-        trackBy: 'fullAddress',
-        displayBy: 'fullAddress',
-        hintText: 'Selecione, clique no mapa, ou digite um endereço manualmente'
-      },
-      {
-        name: 'locationPicker',
-        type: 'map',
-        label: 'Encontre no mapa',
-        dependsOn: 'region',
-        disabled: true,
-        dataSource: {
-          type: 'reverse-geocode',
-          search: (lng: number, lat: number) =>
-            this.geocodingService.reverseGeocoding(
-              lng, lat,
-              undefined,
-              'country,region,postcode,district,place,locality,neighborhood,street,address',
-              this.getMapboxLanguage()
-            )
+        {
+          name: 'isMobile',
+          type: 'checkbox',
+          label: this.translate.instant('createPlace.isMobile'),
+          iconPrefix: 'directions_bus'
         },
-        mapUpdateFields: {
-          fullAddress: 'location',
+        {
+          name: 'isNature',
+          type: 'checkbox',
+          label: this.translate.instant('createPlace.isNature'),
+          iconPrefix: 'park'
+        },
+        {
+          name: 'isResidence',
+          type: 'checkbox',
+          label: this.translate.instant('createPlace.isResidence'),
+          iconPrefix: 'house'
+        },
+        {
+          name: 'isPublicSpace',
+          type: 'checkbox',
+          label: this.translate.instant('createPlace.isPublic'),
+          iconPrefix: 'location_city'
         }
-      },
-      {
-        name: 'isCommercial',
-        type: 'checkbox',
-        label: 'É comercial?',
-        iconPrefix: 'storefront'
-      },
-      {
-        name: 'isMobile',
-        type: 'checkbox',
-        label: 'É móvel?',
-        iconPrefix: 'directions_bus'
-      },
-      {
-        name: 'isNature',
-        type: 'checkbox',
-        label: 'É um lugar natural?',
-        iconPrefix: 'park'
-      },
-      {
-        name: 'isResidence',
-        type: 'checkbox',
-        label: 'É uma residência?',
-        iconPrefix: 'house'
-      },
-      {
-        name: 'isPublicSpace',
-        type: 'checkbox',
-        label: 'É público?',
-        iconPrefix: 'location_city'
-      }
-    ]
-  };
+      ]
+    };
+  }
 
   private placeService = inject(PlaceService);
   private categoryService = inject(CategoryService);
@@ -201,6 +206,7 @@ export class CreatePlaceComponent {
   private localStorageService = inject(LocalStorageService);
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
+  private translate = inject(TranslateService);
 
   private getMapboxLanguage(): string | undefined {
     const wsLang = this.localStorageService.getItem('ws_lang');
@@ -339,11 +345,11 @@ export class CreatePlaceComponent {
   }
 
   public onSuccess = () => {
-    this._snackBar.open('Lugar criado com sucesso.', 'Ok');
+    this._snackBar.open(this.translate.instant('createPlace.successMessage'), 'Ok');
     this.navigationService.navigate('/feed');
   };
 
   public onError = () => {
-    this._snackBar.open('Falha ao criar um lugar.', 'Fechar');
+    this._snackBar.open(this.translate.instant('createPlace.errorMessage'), 'Ok');
   };
 }

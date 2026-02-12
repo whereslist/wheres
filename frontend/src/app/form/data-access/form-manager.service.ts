@@ -1,4 +1,4 @@
-import {Injectable} from '@angular/core';
+import {inject, Injectable} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {Observable} from 'rxjs';
 import {MatSnackBar} from '@angular/material/snack-bar';
@@ -6,11 +6,14 @@ import {FormFieldModel} from './model/form-field.model';
 import {FormFactoryService} from './form-factory.service';
 import {FormValidationService} from './form-validation.service';
 import {FormConfigModel} from "./model/form-config.model";
+import {TranslateService} from "@ngx-translate/core";
 
 @Injectable()
 export class FormManager {
   form!: FormGroup;
   selectedPhoto: File | null = null;
+
+  private translate = inject(TranslateService);
 
   constructor(
     private formFactory: FormFactoryService,
@@ -42,7 +45,7 @@ export class FormManager {
     }
 
     if (!saveDataFn) {
-      console.error("A função 'saveData' não foi fornecida.");
+      console.error("saveData function was not provided.");
       return;
     }
 
@@ -62,7 +65,7 @@ export class FormManager {
         if (onSuccessFn) {
           onSuccessFn();
         } else {
-          this._snackBar.open('Salvo com sucesso.', 'Ok');
+          this._snackBar.open(this.translate.instant('form.savedSuccess'), 'Ok');
         }
         this.form.markAsPristine();
       },
@@ -70,7 +73,7 @@ export class FormManager {
         if (onErrorFn) {
           onErrorFn();
         } else {
-          this._snackBar.open('Erro ao salvar.', 'Fechar');
+          this._snackBar.open(this.translate.instant('form.saveError'), this.translate.instant('form.close'));
         }
         console.error(err);
       }

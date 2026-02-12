@@ -1,4 +1,4 @@
-<app-modal-layout [title]="isEditMode ? 'Editar sua Avaliação' : 'Sua Avaliação'">
+<app-modal-layout [title]="isEditMode ? ('review.modal.editTitle' | translate) : ('review.modal.createTitle' | translate)">
 
   <div modal-content>
     @if (isFormInitialized) {
@@ -13,16 +13,16 @@
 
   @if (isEditMode) {
     <button modal-action-start mat-button color="warn" (click)="onDelete()" [disabled]="isLoading">
-      Excluir
+      {{ 'review.modal.delete' | translate }}
     </button>
   }
 
   <button modal-action-end mat-button mat-dialog-close [disabled]="isLoading">
-    Cancelar
+    {{ 'review.modal.cancel' | translate }}
   </button>
   <button modal-action-end mat-flat-button color="primary" (click)="submit()" [disabled]="isLoading">
     @if (!isLoading) {
-      <span>{{ isEditMode ? 'Salvar' : 'Enviar' }}</span>
+      <span>{{ isEditMode ? ('review.modal.save' | translate) : ('review.modal.submit' | translate) }}</span>
     } @else {
       <mat-spinner [diameter]="24"></mat-spinner>
     }

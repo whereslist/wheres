@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { EntityType } from '../../data-access/model/general-response.dto';
 import { SearchFilter, SearchSortOption, PriceRange } from '../../data-access/model/search-filter.model';
+import { TranslateService } from "@ngx-translate/core";
 
 interface FilterOption {
   label: string;
@@ -37,38 +38,48 @@ export class SearchFiltersComponent {
 
   @Output() filterChange = new EventEmitter<SearchFilter>();
 
-  entityTypes: FilterOption[] = [
-    { label: 'Todos', value: '', icon: 'apps' },
-    { label: 'Lugares', value: 'place', icon: 'location_on' },
-    { label: 'Eventos', value: 'event', icon: 'event' },
-    { label: 'Pessoas', value: 'person', icon: 'person' }
-  ];
+  private translate = inject(TranslateService);
 
-  sortOptions: FilterOption[] = [
-    { label: 'Relevância', value: 'relevance' },
-    { label: 'Nome', value: 'name' },
-    { label: 'Avaliação', value: 'rating' },
-    { label: 'Data', value: 'date' }
-  ];
+  get entityTypes(): FilterOption[] {
+    return [
+      { label: this.translate.instant('search.filters.all'), value: '', icon: 'apps' },
+      { label: this.translate.instant('search.filters.places'), value: 'place', icon: 'location_on' },
+      { label: this.translate.instant('search.filters.events'), value: 'event', icon: 'event' },
+      { label: this.translate.instant('search.filters.people'), value: 'person', icon: 'person' }
+    ];
+  }
+
+  get sortOptions(): FilterOption[] {
+    return [
+      { label: this.translate.instant('search.filters.relevance'), value: 'relevance' },
+      { label: this.translate.instant('search.filters.name'), value: 'name' },
+      { label: this.translate.instant('search.filters.rating'), value: 'rating' },
+      { label: this.translate.instant('search.filters.date'), value: 'date' }
+    ];
+  }
 
   // Rating filter uses 1-5 scale; show stars separately for styling
-  ratingOptions: FilterOption[] = [
-    { label: 'Qualquer', value: '' },
-    { label: '1+', value: '1', stars: '★' },
-    { label: '2+', value: '2', stars: '★★' },
-    { label: '3+', value: '3', stars: '★★★' },
-    { label: '4+', value: '4', stars: '★★★★' },
-    { label: '5', value: '5', stars: '★★★★★' }
-  ];
+  get ratingOptions(): FilterOption[] {
+    return [
+      { label: this.translate.instant('search.filters.any'), value: '' },
+      { label: '1+', value: '1', stars: '★' },
+      { label: '2+', value: '2', stars: '★★' },
+      { label: '3+', value: '3', stars: '★★★' },
+      { label: '4+', value: '4', stars: '★★★★' },
+      { label: '5', value: '5', stars: '★★★★★' }
+    ];
+  }
 
-  priceRangeOptions: FilterOption[] = [
-    { label: 'Qualquer', value: '' },
-    { label: 'Barato', value: 'CHEAP' },
-    { label: 'Econômico', value: 'ECONOMICAL' },
-    { label: 'Médio', value: 'MODERATE' },
-    { label: 'Elevado', value: 'ELEVATED' },
-    { label: 'Caro', value: 'EXPENSIVE' }
-  ];
+  get priceRangeOptions(): FilterOption[] {
+    return [
+      { label: this.translate.instant('search.filters.any'), value: '' },
+      { label: this.translate.instant('review.priceRange.cheap'), value: 'CHEAP' },
+      { label: this.translate.instant('review.priceRange.economical'), value: 'ECONOMICAL' },
+      { label: this.translate.instant('review.priceRange.moderate'), value: 'MODERATE' },
+      { label: this.translate.instant('review.priceRange.elevated'), value: 'ELEVATED' },
+      { label: this.translate.instant('review.priceRange.expensive'), value: 'EXPENSIVE' }
+    ];
+  }
 
   onEntityTypeChange(type: string): void {
     const newFilter: SearchFilter = {
@@ -136,10 +147,10 @@ export class SearchFiltersComponent {
 
   getPlaceTypeLabel(): string {
     const active: string[] = [];
-    if (this.currentFilter.isCommercial) active.push('Comercial');
-    if (this.currentFilter.isNature) active.push('Natureza');
-    if (this.currentFilter.isPublicSpace) active.push('Espaço Público');
-    return active.length > 0 ? active.join(', ') : 'Tipo de lugar';
+    if (this.currentFilter.isCommercial) active.push(this.translate.instant('search.filters.commercial'));
+    if (this.currentFilter.isNature) active.push(this.translate.instant('profile.header.nature'));
+    if (this.currentFilter.isPublicSpace) active.push(this.translate.instant('profile.header.publicSpace'));
+    return active.length > 0 ? active.join(', ') : this.translate.instant('search.filters.placeType');
   }
 
   clearFilters(): void {
@@ -162,24 +173,24 @@ export class SearchFiltersComponent {
 
   getSelectedEntityLabel(): string {
     const selected = this.entityTypes.find(t => t.value === (this.currentFilter.entityType || ''));
-    return selected?.label || 'Todos';
+    return selected?.label || this.translate.instant('search.filters.all');
   }
 
   getSelectedSortLabel(): string {
     const selected = this.sortOptions.find(s => s.value === this.currentFilter.sortBy);
-    return selected?.label || 'Relevância';
+    return selected?.label || this.translate.instant('search.filters.relevance');
   }
 
   getSelectedRatingLabel(): string {
-    if (this.currentFilter.minRating === undefined) return 'Avaliação';
+    if (this.currentFilter.minRating === undefined) return this.translate.instant('search.filters.rating');
     const selected = this.ratingOptions.find(r => r.value === this.currentFilter.minRating?.toString());
-    if (!selected) return 'Avaliação';
+    if (!selected) return this.translate.instant('search.filters.rating');
     return selected.stars ? `${selected.label} ${selected.stars}` : selected.label;
   }
 
   getSelectedPriceLabel(): string {
-    if (!this.currentFilter.priceRange) return 'Preço';
+    if (!this.currentFilter.priceRange) return this.translate.instant('search.filters.price');
     const selected = this.priceRangeOptions.find(p => p.value === this.currentFilter.priceRange);
-    return selected?.label || 'Preço';
+    return selected?.label || this.translate.instant('search.filters.price');
   }
 }

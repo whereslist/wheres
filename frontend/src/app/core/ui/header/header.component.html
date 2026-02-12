@@ -19,10 +19,10 @@
       <div class="right-container">
         @if (!isLoggedIn()) {
           @if (mustShowRegisterLink()) {
-            <button mat-flat-button routerLink="/register">Cadastrar</button>
+            <button mat-flat-button routerLink="/register">{{ 'header.register' | translate }}</button>
           }
           @if (mustShowLoginLink()) {
-            <button mat-flat-button routerLink="/login">Entrar</button>
+            <button mat-flat-button routerLink="/login">{{ 'header.signIn' | translate }}</button>
           }
         } @else if (isLoggedIn()) {
           <!--Profile-->
@@ -40,11 +40,11 @@
           <mat-menu #menu="matMenu">
             <button mat-menu-item routerLink="/profile">
               <mat-icon fontSet="material-icons-outlined">account_circle</mat-icon>
-              Meu perfil
+              {{ 'header.myProfile' | translate }}
             </button>
             <mat-divider></mat-divider>
             <button mat-menu-item (click)="logout()">
-              Sair
+              {{ 'header.logout' | translate }}
               <mat-icon fontSet="material-icons-outlined">logout</mat-icon>
             </button>
           </mat-menu>

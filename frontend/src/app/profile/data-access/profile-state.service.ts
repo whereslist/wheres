@@ -7,6 +7,7 @@ import { SharedAccountService } from "../../account/data-access/shared-account.s
 import { ProfileTooth } from "./model/profile-tooth.enum";
 import { FollowService } from "../../follow/data-access/follow.service";
 import { FavoriteService } from '../../favorite/data-access/favorite.service';
+import { TranslateService } from "@ngx-translate/core";
 
 @Injectable()
 export class ProfileStateService {
@@ -16,6 +17,7 @@ export class ProfileStateService {
   private navigationService = inject(NavigationService);
   private followService = inject(FollowService);
   private favoriteService = inject(FavoriteService);
+  private translate = inject(TranslateService);
 
   readonly activePanel = signal<ProfileTooth | null>(null);
 
@@ -41,15 +43,15 @@ export class ProfileStateService {
   );
 
   public readonly followButtonText = computed<string>(() => {
-    if (this.isCurrentUser()) return 'Editar';
+    if (this.isCurrentUser()) return this.translate.instant('profile.followButton.edit');
 
     // For events, use different terminology
     const entityType = this._currentAliasType();
     if (entityType === 'EVENT') {
-      return this.isFollowing() ? 'Confirmei Presença' : 'Tenho Interesse';
+      return this.isFollowing() ? this.translate.instant('profile.followButton.confirmedPresence') : this.translate.instant('profile.followButton.interested');
     }
 
-    return this.isFollowing() ? 'Seguindo' : 'Seguir';
+    return this.isFollowing() ? this.translate.instant('profile.followButton.following') : this.translate.instant('profile.followButton.follow');
   });
 
   constructor() {

@@ -1,10 +1,10 @@
 @if (indexSelected == 0) {
-  <h1>Meu perfil</h1>
-  <p>Controle suas informações públicas.</p>
+  <h1>{{ 'settings.person.title' | translate }}</h1>
+  <p>{{ 'settings.person.description' | translate }}</p>
 }
 <mat-tab-group fitInkBarToContent mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms"
                [selectedIndex]="indexSelected" (selectedTabChange)="onTabChanged($event)">
-  <mat-tab label="Meu perfil">
+  <mat-tab [label]="'settings.person.title' | translate">
     <mat-divider></mat-divider>
     <person-setting></person-setting>
   </mat-tab>

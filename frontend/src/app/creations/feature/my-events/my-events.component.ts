@@ -8,6 +8,7 @@ import { EventProfileResponse } from '../../../event/data-access/model/event-pro
 import { EventService } from '../../../event/data-access/event.service';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 import { CreationCardComponent, CreationCardData } from '../../ui/creation-card/creation-card.component';
+import { TranslateService } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-my-events',
@@ -31,6 +32,7 @@ export class MyEventsComponent implements OnInit {
 
   private navigationService = inject(NavigationService);
   private eventService = inject(EventService);
+  private translate = inject(TranslateService);
 
   ngOnInit(): void {
     this.loadEvents();
@@ -127,18 +129,18 @@ export class MyEventsComponent implements OnInit {
 
   getSortLabel(): string {
     switch (this.sortBy) {
-      case 'name': return 'Nome';
-      case 'date': return 'Data';
-      case 'status': return 'Status';
+      case 'name': return this.translate.instant('creation.myEvents.name');
+      case 'date': return this.translate.instant('creation.myEvents.date');
+      case 'status': return this.translate.instant('creation.myEvents.status');
     }
   }
 
   getFilterLabel(): string {
     switch (this.filterStatus) {
-      case 'all': return 'Todos';
-      case 'upcoming': return 'Em breve';
-      case 'happening': return 'Acontecendo';
-      case 'past': return 'Encerrados';
+      case 'all': return this.translate.instant('creation.myEvents.all');
+      case 'upcoming': return this.translate.instant('creation.myEvents.comingSoon');
+      case 'happening': return this.translate.instant('creation.myEvents.happening');
+      case 'past': return this.translate.instant('creation.myEvents.finished');
     }
   }
 }

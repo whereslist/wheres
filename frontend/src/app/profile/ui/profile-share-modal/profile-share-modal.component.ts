@@ -7,6 +7,7 @@ import {MatSnackBar} from '@angular/material/snack-bar';
 import {ModalLayoutComponent} from "../../../layout/ui/modal-layout/modal-layout.component";
 import {QRCodeComponent} from "angularx-qrcode";
 import {Router} from "@angular/router";
+import {TranslateModule, TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-profile-share-modal',
@@ -15,7 +16,8 @@ import {Router} from "@angular/router";
     MatButtonModule,
     MatIconModule,
     QRCodeComponent,
-    ModalLayoutComponent
+    ModalLayoutComponent,
+    TranslateModule
 ],
   templateUrl: './profile-share-modal.component.html',
   styleUrl: './profile-share-modal.component.css'
@@ -24,6 +26,7 @@ export class ProfileShareModalComponent {
   private dialogRef = inject(MatDialogRef<ProfileShareModalComponent>);
   private snackBar = inject(MatSnackBar);
   private router = inject(Router);
+  private translate = inject(TranslateService);
   copied: boolean = false;
 
   @Inject(MAT_DIALOG_DATA) public data: { aliasName: string; profileName: string } = inject(MAT_DIALOG_DATA);
@@ -33,10 +36,10 @@ export class ProfileShareModalComponent {
   copyLink(): void {
     navigator.clipboard.writeText(this.shareUrl).then(() => {
       this.copied = true;
-      this.snackBar.open('Link copiado', 'OK', {duration: 2000});
+      this.snackBar.open(this.translate.instant('common.linkCopied'), 'OK', {duration: 2000});
       setTimeout(() => { this.copied = false; }, 2000);
     }).catch(() => {
-      this.snackBar.open('Erro ao copiar link.', 'Fechar', {duration: 2000});
+      this.snackBar.open(this.translate.instant('common.linkCopyError'), 'Ok', {duration: 2000});
     });
   }
 

@@ -8,7 +8,7 @@
   <mat-form-field [appearance]="field.appearance || 'outline'" class="full-width">
     <mat-label>{{ field.label }}</mat-label>
     <select matNativeControl required [formControlName]="field.name">
-      <option [value]="''" disabled selected>Selecione</option>
+      <option [value]="''" disabled selected>{{ 'form.select' | translate }}</option>
       @for (item of items; track item[trackByKey]) {
       <option [value]="item[trackByKey]">{{ item[displayByKey] }}</option>
       }

@@ -1,8 +1,9 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { EventSearchResultDto, GeneralResponseDto } from '../../data-access/model/general-response.dto';
 import { SearchCardBaseComponent } from '../search-card-base/search-card-base.component';
+import { TranslateService } from "@ngx-translate/core";
 
 /**
  * Event-specific search card with date and venue information.
@@ -25,6 +26,8 @@ export class EventSearchCardComponent {
 
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
+
+  private translate = inject(TranslateService);
 
   // Purple theme for events - festive and distinctive
   eventColor = '#7C4DFF';
@@ -87,12 +90,12 @@ export class EventSearchCardComponent {
 
   getEventStatus(): { label: string; class: string; icon: string } {
     if (this.isHappening) {
-      return { label: 'Acontecendo agora', class: 'happening', icon: 'sensors' };
+      return { label: this.translate.instant('profile.header.happeningNow'), class: 'happening', icon: 'sensors' };
     }
     if (this.isPast) {
-      return { label: 'Encerrado', class: 'past', icon: 'event_busy' };
+      return { label: this.translate.instant('profile.header.finished'), class: 'past', icon: 'event_busy' };
     }
-    return { label: 'Em breve', class: 'upcoming', icon: 'event_available' };
+    return { label: this.translate.instant('profile.header.comingSoon'), class: 'upcoming', icon: 'event_available' };
   }
 
   formatEventDate(dateStr: string | undefined): string {

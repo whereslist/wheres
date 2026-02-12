@@ -13,17 +13,14 @@ import { CountryService } from "../../../country/data-access/country.service";
 import { RegionService } from "../../../region/data-access/region.service";
 import { GeocodingService } from "../../../geocoding/data-access/geocoding.service";
 import { LocalStorageService } from "../../../shared/data-access/local-storage.service";
+import { TranslateService } from "@ngx-translate/core";
 
 export interface EventTypeOption {
   value: EventType;
   label: string;
 }
 
-export const EVENT_TYPES: EventTypeOption[] = [
-  { value: EventType.PRESENTIAL, label: 'Presencial' },
-  { value: EventType.ONLINE, label: 'Online' },
-  { value: EventType.HYBRID, label: 'Híbrido' }
-];
+// EVENT_TYPES is now a method to support translation
 
 /**
  * Unified location result: Place, geocoded Address, or free text.
@@ -54,6 +51,15 @@ export class CreateEventComponent {
   private regionService = inject(RegionService);
   private geocodingService = inject(GeocodingService);
   private localStorageService = inject(LocalStorageService);
+  private translate = inject(TranslateService);
+
+  private getEventTypes(): EventTypeOption[] {
+    return [
+      { value: EventType.PRESENTIAL, label: this.translate.instant('createEvent.inPerson') },
+      { value: EventType.ONLINE, label: this.translate.instant('createEvent.online') },
+      { value: EventType.HYBRID, label: this.translate.instant('createEvent.hybrid') }
+    ];
+  }
 
   private getMapboxLanguage(): string | undefined {
     const wsLang = this.localStorageService.getItem('ws_lang');
@@ -61,125 +67,129 @@ export class CreateEventComponent {
     return wsLang.split('-')[0];
   }
 
-  public readonly pageConfig: PageConfigModel = {
-    type: 'details',
-    title: 'Criar um evento',
-    description: 'Preencha as informações para criar um novo evento.',
-  };
+  public get pageConfig(): PageConfigModel {
+    return {
+      type: 'details',
+      title: this.translate.instant('createEvent.title'),
+      description: this.translate.instant('createEvent.subtitle'),
+    };
+  }
 
-  public readonly formConfig: FormConfigModel = {
-    fields: [
-      {
-        name: 'title',
-        type: 'text',
-        label: 'Título do evento',
-        hideLabel: true,
-        appearance: 'fill',
-        iconPrefix: 'event',
-        validators: [
-          { type: 'required' }
-        ],
-      },
-      {
-        name: 'description',
-        type: 'textarea',
-        label: 'Descrição (Opcional)',
-        hideLabel: true,
-        iconPrefix: 'description',
-        appearance: 'fill',
-        rows: 3
-      },
-      {
-        name: 'eventType',
-        type: 'select',
-        label: 'Tipo de evento',
-        iconPrefix: 'category',
-        appearance: 'fill',
-        dataSource: {
-          type: 'static',
-          data: EVENT_TYPES
+  public get formConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'title',
+          type: 'text',
+          label: this.translate.instant('createEvent.eventTitle'),
+          hideLabel: true,
+          appearance: 'fill',
+          iconPrefix: 'event',
+          validators: [
+            { type: 'required' }
+          ],
         },
-        trackBy: 'value',
-        displayBy: 'label',
-        validators: [
-          { type: 'required' }
-        ]
-      },
-      {
-        name: 'country',
-        type: 'autocomplete',
-        label: 'País',
-        iconPrefix: 'flag',
-        appearance: 'fill',
-        row: 'location-row',
-        containerClass: 'field-container',
-        dataSource: {
-          type: 'remote',
-          load: () => this.countryService.list()
+        {
+          name: 'description',
+          type: 'textarea',
+          label: this.translate.instant('createEvent.description'),
+          hideLabel: true,
+          iconPrefix: 'description',
+          appearance: 'fill',
+          rows: 3
         },
-        trackBy: 'countryCode',
-        displayBy: 'name',
-        hintText: 'Selecione o país para buscar endereços'
-      },
-      {
-        name: 'region',
-        type: 'autocomplete',
-        label: 'Estado',
-        iconPrefix: 'map',
-        appearance: 'fill',
-        row: 'location-row',
-        disabled: true,
-        dependsOn: 'country',
-        dataSource: {
-          type: 'remote',
-          load: (dependencies?: { [key: string]: any }) => {
-            const country = dependencies?.['country'];
-            if (!country || !country.countryCode) {
-              return of([]);
+        {
+          name: 'eventType',
+          type: 'select',
+          label: this.translate.instant('createEvent.eventType'),
+          iconPrefix: 'category',
+          appearance: 'fill',
+          dataSource: {
+            type: 'static',
+            data: this.getEventTypes()
+          },
+          trackBy: 'value',
+          displayBy: 'label',
+          validators: [
+            { type: 'required' }
+          ]
+        },
+        {
+          name: 'country',
+          type: 'autocomplete',
+          label: this.translate.instant('createEvent.country'),
+          iconPrefix: 'flag',
+          appearance: 'fill',
+          row: 'location-row',
+          containerClass: 'field-container',
+          dataSource: {
+            type: 'remote',
+            load: () => this.countryService.list()
+          },
+          trackBy: 'countryCode',
+          displayBy: 'name',
+          hintText: this.translate.instant('createEvent.locationPlaceholder')
+        },
+        {
+          name: 'region',
+          type: 'autocomplete',
+          label: this.translate.instant('createEvent.state'),
+          iconPrefix: 'map',
+          appearance: 'fill',
+          row: 'location-row',
+          disabled: true,
+          dependsOn: 'country',
+          dataSource: {
+            type: 'remote',
+            load: (dependencies?: { [key: string]: any }) => {
+              const country = dependencies?.['country'];
+              if (!country || !country.countryCode) {
+                return of([]);
+              }
+              return this.regionService.listByCountry(country.countryCode);
             }
-            return this.regionService.listByCountry(country.countryCode);
-          }
+          },
+          trackBy: 'regionShortCode',
+          displayBy: 'name'
         },
-        trackBy: 'regionShortCode',
-        displayBy: 'name'
-      },
-      {
-        name: 'location',
-        type: 'autocomplete',
-        label: 'Local do evento',
-        iconPrefix: 'place',
-        appearance: 'fill',
-        dependsOn: ['country', 'region'],
-        disabled: true,
-        placeholder: 'Buscar lugar cadastrado ou digitar endereço...',
-        dataSource: {
-          type: 'remote-search',
-          search: (query: string, dependencies?: { [key: string]: any }) =>
-            this.searchUnifiedLocations(query, dependencies)
+        {
+          name: 'location',
+          type: 'autocomplete',
+          label: this.translate.instant('createEvent.eventLocation'),
+          iconPrefix: 'place',
+          appearance: 'fill',
+          dependsOn: ['country', 'region'],
+          disabled: true,
+          placeholder: this.translate.instant('createEvent.locationPlaceholder'),
+          dataSource: {
+            type: 'remote-search',
+            search: (query: string, dependencies?: { [key: string]: any }) =>
+              this.searchUnifiedLocations(query, dependencies)
+          },
+          trackBy: 'fullAddress',
+          displayBy: 'fullAddress',
+          hintText: this.translate.instant('createEvent.locationPlaceholder')
         },
-        trackBy: 'fullAddress',
-        displayBy: 'fullAddress',
-        hintText: 'Selecione ou digite um endereço manualmente'
-      },
-      {
-        name: 'startDate',
-        type: 'datetime-local',
-        label: 'Data de início',
-        iconPrefix: 'schedule',
-        appearance: 'fill',
-        validators: [
-          { type: 'required' }
-        ]
-      },
-      {
-        name: 'endDate',
-        type: 'datetime-local',
-        label: 'Data de término (Opcional)',
-        iconPrefix: 'schedule',
-        appearance: 'fill'
-      }
-    ]
-  };
+        {
+          name: 'startDate',
+          type: 'datetime-local',
+          label: this.translate.instant('createEvent.startDate'),
+          iconPrefix: 'schedule',
+          appearance: 'fill',
+          validators: [
+            { type: 'required' }
+          ]
+        },
+        {
+          name: 'endDate',
+          type: 'datetime-local',
+          label: this.translate.instant('createEvent.endDate'),
+          iconPrefix: 'schedule',
+          appearance: 'fill'
+        }
+      ]
+    };
+  }
 
   private eventService = inject(EventService);
   private navigationService = inject(NavigationService);
@@ -339,11 +349,11 @@ export class CreateEventComponent {
   }
 
   public onSuccess = () => {
-    this._snackBar.open('Evento criado com sucesso.', 'Ok');
+    this._snackBar.open(this.translate.instant('createEvent.successMessage'), 'Ok');
     this.navigationService.navigate('/feed');
   };
 
   public onError = () => {
-    this._snackBar.open('Falha ao criar o evento.', 'Fechar');
+    this._snackBar.open(this.translate.instant('createEvent.errorMessage'), 'Ok');
   };
 }

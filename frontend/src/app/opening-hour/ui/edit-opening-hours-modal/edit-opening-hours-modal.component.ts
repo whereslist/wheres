@@ -7,6 +7,7 @@ import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
+import {TranslateModule, TranslateService} from '@ngx-translate/core';
 
 
 export interface OpeningHourEntry {
@@ -25,7 +26,8 @@ export interface OpeningHourEntry {
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
-    MatSelectModule
+    MatSelectModule,
+    TranslateModule
 ],
   templateUrl: './edit-opening-hours-modal.component.html',
   styleUrl: './edit-opening-hours-modal.component.css',
@@ -35,21 +37,27 @@ export class EditOpeningHoursModalComponent {
   openingHours: OpeningHourEntry[] = [];
   addForm: FormGroup;
 
-  dayNames = [
-    {value: 1, label: 'Domingo'},
-    {value: 2, label: 'Segunda-feira'},
-    {value: 3, label: 'Terça-feira'},
-    {value: 4, label: 'Quarta-feira'},
-    {value: 5, label: 'Quinta-feira'},
-    {value: 6, label: 'Sexta-feira'},
-    {value: 7, label: 'Sábado'}
-  ];
+  private translate: TranslateService;
+
+  get dayNames() {
+    return [
+      {value: 1, label: this.translate.instant('openingHours.days.sunday')},
+      {value: 2, label: this.translate.instant('openingHours.days.monday')},
+      {value: 3, label: this.translate.instant('openingHours.days.tuesday')},
+      {value: 4, label: this.translate.instant('openingHours.days.wednesday')},
+      {value: 5, label: this.translate.instant('openingHours.days.thursday')},
+      {value: 6, label: this.translate.instant('openingHours.days.friday')},
+      {value: 7, label: this.translate.instant('openingHours.days.saturday')}
+    ];
+  }
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: { openingHoursByDay: Record<number, unknown[]> },
     private dialogRef: MatDialogRef<EditOpeningHoursModalComponent>,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    translate: TranslateService
   ) {
+    this.translate = translate;
     // Convert openingHoursByDay map to array
     if (data.openingHoursByDay) {
       for (const [day, hours] of Object.entries(data.openingHoursByDay)) {

@@ -2,44 +2,44 @@
 
   @if (accountDto) {
 
-    <h4>Nacionalidade</h4>
+    <h4>{{ 'settings.securityDetail.nationality' | translate }}</h4>
     <p>
       {{ accountDto.accountSecurityDetail.nationality.name }}
       <a
         [routerLink]="['/settings/my-security/update-nationality']"
         [state]="{ data: {nationalityId: accountDto.accountSecurityDetail.nationality.id }}">
-        Atualizar nacionalidade
+        {{ 'settings.securityDetail.updateNationality' | translate }}
       </a>
     </p>
 
-    <h4>Data de nascimento</h4>
+    <h4>{{ 'settings.securityDetail.dateOfBirth' | translate }}</h4>
     <p>
       {{ accountDto.accountSecurityDetail.dateOfBirth | date: 'dd/MM/yyyy' }}
       <a [routerLink]="['/settings/my-security/update-date-of-birth']"
          [state]="{ data: {dateOfBirth: accountDto.accountSecurityDetail.dateOfBirth} }">
-        Atualizar data de nascimento
+        {{ 'settings.securityDetail.updateDateOfBirth' | translate }}
       </a>
     </p>
 
-    <h4>Gênero</h4>
+    <h4>{{ 'settings.securityDetail.gender' | translate }}</h4>
     <p>
       @if (accountDto.accountSecurityDetail.gender == 'N') {
-        Não informado
+        {{ 'settings.securityDetail.notSpecified' | translate }}
       } @else if (accountDto.accountSecurityDetail.gender == 'M') {
-        Masculino
+        {{ 'settings.securityDetail.male' | translate }}
       } @else if (accountDto.accountSecurityDetail.gender == 'F') {
-        Feminino
+        {{ 'settings.securityDetail.female' | translate }}
       }
       <a
         [routerLink]="['/settings/my-security/update-gender']"
         [state]="{ data: {gender: accountDto.accountSecurityDetail.gender} }">
-        Atualizar gênero
+        {{ 'settings.securityDetail.updateGender' | translate }}
       </a>
     </p>
 
-    <h4>Pin code</h4>
+    <h4>{{ 'settings.securityDetail.pinCode' | translate }}</h4>
     <a routerLink="/settings/my-security/update-pin-code">
-      Atualizar código de quatro dígitos (pin code)
+      {{ 'settings.securityDetail.updatePinCode' | translate }}
     </a>
   }
 </div>

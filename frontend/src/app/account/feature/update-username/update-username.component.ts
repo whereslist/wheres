@@ -6,6 +6,7 @@ import {Router} from "@angular/router";
 import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {Observable} from "rxjs";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-update-username',
@@ -14,28 +15,34 @@ import {Observable} from "rxjs";
 })
 export class UpdateUsernameComponent {
 
-  public readonly pageConfig: PageConfigModel = {
-    type: 'details',
-    title: 'Atualizar e-mail',
-    description: 'E-mail é a informação usada para entrar no Wheres.',
-    footer: 'Ao salvar, você usará o seu novo e-mail para entrar no Wheres.'
-  };
+  private translate = inject(TranslateService);
 
-  public readonly formConfig: FormConfigModel = {
-    fields: [
-      {
-        name: 'username',
-        type: 'text',
-        label: 'E-mail',
-        hideLabel: true,
-        appearance: 'outline',
-        validators: [
-          {type: 'required'}
-        ],
-        iconSuffix: 'edit'
-      }
-    ]
-  };
+  public get pageConfig(): PageConfigModel {
+    return {
+      type: 'details',
+      title: this.translate.instant('settings.updateEmail.title'),
+      description: this.translate.instant('settings.updateEmail.description'),
+      footer: this.translate.instant('settings.updateEmail.footer')
+    };
+  }
+
+  public get formConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'username',
+          type: 'text',
+          label: this.translate.instant('settings.updateEmail.email'),
+          hideLabel: true,
+          appearance: 'outline',
+          validators: [
+            {type: 'required'}
+          ],
+          iconSuffix: 'edit'
+        }
+      ]
+    };
+  }
 
   public initialData: any;
 

@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChildren } from '@angular/core';
+
 import { RouterLink } from '@angular/router';
 import { WheresLogoComponent } from '../../../shared/ui/text/wheres-logo/wheres-logo.component';
 import { MatButtonModule } from "@angular/material/button";
@@ -8,9 +9,9 @@ import { TranslateModule } from "@ngx-translate/core";
 
 interface Feature {
   emoji: string;
-  title: string;
-  description: string;
-  examples: string[];
+  titleKey: string;
+  descriptionKey: string;
+  examplesKey: string;
 }
 
 @Component({
@@ -31,32 +32,42 @@ export class LandingComponent implements OnInit, OnDestroy, AfterViewInit {
   features: Feature[] = [
     {
       emoji: '🪩',
-      title: 'Eventos',
-      description: 'Descubra eventos incríveis próximos a você e conecte-se com pessoas que compartilham seus interesses.',
-      examples: ['Festas', 'Shows', 'Encontros', 'Workshops']
+      titleKey: 'landing.features.events.title',
+      descriptionKey: 'landing.features.events.description',
+      examplesKey: 'landing.features.events.examples'
     },
     {
       emoji: '🏝️',
-      title: 'Lugares',
-      description: 'Explore os melhores lugares da sua região e descubra novas experiências.',
-      examples: ['Restaurantes', 'Parques', 'Praias', 'Pontos turísticos']
+      titleKey: 'landing.features.places.title',
+      descriptionKey: 'landing.features.places.description',
+      examplesKey: 'landing.features.places.examples'
     },
     {
       emoji: '✌️',
-      title: 'Pessoas',
-      description: 'Faça novas amizades e participe de comunidades com interesses em comum.',
-      examples: ['Grupos', 'Comunidades', 'Amizades', 'Networking']
+      titleKey: 'landing.features.people.title',
+      descriptionKey: 'landing.features.people.description',
+      examplesKey: 'landing.features.people.examples'
     }
   ];
 
   dynamicFeature = {
     emojis: ['📦', '👟', '🕶️', '🧢', '🛍️', '🛠️', '💅', '💈', '🪚', '🛋️', '🏃‍♂️', '🏒', '🚴', '⛹️‍♂️', '🏄', '➕'],
-    descriptions: ['Produtos', 'Serviços', 'Atividades', 'E mais'],
+    descriptionKeys: [
+      'landing.dynamicFeature.products',
+      'landing.dynamicFeature.services',
+      'landing.dynamicFeature.activities',
+      'landing.dynamicFeature.andMore'
+    ],
     current: {
       emoji: '📦',
-      description: 'Produtos'
+      descriptionKey: 'landing.dynamicFeature.products'
     },
-    examples: ['Encontre produtos locais', 'Descubra serviços', 'Participe de atividades', 'E muito mais']
+    exampleKeys: [
+      'landing.dynamicFeature.example1',
+      'landing.dynamicFeature.example2',
+      'landing.dynamicFeature.example3',
+      'landing.dynamicFeature.example4'
+    ]
   };
 
   private observer!: IntersectionObserver;
@@ -97,11 +108,11 @@ export class LandingComponent implements OnInit, OnDestroy, AfterViewInit {
   startEmojiChange(): void {
     setInterval(() => {
       const emojiIndex = (this.dynamicFeature.emojis.indexOf(this.dynamicFeature.current.emoji) + 1) % this.dynamicFeature.emojis.length;
-      const descriptionIndex = Math.floor(emojiIndex / 5) % this.dynamicFeature.descriptions.length;
+      const descriptionIndex = Math.floor(emojiIndex / 5) % this.dynamicFeature.descriptionKeys.length;
 
       this.dynamicFeature.current = {
         emoji: this.dynamicFeature.emojis[emojiIndex],
-        description: this.dynamicFeature.descriptions[descriptionIndex]
+        descriptionKey: this.dynamicFeature.descriptionKeys[descriptionIndex]
       };
     }, 1700);
   }

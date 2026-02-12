@@ -6,6 +6,7 @@ import {MatFormFieldAppearance, MatFormFieldModule} from '@angular/material/form
 import {MatInputModule} from '@angular/material/input';
 import {SharedLanguageService} from "../../../language/data-access/shared-language.service";
 import {debounceTime, distinctUntilChanged} from "rxjs";
+import {TranslateModule} from "@ngx-translate/core";
 
 @Component({
     selector: 'nationality-form',
@@ -13,7 +14,8 @@ import {debounceTime, distinctUntilChanged} from "rxjs";
         ReactiveFormsModule,
         FormsModule,
         MatFormFieldModule,
-        MatInputModule
+        MatInputModule,
+        TranslateModule
     ],
     templateUrl: './nationality-form.component.html',
     styleUrl: './nationality-form.component.css'

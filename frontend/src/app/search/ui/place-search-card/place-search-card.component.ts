@@ -1,8 +1,9 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { PlaceSearchResultDto, GeneralResponseDto } from '../../data-access/model/general-response.dto';
 import { SearchCardBaseComponent } from '../search-card-base/search-card-base.component';
+import { TranslateService } from "@ngx-translate/core";
 
 /**
  * Place-specific search card with warm, location-focused aesthetic.
@@ -25,6 +26,8 @@ export class PlaceSearchCardComponent {
 
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
+
+  private translate = inject(TranslateService);
 
   // Warm orange color for places (Airbnb-inspired)
   placeColor = '#FF5A5F';
@@ -70,9 +73,9 @@ export class PlaceSearchCardComponent {
     const r = this.result as GeneralResponseDto;
     if (!r) return null;
     const hints: string[] = [];
-    if (r.isNature) hints.push('Natureza');
-    if (r.isPublicSpace) hints.push('Espaço Público');
-    if (r.isMobile) hints.push('Móvel');
+    if (r.isNature) hints.push(this.translate.instant('profile.header.nature'));
+    if (r.isPublicSpace) hints.push(this.translate.instant('profile.header.publicSpace'));
+    if (r.isMobile) hints.push(this.translate.instant('profile.header.mobile'));
     return hints.length > 0 ? hints.join(' · ') : null;
   }
 

@@ -1,15 +1,18 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {ActivatedRoute, NavigationEnd, Router, RouterOutlet} from '@angular/router';
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 
-import {SharedAccountService} from "./account/data-access/shared-account.service";
-import {LocalStorageService} from "./shared/data-access/local-storage.service";
-import {map, mergeMap} from "rxjs";
-import {filter} from "rxjs/operators";
-import {MainLayoutComponent} from "./layout/ui/main-layout/main-layout.component";
-import {PublicLayoutComponent} from "./layout/ui/public-layout/public-layout.component";
-import {SettingsLayoutComponent} from "./layout/ui/settings-layout/settings-layout.component";
-import {LayoutService} from "./layout/data-access/layout.service";
-import {BreakpointObserver, Breakpoints} from "@angular/cdk/layout";
+import { SharedAccountService } from "./account/data-access/shared-account.service";
+import { LocalStorageService } from "./shared/data-access/local-storage.service";
+import { LanguageService } from "./language/data-access/language.service";
+import { SharedLanguageService } from "./language/data-access/shared-language.service";
+import { map, mergeMap } from "rxjs";
+import { filter } from "rxjs/operators";
+import { MainLayoutComponent } from "./layout/ui/main-layout/main-layout.component";
+import { PublicLayoutComponent } from "./layout/ui/public-layout/public-layout.component";
+import { SettingsLayoutComponent } from "./layout/ui/settings-layout/settings-layout.component";
+import { LayoutService } from "./layout/data-access/layout.service";
+import { BreakpointObserver, Breakpoints } from "@angular/cdk/layout";
+import { TranslateService } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-root',
@@ -18,7 +21,7 @@ import {BreakpointObserver, Breakpoints} from "@angular/cdk/layout";
     PublicLayoutComponent,
     RouterOutlet,
     SettingsLayoutComponent
-],
+  ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
@@ -38,18 +41,52 @@ export class AppComponent implements OnInit {
 
   private sharedAccountService = inject(SharedAccountService);
   private localStorageService = inject(LocalStorageService);
+  private languageService = inject(LanguageService);
+  private sharedLanguageService = inject(SharedLanguageService);
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
   private breakpointObserver = inject(BreakpointObserver);
   private layoutService = inject(LayoutService);
+  private translate = inject(TranslateService);
 
   layout: 'main' | 'public' | 'settings' | null = null;
 
   ngOnInit() {
     console.log(this.poem);
+    const savedLangRaw = this.localStorageService.getItem('ws_lang') || 'pt';
+    // keep full code in storage (e.g. pt-BR) so UI selectors match backend values
+    const savedLangForTranslate = savedLangRaw.split('-')[0];
+    this.localStorageService.setItem('ws_lang', savedLangRaw);
+    this.translate.use(savedLangForTranslate);
+
     this.sharedAccountService.user$.subscribe(user => {
-      if (user?.user.accountPreference?.language.languageCode != null) {
-        this.localStorageService.setItem('ws_lang', user!.user.accountPreference.language.languageCode);
+      const backendLang = user?.user.accountPreference?.language.languageCode;
+      if (!backendLang) return;
+
+      const local = this.localStorageService.getItem('ws_lang');
+      const explicit = this.localStorageService.getItem('ws_lang_explicit') === 'true';
+
+      if (!local || !explicit) {
+        // no explicit local choice: apply server preference
+        this.localStorageService.setItem('ws_lang', backendLang);
+        // clear explicit flag
+        this.localStorageService.setItem('ws_lang_explicit', 'false');
+        const langForTranslate = backendLang.split('-')[0];
+        this.translate.use(langForTranslate);
+        this.sharedLanguageService.changeLanguage(backendLang);
+      } else {
+        // user explicitly chose a language locally: preserve it and sync server
+        const localForTranslate = local.split('-')[0];
+        this.languageService.selectLanguage(local).subscribe(() => {
+          this.sharedLanguageService.changeLanguage(local);
+          this.translate.use(localForTranslate);
+        }, () => {
+          // if syncing fails, fall back to backend preference
+          this.localStorageService.setItem('ws_lang', backendLang);
+          this.localStorageService.setItem('ws_lang_explicit', 'false');
+          this.translate.use(backendLang.split('-')[0]);
+          this.sharedLanguageService.changeLanguage(backendLang);
+        });
       }
     });
 

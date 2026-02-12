@@ -5,6 +5,7 @@ import {Router} from "@angular/router";
 import {PageConfigModel} from "../../../page/data-access/model/page-config.model";
 import {DynamicPageComponent} from "../../../page/ui/dynamic-page/dynamic-page.component";
 import {Observable} from "rxjs";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-update-description',
@@ -13,25 +14,31 @@ import {Observable} from "rxjs";
 })
 export class UpdateDescriptionComponent {
 
-  public readonly pageConfig: PageConfigModel = {
-    type: 'details',
-    title: 'Atualizar descrição',
-    description: 'Descrição é a descrição no seu perfil pessoal público no Wheres.',
-    footer: 'Ao salvar, sua descrição será atualizada para a nova descrição.'
-  };
+  private translate = inject(TranslateService);
 
-  public readonly formConfig: FormConfigModel = {
-    fields: [
-      {
-        name: 'description',
-        type: 'text',
-        label: 'Descrição',
-        hideLabel: true,
-        appearance: 'outline',
-        iconSuffix: 'edit'
-      }
-    ]
-  };
+  public get pageConfig(): PageConfigModel {
+    return {
+      type: 'details',
+      title: this.translate.instant('settings.updateDescription.title'),
+      description: this.translate.instant('settings.updateDescription.description'),
+      footer: this.translate.instant('settings.updateDescription.footer')
+    };
+  }
+
+  public get formConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'description',
+          type: 'text',
+          label: this.translate.instant('settings.updateDescription.descriptionLabel'),
+          hideLabel: true,
+          appearance: 'outline',
+          iconSuffix: 'edit'
+        }
+      ]
+    };
+  }
 
   public initialData: any;
 

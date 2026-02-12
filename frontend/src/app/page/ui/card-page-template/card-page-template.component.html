@@ -4,7 +4,7 @@
       <mat-card-header>
         @if ((wizardState.currentIndex$ | async)! > 0) {
           <div class="back-button">
-            <button (click)="wizardState.goToPrevious()" mat-icon-button aria-label="Voltar">
+            <button (click)="wizardState.goToPrevious()" mat-icon-button [attr.aria-label]="'form.back' | translate">
               <mat-icon>arrow_back</mat-icon>
             </button>
           </div>
@@ -38,7 +38,7 @@
                   {{ pageConfig.buttonMessage }}
                 </button>
               } @else {
-                <button type="submit" mat-raised-button color="warn">Próximo</button>
+                <button type="submit" mat-raised-button color="warn">{{ 'form.next' | translate }}</button>
               }
             </mat-card-actions>
           </form>

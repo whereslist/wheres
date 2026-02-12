@@ -20,15 +20,15 @@
 
       <p class="profile-alias">&amp;{{ data.aliasName }}</p>
 
-      <p class="scan-instruction">Escaneie para ver o perfil completo</p>
+      <p class="scan-instruction">{{ 'profile.qr.scanToView' | translate }}</p>
     </div>
   } @else {
-    <div class="loading-state">Carregando...</div>
+    <div class="loading-state">{{ 'profile.qr.loading' | translate }}</div>
   }
 
   <div class="actions-panel no-print">
     <app-button
-      [text]="'Imprimir'"
+      [text]="'profile.qr.print' | translate"
       [style]="'filled'"
       [color]="'primary'"
       [appearance]="'default'"
@@ -37,7 +37,7 @@
     </app-button>
 
     <app-button
-      [text]="'Salvar imagem'"
+      [text]="'profile.qr.saveImage' | translate"
       [style]="'outlined'"
       [color]="'#333'"
       [appearance]="'default'"
@@ -46,7 +46,7 @@
     </app-button>
 
     <app-button
-      [text]="'Voltar ao perfil'"
+      [text]="'profile.qr.backToProfile' | translate"
       [style]="'basic'"
       [color]="'#333'"
       [appearance]="'default'"

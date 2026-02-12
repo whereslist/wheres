@@ -21,6 +21,7 @@ import { CountryResponseDto } from '../../../country/data-access/model/country-r
 import { RegionResponseDto } from '../../../region/data-access/model/region-response.dto';
 import { Observable, of, Subject, forkJoin } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap, startWith, map, catchError } from 'rxjs/operators';
+import { TranslateService } from "@ngx-translate/core";
 
 /**
  * Unified location result that can be either a Place or a geocoded Address
@@ -61,6 +62,7 @@ export class UpdateEventComponent implements OnInit {
   private regionService = inject(RegionService);
   private geocodingService = inject(GeocodingService);
   private searchService = inject(SearchService);
+  private translate = inject(TranslateService);
 
   event: EventProfileResponse | null = null;
   // FormArray-based schedule editor
@@ -120,7 +122,7 @@ export class UpdateEventComponent implements OnInit {
       },
       error: () => {
         this.isLoading = false;
-        this.snackBar.open('Erro ao carregar o evento', 'Fechar', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editEvent.loadError'), this.translate.instant('form.close'), { duration: 3000 });
       }
     });
   }
@@ -367,7 +369,7 @@ export class UpdateEventComponent implements OnInit {
 
   saveAddress(): void {
     if (!this.event || !this.selectedLocation) {
-      this.snackBar.open('Selecione um local válido', 'Fechar', { duration: 3000 });
+      this.snackBar.open(this.translate.instant('editEvent.invalidLocation'), this.translate.instant('form.close'), { duration: 3000 });
       return;
     }
 
@@ -417,11 +419,11 @@ export class UpdateEventComponent implements OnInit {
             this.event.placeName = this.selectedLocation!.displayName.split(' - ')[0];
           }
         }
-        this.snackBar.open('Localização atualizada com sucesso!', 'Ok', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editEvent.locationSuccess'), 'Ok', { duration: 3000 });
       },
       error: () => {
         this.isSavingAddress = false;
-        this.snackBar.open('Erro ao atualizar localização', 'Fechar', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editEvent.locationError'), this.translate.instant('form.close'), { duration: 3000 });
       }
     });
   }
@@ -459,11 +461,11 @@ export class UpdateEventComponent implements OnInit {
         if (this.event && response?.profile?.photoUrl) {
           this.event.profile.photoUrl = response.profile.photoUrl;
         }
-        this.snackBar.open('Foto atualizada com sucesso!', 'Ok', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editEvent.photoSuccess'), 'Ok', { duration: 3000 });
       },
       error: () => {
         this.isSaving = false;
-        this.snackBar.open('Erro ao atualizar a foto', 'Fechar', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editEvent.photoError'), this.translate.instant('form.close'), { duration: 3000 });
       }
     });
   }
@@ -598,11 +600,11 @@ export class UpdateEventComponent implements OnInit {
             }));
           }
         }
-        this.snackBar.open('Alterações salvas com sucesso!', 'Ok', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editEvent.saveSuccess'), 'Ok', { duration: 3000 });
       },
       error: () => {
         this.isSaving = false;
-        this.snackBar.open('Erro ao salvar alterações', 'Fechar', { duration: 3000 });
+        this.snackBar.open(this.translate.instant('editEvent.saveError'), this.translate.instant('form.close'), { duration: 3000 });
       }
     });
   }

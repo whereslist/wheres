@@ -1,8 +1,9 @@
-import {Component, Input} from '@angular/core';
+import {Component, inject, Input} from '@angular/core';
+import {TranslateModule, TranslateService} from '@ngx-translate/core';
 
 @Component({
     selector: 'app-opening-hour-list',
-    imports: [],
+    imports: [TranslateModule],
     templateUrl: './opening-hour-list.component.html',
     styleUrl: './opening-hour-list.component.css'
 })
@@ -10,23 +11,25 @@ export class OpeningHourListComponent {
 
   @Input() openingHoursByDay: any;
 
-  public daysOfWeek = [
-    'domingo',
-    'segunda-feira',
-    'terça-feira',
-    'quarta-feira',
-    'quinta-feira',
-    'sexta-feira',
-    'sábado'
+  private translate = inject(TranslateService);
+
+  private dayKeys = [
+    'openingHours.days.sunday',
+    'openingHours.days.monday',
+    'openingHours.days.tuesday',
+    'openingHours.days.wednesday',
+    'openingHours.days.thursday',
+    'openingHours.days.friday',
+    'openingHours.days.saturday'
   ];
 
   get formattedOpeningHours() {
-    return this.daysOfWeek.map((day, index) => {
+    return this.dayKeys.map((dayKey, index) => {
       const dayNumber = index + 1;
       const hours = this.openingHoursByDay?.[dayNumber]?.map(
         (hour: any) => `${hour.openingTime} - ${hour.closingTime}`
       ) || [];
-      return {day, hours};
+      return {day: this.translate.instant(dayKey), hours};
     });
   }
 }

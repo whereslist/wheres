@@ -1,8 +1,8 @@
 <form [formGroup]="form">
   <mat-form-field [appearance]="appearance" class="full-width">
-    <mat-label>Selecione sua nacionalidade</mat-label>
+    <mat-label>{{ 'form.selectNationality' | translate }}</mat-label>
     <select matNativeControl required formControlName="nationalityId">
-      <option value="" disabled selected>Selecione</option>
+      <option value="" disabled selected>{{ 'form.select' | translate }}</option>
       @for (nationality of nationalities; track nationality) {
         <option [value]="nationality.id">{{ nationality.name }}</option>
       }

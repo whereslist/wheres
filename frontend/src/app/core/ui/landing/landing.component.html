@@ -26,30 +26,30 @@
 
       </div>
       <div class="features">
-        @for (feature of features; track feature; let i = $index) {
+        @for (feature of features; track feature.titleKey; let i = $index) {
         <div class="feature-card" (click)="scrollToSection(i)">
           <span class="emoji">{{ feature.emoji }}</span>
-          <h2>{{ feature.title }}</h2>
+          <h2>{{ feature.titleKey | translate }}</h2>
         </div>
         }
         <div class="feature-card" (click)="scrollToSection(3)">
           <span class="emoji">{{ dynamicFeature.current.emoji }}</span>
-          <h2>{{ dynamicFeature.current.description }}</h2>
+          <h2>{{ dynamicFeature.current.descriptionKey | translate }}</h2>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Feature Sections -->
-  @for (feature of features; track feature; let i = $index) {
+  @for (feature of features; track feature.titleKey; let i = $index) {
   <section #featureSection class="explanation-section fade-in">
     <div class="emoji-content">
       <span class="large-emoji">{{ feature.emoji }}</span>
     </div>
     <div class="text-content">
-      <h1>{{ feature.description }}</h1>
+      <h1>{{ feature.descriptionKey | translate }}</h1>
       <div class="examples">
-        @for (example of feature.examples; track example) {
+        @for (example of (feature.examplesKey | translate).split(','); track example) {
         <div class="example-item">
           <h3>{{ example }}</h3>
         </div>
@@ -73,9 +73,9 @@
     <div class="text-content">
       <h1>{{ 'landing.discoverMore' | translate }}</h1>
       <div class="examples">
-        @for (example of dynamicFeature.examples; track example) {
+        @for (exampleKey of dynamicFeature.exampleKeys; track exampleKey) {
         <div class="example-item">
-          <h3>{{ example }}</h3>
+          <h3>{{ exampleKey | translate }}</h3>
         </div>
         }
       </div>

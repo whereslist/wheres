@@ -8,19 +8,12 @@ import { ModalLayoutComponent } from '../../../layout/ui/modal-layout/modal-layo
 import { MatButtonModule } from '@angular/material/button';
 import { ReusableFormComponent } from '../../../form/feature/reusable-form/reusable-form.component';
 import { ReportService } from "../../data-access/report.service";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
 
 export interface ReportReason {
   id: string;
   name: string;
 }
-
-export const REPORT_REASONS: ReportReason[] = [
-  { id: 'spam', name: 'Spam' },
-  { id: 'abuse', name: 'Abuso ou violência' },
-  { id: 'fraude', name: 'Fraude ou engano' },
-  { id: 'inadequado', name: 'Conteúdo inapropriado' },
-  { id: 'other', name: 'Outro' }
-];
 
 @Component({
   selector: 'app-create-report-modal',
@@ -30,7 +23,8 @@ export const REPORT_REASONS: ReportReason[] = [
     MatDialogModule,
     MatButtonModule,
     ReactiveFormsModule,
-    ModalLayoutComponent
+    ModalLayoutComponent,
+    TranslateModule
   ],
   templateUrl: './create-report-modal.component.html',
   styleUrls: ['./create-report-modal.component.css'],
@@ -40,30 +34,39 @@ export class CreateReportModalComponent implements OnInit {
   public formManager = inject(FormManager);
   private dialogRef = inject(MatDialogRef<CreateReportModalComponent>);
   private reportService = inject(ReportService);
+  private translate = inject(TranslateService);
   @Inject(MAT_DIALOG_DATA) public data: any = inject(MAT_DIALOG_DATA);
 
   public formConfig: FormConfigModel = { fields: [] };
   public isLoading = false;
 
   ngOnInit(): void {
+    const reportReasons: ReportReason[] = [
+      { id: 'spam', name: 'Spam' },
+      { id: 'abuse', name: this.translate.instant('report.abuse') },
+      { id: 'fraude', name: this.translate.instant('report.fraud') },
+      { id: 'inadequado', name: this.translate.instant('report.inappropriate') },
+      { id: 'other', name: this.translate.instant('report.other') }
+    ];
+
     this.formConfig.fields = [
       {
         name: 'reason',
-        label: 'Motivo da denúncia',
+        label: this.translate.instant('report.reason'),
         type: 'select',
         dataSource: {
           type: 'static',
-          data: REPORT_REASONS
+          data: reportReasons
         },
         trackBy: 'id',
         validators: [{ type: 'required' }]
       },
       {
         name: 'details',
-        label: 'Descrição',
+        label: this.translate.instant('report.description'),
         type: 'textarea',
         rows: 3,
-        placeholder: 'Explique brevemente o problema...',
+        placeholder: this.translate.instant('report.placeholder'),
         validators: [{ type: 'maxLength', value: 500 }]
       }
     ];

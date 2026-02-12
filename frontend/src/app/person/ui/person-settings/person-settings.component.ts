@@ -6,6 +6,7 @@ import {PersonService} from '../../data-access/person.service';
 import {DatePipe} from '@angular/common';
 import {ControlPhotoComponent} from "../../../form/ui/control-photo/control-photo.component";
 import {MatSnackBar} from "@angular/material/snack-bar";
+import {TranslateModule, TranslateService} from '@ngx-translate/core';
 
 @Component({
   selector: 'person-setting',
@@ -13,7 +14,8 @@ import {MatSnackBar} from "@angular/material/snack-bar";
     RouterLink,
     MatIconModule,
     DatePipe,
-    ControlPhotoComponent
+    ControlPhotoComponent,
+    TranslateModule
   ],
   templateUrl: './person-settings.component.html',
   styleUrl: './person-settings.component.css'
@@ -23,6 +25,7 @@ export class PersonSettingsComponent implements OnInit {
   private personService = inject(PersonService);
   private snackBar = inject(MatSnackBar);
   private cdr = inject(ChangeDetectorRef);
+  private translate = inject(TranslateService);
 
   person!: PersonProfileDto;
 
@@ -41,20 +44,20 @@ export class PersonSettingsComponent implements OnInit {
       this.personService.uploadPhoto(file).subscribe({
         next: (newPhotoUrl) => {
           this.updatePersonPhoto(newPhotoUrl);
-          this.snackBar.open('Foto atualizada com sucesso!', 'Ok', {duration: 3000});
+          this.snackBar.open(this.translate.instant('photo.updateSuccess'), 'Ok', {duration: 3000});
         },
         error: () => {
-          this.snackBar.open('Erro ao atualizar a foto. Tente novamente.', 'Fechar', {duration: 3000});
+          this.snackBar.open(this.translate.instant('photo.updateError'), 'Ok', {duration: 3000});
         }
       });
     } else {
       this.personService.removePhoto().subscribe({
         next: () => {
           this.updatePersonPhoto(null);
-          this.snackBar.open('Foto removida com sucesso!', 'Ok', {duration: 3000});
+          this.snackBar.open(this.translate.instant('photo.removeSuccess'), 'Ok', {duration: 3000});
         },
         error: () => {
-          this.snackBar.open('Erro ao remover a foto. Tente novamente.', 'Fechar', {duration: 3000});
+          this.snackBar.open(this.translate.instant('photo.removeError'), 'Ok', {duration: 3000});
         }
       });
     }

@@ -8,13 +8,15 @@ import {catchError, of} from "rxjs";
 import {PersonService} from "../../../person/data-access/person.service";
 import {PlaceService} from "../../../place/data-access/place.service";
 import html2canvas from 'html2canvas';
+import {TranslateModule, TranslateService} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-profile-qr-page',
   imports: [
     WheresLogoComponent,
     QRCodeComponent,
-    ButtonComponent
+    ButtonComponent,
+    TranslateModule
   ],
   templateUrl: './profile-qr-page.component.html',
   styleUrl: './profile-qr-page.component.css'

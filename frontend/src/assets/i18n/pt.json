@@ -64,7 +64,34 @@
     "or": "Ou",
     "createPersonalAccount": "Criar conta pessoal",
     "continueWithoutAccount": "Continuar sem conta",
-    "discoverMore": "Muito mais para descobrir"
+    "discoverMore": "Muito mais para descobrir",
+    "features": {
+      "events": {
+        "title": "Eventos",
+        "description": "Descubra eventos incríveis próximos a você e conecte-se com pessoas que compartilham seus interesses.",
+        "examples": "Festas,Shows,Encontros,Workshops"
+      },
+      "places": {
+        "title": "Lugares",
+        "description": "Explore os melhores lugares da sua região e descubra novas experiências.",
+        "examples": "Restaurantes,Parques,Praias,Pontos turísticos"
+      },
+      "people": {
+        "title": "Pessoas",
+        "description": "Faça novas amizades e participe de comunidades com interesses em comum.",
+        "examples": "Grupos,Comunidades,Amizades,Networking"
+      }
+    },
+    "dynamicFeature": {
+      "products": "Produtos",
+      "services": "Serviços",
+      "activities": "Atividades",
+      "andMore": "E mais",
+      "example1": "Encontre produtos locais",
+      "example2": "Descubra serviços",
+      "example3": "Participe de atividades",
+      "example4": "E muito mais"
+    }
   },
   "profile": {
     "teeth": {
@@ -217,7 +244,10 @@
       "status": "Status",
       "openNow": "Aberto agora",
       "closed": "Fechado",
-      "clearFilters": "Limpar filtros"
+      "clearFilters": "Limpar filtros",
+      "commercial": "Comercial",
+      "placeType": "Tipo de lugar",
+      "price": "Preço"
     },
     "card": {
       "followers": "seguidores",
@@ -315,6 +345,8 @@
       "all": "Todos",
       "open": "Abertos",
       "closed": "Fechados",
+      "recent": "Recente",
+      "noName": "Sem nome",
       "noResults": "Nenhum lugar encontrado",
       "adjustFilters": "Tente ajustar os filtros",
       "clearFilters": "Limpar filtros",
@@ -434,6 +466,23 @@
     "photoError": "Erro ao atualizar a foto",
     "saveSuccess": "Alterações salvas com sucesso!",
     "saveError": "Erro ao salvar alterações"
+  },
+  "create": {
+    "title": "Comece a Criar no Wheres",
+    "subtitle": "Escolha o que você deseja criar e compartilhe com o mundo.",
+    "place": "Lugar",
+    "placeDesc": "Comercial ou não comercial",
+    "event": "Evento",
+    "eventDesc": "Compartilhe sua agenda",
+    "service": "Serviço",
+    "serviceDesc": "Ofereça suas habilidades",
+    "product": "Produto",
+    "productDesc": "Venda ou compartilhe itens",
+    "activities": "Atividades",
+    "activitiesDesc": "Esportes, hobbies, lazer",
+    "announcement": "Anúncio",
+    "announcementDesc": "Ex: contrata-se, procura-se",
+    "comingSoon": "Em breve..."
   },
   "createPlace": {
     "title": "Adicione um local, empresa ou organização",
@@ -562,6 +611,28 @@
       "footer": "Ao salvar, você será encontrado pelo seu novo apelido.",
       "aliasName": "Apelido"
     },
+    "updateGender": {
+      "title": "Atualizar gênero",
+      "description": "Gênero da sua conta no Wheres.",
+      "footer": "Ao salvar, você usará seu gênero para confirmar sua identidade."
+    },
+    "updateNationality": {
+      "title": "Atualizar nacionalidade",
+      "description": "Nacionalidade é a informação pessoal usada para confirmar sua identidade no Wheres.",
+      "footer": "Ao salvar, você usará a nacionalidade atualizada para confirmar sua identidade."
+    },
+    "updatePinCode": {
+      "title": "Atualizar código de quatro dígitos",
+      "description": "Pin code é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.",
+      "footer": "Ao salvar, você usará o novo código para confirmar sua identidade ou recuperar sua conta.",
+      "newPinCode": "Novo código de quatro dígitos",
+      "numbersOnly": "O código deve conter apenas números"
+    },
+    "updateDateOfBirth": {
+      "title": "Atualizar data de nascimento",
+      "description": "Data de nascimento é a informação secreta usada para recuperar sua conta e confirmar sua identidade no Wheres.",
+      "footer": "Ao salvar, você usará a nova data de nascimento para confirmar sua identidade ou recuperar sua conta."
+    },
     "securityDetail": {
       "nationality": "Nacionalidade",
       "updateNationality": "Atualizar nacionalidade",
@@ -577,6 +648,7 @@
     },
     "personSettings": {
       "publicInfo": "Informações públicas",
+      "publicName": "Nome público",
       "description": "Descrição",
       "changeName": "Alterar nome",
       "changeDescription": "Alterar descrição",
@@ -590,7 +662,13 @@
     "title": "Denunciar perfil",
     "cancel": "Cancelar",
     "submit": "Enviar",
-    "description": "Descrição"
+    "description": "Descrição",
+    "reason": "Motivo da denúncia",
+    "abuse": "Abuso ou violência",
+    "fraud": "Fraude ou engano",
+    "inappropriate": "Conteúdo inapropriado",
+    "other": "Outro",
+    "placeholder": "Explique brevemente o problema..."
   },
   "pageNotFound": {
     "title": "Página não encontrada...",
@@ -617,7 +695,8 @@
     "savedSuccess": "Salvo com sucesso.",
     "savedSuccessExcl": "Salvo com sucesso!",
     "saveError": "Erro ao salvar.",
-    "saveErrorRetry": "Erro ao salvar. Tente novamente."
+    "saveErrorRetry": "Erro ao salvar. Tente novamente.",
+    "step": "Passo"
   },
   "header": {
     "register": "Cadastrar",

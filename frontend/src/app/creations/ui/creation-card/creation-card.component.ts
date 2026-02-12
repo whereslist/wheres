@@ -1,8 +1,9 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, inject, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatRippleModule } from '@angular/material/core';
 import { AvatarComponent } from 'src/app/core/ui/avatar/avatar.component';
+import { TranslateService } from "@ngx-translate/core";
 
 export interface CreationCardData {
     name: string;
@@ -26,6 +27,7 @@ export interface CreationCardData {
     styleUrl: './creation-card.component.css'
 })
 export class CreationCardComponent {
+    private translate = inject(TranslateService);
     @Input() data!: CreationCardData;
     @Input() showEditButton = true;
     @Output() cardClick = new EventEmitter<CreationCardData>();
@@ -52,10 +54,10 @@ export class CreationCardComponent {
 
     getStatusLabel(): string {
         switch (this.data.status) {
-            case 'active': return 'Ativo';
-            case 'inactive': return 'Inativo';
-            case 'upcoming': return 'Em breve';
-            case 'past': return 'Encerrado';
+            case 'active': return this.translate.instant('creation.status.active');
+            case 'inactive': return this.translate.instant('creation.status.inactive');
+            case 'upcoming': return this.translate.instant('creation.status.comingSoon');
+            case 'past': return this.translate.instant('creation.status.finished');
             default: return '';
         }
     }

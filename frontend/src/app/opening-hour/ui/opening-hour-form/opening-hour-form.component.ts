@@ -4,6 +4,7 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'opening-hour-form',
@@ -12,7 +13,8 @@ import {MatInputModule} from '@angular/material/input';
     MatInputModule,
     MatCheckboxModule,
     MatFormFieldModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    TranslateModule
   ],
   templateUrl: './opening-hour-form.component.html',
   styleUrl: './opening-hour-form.component.css'
