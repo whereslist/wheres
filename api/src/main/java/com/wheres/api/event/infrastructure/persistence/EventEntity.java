@@ -93,4 +93,7 @@ public class EventEntity implements Serializable {
     @CollectionTable(name = "event_participants", joinColumns = @JoinColumn(name = "event_id"))
     @Column(name = "account_id")
     private Set<UUID> confirmedParticipantsIds = new HashSet<>();
+
+    @OneToMany(mappedBy = "eventEntity", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private java.util.List<ScheduleItemEntity> scheduleItems = new java.util.ArrayList<>();
 }

@@ -2,13 +2,15 @@ package com.wheres.api.event.infrastructure.presenter;
 
 import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.event.application.dto.EventProfileResponseDTO;
+import com.wheres.api.event.application.dto.ScheduleItemResponseDTO;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
-
+import java.util.List;
 import java.time.Duration;
+import java.util.stream.Collectors;
 
 /**
  * Presenter for Event data transformation to DTOs.
@@ -39,26 +41,41 @@ public class EventPresenter {
         // Build address response DTO
         var addressDto = buildAddressResponseDTO(event);
 
+        List<ScheduleItemResponseDTO> scheduleDtos = event.getScheduleItems() == null ? java.util.Collections.emptyList() :
+            event.getScheduleItems().stream()
+                .map(item -> new ScheduleItemResponseDTO(
+                    item.getId(),
+                    item.getName(),
+                    item.getDescription(),
+                    item.getStartDateTime(),
+                    item.getEndDateTime(),
+                    item.getOrderIndex(),
+                    item.getPersonAliasName(),
+                    item.getPersonName()
+                ))
+                .collect(Collectors.toList());
+
         return new EventProfileResponseDTO(
-                profileDto,
-                event.getAliasName(),
-                event.getStartDate(),
-                event.getEndDate(),
-                event.getEventType(),
-                event.getStatus(),
-                event.getCapacity(),
-                event.getConfirmedCount(),
-                event.getExternalUrl(),
-                event.getPlaceAliasName(),
-                event.getPlaceName(),
-                event.getAddressFormatted(),
-                addressDto,
-                event.isPastEvent(),
-                event.isFull(),
-                event.isHappening(),
-                isFollowing,
-                isConfirmed,
-                isFavorite
+            profileDto,
+            event.getAliasName(),
+            event.getStartDate(),
+            event.getEndDate(),
+            event.getEventType(),
+            event.getStatus(),
+            event.getCapacity(),
+            event.getConfirmedCount(),
+            event.getExternalUrl(),
+            event.getPlaceAliasName(),
+            event.getPlaceName(),
+            event.getAddressFormatted(),
+            addressDto,
+            scheduleDtos,
+            event.isPastEvent(),
+            event.isFull(),
+            event.isHappening(),
+            isFollowing,
+            isConfirmed,
+            isFavorite
         );
     }
 

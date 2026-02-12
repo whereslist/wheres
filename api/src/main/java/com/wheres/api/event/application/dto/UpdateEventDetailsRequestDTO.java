@@ -1,6 +1,7 @@
 package com.wheres.api.event.application.dto;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public record UpdateEventDetailsRequestDTO(
         String aliasName,
@@ -9,6 +10,7 @@ public record UpdateEventDetailsRequestDTO(
         LocalDateTime startDate,
         LocalDateTime endDate,
         Integer capacity,
-        String externalUrl
+        String externalUrl,
+        List<ScheduleItemRequestDTO> schedule
 ) {
 }

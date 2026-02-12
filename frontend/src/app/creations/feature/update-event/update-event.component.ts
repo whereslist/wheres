@@ -1,12 +1,14 @@
 import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators, FormArray } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { AsyncPipe } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { EventService, UpdateEventDetailsDto } from '../../../event/data-access/event.service';
 import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
@@ -40,6 +42,8 @@ export interface LocationResult {
     MatFormFieldModule,
     MatInputModule,
     MatAutocompleteModule,
+    MatCardModule,
+    RouterModule,
     AsyncPipe
   ],
   templateUrl: './update-event.component.html',
@@ -59,6 +63,15 @@ export class UpdateEventComponent implements OnInit {
   private searchService = inject(SearchService);
 
   event: EventProfileResponse | null = null;
+  // FormArray-based schedule editor
+  scheduleArray!: FormArray;
+
+  // person suggestions per schedule index
+  personSuggestions: Array<Array<any>> = [];
+  // selected person display per index
+  selectedPersonDisplay: Array<any | null> = [];
+  // index of schedule item currently focused for person autocomplete
+  focusedScheduleIndex: number | null = null;
   editForm!: FormGroup;
   addressForm!: FormGroup;
   isLoading = true;
@@ -149,6 +162,29 @@ export class UpdateEventComponent implements OnInit {
 
     // Setup location search
     this.setupLocationSearch();
+    this.initializeScheduleForm();
+  }
+
+  private initializeScheduleForm(): void {
+    const initial = this.event?.schedule || [];
+    this.scheduleArray = this.fb.array(
+      initial.map(it => this.fb.group({
+        id: [it.id || null],
+        name: [it.name || '', Validators.required],
+        description: [it.description || ''],
+        startDateTime: [it.startDateTime || ''],
+        endDateTime: [it.endDateTime || ''],
+        orderIndex: [it.orderIndex ?? null],
+        personAliasName: [it.personAliasName || null],
+        personName: [it.personName || '']
+      }))
+    );
+
+    // init suggestions arrays
+    for (let i = 0; i < this.scheduleArray.length; i++) {
+      this.personSuggestions[i] = [];
+      this.selectedPersonDisplay[i] = this.scheduleArray.at(i).get('personAliasName')!.value ? { name: this.scheduleArray.at(i).get('personName')!.value } : null;
+    }
   }
 
   private loadCountriesAndPrefill(): void {
@@ -432,6 +468,82 @@ export class UpdateEventComponent implements OnInit {
     });
   }
 
+  // Schedule editor helpers
+  addScheduleItem(): void {
+    if (!this.scheduleArray) return;
+    const control = this.fb.group({
+      id: [null],
+      name: ['', Validators.required],
+      description: [''],
+      startDateTime: [''],
+      endDateTime: [''],
+      orderIndex: [this.scheduleArray.length],
+      personAliasName: [null],
+      personName: ['']
+    });
+    this.scheduleArray.push(control);
+    this.personSuggestions.push([]);
+    this.selectedPersonDisplay.push(null);
+  }
+
+  removeScheduleItem(index: number): void {
+    if (!this.scheduleArray) return;
+    this.scheduleArray.removeAt(index);
+    this.personSuggestions.splice(index, 1);
+    this.selectedPersonDisplay.splice(index, 1);
+  }
+
+  moveUp(index: number): void {
+    if (!this.scheduleArray || index <= 0) return;
+    const arr = this.scheduleArray.controls.map(c => c.value);
+    const tmp = arr[index - 1];
+    arr[index - 1] = arr[index];
+    arr[index] = tmp;
+    // rebuild formarray
+    const newFa = this.fb.array(arr.map(it => this.fb.group(it)));
+    this.scheduleArray.clear();
+    newFa.controls.forEach(c => this.scheduleArray.push(c));
+  }
+
+  moveDown(index: number): void {
+    if (!this.scheduleArray || index >= this.scheduleArray.length - 1) return;
+    this.moveUp(index + 1);
+  }
+
+  onPersonInput(index: number, value: string): void {
+    if (!value || value.trim().length < 2) {
+      this.personSuggestions[index] = [];
+      return;
+    }
+    this.searchService.searchPersons(value, 0).subscribe({
+      next: res => {
+        const items = (res.results || []).map((r: any) => ({
+          aliasName: r.aliasName,
+          name: r.name || r.displayName || r.aliasName,
+          photoUrl: r.profilePhoto || r.photoUrl || r.avatar
+        }));
+        this.personSuggestions[index] = items;
+      },
+      error: () => this.personSuggestions[index] = []
+    });
+  }
+
+  onPersonSelected(index: number, person: any): void {
+    const ctrl = this.scheduleArray.at(index);
+    ctrl.get('personAliasName')!.setValue(person.aliasName || null);
+    ctrl.get('personName')!.setValue(person.name || null);
+    this.selectedPersonDisplay[index] = person;
+  }
+
+  onPersonBlur(index: number, typedValue: string): void {
+    const ctrl = this.scheduleArray.at(index);
+    // if no alias was selected, store typed name as free-text
+    if (!ctrl.get('personAliasName')!.value) {
+      ctrl.get('personName')!.setValue(typedValue || null);
+      this.selectedPersonDisplay[index] = null;
+    }
+  }
+
   saveChanges(): void {
     if (!this.event || this.editForm.invalid) return;
 
@@ -447,6 +559,19 @@ export class UpdateEventComponent implements OnInit {
       capacity: formValue.capacity,
       externalUrl: formValue.externalUrl
     };
+    // build schedule payload from form array
+    if (this.scheduleArray && this.scheduleArray.length > 0) {
+      (updateDto as any).schedule = this.scheduleArray.controls.map((c, idx) => ({
+        id: c.get('id')!.value,
+        name: c.get('name')!.value,
+        description: c.get('description')!.value,
+        startDateTime: c.get('startDateTime')!.value || null,
+        endDateTime: c.get('endDateTime')!.value || null,
+        orderIndex: c.get('orderIndex')!.value ?? idx,
+        personAliasName: c.get('personAliasName')!.value || null,
+        personName: c.get('personName')!.value || null
+      }));
+    }
 
     this.eventService.updateDetails(this.event.aliasName, updateDto).subscribe({
       next: () => {
@@ -459,6 +584,19 @@ export class UpdateEventComponent implements OnInit {
           this.event.aliasName = formValue.aliasName;
           this.event.capacity = formValue.capacity;
           this.event.externalUrl = formValue.externalUrl;
+          // update local schedule view from form
+          if (this.scheduleArray) {
+            this.event.schedule = this.scheduleArray.controls.map((c, idx) => ({
+              id: c.get('id')!.value,
+              name: c.get('name')!.value,
+              description: c.get('description')!.value,
+              startDateTime: c.get('startDateTime')!.value || null,
+              endDateTime: c.get('endDateTime')!.value || null,
+              orderIndex: c.get('orderIndex')!.value ?? idx,
+              personAliasName: c.get('personAliasName')!.value || null,
+              personName: c.get('personName')!.value || null
+            }));
+          }
         }
         this.snackBar.open('Alterações salvas com sucesso!', 'Ok', { duration: 3000 });
       },

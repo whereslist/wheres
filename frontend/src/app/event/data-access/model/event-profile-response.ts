@@ -47,4 +47,14 @@ export interface EventProfileResponse {
   isFollowing: boolean;
   isFavorite?: boolean;
   isConfirmed: boolean;
+  schedule?: Array<{
+    id?: string | null;
+    name: string;
+    description?: string | null;
+    startDateTime?: string | null;
+    endDateTime?: string | null;
+    orderIndex?: number | null;
+    personAliasName?: string | null;
+    personName?: string | null;
+  }>
 }

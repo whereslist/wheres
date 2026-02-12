@@ -1,10 +1,10 @@
-import {HttpClient} from '@angular/common/http';
-import {Injectable} from '@angular/core';
-import {Observable} from 'rxjs';
-import {environment} from '../../../environments/environment';
-import {EventProfileResponse} from './model/event-profile-response';
-import {NewEventDto} from './model/new-event.dto';
-import {NewAddressDto} from "../../address/data-access/model/new-address.dto";
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { EventProfileResponse } from './model/event-profile-response';
+import { NewEventDto } from './model/new-event.dto';
+import { NewAddressDto } from "../../address/data-access/model/new-address.dto";
 
 /**
  * DTO for updating event details
@@ -18,6 +18,17 @@ export interface UpdateEventDetailsDto {
   endDate?: string;
   capacity?: number;
   externalUrl?: string;
+  // Optional schedule items for the event. Each item should match the backend request shape.
+  schedule?: Array<{
+    id?: string | null;
+    name?: string;
+    description?: string | null;
+    startDateTime?: string | null;
+    endDateTime?: string | null;
+    orderIndex?: number | null;
+    personAliasName?: string | null;
+    personName?: string | null;
+  }>;
 }
 
 /**
@@ -29,7 +40,7 @@ export interface UpdateEventAddressDto {
   address?: NewAddressDto;
 }
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class EventService {
 
   private url = environment.BASE_URL;

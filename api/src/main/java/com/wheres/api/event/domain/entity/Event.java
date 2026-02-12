@@ -48,6 +48,8 @@ public class Event implements Serializable {
     /** Address for events not linked to a registered Place */
     private Address address;
 
+    private java.util.List<ScheduleItem> scheduleItems = new java.util.ArrayList<>();
+
     @Builder.Default
     private Set<UUID> confirmedParticipantsIds = new HashSet<>();
 
