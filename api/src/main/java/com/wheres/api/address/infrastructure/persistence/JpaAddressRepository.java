@@ -24,6 +24,12 @@ public class JpaAddressRepository implements AddressRepository {
     }
 
     @Override
+    public Optional<Address> findByFormattedAddress(String formattedAddress) {
+        var list = springDataAddressRepository.findAllByFormattedAddressIgnoreCase(formattedAddress);
+        return list.stream().findFirst().map(addressMapper::toDomain);
+    }
+
+    @Override
     public Address save(Address address) {
         var addressEntity = addressMapper.toEntity(address);
         var addressSaved = springDataAddressRepository.save(addressEntity);

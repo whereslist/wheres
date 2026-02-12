@@ -15,6 +15,21 @@ import com.wheres.api.region.domain.entity.Region;
 import com.wheres.api.region.domain.repository.RegionRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import com.wheres.api.openingHour.domain.entity.OpeningHour;
+import com.wheres.api.openingHour.domain.entity.ClosedDay;
+import com.wheres.api.openingHour.domain.entity.WeeklyOpeningHours;
+import java.time.LocalTime;
+import com.wheres.api.timeZone.infrastructure.persistence.SpringDataTimeZoneRepository;
+import com.wheres.api.timeZone.infrastructure.persistence.TimeZoneEntity;
+import com.wheres.api.city.infrastructure.persistence.SpringDataCityRepository;
+import com.wheres.api.city.infrastructure.persistence.CityEntity;
+import com.wheres.api.street.infrastructure.persistence.SpringDataStreetRepository;
+import com.wheres.api.street.infrastructure.persistence.StreetEntity;
+import com.wheres.api.address.infrastructure.persistence.SpringDataAddressRepository;
+import com.wheres.api.region.infrastructure.persistence.SpringDataRegionRepository;
+import com.wheres.api.country.infrastructure.persistence.SpringDataCountryRepository;
+import com.wheres.api.address.infrastructure.mapper.AddressMapper;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
@@ -49,23 +64,23 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
     private static final BigDecimal CRYSTAL_COVE_LAT = new BigDecimal("33.5669");
     private static final BigDecimal CRYSTAL_COVE_LNG = new BigDecimal("-117.8340");
 
-    private final PlaceRepository placeRepository;
-    private final CategoryRepository categoryRepository;
-    private final CountryRepository countryRepository;
-    private final RegionRepository regionRepository;
-    private final AddressRepository addressRepository;
+        private final PlaceRepository placeRepository;
+        private final CategoryRepository categoryRepository;
+        private final CountryRepository countryRepository;
+        private final RegionRepository regionRepository;
+        private final AddressRepository addressRepository;
 
-    public DevPlaceDataInitializer(PlaceRepository placeRepository,
-                                   CategoryRepository categoryRepository,
-                                   CountryRepository countryRepository,
-                                   RegionRepository regionRepository,
-                                   AddressRepository addressRepository) {
-        this.placeRepository = placeRepository;
-        this.categoryRepository = categoryRepository;
-        this.countryRepository = countryRepository;
-        this.regionRepository = regionRepository;
-        this.addressRepository = addressRepository;
-    }
+        public DevPlaceDataInitializer(PlaceRepository placeRepository,
+                                                                   CategoryRepository categoryRepository,
+                                                                   CountryRepository countryRepository,
+                                                                   RegionRepository regionRepository,
+                                                                   AddressRepository addressRepository) {
+                this.placeRepository = placeRepository;
+                this.categoryRepository = categoryRepository;
+                this.countryRepository = countryRepository;
+                this.regionRepository = regionRepository;
+                this.addressRepository = addressRepository;
+        }
 
     @Override
     @Transactional
@@ -233,12 +248,88 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 PlaceFilter.builder().isResidence(true).build()
         );
 
-        if (created > 0) {
-            logger.info("Created {} new test place(s)", created);
-        } else {
-            logger.info("All test places already exist");
-        }
+                if (created > 0) {
+                        logger.info("Created {} new test place(s)", created);
+                } else {
+                        logger.info("All test places already exist");
+                }
+
+                // Populate opening hours for some of the created/test places if they don't have any
+                populateOpeningHoursIfMissing("themaltshop");
+                populateOpeningHoursIfMissing("crystalcovemuseum");
+                populateOpeningHoursIfMissing("scoobyssnackstand");
+                populateOpeningHoursIfMissing("crystalcovebeach");
+                populateOpeningHoursIfMissing("crystalcovesquare");
+                populateOpeningHoursIfMissing("mysterymachine");
     }
+
+        private void populateOpeningHoursIfMissing(String aliasName) {
+                var maybePlace = placeRepository.findByAliasName(aliasName);
+                if (maybePlace.isEmpty()) return;
+                Place place = maybePlace.get();
+                if (place.getWeeklyOpeningHours() == null) {
+                    place.setWeeklyOpeningHours(new WeeklyOpeningHours());
+                }
+                var existing = place.getOpeningHours();
+                if (existing != null && !existing.isEmpty()) {
+                        return; // already has opening hours
+                }
+
+                try {
+                        switch (aliasName) {
+                                case "themaltshop":
+                                        // Mon-Fri 09:00-21:00 (2..6), Sat 10:00-22:00 (7), Sun closed (1)
+                                        for (int d = 2; d <= 6; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(9, 0)).closingTime(LocalTime.of(21, 0)).build());
+                                        }
+                                        place.addOpeningHour(7, OpeningHour.builder().dayOfWeek(7)
+                                                        .openingTime(LocalTime.of(10, 0)).closingTime(LocalTime.of(22, 0)).build());
+                                        place.addClosedDay(new ClosedDay(1));
+                                        break;
+                                case "crystalcovemuseum":
+                                        // Mon-Fri 10:00-18:00 (2..6), Sat-Sun 10:00-20:00 (7,1)
+                                        for (int d = 2; d <= 6; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(10, 0)).closingTime(LocalTime.of(18, 0)).build());
+                                        }
+                                                                                place.addOpeningHour(7, OpeningHour.builder().dayOfWeek(7)
+                                                                                                                .openingTime(LocalTime.of(10, 0)).closingTime(LocalTime.of(20, 0)).build());
+                                                                                place.addOpeningHour(1, OpeningHour.builder().dayOfWeek(1)
+                                                                                                                .openingTime(LocalTime.of(10, 0)).closingTime(LocalTime.of(20, 0)).build());
+                                                                                break;
+                                case "crystalcovebeach":
+                                        // Beach: open daily 00:00-23:59 (1..7)
+                                        for (int d = 1; d <= 7; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(0, 0)).closingTime(LocalTime.of(23, 59)).build());
+                                        }
+                                        break;
+                                case "crystalcovesquare":
+                                        // Town square: daily 06:00-22:00
+                                        for (int d = 1; d <= 7; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(6, 0)).closingTime(LocalTime.of(22, 0)).build());
+                                        }
+                                        break;
+                                case "mysterymachine":
+                                        // Mobile service: Mon-Sat 08:00-18:00, Sun closed
+                                        for (int d = 2; d <= 7; d++) {
+                                                if (d == 1) continue;
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(8, 0)).closingTime(LocalTime.of(18, 0)).build());
+                                        }
+                                        place.addClosedDay(new ClosedDay(1));
+                                        break;
+                                default:
+                                        break;
+                        }
+                        placeRepository.save(place);
+                        logger.info("Populated opening hours for {}", aliasName);
+                } catch (Exception e) {
+                        logger.warn("Failed to populate opening hours for {}: {}", aliasName, e.getMessage());
+                }
+        }
 
     private int createIfNotExists(String aliasName, String name, String description, Category category,
                                    Country country, Region region, String formattedAddress, PlaceFilter filter) {
@@ -280,19 +371,40 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 .aliasType(AliasType.PLACE)
                 .build();
 
-        com.wheres.api.shared.feature.domain.entity.Profile profile =
-                new com.wheres.api.shared.feature.domain.entity.Profile();
+        com.wheres.api.shared.feature.domain.entity.Profile profile = new com.wheres.api.shared.feature.domain.entity.Profile();
         profile.setName(name);
         profile.setDescription(description);
 
-        Address address = Address.builder()
-                .country(country)
-                .region(region)
-                .formattedAddress(formattedAddress)
-                .latitude(CRYSTAL_COVE_LAT)
-                .longitude(CRYSTAL_COVE_LNG)
-                .build();
-        Address savedAddress = addressRepository.save(address);
+                // Persist or reuse an Address so JPA does not complain about transient references
+                Address savedAddress;
+                var maybeAddress = addressRepository.findByFormattedAddress(formattedAddress);
+                if (maybeAddress.isPresent()) {
+                        Address existingAddr = maybeAddress.get();
+                        boolean inUse = placeRepository.findAll().stream()
+                                .anyMatch(p -> p.getAddress() != null && existingAddr.getId() != null && existingAddr.getId().equals(p.getAddress().getId()));
+                        if (inUse) {
+                                // address already associated with another Place (places.address_id is unique)
+                                Address addr = Address.builder()
+                                        .formattedAddress(formattedAddress)
+                                        .country(country)
+                                        .region(region)
+                                        .latitude(CRYSTAL_COVE_LAT)
+                                        .longitude(CRYSTAL_COVE_LNG)
+                                        .build();
+                                savedAddress = addressRepository.save(addr);
+                        } else {
+                                savedAddress = existingAddr;
+                        }
+                } else {
+                        Address addr = Address.builder()
+                                        .formattedAddress(formattedAddress)
+                                        .country(country)
+                                        .region(region)
+                                        .latitude(CRYSTAL_COVE_LAT)
+                                        .longitude(CRYSTAL_COVE_LNG)
+                                        .build();
+                        savedAddress = addressRepository.save(addr);
+                }
 
         Place place = Place.builder()
                 .alias(alias)
@@ -317,8 +429,7 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 .aliasType(AliasType.PLACE)
                 .build();
 
-        com.wheres.api.shared.feature.domain.entity.Profile profile =
-                new com.wheres.api.shared.feature.domain.entity.Profile();
+        com.wheres.api.shared.feature.domain.entity.Profile profile = new com.wheres.api.shared.feature.domain.entity.Profile();
         profile.setName(name);
         profile.setDescription(description);
 
@@ -333,4 +444,6 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
 
         return placeRepository.save(place);
     }
+
+        
 }

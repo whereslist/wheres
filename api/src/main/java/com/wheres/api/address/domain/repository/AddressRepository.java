@@ -8,6 +8,8 @@ public interface AddressRepository {
 
     Optional<Address> findById(Long addressId);
 
+    Optional<Address> findByFormattedAddress(String formattedAddress);
+
     Address save(Address address);
 
 }
