@@ -1,23 +1,20 @@
 package com.wheres.api.shared.config;
 
 import com.wheres.api.address.infrastructure.persistence.AddressEntity;
+import com.wheres.api.city.infrastructure.persistence.CityEntity;
 import com.wheres.api.country.infrastructure.persistence.CountryEntity;
 import com.wheres.api.region.infrastructure.persistence.RegionEntity;
-import com.wheres.api.city.infrastructure.persistence.CityEntity;
-import com.wheres.api.city.infrastructure.persistence.SpringDataCityRepository;
-import com.wheres.api.street.infrastructure.persistence.SpringDataStreetRepository;
 import com.wheres.api.street.infrastructure.persistence.StreetEntity;
-import com.wheres.api.timeZone.infrastructure.persistence.SpringDataTimeZoneRepository;
 import com.wheres.api.timeZone.infrastructure.persistence.TimeZoneEntity;
-import com.wheres.api.address.infrastructure.persistence.SpringDataAddressRepository;
-import com.wheres.api.country.infrastructure.persistence.SpringDataCountryRepository;
-import com.wheres.api.region.infrastructure.persistence.SpringDataRegionRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -32,56 +29,43 @@ public class DevLocationDataInitializer implements CommandLineRunner {
     private static final BigDecimal CRYSTAL_COVE_LAT = new BigDecimal("33.5669");
     private static final BigDecimal CRYSTAL_COVE_LNG = new BigDecimal("-117.8340");
 
-    private final SpringDataTimeZoneRepository springDataTimeZoneRepository;
-    private final SpringDataRegionRepository springDataRegionRepository;
-    private final SpringDataCityRepository springDataCityRepository;
-    private final SpringDataStreetRepository springDataStreetRepository;
-    private final SpringDataAddressRepository springDataAddressRepository;
-    private final SpringDataCountryRepository springDataCountryRepository;
-
-    public DevLocationDataInitializer(SpringDataTimeZoneRepository springDataTimeZoneRepository,
-                                      SpringDataRegionRepository springDataRegionRepository,
-                                      SpringDataCityRepository springDataCityRepository,
-                                      SpringDataStreetRepository springDataStreetRepository,
-                                      SpringDataAddressRepository springDataAddressRepository,
-                                      SpringDataCountryRepository springDataCountryRepository) {
-        this.springDataTimeZoneRepository = springDataTimeZoneRepository;
-        this.springDataRegionRepository = springDataRegionRepository;
-        this.springDataCityRepository = springDataCityRepository;
-        this.springDataStreetRepository = springDataStreetRepository;
-        this.springDataAddressRepository = springDataAddressRepository;
-        this.springDataCountryRepository = springDataCountryRepository;
-    }
+    @PersistenceContext
+    private EntityManager em;
 
     @Override
+    @Transactional
     public void run(String... args) {
         try {
-            // ensure timezone
+            // 1. Ensure timezone
             final String tzId = "America/Los_Angeles";
-            TimeZoneEntity tz = springDataTimeZoneRepository.findById(tzId).orElseGet(() -> {
-                TimeZoneEntity t = new TimeZoneEntity();
-                t.setTimeZone(tzId);
-                t.setLatitude(CRYSTAL_COVE_LAT);
-                t.setLongitude(CRYSTAL_COVE_LNG);
-                t.setCoordinates(CRYSTAL_COVE_LAT.toString() + "," + CRYSTAL_COVE_LNG.toString());
-                return springDataTimeZoneRepository.save(t);
-            });
+            TimeZoneEntity tz = em.find(TimeZoneEntity.class, tzId);
+            if (tz == null) {
+                tz = new TimeZoneEntity();
+                tz.setTimeZone(tzId);
+                tz.setLatitude(CRYSTAL_COVE_LAT);
+                tz.setLongitude(CRYSTAL_COVE_LNG);
+                tz.setCoordinates(CRYSTAL_COVE_LAT + "," + CRYSTAL_COVE_LNG);
+                em.persist(tz);
+            }
 
-            // region must exist (seeded elsewhere)
-            RegionEntity region = springDataRegionRepository.findById("US-CA")
-                    .orElseThrow(() -> new RuntimeException("Region US-CA not found"));
+            // 2. Country and region must exist (seeded by SQL scripts)
+            CountryEntity country = em.find(CountryEntity.class, "USA");
+            if (country == null) throw new RuntimeException("Country USA not found");
 
-            // create a crystal cove city if missing
-            CityEntity city = springDataCityRepository.findByNameIgnoreCaseAndRegionEntity("Crystal Cove", region)
-                    .orElseGet(() -> {
-                        CityEntity c = new CityEntity();
-                        c.setName("Crystal Cove");
-                        c.setRegionEntity(region);
-                        c.setTimeZoneEntity(tz);
-                        return springDataCityRepository.save(c);
-                    });
+            RegionEntity region = em.find(RegionEntity.class, "US-CA");
+            if (region == null) throw new RuntimeException("Region US-CA not found");
 
-            // List of formatted addresses/street names used by dev places
+            // 3. Find or create city
+            CityEntity city = findCityByNameAndRegion("Crystal Cove", region);
+            if (city == null) {
+                city = new CityEntity();
+                city.setName("Crystal Cove");
+                city.setRegionEntity(region);
+                city.setTimeZoneEntity(tz);
+                em.persist(city);
+            }
+
+            // 4. Create streets and addresses
             List<String> streetNames = List.of(
                     "Crystal Cove, CA",
                     "Crystal Cove Beach, CA",
@@ -92,35 +76,56 @@ public class DevLocationDataInitializer implements CommandLineRunner {
             );
 
             for (String streetName : streetNames) {
-                var street = springDataStreetRepository.findByNameIgnoreCaseAndCityEntity(streetName, city)
-                        .orElseGet(() -> {
-                            StreetEntity s = new StreetEntity();
-                            s.setName(streetName);
-                            s.setCityEntity(city);
-                            return springDataStreetRepository.save(s);
-                        });
+                StreetEntity street = findStreetByNameAndCity(streetName, city);
+                if (street == null) {
+                    street = new StreetEntity();
+                    street.setName(streetName);
+                    street.setCityEntity(city);
+                    em.persist(street);
+                }
 
-                // create an address for this street if missing
-                var existingAddress = springDataAddressRepository.findAll().stream()
-                        .filter(a -> streetName.equalsIgnoreCase(a.getFormattedAddress()))
-                        .findFirst();
-                if (existingAddress.isEmpty()) {
-                    CountryEntity country = springDataCountryRepository.findById("USA")
-                            .orElseThrow(() -> new RuntimeException("Country USA not found"));
-                    AddressEntity addr = new AddressEntity();
+                AddressEntity addr = findAddressByFormattedAddress(streetName);
+                if (addr == null) {
+                    addr = new AddressEntity();
+                    addr.setFormattedAddress(streetName);
                     addr.setCountryEntity(country);
                     addr.setRegionEntity(region);
                     addr.setStreetEntity(street);
                     addr.setLatitude(CRYSTAL_COVE_LAT);
                     addr.setLongitude(CRYSTAL_COVE_LNG);
-                    addr.setFormattedAddress(streetName);
-                    springDataAddressRepository.save(addr);
+                    em.persist(addr);
                 }
             }
 
             logger.info("DevLocationDataInitializer: ensured timezone/cities/streets/addresses for dev");
         } catch (Exception e) {
-            logger.warn("DevLocationDataInitializer failed: {}", e.getMessage());
+            logger.warn("DevLocationDataInitializer failed: {}", e.getMessage(), e);
         }
+    }
+
+    private CityEntity findCityByNameAndRegion(String name, RegionEntity region) {
+        return em.createQuery(
+                        "SELECT c FROM CityEntity c WHERE LOWER(c.name) = LOWER(:name) AND c.regionEntity = :region",
+                        CityEntity.class)
+                .setParameter("name", name)
+                .setParameter("region", region)
+                .getResultStream().findFirst().orElse(null);
+    }
+
+    private StreetEntity findStreetByNameAndCity(String name, CityEntity city) {
+        return em.createQuery(
+                        "SELECT s FROM StreetEntity s WHERE LOWER(s.name) = LOWER(:name) AND s.cityEntity = :city",
+                        StreetEntity.class)
+                .setParameter("name", name)
+                .setParameter("city", city)
+                .getResultStream().findFirst().orElse(null);
+    }
+
+    private AddressEntity findAddressByFormattedAddress(String formattedAddress) {
+        return em.createQuery(
+                        "SELECT a FROM AddressEntity a WHERE LOWER(a.formattedAddress) = LOWER(:addr)",
+                        AddressEntity.class)
+                .setParameter("addr", formattedAddress)
+                .getResultStream().findFirst().orElse(null);
     }
 }

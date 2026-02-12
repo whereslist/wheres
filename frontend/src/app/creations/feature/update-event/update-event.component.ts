@@ -79,6 +79,8 @@ export class UpdateEventComponent implements OnInit {
   isLoading = true;
   isSaving = false;
   isSavingAddress = false;
+  scheduleDirty = false;
+  expandedDescriptions = new Set<number>();
 
   // Address autocomplete data
   countries$: Observable<CountryResponseDto[]> = of([]);
@@ -91,6 +93,27 @@ export class UpdateEventComponent implements OnInit {
   selectedCountry: CountryResponseDto | null = null;
   selectedRegion: RegionResponseDto | null = null;
   selectedLocation: LocationResult | null = null;
+
+  get isAnyDirty(): boolean {
+    return this.editForm?.dirty || this.scheduleDirty || (this.scheduleArray?.dirty ?? false);
+  }
+
+  toggleDescription(index: number): void {
+    if (this.expandedDescriptions.has(index)) {
+      this.expandedDescriptions.delete(index);
+    } else {
+      this.expandedDescriptions.add(index);
+    }
+  }
+
+  hasDescription(index: number): boolean {
+    const ctrl = this.scheduleArray.at(index);
+    return !!ctrl?.get('description')?.value;
+  }
+
+  isDescriptionExpanded(index: number): boolean {
+    return this.expandedDescriptions.has(index) || this.hasDescription(index);
+  }
 
   // Form control getters for template binding
   get countryControl(): FormControl {
@@ -182,7 +205,8 @@ export class UpdateEventComponent implements OnInit {
       }))
     );
 
-    // init suggestions arrays
+    // init suggestions arrays and expanded descriptions
+    this.expandedDescriptions.clear();
     for (let i = 0; i < this.scheduleArray.length; i++) {
       this.personSuggestions[i] = [];
       this.selectedPersonDisplay[i] = this.scheduleArray.at(i).get('personAliasName')!.value ? { name: this.scheduleArray.at(i).get('personName')!.value } : null;
@@ -486,6 +510,7 @@ export class UpdateEventComponent implements OnInit {
     this.scheduleArray.push(control);
     this.personSuggestions.push([]);
     this.selectedPersonDisplay.push(null);
+    this.scheduleDirty = true;
   }
 
   removeScheduleItem(index: number): void {
@@ -493,6 +518,8 @@ export class UpdateEventComponent implements OnInit {
     this.scheduleArray.removeAt(index);
     this.personSuggestions.splice(index, 1);
     this.selectedPersonDisplay.splice(index, 1);
+    this.expandedDescriptions.delete(index);
+    this.scheduleDirty = true;
   }
 
   moveUp(index: number): void {
@@ -505,6 +532,7 @@ export class UpdateEventComponent implements OnInit {
     const newFa = this.fb.array(arr.map(it => this.fb.group(it)));
     this.scheduleArray.clear();
     newFa.controls.forEach(c => this.scheduleArray.push(c));
+    this.scheduleDirty = true;
   }
 
   moveDown(index: number): void {
@@ -547,7 +575,26 @@ export class UpdateEventComponent implements OnInit {
   }
 
   saveChanges(): void {
-    if (!this.event || this.editForm.invalid) return;
+    if (!this.event) return;
+
+    // Validate main form
+    if (this.editForm.invalid) {
+      this.editForm.markAllAsTouched();
+      this.snackBar.open(this.translate.instant('editEvent.formInvalid'), this.translate.instant('form.close'), { duration: 3000 });
+      return;
+    }
+
+    // Validate schedule items (each must have a name)
+    if (this.scheduleArray) {
+      for (let i = 0; i < this.scheduleArray.length; i++) {
+        const ctrl = this.scheduleArray.at(i);
+        if (ctrl.get('name')?.invalid) {
+          ctrl.get('name')?.markAsTouched();
+          this.snackBar.open(this.translate.instant('editEvent.scheduleItemNameRequired'), this.translate.instant('form.close'), { duration: 3000 });
+          return;
+        }
+      }
+    }
 
     this.isSaving = true;
     const formValue = this.editForm.value;
@@ -561,15 +608,16 @@ export class UpdateEventComponent implements OnInit {
       capacity: formValue.capacity,
       externalUrl: formValue.externalUrl
     };
-    // build schedule payload from form array
-    if (this.scheduleArray && this.scheduleArray.length > 0) {
-      (updateDto as any).schedule = this.scheduleArray.controls.map((c, idx) => ({
+
+    // Always send schedule (even empty array, to allow clearing)
+    if (this.scheduleArray) {
+      updateDto.schedule = this.scheduleArray.controls.map((c, idx) => ({
         id: c.get('id')!.value,
         name: c.get('name')!.value,
-        description: c.get('description')!.value,
+        description: c.get('description')!.value || null,
         startDateTime: c.get('startDateTime')!.value || null,
         endDateTime: c.get('endDateTime')!.value || null,
-        orderIndex: c.get('orderIndex')!.value ?? idx,
+        orderIndex: idx,
         personAliasName: c.get('personAliasName')!.value || null,
         personName: c.get('personName')!.value || null
       }));
@@ -579,6 +627,7 @@ export class UpdateEventComponent implements OnInit {
       next: () => {
         this.isSaving = false;
         this.editForm.markAsPristine();
+        this.scheduleDirty = false;
         // Update local event object
         if (this.event) {
           this.event.profile.name = formValue.name;
@@ -586,15 +635,14 @@ export class UpdateEventComponent implements OnInit {
           this.event.aliasName = formValue.aliasName;
           this.event.capacity = formValue.capacity;
           this.event.externalUrl = formValue.externalUrl;
-          // update local schedule view from form
           if (this.scheduleArray) {
             this.event.schedule = this.scheduleArray.controls.map((c, idx) => ({
               id: c.get('id')!.value,
               name: c.get('name')!.value,
-              description: c.get('description')!.value,
+              description: c.get('description')!.value || null,
               startDateTime: c.get('startDateTime')!.value || null,
               endDateTime: c.get('endDateTime')!.value || null,
-              orderIndex: c.get('orderIndex')!.value ?? idx,
+              orderIndex: idx,
               personAliasName: c.get('personAliasName')!.value || null,
               personName: c.get('personName')!.value || null
             }));

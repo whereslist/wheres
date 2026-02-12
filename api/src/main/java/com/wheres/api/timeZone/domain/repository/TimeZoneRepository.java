@@ -8,4 +8,8 @@ import java.util.Optional;
 public interface TimeZoneRepository {
 
     Optional<TimeZone> findByCoordinates(BigDecimal latitude, BigDecimal longitude);
+
+    Optional<TimeZone> findById(String timeZoneId);
+
+    TimeZone save(TimeZone timeZone);
 }

@@ -257,6 +257,189 @@
   color: var(--mat-warn-color, #f44336);
 }
 
+/* Schedule Editor */
+.schedule-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0;
+  color: var(--mat-app-on-surface-variant, rgba(0, 0, 0, 0.4));
+}
+
+.schedule-empty mat-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.schedule-empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.schedule-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.schedule-item {
+  padding: 16px;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: #fafafa;
+  transition: box-shadow 0.15s ease;
+}
+
+.schedule-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.schedule-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.schedule-item-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f99c57;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.schedule-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.action-btn {
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+}
+
+.action-btn mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--mat-app-on-surface-variant, rgba(0, 0, 0, 0.5));
+}
+
+.delete-btn mat-icon {
+  color: #e57373;
+}
+
+.schedule-datetime-row {
+  display: flex;
+  gap: 12px;
+}
+
+.schedule-datetime-row mat-form-field {
+  flex: 1;
+}
+
+.person-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.person-option .avatar-small {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.person-alias {
+  color: var(--mat-app-on-surface-variant, rgba(0, 0, 0, 0.5));
+  margin-left: 4px;
+}
+
+.person-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 10px;
+  background: #fff3e8;
+  border: 1px solid #f99c57;
+  border-radius: 20px;
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+.person-chip mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: #f99c57;
+}
+
+.person-chip a {
+  color: #1a1a1a;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.person-chip a:hover {
+  text-decoration: underline;
+}
+
+.person-chip .chip-remove {
+  width: 20px !important;
+  height: 20px !important;
+  line-height: 20px !important;
+}
+
+.person-chip .chip-remove mat-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  color: #999;
+}
+
+.add-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  color: #f99c57;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0 0 12px 0;
+}
+
+.add-detail-link mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.add-detail-link:hover {
+  text-decoration: underline;
+}
+
+.add-schedule-btn {
+  width: 100%;
+  margin-top: 4px;
+  border-style: dashed !important;
+  color: var(--mat-app-on-surface-variant, rgba(0, 0, 0, 0.6)) !important;
+}
+
 /* Responsive */
 @media (max-width: 480px) {
   .edit-page {
@@ -271,5 +454,10 @@
   .preview-photo {
     width: 100px;
     height: 100px;
+  }
+
+  .schedule-datetime-row {
+    flex-direction: column;
+    gap: 0;
   }
 }

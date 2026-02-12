@@ -30,6 +30,11 @@ public class JpaEventRepository implements EventRepository {
     @Override
     public Event save(Event event) {
         EventEntity eventEntity = eventMapper.toEntity(event);
+        // Set back-reference on the owning side of the bidirectional @ManyToOne relationship.
+        // Without this, JPA won't populate the event_id FK on new ScheduleItemEntity rows.
+        if (eventEntity.getScheduleItems() != null) {
+            eventEntity.getScheduleItems().forEach(item -> item.setEventEntity(eventEntity));
+        }
         EventEntity savedEntity = springDataEventRepository.save(eventEntity);
         return eventMapper.toDomain(savedEntity);
     }

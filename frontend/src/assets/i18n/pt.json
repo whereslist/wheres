@@ -99,7 +99,7 @@
       "Event": "Eventos",
       "Product": "Produtos",
       "Service": "Serviços",
-      "Schedule": "Agenda",
+      "Schedule": "Cronograma",
       "Announcement": "Anúncios",
       "Activity": "Atividades"
     },
@@ -197,6 +197,10 @@
       "elevated": "Elevado",
       "expensive": "Caro"
     }
+  },
+  "schedule": {
+    "loading": "Carregando cronograma...",
+    "empty": "Nenhum item no cronograma."
   },
   "rating": {
     "veryBad": "Muito ruim",
@@ -468,7 +472,9 @@
     "photoSuccess": "Foto atualizada com sucesso!",
     "photoError": "Erro ao atualizar a foto",
     "saveSuccess": "Alterações salvas com sucesso!",
-    "saveError": "Erro ao salvar alterações"
+    "saveError": "Erro ao salvar alterações",
+    "formInvalid": "Preencha todos os campos obrigatórios",
+    "scheduleItemNameRequired": "Cada item do cronograma precisa de um título"
   },
   "create": {
     "title": "Comece a Criar no Wheres",

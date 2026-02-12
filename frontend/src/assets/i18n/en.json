@@ -198,6 +198,10 @@
       "expensive": "Expensive"
     }
   },
+  "schedule": {
+    "loading": "Loading schedule...",
+    "empty": "No schedule items yet."
+  },
   "rating": {
     "veryBad": "Very bad",
     "bad": "Bad",
@@ -469,7 +473,9 @@
     "photoSuccess": "Photo updated successfully!",
     "photoError": "Error updating photo",
     "saveSuccess": "Changes saved successfully!",
-    "saveError": "Error saving changes"
+    "saveError": "Error saving changes",
+    "formInvalid": "Please fill in all required fields",
+    "scheduleItemNameRequired": "Each schedule item needs a title"
   },
   "create": {
     "title": "Start Creating on Wheres",

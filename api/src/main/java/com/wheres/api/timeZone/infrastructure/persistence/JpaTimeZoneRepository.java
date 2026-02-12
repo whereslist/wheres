@@ -24,4 +24,17 @@ public class JpaTimeZoneRepository implements TimeZoneRepository {
         return springDataTimezoneRepository.findNearestByCoordinates(latitude.doubleValue(), longitude.doubleValue())
                 .map(timeZoneMapper::toDomain);
     }
+
+    @Override
+    public Optional<TimeZone> findById(String timeZoneId) {
+        return springDataTimezoneRepository.findById(timeZoneId)
+                .map(timeZoneMapper::toDomain);
+    }
+
+    @Override
+    public TimeZone save(TimeZone timeZone) {
+        var entity = timeZoneMapper.toEntity(timeZone);
+        var saved = springDataTimezoneRepository.save(entity);
+        return timeZoneMapper.toDomain(saved);
+    }
 }

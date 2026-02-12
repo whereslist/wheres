@@ -5,11 +5,21 @@
     @switch (profileState.activePanel()) {
 
       @case (ProfileTooth.Schedule) {
-        <app-profile-panel-loader [panelType]="ProfileTooth.Schedule">
-          <ng-template #item let-schedule>
-            <div class="mock-card">Programação: {{ schedule.name }}</div>
-          </ng-template>
-        </app-profile-panel-loader>
+        <div class="schedule-preview">
+          @if (!hasLoadedSchedule()) {
+            <div class="schedule-loading">
+              <span>{{ 'schedule.loading' | translate }}</span>
+            </div>
+          } @else if (scheduleItems().length === 0) {
+            <div class="schedule-empty">
+              <span>{{ 'schedule.empty' | translate }}</span>
+            </div>
+          } @else {
+            @for (item of scheduleItems(); track item.name; let last = $last) {
+              <app-schedule-card [item]="item" [index]="$index" [isLast]="last"></app-schedule-card>
+            }
+          }
+        </div>
       }
 
       @case (ProfileTooth.Activity) {

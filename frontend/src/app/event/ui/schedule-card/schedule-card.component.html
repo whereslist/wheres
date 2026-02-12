@@ -1,0 +1,34 @@
+<div class="schedule-card" [class.last]="isLast">
+  <div class="timeline">
+    <div class="timeline-dot"></div>
+    @if (!isLast) {
+      <div class="timeline-line"></div>
+    }
+  </div>
+
+  <div class="card-content">
+    @if (hasTime) {
+      <div class="time-badge">
+        <mat-icon>schedule</mat-icon>
+        <span>{{ formattedTimeRange }}</span>
+      </div>
+    }
+
+    <h4 class="item-title">{{ item.name }}</h4>
+
+    @if (item.description) {
+      <p class="item-description">{{ item.description }}</p>
+    }
+
+    @if (item.personName) {
+      <div class="person-row">
+        <mat-icon>person</mat-icon>
+        @if (item.personAliasName) {
+          <span class="person-link" (click)="navigateToPerson()">{{ item.personName }}</span>
+        } @else {
+          <span class="person-name">{{ item.personName }}</span>
+        }
+      </div>
+    }
+  </div>
+</div>
