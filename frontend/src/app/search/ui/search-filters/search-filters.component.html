@@ -35,13 +35,14 @@
     <!-- Open Status -->
     <button mat-stroked-button [matMenuTriggerFor]="statusMenu" class="filter-btn">
       <mat-icon>access_time</mat-icon>
-      {{ currentFilter.isOpen === true ? 'Aberto agora' : currentFilter.isOpen === false ? 'Fechado' : 'Status' }}
+      {{ currentFilter.isOpen === true ? ('search.filters.openNow' | translate) : currentFilter.isOpen === false ?
+      ('search.filters.closed' | translate) : ('search.filters.status' | translate) }}
       <mat-icon>expand_more</mat-icon>
     </button>
     <mat-menu #statusMenu="matMenu">
-      <button mat-menu-item (click)="onOpenStatusChange(undefined)">Qualquer</button>
-      <button mat-menu-item (click)="onOpenStatusChange(true)">Aberto agora</button>
-      <button mat-menu-item (click)="onOpenStatusChange(false)">Fechado</button>
+      <button mat-menu-item (click)="onOpenStatusChange(undefined)">{{ 'search.filters.any' | translate }}</button>
+      <button mat-menu-item (click)="onOpenStatusChange(true)">{{ 'search.filters.openNow' | translate }}</button>
+      <button mat-menu-item (click)="onOpenStatusChange(false)">{{ 'search.filters.closed' | translate }}</button>
     </mat-menu>
 
     <!-- Rating Filter -->
@@ -83,15 +84,15 @@
     <mat-menu #placeTypeMenu="matMenu">
       <button mat-menu-item (click)="onPlaceTypeToggle('isCommercial')">
         <mat-icon>{{ currentFilter.isCommercial ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
-        Comercial
+        {{ 'search.filters.commercial' | translate }}
       </button>
       <button mat-menu-item (click)="onPlaceTypeToggle('isNature')">
         <mat-icon>{{ currentFilter.isNature ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
-        Natureza
+        {{ 'profile.header.nature' | translate }}
       </button>
       <button mat-menu-item (click)="onPlaceTypeToggle('isPublicSpace')">
         <mat-icon>{{ currentFilter.isPublicSpace ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
-        Espaço Público
+        {{ 'profile.header.publicSpace' | translate }}
       </button>
     </mat-menu>
 
@@ -101,11 +102,11 @@
     @if (categories.length > 0) {
     <button mat-stroked-button [matMenuTriggerFor]="categoryMenu" class="filter-btn">
       <mat-icon>category</mat-icon>
-      {{ currentFilter.category || 'Categoria' }}
+      {{ currentFilter.category || ('search.card.category' | translate) }}
       <mat-icon>expand_more</mat-icon>
     </button>
     <mat-menu #categoryMenu="matMenu">
-      <button mat-menu-item (click)="onCategoryChange('')">Todas</button>
+      <button mat-menu-item (click)="onCategoryChange('')">{{ 'search.filters.all' | translate }}</button>
       @for (category of categories; track category) {
       <button mat-menu-item (click)="onCategoryChange(category)">{{ category }}</button>
       }

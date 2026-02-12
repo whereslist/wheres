@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { EntityType } from '../../data-access/model/general-response.dto';
 import { SearchFilter, SearchSortOption, PriceRange } from '../../data-access/model/search-filter.model';
-import { TranslateService } from "@ngx-translate/core";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
 
 interface FilterOption {
   label: string;
@@ -23,6 +23,7 @@ interface FilterOption {
   selector: 'app-search-filters',
   imports: [
     CommonModule,
+    TranslateModule,
     MatChipsModule,
     MatIconModule,
     MatButtonModule,

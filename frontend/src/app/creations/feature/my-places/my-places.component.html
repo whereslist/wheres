@@ -5,14 +5,14 @@
       <button mat-icon-button class="back-button" (click)="goBack()">
         <mat-icon>arrow_back</mat-icon>
       </button>
-      <h1>Meus Lugares</h1>
+      <h1>{{ 'creation.myPlaces.title' | translate }}</h1>
     </div>
     <p class="header-subtitle">
       @if (isLoading) {
-      Carregando...
-      } @else {
-      {{ places.length }} {{ places.length === 1 ? 'lugar' : 'lugares' }}
-      }
+        {{ 'creation.myPlaces.loading' | translate }}
+        } @else {
+        {{ places.length }} {{ places.length === 1 ? ('creation.myPlaces.place' | translate) : ('creation.myPlaces.places' | translate) }}
+        }
     </p>
   </header>
 
@@ -29,11 +29,11 @@
       <mat-menu #sortMenu="matMenu">
         <button mat-menu-item (click)="onSortChange('name')">
           <mat-icon>{{ sortBy === 'name' ? 'check' : '' }}</mat-icon>
-          Nome
+          {{ 'creation.myPlaces.name' | translate }}
         </button>
         <button mat-menu-item (click)="onSortChange('status')">
           <mat-icon>{{ sortBy === 'status' ? 'check' : '' }}</mat-icon>
-          Status
+          {{ 'creation.myPlaces.status' | translate }}
         </button>
       </mat-menu>
 
@@ -46,15 +46,15 @@
       <mat-menu #filterMenu="matMenu">
         <button mat-menu-item (click)="onFilterChange('all')">
           <mat-icon>{{ filterStatus === 'all' ? 'check' : '' }}</mat-icon>
-          Todos
+          {{ 'creation.myPlaces.all' | translate }}
         </button>
         <button mat-menu-item (click)="onFilterChange('open')">
           <mat-icon>{{ filterStatus === 'open' ? 'check' : '' }}</mat-icon>
-          Abertos
+          {{ 'creation.myPlaces.open' | translate }}
         </button>
         <button mat-menu-item (click)="onFilterChange('closed')">
           <mat-icon>{{ filterStatus === 'closed' ? 'check' : '' }}</mat-icon>
-          Fechados
+          {{ 'creation.myPlaces.closed' | translate }}
         </button>
       </mat-menu>
     </div>
@@ -75,14 +75,14 @@
       <mat-icon>place</mat-icon>
     </div>
     @if (filterStatus !== 'all') {
-    <h2>Nenhum lugar encontrado</h2>
-    <p>Tente ajustar os filtros</p>
+    <h2>{{ 'creation.myPlaces.noResults' | translate }}</h2>
+    <p>{{ 'creation.myPlaces.adjustFilters' | translate }}</p>
     <button mat-stroked-button (click)="onFilterChange('all')">
-      Limpar filtros
+      {{ 'creation.myPlaces.clearFilters' | translate }}
     </button>
     } @else {
-    <h2>Nenhum lugar cadastrado</h2>
-    <p>Crie seu primeiro lugar para aparecer aqui</p>
+    <h2>{{ 'creation.myPlaces.empty' | translate }}</h2>
+    <p>{{ 'creation.myPlaces.emptyHint' | translate }}</p>
     }
   </div>
   }

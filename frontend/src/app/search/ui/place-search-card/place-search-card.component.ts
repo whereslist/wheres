@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { PlaceSearchResultDto, GeneralResponseDto } from '../../data-access/model/general-response.dto';
 import { SearchCardBaseComponent } from '../search-card-base/search-card-base.component';
-import { TranslateService } from "@ngx-translate/core";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
 
 /**
  * Place-specific search card with warm, location-focused aesthetic.
@@ -13,6 +13,7 @@ import { TranslateService } from "@ngx-translate/core";
   selector: 'app-place-search-card',
   imports: [
     CommonModule,
+    TranslateModule,
     MatIconModule,
     SearchCardBaseComponent
   ],

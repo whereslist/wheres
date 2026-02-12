@@ -45,7 +45,7 @@
       <div class="info-item">
         <mat-icon>schedule</mat-icon>
         <span [class.status-open]="placeResult.isOpen" [class.status-closed]="!placeResult.isOpen">
-          {{ placeResult.isOpen ? 'Aberto' : 'Fechado' }}
+          {{ placeResult.isOpen ? ('search.card.open' | translate) : ('search.card.closed' | translate) }}
         </span>
       </div>
       }

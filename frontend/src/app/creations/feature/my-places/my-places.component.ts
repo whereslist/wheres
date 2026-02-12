@@ -9,7 +9,7 @@ import { PlaceService } from '../../../place/data-access/place.service';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 import { SelectionPlaceService } from '../../../place/data-access/selection-place.service';
 import { CreationCardComponent, CreationCardData } from '../../ui/creation-card/creation-card.component';
-import { TranslateService } from "@ngx-translate/core";
+import { TranslateService, TranslateModule } from "@ngx-translate/core";
 
 @Component({
   selector: 'my-place',
@@ -19,6 +19,7 @@ import { TranslateService } from "@ngx-translate/core";
     MatIconModule,
     MatProgressSpinnerModule,
     MatMenuModule,
+    TranslateModule,
     CreationCardComponent
   ],
   templateUrl: './my-places.component.html',

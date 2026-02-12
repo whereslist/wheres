@@ -39,7 +39,7 @@
     @if (isOpen !== undefined) {
       <span class="status-badge" [class.open]="isOpen" [class.closed]="!isOpen">
         <mat-icon>{{ isOpen ? 'check_circle' : 'cancel' }}</mat-icon>
-        {{ isOpen ? 'Aberto agora' : 'Fechado' }}
+        {{ isOpen ? ('search.card.openNow' | translate) : ('search.card.closed' | translate) }}
       </span>
     }
   </div>
@@ -55,7 +55,7 @@
     @if (category) {
       <div class="expanded-info-item">
         <mat-icon>category</mat-icon>
-        <span>Categoria: {{ category }}</span>
+        <span>{{ ('search.card.category' | translate) + ': ' + category }}</span>
       </div>
     }
   </div>

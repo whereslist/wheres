@@ -44,7 +44,7 @@
       @if (placeResult.isOpen !== undefined) {
       <div class="detail-chip" [class.open]="placeResult.isOpen" [class.closed]="!placeResult.isOpen">
         <mat-icon>access_time</mat-icon>
-        {{ placeResult.isOpen ? 'Aberto' : 'Fechado' }}
+        {{ placeResult.isOpen ? ('search.card.open' | translate) : ('search.card.closed' | translate) }}
       </div>
       }
       @if (placeResult.rating) {
