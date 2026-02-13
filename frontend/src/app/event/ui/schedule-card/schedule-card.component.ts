@@ -1,6 +1,7 @@
 import { Component, inject, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { AvatarComponent } from 'src/app/core/ui/avatar/avatar.component';
 
 export interface ScheduleItem {
   id?: string | null;
@@ -15,7 +16,7 @@ export interface ScheduleItem {
 
 @Component({
   selector: 'app-schedule-card',
-  imports: [MatIconModule],
+  imports: [MatIconModule, AvatarComponent],
   templateUrl: './schedule-card.component.html',
   styleUrls: ['./schedule-card.component.css']
 })

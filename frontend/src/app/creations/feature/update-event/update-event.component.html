@@ -31,7 +31,7 @@
     </div>
     <div class="preview-info">
       <h2>{{ event.profile.name }}</h2>
-      <p class="alias">&#64;{{ event.aliasName }}</p>
+      <p class="alias">&amp;{{ event.aliasName }}</p>
       @if (event.placeName) {
       <p class="place">
         <mat-icon>place</mat-icon>
@@ -207,101 +207,94 @@
       </h3>
 
       @if (scheduleArray.length === 0) {
-        <div class="schedule-empty">
-          <mat-icon>playlist_add</mat-icon>
-          <p>Nenhum item no cronograma</p>
-        </div>
+      <div class="sch-empty">
+        <span>Nenhum item adicionado</span>
+      </div>
       }
 
-      <div class="schedule-editor">
+      <div class="sch-list">
         @for (ctrl of scheduleArray.controls; track ctrl; let i = $index) {
-          <div class="schedule-item" [class.first]="i === 0">
-            <div class="schedule-item-header">
-              <span class="schedule-item-number">{{ i + 1 }}</span>
-              <div class="schedule-item-actions">
-                <button mat-icon-button (click)="moveUp(i)" [disabled]="i === 0" class="action-btn">
-                  <mat-icon>keyboard_arrow_up</mat-icon>
-                </button>
-                <button mat-icon-button (click)="moveDown(i)" [disabled]="i === (scheduleArray.length - 1)" class="action-btn">
-                  <mat-icon>keyboard_arrow_down</mat-icon>
-                </button>
-                <button mat-icon-button (click)="removeScheduleItem(i)" class="action-btn delete-btn">
-                  <mat-icon>close</mat-icon>
-                </button>
-              </div>
-            </div>
-
-            <mat-form-field appearance="outline" class="full-width">
+        <div class="sch-row">
+          <div class="sch-row-main">
+            <mat-form-field appearance="outline" class="sch-title-field">
               <mat-label>Titulo</mat-label>
-              <input matInput [formControl]="$any(ctrl.get('name'))" placeholder="Ex: Palestra principal" />
+              <input matInput [formControl]="$any(ctrl.get('name'))"
+                placeholder="Ex: Abertura, Palestra, Coffee break..." />
             </mat-form-field>
+            <div class="sch-row-actions">
+              <button mat-icon-button (click)="moveUp(i)" [disabled]="i === 0"
+                type="button"><mat-icon>arrow_upward</mat-icon></button>
+              <button mat-icon-button (click)="moveDown(i)" [disabled]="i === (scheduleArray.length - 1)"
+                type="button"><mat-icon>arrow_downward</mat-icon></button>
+              <button mat-icon-button (click)="removeScheduleItem(i)"
+                type="button"><mat-icon>delete_outline</mat-icon></button>
+            </div>
+          </div>
 
-            @if (isDescriptionExpanded(i)) {
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Descrição</mat-label>
-                <input matInput [formControl]="$any(ctrl.get('description'))" placeholder="Breve descrição" />
-              </mat-form-field>
-            } @else {
-              <button type="button" class="add-detail-link" (click)="toggleDescription(i)">
-                <mat-icon>add</mat-icon> Adicionar descrição
-              </button>
-            }
-
-            <div class="schedule-datetime-row">
-              <mat-form-field appearance="outline">
+          <div class="sch-row-fields">
+            <div class="sch-time-group">
+              <mat-form-field appearance="outline" class="sch-time-field">
                 <mat-label>Início</mat-label>
                 <input matInput type="datetime-local" [formControl]="$any(ctrl.get('startDateTime'))" />
               </mat-form-field>
-              <mat-form-field appearance="outline">
+              <span class="sch-time-sep">&ndash;</span>
+              <mat-form-field appearance="outline" class="sch-time-field">
                 <mat-label>Término</mat-label>
                 <input matInput type="datetime-local" [formControl]="$any(ctrl.get('endDateTime'))" />
               </mat-form-field>
             </div>
 
+            @if (isDescriptionExpanded(i)) {
             <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Pessoa (opcional)</mat-label>
-              <mat-icon matPrefix>person_search</mat-icon>
-              <input matInput [value]="ctrl.get('personName')!.value"
-                (focus)="focusedScheduleIndex = i"
-                (input)="onPersonInput(i, $any($event.target).value)"
-                (blur)="onPersonBlur(i, $any($event.target).value)"
-                [matAutocomplete]="personAuto"
-                placeholder="Buscar pessoa..." />
+              <mat-label>Descrição</mat-label>
+              <input matInput [formControl]="$any(ctrl.get('description'))" placeholder="Detalhes sobre este item" />
+            </mat-form-field>
+            }
 
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Responsável</mat-label>
+              <input matInput [value]="ctrl.get('personName')!.value" (focus)="focusedScheduleIndex = i"
+                (input)="onPersonInput(i, $any($event.target).value)"
+                (blur)="onPersonBlur(i, $any($event.target).value)" [matAutocomplete]="personAuto"
+                placeholder="Nome ou buscar pessoa cadastrada" />
               <mat-autocomplete #personAuto="matAutocomplete"
                 (optionSelected)="onPersonSelected(focusedScheduleIndex ?? 0, $event.option.value)">
                 @for (p of personSuggestions[focusedScheduleIndex ?? 0] || []; track p.aliasName) {
-                  <mat-option [value]="p">
-                    <div class="person-option">
-                      @if (p.photoUrl) {
-                        <img [src]="p.photoUrl" class="avatar-small" />
-                      }
-                      <span>{{ p.name }}</span>
-                      @if (p.aliasName) {
-                        <small class="person-alias">&#64;{{ p.aliasName }}</small>
-                      }
-                    </div>
-                  </mat-option>
+                <mat-option [value]="p">
+                  <div class="sch-person-option">
+                    @if (p.photoUrl) {
+                    <img [src]="p.photoUrl" class="sch-avatar" />
+                    }
+                    <span>{{ p.name }}</span>
+                    @if (p.aliasName) {
+                    <small class="sch-alias">&amp;{{ p.aliasName }}</small>
+                    }
+                  </div>
+                </mat-option>
                 }
               </mat-autocomplete>
             </mat-form-field>
 
             @if (selectedPersonDisplay[i]) {
-              <div class="person-chip">
-                <mat-icon>person</mat-icon>
-                <a [routerLink]="['/', selectedPersonDisplay[i].aliasName]">{{ selectedPersonDisplay[i].name }}</a>
-                <button mat-icon-button class="chip-remove" (click)="onPersonSelected(i, { aliasName: null, name: '' })">
-                  <mat-icon>close</mat-icon>
-                </button>
-              </div>
+            <div class="sch-person-tag">
+              <a [routerLink]="['/', selectedPersonDisplay[i].aliasName]">{{ selectedPersonDisplay[i].name }}</a>
+              <button mat-icon-button type="button" (click)="onPersonSelected(i, { aliasName: null, name: '' })">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
             }
           </div>
+
+          @if (!isDescriptionExpanded(i)) {
+          <button type="button" class="sch-add-detail" (click)="toggleDescription(i)">+ descrição</button>
+          }
+        </div>
         }
       </div>
 
-      <button mat-stroked-button type="button" (click)="addScheduleItem()" class="add-schedule-btn">
+      <button type="button" class="sch-add-btn" (click)="addScheduleItem()">
         <mat-icon>add</mat-icon>
-        Adicionar item
+        <span>Adicionar item</span>
       </button>
     </section>
 
