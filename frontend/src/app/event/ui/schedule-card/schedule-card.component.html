@@ -1,17 +1,27 @@
-<div class="schedule-entry" [class.last]="isLast">
+<div class="schedule-entry" [class.last]="isLast" [class.is-live]="isLive">
+
   <div class="time-sidebar">
-    <span class="time-label">{{ formattedTimeRange }}</span>
+    <span class="time-label" [class.duplicate]="isDuplicateTime">
+      {{ isDuplicateTime ? '»' : formattedTimeRange }}
+    </span>
   </div>
 
   <div class="timeline-track">
-    <div class="dot-indicator"></div>
+    <div class="dot-indicator">
+      @if (isLive) { <div class="pulse-ring"></div> }
+    </div>
     @if (!isLast) { <div class="vertical-line"></div> }
   </div>
 
   <div class="content-payload">
-    <div class="event-card">
+    <div [class.event-card]="item.description || item.personName"
+      [class.simple-item]="!item.description && !item.personName">
+
       <div class="text-content">
-        <h4 class="title">{{ item.name }}</h4>
+        <h4 class="title">
+          {{ item.name }}
+          @if (isLive) { <span class="live-badge">AGORA</span> }
+        </h4>
         @if (item.description) {
         <p class="description">{{ item.description }}</p>
         }
@@ -19,8 +29,7 @@
 
       @if (item.personName) {
       <div class="host-chip" (click)="navigateToPerson()" [class.interactive]="item.personAliasName">
-        <app-avatar [name]="item.personName" [photoUrl]="null" width="24px" height="24px" borderRadius="50%">
-        </app-avatar>
+        <app-avatar [name]="item.personName" width="24px" height="24px" borderRadius="50%"></app-avatar>
         <span class="host-name">{{ item.personName }}</span>
       </div>
       }

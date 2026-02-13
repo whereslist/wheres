@@ -125,3 +125,76 @@
   font-weight: 500;
   color: #475569;
 }
+
+/* Efeito de Vidro Sutil (Glassmorphism) */
+.event-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+/* Indicador de Status "Agora" */
+.schedule-entry.is-live .dot-indicator {
+  background: #22c55e;
+  /* Verde para indicar que o evento está rolando */
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+}
+
+/* Esconder horário repetido */
+.time-label.duplicate {
+  opacity: 0.3;
+}
+
+/* Efeito de Pulsação para eventos LIVE */
+.is-live .dot-indicator {
+  background: #22c55e !important;
+  /* Verde Sucesso */
+  transform: scale(1.2);
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #22c55e;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.live-badge {
+  font-size: 10px;
+  background: #22c55e;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* Itens Simples (Sem Card) */
+.simple-item {
+  padding: 4px 0;
+}
+
+.simple-item .title {
+  color: #64748b;
+  /* Mais discreto para check-ins, coffee breaks, etc */
+  font-weight: 500;
+}
+
+.time-label.duplicate {
+  color: #cbd5e1;
+  font-size: 1.2rem;
+}

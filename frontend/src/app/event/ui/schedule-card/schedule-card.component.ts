@@ -24,11 +24,20 @@ export class ScheduleCardComponent {
   @Input() item!: ScheduleItem;
   @Input() index: number = 0;
   @Input() isLast: boolean = false;
+  @Input() isDuplicateTime: boolean = false;
 
   private router = inject(Router);
 
   get hasTime(): boolean {
     return !!this.item.startDateTime;
+  }
+
+  get isLive(): boolean {
+    if (!this.item.startDateTime || !this.item.endDateTime) return false;
+    const now = new Date();
+    const start = new Date(this.item.startDateTime);
+    const end = new Date(this.item.endDateTime);
+    return now >= start && now <= end;
   }
 
   get formattedTimeRange(): string {
