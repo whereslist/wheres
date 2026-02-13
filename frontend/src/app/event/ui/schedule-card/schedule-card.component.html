@@ -1,29 +1,27 @@
-<div class="schedule-card" [class.last]="isLast">
-  <div class="timeline-container">
-    <div class="timeline-dot"></div>
-    @if (!isLast) {
-    <div class="timeline-line"></div>
-    }
+<div class="schedule-entry" [class.last]="isLast">
+  <div class="time-sidebar">
+    <span class="time-label">{{ formattedTimeRange }}</span>
   </div>
 
-  <div class="card-body">
-    <div class="time-column">
-      <span class="time-text">{{ formattedTimeRange }}</span>
-    </div>
+  <div class="timeline-track">
+    <div class="dot-indicator"></div>
+    @if (!isLast) { <div class="vertical-line"></div> }
+  </div>
 
-    <div class="content-box">
-      <div class="info-group">
-        <h4 class="item-title">{{ item.name }}</h4>
+  <div class="content-payload">
+    <div class="event-card">
+      <div class="text-content">
+        <h4 class="title">{{ item.name }}</h4>
         @if (item.description) {
-        <p class="item-description">{{ item.description }}</p>
+        <p class="description">{{ item.description }}</p>
         }
       </div>
 
       @if (item.personName) {
-      <div class="person-tag" (click)="navigateToPerson()" [class.clickable]="item.personAliasName">
-        <app-avatar [name]="item.personName" [photoUrl]="null" width="28px" height="28px" borderRadius="50%">
+      <div class="host-chip" (click)="navigateToPerson()" [class.interactive]="item.personAliasName">
+        <app-avatar [name]="item.personName" [photoUrl]="null" width="24px" height="24px" borderRadius="50%">
         </app-avatar>
-        <span class="person-label">{{ item.personName }}</span>
+        <span class="host-name">{{ item.personName }}</span>
       </div>
       }
     </div>
