@@ -40,6 +40,17 @@ export class ScheduleCardComponent {
     return now >= start && now <= end;
   }
 
+  get isPast(): boolean {
+    if (!this.item.endDateTime) return false;
+    return new Date() > new Date(this.item.endDateTime);
+  }
+
+  get isFuture(): boolean {
+    if (!this.item.startDateTime) return false;
+    return new Date() < new Date(this.item.startDateTime);
+  }
+
+
   get formattedTimeRange(): string {
     if (!this.item.startDateTime) return '';
     const start = new Date(this.item.startDateTime);
