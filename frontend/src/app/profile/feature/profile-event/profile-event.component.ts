@@ -1,4 +1,5 @@
-import { Component, effect, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from "@angular/router";
 import { ProfileComponent } from "../../ui/profile/profile.component";
 import { ProfileConfigModel } from "../../data-access/model/profile-config.model";
@@ -27,6 +28,7 @@ export class ProfileEventComponent implements OnInit {
   protected profileState = inject(ProfileStateService);
   private eventService = inject(EventService);
   private route = inject(ActivatedRoute);
+  private destroyRef = inject(DestroyRef);
   public ProfileTooth = ProfileTooth;
 
   private eventAliasName: string | null = null;
@@ -61,7 +63,7 @@ export class ProfileEventComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.data.subscribe(data => {
+    this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
       if (data['aliasType'] !== 'EVENT') {
         return;
       }

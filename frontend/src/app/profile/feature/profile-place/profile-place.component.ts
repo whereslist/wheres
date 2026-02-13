@@ -1,4 +1,5 @@
-import { Component, effect, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from "@angular/router";
 import { finalize, Observable } from 'rxjs';
 
@@ -32,6 +33,7 @@ export class ProfilePlaceComponent implements OnInit {
   private placeService = inject(PlaceService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
   public ProfileTooth = ProfileTooth;
   private aliasName!: string;
 
@@ -68,7 +70,7 @@ export class ProfilePlaceComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.data.subscribe(data => {
+    this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
       if (data['aliasType'] !== 'PLACE') {
         return;
       }
