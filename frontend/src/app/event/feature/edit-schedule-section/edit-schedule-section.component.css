@@ -82,6 +82,10 @@ h3 mat-icon {
   margin-top: 4px;
 }
 
+.sch-date-field {
+  width: 100%;
+}
+
 .sch-time-group {
   display: flex;
   align-items: center;

@@ -16,7 +16,7 @@
             </div>
           } @else {
             @for (item of scheduleItems(); track item.name; let last = $last) {
-              <app-schedule-card [item]="item" [index]="$index" [isLast]="last"></app-schedule-card>
+              <app-schedule-card [item]="item" [index]="$index" [isLast]="last" [showDate]="shouldShowDate($index)"></app-schedule-card>
             }
           }
         </div>

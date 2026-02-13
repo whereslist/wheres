@@ -30,15 +30,19 @@
         </div>
 
         <div class="sch-row-fields">
+          <mat-form-field appearance="outline" class="sch-date-field">
+            <mat-label>{{ 'editEvent.scheduleDate' | translate }}</mat-label>
+            <input matInput type="date" [formControl]="$any(ctrl.get('date'))" />
+          </mat-form-field>
           <div class="sch-time-group">
             <mat-form-field appearance="outline" class="sch-time-field">
               <mat-label>{{ 'editEvent.start' | translate }}</mat-label>
-              <input matInput type="datetime-local" [formControl]="$any(ctrl.get('startDateTime'))" />
+              <input matInput type="time" [formControl]="$any(ctrl.get('startTime'))" />
             </mat-form-field>
             <span class="sch-time-sep">&ndash;</span>
             <mat-form-field appearance="outline" class="sch-time-field">
               <mat-label>{{ 'editEvent.end' | translate }}</mat-label>
-              <input matInput type="datetime-local" [formControl]="$any(ctrl.get('endDateTime'))" />
+              <input matInput type="time" [formControl]="$any(ctrl.get('endTime'))" />
             </mat-form-field>
           </div>
 

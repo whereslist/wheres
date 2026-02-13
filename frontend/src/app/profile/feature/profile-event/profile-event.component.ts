@@ -80,6 +80,16 @@ export class ProfileEventComponent implements OnInit {
     });
   }
 
+  shouldShowDate(index: number): boolean {
+    const items = this.scheduleItems();
+    const current = items[index];
+    if (!current?.startDateTime) return false;
+    if (index === 0) return true;
+    const previous = items[index - 1];
+    if (!previous?.startDateTime) return true;
+    return current.startDateTime.substring(0, 10) !== previous.startDateTime.substring(0, 10);
+  }
+
   private onSchedulePanelActivated(): void {
     if (this.hasLoadedSchedule() || this.isLoadingSchedule()) return;
     if (!this.eventAliasName) return;
@@ -87,7 +97,12 @@ export class ProfileEventComponent implements OnInit {
     this.isLoadingSchedule.set(true);
     this.eventService.getSchedule(this.eventAliasName).subscribe({
       next: (items) => {
-        const sorted = [...items].sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0));
+        const sorted = [...items].sort((a, b) => {
+          if (a.startDateTime && b.startDateTime) {
+            return new Date(a.startDateTime).getTime() - new Date(b.startDateTime).getTime();
+          }
+          return (a.orderIndex ?? 0) - (b.orderIndex ?? 0);
+        });
         this.scheduleItems.set(sorted);
         this.hasLoadedSchedule.set(true);
         this.isLoadingSchedule.set(false);

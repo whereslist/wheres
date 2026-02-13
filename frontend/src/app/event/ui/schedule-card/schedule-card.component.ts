@@ -15,6 +15,7 @@ export class ScheduleCardComponent {
   @Input() index: number = 0;
   @Input() isLast: boolean = false;
   @Input() isDuplicateTime: boolean = false;
+  @Input() showDate: boolean = false;
 
   private router = inject(Router);
 

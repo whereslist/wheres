@@ -63,7 +63,8 @@
     <!-- Schedule -->
     <app-edit-schedule-section
       [initialSchedule]="scheduleData"
-      [saveSchedule]="saveSchedule">
+      [saveSchedule]="saveSchedule"
+      [eventStartDate]="event.startDate">
     </app-edit-schedule-section>
   } @else {
     <div class="error-container">

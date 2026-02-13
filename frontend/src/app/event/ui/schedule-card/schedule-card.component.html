@@ -2,6 +2,9 @@
 
   <!-- TIME COLUMN -->
   <div class="time-sidebar">
+    @if (showDate && formattedDate) {
+      <span class="date-label">{{ formattedDate }}</span>
+    }
     <span class="time-label" [class.duplicate]="isDuplicateTime">
       {{ isDuplicateTime ? '»' : formattedTimeRange }}
     </span>

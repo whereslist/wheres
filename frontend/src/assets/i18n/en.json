@@ -510,7 +510,8 @@
     "participantPlaceholder": "Name or search registered person",
     "addDescription": "description",
     "addScheduleItem": "Add item",
-    "scheduleDescPlaceholder": "Details about this item"
+    "scheduleDescPlaceholder": "Details about this item",
+    "scheduleDate": "Date"
   },
   "create": {
     "title": "Start Creating on Wheres",

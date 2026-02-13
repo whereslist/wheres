@@ -30,6 +30,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 export class EditScheduleSectionComponent implements OnInit {
   @Input() initialSchedule: ScheduleItemResponse[] = [];
   @Input() saveSchedule!: (items: any[]) => Observable<any>;
+  @Input() eventStartDate: string | null = null;
 
   private fb = inject(FormBuilder);
   private searchService = inject(SearchService);
@@ -49,15 +50,27 @@ export class EditScheduleSectionComponent implements OnInit {
     this.initializeForm();
   }
 
+  private splitDateTime(isoStr: string | null | undefined): { date: string; time: string } {
+    if (!isoStr) return { date: '', time: '' };
+    const trimmed = isoStr.substring(0, 16);
+    const [date, time] = trimmed.split('T');
+    return { date: date || '', time: time || '' };
+  }
+
   private initializeForm(): void {
     this.scheduleArray = this.fb.array(
-      this.initialSchedule.map(it => this.fb.group({
-        name: [it.name || '', Validators.required],
-        description: [it.description || ''],
-        startDateTime: [it.startDateTime || ''],
-        endDateTime: [it.endDateTime || ''],
-        orderIndex: [it.orderIndex ?? null]
-      }))
+      this.initialSchedule.map(it => {
+        const start = this.splitDateTime(it.startDateTime);
+        const end = this.splitDateTime(it.endDateTime);
+        return this.fb.group({
+          name: [it.name || '', Validators.required],
+          description: [it.description || ''],
+          date: [start.date],
+          startTime: [start.time],
+          endTime: [end.time],
+          orderIndex: [it.orderIndex ?? null]
+        });
+      })
     );
 
     this.expandedDescriptions.clear();
@@ -91,11 +104,19 @@ export class EditScheduleSectionComponent implements OnInit {
   }
 
   addScheduleItem(): void {
+    let defaultDate = '';
+    if (this.scheduleArray.length > 0) {
+      defaultDate = this.scheduleArray.at(this.scheduleArray.length - 1).get('date')?.value || '';
+    }
+    if (!defaultDate && this.eventStartDate) {
+      defaultDate = this.eventStartDate.substring(0, 10);
+    }
     const control = this.fb.group({
       name: ['', Validators.required],
       description: [''],
-      startDateTime: [''],
-      endDateTime: [''],
+      date: [defaultDate],
+      startTime: [''],
+      endTime: [''],
       orderIndex: [this.scheduleArray.length]
     });
     this.scheduleArray.push(control);
@@ -205,17 +226,22 @@ export class EditScheduleSectionComponent implements OnInit {
     }
 
     this.isSaving = true;
-    const items = this.scheduleArray.controls.map((c, idx) => ({
+    const items = this.scheduleArray.controls.map((c, idx) => {
+      const date = c.get('date')!.value;
+      const startTime = c.get('startTime')!.value;
+      const endTime = c.get('endTime')!.value;
+      return {
       name: c.get('name')!.value,
       description: c.get('description')!.value || null,
-      startDateTime: c.get('startDateTime')!.value || null,
-      endDateTime: c.get('endDateTime')!.value || null,
+      startDateTime: date && startTime ? `${date}T${startTime}` : null,
+      endDateTime: date && endTime ? `${date}T${endTime}` : null,
       orderIndex: idx,
       participants: (this.selectedParticipants[idx] || []).map(p => ({
         personAliasName: p.aliasName || null,
         personName: p.name || null
       }))
-    }));
+      };
+    });
 
     this.saveSchedule(items).subscribe({
       next: () => {

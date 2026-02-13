@@ -509,7 +509,8 @@
     "participantPlaceholder": "Nome ou buscar pessoa cadastrada",
     "addDescription": "descrição",
     "addScheduleItem": "Adicionar item",
-    "scheduleDescPlaceholder": "Detalhes sobre este item"
+    "scheduleDescPlaceholder": "Detalhes sobre este item",
+    "scheduleDate": "Data"
   },
   "create": {
     "title": "Comece a Criar no Wheres",
