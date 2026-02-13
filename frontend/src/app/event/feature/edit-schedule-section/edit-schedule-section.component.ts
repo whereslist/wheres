@@ -5,8 +5,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatChipsModule } from '@angular/material/chips';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { RouterModule } from '@angular/router';
 import { Observable } from 'rxjs';
 import { SearchService } from '../../../search/data-access/search.service';
 import { ScheduleItemResponse } from '../../data-access/model/event-profile-response';
@@ -21,7 +21,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
     MatFormFieldModule,
     MatInputModule,
     MatAutocompleteModule,
-    RouterModule,
+    MatChipsModule,
     TranslateModule
   ],
   templateUrl: './edit-schedule-section.component.html',

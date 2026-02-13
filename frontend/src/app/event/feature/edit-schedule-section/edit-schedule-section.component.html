@@ -50,30 +50,25 @@
             </mat-form-field>
           }
 
-          @if (selectedParticipants[i]?.length) {
-            <div class="sch-participants-list">
-              @for (p of selectedParticipants[i]; track p.name; let pi = $index) {
-                <div class="sch-person-tag">
-                  @if (p.aliasName) {
-                    <a [routerLink]="['/', p.aliasName]">{{ p.name }}</a>
-                  } @else {
-                    <span>{{ p.name }}</span>
-                  }
-                  <button mat-icon-button type="button" (click)="removeParticipant(i, pi)">
-                    <mat-icon>close</mat-icon>
-                  </button>
-                </div>
-              }
-            </div>
-          }
-
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>{{ 'editEvent.addParticipant' | translate }}</mat-label>
-            <input matInput #personInput (focus)="focusedScheduleIndex = i"
-              (input)="onPersonInput(i, $any($event.target).value)"
-              (blur)="onPersonBlur(i, personInput)"
+            <mat-chip-grid #chipGrid>
+              @for (p of selectedParticipants[i]; track p.name; let pi = $index) {
+                <mat-chip-row (removed)="removeParticipant(i, pi)">
+                  {{ p.name }}
+                  <button matChipRemove>
+                    <mat-icon>cancel</mat-icon>
+                  </button>
+                </mat-chip-row>
+              }
+            </mat-chip-grid>
+            <input matInput #personInput
+              [matChipInputFor]="chipGrid"
               [matAutocomplete]="personAuto"
-              [placeholder]="'editEvent.participantPlaceholder' | translate" />
+              [placeholder]="'editEvent.participantPlaceholder' | translate"
+              (focus)="focusedScheduleIndex = i"
+              (input)="onPersonInput(i, $any($event.target).value)"
+              (blur)="onPersonBlur(i, personInput)" />
             <mat-autocomplete #personAuto="matAutocomplete"
               (optionSelected)="addParticipant(focusedScheduleIndex ?? 0, $event.option.value); personInput.value = ''">
               @for (p of personSuggestions[focusedScheduleIndex ?? 0] || []; track p.aliasName) {
