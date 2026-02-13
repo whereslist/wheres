@@ -24,33 +24,21 @@ export class ScheduleCardComponent {
   }
 
   get isLive(): boolean {
-    if (!this.item.startDateTime || !this.item.endDateTime) return false;
-    const now = new Date();
-    const start = new Date(this.item.startDateTime);
-    const end = new Date(this.item.endDateTime);
-    return now >= start && now <= end;
+    return !!this.item.isLive;
   }
 
   get isPast(): boolean {
-    if (!this.item.endDateTime) return false;
-    return new Date() > new Date(this.item.endDateTime);
+    return !!this.item.isPast;
   }
 
   get isFuture(): boolean {
-    if (!this.item.startDateTime) return false;
-    return new Date() < new Date(this.item.startDateTime);
+    return this.hasTime && !this.isLive && !this.isPast;
   }
 
   get formattedTimeRange(): string {
     if (!this.item.startDateTime) return '';
     const start = new Date(this.item.startDateTime);
-    const startStr = start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    if (this.item.endDateTime) {
-      const end = new Date(this.item.endDateTime);
-      const endStr = end.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      return `${startStr} - ${endStr}`;
-    }
-    return startStr;
+    return start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
 
   get formattedDate(): string {

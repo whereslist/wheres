@@ -24,6 +24,7 @@ public record EventProfileResponseDTO(
         String placeName,
         String addressFormatted,
         AddressResponseDTO address,
+        String timezone,
         boolean isPast,
         boolean isFull,
         boolean isHappening,

@@ -36,6 +36,8 @@ export interface ScheduleItemResponse {
   endDateTime?: string | null;
   orderIndex?: number | null;
   participants?: ScheduleParticipant[];
+  isLive?: boolean;
+  isPast?: boolean;
 }
 
 export interface EventProfileResponse {
@@ -56,6 +58,7 @@ export interface EventProfileResponse {
   placeName: string | null;
   addressFormatted: string | null;
   address?: AddressResponseDTO;
+  timezone?: string | null;
   isPast: boolean;
   isFull: boolean;
   isHappening: boolean;

@@ -6,6 +6,7 @@ import com.wheres.api.event.application.dto.ScheduleItemResponseDTO;
 import com.wheres.api.event.application.dto.ScheduleParticipantDTO;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.domain.entity.ScheduleParticipant;
+import com.wheres.api.event.domain.model.EventStatus;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
@@ -14,6 +15,8 @@ import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 import java.util.*;
 import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.stream.Collectors;
 
 /**
@@ -46,6 +49,10 @@ public class EventPresenter {
 
         // Build address response DTO
         var addressDto = buildAddressResponseDTO(event);
+        var timezone = resolveTimezone(event);
+        LocalDateTime now = timezone != null
+                ? LocalDateTime.now(ZoneId.of(timezone))
+                : LocalDateTime.now();
 
         return new EventProfileResponseDTO(
             profileDto,
@@ -61,9 +68,10 @@ public class EventPresenter {
             event.getPlaceName(),
             event.getAddressFormatted(),
             addressDto,
-            event.isPastEvent(),
+            timezone,
+            computeIsPast(event, now),
             event.isFull(),
-            event.isHappening(),
+            computeIsHappening(event, now),
             isFollowing,
             isConfirmed,
             isFavorite
@@ -74,6 +82,11 @@ public class EventPresenter {
         if (event.getScheduleItems() == null || event.getScheduleItems().isEmpty()) {
             return Collections.emptyList();
         }
+
+        // Resolve "now" in the event's timezone (fallback to server timezone)
+        String tz = resolveTimezone(event);
+        ZoneId zoneId = (tz != null) ? ZoneId.of(tz) : ZoneId.systemDefault();
+        LocalDateTime nowInEventLocale = LocalDateTime.now(zoneId);
 
         // Collect all personAliasNames across all participants for batch lookup
         Set<String> aliasNames = event.getScheduleItems().stream()
@@ -105,13 +118,21 @@ public class EventPresenter {
                             })
                             .toList();
 
+                    boolean isLive = item.getStartDateTime() != null && item.getEndDateTime() != null
+                        && !nowInEventLocale.isBefore(item.getStartDateTime()) 
+                        && !nowInEventLocale.isAfter(item.getEndDateTime());
+                    boolean isPast = item.getEndDateTime() != null 
+                        && nowInEventLocale.isAfter(item.getEndDateTime());
+
                     return new ScheduleItemResponseDTO(
                             item.getName(),
                             item.getDescription(),
                             item.getStartDateTime(),
                             item.getEndDateTime(),
                             item.getOrderIndex(),
-                            participantDtos
+                            participantDtos,
+                            isLive,
+                            isPast
                     );
                 })
                 .toList();
@@ -161,6 +182,44 @@ public class EventPresenter {
                 countryDto,
                 regionDto
         );
+    }
+
+    private boolean computeIsPast(Event event, LocalDateTime now) {
+        if (event.getStatus() == EventStatus.FINISHED
+                || event.getStatus() == EventStatus.CANCELED) {
+            return true;
+        }
+        return event.getEndDate() != null && now.isAfter(event.getEndDate());
+    }
+
+    private boolean computeIsHappening(Event event, LocalDateTime now) {
+        if (event.getStatus() == EventStatus.ONGOING) {
+            return true;
+        }
+        if (event.getStartDate() == null) {
+            return false;
+        }
+        if (event.getStatus() == EventStatus.FINISHED
+                || event.getStatus() == EventStatus.CANCELED) {
+            return false;
+        }
+        boolean hasStarted = !now.isBefore(event.getStartDate());
+        boolean notEnded = event.getEndDate() == null || !now.isAfter(event.getEndDate());
+        return hasStarted && notEnded
+                && event.getStatus() == EventStatus.PUBLISHED;
+    }
+
+    private String resolveTimezone(Event event) {
+        var address = event.getAddress();
+        if (address == null && event.getPlace() != null) {
+            address = event.getPlace().getAddress();
+        }
+        if (address != null && address.getStreet() != null
+                && address.getStreet().getCity() != null
+                && address.getStreet().getCity().getTimeZone() != null) {
+            return address.getStreet().getCity().getTimeZone().getTimeZone();
+        }
+        return null;
     }
 
     private String generateSecurePhotoUrl(String photoPath) {

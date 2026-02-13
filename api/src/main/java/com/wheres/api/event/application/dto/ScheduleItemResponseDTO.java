@@ -9,5 +9,7 @@ public record ScheduleItemResponseDTO(
         LocalDateTime startDateTime,
         LocalDateTime endDateTime,
         Integer orderIndex,
-        List<ScheduleParticipantDTO> participants
+        List<ScheduleParticipantDTO> participants,
+        boolean isLive,
+        boolean isPast
 ) {}
