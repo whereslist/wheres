@@ -12,6 +12,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -79,14 +80,20 @@ public class UpdateEventDetailsUseCase {
         if (dto.schedule() != null) {
             var schedule = dto.schedule().stream().map(s -> {
                 var item = new com.wheres.api.event.domain.entity.ScheduleItem();
-                item.setId(s.id());
                 item.setName(s.name());
                 item.setDescription(s.description());
                 item.setStartDateTime(s.startDateTime());
                 item.setEndDateTime(s.endDateTime());
                 item.setOrderIndex(s.orderIndex());
-                    item.setPersonAliasName(s.personAliasName());
-                    item.setPersonName(s.personName());
+
+                List<com.wheres.api.event.domain.entity.ScheduleParticipant> participants =
+                        s.participants() == null ? List.of() :
+                        s.participants().stream().map(p ->
+                                new com.wheres.api.event.domain.entity.ScheduleParticipant(
+                                        p.personAliasName(), p.personName())
+                        ).toList();
+                item.setParticipants(participants);
+
                 return item;
             }).toList();
             event.setScheduleItems(schedule);

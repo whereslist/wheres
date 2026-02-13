@@ -73,9 +73,9 @@
   padding: 14px 16px;
   border: 1px solid #e2e8f0;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: flex-start;
-  gap: 16px;
+  gap: 10px;
   transition: border-color 0.15s ease;
 }
 
@@ -106,8 +106,15 @@
 }
 
 /* ================================
-   HOST CHIP
+   PARTICIPANTS
 ================================ */
+
+.participants-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
 
 .host-chip {
   display: flex;

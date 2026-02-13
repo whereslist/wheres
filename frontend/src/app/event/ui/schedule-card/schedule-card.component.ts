@@ -2,17 +2,7 @@ import { Component, inject, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { AvatarComponent } from 'src/app/core/ui/avatar/avatar.component';
-
-export interface ScheduleItem {
-  id?: string | null;
-  name: string;
-  description?: string | null;
-  startDateTime?: string | null;
-  endDateTime?: string | null;
-  orderIndex?: number | null;
-  personAliasName?: string | null;
-  personName?: string | null;
-}
+import { ScheduleItemResponse } from '../../data-access/model/event-profile-response';
 
 @Component({
   selector: 'app-schedule-card',
@@ -21,7 +11,7 @@ export interface ScheduleItem {
   styleUrls: ['./schedule-card.component.css']
 })
 export class ScheduleCardComponent {
-  @Input() item!: ScheduleItem;
+  @Input() item!: ScheduleItemResponse;
   @Input() index: number = 0;
   @Input() isLast: boolean = false;
   @Input() isDuplicateTime: boolean = false;
@@ -50,7 +40,6 @@ export class ScheduleCardComponent {
     return new Date() < new Date(this.item.startDateTime);
   }
 
-
   get formattedTimeRange(): string {
     if (!this.item.startDateTime) return '';
     const start = new Date(this.item.startDateTime);
@@ -69,9 +58,11 @@ export class ScheduleCardComponent {
     return start.toLocaleDateString([], { day: '2-digit', month: 'short' });
   }
 
-  navigateToPerson(): void {
-    if (this.item.personAliasName) {
-      this.router.navigate(['/', this.item.personAliasName]);
-    }
+  get hasParticipants(): boolean {
+    return !!this.item.participants && this.item.participants.length > 0;
+  }
+
+  navigateToPerson(aliasName: string): void {
+    this.router.navigate(['/', aliasName]);
   }
 }

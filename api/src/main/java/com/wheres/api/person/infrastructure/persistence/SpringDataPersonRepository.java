@@ -4,6 +4,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -22,4 +24,9 @@ public interface SpringDataPersonRepository extends JpaRepository<PersonEntity, 
            + "JOIN p.aliasEntity a "
            + "WHERE a.aliasName = :aliasName")
     Optional<UUID> findIdByAliasEntity_AliasName(@Param("aliasName") String aliasName);
+
+    @Query("SELECT p FROM PersonEntity p "
+           + "JOIN FETCH p.aliasEntity a "
+           + "WHERE a.aliasName IN :aliasNames")
+    List<PersonEntity> findAllByAliasNameIn(@Param("aliasNames") Collection<String> aliasNames);
 }

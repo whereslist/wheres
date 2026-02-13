@@ -6,6 +6,7 @@ import com.wheres.api.person.infrastructure.mapper.PersonMapper;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -48,6 +49,17 @@ public class JpaPersonRepository implements PersonRepository {
     @Override
     public List<Person> findAll() {
         return springDataPersonRepository.findAll()
+                .stream()
+                .map(personMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Person> findAllByAliasNameIn(Collection<String> aliasNames) {
+        if (aliasNames == null || aliasNames.isEmpty()) {
+            return List.of();
+        }
+        return springDataPersonRepository.findAllByAliasNameIn(aliasNames)
                 .stream()
                 .map(personMapper::toDomain)
                 .toList();

@@ -351,6 +351,12 @@
   margin-left: 2px;
 }
 
+.sch-participants-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .sch-person-tag {
   display: inline-flex;
   align-items: center;
@@ -360,6 +366,11 @@
   border: 1px solid #e0e0e0;
   border-radius: 20px;
   font-size: 13px;
+}
+
+.sch-person-tag span {
+  color: #1a1a1a;
+  font-weight: 500;
 }
 
 .sch-person-tag a {

@@ -10,7 +10,7 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { AsyncPipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { EventService, UpdateEventDetailsDto } from '../../../event/data-access/event.service';
-import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
+import { EventProfileResponse, ScheduleItemResponse } from '../../../event/data-access/model/event-profile-response';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 import { ActivatedRoute } from '@angular/router';
 import { CountryService } from '../../../country/data-access/country.service';
@@ -65,15 +65,18 @@ export class UpdateEventComponent implements OnInit {
   private translate = inject(TranslateService);
 
   event: EventProfileResponse | null = null;
+  scheduleData: ScheduleItemResponse[] = [];
   // FormArray-based schedule editor
   scheduleArray!: FormArray;
 
-  // person suggestions per schedule index
+  // person suggestions per schedule index (for autocomplete dropdown)
   personSuggestions: Array<Array<any>> = [];
-  // selected person display per index
-  selectedPersonDisplay: Array<any | null> = [];
+  // selected participants per schedule index (multiple participants per item)
+  selectedParticipants: Array<Array<{aliasName: string | null, name: string, photoUrl?: string}>> = [];
   // index of schedule item currently focused for person autocomplete
   focusedScheduleIndex: number | null = null;
+  // timer to delay blur so optionSelected can fire first
+  private blurTimer: any = null;
   editForm!: FormGroup;
   addressForm!: FormGroup;
   isLoading = true;
@@ -141,7 +144,19 @@ export class UpdateEventComponent implements OnInit {
       next: (event: EventProfileResponse) => {
         this.event = event;
         this.initializeForm();
-        this.isLoading = false;
+        // Load schedule separately
+        this.eventService.getSchedule(aliasName).subscribe({
+          next: (schedule) => {
+            this.scheduleData = schedule;
+            this.initializeScheduleForm();
+            this.isLoading = false;
+          },
+          error: () => {
+            this.scheduleData = [];
+            this.initializeScheduleForm();
+            this.isLoading = false;
+          }
+        });
       },
       error: () => {
         this.isLoading = false;
@@ -187,29 +202,31 @@ export class UpdateEventComponent implements OnInit {
 
     // Setup location search
     this.setupLocationSearch();
-    this.initializeScheduleForm();
   }
 
   private initializeScheduleForm(): void {
-    const initial = this.event?.schedule || [];
+    const initial = this.scheduleData;
     this.scheduleArray = this.fb.array(
       initial.map(it => this.fb.group({
-        id: [it.id || null],
         name: [it.name || '', Validators.required],
         description: [it.description || ''],
         startDateTime: [it.startDateTime || ''],
         endDateTime: [it.endDateTime || ''],
-        orderIndex: [it.orderIndex ?? null],
-        personAliasName: [it.personAliasName || null],
-        personName: [it.personName || '']
+        orderIndex: [it.orderIndex ?? null]
       }))
     );
 
-    // init suggestions arrays and expanded descriptions
+    // init suggestions arrays, participants, and expanded descriptions
     this.expandedDescriptions.clear();
-    for (let i = 0; i < this.scheduleArray.length; i++) {
+    this.selectedParticipants = [];
+    this.personSuggestions = [];
+    for (let i = 0; i < initial.length; i++) {
       this.personSuggestions[i] = [];
-      this.selectedPersonDisplay[i] = this.scheduleArray.at(i).get('personAliasName')!.value ? { name: this.scheduleArray.at(i).get('personName')!.value } : null;
+      this.selectedParticipants[i] = (initial[i].participants || []).map(p => ({
+        aliasName: p.aliasName || null,
+        name: p.name,
+        photoUrl: p.photoUrl || undefined
+      }));
     }
   }
 
@@ -498,18 +515,15 @@ export class UpdateEventComponent implements OnInit {
   addScheduleItem(): void {
     if (!this.scheduleArray) return;
     const control = this.fb.group({
-      id: [null],
       name: ['', Validators.required],
       description: [''],
       startDateTime: [''],
       endDateTime: [''],
-      orderIndex: [this.scheduleArray.length],
-      personAliasName: [null],
-      personName: ['']
+      orderIndex: [this.scheduleArray.length]
     });
     this.scheduleArray.push(control);
     this.personSuggestions.push([]);
-    this.selectedPersonDisplay.push(null);
+    this.selectedParticipants.push([]);
     this.scheduleDirty = true;
   }
 
@@ -517,7 +531,7 @@ export class UpdateEventComponent implements OnInit {
     if (!this.scheduleArray) return;
     this.scheduleArray.removeAt(index);
     this.personSuggestions.splice(index, 1);
-    this.selectedPersonDisplay.splice(index, 1);
+    this.selectedParticipants.splice(index, 1);
     this.expandedDescriptions.delete(index);
     this.scheduleDirty = true;
   }
@@ -532,6 +546,10 @@ export class UpdateEventComponent implements OnInit {
     const newFa = this.fb.array(arr.map(it => this.fb.group(it)));
     this.scheduleArray.clear();
     newFa.controls.forEach(c => this.scheduleArray.push(c));
+    // also swap participants
+    const tmpP = this.selectedParticipants[index - 1];
+    this.selectedParticipants[index - 1] = this.selectedParticipants[index];
+    this.selectedParticipants[index] = tmpP;
     this.scheduleDirty = true;
   }
 
@@ -558,20 +576,46 @@ export class UpdateEventComponent implements OnInit {
     });
   }
 
-  onPersonSelected(index: number, person: any): void {
-    const ctrl = this.scheduleArray.at(index);
-    ctrl.get('personAliasName')!.setValue(person.aliasName || null);
-    ctrl.get('personName')!.setValue(person.name || null);
-    this.selectedPersonDisplay[index] = person;
+  addParticipant(scheduleIndex: number, person: any): void {
+    // Cancel pending blur — user selected from autocomplete, so blur should not add free-text
+    if (this.blurTimer) {
+      clearTimeout(this.blurTimer);
+      this.blurTimer = null;
+    }
+    if (!this.selectedParticipants[scheduleIndex]) {
+      this.selectedParticipants[scheduleIndex] = [];
+    }
+    // Avoid duplicates
+    const exists = this.selectedParticipants[scheduleIndex].some(p =>
+      (p.aliasName && p.aliasName === person.aliasName) ||
+      (!p.aliasName && !person.aliasName && p.name === person.name)
+    );
+    if (!exists) {
+      this.selectedParticipants[scheduleIndex].push({
+        aliasName: person.aliasName || null,
+        name: person.name,
+        photoUrl: person.photoUrl
+      });
+      this.scheduleDirty = true;
+    }
+    this.personSuggestions[scheduleIndex] = [];
   }
 
-  onPersonBlur(index: number, typedValue: string): void {
-    const ctrl = this.scheduleArray.at(index);
-    // if no alias was selected, store typed name as free-text
-    if (!ctrl.get('personAliasName')!.value) {
-      ctrl.get('personName')!.setValue(typedValue || null);
-      this.selectedPersonDisplay[index] = null;
-    }
+  removeParticipant(scheduleIndex: number, participantIndex: number): void {
+    this.selectedParticipants[scheduleIndex].splice(participantIndex, 1);
+    this.scheduleDirty = true;
+  }
+
+  onPersonBlur(index: number, inputEl: HTMLInputElement): void {
+    const typedValue = inputEl.value;
+    // Delay to allow optionSelected (addParticipant) to fire first and cancel this
+    this.blurTimer = setTimeout(() => {
+      this.blurTimer = null;
+      if (typedValue && typedValue.trim()) {
+        this.addParticipant(index, { aliasName: null, name: typedValue.trim() });
+      }
+      inputEl.value = '';
+    }, 200);
   }
 
   saveChanges(): void {
@@ -612,14 +656,15 @@ export class UpdateEventComponent implements OnInit {
     // Always send schedule (even empty array, to allow clearing)
     if (this.scheduleArray) {
       updateDto.schedule = this.scheduleArray.controls.map((c, idx) => ({
-        id: c.get('id')!.value,
         name: c.get('name')!.value,
         description: c.get('description')!.value || null,
         startDateTime: c.get('startDateTime')!.value || null,
         endDateTime: c.get('endDateTime')!.value || null,
         orderIndex: idx,
-        personAliasName: c.get('personAliasName')!.value || null,
-        personName: c.get('personName')!.value || null
+        participants: (this.selectedParticipants[idx] || []).map(p => ({
+          personAliasName: p.aliasName || null,
+          personName: p.name || null
+        }))
       }));
     }
 
@@ -635,18 +680,6 @@ export class UpdateEventComponent implements OnInit {
           this.event.aliasName = formValue.aliasName;
           this.event.capacity = formValue.capacity;
           this.event.externalUrl = formValue.externalUrl;
-          if (this.scheduleArray) {
-            this.event.schedule = this.scheduleArray.controls.map((c, idx) => ({
-              id: c.get('id')!.value,
-              name: c.get('name')!.value,
-              description: c.get('description')!.value || null,
-              startDateTime: c.get('startDateTime')!.value || null,
-              endDateTime: c.get('endDateTime')!.value || null,
-              orderIndex: idx,
-              personAliasName: c.get('personAliasName')!.value || null,
-              personName: c.get('personName')!.value || null
-            }));
-          }
         }
         this.snackBar.open(this.translate.instant('editEvent.saveSuccess'), 'Ok', { duration: 3000 });
       },

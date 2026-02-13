@@ -1,5 +1,8 @@
 package com.wheres.api.shared.config;
 
+import com.wheres.api.account.domain.entity.Account;
+import com.wheres.api.account.domain.model.Role;
+import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.address.domain.repository.AddressRepository;
 import com.wheres.api.alias.domain.entity.Alias;
@@ -11,6 +14,8 @@ import com.wheres.api.country.domain.repository.CountryRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.model.PlaceFilter;
 import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
+import com.wheres.api.placeOwner.domain.repository.PlaceOwnerRepository;
 import com.wheres.api.region.domain.entity.Region;
 import com.wheres.api.region.domain.repository.RegionRepository;
 import org.slf4j.Logger;
@@ -69,23 +74,43 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
         private final CountryRepository countryRepository;
         private final RegionRepository regionRepository;
         private final AddressRepository addressRepository;
+        private final AccountRepository accountRepository;
+        private final PlaceOwnerRepository placeOwnerRepository;
 
         public DevPlaceDataInitializer(PlaceRepository placeRepository,
                                                                    CategoryRepository categoryRepository,
                                                                    CountryRepository countryRepository,
                                                                    RegionRepository regionRepository,
-                                                                   AddressRepository addressRepository) {
+                                                                   AddressRepository addressRepository,
+                                                                   AccountRepository accountRepository,
+                                                                   PlaceOwnerRepository placeOwnerRepository) {
                 this.placeRepository = placeRepository;
                 this.categoryRepository = categoryRepository;
                 this.countryRepository = countryRepository;
                 this.regionRepository = regionRepository;
                 this.addressRepository = addressRepository;
+                this.accountRepository = accountRepository;
+                this.placeOwnerRepository = placeOwnerRepository;
         }
 
     @Override
     @Transactional
     public void run(String... args) {
         logger.info("Checking test places...");
+
+        // Load accounts and create PlaceOwners
+        Account fredAccount = accountRepository.findByUsername("fred@mysterymachine.com").orElse(null);
+        Account velmaAccount = accountRepository.findByUsername("velma@mysterymachine.com").orElse(null);
+        Account shaggyAccount = accountRepository.findByUsername("shaggy@mysterymachine.com").orElse(null);
+
+        if (fredAccount == null || velmaAccount == null || shaggyAccount == null) {
+            logger.warn("Test accounts not found. Skipping place creation.");
+            return;
+        }
+
+        PlaceOwner fredOwner = getOrCreatePlaceOwner(fredAccount);
+        PlaceOwner velmaOwner = getOrCreatePlaceOwner(velmaAccount);
+        PlaceOwner shaggyOwner = getOrCreatePlaceOwner(shaggyAccount);
 
         Category detectiveAgency = categoryRepository.findById(DETECTIVE_AGENCY_CATEGORY_ID)
                 .orElseThrow(() -> new RuntimeException("Detective Agency category not found"));
@@ -115,7 +140,7 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
 
         // --- Commercial places ---
 
-        // Mystery Inc Headquarters (commercial)
+        // Mystery Inc Headquarters (commercial) - owned by Fred
         created += createIfNotExists(
                 "mysteryinc",
                 "Mystery Inc.",
@@ -124,10 +149,11 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Crystal Cove, CA",
-                PlaceFilter.builder().isCommercial(true).build()
+                PlaceFilter.builder().isCommercial(true).build(),
+                fredOwner
         );
 
-        // The Malt Shop - where Shaggy and Scooby eat (commercial)
+        // The Malt Shop - where Shaggy and Scooby eat (commercial) - owned by Shaggy
         created += createIfNotExists(
                 "themaltshop",
                 "The Malt Shop",
@@ -136,12 +162,13 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Crystal Cove, CA",
-                PlaceFilter.builder().isCommercial(true).build()
+                PlaceFilter.builder().isCommercial(true).build(),
+                shaggyOwner
         );
 
         // --- Residence ---
 
-        // Creepy Mansion - a typical Scooby-Doo haunted house (residence)
+        // Creepy Mansion - a typical Scooby-Doo haunted house (residence) - owned by Velma
         created += createIfNotExists(
                 "creepymansion",
                 "Creepy Old Mansion",
@@ -150,12 +177,13 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Outskirts of Crystal Cove, CA",
-                PlaceFilter.builder().isResidence(true).build()
+                PlaceFilter.builder().isResidence(true).build(),
+                velmaOwner
         );
 
         // --- Public space ---
 
-        // Crystal Cove Museum (commercial + public space)
+        // Crystal Cove Museum (commercial + public space) - owned by Velma
         Place museumPlace = createIfNotExistsAndReturn(
                 "crystalcovemuseum",
                 "Crystal Cove Museum",
@@ -164,11 +192,12 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Crystal Cove, CA",
-                PlaceFilter.builder().isCommercial(true).isPublicSpace(true).build()
+                PlaceFilter.builder().isCommercial(true).isPublicSpace(true).build(),
+                velmaOwner
         );
         if (museumPlace != null) created++;
 
-        // Scooby Snack Stand - inside the Museum (commercial, mobile - it's a cart!)
+        // Scooby Snack Stand - inside the Museum (commercial, mobile - it's a cart!) - owned by Shaggy
         if (museumPlace != null) {
             created += createIfNotExistsWithParent(
                     "scoobyssnackstand",
@@ -176,13 +205,14 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                     "Zoinks! Get your Scooby Snacks here! Located inside the Crystal Cove Museum.",
                     foodStand,
                     museumPlace,
-                    PlaceFilter.builder().isCommercial(true).isMobile(true).build()
+                    PlaceFilter.builder().isCommercial(true).isMobile(true).build(),
+                    shaggyOwner
             );
         }
 
         // --- Nature ---
 
-        // Crystal Cove Beach (nature + public space)
+        // Crystal Cove Beach (nature + public space) - owned by Fred
         created += createIfNotExists(
                 "crystalcovebeach",
                 "Crystal Cove Beach",
@@ -191,10 +221,11 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Crystal Cove Beach, CA",
-                PlaceFilter.builder().isNature(true).isPublicSpace(true).build()
+                PlaceFilter.builder().isNature(true).isPublicSpace(true).build(),
+                fredOwner
         );
 
-        // Spooky Island Forest (nature)
+        // Spooky Island Forest (nature) - owned by Velma
         created += createIfNotExists(
                 "spookyforest",
                 "Spooky Island Forest",
@@ -203,12 +234,13 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Spooky Island, Crystal Cove, CA",
-                PlaceFilter.builder().isNature(true).build()
+                PlaceFilter.builder().isNature(true).build(),
+                velmaOwner
         );
 
         // --- Mobile ---
 
-        // The Mystery Machine (mobile + commercial)
+        // The Mystery Machine (mobile + commercial) - owned by Fred
         created += createIfNotExists(
                 "mysterymachine",
                 "The Mystery Machine",
@@ -217,12 +249,13 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Crystal Cove, CA",
-                PlaceFilter.builder().isCommercial(true).isMobile(true).build()
+                PlaceFilter.builder().isCommercial(true).isMobile(true).build(),
+                fredOwner
         );
 
         // --- Public space ---
 
-        // Crystal Cove Town Square (public space)
+        // Crystal Cove Town Square (public space) - owned by Fred
         created += createIfNotExists(
                 "crystalcovesquare",
                 "Crystal Cove Town Square",
@@ -231,12 +264,13 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Town Square, Crystal Cove, CA",
-                PlaceFilter.builder().isPublicSpace(true).build()
+                PlaceFilter.builder().isPublicSpace(true).build(),
+                fredOwner
         );
 
         // --- Residence ---
 
-        // Rogers Residence (residence)
+        // Rogers Residence (residence) - owned by Shaggy
         created += createIfNotExists(
                 "rogersresidence",
                 "Rogers Residence",
@@ -245,7 +279,8 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Elm Street 42, Crystal Cove, CA",
-                PlaceFilter.builder().isResidence(true).build()
+                PlaceFilter.builder().isResidence(true).build(),
+                shaggyOwner
         );
 
                 if (created > 0) {
@@ -332,32 +367,34 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
         }
 
     private int createIfNotExists(String aliasName, String name, String description, Category category,
-                                   Country country, Region region, String formattedAddress, PlaceFilter filter) {
+                                   Country country, Region region, String formattedAddress, PlaceFilter filter,
+                                   PlaceOwner owner) {
         if (placeRepository.findByAliasName(aliasName).isPresent()) {
             return 0;
         }
-        Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null, filter);
+        Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null, filter, owner);
         logger.info("Created test place: {} with alias @{} in {}", place.getName(), place.getAliasName(), formattedAddress);
         return 1;
     }
 
     private Place createIfNotExistsAndReturn(String aliasName, String name, String description, Category category,
-                                              Country country, Region region, String formattedAddress, PlaceFilter filter) {
+                                              Country country, Region region, String formattedAddress, PlaceFilter filter,
+                                              PlaceOwner owner) {
         var existing = placeRepository.findByAliasName(aliasName);
         if (existing.isPresent()) {
             return existing.get();
         }
-        Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null, filter);
+        Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null, filter, owner);
         logger.info("Created test place: {} with alias @{} in {}", place.getName(), place.getAliasName(), formattedAddress);
         return place;
     }
 
     private int createIfNotExistsWithParent(String aliasName, String name, String description, Category category,
-                                            Place parentPlace, PlaceFilter filter) {
+                                            Place parentPlace, PlaceFilter filter, PlaceOwner owner) {
         if (placeRepository.findByAliasName(aliasName).isPresent()) {
             return 0;
         }
-        Place place = createTestPlaceWithParent(aliasName, name, description, category, parentPlace, filter);
+        Place place = createTestPlaceWithParent(aliasName, name, description, category, parentPlace, filter, owner);
         logger.info("Created test place: {} with alias @{} inside @{} (inherits address)",
                 place.getName(), place.getAliasName(), parentPlace.getAliasName());
         return 1;
@@ -365,7 +402,7 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
 
     private Place createTestPlace(String aliasName, String name, String description, Category category,
                                   Country country, Region region, String formattedAddress, Place parentPlace,
-                                  PlaceFilter filter) {
+                                  PlaceFilter filter, PlaceOwner owner) {
         Alias alias = Alias.builder()
                 .aliasName(aliasName)
                 .aliasType(AliasType.PLACE)
@@ -413,6 +450,7 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 .address(savedAddress)
                 .parentPlace(parentPlace)
                 .placeFilter(filter)
+                .placeOwner(owner)
                 .build();
 
         return placeRepository.save(place);
@@ -423,7 +461,8 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
      * Useful for places inside other places (e.g., food court in a mall).
      */
     private Place createTestPlaceWithParent(String aliasName, String name, String description,
-                                            Category category, Place parentPlace, PlaceFilter filter) {
+                                            Category category, Place parentPlace, PlaceFilter filter,
+                                            PlaceOwner owner) {
         Alias alias = Alias.builder()
                 .aliasName(aliasName)
                 .aliasType(AliasType.PLACE)
@@ -440,10 +479,26 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 .category(category)
                 .parentPlace(parentPlace)
                 .placeFilter(filter)
+                .placeOwner(owner)
                 .build();
 
         return placeRepository.save(place);
     }
 
-        
+    private PlaceOwner getOrCreatePlaceOwner(Account account) {
+        return placeOwnerRepository.findByAccountId(account.getId())
+                .orElseGet(() -> {
+                    PlaceOwner newOwner = PlaceOwner.builder()
+                            .account(account)
+                            .build();
+                    PlaceOwner saved = placeOwnerRepository.save(newOwner);
+                    // Assign ROLE_PLACE_OWNER if missing
+                    if (!account.getRoles().contains(Role.ROLE_PLACE_OWNER)) {
+                        account.addRole(Role.ROLE_PLACE_OWNER);
+                        accountRepository.save(account);
+                    }
+                    logger.info("Created PlaceOwner for account {}", account.getUsername());
+                    return saved;
+                });
+    }
 }

@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { EventProfileResponse } from './model/event-profile-response';
+import { EventProfileResponse, ScheduleItemResponse } from './model/event-profile-response';
 import { NewEventDto } from './model/new-event.dto';
 import { NewAddressDto } from "../../address/data-access/model/new-address.dto";
 
@@ -18,16 +18,16 @@ export interface UpdateEventDetailsDto {
   endDate?: string;
   capacity?: number;
   externalUrl?: string;
-  // Optional schedule items for the event. Each item should match the backend request shape.
   schedule?: Array<{
-    id?: string | null;
     name?: string;
     description?: string | null;
     startDateTime?: string | null;
     endDateTime?: string | null;
     orderIndex?: number | null;
-    personAliasName?: string | null;
-    personName?: string | null;
+    participants?: Array<{
+      personAliasName?: string | null;
+      personName?: string | null;
+    }>;
   }>;
 }
 
@@ -57,6 +57,10 @@ export class EventService {
 
   findByAliasName(aliasName: string): Observable<EventProfileResponse> {
     return this.httpClient.get<EventProfileResponse>(`${this.url}/public/events/by-alias/${aliasName}`);
+  }
+
+  getSchedule(aliasName: string): Observable<ScheduleItemResponse[]> {
+    return this.httpClient.get<ScheduleItemResponse[]>(`${this.url}/public/events/${aliasName}/schedule`);
   }
 
   create(record: NewEventDto): Observable<void> {

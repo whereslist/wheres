@@ -6,6 +6,8 @@ import lombok.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -42,10 +44,12 @@ public class ScheduleItemEntity implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "event_id")
     private EventEntity eventEntity;
-    
-    @Column(name = "person_alias_name")
-    private String personAliasName;
 
-    @Column(name = "person_name")
-    private String personName;
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(
+            name = "event_schedule_item_participants",
+            joinColumns = @JoinColumn(name = "schedule_item_id")
+    )
+    @OrderColumn(name = "participant_order")
+    private List<ScheduleItemParticipantEmbeddable> participants = new ArrayList<>();
 }

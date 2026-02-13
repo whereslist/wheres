@@ -6,8 +6,9 @@ import { ProfileData } from "../../data-access/model/profile-data";
 import { ProfileStateService } from "../../data-access/profile-state.service";
 import { ProfileTooth } from "../../data-access/model/profile-tooth.enum";
 import { EventService } from "../../../event/data-access/event.service";
+import { ScheduleItemResponse } from "../../../event/data-access/model/event-profile-response";
 import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
-import { ScheduleCardComponent, ScheduleItem } from "../../../event/ui/schedule-card/schedule-card.component";
+import { ScheduleCardComponent } from "../../../event/ui/schedule-card/schedule-card.component";
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
@@ -29,7 +30,8 @@ export class ProfileEventComponent implements OnInit {
   public ProfileTooth = ProfileTooth;
 
   hasLoadedSchedule = signal<boolean>(false);
-  scheduleItems = signal<ScheduleItem[]>([]);
+  isLoadingSchedule = signal<boolean>(false);
+  scheduleItems = signal<ScheduleItemResponse[]>([]);
 
   constructor() {
     effect(() => {
@@ -75,16 +77,24 @@ export class ProfileEventComponent implements OnInit {
   }
 
   private onSchedulePanelActivated(): void {
-    if (this.hasLoadedSchedule()) return;
+    if (this.hasLoadedSchedule() || this.isLoadingSchedule()) return;
 
     const data = this.profileState.data();
-    if (!data) return;
+    if (!data || !data.aliasName) return;
 
-    const schedule: ScheduleItem[] = (data.schedule || [])
-      .sort((a: ScheduleItem, b: ScheduleItem) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0));
-
-    this.scheduleItems.set(schedule);
-    this.hasLoadedSchedule.set(true);
+    this.isLoadingSchedule.set(true);
+    this.eventService.getSchedule(data.aliasName).subscribe({
+      next: (items) => {
+        const sorted = [...items].sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0));
+        this.scheduleItems.set(sorted);
+        this.hasLoadedSchedule.set(true);
+        this.isLoadingSchedule.set(false);
+      },
+      error: () => {
+        this.hasLoadedSchedule.set(true);
+        this.isLoadingSchedule.set(false);
+      }
+    });
   }
 
 }

@@ -23,6 +23,21 @@ export interface AddressResponseDTO {
   region?: AddressRegionDTO;
 }
 
+export interface ScheduleParticipant {
+  name: string;
+  aliasName?: string | null;
+  photoUrl?: string | null;
+}
+
+export interface ScheduleItemResponse {
+  name: string;
+  description?: string | null;
+  startDateTime?: string | null;
+  endDateTime?: string | null;
+  orderIndex?: number | null;
+  participants?: ScheduleParticipant[];
+}
+
 export interface EventProfileResponse {
   profile: {
     name: string;
@@ -47,14 +62,4 @@ export interface EventProfileResponse {
   isFollowing: boolean;
   isFavorite?: boolean;
   isConfirmed: boolean;
-  schedule?: Array<{
-    id?: string | null;
-    name: string;
-    description?: string | null;
-    startDateTime?: string | null;
-    endDateTime?: string | null;
-    orderIndex?: number | null;
-    personAliasName?: string | null;
-    personName?: string | null;
-  }>
 }

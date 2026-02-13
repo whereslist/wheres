@@ -6,7 +6,6 @@ import com.wheres.api.event.domain.model.EventType;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 /**
  * DTO for event profile response.
@@ -25,7 +24,6 @@ public record EventProfileResponseDTO(
         String placeName,
         String addressFormatted,
         AddressResponseDTO address,
-        List<ScheduleItemResponseDTO> schedule,
         boolean isPast,
         boolean isFull,
         boolean isHappening,

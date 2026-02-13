@@ -1,15 +1,13 @@
 package com.wheres.api.event.application.dto;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
+import java.util.List;
 
 public record ScheduleItemRequestDTO(
-        UUID id,
         String name,
         String description,
         LocalDateTime startDateTime,
         LocalDateTime endDateTime,
         Integer orderIndex,
-        String personAliasName,
-        String personName
+        List<ScheduleParticipantRequestDTO> participants
 ) {}

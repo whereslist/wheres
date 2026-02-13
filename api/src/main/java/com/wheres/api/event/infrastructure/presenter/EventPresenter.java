@@ -3,12 +3,16 @@ package com.wheres.api.event.infrastructure.presenter;
 import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.event.application.dto.EventProfileResponseDTO;
 import com.wheres.api.event.application.dto.ScheduleItemResponseDTO;
+import com.wheres.api.event.application.dto.ScheduleParticipantDTO;
 import com.wheres.api.event.domain.entity.Event;
+import com.wheres.api.event.domain.entity.ScheduleParticipant;
+import com.wheres.api.person.domain.entity.Person;
+import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
-import java.util.List;
+import java.util.*;
 import java.time.Duration;
 import java.util.stream.Collectors;
 
@@ -19,9 +23,11 @@ import java.util.stream.Collectors;
 public class EventPresenter {
 
     private final StorageGateway storageGateway;
+    private final PersonRepository personRepository;
 
-    public EventPresenter(StorageGateway storageGateway) {
+    public EventPresenter(StorageGateway storageGateway, PersonRepository personRepository) {
         this.storageGateway = storageGateway;
+        this.personRepository = personRepository;
     }
 
     public EventProfileResponseDTO toEventProfileResponseDTO(Event event, boolean isFollowing, boolean isConfirmed, boolean isFavorite) {
@@ -41,20 +47,6 @@ public class EventPresenter {
         // Build address response DTO
         var addressDto = buildAddressResponseDTO(event);
 
-        List<ScheduleItemResponseDTO> scheduleDtos = event.getScheduleItems() == null ? java.util.Collections.emptyList() :
-            event.getScheduleItems().stream()
-                .map(item -> new ScheduleItemResponseDTO(
-                    item.getId(),
-                    item.getName(),
-                    item.getDescription(),
-                    item.getStartDateTime(),
-                    item.getEndDateTime(),
-                    item.getOrderIndex(),
-                    item.getPersonAliasName(),
-                    item.getPersonName()
-                ))
-                .collect(Collectors.toList());
-
         return new EventProfileResponseDTO(
             profileDto,
             event.getAliasName(),
@@ -69,7 +61,6 @@ public class EventPresenter {
             event.getPlaceName(),
             event.getAddressFormatted(),
             addressDto,
-            scheduleDtos,
             event.isPastEvent(),
             event.isFull(),
             event.isHappening(),
@@ -77,6 +68,53 @@ public class EventPresenter {
             isConfirmed,
             isFavorite
         );
+    }
+
+    public List<ScheduleItemResponseDTO> buildScheduleItemDtos(Event event) {
+        if (event.getScheduleItems() == null || event.getScheduleItems().isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        // Collect all personAliasNames across all participants for batch lookup
+        Set<String> aliasNames = event.getScheduleItems().stream()
+                .flatMap(item -> item.getParticipants().stream())
+                .map(ScheduleParticipant::getPersonAliasName)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+
+        // Single batch query to resolve all persons
+        Map<String, Person> personMap = aliasNames.isEmpty() ? Collections.emptyMap() :
+                personRepository.findAllByAliasNameIn(aliasNames).stream()
+                        .collect(Collectors.toMap(Person::getAliasName, p -> p));
+
+        return event.getScheduleItems().stream()
+                .map(item -> {
+                    List<ScheduleParticipantDTO> participantDtos = item.getParticipants().stream()
+                            .map(p -> {
+                                if (p.getPersonAliasName() != null) {
+                                    Person person = personMap.get(p.getPersonAliasName());
+                                    if (person != null) {
+                                        String personPhotoUrl = person.getPhotoUrl() != null
+                                                ? generateSecurePhotoUrl(person.getPhotoUrl()) : null;
+                                        return new ScheduleParticipantDTO(
+                                                person.getName(), person.getAliasName(), personPhotoUrl);
+                                    }
+                                }
+                                // Unregistered participant or alias not found — use stored name
+                                return new ScheduleParticipantDTO(p.getPersonName(), p.getPersonAliasName(), null);
+                            })
+                            .toList();
+
+                    return new ScheduleItemResponseDTO(
+                            item.getName(),
+                            item.getDescription(),
+                            item.getStartDateTime(),
+                            item.getEndDateTime(),
+                            item.getOrderIndex(),
+                            participantDtos
+                    );
+                })
+                .toList();
     }
 
     private AddressResponseDTO buildAddressResponseDTO(Event event) {

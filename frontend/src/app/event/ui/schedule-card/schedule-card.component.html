@@ -32,11 +32,18 @@
         }
       </div>
 
-      @if (item.personName) {
-      <div class="host-chip" (click)="navigateToPerson()" [class.interactive]="item.personAliasName">
-        <app-avatar [name]="item.personName" width="24px" height="24px" borderRadius="50%">
-        </app-avatar>
-        <span class="host-name">{{ item.personName }}</span>
+      @if (hasParticipants) {
+      <div class="participants-row">
+        @for (participant of item.participants; track participant.name) {
+        <div class="host-chip"
+             (click)="participant.aliasName ? navigateToPerson(participant.aliasName) : null"
+             [class.interactive]="!!participant.aliasName">
+          <app-avatar [name]="participant.name" [photoUrl]="participant.photoUrl"
+                      width="24px" height="24px" borderRadius="50%">
+          </app-avatar>
+          <span class="host-name">{{ participant.name }}</span>
+        </div>
+        }
       </div>
       }
 

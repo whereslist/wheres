@@ -5,6 +5,8 @@ import lombok.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -25,8 +27,5 @@ public class ScheduleItem implements Serializable {
     private LocalDateTime startDateTime;
     private LocalDateTime endDateTime;
     private Integer orderIndex;
-    // optional person attached to this schedule item: either an aliasName (linked existing person)
-    // or a free-text personName provided by the editor
-    private String personAliasName;
-    private String personName;
+    private List<ScheduleParticipant> participants = new ArrayList<>();
 }

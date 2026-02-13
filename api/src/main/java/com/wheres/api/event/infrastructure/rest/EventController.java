@@ -2,6 +2,7 @@ package com.wheres.api.event.infrastructure.rest;
 
 import com.wheres.api.event.application.dto.EventProfileResponseDTO;
 import com.wheres.api.event.application.dto.NewEventDTO;
+import com.wheres.api.event.application.dto.ScheduleItemResponseDTO;
 import com.wheres.api.event.application.dto.UpdateEventAddressDTO;
 import com.wheres.api.event.application.dto.UpdateEventDetailsRequestDTO;
 import com.wheres.api.event.application.usecase.CancelEventParticipationUseCase;
@@ -12,7 +13,9 @@ import com.wheres.api.event.application.usecase.FindEventsByOwnerUseCase;
 import com.wheres.api.event.application.usecase.UpdateEventAddressUseCase;
 import com.wheres.api.event.application.usecase.UpdateEventDetailsUseCase;
 import com.wheres.api.event.application.usecase.UploadEventPhotoUseCase;
+import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.event.infrastructure.presenter.EventPresenter;
+import com.wheres.api.shared.exception.RecordNotFoundException;
 import com.wheres.api.shared.validation.annotation.ValidImageFile;
 import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
@@ -42,6 +45,7 @@ public class EventController {
     private final UploadEventPhotoUseCase uploadEventPhotoUseCase;
     private final ConfirmEventParticipationUseCase confirmEventParticipationUseCase;
     private final CancelEventParticipationUseCase cancelEventParticipationUseCase;
+    private final EventRepository eventRepository;
     private final EventPresenter eventPresenter;
 
     public EventController(
@@ -53,6 +57,7 @@ public class EventController {
             UploadEventPhotoUseCase uploadEventPhotoUseCase,
             ConfirmEventParticipationUseCase confirmEventParticipationUseCase,
             CancelEventParticipationUseCase cancelEventParticipationUseCase,
+            EventRepository eventRepository,
             EventPresenter eventPresenter) {
         this.createEventUseCase = createEventUseCase;
         this.findEventByAliasNameUseCase = findEventByAliasNameUseCase;
@@ -62,6 +67,7 @@ public class EventController {
         this.uploadEventPhotoUseCase = uploadEventPhotoUseCase;
         this.confirmEventParticipationUseCase = confirmEventParticipationUseCase;
         this.cancelEventParticipationUseCase = cancelEventParticipationUseCase;
+        this.eventRepository = eventRepository;
         this.eventPresenter = eventPresenter;
     }
 
@@ -71,6 +77,15 @@ public class EventController {
         var result = findEventByAliasNameUseCase.execute(aliasName);
         var dto = eventPresenter.toEventProfileResponseDTO(result.event(), result.isFollowing(), result.isConfirmed(), result.isFavorite());
         return ResponseEntity.ok(dto);
+    }
+
+    @GetMapping("/public/events/{aliasName}/schedule")
+    public ResponseEntity<List<ScheduleItemResponseDTO>> getEventSchedule(
+            @PathVariable() @NotBlank String aliasName) {
+        var event = eventRepository.findByAliasName(aliasName)
+                .orElseThrow(() -> new RecordNotFoundException(aliasName));
+        var dtos = eventPresenter.buildScheduleItemDtos(event);
+        return ResponseEntity.ok(dtos);
     }
 
     @GetMapping("/private/events")
