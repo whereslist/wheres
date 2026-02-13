@@ -33,8 +33,8 @@ export class PersonSearchCardComponent implements OnChanges {
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
 
-  // Teal theme for people - social and friendly
-  personColor = '#00BFA5';
+  // Light blue theme for people - social and friendly
+  personColor = '#00bfff';
 
   // Local state for follower count adjustment
   private followerCountAdjustment = signal(0);
