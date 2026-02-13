@@ -1,0 +1,27 @@
+<section class="photo-card">
+  <div class="preview-photo" (click)="openPhotoUpload()">
+    @if (photoUrl) {
+      <img [src]="photoUrl" [alt]="name" />
+    } @else {
+      <mat-icon class="placeholder-icon">add_a_photo</mat-icon>
+    }
+    <div class="photo-overlay">
+      <mat-icon>camera_alt</mat-icon>
+      <span>Alterar foto</span>
+    </div>
+    <input #fileInput type="file" accept="image/*" hidden (change)="onFileSelected($event)" />
+  </div>
+  <div class="preview-info">
+    <h2>{{ name }}</h2>
+    <p class="alias">&amp;{{ aliasName }}</p>
+    @if (subtitle) {
+      <p class="subtitle">
+        <mat-icon>place</mat-icon>
+        {{ subtitle }}
+      </p>
+    }
+    @if (secondaryText) {
+      <p class="secondary">{{ secondaryText }}</p>
+    }
+  </div>
+</section>

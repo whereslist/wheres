@@ -1,0 +1,41 @@
+.edit-section {
+  padding: 20px;
+  background: var(--mat-app-surface, #ffffff);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--mat-app-on-surface, rgba(0, 0, 0, 0.87));
+}
+
+h3 mat-icon {
+  color: var(--mat-primary-color, #3f51b5);
+}
+
+.section-save {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.section-save button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

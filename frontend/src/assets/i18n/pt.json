@@ -12,7 +12,9 @@
     "less": "Menos",
     "more": "Mais",
     "about": "Sobre",
-    "create": "Criar"
+    "create": "Criar",
+    "favorites": "Favoritos",
+    "categories": "Categorias"
   },
   "auth": {
     "login": {
@@ -427,7 +429,25 @@
     "hoursSuccess": "Horários atualizados com sucesso!",
     "hoursError": "Erro ao atualizar horários",
     "saveSuccess": "Alterações salvas com sucesso!",
-    "saveError": "Erro ao salvar alterações"
+    "saveError": "Erro ao salvar alterações",
+    "name": "Nome do lugar",
+    "isPublicSpace": "É público"
+  },
+  "editAddress": {
+    "title": "Localização",
+    "hintUnified": "Busque um lugar cadastrado ou digite um endereço:",
+    "hintGeocoding": "Selecione país, estado e busque o novo endereço:",
+    "country": "País",
+    "selectCountry": "Selecione o país",
+    "region": "Estado",
+    "selectRegion": "Selecione o estado",
+    "searchLocation": "Buscar local",
+    "searchPlaceholder": "Buscar lugar cadastrado ou endereço...",
+    "searchHint": "Selecione país e estado primeiro",
+    "save": "Salvar localização",
+    "selectLocation": "Selecione um local válido",
+    "success": "Localização atualizada com sucesso!",
+    "error": "Erro ao atualizar localização"
   },
   "editEvent": {
     "loading": "Carregando...",
@@ -474,7 +494,22 @@
     "saveSuccess": "Alterações salvas com sucesso!",
     "saveError": "Erro ao salvar alterações",
     "formInvalid": "Preencha todos os campos obrigatórios",
-    "scheduleItemNameRequired": "Cada item do cronograma precisa de um título"
+    "scheduleItemNameRequired": "Cada item do cronograma precisa de um título",
+    "name": "Nome do evento",
+    "startDate": "Data/Hora de início",
+    "endDate": "Data/Hora de término",
+    "capacity": "Capacidade máxima",
+    "schedule": "Cronograma",
+    "noScheduleItems": "Nenhum item adicionado",
+    "scheduleTitle": "Título",
+    "scheduleTitlePlaceholder": "Ex: Abertura, Palestra, Coffee break...",
+    "start": "Início",
+    "end": "Término",
+    "addParticipant": "Adicionar participante",
+    "participantPlaceholder": "Nome ou buscar pessoa cadastrada",
+    "addDescription": "descrição",
+    "addScheduleItem": "Adicionar item",
+    "scheduleDescPlaceholder": "Detalhes sobre este item"
   },
   "create": {
     "title": "Comece a Criar no Wheres",

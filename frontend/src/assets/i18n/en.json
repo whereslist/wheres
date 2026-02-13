@@ -12,7 +12,9 @@
     "less": "Less",
     "more": "More",
     "about": "About",
-    "create": "Create"
+    "create": "Create",
+    "favorites": "Favorites",
+    "categories": "Categories"
   },
   "auth": {
     "login": {
@@ -428,7 +430,25 @@
     "hoursSuccess": "Hours updated successfully!",
     "hoursError": "Error updating hours",
     "saveSuccess": "Changes saved successfully!",
-    "saveError": "Error saving changes"
+    "saveError": "Error saving changes",
+    "name": "Place name",
+    "isPublicSpace": "Is public"
+  },
+  "editAddress": {
+    "title": "Location",
+    "hintUnified": "Search for a registered place or enter an address:",
+    "hintGeocoding": "Select country, state and search for the new address:",
+    "country": "Country",
+    "selectCountry": "Select country",
+    "region": "State",
+    "selectRegion": "Select state",
+    "searchLocation": "Search location",
+    "searchPlaceholder": "Search registered place or address...",
+    "searchHint": "Select country and state first",
+    "save": "Save location",
+    "selectLocation": "Select a valid location",
+    "success": "Location updated successfully!",
+    "error": "Error updating location"
   },
   "editEvent": {
     "loading": "Loading...",
@@ -475,7 +495,22 @@
     "saveSuccess": "Changes saved successfully!",
     "saveError": "Error saving changes",
     "formInvalid": "Please fill in all required fields",
-    "scheduleItemNameRequired": "Each schedule item needs a title"
+    "scheduleItemNameRequired": "Each schedule item needs a title",
+    "name": "Event name",
+    "startDate": "Start date/time",
+    "endDate": "End date/time",
+    "capacity": "Maximum capacity",
+    "schedule": "Schedule",
+    "noScheduleItems": "No items added",
+    "scheduleTitle": "Title",
+    "scheduleTitlePlaceholder": "E.g.: Opening, Talk, Coffee break...",
+    "start": "Start",
+    "end": "End",
+    "addParticipant": "Add participant",
+    "participantPlaceholder": "Name or search registered person",
+    "addDescription": "description",
+    "addScheduleItem": "Add item",
+    "scheduleDescPlaceholder": "Details about this item"
   },
   "create": {
     "title": "Start Creating on Wheres",
@@ -616,10 +651,10 @@
       "descriptionLabel": "Description"
     },
     "updateAliasName": {
-      "title": "Update nickname",
-      "description": "Nickname is the public information used for people to find you on Wheres.",
-      "footer": "When saved, you'll be found by your new nickname.",
-      "aliasName": "Nickname"
+      "title": "Update alias",
+      "description": "Alias is the public information used for people to find you on Wheres.",
+      "footer": "When saved, you'll be found by your new alias.",
+      "aliasName": "Alias"
     },
     "updateGender": {
       "title": "Update gender",
@@ -662,8 +697,8 @@
       "description": "Description",
       "changeName": "Change name",
       "changeDescription": "Change description",
-      "changeAlias": "Change nickname",
-      "alias": "Nickname",
+      "changeAlias": "Change alias",
+      "alias": "Alias",
       "otherInfo": "Other information",
       "accountCreatedAt": "Account created on:"
     }

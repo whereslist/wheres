@@ -1,0 +1,31 @@
+<section class="edit-section">
+  <h3>
+    @if (sectionIcon) {
+      <mat-icon>{{ sectionIcon }}</mat-icon>
+    }
+    {{ sectionTitle }}
+  </h3>
+
+  @if (isFormMode) {
+    <form [formGroup]="formManager.form" (ngSubmit)="submit()">
+      <app-reusable-form
+        [form]="formManager.form"
+        [fields]="cachedFields"
+        (photoSelected)="formManager.handlePhotoSelection($event)">
+      </app-reusable-form>
+      <div class="section-save">
+        <button mat-stroked-button color="primary" type="submit"
+          [disabled]="!formManager.form.dirty || isSaving">
+          @if (isSaving) {
+            <mat-icon class="spin">sync</mat-icon>
+          } @else {
+            <mat-icon>save</mat-icon>
+          }
+          {{ 'form.save' | translate }}
+        </button>
+      </div>
+    </form>
+  } @else {
+    <ng-content></ng-content>
+  }
+</section>

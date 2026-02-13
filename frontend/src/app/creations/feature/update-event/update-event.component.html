@@ -1,333 +1,75 @@
-<!-- Edit Event Page - Clean Airbnb-style layout -->
 <div class="edit-page">
   @if (isLoading) {
-  <div class="loading-container">
-    <p>Carregando...</p>
-  </div>
+    <div class="loading-container">
+      <p>{{ 'editEvent.loading' | translate }}</p>
+    </div>
   } @else if (event) {
-  <!-- Header -->
-  <header class="edit-header">
-    <div class="header-left">
-      <button mat-icon-button (click)="goBack()" aria-label="Voltar">
-        <mat-icon>arrow_back</mat-icon>
-      </button>
-      <h1>Editar evento</h1>
-    </div>
-  </header>
-
-  <!-- Event Preview Card -->
-  <section class="event-preview">
-    <div class="preview-photo" (click)="openPhotoUpload()">
-      @if (event.profile.photoUrl) {
-      <img [src]="event.profile.photoUrl" [alt]="event.profile.name" />
-      } @else {
-      <mat-icon class="placeholder-icon">add_a_photo</mat-icon>
-      }
-      <div class="photo-overlay">
-        <mat-icon>camera_alt</mat-icon>
-        <span>Alterar foto</span>
+    <!-- Header -->
+    <header class="edit-header">
+      <div class="header-left">
+        <button mat-icon-button (click)="goBack()" [attr.aria-label]="'editEvent.back' | translate">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h1>{{ 'editEvent.title' | translate }}</h1>
       </div>
-      <input #fileInput type="file" accept="image/*" hidden (change)="onPhotoSelected($event)" />
-    </div>
-    <div class="preview-info">
-      <h2>{{ event.profile.name }}</h2>
-      <p class="alias">&amp;{{ event.aliasName }}</p>
-      @if (event.placeName) {
-      <p class="place">
-        <mat-icon>place</mat-icon>
-        {{ event.placeName }}
-      </p>
-      }
-      @if (event.addressFormatted) {
-      <p class="address">{{ event.addressFormatted }}</p>
-      }
-    </div>
-  </section>
+    </header>
 
-  <!-- Edit Form -->
-  <form [formGroup]="editForm" class="edit-form">
-    <!-- Basic Info Section -->
-    <section class="edit-section">
-      <h3>
-        <mat-icon>info</mat-icon>
-        Informações básicas
-      </h3>
+    <!-- Photo Card -->
+    <app-edit-photo-card
+      [photoUrl]="event.profile.photoUrl"
+      [name]="event.profile.name"
+      [aliasName]="event.aliasName"
+      [subtitle]="event.placeName"
+      [secondaryText]="event.addressFormatted"
+      (photoSelected)="uploadPhoto($event)">
+    </app-edit-photo-card>
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Nome do evento</mat-label>
-        <input matInput formControlName="name" placeholder="Ex: Festa de Aniversário" />
-        @if (editForm.get('name')?.hasError('required')) {
-        <mat-error>O nome é obrigatório</mat-error>
-        }
-      </mat-form-field>
+    <!-- Basic Info -->
+    <app-edit-section
+      [sectionTitle]="'editEvent.basicInfo' | translate"
+      sectionIcon="info"
+      [formConfig]="basicInfoConfig"
+      [initialData]="basicInfoData"
+      [saveData]="saveBasicInfo">
+    </app-edit-section>
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Alias (identificador único)</mat-label>
-        <input matInput formControlName="aliasName" placeholder="Ex: festa-aniversario-2025" />
-        <mat-hint>Este é o identificador único do evento na URL</mat-hint>
-        @if (editForm.get('aliasName')?.hasError('required')) {
-        <mat-error>O alias é obrigatório</mat-error>
-        }
-      </mat-form-field>
+    <!-- Location -->
+    <app-edit-address-section
+      searchMode="unified"
+      [existingAddress]="event.address"
+      [existingPlaceName]="event.placeName"
+      [existingAddressFormatted]="event.addressFormatted"
+      [saveAddress]="saveAddress">
+    </app-edit-address-section>
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Descrição</mat-label>
-        <textarea matInput formControlName="description" rows="3" placeholder="Descreva seu evento..."></textarea>
-      </mat-form-field>
-    </section>
+    <!-- Date & Time -->
+    <app-edit-section
+      [sectionTitle]="'editEvent.dateTime' | translate"
+      sectionIcon="schedule"
+      [formConfig]="dateTimeConfig"
+      [initialData]="dateTimeData"
+      [saveData]="saveDateTime">
+    </app-edit-section>
 
-    <!-- Location Section -->
-    <section class="edit-section">
-      <h3>
-        <mat-icon>location_on</mat-icon>
-        Localização
-      </h3>
+    <!-- Additional Details -->
+    <app-edit-section
+      [sectionTitle]="'editEvent.additionalDetails' | translate"
+      sectionIcon="settings"
+      [formConfig]="additionalDetailsConfig"
+      [initialData]="additionalDetailsData"
+      [saveData]="saveAdditionalDetails">
+    </app-edit-section>
 
-      <!-- Current Location Display -->
-      @if (event.placeName || event.addressFormatted) {
-      <div class="current-address">
-        <mat-icon>place</mat-icon>
-        <div>
-          @if (event.placeName) {
-          <strong>{{ event.placeName }}</strong>
-          }
-          @if (event.addressFormatted) {
-          <span>{{ event.addressFormatted }}</span>
-          }
-        </div>
-      </div>
-      }
-
-      <p class="section-hint">Busque um lugar cadastrado ou digite um endereço:</p>
-
-      <!-- Country Autocomplete -->
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>País</mat-label>
-        <input matInput [formControl]="countryControl" [matAutocomplete]="countryAuto" placeholder="Selecione o país" />
-        <mat-autocomplete #countryAuto="matAutocomplete" [displayWith]="displayCountry"
-          (optionSelected)="onCountrySelected($event.option.value)">
-          @for (country of filteredCountries$ | async; track country.countryCode) {
-          <mat-option [value]="country">{{ country.name }}</mat-option>
-          }
-        </mat-autocomplete>
-        <mat-icon matPrefix>flag</mat-icon>
-      </mat-form-field>
-
-      <!-- Region Autocomplete -->
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Estado</mat-label>
-        <input matInput [formControl]="regionControl" [matAutocomplete]="regionAuto" placeholder="Selecione o estado" />
-        <mat-autocomplete #regionAuto="matAutocomplete" [displayWith]="displayRegion"
-          (optionSelected)="onRegionSelected($event.option.value)">
-          @for (region of filteredRegions$ | async; track region.regionShortCode) {
-          <mat-option [value]="region">{{ region.name }}</mat-option>
-          }
-        </mat-autocomplete>
-        <mat-icon matPrefix>map</mat-icon>
-      </mat-form-field>
-
-      <!-- Location Search Autocomplete (Places + Addresses) -->
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Buscar local</mat-label>
-        <input matInput [formControl]="locationControl" [matAutocomplete]="locationAuto"
-          (input)="onLocationInput($event)" placeholder="Buscar lugar cadastrado ou endereço..." />
-        <mat-autocomplete #locationAuto="matAutocomplete" [displayWith]="displayLocation"
-          (optionSelected)="onLocationSelected($event.option.value)">
-          @for (location of locationSuggestions$ | async; track location.displayName) {
-          <mat-option [value]="location">
-            <div class="location-option">
-              <mat-icon>{{ location.isPlace ? 'store' : 'place' }}</mat-icon>
-              <span>{{ location.displayName }}</span>
-            </div>
-          </mat-option>
-          }
-        </mat-autocomplete>
-        <mat-icon matPrefix>search</mat-icon>
-        <mat-hint>Busca lugares cadastrados e endereços (selecione país e estado primeiro)</mat-hint>
-      </mat-form-field>
-
-      <!-- Save Location Button -->
-      <button mat-stroked-button color="primary" type="button" [disabled]="!selectedLocation || isSavingAddress"
-        (click)="saveAddress()">
-        @if (isSavingAddress) {
-        <ng-container>
-          <mat-icon class="spin">sync</mat-icon>
-          Salvando...
-        </ng-container>
-        } @else {
-        <ng-container>
-          <mat-icon>save</mat-icon>
-          Salvar nova localização
-        </ng-container>
-        }
-      </button>
-    </section>
-
-    <!-- Date/Time Section -->
-    <section class="edit-section">
-      <h3>
-        <mat-icon>schedule</mat-icon>
-        Data e Horário
-      </h3>
-
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Data/Hora de início</mat-label>
-        <input matInput type="datetime-local" formControlName="startDate" />
-      </mat-form-field>
-
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Data/Hora de término</mat-label>
-        <input matInput type="datetime-local" formControlName="endDate" />
-      </mat-form-field>
-    </section>
-
-    <!-- Details Section -->
-    <section class="edit-section">
-      <h3>
-        <mat-icon>settings</mat-icon>
-        Detalhes adicionais
-      </h3>
-
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Capacidade máxima</mat-label>
-        <input matInput type="number" formControlName="capacity" placeholder="Número de participantes" />
-      </mat-form-field>
-
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>URL externa</mat-label>
-        <input matInput formControlName="externalUrl" placeholder="https://..." />
-      </mat-form-field>
-    </section>
-
-    <!-- Schedule editor -->
-    <section class="edit-section">
-      <h3>
-        <mat-icon>event_note</mat-icon>
-        Cronograma
-      </h3>
-
-      @if (scheduleArray.length === 0) {
-      <div class="sch-empty">
-        <span>Nenhum item adicionado</span>
-      </div>
-      }
-
-      <div class="sch-list">
-        @for (ctrl of scheduleArray.controls; track ctrl; let i = $index) {
-        <div class="sch-row">
-          <div class="sch-row-main">
-            <mat-form-field appearance="outline" class="sch-title-field">
-              <mat-label>Titulo</mat-label>
-              <input matInput [formControl]="$any(ctrl.get('name'))"
-                placeholder="Ex: Abertura, Palestra, Coffee break..." />
-            </mat-form-field>
-            <div class="sch-row-actions">
-              <button mat-icon-button (click)="moveUp(i)" [disabled]="i === 0"
-                type="button"><mat-icon>arrow_upward</mat-icon></button>
-              <button mat-icon-button (click)="moveDown(i)" [disabled]="i === (scheduleArray.length - 1)"
-                type="button"><mat-icon>arrow_downward</mat-icon></button>
-              <button mat-icon-button (click)="removeScheduleItem(i)"
-                type="button"><mat-icon>delete_outline</mat-icon></button>
-            </div>
-          </div>
-
-          <div class="sch-row-fields">
-            <div class="sch-time-group">
-              <mat-form-field appearance="outline" class="sch-time-field">
-                <mat-label>Início</mat-label>
-                <input matInput type="datetime-local" [formControl]="$any(ctrl.get('startDateTime'))" />
-              </mat-form-field>
-              <span class="sch-time-sep">&ndash;</span>
-              <mat-form-field appearance="outline" class="sch-time-field">
-                <mat-label>Término</mat-label>
-                <input matInput type="datetime-local" [formControl]="$any(ctrl.get('endDateTime'))" />
-              </mat-form-field>
-            </div>
-
-            @if (isDescriptionExpanded(i)) {
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Descrição</mat-label>
-              <input matInput [formControl]="$any(ctrl.get('description'))" placeholder="Detalhes sobre este item" />
-            </mat-form-field>
-            }
-
-            @if (selectedParticipants[i]?.length) {
-            <div class="sch-participants-list">
-              @for (p of selectedParticipants[i]; track p.name; let pi = $index) {
-              <div class="sch-person-tag">
-                @if (p.aliasName) {
-                <a [routerLink]="['/', p.aliasName]">{{ p.name }}</a>
-                } @else {
-                <span>{{ p.name }}</span>
-                }
-                <button mat-icon-button type="button" (click)="removeParticipant(i, pi)">
-                  <mat-icon>close</mat-icon>
-                </button>
-              </div>
-              }
-            </div>
-            }
-
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Adicionar participante</mat-label>
-              <input matInput #personInput (focus)="focusedScheduleIndex = i"
-                (input)="onPersonInput(i, $any($event.target).value)"
-                (blur)="onPersonBlur(i, personInput)"
-                [matAutocomplete]="personAuto"
-                placeholder="Nome ou buscar pessoa cadastrada" />
-              <mat-autocomplete #personAuto="matAutocomplete"
-                (optionSelected)="addParticipant(focusedScheduleIndex ?? 0, $event.option.value); personInput.value = ''">
-                @for (p of personSuggestions[focusedScheduleIndex ?? 0] || []; track p.aliasName) {
-                <mat-option [value]="p">
-                  <div class="sch-person-option">
-                    @if (p.photoUrl) {
-                    <img [src]="p.photoUrl" class="sch-avatar" />
-                    }
-                    <span>{{ p.name }}</span>
-                    @if (p.aliasName) {
-                    <small class="sch-alias">&amp;{{ p.aliasName }}</small>
-                    }
-                  </div>
-                </mat-option>
-                }
-              </mat-autocomplete>
-            </mat-form-field>
-          </div>
-
-          @if (!isDescriptionExpanded(i)) {
-          <button type="button" class="sch-add-detail" (click)="toggleDescription(i)">+ descrição</button>
-          }
-        </div>
-        }
-      </div>
-
-      <button type="button" class="sch-add-btn" (click)="addScheduleItem()">
-        <mat-icon>add</mat-icon>
-        <span>Adicionar item</span>
-      </button>
-    </section>
-
-    <!-- Save Button -->
-    <div class="save-container">
-      <button mat-raised-button color="primary" [disabled]="isSaving || !isAnyDirty" (click)="saveChanges()">
-        @if (isSaving) {
-        <mat-icon class="spin">sync</mat-icon>
-        } @else {
-        <mat-icon>save</mat-icon>
-        }
-        @if (isSaving) {
-        <span>Salvando...</span>
-        } @else {
-        Salvar alterações
-        }
-      </button>
-    </div>
-  </form>
+    <!-- Schedule -->
+    <app-edit-schedule-section
+      [initialSchedule]="scheduleData"
+      [saveSchedule]="saveSchedule">
+    </app-edit-schedule-section>
   } @else {
-  <div class="error-container">
-    <mat-icon>error_outline</mat-icon>
-    <p>Evento não encontrado</p>
-    <button mat-button (click)="goBack()">Voltar</button>
-  </div>
+    <div class="error-container">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ 'editEvent.notFound' | translate }}</p>
+      <button mat-button (click)="goBack()">{{ 'editEvent.back' | translate }}</button>
+    </div>
   }
 </div>

@@ -1,0 +1,94 @@
+<section class="edit-section">
+  <h3>
+    <mat-icon>location_on</mat-icon>
+    {{ 'editAddress.title' | translate }}
+  </h3>
+
+  @if (existingPlaceName || existingAddressFormatted) {
+    <div class="current-address">
+      <mat-icon>place</mat-icon>
+      <div>
+        @if (existingPlaceName) {
+          <strong>{{ existingPlaceName }}</strong>
+        }
+        @if (existingAddressFormatted) {
+          <span>{{ existingAddressFormatted }}</span>
+        }
+      </div>
+    </div>
+  }
+
+  <p class="section-hint">
+    @if (searchMode === 'unified') {
+      {{ 'editAddress.hintUnified' | translate }}
+    } @else {
+      {{ 'editAddress.hintGeocoding' | translate }}
+    }
+  </p>
+
+  <!-- Country Autocomplete -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'editAddress.country' | translate }}</mat-label>
+    <input matInput [formControl]="countryControl" [matAutocomplete]="countryAuto"
+      [placeholder]="'editAddress.selectCountry' | translate" />
+    <mat-autocomplete #countryAuto="matAutocomplete" [displayWith]="displayCountry"
+      (optionSelected)="onCountrySelected($event.option.value)">
+      @for (country of filteredCountries$ | async; track country.countryCode) {
+        <mat-option [value]="country">{{ country.name }}</mat-option>
+      }
+    </mat-autocomplete>
+    <mat-icon matPrefix>flag</mat-icon>
+  </mat-form-field>
+
+  <!-- Region Autocomplete -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'editAddress.region' | translate }}</mat-label>
+    <input matInput [formControl]="regionControl" [matAutocomplete]="regionAuto"
+      [placeholder]="'editAddress.selectRegion' | translate" />
+    <mat-autocomplete #regionAuto="matAutocomplete" [displayWith]="displayRegion"
+      (optionSelected)="onRegionSelected($event.option.value)">
+      @for (region of filteredRegions$ | async; track region.regionShortCode) {
+        <mat-option [value]="region">{{ region.name }}</mat-option>
+      }
+    </mat-autocomplete>
+    <mat-icon matPrefix>map</mat-icon>
+  </mat-form-field>
+
+  <!-- Location Search -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'editAddress.searchLocation' | translate }}</mat-label>
+    <input matInput [formControl]="locationControl" [matAutocomplete]="locationAuto"
+      (input)="onLocationInput($event)"
+      [placeholder]="'editAddress.searchPlaceholder' | translate" />
+    <mat-autocomplete #locationAuto="matAutocomplete" [displayWith]="displayLocation"
+      (optionSelected)="onLocationSelected($event.option.value)">
+      @for (item of suggestions$ | async; track item.fullAddress) {
+        <mat-option [value]="item">
+          <div class="location-option">
+            @if (isLocationResult(item) && item.isPlace) {
+              <mat-icon>store</mat-icon>
+            } @else {
+              <mat-icon>place</mat-icon>
+            }
+            <span>{{ item.fullAddress }}</span>
+          </div>
+        </mat-option>
+      }
+    </mat-autocomplete>
+    <mat-icon matPrefix>search</mat-icon>
+    <mat-hint>{{ 'editAddress.searchHint' | translate }}</mat-hint>
+  </mat-form-field>
+
+  <!-- Save Button -->
+  <div class="section-save">
+    <button mat-stroked-button color="primary" type="button"
+      [disabled]="!selectedResult || isSaving" (click)="save()">
+      @if (isSaving) {
+        <mat-icon class="spin">sync</mat-icon>
+      } @else {
+        <mat-icon>save</mat-icon>
+      }
+      {{ 'editAddress.save' | translate }}
+    </button>
+  </div>
+</section>

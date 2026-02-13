@@ -5,11 +5,13 @@ import { AsyncPipe } from "@angular/common";
 import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
 import { ButtonConfigModel } from "../../../shared/ui/button/data-access/model/button-config.model";
 import { SharedAccountService } from "../../../account/data-access/shared-account.service";
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-right-sidebar',
   imports: [
     AsyncPipe,
+    TranslateModule,
     ButtonComponent
   ],
   templateUrl: './right-sidebar.component.html',
@@ -28,7 +30,7 @@ export class RightSidebarComponent {
       type: 'link',
       appearance: 'pill',
       icon: 'bookmarks',
-      text: 'Categorias',
+      text: 'nav.categories',
       style: "basic",
       link: '/categories',
       exactLink: true
@@ -37,7 +39,7 @@ export class RightSidebarComponent {
       type: 'link',
       appearance: 'pill',
       icon: 'favorite_border',
-      text: 'Favoritos',
+      text: 'nav.favorites',
       style: "basic",
       link: '/favorites',
       mustBeAuthenticated: true
