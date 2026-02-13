@@ -29,6 +29,7 @@ export class ProfileEventComponent implements OnInit {
   private route = inject(ActivatedRoute);
   public ProfileTooth = ProfileTooth;
 
+  private eventAliasName: string | null = null;
   hasLoadedSchedule = signal<boolean>(false);
   isLoadingSchedule = signal<boolean>(false);
   scheduleItems = signal<ScheduleItemResponse[]>([]);
@@ -70,6 +71,7 @@ export class ProfileEventComponent implements OnInit {
         return;
       }
 
+      this.eventAliasName = aliasName;
       this.hasLoadedSchedule.set(false);
       this.scheduleItems.set([]);
       this.profileState.loadProfile(aliasName, this.fetchData);
@@ -78,12 +80,10 @@ export class ProfileEventComponent implements OnInit {
 
   private onSchedulePanelActivated(): void {
     if (this.hasLoadedSchedule() || this.isLoadingSchedule()) return;
-
-    const data = this.profileState.data();
-    if (!data || !data.aliasName) return;
+    if (!this.eventAliasName) return;
 
     this.isLoadingSchedule.set(true);
-    this.eventService.getSchedule(data.aliasName).subscribe({
+    this.eventService.getSchedule(this.eventAliasName).subscribe({
       next: (items) => {
         const sorted = [...items].sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0));
         this.scheduleItems.set(sorted);
