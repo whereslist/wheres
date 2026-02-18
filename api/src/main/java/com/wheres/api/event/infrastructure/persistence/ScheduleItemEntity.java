@@ -52,4 +52,21 @@ public class ScheduleItemEntity implements Serializable {
     )
     @OrderColumn(name = "participant_order")
     private List<ScheduleItemParticipantEmbeddable> participants = new ArrayList<>();
+
+    // ── Hierarchy / location columns ──────────────────────────────────────────
+
+    /**
+     * Alias name of the child event this item links to.
+     * Null for plain text schedule items (activities, performances, etc.).
+     * The presenter resolves the alias at read time to populate the response DTO.
+     */
+    @Column(name = "child_event_alias_name")
+    private String childEventAliasName;
+
+    /**
+     * Optional free-text location label specific to this schedule item.
+     * Useful for itinerant events where each item happens at a different place.
+     */
+    @Column(name = "location_name")
+    private String locationName;
 }

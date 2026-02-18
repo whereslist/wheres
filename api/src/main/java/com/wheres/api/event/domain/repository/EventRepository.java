@@ -4,6 +4,7 @@ import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.domain.model.EventStatus;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -60,6 +61,24 @@ public interface EventRepository {
      * Lists events by owner account ID.
      */
     List<Event> findByOwnerAccountId(UUID ownerAccountId);
+
+    /**
+     * Finds multiple events by their alias names in a single batch query.
+     * Used by the presenter to resolve child-event links in schedule items.
+     *
+     * @param aliasNames collection of alias names to look up (may be empty)
+     * @return list of found events (subset of requested aliases)
+     */
+    List<Event> findAllByAliasNameIn(Collection<String> aliasNames);
+
+    /**
+     * Finds all approved child events that declared the given alias as their parent.
+     * Returns only events where {@code parentApproved = true}.
+     *
+     * @param parentAliasName alias name of the parent event
+     * @return approved child events ordered by start date
+     */
+    List<Event> findApprovedChildEvents(String parentAliasName);
 
     /**
      * Deletes an event.

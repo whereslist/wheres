@@ -23,8 +23,8 @@ public class ProfileEmbeddable {
     /**
      * (Optional) The description of the entity.
      */
-    @Column(length = 120)
-    @Length(max = 120)
+    @Column(length = 150)
+    @Length(max = 150)
     private String description;
 
     /**

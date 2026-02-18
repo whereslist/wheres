@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -73,4 +74,41 @@ public interface SpringDataEventRepository extends JpaRepository<EventEntity, UU
                     + "ORDER BY e.startDate DESC"
     )
     List<EventEntity> findByOwnerAccountId(@Param("ownerAccountId") UUID ownerAccountId);
+
+    /**
+     * Batch-fetches events by alias name, loading full address/place chains
+     * needed for timezone resolution and address display in schedule item cards.
+     * Uses DISTINCT to avoid duplicates from multiple JOIN FETCH paths.
+     */
+    @Query(
+            "SELECT DISTINCT e FROM EventEntity e "
+                    + "JOIN FETCH e.aliasEntity a "
+                    + "LEFT JOIN FETCH e.placeEntity p "
+                    + "LEFT JOIN FETCH p.addressEntity pa "
+                    + "LEFT JOIN FETCH pa.streetEntity ps "
+                    + "LEFT JOIN FETCH ps.cityEntity psc "
+                    + "LEFT JOIN FETCH psc.regionEntity pscr "
+                    + "LEFT JOIN FETCH e.addressEntity ae "
+                    + "LEFT JOIN FETCH ae.countryEntity ac "
+                    + "LEFT JOIN FETCH ae.regionEntity ar "
+                    + "LEFT JOIN FETCH ae.streetEntity ast "
+                    + "LEFT JOIN FETCH ast.cityEntity astc "
+                    + "LEFT JOIN FETCH astc.regionEntity astr "
+                    + "LEFT JOIN FETCH pa.countryEntity pc "
+                    + "LEFT JOIN FETCH pa.regionEntity pr "
+                    + "WHERE a.aliasName IN :aliasNames"
+    )
+    List<EventEntity> findAllByAliasNameIn(@Param("aliasNames") Collection<String> aliasNames);
+
+    /**
+     * Returns approved child events for the given parent alias, ordered by start date.
+     */
+    @Query(
+            "SELECT e FROM EventEntity e "
+                    + "JOIN FETCH e.aliasEntity a "
+                    + "WHERE e.parentAliasName = :parentAliasName "
+                    + "AND e.parentApproved = true "
+                    + "ORDER BY e.startDate ASC"
+    )
+    List<EventEntity> findApprovedChildEvents(@Param("parentAliasName") String parentAliasName);
 }

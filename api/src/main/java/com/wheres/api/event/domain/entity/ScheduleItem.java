@@ -28,4 +28,21 @@ public class ScheduleItem implements Serializable {
     private LocalDateTime endDateTime;
     private Integer orderIndex;
     private List<ScheduleParticipant> participants = new ArrayList<>();
+
+    // ── Hierarchy / location fields ───────────────────────────────────────────
+
+    /**
+     * Alias name of a child event linked to this schedule item.
+     * When set, the presenter resolves the child event and enriches this item
+     * with the child event's name, photo and address.
+     * Null for plain text schedule items.
+     */
+    private String childEventAliasName;
+
+    /**
+     * Optional free-text location label for this specific schedule item.
+     * Useful for itinerant events (e.g., "Sambódromo, Setor 7").
+     * Displayed alongside or instead of the parent event's main address.
+     */
+    private String locationName;
 }

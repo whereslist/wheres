@@ -1,4 +1,8 @@
-<div class="schedule-entry" [class.is-live]="isLive" [class.is-past]="isPast" [class.is-future]="isFuture">
+<div class="schedule-entry"
+     [class.is-live]="isLive"
+     [class.is-past]="isPast"
+     [class.is-future]="isFuture"
+     [class.is-child-event]="isChildEventLink">
 
   <!-- TIME COLUMN -->
   <div class="time-sidebar">
@@ -14,43 +18,113 @@
   <div class="timeline-track">
     <div class="dot-indicator"></div>
     @if (!isLast) {
-    <div class="vertical-line"></div>
+      <div class="vertical-line"></div>
     }
   </div>
 
   <!-- CONTENT -->
   <div class="content-payload">
-    <div class="event-card">
 
-      <div class="text-content">
-        <h4 class="title">
-          {{ item.name }}
-          @if (isLive) {
-          <span class="live-badge">AGORA</span>
+    @if (isChildEventLink) {
+      <!-- ═══════════════════════════════════════════════════════════════════
+           CHILD EVENT CARD — navigable, visually distinct
+      ════════════════════════════════════════════════════════════════════ -->
+      <div class="event-card child-event-card" (click)="navigateToChildEvent()">
+
+        <div class="child-event-header">
+          @if (item.childEventPhotoUrl) {
+            <img class="child-event-photo"
+                 [src]="item.childEventPhotoUrl"
+                 [alt]="displayName"
+                 loading="lazy" />
           }
-        </h4>
 
-        @if (item.description) {
-        <p class="description">{{ item.description }}</p>
-        }
-      </div>
+          <div class="child-event-meta">
+            <span class="child-event-badge">
+              <mat-icon class="badge-icon">event</mat-icon>
+              Sub-evento
+            </span>
+            <h4 class="title">
+              {{ displayName }}
+              @if (isLive) {
+                <span class="live-badge">AGORA</span>
+              }
+            </h4>
+            @if (item.description) {
+              <p class="description">{{ item.description }}</p>
+            }
+          </div>
 
-      @if (hasParticipants) {
-      <div class="participants-row">
-        @for (participant of item.participants; track participant.name) {
-        <div class="host-chip"
-             (click)="participant.aliasName ? navigateToPerson(participant.aliasName) : null"
-             [class.interactive]="!!participant.aliasName">
-          <app-avatar [name]="participant.name" [photoUrl]="participant.photoUrl"
-                      width="24px" height="24px" borderRadius="50%">
-          </app-avatar>
-          <span class="host-name">{{ participant.name }}</span>
+          <mat-icon class="navigate-arrow">arrow_forward_ios</mat-icon>
         </div>
-        }
-      </div>
-      }
 
-    </div>
+        @if (hasLocation) {
+          <div class="location-row">
+            <mat-icon class="location-icon">place</mat-icon>
+            <span class="location-text">{{ locationLabel }}</span>
+          </div>
+        }
+
+        @if (hasParticipants) {
+          <div class="participants-row">
+            @for (participant of item.participants; track participant.name) {
+              <div class="host-chip"
+                   (click)="navigateToParticipant($event, participant.aliasName)"
+                   [class.interactive]="!!participant.aliasName">
+                <app-avatar [name]="participant.name" [photoUrl]="participant.photoUrl"
+                            width="24px" height="24px" borderRadius="50%">
+                </app-avatar>
+                <span class="host-name">{{ participant.name }}</span>
+              </div>
+            }
+          </div>
+        }
+
+      </div>
+
+    } @else {
+      <!-- ═══════════════════════════════════════════════════════════════════
+           PLAIN TEXT CARD — activity, performance, etc.
+      ════════════════════════════════════════════════════════════════════ -->
+      <div class="event-card">
+
+        <div class="text-content">
+          <h4 class="title">
+            {{ item.name }}
+            @if (isLive) {
+              <span class="live-badge">AGORA</span>
+            }
+          </h4>
+          @if (item.description) {
+            <p class="description">{{ item.description }}</p>
+          }
+        </div>
+
+        @if (hasLocation) {
+          <div class="location-row">
+            <mat-icon class="location-icon">place</mat-icon>
+            <span class="location-text">{{ locationLabel }}</span>
+          </div>
+        }
+
+        @if (hasParticipants) {
+          <div class="participants-row">
+            @for (participant of item.participants; track participant.name) {
+              <div class="host-chip"
+                   (click)="navigateToPerson(participant.aliasName)"
+                   [class.interactive]="!!participant.aliasName">
+                <app-avatar [name]="participant.name" [photoUrl]="participant.photoUrl"
+                            width="24px" height="24px" borderRadius="50%">
+                </app-avatar>
+                <span class="host-name">{{ participant.name }}</span>
+              </div>
+            }
+          </div>
+        }
+
+      </div>
+    }
+
   </div>
 
 </div>

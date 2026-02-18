@@ -4,6 +4,7 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.event.domain.model.EventStatus;
 import com.wheres.api.event.domain.model.EventType;
+import com.wheres.api.event.domain.model.VinculationMode;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.shared.feature.domain.entity.Profile;
 import lombok.*;
@@ -52,6 +53,28 @@ public class Event implements Serializable {
 
     @Builder.Default
     private Set<UUID> confirmedParticipantsIds = new HashSet<>();
+
+    // ── Hierarchy fields ──────────────────────────────────────────────────────
+
+    /**
+     * Alias name of the parent event, if this event is a sub-event.
+     * Null when this event is a top-level event.
+     */
+    private String parentAliasName;
+
+    /**
+     * Whether the parent event has approved this event's link.
+     * Automatically true when the parent's {@link VinculationMode} is {@code OPEN},
+     * depends on requester role for {@code STAFF_ONLY}, and false by default for {@code MODERATED}.
+     */
+    private boolean parentApproved;
+
+    /**
+     * Controls how this event handles incoming linking requests from potential child events.
+     * Defaults to {@link VinculationMode#OPEN}.
+     */
+    @Builder.Default
+    private VinculationMode vinculationMode = VinculationMode.OPEN;
 
     /**
      * Convenience method to get the event name.

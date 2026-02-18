@@ -3,6 +3,7 @@ package com.wheres.api.event.application.dto;
 import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.event.domain.model.EventStatus;
 import com.wheres.api.event.domain.model.EventType;
+import com.wheres.api.event.domain.model.VinculationMode;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
 
 import java.time.LocalDateTime;
@@ -30,6 +31,17 @@ public record EventProfileResponseDTO(
         boolean isHappening,
         boolean isFollowing,
         boolean isConfirmed,
-        boolean isFavorite
+        boolean isFavorite,
+
+        // ── Hierarchy fields ──────────────────────────────────────────────────
+
+        /** Alias name of the parent event. Null for top-level events. */
+        String parentAliasName,
+
+        /** Controls how this event accepts incoming child event link requests. */
+        VinculationMode vinculationMode,
+
+        /** Whether the parent event has approved this child event's link. */
+        boolean parentApproved
 ) {
 }

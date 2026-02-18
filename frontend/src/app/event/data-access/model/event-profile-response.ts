@@ -38,7 +38,23 @@ export interface ScheduleItemResponse {
   participants?: ScheduleParticipant[];
   isLive?: boolean;
   isPast?: boolean;
+
+  // ── Hierarchy fields ──────────────────────────────────────────────────────
+  /** Alias of the linked child event. Null for plain text schedule items. */
+  childEventAliasName?: string | null;
+  /** Resolved display name of the child event. */
+  childEventName?: string | null;
+  /** Secure temporary photo URL of the child event. */
+  childEventPhotoUrl?: string | null;
+
+  // ── Location override ─────────────────────────────────────────────────────
+  /** Free-text location label for this specific schedule item. */
+  locationName?: string | null;
+  /** Full address of the linked child event (resolved server-side). */
+  location?: AddressResponseDTO | null;
 }
+
+export type VinculationMode = 'OPEN' | 'STAFF_ONLY' | 'MODERATED';
 
 export interface EventProfileResponse {
   profile: {
@@ -65,4 +81,12 @@ export interface EventProfileResponse {
   isFollowing: boolean;
   isFavorite?: boolean;
   isConfirmed: boolean;
+
+  // ── Hierarchy fields ──────────────────────────────────────────────────────
+  /** Alias of the parent event. Null for top-level events. */
+  parentAliasName?: string | null;
+  /** How this event handles incoming child event link requests. */
+  vinculationMode?: VinculationMode;
+  /** Whether the parent has approved this event's link. */
+  parentApproved?: boolean;
 }

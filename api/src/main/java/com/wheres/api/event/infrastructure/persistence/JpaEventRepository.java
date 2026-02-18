@@ -7,6 +7,7 @@ import com.wheres.api.event.infrastructure.mapper.EventMapper;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -91,6 +92,25 @@ public class JpaEventRepository implements EventRepository {
     @Override
     public List<Event> findByOwnerAccountId(UUID ownerAccountId) {
         return springDataEventRepository.findByOwnerAccountId(ownerAccountId)
+                .stream()
+                .map(eventMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Event> findAllByAliasNameIn(Collection<String> aliasNames) {
+        if (aliasNames == null || aliasNames.isEmpty()) {
+            return List.of();
+        }
+        return springDataEventRepository.findAllByAliasNameIn(aliasNames)
+                .stream()
+                .map(eventMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Event> findApprovedChildEvents(String parentAliasName) {
+        return springDataEventRepository.findApprovedChildEvents(parentAliasName)
                 .stream()
                 .map(eventMapper::toDomain)
                 .toList();

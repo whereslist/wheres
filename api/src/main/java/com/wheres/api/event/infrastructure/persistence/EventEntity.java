@@ -4,6 +4,7 @@ import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.event.domain.model.EventStatus;
 import com.wheres.api.event.domain.model.EventType;
+import com.wheres.api.event.domain.model.VinculationMode;
 import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
 import com.wheres.api.shared.feature.infrastructure.persistence.ProfileEmbeddable;
 import jakarta.persistence.*;
@@ -96,4 +97,29 @@ public class EventEntity implements Serializable {
 
     @OneToMany(mappedBy = "eventEntity", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private java.util.List<ScheduleItemEntity> scheduleItems = new java.util.ArrayList<>();
+
+    // ── Hierarchy columns ─────────────────────────────────────────────────────
+
+    /**
+     * Alias name of the parent event. Null when this is a top-level event.
+     * Stored as a plain string reference so the parent does not carry a list
+     * of children in its own row (performance design decision).
+     */
+    @Column(name = "parent_alias_name")
+    private String parentAliasName;
+
+    /**
+     * Whether the parent event has approved this child event's link.
+     * Defaults to false; set to true automatically for OPEN mode parents.
+     */
+    @Column(name = "parent_approved", nullable = false)
+    private boolean parentApproved = false;
+
+    /**
+     * Governs how incoming link requests from potential child events are handled.
+     * Defaults to OPEN.
+     */
+    @Column(name = "vinculation_mode", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private VinculationMode vinculationMode = VinculationMode.OPEN;
 }
