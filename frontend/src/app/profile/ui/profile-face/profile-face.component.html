@@ -61,6 +61,32 @@
   </div>
   }
 
+  <!-- Parent Event (for child/sub-events) -->
+  @if (data.parentAliasName && data.parentName) {
+  <div class="profile-parent-event">
+    <app-button [link]="'/' + data.parentAliasName" icon="event" [linkUnderline]="true" appearance="default"
+      [text]="('profile.face.partOf' | translate) + ' ' + data.parentName">
+    </app-button>
+  </div>
+  }
+
+  <!-- Featured Participants (drawn from schedule items) -->
+  @if (data.featuredParticipants?.length) {
+  <div class="featured-participants">
+    <div class="participant-avatars">
+      @for (p of data.featuredParticipants; track (p.aliasName ?? p.name); let i = $index) {
+        <a class="participant-avatar-link"
+           [routerLink]="p.aliasName ? ['/', p.aliasName] : null"
+           [title]="p.name"
+           [style.z-index]="data.featuredParticipants.length - i">
+          <app-avatar [name]="p.name" [photoUrl]="p.photoUrl" width="32px" height="32px"></app-avatar>
+        </a>
+      }
+    </div>
+    <span class="participants-label">{{ 'profile.face.participants' | translate }}</span>
+  </div>
+  }
+
   <!-- Profile Address -->
   @if (config.showAddress && data.addressFormatted) {
   <div class="profile-address">

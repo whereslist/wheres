@@ -21,5 +21,8 @@ public interface PersonRepository {
 
     List<Person> findAllByAliasNameIn(Collection<String> aliasNames);
 
+    /** Batch-load persons by their linked account IDs (used to resolve confirmed event attendees). */
+    List<Person> findAllByAccountIdIn(Collection<UUID> accountIds);
+
     Person save(Person person);
 }

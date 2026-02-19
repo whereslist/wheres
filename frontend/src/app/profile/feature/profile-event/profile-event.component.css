@@ -11,13 +11,71 @@
 }
 
 .schedule-preview {
-  padding: 0 16px;
+  /* Establishes an overflow boundary so .day-filter's overflow-x: auto works
+     correctly even inside .grid-content's implicit overflow-x: auto context. */
+  overflow: hidden;
 }
 
-.schedule-loading,
-.schedule-empty {
-  padding: 24px 0;
+.schedule-state {
+  padding: 24px 16px;
   text-align: center;
   color: #6b6b6b;
   font-size: 14px;
+}
+
+/* Cards wrapper — restores the horizontal padding for the schedule items */
+.schedule-list {
+  padding: 0 16px;
+}
+
+/* ── Day filter ─────────────────────────────────────────────────────────── */
+
+.day-filter {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  /* Left padding aligns first chip with card content.
+     Right end is handled by ::after so padding-right isn't swallowed
+     by the browser's flex-overflow scroll calculation. */
+  padding: 12px 0 8px 16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.day-filter::-webkit-scrollbar {
+  display: none;
+}
+
+/* Acts as the right padding inside the scroll container.
+   A pseudo-element IS included in the flex scroll extent, padding-right is NOT. */
+.day-filter::after {
+  content: '';
+  flex-shrink: 0;
+  width: 16px;
+}
+
+.day-chip {
+  flex-shrink: 0;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1.5px solid #e0e0e0;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  line-height: 1.4;
+}
+
+.day-chip:hover:not(.active) {
+  border-color: #aaa;
+  background: #f5f5f5;
+}
+
+.day-chip.active {
+  background: var(--primary-color, #1976d2);
+  border-color: var(--primary-color, #1976d2);
+  color: #fff;
 }

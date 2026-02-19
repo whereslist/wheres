@@ -127,6 +127,58 @@
    }
  }
 
+ .profile-parent-event {
+   font-size: 0.9375rem;
+   display: flex;
+   align-items: center;
+   color: #4a4a4a;
+   line-height: 1.5;
+   padding: 8px 12px;
+   background: #f8f9fa;
+   border-radius: 8px;
+   border: 1px solid #e9ecef;
+ }
+
+ /* ── Featured participants ──────────────────────────────────────────────── */
+ .featured-participants {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+ }
+
+ .participant-avatars {
+   display: flex;
+ }
+
+ .participant-avatar-link {
+   display: block;
+   position: relative;
+   margin-left: -8px;
+   border-radius: 50%;
+   border: 2px solid #fff;
+   transition: transform 0.15s;
+   text-decoration: none;
+ }
+
+ .participant-avatar-link:first-child {
+   margin-left: 0;
+ }
+
+ .participant-avatar-link:hover {
+   transform: translateY(-2px);
+ }
+
+ .participant-avatar-link ::ng-deep img,
+ .participant-avatar-link ::ng-deep .avatar-fallback {
+   border-radius: 50% !important;
+ }
+
+ .participants-label {
+   font-size: 0.8125rem;
+   color: #6b6b6b;
+   white-space: nowrap;
+ }
+
  .profile-address {
    font-size: 0.9375rem;
    display: flex;

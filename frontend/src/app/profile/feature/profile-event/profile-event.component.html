@@ -7,17 +7,35 @@
       @case (ProfileTooth.Schedule) {
         <div class="schedule-preview">
           @if (!hasLoadedSchedule()) {
-            <div class="schedule-loading">
+            <div class="schedule-state">
               <span>{{ 'schedule.loading' | translate }}</span>
             </div>
           } @else if (scheduleItems().length === 0) {
-            <div class="schedule-empty">
+            <div class="schedule-state">
               <span>{{ 'schedule.empty' | translate }}</span>
             </div>
           } @else {
-            @for (item of scheduleItems(); track item.name; let last = $last) {
-              <app-schedule-card [item]="item" [index]="$index" [isLast]="last" [showDate]="shouldShowDate($index)"></app-schedule-card>
+            @if (isMultiDay()) {
+              <div class="day-filter">
+                <button class="day-chip"
+                        [class.active]="selectedDay() === null"
+                        (click)="selectDay(null)">
+                  {{ 'schedule.allDays' | translate }}
+                </button>
+                @for (day of scheduleDays(); track day.key) {
+                  <button class="day-chip"
+                          [class.active]="selectedDay() === day.key"
+                          (click)="selectDay(day.key)">
+                    {{ day.label }}
+                  </button>
+                }
+              </div>
             }
+            <div class="schedule-list">
+              @for (item of filteredScheduleItems(); track item.name; let last = $last) {
+                <app-schedule-card [item]="item" [index]="$index" [isLast]="last" [showDate]="shouldShowDate($index)"></app-schedule-card>
+              }
+            </div>
           }
         </div>
       }

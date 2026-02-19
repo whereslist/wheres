@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { EventProfileResponse, ScheduleItemResponse } from './model/event-profile-response';
+import { EventParticipant, EventProfileResponse, ScheduleItemResponse } from './model/event-profile-response';
 import { NewEventDto } from './model/new-event.dto';
 import { NewAddressDto } from "../../address/data-access/model/new-address.dto";
 
@@ -92,6 +92,11 @@ export class EventService {
 
   cancelParticipation(aliasName: string): Observable<void> {
     return this.httpClient.delete<void>(`${this.url}/auth/events/${aliasName}/confirm`);
+  }
+
+  /** Returns the confirmed attendees of an event with their public profile info. */
+  getParticipants(aliasName: string): Observable<EventParticipant[]> {
+    return this.httpClient.get<EventParticipant[]>(`${this.url}/public/events/${aliasName}/participants`);
   }
 
   /**

@@ -56,6 +56,12 @@ export interface ScheduleItemResponse {
 
 export type VinculationMode = 'OPEN' | 'STAFF_ONLY' | 'MODERATED';
 
+export interface EventParticipant {
+  name: string;
+  aliasName?: string | null;
+  photoUrl?: string | null;
+}
+
 export interface EventProfileResponse {
   profile: {
     name: string;
@@ -85,8 +91,14 @@ export interface EventProfileResponse {
   // ── Hierarchy fields ──────────────────────────────────────────────────────
   /** Alias of the parent event. Null for top-level events. */
   parentAliasName?: string | null;
+  /** Resolved display name of the parent event. */
+  parentName?: string | null;
   /** How this event handles incoming child event link requests. */
   vinculationMode?: VinculationMode;
   /** Whether the parent has approved this event's link. */
   parentApproved?: boolean;
+
+  // ── Featured participants ─────────────────────────────────────────────────
+  /** Up to 5 unique participants drawn from schedule items, for avatar circles. */
+  featuredParticipants?: ScheduleParticipant[];
 }

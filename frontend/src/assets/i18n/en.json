@@ -134,6 +134,8 @@
       "at": "at",
       "event": "Event",
       "within": "Within",
+      "partOf": "Part of",
+      "participants": "participants",
       "hideMap": "Hide map",
       "showMap": "Show map"
     },
@@ -202,7 +204,8 @@
   },
   "schedule": {
     "loading": "Loading schedule...",
-    "empty": "No schedule items yet."
+    "empty": "No schedule items yet.",
+    "allDays": "All"
   },
   "rating": {
     "veryBad": "Very bad",

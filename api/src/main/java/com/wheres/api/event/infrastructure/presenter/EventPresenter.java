@@ -64,6 +64,17 @@ public class EventPresenter {
                 ? LocalDateTime.now(ZoneId.of(timezone))
                 : LocalDateTime.now();
 
+        // ── Resolve parent event name ─────────────────────────────────────────
+        String parentName = null;
+        if (event.getParentAliasName() != null) {
+            parentName = eventRepository.findByAliasName(event.getParentAliasName())
+                    .map(Event::getName)
+                    .orElse(null);
+        }
+
+        // ── Build featured participants (unique, max 5) ───────────────────────
+        List<ScheduleParticipantDTO> featuredParticipants = buildFeaturedParticipants(event);
+
         return new EventProfileResponseDTO(
                 profileDto,
                 event.getAliasName(),
@@ -87,8 +98,11 @@ public class EventPresenter {
                 isFavorite,
                 // Hierarchy fields
                 event.getParentAliasName(),
+                parentName,
                 event.getVinculationMode() != null ? event.getVinculationMode() : VinculationMode.OPEN,
-                event.isParentApproved()
+                event.isParentApproved(),
+                // Featured participants
+                featuredParticipants
         );
     }
 
@@ -303,6 +317,45 @@ public class EventPresenter {
             return address.getStreet().getCity().getTimeZone().getTimeZone();
         }
         return null;
+    }
+
+    /**
+     * Collects up to 5 unique participants from all schedule items of an event
+     * and returns them as resolved DTOs (with photo URLs when available).
+     * Used to render avatar circles on the profile face without a schedule fetch.
+     */
+    private List<ScheduleParticipantDTO> buildFeaturedParticipants(Event event) {
+        if (event.getScheduleItems() == null || event.getScheduleItems().isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        // Collect unique alias names across all schedule items
+        Set<String> aliasNames = event.getScheduleItems().stream()
+                .flatMap(item -> item.getParticipants().stream())
+                .map(ScheduleParticipant::getPersonAliasName)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toCollection(LinkedHashSet::new));
+
+        Map<String, Person> personMap = aliasNames.isEmpty()
+                ? Collections.emptyMap()
+                : personRepository.findAllByAliasNameIn(aliasNames).stream()
+                        .collect(Collectors.toMap(Person::getAliasName, p -> p));
+
+        // Walk items in order, deduplicate by alias name (or display name), cap at 5
+        Set<String> seen = new LinkedHashSet<>();
+        List<ScheduleParticipantDTO> result = new ArrayList<>();
+
+        outer:
+        for (ScheduleItem item : event.getScheduleItems()) {
+            for (ScheduleParticipant p : item.getParticipants()) {
+                String key = p.getPersonAliasName() != null ? p.getPersonAliasName() : p.getPersonName();
+                if (key != null && seen.add(key)) {
+                    result.add(resolveParticipant(p, personMap));
+                    if (result.size() >= 5) break outer;
+                }
+            }
+        }
+        return result;
     }
 
     private String generateSecurePhotoUrl(String photoPath) {

@@ -1,5 +1,6 @@
 import { Component, inject, Input } from '@angular/core';
 import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
 import { AvatarComponent } from 'src/app/core/ui/avatar/avatar.component';
 import { ScheduleItemResponse } from '../../data-access/model/event-profile-response';
@@ -18,6 +19,7 @@ export class ScheduleCardComponent {
   @Input() showDate: boolean = false;
 
   private router = inject(Router);
+  private translate = inject(TranslateService);
 
   // ── Status getters ────────────────────────────────────────────────────────
 
@@ -59,13 +61,13 @@ export class ScheduleCardComponent {
   get formattedTimeRange(): string {
     if (!this.item.startDateTime) return '';
     const start = new Date(this.item.startDateTime);
-    return start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return start.toLocaleTimeString(this.translate.currentLang, { hour: '2-digit', minute: '2-digit' });
   }
 
   get formattedDate(): string {
     if (!this.item.startDateTime) return '';
     const start = new Date(this.item.startDateTime);
-    return start.toLocaleDateString([], { weekday: 'short', day: '2-digit', month: 'short' });
+    return start.toLocaleDateString(this.translate.currentLang, { weekday: 'short', day: '2-digit', month: 'short' });
   }
 
   get hasParticipants(): boolean {

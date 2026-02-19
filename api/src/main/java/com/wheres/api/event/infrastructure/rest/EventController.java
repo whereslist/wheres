@@ -1,5 +1,6 @@
 package com.wheres.api.event.infrastructure.rest;
 
+import com.wheres.api.event.application.dto.EventParticipantDTO;
 import com.wheres.api.event.application.dto.EventProfileResponseDTO;
 import com.wheres.api.event.application.dto.NewEventDTO;
 import com.wheres.api.event.application.dto.ScheduleItemResponseDTO;
@@ -10,6 +11,7 @@ import com.wheres.api.event.application.usecase.ConfirmEventParticipationUseCase
 import com.wheres.api.event.application.usecase.CreateEventUseCase;
 import com.wheres.api.event.application.usecase.FindEventByAliasNameUseCase;
 import com.wheres.api.event.application.usecase.FindEventsByOwnerUseCase;
+import com.wheres.api.event.application.usecase.GetEventParticipantsUseCase;
 import com.wheres.api.event.application.usecase.UpdateEventAddressUseCase;
 import com.wheres.api.event.application.usecase.UpdateEventDetailsUseCase;
 import com.wheres.api.event.application.usecase.UploadEventPhotoUseCase;
@@ -45,6 +47,7 @@ public class EventController {
     private final UploadEventPhotoUseCase uploadEventPhotoUseCase;
     private final ConfirmEventParticipationUseCase confirmEventParticipationUseCase;
     private final CancelEventParticipationUseCase cancelEventParticipationUseCase;
+    private final GetEventParticipantsUseCase getEventParticipantsUseCase;
     private final EventRepository eventRepository;
     private final EventPresenter eventPresenter;
 
@@ -57,6 +60,7 @@ public class EventController {
             UploadEventPhotoUseCase uploadEventPhotoUseCase,
             ConfirmEventParticipationUseCase confirmEventParticipationUseCase,
             CancelEventParticipationUseCase cancelEventParticipationUseCase,
+            GetEventParticipantsUseCase getEventParticipantsUseCase,
             EventRepository eventRepository,
             EventPresenter eventPresenter) {
         this.createEventUseCase = createEventUseCase;
@@ -67,6 +71,7 @@ public class EventController {
         this.uploadEventPhotoUseCase = uploadEventPhotoUseCase;
         this.confirmEventParticipationUseCase = confirmEventParticipationUseCase;
         this.cancelEventParticipationUseCase = cancelEventParticipationUseCase;
+        this.getEventParticipantsUseCase = getEventParticipantsUseCase;
         this.eventRepository = eventRepository;
         this.eventPresenter = eventPresenter;
     }
@@ -116,6 +121,13 @@ public class EventController {
             @PathVariable() @NotBlank String aliasName) {
         cancelEventParticipationUseCase.execute(aliasName);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/public/events/{aliasName}/participants")
+    public ResponseEntity<List<EventParticipantDTO>> getEventParticipants(
+            @PathVariable() @NotBlank String aliasName) {
+        var dtos = getEventParticipantsUseCase.execute(aliasName);
+        return ResponseEntity.ok(dtos);
     }
 
     @PatchMapping("/protected/events/{aliasName}/patch-details")

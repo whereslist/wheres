@@ -18,6 +18,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { ProfileMiniMapComponent } from '../profile-mini-map/profile-mini-map.component';
 import { TranslateModule } from "@ngx-translate/core";
 import { LocaleDatePipe } from '../../../shared/pipes/locale-date.pipe';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-profile-face',
@@ -29,7 +30,8 @@ import { LocaleDatePipe } from '../../../shared/pipes/locale-date.pipe';
     LowerCasePipe,
     LocaleDatePipe,
     ProfileMiniMapComponent,
-    TranslateModule
+    TranslateModule,
+    RouterLink
   ],
   templateUrl: './profile-face.component.html',
   styleUrl: './profile-face.component.css'

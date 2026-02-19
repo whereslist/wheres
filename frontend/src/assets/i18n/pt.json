@@ -134,6 +134,8 @@
       "at": "às",
       "event": "Evento",
       "within": "Dentro de",
+      "partOf": "Parte de",
+      "participants": "participantes",
       "hideMap": "Ocultar mapa",
       "showMap": "Mostrar mapa"
     },
@@ -202,7 +204,8 @@
   },
   "schedule": {
     "loading": "Carregando cronograma...",
-    "empty": "Nenhum item no cronograma."
+    "empty": "Nenhum item no cronograma.",
+    "allDays": "Todos"
   },
   "rating": {
     "veryBad": "Muito ruim",

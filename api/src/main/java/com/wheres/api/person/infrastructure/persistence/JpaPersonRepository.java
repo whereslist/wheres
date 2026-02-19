@@ -66,6 +66,17 @@ public class JpaPersonRepository implements PersonRepository {
     }
 
     @Override
+    public List<Person> findAllByAccountIdIn(Collection<UUID> accountIds) {
+        if (accountIds == null || accountIds.isEmpty()) {
+            return List.of();
+        }
+        return springDataPersonRepository.findAllByAccountIdIn(accountIds)
+                .stream()
+                .map(personMapper::toDomain)
+                .toList();
+    }
+
+    @Override
     @Transactional
     public Person save(Person person) {
         var entity = personMapper.toEntity(person);
