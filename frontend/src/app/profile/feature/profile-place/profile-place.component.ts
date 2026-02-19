@@ -70,12 +70,14 @@ export class ProfilePlaceComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
-      if (data['aliasType'] !== 'PLACE') {
+    // paramMap emits on every aliasName change, including place-to-parent-place
+    // navigation where the route component is reused (same routeConfig, different params).
+    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
+      if (this.route.snapshot.data['aliasType'] !== 'PLACE') {
         return;
       }
 
-      const aliasName = this.route.snapshot.paramMap.get('aliasName');
+      const aliasName = params.get('aliasName');
       if (!aliasName) {
         return;
       }

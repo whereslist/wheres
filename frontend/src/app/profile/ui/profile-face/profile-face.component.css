@@ -99,6 +99,16 @@
    color: #6b6b6b;
  }
 
+ .event-access-link {
+   color: var(--primary-color, #1976d2);
+   text-decoration: none;
+   font-weight: 500;
+ }
+
+ .event-access-link:hover {
+   text-decoration: underline;
+ }
+
  .profile-description {
    margin-top: 12px;
    /* Mais espaço entre métricas e bio para respiração visual */

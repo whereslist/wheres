@@ -133,6 +133,12 @@
       "following": "seguindo",
       "at": "às",
       "event": "Evento",
+      "eventType": {
+        "online": "Online",
+        "presential": "Presencial",
+        "hybrid": "Híbrido"
+      },
+      "accessEvent": "Acessar evento",
       "within": "Dentro de",
       "partOf": "Parte de",
       "participants": "participantes",

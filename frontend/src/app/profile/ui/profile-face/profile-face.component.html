@@ -38,11 +38,19 @@
           | localeDate:'time' }}</span>
       </div>
 
-      @if (data.type) {
+      @if (data.eventType === 'ONLINE' || data.eventType === 'HYBRID') {
       <div class="detail-item">
-        <mat-icon>{{ data.type === 'ONLINE' ? 'videocam' : 'groups' }}</mat-icon>
-        <span>{{ 'profile.face.event' | translate }} {{ data.type | lowercase }}</span>
+        <mat-icon>videocam</mat-icon>
+        <span>{{ 'profile.face.eventType.' + data.eventType.toLowerCase() | translate }}</span>
       </div>
+      @if (data.externalUrl) {
+      <div class="detail-item">
+        <mat-icon>open_in_new</mat-icon>
+        <a [href]="data.externalUrl" target="_blank" rel="noopener noreferrer" class="event-access-link">
+          {{ 'profile.face.accessEvent' | translate }}
+        </a>
+      </div>
+      }
       }
     </div>
     }
@@ -61,6 +69,15 @@
   </div>
   }
 
+  <!-- Event within a place — mirrors the parentPlace label above -->
+  @if (data.startDate && data.placeAliasName && data.placeName) {
+  <div class="profile-parent-place">
+    <app-button [link]="'/' + data.placeAliasName" icon="store" [linkUnderline]="true" appearance="default"
+      [text]="('profile.face.within' | translate) + ' ' + data.placeName">
+    </app-button>
+  </div>
+  }
+
   <!-- Parent Event (for child/sub-events) -->
   @if (data.parentAliasName && data.parentName) {
   <div class="profile-parent-event">
@@ -75,12 +92,10 @@
   <div class="featured-participants">
     <div class="participant-avatars">
       @for (p of data.featuredParticipants; track (p.aliasName ?? p.name); let i = $index) {
-        <a class="participant-avatar-link"
-           [routerLink]="p.aliasName ? ['/', p.aliasName] : null"
-           [title]="p.name"
-           [style.z-index]="data.featuredParticipants.length - i">
-          <app-avatar [name]="p.name" [photoUrl]="p.photoUrl" width="32px" height="32px"></app-avatar>
-        </a>
+      <a class="participant-avatar-link" [routerLink]="p.aliasName ? ['/', p.aliasName] : null" [title]="p.name"
+        [style.z-index]="data.featuredParticipants.length - i">
+        <app-avatar [name]="p.name" [photoUrl]="p.photoUrl" width="32px" height="32px"></app-avatar>
+      </a>
       }
     </div>
     <span class="participants-label">{{ 'profile.face.participants' | translate }}</span>
@@ -91,16 +106,9 @@
   @if (config.showAddress && data.addressFormatted) {
   <div class="profile-address">
     @if (data.placeAliasName) {
-    <app-button [link]="'/' + data.placeAliasName" icon="store" [linkUnderline]="true" appearance="default"
-      [text]="data.addressFormatted">
+    <app-button icon="location_on" [linkUnderline]="false" appearance="default" [text]="data.addressFormatted"
+      (action)="onAddressClick()">
     </app-button>
-    @if (data.address?.latitude && data.address?.longitude) {
-    <button class="mini-map-toggle" (click)="onAddressClick()"
-      [attr.aria-label]="mapExpanded() ? ('profile.face.hideMap' | translate) : ('profile.face.showMap' | translate)"
-      [attr.aria-expanded]="mapExpanded()">
-      <mat-icon>{{ mapExpanded() ? 'expand_less' : 'expand_more' }}</mat-icon>
-    </button>
-    }
     } @else {
     <app-button icon="location_on" [linkUnderline]="false" appearance="default" [text]="data.addressFormatted"
       (action)="onAddressClick()">

@@ -133,6 +133,12 @@
       "following": "following",
       "at": "at",
       "event": "Event",
+      "eventType": {
+        "online": "Online",
+        "presential": "In-person",
+        "hybrid": "Hybrid"
+      },
+      "accessEvent": "Access event",
       "within": "Within",
       "partOf": "Part of",
       "participants": "participants",
