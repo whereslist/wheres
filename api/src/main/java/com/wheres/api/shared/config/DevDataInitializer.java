@@ -93,6 +93,32 @@ public class DevDataInitializer implements CommandLineRunner {
                 LocalDate.of(1969, 9, 13), Gender.MALE, brazilNationality, portugueseLanguage,
                 "Scooby-Dooby-Doo! Ruh-roh!");
 
+        // Greenwich Village folk/Beat Generation scene
+        created += createIfNotExists("bobdylan@greenwich.com", "123456", "Bob", "Dylan", "bobdylan",
+                LocalDate.of(1941, 5, 24), Gender.MALE, brazilNationality, englishLanguage,
+                "Poet, singer-songwriter and Nobel laureate. Found his voice on the stages of Greenwich Village.");
+
+        created += createIfNotExists("jackkerouac@greenwich.com", "123456", "Jack", "Kerouac", "jackkerouac",
+                LocalDate.of(1922, 3, 12), Gender.MALE, brazilNationality, englishLanguage,
+                "Beat Generation novelist. Author of On The Road. Always on the move.");
+
+        created += createIfNotExists("allenginsberg@greenwich.com", "123456", "Allen", "Ginsberg", "allenginsberg",
+                LocalDate.of(1926, 6, 3), Gender.MALE, brazilNationality, englishLanguage,
+                "Poet and leading voice of the Beat Generation. 'I saw the best minds of my generation destroyed by madness.'");
+
+        created += createIfNotExists("joanbaez@greenwich.com", "123456", "Joan", "Baez", "joanbaez",
+                LocalDate.of(1941, 1, 9), Gender.FEMALE, brazilNationality, englishLanguage,
+                "Folk singer, songwriter and activist. A three-octave voice and an unwavering moral compass.");
+
+        created += createIfNotExists("davevanronk@greenwich.com", "123456", "Dave", "Van Ronk", "davevanronk",
+                LocalDate.of(1936, 6, 30), Gender.MALE, brazilNationality, englishLanguage,
+                "The Mayor of MacDougal Street. Mentor to a generation of folk musicians, including a young Bob Dylan.");
+
+        // Uri Levine — investor / showcase account
+        created += createIfNotExists("uri@levine.vc", "123456", "Uri", "Levine", "uriilevine",
+                LocalDate.of(1967, 6, 7), Gender.MALE, brazilNationality, englishLanguage,
+                "Co-founder of Waze, entrepreneur and investor. 'Fall in Love with the Problem, Not the Solution.' Build it right, they will come.");
+
         if (created > 0) {
             logger.info("Created {} new test user(s)", created);
         } else {

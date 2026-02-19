@@ -61,11 +61,11 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
     private static final UUID TOUR_SERVICE_CATEGORY_ID = UUID.fromString("8b9c0d1e-2f3a-4b5c-6d7e-8f9a0b1c2d3e");
     private static final UUID PUBLIC_SQUARE_CATEGORY_ID = UUID.fromString("9c0d1e2f-3a4b-5c6d-7e8f-9a0b1c2d3e4f");
 
-    private static final String USA_COUNTRY_CODE = "USA";
+    private static final String USA_COUNTRY_CODE      = "USA";
     private static final String CALIFORNIA_REGION_CODE = "US-CA";
+    private static final String NEW_YORK_REGION_CODE   = "US-NY";
 
     // Crystal Cove is fictional but inspired by California coastal towns
-    // Using approximate coordinates for a generic California coastal location
     private static final BigDecimal CRYSTAL_COVE_LAT = new BigDecimal("33.5669");
     private static final BigDecimal CRYSTAL_COVE_LNG = new BigDecimal("-117.8340");
 
@@ -283,6 +283,82 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 shaggyOwner
         );
 
+                // --- Greenwich Village, New York ---
+                Region newYork = regionRepository.findByRegionCodeAndCountry(NEW_YORK_REGION_CODE, usa).orElse(null);
+                if (newYork != null) {
+                        Account dylanAccount    = accountRepository.findByUsername("bobdylan@greenwich.com").orElse(null);
+                        Account ginsbergAccount = accountRepository.findByUsername("allenginsberg@greenwich.com").orElse(null);
+                        Account baezAccount     = accountRepository.findByUsername("joanbaez@greenwich.com").orElse(null);
+                        Account vanRonkAccount  = accountRepository.findByUsername("davevanronk@greenwich.com").orElse(null);
+
+                        if (dylanAccount != null && ginsbergAccount != null && baezAccount != null && vanRonkAccount != null) {
+                                PlaceOwner dylanOwner    = getOrCreatePlaceOwner(dylanAccount);
+                                PlaceOwner ginsbergOwner = getOrCreatePlaceOwner(ginsbergAccount);
+                                PlaceOwner baezOwner     = getOrCreatePlaceOwner(baezAccount);
+                                PlaceOwner vanRonkOwner  = getOrCreatePlaceOwner(vanRonkAccount);
+
+                                created += createIfNotExists(
+                                        "cafewha", "Cafe Wha?",
+                                        "Legendary Greenwich Village music club where Bob Dylan first performed in 1961. " +
+                                        "A launching pad for countless careers on MacDougal Street.",
+                                        restaurant, usa, newYork, "115 MacDougal St, New York, NY 10012",
+                                        new BigDecimal("40.7301"), new BigDecimal("-74.0006"),
+                                        PlaceFilter.builder().isCommercial(true).build(), dylanOwner);
+
+                                created += createIfNotExists(
+                                        "bitterend", "The Bitter End",
+                                        "NYC's oldest rock club, a cornerstone of the folk revival since 1961. Neil Young, Joni Mitchell and countless others graced this stage.",
+                                        restaurant, usa, newYork, "147 Bleecker St, New York, NY 10012",
+                                        new BigDecimal("40.7276"), new BigDecimal("-74.0005"),
+                                        PlaceFilter.builder().isCommercial(true).build(), ginsbergOwner);
+
+                                created += createIfNotExists(
+                                        "whitehorsetavern", "White Horse Tavern",
+                                        "Historic bohemian tavern on Hudson Street open since 1880. " +
+                                        "A beloved haunt of Dylan Thomas, Jack Kerouac and the Greenwich Village literati.",
+                                        restaurant, usa, newYork, "567 Hudson St, New York, NY 10014",
+                                        new BigDecimal("40.7352"), new BigDecimal("-74.0080"),
+                                        PlaceFilter.builder().isCommercial(true).build(), vanRonkOwner);
+
+                                created += createIfNotExists(
+                                        "washingtonsquarepark", "Washington Square Park",
+                                        "The beating heart of Greenwich Village. Iconic arch, central fountain, chess tables, " +
+                                        "and an open stage for outdoor folk music and street performers.",
+                                        park, usa, newYork, "Washington Square, New York, NY 10012",
+                                        new BigDecimal("40.7308"), new BigDecimal("-74.0023"),
+                                        PlaceFilter.builder().isNature(true).isPublicSpace(true).build(), vanRonkOwner);
+
+                                created += createIfNotExists(
+                                        "villagevanguard", "Village Vanguard",
+                                        "The world's most famous jazz club. A 7th Ave basement gem since 1935, where Miles Davis, Coltrane and Bill Evans recorded live albums.",
+                                        restaurant, usa, newYork, "178 7th Ave S, New York, NY 10014",
+                                        new BigDecimal("40.7355"), new BigDecimal("-74.0016"),
+                                        PlaceFilter.builder().isCommercial(true).build(), baezOwner);
+
+                                // Uri Levine places — Flatiron / Union Square (NYC startup hub)
+                                Account uriAccount = accountRepository.findByUsername("uri@levine.vc").orElse(null);
+                                if (uriAccount != null) {
+                                        PlaceOwner uriOwner = getOrCreatePlaceOwner(uriAccount);
+
+                                        created += createIfNotExists(
+                                                "garagevcnyc", "Garage VC",
+                                                "Uri Levine's NYC investment hub in the Flatiron District. Where startups get their wings and entrepreneurs find the push to change the world.",
+                                                detectiveAgency, usa, newYork, "85 5th Ave, New York, NY 10003",
+                                                new BigDecimal("40.7394"), new BigDecimal("-73.9926"),
+                                                PlaceFilter.builder().isCommercial(true).build(), uriOwner);
+
+                                        created += createIfNotExists(
+                                                "techstarthubnyc", "TechStart Hub NYC",
+                                                "Manhattan's premier innovation space for founders, investors and builders. Host to pitch nights, workshops and product demos every year.",
+                                                publicSquare, usa, newYork, "902 Broadway, New York, NY 10010",
+                                                new BigDecimal("40.7397"), new BigDecimal("-73.9898"),
+                                                PlaceFilter.builder().isCommercial(true).isPublicSpace(true).build(), uriOwner);
+                                }
+                        }
+                } else {
+                        logger.warn("Region US-NY not found — skipping Greenwich Village places.");
+                }
+
                 if (created > 0) {
                         logger.info("Created {} new test place(s)", created);
                 } else {
@@ -296,6 +372,13 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 populateOpeningHoursIfMissing("crystalcovebeach");
                 populateOpeningHoursIfMissing("crystalcovesquare");
                 populateOpeningHoursIfMissing("mysterymachine");
+                populateOpeningHoursIfMissing("cafewha");
+                populateOpeningHoursIfMissing("bitterend");
+                populateOpeningHoursIfMissing("whitehorsetavern");
+                populateOpeningHoursIfMissing("washingtonsquarepark");
+                populateOpeningHoursIfMissing("villagevanguard");
+                populateOpeningHoursIfMissing("garagevcnyc");
+                populateOpeningHoursIfMissing("techstarthubnyc");
     }
 
         private void populateOpeningHoursIfMissing(String aliasName) {
@@ -356,6 +439,69 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                                         }
                                         place.addClosedDay(new ClosedDay(1));
                                         break;
+                                // Greenwich Village venues
+                                case "cafewha":
+                                        // Tue-Sun 20:00-23:59, Mon closed
+                                        for (int d = 3; d <= 7; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(20, 0)).closingTime(LocalTime.of(23, 59)).build());
+                                        }
+                                        place.addOpeningHour(1, OpeningHour.builder().dayOfWeek(1)
+                                                        .openingTime(LocalTime.of(20, 0)).closingTime(LocalTime.of(23, 59)).build());
+                                        place.addClosedDay(new ClosedDay(2));
+                                        break;
+                                case "bitterend":
+                                        // Wed-Sun 19:30-23:59, Mon-Tue closed
+                                        for (int d = 4; d <= 7; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(19, 30)).closingTime(LocalTime.of(23, 59)).build());
+                                        }
+                                        place.addOpeningHour(1, OpeningHour.builder().dayOfWeek(1)
+                                                        .openingTime(LocalTime.of(19, 30)).closingTime(LocalTime.of(23, 59)).build());
+                                        place.addClosedDay(new ClosedDay(2));
+                                        place.addClosedDay(new ClosedDay(3));
+                                        break;
+                                case "whitehorsetavern":
+                                        // Daily 11:00-23:59
+                                        for (int d = 1; d <= 7; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(11, 0)).closingTime(LocalTime.of(23, 59)).build());
+                                        }
+                                        break;
+                                case "washingtonsquarepark":
+                                        // Daily 06:00-22:00
+                                        for (int d = 1; d <= 7; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(6, 0)).closingTime(LocalTime.of(22, 0)).build());
+                                        }
+                                        break;
+                                case "villagevanguard":
+                                        // Tue-Sun 19:00-23:59, Mon closed
+                                        for (int d = 3; d <= 7; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(19, 0)).closingTime(LocalTime.of(23, 59)).build());
+                                        }
+                                        place.addOpeningHour(1, OpeningHour.builder().dayOfWeek(1)
+                                                        .openingTime(LocalTime.of(19, 0)).closingTime(LocalTime.of(23, 59)).build());
+                                        place.addClosedDay(new ClosedDay(2));
+                                        break;
+                                // Uri Levine places
+                                case "garagevcnyc":
+                                        // Mon-Fri 08:00-20:00, Sat-Sun closed
+                                        for (int d = 2; d <= 6; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(8, 0)).closingTime(LocalTime.of(20, 0)).build());
+                                        }
+                                        place.addClosedDay(new ClosedDay(7));
+                                        place.addClosedDay(new ClosedDay(1));
+                                        break;
+                                case "techstarthubnyc":
+                                        // Daily 08:00-22:00 (event space)
+                                        for (int d = 1; d <= 7; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(8, 0)).closingTime(LocalTime.of(22, 0)).build());
+                                        }
+                                        break;
                                 default:
                                         break;
                         }
@@ -374,6 +520,33 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
         }
         Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null, filter, owner);
         logger.info("Created test place: {} with alias @{} in {}", place.getName(), place.getAliasName(), formattedAddress);
+        return 1;
+    }
+
+    /** Overload that accepts explicit coordinates (used for non-Crystal-Cove places). */
+    private int createIfNotExists(String aliasName, String name, String description, Category category,
+                                   Country country, Region region, String formattedAddress,
+                                   BigDecimal lat, BigDecimal lng, PlaceFilter filter, PlaceOwner owner) {
+        if (placeRepository.findByAliasName(aliasName).isPresent()) {
+            return 0;
+        }
+        Alias alias = Alias.builder().aliasName(aliasName).aliasType(AliasType.PLACE).build();
+        com.wheres.api.shared.feature.domain.entity.Profile profile = new com.wheres.api.shared.feature.domain.entity.Profile();
+        profile.setName(name);
+        profile.setDescription(description);
+        Address addr = Address.builder()
+                .formattedAddress(formattedAddress)
+                .country(country).region(region)
+                .latitude(lat).longitude(lng)
+                .build();
+        Address savedAddress = addressRepository.save(addr);
+        Place place = Place.builder()
+                .alias(alias).profile(profile)
+                .category(category).address(savedAddress)
+                .placeFilter(filter).placeOwner(owner)
+                .build();
+        Place saved = placeRepository.save(place);
+        logger.info("Created test place: {} with alias @{} in {}", saved.getName(), saved.getAliasName(), formattedAddress);
         return 1;
     }
 

@@ -14,7 +14,7 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = AliasValidator.class)
 public @interface ValidAlias {
 
-    String message() default "The alias name must contain only letters, numbers, underscores and dots";
+    String message() default "The alias name must contain only letters, numbers, hyphens, underscores and dots";
 
     Class<?>[] groups() default {};
 

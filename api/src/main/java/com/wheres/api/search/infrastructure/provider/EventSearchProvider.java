@@ -26,6 +26,7 @@ public class EventSearchProvider implements SearchProvider<SearchResult> {
         if (source == null) return null;
 
         String startDateStr = formatDate(source.get("startDate"));
+        String eventType = (String) source.get("eventType");
         String placeName = (String) source.get("placeName");
         Boolean isHappening = calculateIsHappening(source);
 
@@ -42,6 +43,7 @@ public class EventSearchProvider implements SearchProvider<SearchResult> {
                 (String) source.get("name"),
                 (String) source.get("description"),
                 startDateStr,
+                eventType,
                 placeName,
                 isHappening,
                 followerCount

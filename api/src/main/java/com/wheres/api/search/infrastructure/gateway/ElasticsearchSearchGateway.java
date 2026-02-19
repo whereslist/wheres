@@ -18,6 +18,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -52,7 +54,8 @@ public class ElasticsearchSearchGateway implements SearchGateway {
     @Override
     public SearchResults search(String query, int page, String type, Boolean isOpen,
                                  Integer minRating, String priceRange,
-                                 Boolean isCommercial, Boolean isNature, Boolean isPublicSpace) throws IOException {
+                                 Boolean isCommercial, Boolean isNature, Boolean isPublicSpace,
+                                 String eventType, String timeFilter) throws IOException {
         // Determine which indices to search
         List<String> indicesToSearch = resolveIndices(type);
 
@@ -107,7 +110,45 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             totalHits = results.size();
         }
 
+        // Apply event-specific filters
+        boolean hasEventFilters = (eventType != null && !eventType.isEmpty())
+                || (timeFilter != null && !timeFilter.isEmpty());
+        if (hasEventFilters) {
+            int beforeCount = results.size();
+            results = results.stream()
+                    .filter(result -> filterByEventCriteria(result, eventType, timeFilter))
+                    .toList();
+            log.debug("Event filtered results: {} -> {} (removed {})", beforeCount, results.size(), beforeCount - results.size());
+            totalHits = results.size();
+        }
+
         return new SearchResults(results, totalHits);
+    }
+
+    private boolean filterByEventCriteria(SearchResult result, String eventType, String timeFilter) {
+        boolean isEvent = "events".equals(result.type());
+        if (!isEvent) return false;
+
+        // Filter by event type (ONLINE, PRESENTIAL, HYBRID)
+        if (eventType != null && !eventType.isEmpty()) {
+            if (result.eventType() == null || !result.eventType().equalsIgnoreCase(eventType)) {
+                return false;
+            }
+        }
+
+        // Filter by time (upcoming = starts in the future, past = already started)
+        if (timeFilter != null && !timeFilter.isEmpty() && result.startDate() != null) {
+            try {
+                LocalDateTime startDate = LocalDateTime.parse(result.startDate(), DateTimeFormatter.ISO_DATE_TIME);
+                LocalDateTime now = LocalDateTime.now();
+                if ("upcoming".equals(timeFilter) && !startDate.isAfter(now)) return false;
+                if ("past".equals(timeFilter) && startDate.isAfter(now)) return false;
+            } catch (Exception e) {
+                log.debug("Could not parse startDate '{}' for time filter", result.startDate());
+            }
+        }
+
+        return true;
     }
 
     private boolean filterByPlaceCriteria(SearchResult result, Boolean isOpen, Integer minRating, String priceRange,
@@ -218,7 +259,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         if (specificResult instanceof SearchResult sr) {
             if (sr.startDate() != null || sr.placeName() != null || sr.isHappening() != null) {
                 return SearchResult.forEvent(type, sr.aliasName(), sr.photoUrl(), sr.name(),
-                        sr.description(), sr.startDate(), sr.placeName(), sr.isHappening(), sr.followerCount());
+                        sr.description(), sr.startDate(), sr.eventType(), sr.placeName(), sr.isHappening(), sr.followerCount());
             }
             if (sr.followerCount() != null || sr.followingCount() != null || "persons".equals(type)) {
                 return SearchResult.forPerson(type, sr.aliasName(), sr.photoUrl(), sr.name(),

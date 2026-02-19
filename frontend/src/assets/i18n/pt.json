@@ -263,7 +263,18 @@
       "clearFilters": "Limpar filtros",
       "commercial": "Comercial",
       "placeType": "Tipo de lugar",
-      "price": "Preço"
+      "price": "Preço",
+      "eventType": {
+        "label": "Tipo de evento",
+        "online": "Online",
+        "presential": "Presencial",
+        "hybrid": "Híbrido"
+      },
+      "time": {
+        "label": "Quando",
+        "upcoming": "Próximos",
+        "past": "Passados"
+      }
     },
     "card": {
       "followers": "seguidores",

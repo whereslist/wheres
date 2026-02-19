@@ -15,6 +15,9 @@ export interface SearchFilter {
   isNature?: boolean;
   isPublicSpace?: boolean;
   sortBy?: SearchSortOption;
+  // Event-specific filters
+  eventType?: 'ONLINE' | 'PRESENTIAL' | 'HYBRID';
+  timeFilter?: 'upcoming' | 'past';
 }
 
 /** Price range options for filtering */

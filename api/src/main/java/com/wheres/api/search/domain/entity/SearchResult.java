@@ -25,6 +25,7 @@ public record SearchResult(
 
         // Event-specific fields (optional)
         String startDate,
+        String eventType,
         String placeName,
         Boolean isHappening,
 
@@ -35,7 +36,7 @@ public record SearchResult(
     public SearchResult(String type, String aliasName, String photoUrl, String name, String description) {
         this(type, aliasName, photoUrl, name, description,
                 null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null, null);
+                null, null, null, null, null, null);
     }
 
     public static SearchResult forPlace(String type, String aliasName, String photoUrl, String name,
@@ -46,20 +47,21 @@ public record SearchResult(
         return new SearchResult(type, aliasName, photoUrl, name, description,
                 category, address, isOpen, rating, priceRange,
                 isCommercial, isNature, isPublicSpace, isMobile, isResidence,
-                null, null, null, followerCount, null);
+                null, null, null, null, followerCount, null);
     }
 
     public static SearchResult forEvent(String type, String aliasName, String photoUrl, String name,
-                                         String description, String startDate, String placeName, Boolean isHappening, Long followerCount) {
+                                         String description, String startDate, String eventType,
+                                         String placeName, Boolean isHappening, Long followerCount) {
         return new SearchResult(type, aliasName, photoUrl, name, description,
                 null, null, null, null, null, null, null, null, null, null,
-                startDate, placeName, isHappening, followerCount, null);
+                startDate, eventType, placeName, isHappening, followerCount, null);
     }
 
     public static SearchResult forPerson(String type, String aliasName, String photoUrl, String name,
                                           String description, Long followerCount, Long followingCount) {
         return new SearchResult(type, aliasName, photoUrl, name, description,
                 null, null, null, null, null, null, null, null, null, null,
-                null, null, null, followerCount, followingCount);
+                null, null, null, null, followerCount, followingCount);
     }
 }

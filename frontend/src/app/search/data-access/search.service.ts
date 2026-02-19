@@ -108,13 +108,20 @@ export class SearchService {
   }
 
   /**
-   * Search for events only
+   * Search for events only with optional event-specific filters
    */
-  searchEvents(query: string, page: number): Observable<SearchGeneralResponseDto> {
-    const params = new HttpParams()
+  searchEvents(query: string, page: number, filter?: SearchFilter): Observable<SearchGeneralResponseDto> {
+    let params = new HttpParams()
       .set('q', query)
       .set('p', page)
       .set('type', 'event');
+
+    if (filter?.eventType) {
+      params = params.set('eventType', filter.eventType);
+    }
+    if (filter?.timeFilter) {
+      params = params.set('timeFilter', filter.timeFilter);
+    }
 
     return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });
   }

@@ -68,6 +68,7 @@ public class SearchPresenter {
                     result.name(),
                     result.description(),
                     result.startDate(),
+                    result.eventType(),
                     result.placeName(),
                     result.isHappening(),
                     result.followerCount()

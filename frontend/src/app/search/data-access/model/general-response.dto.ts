@@ -25,6 +25,7 @@ export interface GeneralResponseDto {
 
   // Event-specific fields (optional, returned by backend for events)
   startDate?: string;
+  eventType?: string;
   placeName?: string;
   isHappening?: boolean;
 

@@ -59,6 +59,21 @@ export class SearchFiltersComponent {
     ];
   }
 
+  get eventTypeOptions(): FilterOption[] {
+    return [
+      { label: this.translate.instant('search.filters.eventType.online'), value: 'ONLINE', icon: 'videocam' },
+      { label: this.translate.instant('search.filters.eventType.presential'), value: 'PRESENTIAL', icon: 'place' },
+      { label: this.translate.instant('search.filters.eventType.hybrid'), value: 'HYBRID', icon: 'swap_horiz' }
+    ];
+  }
+
+  get timeFilterOptions(): FilterOption[] {
+    return [
+      { label: this.translate.instant('search.filters.time.upcoming'), value: 'upcoming', icon: 'event_available' },
+      { label: this.translate.instant('search.filters.time.past'), value: 'past', icon: 'event_busy' }
+    ];
+  }
+
   // Rating filter uses 1-5 scale; show stars separately for styling
   get ratingOptions(): FilterOption[] {
     return [
@@ -138,6 +153,22 @@ export class SearchFiltersComponent {
     this.filterChange.emit(newFilter);
   }
 
+  onEventTypeChange(eventType: string): void {
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      eventType: eventType === '' ? undefined : eventType as 'ONLINE' | 'PRESENTIAL' | 'HYBRID'
+    };
+    this.filterChange.emit(newFilter);
+  }
+
+  onTimeFilterChange(timeFilter: string): void {
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      timeFilter: timeFilter === '' ? undefined : timeFilter as 'upcoming' | 'past'
+    };
+    this.filterChange.emit(newFilter);
+  }
+
   hasPlaceTypeFilters(): boolean {
     return !!(
       this.currentFilter.isCommercial ||
@@ -160,7 +191,6 @@ export class SearchFiltersComponent {
 
   hasActiveFilters(): boolean {
     return !!(
-      this.currentFilter.entityType ||
       this.currentFilter.category ||
       this.currentFilter.sortBy ||
       this.currentFilter.isOpen !== undefined ||
@@ -168,7 +198,9 @@ export class SearchFiltersComponent {
       this.currentFilter.priceRange ||
       this.currentFilter.isCommercial !== undefined ||
       this.currentFilter.isNature !== undefined ||
-      this.currentFilter.isPublicSpace !== undefined
+      this.currentFilter.isPublicSpace !== undefined ||
+      this.currentFilter.eventType ||
+      this.currentFilter.timeFilter
     );
   }
 
@@ -193,5 +225,17 @@ export class SearchFiltersComponent {
     if (!this.currentFilter.priceRange) return this.translate.instant('search.filters.price');
     const selected = this.priceRangeOptions.find(p => p.value === this.currentFilter.priceRange);
     return selected?.label || this.translate.instant('search.filters.price');
+  }
+
+  getSelectedEventTypeLabel(): string {
+    if (!this.currentFilter.eventType) return this.translate.instant('search.filters.eventType.label');
+    const selected = this.eventTypeOptions.find(o => o.value === this.currentFilter.eventType);
+    return selected?.label || this.translate.instant('search.filters.eventType.label');
+  }
+
+  getSelectedTimeFilterLabel(): string {
+    if (!this.currentFilter.timeFilter) return this.translate.instant('search.filters.time.label');
+    const selected = this.timeFilterOptions.find(o => o.value === this.currentFilter.timeFilter);
+    return selected?.label || this.translate.instant('search.filters.time.label');
   }
 }

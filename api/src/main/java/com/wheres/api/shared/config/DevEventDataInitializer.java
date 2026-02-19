@@ -284,11 +284,484 @@ public class DevEventDataInitializer implements CommandLineRunner {
                     fredAccount, velmaAccount, shaggyAccount, usa, california, now);
         }
 
+        // 8. Greenwich Village folk/Beat Generation events
+        created += createGreenwichVillageEvents(fredAccount, velmaAccount, shaggyAccount, usa, california, now);
+
+        // 9. Uri Levine — investor showcase
+        created += createUriLevineEvents(now);
+
         if (created > 0) {
             logger.info("Created {} new test event(s)", created);
         } else {
             logger.info("All test events already exist");
         }
+    }
+
+    // =========================================================================
+    // Uri Levine — investor showcase scenario
+    // =========================================================================
+
+    /**
+     * Creates a realistic use-case for Uri Levine as a Wheres power user:
+     * - "Startup Week with Uri Levine" parent event (MODERATED) with 3 child events
+     * - Standalone online Q&A
+     * Designed to demo the full feature set: parent/child hierarchy, places, schedules, PRESENTIAL + ONLINE.
+     */
+    private int createUriLevineEvents(LocalDateTime now) {
+        Account uriAccount = accountRepository.findByUsername("uri@levine.vc").orElse(null);
+        if (uriAccount == null) {
+            logger.warn("Uri Levine account not found — skipping investor showcase events.");
+            return 0;
+        }
+        assignEventOrganizerRole(uriAccount);
+
+        Place garageVC      = placeRepository.findByAliasName("garagevcnyc").orElse(null);
+        Place techStartHub  = placeRepository.findByAliasName("techstarthubnyc").orElse(null);
+
+        com.wheres.api.country.domain.entity.Country usa =
+                countryRepository.findByCountryCode("USA").orElse(null);
+        com.wheres.api.region.domain.entity.Region newYork = usa != null
+                ? regionRepository.findByRegionCodeAndCountry("US-NY", usa).orElse(null)
+                : null;
+
+        final String WEEK_ALIAS = "uristartupweek";
+        int created = 0;
+
+        // ── Child 1: Keynote — "Fall in Love with the Problem" — Day +15, TechStart Hub
+        LocalDateTime k1Start = now.plusDays(15).withHour(10).withMinute(0).withSecond(0).withNano(0);
+        LocalDateTime k1End   = now.plusDays(15).withHour(12).withMinute(30).withSecond(0).withNano(0);
+        Event keynote = null;
+        if (techStartHub != null) {
+            keynote = createChildEventAtPlace(
+                    "fallinlovekeynote",
+                    "Keynote: Fall in Love with the Problem",
+                    "Uri Levine shares the philosophy behind Waze: forget the solution, obsess over the problem. A talk that reframes how entrepreneurs think.",
+                    uriAccount, techStartHub, EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    k1Start, k1End, 400, WEEK_ALIAS);
+            if (keynote != null) {
+                created++;
+                addScheduleIfEmpty(keynote, List.of(
+                        buildItem("The Waze Origin Story",
+                                "How a traffic jam in Tel Aviv became a $1.1B acquisition",
+                                k1Start, k1Start.plusMinutes(30), 0,
+                                List.of(participant("uriilevine", "Uri Levine"))),
+                        buildItem("Fall in Love with the Problem",
+                                "The core framework: define the pain, validate the market, build the minimum",
+                                k1Start.plusMinutes(30), k1Start.plusHours(1).plusMinutes(15), 1,
+                                List.of(participant("uriilevine", "Uri Levine"))),
+                        buildItem("Q&A",
+                                "Open questions from the audience",
+                                k1Start.plusHours(1).plusMinutes(15), k1End, 2,
+                                List.of(participant("uriilevine", "Uri Levine")))
+                ));
+            }
+        }
+
+        // ── Child 2: "Lessons from Building Waze" — Day +16, Garage VC
+        LocalDateTime k2Start = now.plusDays(16).withHour(14).withMinute(0).withSecond(0).withNano(0);
+        LocalDateTime k2End   = now.plusDays(16).withHour(17).withMinute(0).withSecond(0).withNano(0);
+        Event wazeSession = null;
+        if (garageVC != null) {
+            wazeSession = createChildEventAtPlace(
+                    "wazelessonslive",
+                    "Lessons from Building Waze",
+                    "A deep-dive at Garage VC on what it takes to build a product used by 700 million people. From zero users to Google HQ — unfiltered.",
+                    uriAccount, garageVC, EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    k2Start, k2End, 60, WEEK_ALIAS);
+            if (wazeSession != null) {
+                created++;
+                addScheduleIfEmpty(wazeSession, List.of(
+                        buildItem("From Idea to First User",
+                                "The MVP mindset — ship fast, learn faster",
+                                k2Start, k2Start.plusMinutes(45), 0,
+                                List.of(participant("uriilevine", "Uri Levine"))),
+                        buildItem("Growing Without a Map",
+                                "Scaling a two-sided marketplace with zero marketing budget",
+                                k2Start.plusMinutes(45), k2Start.plusHours(1).plusMinutes(30), 1,
+                                List.of(participant("uriilevine", "Uri Levine"))),
+                        buildItem("The $1.1B Acquisition",
+                                "What Google bought — and what that process really looked like from the inside",
+                                k2Start.plusHours(1).plusMinutes(30), k2Start.plusHours(2).plusMinutes(15), 2,
+                                List.of(participant("uriilevine", "Uri Levine"))),
+                        buildItem("What I Would Do Differently",
+                                "Honest reflection on mistakes, missed turns and better routes",
+                                k2Start.plusHours(2).plusMinutes(15), k2End, 3,
+                                List.of(participant("uriilevine", "Uri Levine")))
+                ));
+            }
+        }
+
+        // ── Child 3: "Pitch Night — Impress the Investor" — Day +17, TechStart Hub
+        LocalDateTime k3Start = now.plusDays(17).withHour(18).withMinute(0).withSecond(0).withNano(0);
+        LocalDateTime k3End   = now.plusDays(17).withHour(22).withMinute(0).withSecond(0).withNano(0);
+        Event pitchNight = null;
+        if (techStartHub != null) {
+            pitchNight = createChildEventAtPlace(
+                    "pitchnighturi",
+                    "Pitch Night: Impress the Investor",
+                    "Ten startups. Five minutes each. One investor who has seen it all. Uri Levine gives live feedback — the good, the brutal and the fixable.",
+                    uriAccount, techStartHub, EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    k3Start, k3End, 200, WEEK_ALIAS);
+            if (pitchNight != null) {
+                created++;
+                addScheduleIfEmpty(pitchNight, List.of(
+                        buildItem("What Uri Looks For in a Startup",
+                                "A 30-minute primer before the pitches begin",
+                                k3Start, k3Start.plusMinutes(30), 0,
+                                List.of(participant("uriilevine", "Uri Levine"))),
+                        buildItem("Startup Pitches — Batch 1",
+                                "Five startups, five minutes each. Judges score in real time.",
+                                k3Start.plusMinutes(30), k3Start.plusHours(1).plusMinutes(30), 1,
+                                List.of(participant("uriilevine", "Uri Levine"),
+                                        participant(null, "Panel of Judges"))),
+                        buildItem("Startup Pitches — Batch 2",
+                                "Five more startups battle for the top spot",
+                                k3Start.plusHours(1).plusMinutes(30), k3Start.plusHours(2).plusMinutes(30), 2,
+                                List.of(participant("uriilevine", "Uri Levine"),
+                                        participant(null, "Panel of Judges"))),
+                        buildItem("Live Feedback & Winner Announcement",
+                                "Uri gives detailed feedback on each pitch and announces the winner",
+                                k3Start.plusHours(2).plusMinutes(30), k3Start.plusHours(3), 3,
+                                List.of(participant("uriilevine", "Uri Levine"))),
+                        buildItem("Networking & Drinks",
+                                "Founders, investors and builders mingle",
+                                k3Start.plusHours(3), k3End, 4,
+                                List.of())
+                ));
+            }
+        }
+
+        // ── Parent event: "Startup Week with Uri Levine" (MODERATED) — Day +15 to +17
+        if (usa != null && newYork != null) {
+            LocalDateTime weekStart = now.plusDays(15).withHour(0).withMinute(0).withSecond(0).withNano(0);
+            LocalDateTime weekEnd   = now.plusDays(17).withHour(23).withMinute(59).withSecond(0).withNano(0);
+            Event startupWeek = createParentEvent(
+                    WEEK_ALIAS,
+                    "Startup Week with Uri Levine",
+                    "Three days, three events, one city. Uri Levine — co-founder of Waze — opens his playbook for founders ready to fall in love with their problem.",
+                    uriAccount, usa, newYork,
+                    "Flatiron District, New York, NY, USA",
+                    new java.math.BigDecimal("40.7410"), new java.math.BigDecimal("-73.9897"),
+                    EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    weekStart, weekEnd, null, VinculationMode.MODERATED);
+            if (startupWeek != null) {
+                created++;
+                addScheduleIfEmpty(startupWeek, List.of(
+                        buildLinkedItem(
+                                "Keynote: Fall in Love with the Problem",
+                                "Uri's signature talk — the philosophy behind Waze and every great startup",
+                                k1Start, k1End, 0,
+                                "fallinlovekeynote", "TechStart Hub NYC, 902 Broadway"),
+                        buildLinkedItem(
+                                "Lessons from Building Waze",
+                                "Deep-dive session at Garage VC — from MVP to Google acquisition",
+                                k2Start, k2End, 1,
+                                "wazelessonslive", "Garage VC, 85 5th Ave"),
+                        buildLinkedItem(
+                                "Pitch Night: Impress the Investor",
+                                "Ten startups pitch live. Uri gives real-time feedback and picks a winner.",
+                                k3Start, k3End, 2,
+                                "pitchnighturi", "TechStart Hub NYC, 902 Broadway")
+                ));
+            }
+        }
+
+        // ── Standalone: "Ask the Entrepreneur" — online Q&A — Day +10
+        {
+            LocalDateTime qaStart = now.plusDays(10).withHour(19).withMinute(0).withSecond(0).withNano(0);
+            Event onlineQa = createOnlineEvent(
+                    "urilevineqa",
+                    "Ask the Entrepreneur: Uri Levine Live Q&A",
+                    "Submit questions in advance or ask live. Uri Levine answers everything — fundraising, product strategy, co-founder dynamics and exits.",
+                    uriAccount, EventType.ONLINE, EventStatus.PUBLISHED,
+                    qaStart, now.plusDays(10).withHour(21).withMinute(0).withSecond(0).withNano(0), null);
+            if (onlineQa != null) {
+                created++;
+                addScheduleIfEmpty(onlineQa, List.of(
+                        buildItem("Context: What Uri Is Working On Now",
+                                "A brief update on current investments and the problems he's obsessing over",
+                                qaStart, qaStart.plusMinutes(20), 0,
+                                List.of(participant("uriilevine", "Uri Levine"))),
+                        buildItem("On Startups & Problem-Solving",
+                                "How to validate a problem, find early adopters and know when to pivot",
+                                qaStart.plusMinutes(20), qaStart.plusHours(1), 1,
+                                List.of(participant("uriilevine", "Uri Levine"))),
+                        buildItem("Open Q&A",
+                                "Anything goes — fundraising, scaling, hiring, exits",
+                                qaStart.plusHours(1), qaStart.plusHours(2), 2,
+                                List.of(participant("uriilevine", "Uri Levine")))
+                ));
+            }
+        }
+
+        return created;
+    }
+
+    // =========================================================================
+    // Greenwich Village — Folk Revival + Beat Generation scenario
+    // =========================================================================
+
+    private int createGreenwichVillageEvents(Account fred, Account velma, Account shaggy,
+                                              Country usa, Region california, LocalDateTime now) {
+        // Load Greenwich Village accounts
+        com.wheres.api.account.domain.entity.Account dylanAccount =
+                accountRepository.findByUsername("bobdylan@greenwich.com").orElse(null);
+        com.wheres.api.account.domain.entity.Account kerouacAccount =
+                accountRepository.findByUsername("jackkerouac@greenwich.com").orElse(null);
+        com.wheres.api.account.domain.entity.Account ginsbergAccount =
+                accountRepository.findByUsername("allenginsberg@greenwich.com").orElse(null);
+        com.wheres.api.account.domain.entity.Account baezAccount =
+                accountRepository.findByUsername("joanbaez@greenwich.com").orElse(null);
+        com.wheres.api.account.domain.entity.Account vanRonkAccount =
+                accountRepository.findByUsername("davevanronk@greenwich.com").orElse(null);
+
+        if (dylanAccount == null || kerouacAccount == null || ginsbergAccount == null
+                || baezAccount == null || vanRonkAccount == null) {
+            logger.warn("Greenwich Village accounts not found — skipping events.");
+            return 0;
+        }
+
+        assignEventOrganizerRole(dylanAccount);
+        assignEventOrganizerRole(kerouacAccount);
+        assignEventOrganizerRole(ginsbergAccount);
+        assignEventOrganizerRole(baezAccount);
+        assignEventOrganizerRole(vanRonkAccount);
+
+        // Load places
+        Place cafeWha          = placeRepository.findByAliasName("cafewha").orElse(null);
+        Place bitterEnd        = placeRepository.findByAliasName("bitterend").orElse(null);
+        Place washingtonSquare = placeRepository.findByAliasName("washingtonsquarepark").orElse(null);
+        Place villageVanguard  = placeRepository.findByAliasName("villagevanguard").orElse(null);
+
+        final String FOLK_REVIVAL_ALIAS = "folkrevival";
+        int created = 0;
+
+        // ── Child events (under the Folk Revival parent) ──────────────────────
+
+        // Child 1: Folk Night at Cafe Wha? — Bob Dylan acoustic set — Day +8
+        LocalDateTime ev1Start = now.plusDays(8).withHour(21).withMinute(0).withSecond(0).withNano(0);
+        LocalDateTime ev1End   = now.plusDays(8).withHour(23).withMinute(30).withSecond(0).withNano(0);
+        Event folkNight = null;
+        if (cafeWha != null) {
+            folkNight = createChildEventAtPlace(
+                    "folknightcafewha",
+                    "Folk Night at Cafe Wha?",
+                    "An intimate acoustic evening hosted by Bob Dylan. Original songs, blues covers and stories from the road. " +
+                    "Limited to 120 seats — arrive early.",
+                    dylanAccount, cafeWha, EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    ev1Start, ev1End, 120, FOLK_REVIVAL_ALIAS);
+            if (folkNight != null) {
+                created++;
+                addScheduleIfEmpty(folkNight, List.of(
+                        buildItem("Doors Open & Warm-up Act", "Local folk duo opens the evening",
+                                ev1Start, ev1Start.plusMinutes(45), 0,
+                                List.of(participant(null, "Ramblin' Jack Elliott"))),
+                        buildItem("Bob Dylan — Acoustic Set",
+                                "Original compositions and interpretations of traditional folk and blues",
+                                ev1Start.plusMinutes(45), ev1Start.plusHours(2), 1,
+                                List.of(participant("bobdylan", "Bob Dylan"))),
+                        buildItem("Open Stage & Jam Session", "Anyone with something to share is welcome up",
+                                ev1Start.plusHours(2), ev1End, 2,
+                                List.of(participant("davevanronk", "Dave Van Ronk"),
+                                        participant("bobdylan", "Bob Dylan")))
+                ));
+            }
+        }
+
+        // Child 2: Joan Baez: Live at Village Vanguard — Day +12
+        LocalDateTime ev2Start = now.plusDays(12).withHour(20).withMinute(30).withSecond(0).withNano(0);
+        LocalDateTime ev2End   = now.plusDays(12).withHour(23).withMinute(0).withSecond(0).withNano(0);
+        Event vanguardShow = null;
+        if (villageVanguard != null) {
+            vanguardShow = createChildEventAtPlace(
+                    "joanbaezlivevanguard",
+                    "Joan Baez: Live at Village Vanguard",
+                    "An intimate Joan Baez concert at the Village Vanguard. Folk ballads, protest songs and her three-octave voice in the most storied jazz basement.",
+                    baezAccount, villageVanguard, EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    ev2Start, ev2End, 150, FOLK_REVIVAL_ALIAS);
+            if (vanguardShow != null) {
+                created++;
+                addScheduleIfEmpty(vanguardShow, List.of(
+                        buildItem("First Set", "Traditional ballads and original compositions",
+                                ev2Start, ev2Start.plusHours(1).plusMinutes(15), 0,
+                                List.of(participant("joanbaez", "Joan Baez"))),
+                        buildItem("Intermission", null,
+                                ev2Start.plusHours(1).plusMinutes(15), ev2Start.plusHours(1).plusMinutes(30), 1,
+                                List.of()),
+                        buildItem("Second Set", "Protest songs, civil rights anthems and a surprise duet",
+                                ev2Start.plusHours(1).plusMinutes(30), ev2End, 2,
+                                List.of(participant("joanbaez", "Joan Baez"),
+                                        participant("bobdylan", "Bob Dylan")))
+                ));
+            }
+        }
+
+        // Child 3: Washington Square Folk Festival — Day +18
+        LocalDateTime ev3Start = now.plusDays(18).withHour(13).withMinute(0).withSecond(0).withNano(0);
+        LocalDateTime ev3End   = now.plusDays(18).withHour(20).withMinute(0).withSecond(0).withNano(0);
+        Event folkFest = null;
+        if (washingtonSquare != null) {
+            folkFest = createChildEventAtPlace(
+                    "washingtonsqfolkfest",
+                    "Washington Square Folk Festival",
+                    "Free outdoor folk festival in Greenwich Village. Multiple stages, instrument workshops and communal singing around the fountain. All welcome.",
+                    vanRonkAccount, washingtonSquare, EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    ev3Start, ev3End, 3000, FOLK_REVIVAL_ALIAS);
+            if (folkFest != null) {
+                created++;
+                addScheduleIfEmpty(folkFest, List.of(
+                        buildItem("Opening Sing-Along", "Everyone welcome — bring your guitar",
+                                ev3Start, ev3Start.plusHours(1), 0,
+                                List.of(participant("davevanronk", "Dave Van Ronk"))),
+                        buildItem("Acoustic Stage — Joan Baez", "An unforgettable afternoon set under the arch",
+                                ev3Start.plusHours(1), ev3Start.plusHours(2).plusMinutes(30), 1,
+                                List.of(participant("joanbaez", "Joan Baez"))),
+                        buildItem("Acoustic Stage — Bob Dylan", "New songs from a rising voice of the Village",
+                                ev3Start.plusHours(2).plusMinutes(30), ev3Start.plusHours(4), 2,
+                                List.of(participant("bobdylan", "Bob Dylan"))),
+                        buildItem("Closing Jam — All Artists", "Communal finale around the fountain",
+                                ev3Start.plusHours(4), ev3End, 3,
+                                List.of(participant("davevanronk", "Dave Van Ronk"),
+                                        participant("joanbaez", "Joan Baez"),
+                                        participant("bobdylan", "Bob Dylan")))
+                ));
+            }
+        }
+
+        // ── Parent event (MODERATED) ───────────────────────────────────────────
+        com.wheres.api.country.domain.entity.Country nyCountry =
+                countryRepository.findByCountryCode("USA").orElse(null);
+        com.wheres.api.region.domain.entity.Region nyRegion = nyCountry != null
+                ? regionRepository.findByRegionCodeAndCountry("US-NY", nyCountry).orElse(null)
+                : null;
+
+        if (nyCountry != null && nyRegion != null) {
+            LocalDateTime revivalStart = now.plusDays(8).withHour(0).withMinute(0).withSecond(0).withNano(0);
+            LocalDateTime revivalEnd   = now.plusDays(18).withHour(23).withMinute(59).withSecond(0).withNano(0);
+            Event folkRevival = createParentEvent(
+                    FOLK_REVIVAL_ALIAS,
+                    "Greenwich Village Folk Revival",
+                    "Ten days celebrating the music, poetry and spirit that defined Greenwich Village in its golden era. Three venues, dozens of artists.",
+                    vanRonkAccount, nyCountry, nyRegion,
+                    "Greenwich Village, New York, NY, USA",
+                    new java.math.BigDecimal("40.7308"), new java.math.BigDecimal("-74.0023"),
+                    EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    revivalStart, revivalEnd, null, VinculationMode.MODERATED);
+            if (folkRevival != null) {
+                created++;
+                addScheduleIfEmpty(folkRevival, List.of(
+                        buildLinkedItem("Folk Night at Cafe Wha?",
+                                "Bob Dylan opens the festival with an intimate acoustic set on MacDougal Street",
+                                ev1Start, ev1End, 0,
+                                "folknightcafewha", "Cafe Wha?, 115 MacDougal St"),
+                        buildLinkedItem("Joan Baez: Live at Village Vanguard",
+                                "A mesmerizing solo concert at the world's most storied jazz basement",
+                                ev2Start, ev2End, 1,
+                                "joanbaezlivevanguard", "Village Vanguard, 178 7th Ave S"),
+                        buildLinkedItem("Washington Square Folk Festival",
+                                "Free outdoor festival with multiple stages and communal sing-alongs",
+                                ev3Start, ev3End, 2,
+                                "washingtonsqfolkfest", "Washington Square Park"),
+                        buildItemWithLocation("Festival After-Party",
+                                "Join the musicians for an informal night at the most legendary tavern in the Village",
+                                ev3End, ev3End.plusHours(3), 3,
+                                "White Horse Tavern, 567 Hudson St",
+                                List.of(participant("davevanronk", "Dave Van Ronk"),
+                                        participant("bobdylan", "Bob Dylan"),
+                                        participant("joanbaez", "Joan Baez")))
+                ));
+            }
+        }
+
+        // ── Standalone events ──────────────────────────────────────────────────
+
+        // Howl: A Night of Beat Poetry — Allen Ginsberg at The Bitter End — Day +9
+        if (bitterEnd != null) {
+            LocalDateTime ev4Start = now.plusDays(9).withHour(20).withMinute(0).withSecond(0).withNano(0);
+            Event howl = createEventAtPlace(
+                    "howlbeatpoetry",
+                    "Howl: A Night of Beat Poetry",
+                    "Allen Ginsberg and fellow Beat writers recite their most powerful works. " +
+                    "Free verse, jazz undertones and an electric atmosphere on Bleecker Street.",
+                    ginsbergAccount, bitterEnd, EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    ev4Start, now.plusDays(9).withHour(22).withMinute(30).withSecond(0).withNano(0), 80);
+            if (howl != null) {
+                created++;
+                addScheduleIfEmpty(howl, List.of(
+                        buildItem("Introduction to Beat Literature",
+                                "A brief history of the movement and the writers who defined it",
+                                ev4Start, ev4Start.plusMinutes(20), 0,
+                                List.of(participant("jackkerouac", "Jack Kerouac"))),
+                        buildItem("Reading: Howl (Parts I & II)",
+                                "Allen Ginsberg performs his landmark poem in full",
+                                ev4Start.plusMinutes(20), ev4Start.plusHours(1), 1,
+                                List.of(participant("allenginsberg", "Allen Ginsberg"))),
+                        buildItem("Excerpts from On The Road",
+                                "Jack Kerouac reads selected passages from his seminal novel",
+                                ev4Start.plusHours(1), ev4Start.plusHours(1).plusMinutes(40), 2,
+                                List.of(participant("jackkerouac", "Jack Kerouac"))),
+                        buildItem("Open Mic — Beat Poetry", "Audience members share original work",
+                                ev4Start.plusHours(1).plusMinutes(40), ev4Start.plusHours(2).plusMinutes(30), 3,
+                                List.of(participant("allenginsberg", "Allen Ginsberg")))
+                ));
+            }
+        }
+
+        // The Beat Literary Circle — online — Jack Kerouac — Day +7
+        {
+            LocalDateTime ev5Start = now.plusDays(7).withHour(19).withMinute(0).withSecond(0).withNano(0);
+            Event beatCircle = createOnlineEvent(
+                    "beatliterarycircle",
+                    "The Beat Literary Circle",
+                    "A virtual gathering to discuss the works of Kerouac, Ginsberg and Burroughs. Come with your thoughts and a dog-eared copy of something important.",
+                    kerouacAccount, EventType.ONLINE, EventStatus.PUBLISHED,
+                    ev5Start, now.plusDays(7).withHour(21).withMinute(0).withSecond(0).withNano(0), null);
+            if (beatCircle != null) {
+                created++;
+                addScheduleIfEmpty(beatCircle, List.of(
+                        buildItem("What Is Beat?",
+                                "Opening discussion on the philosophy and ethos behind the movement",
+                                ev5Start, ev5Start.plusMinutes(30), 0,
+                                List.of(participant("jackkerouac", "Jack Kerouac"),
+                                        participant("allenginsberg", "Allen Ginsberg"))),
+                        buildItem("Reading & Analysis: On The Road",
+                                "Selected passages with commentary and context",
+                                ev5Start.plusMinutes(30), ev5Start.plusHours(1), 1,
+                                List.of(participant("jackkerouac", "Jack Kerouac"))),
+                        buildItem("Open Discussion", "Your questions, interpretations and recommended reads",
+                                ev5Start.plusHours(1), ev5Start.plusHours(2), 2,
+                                List.of(participant("allenginsberg", "Allen Ginsberg"),
+                                        participant("jackkerouac", "Jack Kerouac")))
+                ));
+            }
+        }
+
+        return created;
+    }
+
+    /** Creates a child event linked to an existing {@link Place}. */
+    private Event createChildEventAtPlace(String aliasName, String name, String description,
+            com.wheres.api.account.domain.entity.Account owner, Place place,
+            EventType eventType, EventStatus status,
+            LocalDateTime startDate, LocalDateTime endDate, Integer capacity, String parentAliasName) {
+        if (eventRepository.findByAliasName(aliasName).isPresent()) return null;
+        Alias alias = Alias.builder().aliasName(aliasName).aliasType(AliasType.EVENT).build();
+        Profile profile = new Profile();
+        profile.setName(name);
+        profile.setDescription(description);
+        Event event = Event.builder()
+                .alias(alias).profile(profile)
+                .ownerAccountId(owner.getId())
+                .place(place)
+                .eventType(eventType).status(status)
+                .startDate(startDate).endDate(endDate)
+                .capacity(capacity)
+                .parentAliasName(parentAliasName)
+                .parentApproved(true)
+                .build();
+        Event saved = eventRepository.save(event);
+        logger.info("Created child event: @{} → parent @{}", aliasName, parentAliasName);
+        return saved;
     }
 
     private Event createEventAtPlace(String aliasName, String name, String description,

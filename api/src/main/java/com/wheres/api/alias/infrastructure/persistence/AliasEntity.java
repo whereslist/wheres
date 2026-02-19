@@ -36,8 +36,8 @@ public class AliasEntity {
     /**
      * The alias name.
      */
-    @Column(length = 23, nullable = false, unique = true)
-    @Length(min = 1, max = 23)
+    @Column(length = 30, nullable = false, unique = true)
+    @Length(min = 1, max = 30)
     @NotBlank(message = "The alias name cannot be blank")
     @ValidAlias
     private String aliasName;

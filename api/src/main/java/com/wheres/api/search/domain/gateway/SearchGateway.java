@@ -18,7 +18,8 @@ public interface SearchGateway {
      */
     SearchResults search(String query, int page, String type, Boolean isOpen,
                          Integer minRating, String priceRange,
-                         Boolean isCommercial, Boolean isNature, Boolean isPublicSpace) throws IOException;
+                         Boolean isCommercial, Boolean isNature, Boolean isPublicSpace,
+                         String eventType, String timeFilter) throws IOException;
 
     SearchPlacesResults searchPlaces(String query, int page) throws IOException;
 }

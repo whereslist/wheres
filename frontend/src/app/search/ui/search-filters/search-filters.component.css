@@ -103,6 +103,16 @@
   background: #f1f3f4;
 }
 
+.filter-btn.active {
+  background: #e8f0fe;
+  color: #1a73e8;
+  border-color: #1a73e8;
+}
+
+.filter-btn.active mat-icon {
+  color: #1a73e8;
+}
+
 .clear-btn {
   color: #1a73e8;
   font-size: 13px;

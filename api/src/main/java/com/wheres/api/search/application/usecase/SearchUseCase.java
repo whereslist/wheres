@@ -26,7 +26,8 @@ public class SearchUseCase {
      */
     public SearchResults execute(String query, int page, String type, Boolean isOpen,
                                   Integer minRating, String priceRange,
-                                  Boolean isCommercial, Boolean isNature, Boolean isPublicSpace) throws IOException {
-        return searchGateway.search(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace);
+                                  Boolean isCommercial, Boolean isNature, Boolean isPublicSpace,
+                                  String eventType, String timeFilter) throws IOException {
+        return searchGateway.search(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace, eventType, timeFilter);
     }
 }

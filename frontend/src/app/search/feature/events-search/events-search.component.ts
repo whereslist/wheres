@@ -74,7 +74,7 @@ export class EventsSearchComponent implements OnInit, OnDestroy {
   executeSearch(): void {
     this.isLoading = true;
 
-    this.searchService.searchEvents(this.query || '', this.currentPage).subscribe({
+    this.searchService.searchEvents(this.query || '', this.currentPage, this.currentFilter).subscribe({
       next: response => {
         this.searchResponse = response;
         this.isLoading = false;

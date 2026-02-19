@@ -98,6 +98,46 @@
 
     }
 
+    <!-- Event-specific filters (only when type=event) -->
+    @if (currentFilter.entityType === 'event') {
+
+    <!-- Event Type Filter -->
+    <button mat-stroked-button [matMenuTriggerFor]="eventTypeMenu" class="filter-btn"
+      [class.active]="!!currentFilter.eventType">
+      <mat-icon>videocam</mat-icon>
+      {{ getSelectedEventTypeLabel() }}
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    <mat-menu #eventTypeMenu="matMenu">
+      <button mat-menu-item (click)="onEventTypeChange('')">{{ 'search.filters.any' | translate }}</button>
+      @for (option of eventTypeOptions; track option.value) {
+      <button mat-menu-item (click)="onEventTypeChange(option.value)">
+        {{ option.label }}
+      </button>
+      }
+    </mat-menu>
+
+    <!-- Time Filter -->
+    <button mat-stroked-button [matMenuTriggerFor]="timeFilterMenu" class="filter-btn"
+      [class.active]="!!currentFilter.timeFilter">
+      <mat-icon>schedule</mat-icon>
+      {{ getSelectedTimeFilterLabel() }}
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    <mat-menu #timeFilterMenu="matMenu">
+      <button mat-menu-item (click)="onTimeFilterChange('')">{{ 'search.filters.any' | translate }}</button>
+      @for (option of timeFilterOptions; track option.value) {
+      <button mat-menu-item (click)="onTimeFilterChange(option.value)">
+        @if (option.icon) {
+        <mat-icon>{{ option.icon }}</mat-icon>
+        }
+        {{ option.label }}
+      </button>
+      }
+    </mat-menu>
+
+    }
+
     <!-- Category Filter (if categories available) -->
     @if (categories.length > 0) {
     <button mat-stroked-button [matMenuTriggerFor]="categoryMenu" class="filter-btn">
@@ -117,7 +157,7 @@
     @if (hasActiveFilters()) {
     <button mat-button class="clear-btn" (click)="clearFilters()">
       <mat-icon>close</mat-icon>
-      Limpar filtros
+      {{ 'search.filters.clearFilters' | translate }}
     </button>
     }
   </div>

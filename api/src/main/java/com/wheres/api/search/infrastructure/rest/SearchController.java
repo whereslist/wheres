@@ -45,8 +45,10 @@ public class SearchController {
             @RequestParam(name = "priceRange", required = false) String priceRange,
             @RequestParam(name = "isCommercial", required = false) Boolean isCommercial,
             @RequestParam(name = "isNature", required = false) Boolean isNature,
-            @RequestParam(name = "isPublicSpace", required = false) Boolean isPublicSpace) throws IOException {
-        var searchResults = searchUseCase.execute(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace);
+            @RequestParam(name = "isPublicSpace", required = false) Boolean isPublicSpace,
+            @RequestParam(name = "eventType", required = false) String eventType,
+            @RequestParam(name = "timeFilter", required = false) String timeFilter) throws IOException {
+        var searchResults = searchUseCase.execute(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace, eventType, timeFilter);
         return searchPresenter.toGeneralDTO(searchResults);
     }
 
