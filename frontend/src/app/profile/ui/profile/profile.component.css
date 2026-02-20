@@ -17,7 +17,12 @@
   margin-top: 20px;
 }
 
-/* ── Sticky context header ───────────────────────────────── */
+/* ── Sticky context header — mobile only ─────────────────── */
+.profile-sticky-header {
+  display: none;
+}
+
+@media (max-width: 768px) {
 .profile-sticky-header {
   position: fixed;
   top: 0;
@@ -31,11 +36,13 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid #f0f0f0;
-  animation: stickyFadeIn 0.18s ease;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  animation: stickyFadeIn 0.22s ease;
 }
+} /* end @media mobile */
 
 @keyframes stickyFadeIn {
   from { opacity: 0; transform: translateY(-6px); }
@@ -68,29 +75,26 @@
   background: #f5f5f5;
 }
 
+.sticky-name-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .sticky-name {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   color: #1a1a1a;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  line-height: 1.2;
 }
 
-.sticky-follow {
-  padding: 6px 16px;
-  border: none;
-  border-radius: 20px;
-  background: #f2f2f2;
-  color: #1a1a1a;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+.sticky-alias {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b6b6b;
   white-space: nowrap;
-  flex-shrink: 0;
-  transition: background 0.15s;
-}
-
-.sticky-follow:hover {
-  background: #e8e8e8;
+  line-height: 1.2;
 }

@@ -1,55 +1,53 @@
 <!-- Sticky context header — appears after scrolling past the profile header -->
 @if (showStickyHeader() && state.data()) {
-  <div class="profile-sticky-header">
-    <div class="sticky-left">
-      @if (config.showBackButton) {
-        <button class="sticky-back" (click)="state.goBack()">
-          <mat-icon>arrow_back</mat-icon>
-        </button>
-      }
-      <span class="sticky-name">{{ state.data()!.profile.name }}</span>
-    </div>
-    @if (state.isLoggedIn() && config.showFollowButton && !state.isCurrentUser()) {
-      <button class="sticky-follow" (click)="state.followButtonAction()">
-        {{ state.followButtonText() }}
-      </button>
+<div class="profile-sticky-header">
+  <div class="sticky-left">
+    @if (config.showBackButton) {
+    <button class="sticky-back" (click)="state.goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
     }
+    <div class="sticky-name-group">
+      <span class="sticky-name">{{ state.data()!.profile.name }}</span>
+      <span class="sticky-alias">&amp;{{ state.data()!.aliasName }}</span>
+    </div>
   </div>
+</div>
 }
 
 @if (!state.isLoading()) {
-  @if(state.data()) {
-    <section class="profile-container">
+@if(state.data()) {
+<section class="profile-container">
 
-      <app-profile-header [config]="config" [data]="state.data()" [isFavorite]="state.data()?.isFavorite"
-                          [followButtonText]="state.followButtonText()" [isCurrentUser]="state.isCurrentUser()" (onBack)="state.goBack()"
-                          (onFollow)="state.followButtonAction()" (onShare)="state.shareProfile()" (onFavorite)="state.favoriteProfile()"
-                          (onReport)="state.reportProfile()">
-        <ng-content select="[extraHeader]"></ng-content>
-        <ng-content select="[extraButton]"></ng-content>
-      </app-profile-header>
+  <app-profile-header [config]="config" [data]="state.data()" [isFavorite]="state.data()?.isFavorite"
+    [followButtonText]="state.followButtonText()" [isCurrentUser]="state.isCurrentUser()" (onBack)="state.goBack()"
+    (onFollow)="state.followButtonAction()" (onShare)="state.shareProfile()" (onFavorite)="state.favoriteProfile()"
+    (onReport)="state.reportProfile()">
+    <ng-content select="[extraHeader]"></ng-content>
+    <ng-content select="[extraButton]"></ng-content>
+  </app-profile-header>
 
-      <!-- Sentinel: sticky header appears when the profile header scrolls past the top -->
-      <div #stickyTrigger style="height: 1px; width: 100%; visibility: hidden; margin-bottom: -1px;"></div>
+  <!-- Sentinel: sticky header appears when the profile header scrolls past the top -->
+  <div #stickyTrigger style="height: 1px; width: 100%; visibility: hidden; margin-bottom: -1px;"></div>
 
-      <div class="profile-face-container">
-        <app-profile-face [config]="config" [data]="state.data()">
-        </app-profile-face>
-      </div>
-
-    </section>
-
-    @if (config.panels?.length) {
-      <app-profile-teeth [panels]="config.panels || []" [activePanel]="activePanel" (panelSelected)="onPanelSelected($event)">
-      </app-profile-teeth>
-
-      <section class="panel-content-container">
-        <ng-content select="[panelContent]"></ng-content>
-      </section>
-    }
-  }
-} @else {
-  <div class="loading-skeleton">
-    Loading...
+  <div class="profile-face-container">
+    <app-profile-face [config]="config" [data]="state.data()">
+    </app-profile-face>
   </div>
+
+</section>
+
+@if (config.panels?.length) {
+<app-profile-teeth [panels]="config.panels || []" [activePanel]="activePanel" (panelSelected)="onPanelSelected($event)">
+</app-profile-teeth>
+
+<section class="panel-content-container">
+  <ng-content select="[panelContent]"></ng-content>
+</section>
+}
+}
+} @else {
+<div class="loading-skeleton">
+  Loading...
+</div>
 }
