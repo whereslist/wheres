@@ -5,5 +5,6 @@ export enum ProfileTooth {
   Event = 'Event',
   Product = 'Product',
   Service = 'Service',
-  Review = 'Review'
+  Review = 'Review',
+  Agenda = 'Agenda'
 }

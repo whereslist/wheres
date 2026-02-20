@@ -45,6 +45,9 @@
         </app-chip>
         }
 
+        <!-- Extra Button slot (e.g. Confirm Attendance on event profiles) -->
+        <ng-content select="[extraButton]"></ng-content>
+
         <!-- Follow Button -->
         @if (isLoggedIn() && config.showFollowButton) {
         <app-button [text]="followButtonText" (action)="onFollow.emit()" [style]="'basic'" [appearance]="'default'"

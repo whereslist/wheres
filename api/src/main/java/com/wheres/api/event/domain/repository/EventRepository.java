@@ -81,6 +81,22 @@ public interface EventRepository {
     List<Event> findApprovedChildEvents(String parentAliasName);
 
     /**
+     * Finds all events where the given account ID is a confirmed participant,
+     * ordered by start date ascending.
+     */
+    List<Event> findByParticipantAccountId(UUID accountId);
+
+    /**
+     * Finds upcoming confirmed events (startDate >= cutoff) for a participant, ASC.
+     */
+    List<Event> findUpcomingByParticipantAccountId(UUID accountId, LocalDateTime cutoff);
+
+    /**
+     * Finds past confirmed events (startDate < cutoff) for a participant, DESC.
+     */
+    List<Event> findPastByParticipantAccountId(UUID accountId, LocalDateTime cutoff);
+
+    /**
      * Deletes an event.
      */
     void delete(Event event);

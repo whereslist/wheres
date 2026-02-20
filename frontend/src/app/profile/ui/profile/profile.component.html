@@ -7,6 +7,7 @@
                           (onFollow)="state.followButtonAction()" (onShare)="state.shareProfile()" (onFavorite)="state.favoriteProfile()"
                           (onReport)="state.reportProfile()">
         <ng-content select="[extraHeader]"></ng-content>
+        <ng-content select="[extraButton]"></ng-content>
       </app-profile-header>
 
       <div class="profile-face-container">

@@ -1,4 +1,215 @@
 <app-profile
   [fetchData]="fetchData"
   [config]="profileConfig">
+
+  <div panelContent>
+    @switch (profileState.activePanel()) {
+
+      @case (ProfileTooth.Agenda) {
+        <div class="agenda-preview">
+
+          <!-- Add-item button (own profile only) -->
+          @if (profileState.isCurrentUser() && profileState.isLoggedIn()) {
+            <div class="agenda-toolbar">
+              <button class="agenda-add-btn" (click)="toggleAddForm()">
+                {{ isAddingItem() ? ('agenda.cancel' | translate) : ('agenda.addItem' | translate) }}
+              </button>
+            </div>
+          }
+
+          <!-- Inline form -->
+          @if (isAddingItem()) {
+            <div class="agenda-form">
+              <div class="agenda-form-row">
+                <label class="agenda-form-label">{{ 'agenda.form.type' | translate }}</label>
+                <select class="agenda-form-input" [ngModel]="newItemType()" (ngModelChange)="newItemType.set($event)">
+                  <option value="EXTERNAL">{{ 'agenda.type.EXTERNAL' | translate }}</option>
+                  <option value="PLATFORM_PLACE">{{ 'agenda.type.PLATFORM_PLACE' | translate }}</option>
+                </select>
+              </div>
+
+              @if (newItemType() === 'PLATFORM_PLACE') {
+                <div class="agenda-form-row">
+                  <label class="agenda-form-label">{{ 'agenda.form.placeAlias' | translate }}</label>
+                  <input class="agenda-form-input" type="text" [ngModel]="newItemPlaceAlias()" (ngModelChange)="newItemPlaceAlias.set($event)" placeholder="ex: villagevanguard" />
+                </div>
+              }
+
+              @if (newItemType() === 'EXTERNAL') {
+                <div class="agenda-form-row">
+                  <label class="agenda-form-label">{{ 'agenda.form.title' | translate }}</label>
+                  <input class="agenda-form-input" type="text" [ngModel]="newItemTitle()" (ngModelChange)="newItemTitle.set($event)" />
+                </div>
+                <div class="agenda-form-row">
+                  <label class="agenda-form-label">{{ 'agenda.form.locationName' | translate }}</label>
+                  <input class="agenda-form-input" type="text" [ngModel]="newItemLocationName()" (ngModelChange)="newItemLocationName.set($event)" />
+                </div>
+              }
+
+              <div class="agenda-form-row agenda-form-row--inline">
+                <div class="agenda-form-col">
+                  <label class="agenda-form-label">{{ 'agenda.form.date' | translate }}</label>
+                  <input class="agenda-form-input" type="date" [ngModel]="newItemDate()" (ngModelChange)="newItemDate.set($event)" />
+                </div>
+                <div class="agenda-form-col">
+                  <label class="agenda-form-label">{{ 'agenda.form.time' | translate }}</label>
+                  <input class="agenda-form-input" type="time" [ngModel]="newItemStartTime()" (ngModelChange)="newItemStartTime.set($event)" />
+                </div>
+              </div>
+
+              <div class="agenda-form-row">
+                <label class="agenda-form-label">{{ 'agenda.form.notes' | translate }}</label>
+                <textarea class="agenda-form-input agenda-form-textarea" [ngModel]="newItemNotes()" (ngModelChange)="newItemNotes.set($event)" rows="2"></textarea>
+              </div>
+
+              <div class="agenda-form-actions">
+                <button class="agenda-btn-save" (click)="submitAgendaItem()" [disabled]="isSavingItem()">
+                  {{ 'agenda.save' | translate }}
+                </button>
+                <button class="agenda-btn-cancel" (click)="toggleAddForm()">
+                  {{ 'agenda.cancel' | translate }}
+                </button>
+              </div>
+            </div>
+          }
+
+          <!-- List -->
+          @if (!hasLoadedAgenda()) {
+            <div class="agenda-state">
+              <span>{{ 'agenda.loading' | translate }}</span>
+            </div>
+          } @else if (agendaItems().length === 0 && !isAddingItem()) {
+            <div class="agenda-state">
+              <span>{{ 'agenda.empty' | translate }}</span>
+            </div>
+          } @else {
+            <div class="agenda-list">
+              @for (item of agendaItems(); track (item.id ?? item.aliasName); let i = $index) {
+
+                @if (isNewMonth(agendaItems(), i)) {
+                  <div class="agenda-month-header">
+                    <span>{{ item.scheduledDate | date:'MMMM yyyy' }}</span>
+                  </div>
+                }
+
+                <div class="agenda-row">
+                  <div class="agenda-date-block agenda-date-block--{{ item.type | lowercase }}">
+                    <span class="agenda-date-day">{{ item.scheduledDate | date:'d' }}</span>
+                    <span class="agenda-date-mon">{{ item.scheduledDate | date:'MMM' }}</span>
+                  </div>
+
+                  <div class="agenda-row-body">
+                    <div class="agenda-row-top">
+                      @if (item.aliasName) {
+                        <a class="agenda-row-title agenda-row-title--link" [routerLink]="['/', item.aliasName]">{{ item.title }}</a>
+                      } @else {
+                        <span class="agenda-row-title">{{ item.title }}</span>
+                      }
+                      @if (profileState.isCurrentUser() && item.id) {
+                        <button class="agenda-row-delete" (click)="removeAgendaItem(item.id)" [title]="'agenda.deleteItem' | translate">×</button>
+                      }
+                    </div>
+
+                    <div class="agenda-row-meta">
+                      @if (item.scheduledStartTime) {
+                        <span class="agenda-meta-item">{{ item.scheduledStartTime | slice:0:5 }}</span>
+                      }
+                      @if (item.locationLabel) {
+                        <span class="agenda-meta-item">{{ item.locationLabel }}</span>
+                      }
+                    </div>
+
+                    @if (item.notes) {
+                      <span class="agenda-row-notes">{{ item.notes }}</span>
+                    }
+                  </div>
+                </div>
+
+              }
+            </div>
+
+            <!-- History toggle -->
+            <div class="agenda-history-toggle">
+              <button class="agenda-history-btn" (click)="toggleHistory()">
+                {{ showHistory() ? ('agenda.hideHistory' | translate) : ('agenda.viewHistory' | translate) }}
+              </button>
+            </div>
+
+            <!-- History section -->
+            @if (showHistory()) {
+              <div class="agenda-list agenda-list--history">
+
+                @if (isLoadingHistory()) {
+                  <div class="agenda-state">
+                    <span>{{ 'agenda.historyLoading' | translate }}</span>
+                  </div>
+                } @else if (historyItems().length === 0) {
+                  <div class="agenda-state">
+                    <span>{{ 'agenda.historyEmpty' | translate }}</span>
+                  </div>
+                } @else {
+                  @for (item of historyItems(); track (item.id ?? item.aliasName); let i = $index) {
+
+                    @if (isNewMonth(historyItems(), i)) {
+                      <div class="agenda-month-header">
+                        <span>{{ item.scheduledDate | date:'MMMM yyyy' }}</span>
+                      </div>
+                    }
+
+                    <div class="agenda-row agenda-row--past">
+                      <div class="agenda-date-block agenda-date-block--{{ item.type | lowercase }}">
+                        <span class="agenda-date-day">{{ item.scheduledDate | date:'d' }}</span>
+                        <span class="agenda-date-mon">{{ item.scheduledDate | date:'MMM' }}</span>
+                      </div>
+
+                      <div class="agenda-row-body">
+                        <div class="agenda-row-top">
+                          @if (item.aliasName) {
+                            <a class="agenda-row-title agenda-row-title--link" [routerLink]="['/', item.aliasName]">{{ item.title }}</a>
+                          } @else {
+                            <span class="agenda-row-title">{{ item.title }}</span>
+                          }
+                          @if (profileState.isCurrentUser() && item.id) {
+                            <button class="agenda-row-delete" (click)="removeAgendaItem(item.id)" [title]="'agenda.deleteItem' | translate">×</button>
+                          }
+                        </div>
+
+                        <div class="agenda-row-meta">
+                          @if (item.scheduledStartTime) {
+                            <span class="agenda-meta-item">{{ item.scheduledStartTime | slice:0:5 }}</span>
+                          }
+                          @if (item.locationLabel) {
+                            <span class="agenda-meta-item">{{ item.locationLabel }}</span>
+                          }
+                        </div>
+
+                        @if (item.notes) {
+                          <span class="agenda-row-notes">{{ item.notes }}</span>
+                        }
+                      </div>
+                    </div>
+
+                  }
+                }
+
+              </div>
+            }
+
+            <!-- Link to full agenda page -->
+            @if (personAliasName) {
+              <div class="agenda-view-full">
+                <a class="agenda-view-full-link" [routerLink]="['/', personAliasName, 'agenda']">
+                  {{ 'agenda.viewFull' | translate }} →
+                </a>
+              </div>
+            }
+
+          }
+
+        </div>
+      }
+
+    }
+  </div>
+
 </app-profile>

@@ -117,6 +117,30 @@ public class JpaEventRepository implements EventRepository {
     }
 
     @Override
+    public List<Event> findByParticipantAccountId(UUID accountId) {
+        return springDataEventRepository.findByConfirmedParticipant(accountId)
+                .stream()
+                .map(eventMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Event> findUpcomingByParticipantAccountId(UUID accountId, LocalDateTime cutoff) {
+        return springDataEventRepository.findUpcomingByConfirmedParticipant(accountId, cutoff)
+                .stream()
+                .map(eventMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Event> findPastByParticipantAccountId(UUID accountId, LocalDateTime cutoff) {
+        return springDataEventRepository.findPastByConfirmedParticipant(accountId, cutoff)
+                .stream()
+                .map(eventMapper::toDomain)
+                .toList();
+    }
+
+    @Override
     public void delete(Event event) {
         EventEntity eventEntity = eventMapper.toEntity(event);
         springDataEventRepository.delete(eventEntity);

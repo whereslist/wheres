@@ -11,6 +11,7 @@ import { ScheduleItemResponse } from "../../../event/data-access/model/event-pro
 import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
 import { ScheduleCardComponent } from "../../../event/ui/schedule-card/schedule-card.component";
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
 
 @Component({
   selector: 'app-profile-event',
@@ -18,7 +19,8 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
     ProfileComponent,
     ProfilePanelLoaderComponent,
     ScheduleCardComponent,
-    TranslateModule
+    TranslateModule,
+    ButtonComponent
   ],
   templateUrl: './profile-event.component.html',
   styleUrl: './profile-event.component.css'

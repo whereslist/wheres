@@ -4,6 +4,7 @@ import {Observable} from 'rxjs';
 import {environment} from 'src/environments/environment';
 import {PersonProfileDto} from "./model/person-profile.dto";
 import {UpdatePersonDetailsRequestDto} from "./model/update-person-details-request.dto";
+import { AgendaEntry, CreateAgendaItemDto } from "../../agenda/data-access/model/agenda-entry.model";
 
 @Injectable({
   providedIn: 'root'
@@ -39,6 +40,19 @@ export class PersonService {
 
   removePhoto() {
     return this.httpClient.delete<string>(`${this.url}/auth/persons/me/photo`);
+  }
+
+  getAgenda(aliasName: string, past = false): Observable<AgendaEntry[]> {
+    const params = past ? '?past=true' : '';
+    return this.httpClient.get<AgendaEntry[]>(`${this.url}/public/persons/${aliasName}/agenda${params}`);
+  }
+
+  addAgendaItem(dto: CreateAgendaItemDto): Observable<void> {
+    return this.httpClient.post<void>(`${this.url}/auth/persons/me/agenda`, dto);
+  }
+
+  removeAgendaItem(id: string): Observable<void> {
+    return this.httpClient.delete<void>(`${this.url}/auth/persons/me/agenda/${id}`);
   }
 
 }

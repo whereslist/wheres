@@ -23,6 +23,7 @@ import { PlacesSearchComponent } from './search/feature/places-search/places-sea
 import { EventsSearchComponent } from './search/feature/events-search/events-search.component';
 import { PersonsSearchComponent } from './search/feature/persons-search/persons-search.component';
 import { ReviewsPageComponent } from './review/feature/reviews-page/reviews-page.component';
+import { PersonAgendaPageComponent } from './profile/feature/person-agenda-page/person-agenda-page.component';
 
 export const APP_ROUTES: Routes = [
   {
@@ -119,6 +120,10 @@ export const APP_ROUTES: Routes = [
     resolve: {
       aliasType: aliasTypeResolver
     },
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: ':aliasName/agenda', title: 'Agenda', component: PersonAgendaPageComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {

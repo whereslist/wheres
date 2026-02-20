@@ -103,7 +103,8 @@
       "Service": "Services",
       "Schedule": "Schedule",
       "Announcement": "Announcements",
-      "Activity": "Activities"
+      "Activity": "Activities",
+      "Agenda": "Agenda"
     },
     "header": {
       "open": "Open",
@@ -151,6 +152,10 @@
       "follow": "Follow",
       "interested": "Interested",
       "confirmedPresence": "Confirmed Presence"
+    },
+    "confirmButton": {
+      "confirm": "Confirm Attendance",
+      "confirmed": "Attending ✓"
     },
     "panel": {
       "noItems": "No items found.",
@@ -206,6 +211,33 @@
       "moderate": "Moderate",
       "elevated": "Elevated",
       "expensive": "Expensive"
+    }
+  },
+  "agenda": {
+    "loading": "Loading agenda...",
+    "empty": "No upcoming items.",
+    "addItem": "+ Add item",
+    "cancel": "Cancel",
+    "save": "Save",
+    "deleteItem": "Remove",
+    "viewHistory": "View past events",
+    "hideHistory": "Hide past events",
+    "historyLoading": "Loading history...",
+    "historyEmpty": "No past events.",
+    "viewFull": "View full agenda",
+    "backToProfile": "Back to profile",
+    "type": {
+      "PLATFORM_PLACE": "Visit a Wheres place",
+      "EXTERNAL": "External event / place"
+    },
+    "form": {
+      "type": "Type",
+      "placeAlias": "Place alias",
+      "title": "Title",
+      "date": "Date",
+      "time": "Time (optional)",
+      "locationName": "Location (optional)",
+      "notes": "Notes (optional)"
     }
   },
   "schedule": {

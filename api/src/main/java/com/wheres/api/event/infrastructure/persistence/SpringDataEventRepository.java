@@ -111,4 +111,68 @@ public interface SpringDataEventRepository extends JpaRepository<EventEntity, UU
                     + "ORDER BY e.startDate ASC"
     )
     List<EventEntity> findApprovedChildEvents(@Param("parentAliasName") String parentAliasName);
+
+    /**
+     * Returns all events where the given account ID appears in the confirmed participants set,
+     * ordered by start date ascending (upcoming first).
+     */
+    @Query(
+            "SELECT DISTINCT e FROM EventEntity e "
+                    + "JOIN FETCH e.aliasEntity a "
+                    + "LEFT JOIN FETCH e.placeEntity p "
+                    + "LEFT JOIN FETCH p.addressEntity pa "
+                    + "LEFT JOIN FETCH pa.streetEntity ps "
+                    + "LEFT JOIN FETCH ps.cityEntity psc "
+                    + "LEFT JOIN FETCH psc.regionEntity pscr "
+                    + "LEFT JOIN FETCH e.addressEntity ae "
+                    + "LEFT JOIN FETCH ae.countryEntity ac "
+                    + "LEFT JOIN FETCH ae.regionEntity ar "
+                    + "LEFT JOIN FETCH pa.countryEntity pc "
+                    + "LEFT JOIN FETCH pa.regionEntity pr "
+                    + "WHERE :accountId MEMBER OF e.confirmedParticipantsIds "
+                    + "ORDER BY e.startDate ASC"
+    )
+    List<EventEntity> findByConfirmedParticipant(@Param("accountId") UUID accountId);
+
+    @Query(
+            "SELECT DISTINCT e FROM EventEntity e "
+                    + "JOIN FETCH e.aliasEntity a "
+                    + "LEFT JOIN FETCH e.placeEntity p "
+                    + "LEFT JOIN FETCH p.addressEntity pa "
+                    + "LEFT JOIN FETCH pa.streetEntity ps "
+                    + "LEFT JOIN FETCH ps.cityEntity psc "
+                    + "LEFT JOIN FETCH psc.regionEntity pscr "
+                    + "LEFT JOIN FETCH e.addressEntity ae "
+                    + "LEFT JOIN FETCH ae.countryEntity ac "
+                    + "LEFT JOIN FETCH ae.regionEntity ar "
+                    + "LEFT JOIN FETCH pa.countryEntity pc "
+                    + "LEFT JOIN FETCH pa.regionEntity pr "
+                    + "WHERE :accountId MEMBER OF e.confirmedParticipantsIds "
+                    + "AND e.startDate >= :cutoff "
+                    + "ORDER BY e.startDate ASC"
+    )
+    List<EventEntity> findUpcomingByConfirmedParticipant(
+            @Param("accountId") UUID accountId,
+            @Param("cutoff") LocalDateTime cutoff);
+
+    @Query(
+            "SELECT DISTINCT e FROM EventEntity e "
+                    + "JOIN FETCH e.aliasEntity a "
+                    + "LEFT JOIN FETCH e.placeEntity p "
+                    + "LEFT JOIN FETCH p.addressEntity pa "
+                    + "LEFT JOIN FETCH pa.streetEntity ps "
+                    + "LEFT JOIN FETCH ps.cityEntity psc "
+                    + "LEFT JOIN FETCH psc.regionEntity pscr "
+                    + "LEFT JOIN FETCH e.addressEntity ae "
+                    + "LEFT JOIN FETCH ae.countryEntity ac "
+                    + "LEFT JOIN FETCH ae.regionEntity ar "
+                    + "LEFT JOIN FETCH pa.countryEntity pc "
+                    + "LEFT JOIN FETCH pa.regionEntity pr "
+                    + "WHERE :accountId MEMBER OF e.confirmedParticipantsIds "
+                    + "AND e.startDate < :cutoff "
+                    + "ORDER BY e.startDate DESC"
+    )
+    List<EventEntity> findPastByConfirmedParticipant(
+            @Param("accountId") UUID accountId,
+            @Param("cutoff") LocalDateTime cutoff);
 }

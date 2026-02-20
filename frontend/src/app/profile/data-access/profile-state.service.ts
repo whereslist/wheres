@@ -8,6 +8,7 @@ import { ProfileTooth } from "./model/profile-tooth.enum";
 import { FollowService } from "../../follow/data-access/follow.service";
 import { FavoriteService } from '../../favorite/data-access/favorite.service';
 import { TranslateService } from "@ngx-translate/core";
+import { EventService } from "../../event/data-access/event.service";
 
 @Injectable()
 export class ProfileStateService {
@@ -17,6 +18,7 @@ export class ProfileStateService {
   private navigationService = inject(NavigationService);
   private followService = inject(FollowService);
   private favoriteService = inject(FavoriteService);
+  private eventService = inject(EventService);
   private translate = inject(TranslateService);
 
   readonly activePanel = signal<ProfileTooth | null>(null);
@@ -26,6 +28,8 @@ export class ProfileStateService {
 
   private readonly _isFollowing = signal<boolean>(false);
   public readonly isFollowing = this._isFollowing.asReadonly();
+  private readonly _isConfirmed = signal<boolean>(false);
+  public readonly isConfirmed = this._isConfirmed.asReadonly();
   private readonly _data = signal<any>(null);
   private readonly _currentUserAliasName = signal<string | null>(null);
   private readonly _currentAliasType = signal<string | null>(null);
@@ -48,10 +52,16 @@ export class ProfileStateService {
     // For events, use different terminology
     const entityType = this._currentAliasType();
     if (entityType === 'EVENT') {
-      return this.isFollowing() ? this.translate.instant('profile.followButton.confirmedPresence') : this.translate.instant('profile.followButton.interested');
+      return this.isFollowing() ? this.translate.instant('profile.followButton.following') : this.translate.instant('profile.followButton.interested');
     }
 
     return this.isFollowing() ? this.translate.instant('profile.followButton.following') : this.translate.instant('profile.followButton.follow');
+  });
+
+  public readonly confirmButtonText = computed<string>(() => {
+    return this._isConfirmed()
+      ? this.translate.instant('profile.confirmButton.confirmed')
+      : this.translate.instant('profile.confirmButton.confirm');
   });
 
   constructor() {
@@ -92,6 +102,23 @@ export class ProfileStateService {
       this.navigationService.navigate('/settings/my-profile');
     } else {
       this.performFollowAction();
+    }
+  }
+
+  public confirmButtonAction(): void {
+    const alias = this._viewedProfileAliasName();
+    if (!alias || this._currentAliasType() !== 'EVENT') return;
+
+    if (this._isConfirmed()) {
+      this.eventService.cancelParticipation(alias).subscribe({
+        next: () => this._isConfirmed.set(false),
+        error: (err) => console.error('Erro ao cancelar participação', err)
+      });
+    } else {
+      this.eventService.confirmParticipation(alias).subscribe({
+        next: () => this._isConfirmed.set(true),
+        error: (err) => console.error('Erro ao confirmar participação', err)
+      });
     }
   }
 
@@ -179,6 +206,7 @@ export class ProfileStateService {
   private handleData(data: any): void {
     this._data.set(data);
     this._isFollowing.set(data.isFollowing);
+    this._isConfirmed.set(data.isConfirmed ?? false);
     this.titleService.setTitle(`${data.profile.name} (&${data.aliasName}) ~ Wheres`);
     this._isLoading.set(false);
   }

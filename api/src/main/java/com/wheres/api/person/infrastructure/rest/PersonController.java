@@ -1,22 +1,31 @@
 package com.wheres.api.person.infrastructure.rest;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
+import com.wheres.api.agenda.application.dto.AgendaEntryResponseDTO;
+import com.wheres.api.agenda.application.dto.CreateAgendaItemRequestDTO;
+import com.wheres.api.agenda.application.usecase.AddAgendaItemUseCase;
+import com.wheres.api.agenda.application.usecase.RemoveAgendaItemUseCase;
+import com.wheres.api.agenda.infrastructure.presenter.AgendaPresenter;
 import com.wheres.api.person.application.dto.PersonProfileResponseDTO;
 import com.wheres.api.person.application.dto.PersonResponseDTO;
 import com.wheres.api.person.application.dto.UpdatePersonDetailsRequestDTO;
 import com.wheres.api.person.application.usecase.DeletePersonPhotoUseCase;
 import com.wheres.api.person.application.usecase.FindPersonByAliasUseCase;
+import com.wheres.api.person.application.usecase.GetPersonAgendaUseCase;
 import com.wheres.api.person.application.usecase.UpdatePersonDetailsUseCase;
 import com.wheres.api.person.application.usecase.UploadPersonPhotoUseCase;
 import com.wheres.api.person.infrastructure.presenter.PersonPresenter;
 import com.wheres.api.shared.validation.annotation.ValidImageFile;
 import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api")
@@ -28,6 +37,10 @@ public class PersonController {
     private final UploadPersonPhotoUseCase uploadPersonPhotoUseCase;
     private final DeletePersonPhotoUseCase deletePersonPhotoUseCase;
     private final PersonPresenter personPresenter;
+    private final GetPersonAgendaUseCase getPersonAgendaUseCase;
+    private final AgendaPresenter agendaPresenter;
+    private final AddAgendaItemUseCase addAgendaItemUseCase;
+    private final RemoveAgendaItemUseCase removeAgendaItemUseCase;
 
     public PersonController(
             GetCurrentAccountUseCase getCurrentAccountUseCase,
@@ -35,13 +48,42 @@ public class PersonController {
             UpdatePersonDetailsUseCase updatePersonDetailsUseCase,
             UploadPersonPhotoUseCase uploadPersonPhotoUseCase,
             DeletePersonPhotoUseCase deletePersonPhotoUseCase,
-            PersonPresenter personPresenter) {
+            PersonPresenter personPresenter,
+            GetPersonAgendaUseCase getPersonAgendaUseCase,
+            AgendaPresenter agendaPresenter,
+            AddAgendaItemUseCase addAgendaItemUseCase,
+            RemoveAgendaItemUseCase removeAgendaItemUseCase) {
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
         this.findPersonByAliasUseCase = findPersonByAliasUseCase;
         this.updatePersonDetailsUseCase = updatePersonDetailsUseCase;
         this.uploadPersonPhotoUseCase = uploadPersonPhotoUseCase;
         this.deletePersonPhotoUseCase = deletePersonPhotoUseCase;
         this.personPresenter = personPresenter;
+        this.getPersonAgendaUseCase = getPersonAgendaUseCase;
+        this.agendaPresenter = agendaPresenter;
+        this.addAgendaItemUseCase = addAgendaItemUseCase;
+        this.removeAgendaItemUseCase = removeAgendaItemUseCase;
+    }
+
+    @GetMapping("/public/persons/{aliasName}/agenda")
+    public ResponseEntity<List<AgendaEntryResponseDTO>> getPersonAgenda(
+            @PathVariable String aliasName,
+            @RequestParam(name = "past", defaultValue = "false") boolean past) {
+        var result = getPersonAgendaUseCase.execute(aliasName, past);
+        var dtos = agendaPresenter.toAgendaEntryList(result.confirmedEvents(), result.customItems(), past);
+        return ResponseEntity.ok(dtos);
+    }
+
+    @PostMapping("/auth/persons/me/agenda")
+    public ResponseEntity<Void> addAgendaItem(@RequestBody @Valid CreateAgendaItemRequestDTO dto) {
+        addAgendaItemUseCase.execute(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @DeleteMapping("/auth/persons/me/agenda/{itemId}")
+    public ResponseEntity<Void> removeAgendaItem(@PathVariable UUID itemId) {
+        removeAgendaItemUseCase.execute(itemId);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/public/persons/by-alias/{aliasName}")
