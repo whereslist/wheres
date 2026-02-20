@@ -16,3 +16,81 @@
   width: 100%;
   margin-top: 20px;
 }
+
+/* ── Sticky context header ───────────────────────────────── */
+.profile-sticky-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #f0f0f0;
+  animation: stickyFadeIn 0.18s ease;
+}
+
+@keyframes stickyFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sticky-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sticky-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #1a1a1a;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.sticky-back:hover {
+  background: #f5f5f5;
+}
+
+.sticky-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sticky-follow {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 20px;
+  background: #f2f2f2;
+  color: #1a1a1a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.sticky-follow:hover {
+  background: #e8e8e8;
+}

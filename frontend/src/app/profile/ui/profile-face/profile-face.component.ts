@@ -13,7 +13,6 @@ import { ReviewResponseDto } from "../../../review/data-access/model/review-resp
 import { SharedAccountService } from "../../../account/data-access/shared-account.service";
 import { PlaceService } from "../../../place/data-access/place.service";
 import { catchError, of } from "rxjs";
-import { DatePipe, LowerCasePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ProfileMiniMapComponent } from '../profile-mini-map/profile-mini-map.component';
 import { TranslateModule } from "@ngx-translate/core";
@@ -27,7 +26,6 @@ import { RouterLink } from '@angular/router';
     SummaryReviewComponent,
     ButtonComponent,
     MatIconModule,
-    LowerCasePipe,
     LocaleDatePipe,
     ProfileMiniMapComponent,
     TranslateModule,

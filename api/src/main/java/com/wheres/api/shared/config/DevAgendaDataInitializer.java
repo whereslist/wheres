@@ -93,7 +93,38 @@ public class DevAgendaDataInitializer implements CommandLineRunner {
         Account dylan = accountRepository.findByUsername("bobdylan@greenwich.com").orElse(null);
         if (dylan != null && agendaItemRepository.findByAccountId(dylan.getId()).isEmpty()) {
 
-            // Village Vanguard — duet with Joan Baez (matches Folk Revival event on Day +12)
+            // PAST: Cafe Wha? open mic — 2 months ago
+            created += save(AgendaItem.builder()
+                    .accountId(dylan.getId())
+                    .type(AgendaItemType.PLATFORM_PLACE)
+                    .linkedPlaceAliasName("cafewha")
+                    .scheduledDate(today.minusDays(60))
+                    .scheduledStartTime(LocalTime.of(21, 0))
+                    .notes("First open mic at Cafe Wha — debut in Greenwich Village")
+                    .build());
+
+            // PAST: Recording session — 3 weeks ago
+            created += save(AgendaItem.builder()
+                    .accountId(dylan.getId())
+                    .type(AgendaItemType.EXTERNAL)
+                    .title("Recording Session — Columbia Studios")
+                    .scheduledDate(today.minusDays(21))
+                    .scheduledStartTime(LocalTime.of(10, 0))
+                    .locationName("Columbia Recording Studios, 799 7th Ave, New York")
+                    .notes("Tracking album cuts — session B")
+                    .build());
+
+            // PAST: The Bitter End support act — 10 days ago
+            created += save(AgendaItem.builder()
+                    .accountId(dylan.getId())
+                    .type(AgendaItemType.PLATFORM_PLACE)
+                    .linkedPlaceAliasName("bitterend")
+                    .scheduledDate(today.minusDays(10))
+                    .scheduledStartTime(LocalTime.of(20, 0))
+                    .notes("Opening for Pete Seeger — 45 min support set")
+                    .build());
+
+            // UPCOMING: Village Vanguard — duet with Joan Baez (matches Folk Revival event on Day +12)
             created += save(AgendaItem.builder()
                     .accountId(dylan.getId())
                     .type(AgendaItemType.PLATFORM_PLACE)
@@ -103,18 +134,7 @@ public class DevAgendaDataInitializer implements CommandLineRunner {
                     .notes("Surprise duet with Joan Baez — second set")
                     .build());
 
-            // External: Columbia recording session
-            created += save(AgendaItem.builder()
-                    .accountId(dylan.getId())
-                    .type(AgendaItemType.EXTERNAL)
-                    .title("Recording Session — Columbia Studios")
-                    .scheduledDate(today.plusDays(5))
-                    .scheduledStartTime(LocalTime.of(10, 0))
-                    .locationName("Columbia Recording Studios, 799 7th Ave, New York")
-                    .notes("Tracking new album cuts")
-                    .build());
-
-            // External: Newport Folk Festival
+            // UPCOMING: External: Newport Folk Festival
             created += save(AgendaItem.builder()
                     .accountId(dylan.getId())
                     .type(AgendaItemType.EXTERNAL)
@@ -123,7 +143,7 @@ public class DevAgendaDataInitializer implements CommandLineRunner {
                     .locationName("Fort Adams State Park, Newport, RI")
                     .build());
 
-            logger.info("Seeded agenda for Bob Dylan (3 items)");
+            logger.info("Seeded agenda for Bob Dylan (5 items — 3 past, 2 upcoming)");
         }
 
         // ── Joan Baez — folk singer and activist ──────────────────────────────

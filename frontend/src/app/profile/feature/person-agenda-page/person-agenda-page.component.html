@@ -1,122 +1,124 @@
 <div class="ap-page">
 
-  <div class="ap-header">
-    <a class="ap-back" [routerLink]="['/', aliasName()]">← {{ 'agenda.backToProfile' | translate }}</a>
-    <div class="ap-header-right">
-      <h1 class="ap-title">{{ 'profile.teeth.Agenda' | translate }}</h1>
-      <span class="ap-alias">@{{ aliasName() }}</span>
+  <header class="ap-header">
+    <button class="ap-back-btn" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="ap-header-text">
+      <h1>{{ 'profile.teeth.Agenda' | translate }}</h1>
+      <span class="ap-alias">&amp;{{ aliasName() }}</span>
     </div>
-  </div>
+  </header>
 
   <div class="ap-body">
 
     @if (!hasLoaded()) {
-      <div class="agenda-state"><span>{{ 'agenda.loading' | translate }}</span></div>
+    <div class="agenda-state"><span>{{ 'agenda.loading' | translate }}</span></div>
     } @else if (items().length === 0) {
-      <div class="agenda-state"><span>{{ 'agenda.empty' | translate }}</span></div>
+    <div class="agenda-state"><span>{{ 'agenda.empty' | translate }}</span></div>
     } @else {
-      <div class="agenda-list">
-        @for (item of items(); track (item.id ?? item.aliasName); let i = $index) {
+    <div class="agenda-list">
+      @for (item of items(); track (item.id ?? item.aliasName); let i = $index) {
 
-          @if (isNewMonth(items(), i)) {
-            <div class="agenda-month-header">
-              <span>{{ item.scheduledDate | date:'MMMM yyyy' }}</span>
-            </div>
-          }
+      @if (isNewMonth(items(), i)) {
+      <div class="agenda-month-header">
+        <span>{{ item.scheduledDate | date:'MMMM yyyy' }}</span>
+      </div>
+      }
 
-          <div class="agenda-row">
-            <div class="agenda-date-block agenda-date-block--{{ item.type | lowercase }}">
-              <span class="agenda-date-day">{{ item.scheduledDate | date:'d' }}</span>
-              <span class="agenda-date-mon">{{ item.scheduledDate | date:'MMM' }}</span>
-            </div>
+      <div class="agenda-row">
+        <div class="agenda-date-block agenda-date-block--{{ item.type | lowercase }}">
+          <span class="agenda-date-day">{{ item.scheduledDate | date:'d' }}</span>
+          <span class="agenda-date-mon">{{ item.scheduledDate | date:'MMM' }}</span>
+        </div>
 
-            <div class="agenda-row-body">
-              <div class="agenda-row-top">
-                @if (item.aliasName) {
-                  <a class="agenda-row-title agenda-row-title--link" [routerLink]="['/', item.aliasName]">{{ item.title }}</a>
-                } @else {
-                  <span class="agenda-row-title">{{ item.title }}</span>
-                }
-              </div>
-
-              <div class="agenda-row-meta">
-                @if (item.scheduledStartTime) {
-                  <span class="agenda-meta-item">{{ item.scheduledStartTime | slice:0:5 }}</span>
-                }
-                @if (item.locationLabel) {
-                  <span class="agenda-meta-item">{{ item.locationLabel }}</span>
-                }
-              </div>
-
-              @if (item.notes) {
-                <span class="agenda-row-notes">{{ item.notes }}</span>
-              }
-            </div>
+        <div class="agenda-row-body">
+          <div class="agenda-row-top">
+            @if (item.aliasName) {
+            <a class="agenda-row-title agenda-row-title--link" [routerLink]="['/', item.aliasName]">{{ item.title }}</a>
+            } @else {
+            <span class="agenda-row-title">{{ item.title }}</span>
+            }
           </div>
 
-        }
+          <div class="agenda-row-meta">
+            @if (item.scheduledStartTime) {
+            <span class="agenda-meta-item">{{ item.scheduledStartTime | slice:0:5 }}</span>
+            }
+            @if (item.locationLabel) {
+            <span class="agenda-meta-item">{{ item.locationLabel }}</span>
+            }
+          </div>
+
+          @if (item.notes) {
+          <span class="agenda-row-notes">{{ item.notes }}</span>
+          }
+        </div>
       </div>
+
+      }
+    </div>
     }
 
     <!-- History toggle (always shown once loaded) -->
     @if (hasLoaded()) {
-      <div class="agenda-history-toggle">
-        <button class="agenda-history-btn" (click)="toggleHistory()">
-          {{ showHistory() ? ('agenda.hideHistory' | translate) : ('agenda.viewHistory' | translate) }}
-        </button>
+    <div class="agenda-history-toggle">
+      <button class="agenda-history-btn" (click)="toggleHistory()">
+        {{ showHistory() ? ('agenda.hideHistory' | translate) : ('agenda.viewHistory' | translate) }}
+      </button>
+    </div>
+
+    @if (showHistory()) {
+    <div class="agenda-list agenda-list--history">
+
+      @if (isLoadingHistory()) {
+      <div class="agenda-state"><span>{{ 'agenda.historyLoading' | translate }}</span></div>
+      } @else if (historyItems().length === 0) {
+      <div class="agenda-state"><span>{{ 'agenda.historyEmpty' | translate }}</span></div>
+      } @else {
+      @for (item of historyItems(); track (item.id ?? item.aliasName); let i = $index) {
+
+      @if (isNewMonth(historyItems(), i)) {
+      <div class="agenda-month-header">
+        <span>{{ item.scheduledDate | date:'MMMM yyyy' }}</span>
+      </div>
+      }
+
+      <div class="agenda-row agenda-row--past">
+        <div class="agenda-date-block agenda-date-block--{{ item.type | lowercase }}">
+          <span class="agenda-date-day">{{ item.scheduledDate | date:'d' }}</span>
+          <span class="agenda-date-mon">{{ item.scheduledDate | date:'MMM' }}</span>
+        </div>
+
+        <div class="agenda-row-body">
+          <div class="agenda-row-top">
+            @if (item.aliasName) {
+            <a class="agenda-row-title agenda-row-title--link" [routerLink]="['/', item.aliasName]">{{ item.title }}</a>
+            } @else {
+            <span class="agenda-row-title">{{ item.title }}</span>
+            }
+          </div>
+
+          <div class="agenda-row-meta">
+            @if (item.scheduledStartTime) {
+            <span class="agenda-meta-item">{{ item.scheduledStartTime | slice:0:5 }}</span>
+            }
+            @if (item.locationLabel) {
+            <span class="agenda-meta-item">{{ item.locationLabel }}</span>
+            }
+          </div>
+
+          @if (item.notes) {
+          <span class="agenda-row-notes">{{ item.notes }}</span>
+          }
+        </div>
       </div>
 
-      @if (showHistory()) {
-        <div class="agenda-list agenda-list--history">
-
-          @if (isLoadingHistory()) {
-            <div class="agenda-state"><span>{{ 'agenda.historyLoading' | translate }}</span></div>
-          } @else if (historyItems().length === 0) {
-            <div class="agenda-state"><span>{{ 'agenda.historyEmpty' | translate }}</span></div>
-          } @else {
-            @for (item of historyItems(); track (item.id ?? item.aliasName); let i = $index) {
-
-              @if (isNewMonth(historyItems(), i)) {
-                <div class="agenda-month-header">
-                  <span>{{ item.scheduledDate | date:'MMMM yyyy' }}</span>
-                </div>
-              }
-
-              <div class="agenda-row agenda-row--past">
-                <div class="agenda-date-block agenda-date-block--{{ item.type | lowercase }}">
-                  <span class="agenda-date-day">{{ item.scheduledDate | date:'d' }}</span>
-                  <span class="agenda-date-mon">{{ item.scheduledDate | date:'MMM' }}</span>
-                </div>
-
-                <div class="agenda-row-body">
-                  <div class="agenda-row-top">
-                    @if (item.aliasName) {
-                      <a class="agenda-row-title agenda-row-title--link" [routerLink]="['/', item.aliasName]">{{ item.title }}</a>
-                    } @else {
-                      <span class="agenda-row-title">{{ item.title }}</span>
-                    }
-                  </div>
-
-                  <div class="agenda-row-meta">
-                    @if (item.scheduledStartTime) {
-                      <span class="agenda-meta-item">{{ item.scheduledStartTime | slice:0:5 }}</span>
-                    }
-                    @if (item.locationLabel) {
-                      <span class="agenda-meta-item">{{ item.locationLabel }}</span>
-                    }
-                  </div>
-
-                  @if (item.notes) {
-                    <span class="agenda-row-notes">{{ item.notes }}</span>
-                  }
-                </div>
-              </div>
-
-            }
-          }
-
-        </div>
       }
+      }
+
+    </div>
+    }
     }
 
   </div>

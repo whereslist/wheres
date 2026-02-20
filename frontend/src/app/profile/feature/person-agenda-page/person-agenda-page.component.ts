@@ -2,12 +2,14 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe, LowerCasePipe, SlicePipe } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
+import { MatIconModule } from '@angular/material/icon';
 import { PersonService } from '../../../person/data-access/person.service';
+import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { AgendaEntry } from '../../../agenda/data-access/model/agenda-entry.model';
 
 @Component({
   selector: 'app-person-agenda-page',
-  imports: [RouterLink, DatePipe, LowerCasePipe, SlicePipe, TranslateModule],
+  imports: [RouterLink, DatePipe, LowerCasePipe, SlicePipe, TranslateModule, MatIconModule],
   templateUrl: './person-agenda-page.component.html',
   styleUrl: './person-agenda-page.component.css'
 })
@@ -15,6 +17,7 @@ export class PersonAgendaPageComponent implements OnInit {
 
   private route = inject(ActivatedRoute);
   private personService = inject(PersonService);
+  private navigationService = inject(NavigationService);
 
   aliasName = signal<string>('');
   hasLoaded = signal<boolean>(false);
@@ -71,6 +74,10 @@ export class PersonAgendaPageComponent implements OnInit {
         this.isLoadingHistory.set(false);
       }
     });
+  }
+
+  goBack(): void {
+    this.navigationService.back();
   }
 
   isNewMonth(items: AgendaEntry[], index: number): boolean {

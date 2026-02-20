@@ -1,3 +1,22 @@
+<!-- Sticky context header — appears after scrolling past the profile header -->
+@if (showStickyHeader() && state.data()) {
+  <div class="profile-sticky-header">
+    <div class="sticky-left">
+      @if (config.showBackButton) {
+        <button class="sticky-back" (click)="state.goBack()">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+      }
+      <span class="sticky-name">{{ state.data()!.profile.name }}</span>
+    </div>
+    @if (state.isLoggedIn() && config.showFollowButton && !state.isCurrentUser()) {
+      <button class="sticky-follow" (click)="state.followButtonAction()">
+        {{ state.followButtonText() }}
+      </button>
+    }
+  </div>
+}
+
 @if (!state.isLoading()) {
   @if(state.data()) {
     <section class="profile-container">
@@ -9,6 +28,9 @@
         <ng-content select="[extraHeader]"></ng-content>
         <ng-content select="[extraButton]"></ng-content>
       </app-profile-header>
+
+      <!-- Sentinel: sticky header appears when the profile header scrolls past the top -->
+      <div #stickyTrigger style="height: 1px; width: 100%; visibility: hidden; margin-bottom: -1px;"></div>
 
       <div class="profile-face-container">
         <app-profile-face [config]="config" [data]="state.data()">
