@@ -3,20 +3,20 @@
   <header class="page-header">
     <div class="header-content">
       <div class="header-text">
-        <h1>Minhas Criações</h1>
+        <h1>{{ 'creation.detail.title' | translate }}</h1>
         <p class="header-subtitle">
           @if (isLoading) {
-          Carregando suas criações...
+            {{ 'creation.detail.loading' | translate }}
           } @else if (hasNoCreations) {
-          Você ainda não criou nenhum lugar ou evento
+            {{ 'creation.detail.emptySubtitle' | translate }}
           } @else {
-          {{ totalCreations }} {{ totalCreations === 1 ? 'criação' : 'criações' }} no total
+            {{ totalCreations }} {{ totalCreations === 1 ? ('creation.detail.creation' | translate) : ('creation.detail.creations' | translate) }} {{ 'creation.detail.total' | translate }}
           }
         </p>
       </div>
       <button mat-flat-button color="primary" class="create-button" (click)="navigateToCreate()">
         <mat-icon>add</mat-icon>
-        Nova criação
+        {{ 'creation.detail.newCreation' | translate }}
       </button>
     </div>
   </header>
@@ -34,11 +34,11 @@
     <div class="empty-icon">
       <mat-icon>inventory_2</mat-icon>
     </div>
-    <h2>Nenhuma criação ainda</h2>
-    <p>Comece criando seu primeiro lugar ou evento</p>
+    <h2>{{ 'creation.detail.emptyTitle' | translate }}</h2>
+    <p>{{ 'creation.detail.emptyDescription' | translate }}</p>
     <button mat-flat-button color="primary" (click)="navigateToCreate()">
       <mat-icon>add</mat-icon>
-      Criar agora
+      {{ 'creation.detail.createNow' | translate }}
     </button>
   </div>
   }
@@ -49,12 +49,12 @@
     <div class="section-header">
       <div class="section-title">
         <mat-icon>{{ section.icon }}</mat-icon>
-        <h2>{{ section.title }}</h2>
+        <h2>{{ section.title | translate }}</h2>
         <span class="section-count">{{ section.totalCount }}</span>
       </div>
       @if (section.hasMore) {
       <a [routerLink]="section.routerLink" class="see-all-link">
-        Ver todos
+        {{ 'creation.detail.viewAll' | translate }}
         <mat-icon>arrow_forward</mat-icon>
       </a>
       }
@@ -70,7 +70,8 @@
     @if (section.hasMore) {
     <div class="section-footer">
       <a [routerLink]="section.routerLink" class="see-more-button">
-        Ver mais {{ section.totalCount - section.maxVisible }} {{ section.type === 'places' ? 'lugares' : 'eventos' }}
+        {{ 'creation.detail.viewMore' | translate }} {{ section.totalCount - section.maxVisible }}
+        {{ section.type === 'places' ? ('creation.myPlaces.places' | translate) : ('creation.myEvents.events' | translate) }}
         <mat-icon>chevron_right</mat-icon>
       </a>
     </div>

@@ -7,6 +7,8 @@ import { RouterLink } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { PlaceService } from '../../../place/data-access/place.service';
 import { EventService } from '../../../event/data-access/event.service';
@@ -21,7 +23,7 @@ interface CreationSection {
   type: 'places' | 'events';
   items: CreationCardData[];
   originalItems: any[];
-  routerLink: string;
+  routerLink: string[];
   maxVisible: number;
   hasMore: boolean;
   totalCount: number;
@@ -35,7 +37,8 @@ interface CreationSection {
     MatIconModule,
     MatProgressSpinnerModule,
     RouterLink,
-    CreationCardComponent
+    CreationCardComponent,
+    TranslateModule
   ],
   templateUrl: './creation-detail.component.html',
   styleUrl: './creation-detail.component.css'
@@ -92,12 +95,12 @@ export class CreationDetailComponent implements OnInit {
     }));
 
     return {
-      title: 'Meus Lugares',
+      title: 'creation.detail.myPlaces',
       icon: 'place',
       type: 'places',
       items: items.slice(0, this.MAX_VISIBLE_ITEMS),
       originalItems: places,
-      routerLink: '/my-creations/places',
+      routerLink: ['/my-creations', 'places'],
       maxVisible: this.MAX_VISIBLE_ITEMS,
       hasMore: places.length > this.MAX_VISIBLE_ITEMS,
       totalCount: places.length
@@ -116,12 +119,12 @@ export class CreationDetailComponent implements OnInit {
     }));
 
     return {
-      title: 'Meus Eventos',
+      title: 'creation.detail.myEvents',
       icon: 'event',
       type: 'events',
       items: items.slice(0, this.MAX_VISIBLE_ITEMS),
       originalItems: events,
-      routerLink: '/my-creations/events',
+      routerLink: ['/my-creations', 'events'],
       maxVisible: this.MAX_VISIBLE_ITEMS,
       hasMore: events.length > this.MAX_VISIBLE_ITEMS,
       totalCount: events.length
@@ -173,5 +176,9 @@ export class CreationDetailComponent implements OnInit {
 
   get totalCreations(): number {
     return this.sections.reduce((acc, section) => acc + section.originalItems.length, 0);
+  }
+
+  getSectionRoute(section: CreationSection): string[] {
+    return section.type === 'places' ? ['/my-creations', 'places'] : ['/my-creations', 'events'];
   }
 }

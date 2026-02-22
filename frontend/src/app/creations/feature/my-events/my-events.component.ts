@@ -7,8 +7,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
 import { EventService } from '../../../event/data-access/event.service';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
 import { CreationCardComponent, CreationCardData } from '../../ui/creation-card/creation-card.component';
-import { TranslateService } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-my-events',
@@ -18,6 +18,7 @@ import { TranslateService } from "@ngx-translate/core";
     MatIconModule,
     MatProgressSpinnerModule,
     MatMenuModule,
+    TranslateModule,
     CreationCardComponent
   ],
   templateUrl: './my-events.component.html',

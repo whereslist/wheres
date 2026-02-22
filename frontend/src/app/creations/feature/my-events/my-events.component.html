@@ -5,13 +5,13 @@
       <button mat-icon-button class="back-button" (click)="goBack()">
         <mat-icon>arrow_back</mat-icon>
       </button>
-      <h1>Meus Eventos</h1>
+      <h1>{{ 'creation.myEvents.title' | translate }}</h1>
     </div>
     <p class="header-subtitle">
       @if (isLoading) {
-      Carregando...
+        {{ 'creation.myEvents.loading' | translate }}
       } @else {
-      {{ events.length }} {{ events.length === 1 ? 'evento' : 'eventos' }}
+        {{ events.length }} {{ events.length === 1 ? ('creation.myEvents.event' | translate) : ('creation.myEvents.events' | translate) }}
       }
     </p>
   </header>
@@ -29,15 +29,15 @@
       <mat-menu #sortMenu="matMenu">
         <button mat-menu-item (click)="onSortChange('date')">
           <mat-icon>{{ sortBy === 'date' ? 'check' : '' }}</mat-icon>
-          Data
+          {{ 'creation.myEvents.date' | translate }}
         </button>
         <button mat-menu-item (click)="onSortChange('name')">
           <mat-icon>{{ sortBy === 'name' ? 'check' : '' }}</mat-icon>
-          Nome
+          {{ 'creation.myEvents.name' | translate }}
         </button>
         <button mat-menu-item (click)="onSortChange('status')">
           <mat-icon>{{ sortBy === 'status' ? 'check' : '' }}</mat-icon>
-          Status
+          {{ 'creation.myEvents.status' | translate }}
         </button>
       </mat-menu>
 
@@ -50,19 +50,19 @@
       <mat-menu #filterMenu="matMenu">
         <button mat-menu-item (click)="onFilterChange('all')">
           <mat-icon>{{ filterStatus === 'all' ? 'check' : '' }}</mat-icon>
-          Todos
+          {{ 'creation.myEvents.all' | translate }}
         </button>
         <button mat-menu-item (click)="onFilterChange('upcoming')">
           <mat-icon>{{ filterStatus === 'upcoming' ? 'check' : '' }}</mat-icon>
-          Em breve
+          {{ 'creation.myEvents.comingSoon' | translate }}
         </button>
         <button mat-menu-item (click)="onFilterChange('happening')">
           <mat-icon>{{ filterStatus === 'happening' ? 'check' : '' }}</mat-icon>
-          Acontecendo
+          {{ 'creation.myEvents.happening' | translate }}
         </button>
         <button mat-menu-item (click)="onFilterChange('past')">
           <mat-icon>{{ filterStatus === 'past' ? 'check' : '' }}</mat-icon>
-          Encerrados
+          {{ 'creation.myEvents.finished' | translate }}
         </button>
       </mat-menu>
     </div>
@@ -83,14 +83,14 @@
       <mat-icon>event</mat-icon>
     </div>
     @if (filterStatus !== 'all') {
-    <h2>Nenhum evento encontrado</h2>
-    <p>Tente ajustar os filtros</p>
+    <h2>{{ 'creation.myEvents.noResults' | translate }}</h2>
+    <p>{{ 'creation.myEvents.adjustFilters' | translate }}</p>
     <button mat-stroked-button (click)="onFilterChange('all')">
-      Limpar filtros
+      {{ 'creation.myEvents.clearFilters' | translate }}
     </button>
     } @else {
-    <h2>Nenhum evento cadastrado</h2>
-    <p>Crie seu primeiro evento para aparecer aqui</p>
+    <h2>{{ 'creation.myEvents.empty' | translate }}</h2>
+    <p>{{ 'creation.myEvents.emptyHint' | translate }}</p>
     }
   </div>
   }

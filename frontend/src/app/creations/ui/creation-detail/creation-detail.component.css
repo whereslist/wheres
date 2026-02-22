@@ -1,4 +1,4 @@
-/* Modern Creations Page - Airbnb Style */
+/* Modern Creations Page */
 .creations-page {
     max-width: 1200px;
     margin: 0 auto;
@@ -176,12 +176,11 @@
     height: 18px;
 }
 
-/* Cards Grid - Featured Layout */
+/* Cards Grid — uniform sizing */
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: auto;
-    gap: 24px;
+    gap: 20px;
 }
 
 @media (max-width: 1200px) {
@@ -193,71 +192,13 @@
 @media (max-width: 900px) {
     .cards-grid {
         grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* First card takes 2 columns and 2 rows */
-.cards-grid app-creation-card:first-child {
-    grid-column: span 2;
-    grid-row: span 2;
-}
-
-/* Make the first card's image taller */
-.cards-grid app-creation-card:first-child ::ng-deep .card-image-container {
-    aspect-ratio: 1 / 1;
-}
-
-@media (max-width: 1200px) {
-    .cards-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-/* First card takes 2 columns and 2 rows */
-.cards-grid app-creation-card:first-child {
-    grid-column: span 2;
-    grid-row: span 2;
-}
-
-/* Make the first card's image taller */
-.cards-grid app-creation-card:first-child ::ng-deep .card-image-container {
-    aspect-ratio: 1 / 1;
-}
-
-@media (max-width: 1200px) {
-    .cards-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (max-width: 900px) {
-    .cards-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .cards-grid app-creation-card:first-child {
-        grid-column: span 2;
-        grid-row: span 1;
-    }
-
-    .cards-grid app-creation-card:first-child ::ng-deep .card-image-container {
-        aspect-ratio: 16 / 9;
     }
 }
 
 @media (max-width: 600px) {
     .cards-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .cards-grid app-creation-card:first-child {
-        grid-column: span 1;
-        grid-row: span 1;
-    }
-
-    .cards-grid app-creation-card:first-child ::ng-deep .card-image-container {
-        aspect-ratio: 4 / 3;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
     }
 
     .creations-page {
