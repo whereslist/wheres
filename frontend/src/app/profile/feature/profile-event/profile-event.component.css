@@ -75,7 +75,7 @@
 }
 
 .day-chip.active {
-  background: var(--primary-color, #1976d2);
-  border-color: var(--primary-color, #1976d2);
+  background: #4a90e2;
+  border-color: #4a90e2;
   color: #fff;
 }

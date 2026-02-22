@@ -1,4 +1,4 @@
-/* Modern Creations Page */
+/* Creations Page */
 .creations-page {
     max-width: 1200px;
     margin: 0 auto;
@@ -9,7 +9,7 @@
 .page-header {
     margin-bottom: 32px;
     padding-bottom: 24px;
-    border-bottom: 1px solid #ebebeb;
+    border-bottom: 1px solid #ece9e5;
 }
 
 .header-content {
@@ -29,7 +29,7 @@
 
 .header-subtitle {
     font-size: 16px;
-    color: #717171;
+    color: #888;
     margin: 0;
 }
 
@@ -40,7 +40,7 @@
     padding: 12px 24px;
     font-size: 14px;
     font-weight: 600;
-    border-radius: 8px;
+    border-radius: 24px;
 }
 
 .create-button mat-icon {
@@ -72,7 +72,7 @@
     width: 80px;
     height: 80px;
     border-radius: 50%;
-    background: #f7f7f7;
+    background: #fff9f5;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -83,7 +83,7 @@
     font-size: 40px;
     width: 40px;
     height: 40px;
-    color: #717171;
+    color: #f99c57;
 }
 
 .empty-state h2 {
@@ -95,7 +95,7 @@
 
 .empty-state p {
     font-size: 16px;
-    color: #717171;
+    color: #888;
     margin: 0 0 24px 0;
 }
 
@@ -103,7 +103,7 @@
     padding: 12px 24px;
     font-size: 14px;
     font-weight: 600;
-    border-radius: 8px;
+    border-radius: 24px;
 }
 
 /* Section */
@@ -128,7 +128,7 @@
     font-size: 24px;
     width: 24px;
     height: 24px;
-    color: #222;
+    color: #f99c57;
 }
 
 .section-title h2 {
@@ -145,11 +145,11 @@
     min-width: 24px;
     height: 24px;
     padding: 0 8px;
-    border-radius: 12px;
-    background: #f1f5f9;
-    font-size: 13px;
-    font-weight: 600;
-    color: #64748b;
+    border-radius: 20px;
+    background: #f99c57;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
 }
 
 .see-all-link {
@@ -157,16 +157,16 @@
     align-items: center;
     gap: 4px;
     font-size: 14px;
-    font-weight: 600;
-    color: #222;
+    font-weight: 500;
+    color: #555;
     text-decoration: none;
     padding: 8px 12px;
-    border-radius: 8px;
+    border-radius: 20px;
     transition: background 0.2s ease;
 }
 
 .see-all-link:hover {
-    background: #f7f7f7;
+    background: #f5f5f5;
     text-decoration: none;
 }
 
@@ -231,18 +231,19 @@
     align-items: center;
     gap: 4px;
     padding: 12px 24px;
-    border-radius: 8px;
+    border-radius: 24px;
     font-size: 14px;
-    font-weight: 600;
-    color: #222;
+    font-weight: 500;
+    color: #555;
     background: #fff;
-    border: 1px solid #222;
+    border: 1.5px solid #d4cfc9;
     text-decoration: none;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .see-more-button:hover {
-    background: #f7f7f7;
+    background: #f8f5f2;
+    border-color: #bbb;
     text-decoration: none;
 }
 

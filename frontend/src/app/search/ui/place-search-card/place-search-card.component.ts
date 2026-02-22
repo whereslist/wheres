@@ -30,8 +30,8 @@ export class PlaceSearchCardComponent {
 
   private translate = inject(TranslateService);
 
-  // Warm orange color for places (Airbnb-inspired)
-  placeColor = '#FF5A5F';
+  // Laranja Wheres para lugares
+  placeColor = '#f99c57';
 
   /**
    * Gets the category from result, supporting both PlaceSearchResultDto and GeneralResponseDto.
@@ -61,6 +61,10 @@ export class PlaceSearchCardComponent {
    */
   get reviewCount(): number | undefined {
     return (this.result as PlaceSearchResultDto)?.reviewCount;
+  }
+
+  get priceRange(): string | undefined {
+    return (this.result as GeneralResponseDto)?.priceRange;
   }
 
   /**
@@ -101,5 +105,16 @@ export class PlaceSearchCardComponent {
   getFormattedRating(): string {
     const ratingValue = this.rating;
     return ratingValue ? ratingValue.toFixed(1) : '';
+  }
+
+  getPriceRangeSymbol(): string {
+    switch (this.priceRange) {
+      case 'CHEAP': return '$';
+      case 'ECONOMICAL': return '$$';
+      case 'MODERATE': return '$$$';
+      case 'ELEVATED': return '$$$$';
+      case 'EXPENSIVE': return '$$$$$';
+      default: return '';
+    }
   }
 }

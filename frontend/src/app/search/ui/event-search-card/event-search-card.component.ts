@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { EventSearchResultDto, GeneralResponseDto } from '../../data-access/model/general-response.dto';
 import { SearchCardBaseComponent } from '../search-card-base/search-card-base.component';
-import { TranslateService } from "@ngx-translate/core";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { LocalStorageService } from '../../../shared/data-access/local-storage.service';
 
 /**
  * Event-specific search card with date and venue information.
@@ -13,6 +14,7 @@ import { TranslateService } from "@ngx-translate/core";
   selector: 'app-event-search-card',
   imports: [
     CommonModule,
+    TranslateModule,
     MatIconModule,
     SearchCardBaseComponent
   ],
@@ -28,9 +30,20 @@ export class EventSearchCardComponent {
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
 
   private translate = inject(TranslateService);
+  private localStorageService = inject(LocalStorageService);
 
-  // Purple theme for events - festive and distinctive
-  eventColor = '#7C4DFF';
+  private get locale(): string {
+    return this.localStorageService.getItem('ws_lang') ||
+      (navigator.languages ? navigator.languages[0] : navigator.language) ||
+      'pt-BR';
+  }
+
+  private parseDate(dateStr: string): Date {
+    return new Date(dateStr.includes('T') ? dateStr : dateStr.replace(' ', 'T'));
+  }
+
+  // Laranja Wheres para eventos — energia, calor, festa
+  eventColor = '#f99c57';
 
   /**
    * Gets the startDate from result, supporting both EventSearchResultDto and GeneralResponseDto.
@@ -75,6 +88,10 @@ export class EventSearchCardComponent {
     return (this.result as EventSearchResultDto)?.isPast;
   }
 
+  get eventType(): string | undefined {
+    return (this.result as GeneralResponseDto)?.eventType;
+  }
+
   private isEventResult(result: GeneralResponseDto): result is EventSearchResultDto {
     // Backend returns 'events' (index name), frontend uses 'event'
     return result && (result.type === 'event' || result.type === 'events');
@@ -100,50 +117,39 @@ export class EventSearchCardComponent {
 
   formatEventDate(dateStr: string | undefined): string {
     if (!dateStr) return '';
-
-    // Handle ISO date format from backend (e.g., "2026-02-15T19:00:00")
-    let date: Date;
-
-    if (dateStr.includes('T')) {
-      date = new Date(dateStr);
-    } else {
-      date = new Date(dateStr.replace(' ', 'T'));
-    }
-
-    if (isNaN(date.getTime())) {
-      return dateStr;
-    }
-
-    return date.toLocaleDateString('pt-BR', {
+    const date = this.parseDate(dateStr);
+    if (isNaN(date.getTime())) return dateStr;
+    return new Intl.DateTimeFormat(this.locale, {
       day: 'numeric',
       month: 'short',
       hour: '2-digit',
       minute: '2-digit'
-    });
+    }).format(date);
+  }
+
+  getPosterDay(dateStr: string): string {
+    const date = this.parseDate(dateStr);
+    return isNaN(date.getTime()) ? '' : date.getDate().toString().padStart(2, '0');
+  }
+
+  getPosterMonth(dateStr: string): string {
+    const date = this.parseDate(dateStr);
+    if (isNaN(date.getTime())) return '';
+    return new Intl.DateTimeFormat(this.locale, { month: 'short' })
+      .format(date).replace('.', '').toUpperCase();
   }
 
   formatFullDate(dateStr: string | undefined): string {
     if (!dateStr) return '';
-
-    let date: Date;
-
-    if (dateStr.includes('T')) {
-      date = new Date(dateStr);
-    } else {
-      date = new Date(dateStr.replace(' ', 'T'));
-    }
-
-    if (isNaN(date.getTime())) {
-      return dateStr;
-    }
-
-    return date.toLocaleDateString('pt-BR', {
+    const date = this.parseDate(dateStr);
+    if (isNaN(date.getTime())) return dateStr;
+    return new Intl.DateTimeFormat(this.locale, {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
       year: 'numeric',
       hour: '2-digit',
       minute: '2-digit'
-    });
+    }).format(date);
   }
 }

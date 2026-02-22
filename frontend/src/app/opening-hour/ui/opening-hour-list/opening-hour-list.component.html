@@ -1,18 +1,16 @@
 <div class="opening-hour-list">
   <ul>
     @for (day of formattedOpeningHours; track day.day) {
-      <li>
-        <span class="day">
-          {{ day.day }}
-        </span>
+      <li [class.today]="day.isToday">
+        <span class="day">{{ day.day }}</span>
         @if (day.hours.length) {
           <div class="hours">
             @for (hour of day.hours; track hour) {
-              {{ hour }}
+              <span>{{ hour }}</span>
             }
           </div>
         } @else {
-          <span>{{ 'openingHours.closed' | translate }}</span>
+          <span class="closed">{{ 'openingHours.closed' | translate }}</span>
         }
       </li>
     }

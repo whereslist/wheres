@@ -15,21 +15,15 @@
       </app-avatar>
       }
 
+      <!-- Slot for entity-specific image overlay (e.g. event date poster) -->
+      <ng-content select="[card-image-overlay]"></ng-content>
+
       <!-- Entity Type Badge -->
       @if (!compact) {
       <div class="entity-badge">
         <mat-icon>{{ getEntityIcon() }}</mat-icon>
         <span>{{ getEntityLabel() }}</span>
       </div>
-      }
-
-      <!-- Expand/Preview Button -->
-      @if (showPreviewButton && (isHovered || isExpanded)) {
-      <button mat-mini-fab class="preview-button" [class.expanded]="isExpanded" [class.has-photo]="!!result.photoUrl"
-        (click)="onPreviewClick($event)"
-        [attr.aria-label]="isExpanded ? ('search.card.collapse' | translate) : ('search.card.expand' | translate)">
-        <mat-icon>{{ isExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
-      </button>
       }
     </div>
 
@@ -42,10 +36,18 @@
 
       <!-- Slot for entity-specific content (always visible) -->
       <ng-content select="[card-details]"></ng-content>
+
+      <!-- Expand toggle — chevron discreto na base do card -->
+      @if (showPreviewButton && !compact) {
+      <button class="expand-toggle" [class.expanded]="isExpanded" (click)="onPreviewClick($event)"
+        [attr.aria-label]="isExpanded ? ('search.card.collapse' | translate) : ('search.card.expand' | translate)">
+        <mat-icon>{{ isExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+      </button>
+      }
     </div>
   </div>
 
-  <!-- Expanded Preview Section (Google Maps style) -->
+  <!-- Expanded Preview Section -->
   @if (isExpanded) {
   <div class="card-expanded" (click)="$event.stopPropagation()">
     <div class="expanded-divider"></div>
@@ -58,13 +60,11 @@
     <!-- Slot for extended entity-specific content -->
     <ng-content select="[card-expanded-details]"></ng-content>
 
-    <!-- Actions -->
+    <!-- Link para perfil completo -->
     <div class="expanded-actions">
-      <button mat-flat-button color="primary" class="view-profile-btn" (click)="navigateToProfile($event)">
-        {{ 'search.card.viewFullProfile' | translate }}
-      </button>
-      <button mat-stroked-button class="close-btn" (click)="closeExpanded($event)">
-        {{ 'search.card.close' | translate }}
+      <button class="go-to-profile-btn" (click)="navigateToProfile($event)">
+        {{ result.name }}
+        <mat-icon>arrow_forward</mat-icon>
       </button>
     </div>
   </div>

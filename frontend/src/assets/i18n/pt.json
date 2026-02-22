@@ -243,7 +243,9 @@
   "schedule": {
     "loading": "Carregando cronograma...",
     "empty": "Nenhum item no cronograma.",
-    "allDays": "Todos"
+    "allDays": "Todos",
+    "subEvent": "Sub-evento",
+    "liveNow": "Agora"
   },
   "rating": {
     "veryBad": "Muito ruim",

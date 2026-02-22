@@ -1,4 +1,4 @@
-/* Person card styling - teal, social theme */
+/* Person card — azul Wheres, social e acolhedor */
 .person-details {
   display: flex;
   flex-direction: column;
@@ -22,83 +22,57 @@
   font-size: 16px;
   width: 16px;
   height: 16px;
-  color: #00bfff;
+  color: #4a90e2;
 }
 
 .stat-value {
   font-size: 14px;
   font-weight: 600;
-  color: #202124;
+  color: #222;
 }
 
 .stat-label {
   font-size: 12px;
-  color: #5f6368;
+  color: #888;
 }
 
-/* Connect hint */
-.connect-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  color: #00bfff;
-  background: #E0F2F1;
-  padding: 6px 12px;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.connect-hint:hover {
-  background: #00bfff;
-  color: white;
-}
-
-.connect-hint mat-icon {
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
-}
-
-/* Connect button */
+/* Follow button — azul Wheres, simpático */
 .connect-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   font-size: 12px;
-  font-weight: 500;
-  color: #00bfff;
-  background: #E0F2F1;
-  padding: 6px 12px;
+  font-weight: 600;
+  color: #fff;
+  background: #4a90e2;
+  padding: 6px 14px;
   border-radius: 20px;
   border: none;
   cursor: pointer;
   transition: all 0.2s ease;
+  width: fit-content;
 }
 
 .connect-btn:hover {
-  background: #00bfff;
-  color: white;
+  background: #357abd;
 }
 
 .connect-btn.following {
-  background: #f0fdf4;
-  color: #22c55e;
-  border: 1px solid #bbf7d0;
+  background: transparent;
+  color: #4a90e2;
+  border: 1.5px solid #4a90e2;
 }
 
 .connect-btn.following:hover {
-  background: #fef2f2;
-  color: #dc2626;
-  border-color: #fca5a5;
+  background: #fff0f0;
+  color: #e05050;
+  border-color: #e05050;
 }
 
 .connect-btn mat-icon {
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
+  font-size: 15px;
+  width: 15px;
+  height: 15px;
 }
 
 /* Expanded section */
@@ -114,24 +88,19 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #3c4043;
+  color: #444;
 }
 
 .expanded-info-item mat-icon {
   font-size: 18px;
   width: 18px;
   height: 18px;
-  color: #00bfff;
+  color: #4a90e2;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
   .person-stats {
     gap: 8px;
-  }
-
-  .connect-hint {
-    padding: 4px 10px;
-    font-size: 11px;
   }
 }

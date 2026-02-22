@@ -24,12 +24,13 @@ export class OpeningHourListComponent {
   ];
 
   get formattedOpeningHours() {
+    const today = new Date().getDay(); // 0=Sunday, 1=Monday, ...
     return this.dayKeys.map((dayKey, index) => {
       const dayNumber = index + 1;
       const hours = this.openingHoursByDay?.[dayNumber]?.map(
         (hour: any) => `${hour.openingTime} - ${hour.closingTime}`
       ) || [];
-      return {day: this.translate.instant(dayKey), hours};
+      return {day: this.translate.instant(dayKey), hours, isToday: index === today};
     });
   }
 }

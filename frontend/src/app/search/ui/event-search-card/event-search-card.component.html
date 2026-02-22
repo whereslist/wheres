@@ -5,23 +5,30 @@
   [entityColor]="eventColor"
   (cardClick)="onCardClick($event)"
   (previewClick)="onPreviewClick($event)">
-  
+
+  <!-- Data sobreposta à imagem como cartaz de show -->
+  @if (startDate && !compact) {
+  <div card-image-overlay class="event-poster-date">
+    <span class="poster-day">{{ getPosterDay(startDate) }}</span>
+    <span class="poster-month">{{ getPosterMonth(startDate) }}</span>
+  </div>
+  }
+
   <!-- Event-specific details (always visible) -->
   <div card-details class="event-details">
-    <!-- Date and Status Row -->
+    <!-- Status Row -->
     <div class="event-quick-info">
-      @if (startDate) {
-        <span class="event-date-badge">
-          <mat-icon>event</mat-icon>
-          {{ formatEventDate(startDate) }}
-        </span>
-      }
-      
       @let status = getEventStatus();
       <span class="status-badge" [class]="status.class">
         <mat-icon>{{ status.icon }}</mat-icon>
         {{ status.label }}
       </span>
+
+      @if (startDate) {
+        <span class="event-date-badge">
+          {{ formatEventDate(startDate) }}
+        </span>
+      }
     </div>
 
     <!-- Venue/Place -->
@@ -34,6 +41,7 @@
   </div>
 
   <!-- Extended details (visible when expanded) -->
+  <!-- description is rendered by base; placeName/address already shown in main view -->
   <div card-expanded-details class="event-expanded">
     @if (startDate) {
       <div class="expanded-info-item">
@@ -44,19 +52,13 @@
     @if (endDate) {
       <div class="expanded-info-item">
         <mat-icon>event_busy</mat-icon>
-        <span>Até: {{ formatFullDate(endDate) }}</span>
+        <span>{{ formatFullDate(endDate) }}</span>
       </div>
     }
-    @if (placeName) {
+    @if (eventType && eventType !== 'PRESENTIAL') {
       <div class="expanded-info-item">
-        <mat-icon>location_on</mat-icon>
-        <span>{{ placeName }}</span>
-      </div>
-    }
-    @if (address) {
-      <div class="expanded-info-item">
-        <mat-icon>directions</mat-icon>
-        <span>{{ address }}</span>
+        <mat-icon>{{ eventType === 'ONLINE' ? 'videocam' : 'swap_horiz' }}</mat-icon>
+        <span>{{ 'profile.face.eventType.' + eventType.toLowerCase() | translate }}</span>
       </div>
     }
   </div>

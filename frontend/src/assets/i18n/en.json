@@ -243,7 +243,9 @@
   "schedule": {
     "loading": "Loading schedule...",
     "empty": "No schedule items yet.",
-    "allDays": "All"
+    "allDays": "All",
+    "subEvent": "Side event",
+    "liveNow": "Now"
   },
   "rating": {
     "veryBad": "Very bad",

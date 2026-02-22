@@ -1,13 +1,13 @@
 import { Component, inject, Input } from '@angular/core';
 import { Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
 import { AvatarComponent } from 'src/app/core/ui/avatar/avatar.component';
 import { ScheduleItemResponse } from '../../data-access/model/event-profile-response';
 
 @Component({
   selector: 'app-schedule-card',
-  imports: [MatIconModule, AvatarComponent],
+  imports: [MatIconModule, AvatarComponent, TranslateModule],
   templateUrl: './schedule-card.component.html',
   styleUrls: ['./schedule-card.component.css']
 })

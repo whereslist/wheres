@@ -33,8 +33,8 @@ export class PersonSearchCardComponent implements OnChanges {
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
 
-  // Light blue theme for people - social and friendly
-  personColor = '#00bfff';
+  // Azul Wheres para pessoas — social, acolhedor
+  personColor = '#4a90e2';
 
   // Local state for follower count adjustment
   private followerCountAdjustment = signal(0);
@@ -66,6 +66,10 @@ export class PersonSearchCardComponent implements OnChanges {
     const baseCount = (this.result as any)?.followerCount || 0;
     return Math.max(0, baseCount + this.followerCountAdjustment());
   });
+
+  get followingCount(): number {
+    return (this.result as any)?.followingCount || 0;
+  }
 
   get personResult(): PersonSearchResultDto | null {
     return this.isPersonResult(this.result) ? this.result : null;

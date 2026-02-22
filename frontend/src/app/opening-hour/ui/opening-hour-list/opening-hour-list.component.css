@@ -1,16 +1,42 @@
 .opening-hour-list ul {
-  list-style-type: none;
+  list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .opening-hour-list li {
   display: flex;
   justify-content: space-between;
-  padding: 4px;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #555;
 }
-.day{
-  font-size: 16px;
+
+.opening-hour-list li.today {
+  background: #fff5e8;
+  font-weight: 600;
+  color: #1a1a1a;
 }
+
+.day {
+  min-width: 100px;
+}
+
+.opening-hour-list li.today .day {
+  color: #1a1a1a;
+}
+
 .hours {
-  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.closed {
+  color: #bbb;
+  font-size: 13px;
 }

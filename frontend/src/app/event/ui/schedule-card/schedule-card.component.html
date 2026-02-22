@@ -42,12 +42,12 @@
           <div class="child-event-meta">
             <span class="child-event-badge">
               <mat-icon class="badge-icon">event</mat-icon>
-              Sub-evento
+              {{ 'schedule.subEvent' | translate }}
             </span>
             <h4 class="title">
               {{ displayName }}
               @if (isLive) {
-                <span class="live-badge">AGORA</span>
+                <span class="live-badge">{{ 'schedule.liveNow' | translate }}</span>
               }
             </h4>
             @if (item.description) {
@@ -92,7 +92,7 @@
           <h4 class="title">
             {{ item.name }}
             @if (isLive) {
-              <span class="live-badge">AGORA</span>
+              <span class="live-badge">{{ 'schedule.liveNow' | translate }}</span>
             }
           </h4>
           @if (item.description) {

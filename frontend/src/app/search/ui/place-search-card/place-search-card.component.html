@@ -45,17 +45,12 @@
   </div>
 
   <!-- Extended details (visible when expanded) -->
+  <!-- description is rendered by base; here only show extra info not in the main view -->
   <div card-expanded-details class="place-expanded">
-    @if (address) {
+    @if (priceRange) {
       <div class="expanded-info-item">
-        <mat-icon>directions</mat-icon>
-        <span>{{ address }}</span>
-      </div>
-    }
-    @if (category) {
-      <div class="expanded-info-item">
-        <mat-icon>category</mat-icon>
-        <span>{{ ('search.card.category' | translate) + ': ' + category }}</span>
+        <mat-icon>payments</mat-icon>
+        <span>{{ getPriceRangeSymbol() }} · {{ 'review.priceRange.' + priceRange!.toLowerCase() | translate }}</span>
       </div>
     }
   </div>

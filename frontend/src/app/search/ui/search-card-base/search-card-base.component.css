@@ -1,6 +1,6 @@
-/* Card with Google Maps + Airbnb combined aesthetics */
+/* Card base — limpo, caloroso, Wheres */
 .card-container {
-  --entity-color: #1a73e8;
+  --entity-color: #f99c57;
   display: flex;
   flex-direction: column;
   background: #fff;
@@ -8,16 +8,16 @@
   overflow: hidden;
   transition: box-shadow 0.3s ease, transform 0.3s ease;
   cursor: pointer;
-  border: 1px solid #e0e0e0;
+  border: 1px solid #ece9e5;
 }
 
 .card-container:hover {
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.1);
   transform: translateY(-2px);
 }
 
 .card-container.expanded {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 24px rgba(249, 156, 87, 0.15);
   transform: translateY(-4px);
   border-color: var(--entity-color);
 }
@@ -29,7 +29,7 @@
 }
 
 .card-container.compact:hover {
-  background: #fafafa;
+  background: #fff9f5;
   transform: none;
 }
 
@@ -52,7 +52,7 @@
   width: 100%;
   height: 160px;
   overflow: hidden;
-  background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+  background: linear-gradient(135deg, #fef3ea 0%, #fde8d0 100%);
   transition: background 0.28s ease;
 }
 
@@ -80,8 +80,6 @@
   transform: scale(1.05);
 }
 
-/* In expanded mode, increase photo area while keeping visual consistency. */
-
 .card-container.expanded.has-photo:not(.compact) .card-image {
   object-fit: cover;
   object-position: center 20%;
@@ -97,11 +95,11 @@
   gap: 4px;
   padding: 4px 10px;
   background: rgba(255, 255, 255, 0.95);
-  border-radius: 16px;
+  border-radius: 20px;
   font-size: 11px;
   font-weight: 600;
   color: var(--entity-color);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
   backdrop-filter: blur(4px);
 }
 
@@ -112,36 +110,9 @@
   color: var(--entity-color);
 }
 
-/* Preview/Expand Button */
-.preview-button {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
-  background: var(--entity-color) !important;
-  color: #fff !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  transform: scale(0.9);
-  opacity: 0;
-  transition: all 0.2s ease;
-  width: 36px !important;
-  height: 36px !important;
-}
-
-.card-container.hovered .preview-button {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.preview-button.expanded {
-  opacity: 1;
-  transform: scale(1);
-  background: #fff !important;
-  color: var(--entity-color) !important;
-}
-
 /* Content Section */
 .card-content {
-  padding: 12px 14px;
+  padding: 12px 14px 0;
   flex: 1;
 }
 
@@ -160,7 +131,7 @@
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: #202124;
+  color: #222;
   line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -173,11 +144,43 @@
 
 .card-alias {
   font-size: 12px;
-  color: #5f6368;
+  color: #aaa;
   font-weight: 400;
 }
 
-/* Expanded Section (Google Maps style) */
+/* Expand toggle — chevron discreto na base do conteúdo */
+.expand-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 6px 0;
+  margin-top: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #ccc;
+  transition: color 0.2s ease, background 0.2s ease;
+  border-radius: 0 0 12px 12px;
+}
+
+.expand-toggle mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+.expand-toggle:hover {
+  color: var(--entity-color);
+  background: #fafafa;
+}
+
+.expand-toggle.expanded {
+  color: var(--entity-color);
+}
+
+/* Expanded Section */
 .card-expanded {
   padding: 0 14px 14px;
   animation: expandIn 0.2s ease-out;
@@ -197,35 +200,49 @@
 
 .expanded-divider {
   height: 1px;
-  background: #e0e0e0;
+  background: #f0ece8;
   margin-bottom: 12px;
 }
 
 .expanded-description {
   margin: 0 0 12px;
   font-size: 13px;
-  color: #5f6368;
-  line-height: 1.5;
+  color: #555;
+  line-height: 1.6;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
 .expanded-actions {
   display: flex;
-  gap: 8px;
   margin-top: 12px;
 }
 
-.view-profile-btn {
-  flex: 1;
+/* Link para perfil — discreto, com seta */
+.go-to-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--entity-color);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
 }
 
-.close-btn {
-  font-size: 13px;
+.go-to-profile-btn:hover {
+  opacity: 0.75;
+}
+
+.go-to-profile-btn mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
 }
 
 /* Responsive */
@@ -240,9 +257,5 @@
 
   .card-title {
     font-size: 14px;
-  }
-
-  .expanded-actions {
-    flex-direction: column;
   }
 }

@@ -26,7 +26,7 @@ export class SearchCardBaseComponent {
   @Input() result!: GeneralResponseDto;
   @Input() showPreviewButton = true;
   @Input() compact = false;
-  @Input() entityColor = '#1a73e8'; // Default blue, can be customized per entity
+  @Input() entityColor = '#f99c57'; // Default Wheres orange, customized per entity
 
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();

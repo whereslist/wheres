@@ -27,14 +27,12 @@
   </div>
 
   <!-- Extended details (visible when expanded) -->
+  <!-- description is rendered by base; here only show followingCount if available -->
   <div card-expanded-details class="person-expanded">
-    <div class="expanded-info-item">
-      <mat-icon>groups</mat-icon>
-      <span>{{ displayFollowerCount() }} pessoas seguem este perfil</span>
-    </div>
-    <div class="expanded-info-item">
-      <mat-icon>verified</mat-icon>
-      <span>Membro da comunidade Wheres</span>
-    </div>
+    @if (followingCount > 0) {
+    <span class="following-info">
+      {{ 'profile.followButton.following' | translate }} {{ formatFollowerCount(followingCount) }} {{ 'search.card.people' | translate }}
+    </span>
+    }
   </div>
 </app-search-card-base>
