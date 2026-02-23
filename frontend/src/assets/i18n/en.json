@@ -233,7 +233,7 @@
     "mode": {
       "event": "Event",
       "place": "Place",
-      "external": "Other"
+      "external": "Free"
     },
     "form": {
       "type": "Type",
@@ -241,6 +241,8 @@
       "searchEvent": "search event on Wheres...",
       "searchPlace": "search place on Wheres...",
       "searching": "Searching...",
+      "notFound": "Not found on Wheres.",
+      "addAsExternal": "Save as free item",
       "placeAlias": "place alias on Wheres",
       "title": "Title",
       "titlePlaceholder": "what is it?",

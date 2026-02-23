@@ -24,6 +24,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
 
@@ -68,8 +70,12 @@ public class PersonController {
     @GetMapping("/public/persons/{aliasName}/agenda")
     public ResponseEntity<List<AgendaEntryResponseDTO>> getPersonAgenda(
             @PathVariable String aliasName,
-            @RequestParam(name = "past", defaultValue = "false") boolean past) {
-        var result = getPersonAgendaUseCase.execute(aliasName, past);
+            @RequestParam(name = "past", defaultValue = "false") boolean past,
+            @RequestParam(name = "referenceDate", required = false) LocalDate referenceDate) {
+        if (referenceDate == null) {
+            referenceDate = LocalDate.now(ZoneId.of("America/Sao_Paulo"));
+        }
+        var result = getPersonAgendaUseCase.execute(aliasName, past, referenceDate);
         var dtos = agendaPresenter.toAgendaEntryList(result.confirmedEvents(), result.customItems(), past);
         return ResponseEntity.ok(dtos);
     }

@@ -43,7 +43,10 @@ export class PersonService {
   }
 
   getAgenda(aliasName: string, past = false): Observable<AgendaEntry[]> {
-    const params = past ? '?past=true' : '';
+    const d = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const referenceDate = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const params = `?referenceDate=${referenceDate}${past ? '&past=true' : ''}`;
     return this.httpClient.get<AgendaEntry[]>(`${this.url}/public/persons/${aliasName}/agenda${params}`);
   }
 

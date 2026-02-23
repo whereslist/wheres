@@ -60,6 +60,15 @@
             </button>
             }
           </div>
+          } @else if (showSearchResults() && searchResults().length === 0 && searchQuery().length >= 2) {
+          <div class="agenda-search-dropdown">
+            <div class="agenda-search-noresult">
+              <span>{{ 'agenda.form.notFound' | translate }}</span>
+              <button class="agenda-search-noresult-btn" type="button" (mousedown)="switchToExternal(searchQuery())">
+                {{ 'agenda.form.addAsExternal' | translate }} →
+              </button>
+            </div>
+          </div>
           }
         </div>
         }
@@ -85,7 +94,7 @@
           [ngModel]="newItemNotes()" (ngModelChange)="newItemNotes.set($event)" rows="2"></textarea>
 
         <div class="agenda-form-actions">
-          <button class="agenda-btn-save" (click)="submitAgendaItem()" [disabled]="isSavingItem()">
+          <button class="agenda-btn-save" (click)="submitAgendaItem()" [disabled]="isSavingItem() || !canSubmit">
             {{ 'agenda.save' | translate }}
           </button>
           <button class="agenda-btn-cancel" (click)="toggleAddForm()">

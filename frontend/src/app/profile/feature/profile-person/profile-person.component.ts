@@ -160,6 +160,22 @@ export class ProfilePersonComponent implements OnInit {
     setTimeout(() => this.showSearchResults.set(false), 200);
   }
 
+  switchToExternal(title: string): void {
+    this.newItemMode.set('external');
+    this.newItemTitle.set(title);
+    this.searchQuery.set('');
+    this.searchResults.set([]);
+    this.selectedItem.set(null);
+    this.showSearchResults.set(false);
+    this.newItemPlaceAlias.set('');
+  }
+
+  get canSubmit(): boolean {
+    if (!this.newItemDate()) return false;
+    if (this.newItemMode() !== 'external' && !this.selectedItem()) return false;
+    return true;
+  }
+
   submitAgendaItem(): void {
     const date = this.newItemDate();
     if (!date) return;

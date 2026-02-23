@@ -233,7 +233,7 @@
     "mode": {
       "event": "Evento",
       "place": "Lugar",
-      "external": "Outro"
+      "external": "Livre"
     },
     "form": {
       "type": "Tipo",
@@ -241,6 +241,8 @@
       "searchEvent": "buscar evento no Wheres...",
       "searchPlace": "buscar lugar no Wheres...",
       "searching": "Buscando...",
+      "notFound": "Não encontrado no Wheres.",
+      "addAsExternal": "Salvar como item livre",
       "placeAlias": "alias do lugar no Wheres",
       "title": "Título",
       "titlePlaceholder": "o que é?",

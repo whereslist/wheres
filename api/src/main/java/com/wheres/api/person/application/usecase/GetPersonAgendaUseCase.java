@@ -38,23 +38,22 @@ public class GetPersonAgendaUseCase {
 
     public record AgendaResult(List<Event> confirmedEvents, List<AgendaItem> customItems) {}
 
-    public AgendaResult execute(String aliasName, boolean past) {
+    public AgendaResult execute(String aliasName, boolean past, LocalDate referenceDate) {
         Person person = personRepository.findByAliasName(aliasName)
                 .orElseThrow(() -> new RecordNotFoundException(aliasName));
 
-        LocalDate today = LocalDate.now();
-        LocalDateTime todayStart = today.atStartOfDay();
+        LocalDateTime todayStart = referenceDate.atStartOfDay();
 
         if (past) {
             return new AgendaResult(
                     eventRepository.findPastByParticipantAccountId(person.getAccountId(), todayStart),
-                    agendaItemRepository.findPastByAccountId(person.getAccountId(), today)
+                    agendaItemRepository.findPastByAccountId(person.getAccountId(), referenceDate)
             );
         }
 
         return new AgendaResult(
                 eventRepository.findUpcomingByParticipantAccountId(person.getAccountId(), todayStart),
-                agendaItemRepository.findUpcomingByAccountId(person.getAccountId(), today)
+                agendaItemRepository.findUpcomingByAccountId(person.getAccountId(), referenceDate)
         );
     }
 }

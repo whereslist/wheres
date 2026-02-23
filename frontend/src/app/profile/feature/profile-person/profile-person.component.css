@@ -212,6 +212,35 @@
   flex-shrink: 0;
 }
 
+/* ── No results fallback ────────────────────────────────── */
+.agenda-search-noresult {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+}
+
+.agenda-search-noresult > span {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.agenda-search-noresult-btn {
+  font-size: 13px;
+  color: #4a90e2;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+  transition: color 0.12s;
+}
+
+.agenda-search-noresult-btn:hover {
+  color: #2d72c8;
+}
+
 /* ── Selected item display ──────────────────────────────── */
 .agenda-selected-item {
   display: flex;
