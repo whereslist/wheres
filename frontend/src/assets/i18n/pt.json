@@ -230,13 +230,25 @@
       "PLATFORM_PLACE": "Visita a lugar no Wheres",
       "EXTERNAL": "Evento / lugar externo"
     },
+    "mode": {
+      "event": "Evento",
+      "place": "Lugar",
+      "external": "Outro"
+    },
     "form": {
       "type": "Tipo",
-      "placeAlias": "Alias do lugar",
+      "eventAlias": "alias do evento no Wheres",
+      "searchEvent": "buscar evento no Wheres...",
+      "searchPlace": "buscar lugar no Wheres...",
+      "searching": "Buscando...",
+      "placeAlias": "alias do lugar no Wheres",
       "title": "Título",
+      "titlePlaceholder": "o que é?",
+      "locationPlaceholder": "onde? (opcional)",
       "date": "Data",
       "time": "Horário (opcional)",
       "locationName": "Local (opcional)",
+      "notesPlaceholder": "observações (opcional)",
       "notes": "Observações (opcional)"
     }
   },

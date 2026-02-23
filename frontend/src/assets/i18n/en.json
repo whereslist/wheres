@@ -230,13 +230,25 @@
       "PLATFORM_PLACE": "Visit a Wheres place",
       "EXTERNAL": "External event / place"
     },
+    "mode": {
+      "event": "Event",
+      "place": "Place",
+      "external": "Other"
+    },
     "form": {
       "type": "Type",
-      "placeAlias": "Place alias",
+      "eventAlias": "event alias on Wheres",
+      "searchEvent": "search event on Wheres...",
+      "searchPlace": "search place on Wheres...",
+      "searching": "Searching...",
+      "placeAlias": "place alias on Wheres",
       "title": "Title",
+      "titlePlaceholder": "what is it?",
+      "locationPlaceholder": "where? (optional)",
       "date": "Date",
       "time": "Time (optional)",
       "locationName": "Location (optional)",
+      "notesPlaceholder": "notes (optional)",
       "notes": "Notes (optional)"
     }
   },

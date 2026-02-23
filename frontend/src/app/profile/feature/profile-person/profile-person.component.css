@@ -23,51 +23,56 @@
 }
 
 .agenda-add-btn:hover {
-  border-color: #1cd14f;
-  color: #1cd14f;
+  border-color: #f99c57;
+  color: #c97b2b;
 }
 
 /* ── Inline form ────────────────────────────────────────── */
 .agenda-form {
-  background: #fafafa;
-  border: 1px solid #ebebeb;
+  background: #fff;
+  border: 1px solid #e8e2dc;
   border-radius: 12px;
   padding: 16px;
   margin: 8px 16px 4px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-.agenda-form-row {
+/* ── Mode selector ──────────────────────────────────────── */
+.agenda-mode-selector {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
-.agenda-form-row--inline {
-  flex-direction: row;
-  gap: 12px;
-}
-
-.agenda-form-col {
+.agenda-mode-btn {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  padding: 7px 6px;
+  border: 1.5px solid #e0d9d2;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
 
-.agenda-form-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #aaa;
+.agenda-mode-btn.active {
+  border-color: #f99c57;
+  background: #fff5e8;
+  color: #c97b2b;
+  font-weight: 600;
+}
+
+.agenda-mode-btn:not(.active):hover {
+  border-color: #c8c2bc;
+  color: #555;
 }
 
 .agenda-form-input {
-  padding: 8px 10px;
-  border: 1px solid #e0e0e0;
+  padding: 9px 12px;
+  border: 1px solid #e0d9d2;
   border-radius: 8px;
   font-size: 14px;
   background: #fff;
@@ -76,10 +81,25 @@
   width: 100%;
   box-sizing: border-box;
   color: #222;
+  font-family: inherit;
+}
+
+.agenda-form-input::placeholder {
+  color: #bbb;
 }
 
 .agenda-form-input:focus {
-  border-color: #1cd14f;
+  border-color: #f99c57;
+}
+
+/* ── Datetime row ───────────────────────────────────────── */
+.agenda-form-datetime {
+  display: flex;
+  gap: 10px;
+}
+
+.agenda-form-datetime .agenda-form-input {
+  flex: 1;
 }
 
 .agenda-form-textarea {
@@ -90,11 +110,12 @@
 .agenda-form-actions {
   display: flex;
   gap: 8px;
+  padding-top: 2px;
 }
 
 .agenda-btn-save {
-  padding: 8px 20px;
-  background: #1cd14f;
+  padding: 8px 22px;
+  background: #4a90e2;
   color: #fff;
   border: none;
   border-radius: 20px;
@@ -102,6 +123,10 @@
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.15s;
+}
+
+.agenda-btn-save:hover {
+  opacity: 0.88;
 }
 
 .agenda-btn-save:disabled {
@@ -113,10 +138,121 @@
   padding: 8px 16px;
   background: transparent;
   color: #aaa;
-  border: 1px solid #e0e0e0;
+  border: 1px solid #e0d9d2;
   border-radius: 20px;
   font-size: 13px;
   cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.agenda-btn-cancel:hover {
+  color: #555;
+  border-color: #c8c2bc;
+}
+
+/* ── Search wrapper (event/place mode) ─────────────────── */
+.agenda-search-wrapper {
+  position: relative;
+}
+
+.agenda-search-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e0d9d2;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+  z-index: 100;
+  overflow: hidden;
+}
+
+.agenda-search-loading {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #bbb;
+}
+
+.agenda-search-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.agenda-search-result:hover {
+  background: #fff5e8;
+}
+
+.agenda-search-result + .agenda-search-result {
+  border-top: 1px solid #f2efeb;
+}
+
+.agenda-result-name {
+  font-size: 14px;
+  color: #1a1a1a;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agenda-result-meta {
+  font-size: 12px;
+  color: #aaa;
+  flex-shrink: 0;
+}
+
+/* ── Selected item display ──────────────────────────────── */
+.agenda-selected-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #f99c57;
+  border-radius: 8px;
+  background: #fff5e8;
+}
+
+.agenda-selected-name {
+  font-size: 14px;
+  color: #1a1a1a;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agenda-selected-clear {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  color: #c97b2b;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.12s;
+}
+
+.agenda-selected-clear:hover {
+  background: #fde8d0;
 }
 
 /* ── Empty / loading state ──────────────────────────────── */
@@ -178,9 +314,9 @@
   gap: 2px;
 }
 
-.agenda-date-block--confirmed_event { background: #e8f5e9; }
-.agenda-date-block--platform_place  { background: #e3f2fd; }
-.agenda-date-block--external        { background: #f0f0f0; }
+.agenda-date-block--confirmed_event { background: #fff5e8; }
+.agenda-date-block--platform_place  { background: #e8f0fb; }
+.agenda-date-block--external        { background: #f2efeb; }
 
 .agenda-date-day {
   font-size: 26px;
@@ -188,9 +324,9 @@
   line-height: 1;
 }
 
-.agenda-date-block--confirmed_event .agenda-date-day { color: #2e7d32; }
-.agenda-date-block--platform_place  .agenda-date-day { color: #1565c0; }
-.agenda-date-block--external        .agenda-date-day { color: #444; }
+.agenda-date-block--confirmed_event .agenda-date-day { color: #f99c57; }
+.agenda-date-block--platform_place  .agenda-date-day { color: #4a90e2; }
+.agenda-date-block--external        .agenda-date-day { color: #555; }
 
 .agenda-date-mon {
   font-size: 10px;
@@ -200,9 +336,9 @@
   line-height: 1;
 }
 
-.agenda-date-block--confirmed_event .agenda-date-mon { color: #43a047; }
-.agenda-date-block--platform_place  .agenda-date-mon { color: #1e88e5; }
-.agenda-date-block--external        .agenda-date-mon { color: #888; }
+.agenda-date-block--confirmed_event .agenda-date-mon { color: #c97b2b; }
+.agenda-date-block--platform_place  .agenda-date-mon { color: #5a88d4; }
+.agenda-date-block--external        .agenda-date-mon { color: #999; }
 
 /* ── Row body ───────────────────────────────────────────── */
 .agenda-row-body {
@@ -232,7 +368,7 @@
 }
 
 .agenda-row-title--link:hover {
-  color: #1cd14f;
+  color: #f99c57;
   text-decoration: none;
 }
 
@@ -296,17 +432,17 @@
   color: #555;
 }
 
-.agenda-row--past .agenda-date-block--confirmed_event { background: #f1f8f1; }
-.agenda-row--past .agenda-date-block--platform_place  { background: #eff5fd; }
-.agenda-row--past .agenda-date-block--external        { background: #f5f5f5; }
+.agenda-row--past .agenda-date-block--confirmed_event { background: #fdf8f3; }
+.agenda-row--past .agenda-date-block--platform_place  { background: #f0f5fc; }
+.agenda-row--past .agenda-date-block--external        { background: #f5f3f0; }
 
-.agenda-row--past .agenda-date-block--confirmed_event .agenda-date-day { color: #66bb6a; }
-.agenda-row--past .agenda-date-block--platform_place  .agenda-date-day { color: #64b5f6; }
-.agenda-row--past .agenda-date-block--external        .agenda-date-day { color: #9e9e9e; }
+.agenda-row--past .agenda-date-block--confirmed_event .agenda-date-day { color: #e0b07e; }
+.agenda-row--past .agenda-date-block--platform_place  .agenda-date-day { color: #8ab4e8; }
+.agenda-row--past .agenda-date-block--external        .agenda-date-day { color: #aaa; }
 
-.agenda-row--past .agenda-date-block--confirmed_event .agenda-date-mon { color: #a5d6a7; }
-.agenda-row--past .agenda-date-block--platform_place  .agenda-date-mon { color: #90caf9; }
-.agenda-row--past .agenda-date-block--external        .agenda-date-mon { color: #c8c8c8; }
+.agenda-row--past .agenda-date-block--confirmed_event .agenda-date-mon { color: #e0c09e; }
+.agenda-row--past .agenda-date-block--platform_place  .agenda-date-mon { color: #a8c4e8; }
+.agenda-row--past .agenda-date-block--external        .agenda-date-mon { color: #ccc; }
 
 /* ── View full agenda link ──────────────────────────────── */
 .agenda-view-full {
@@ -323,7 +459,7 @@
 }
 
 .agenda-view-full-link:hover {
-  color: #1cd14f;
+  color: #f99c57;
 }
 
 /* ── Delete button ──────────────────────────────────────── */

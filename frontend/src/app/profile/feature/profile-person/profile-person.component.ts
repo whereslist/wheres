@@ -1,8 +1,12 @@
-import { Component, effect, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from "@angular/router";
 import { DatePipe, LowerCasePipe, SlicePipe } from "@angular/common";
 import { FormsModule } from "@angular/forms";
+import { Subject, debounceTime, distinctUntilChanged, switchMap, EMPTY } from 'rxjs';
 import { PersonService } from '../../../person/data-access/person.service';
+import { SearchService } from '../../../search/data-access/search.service';
+import { GeneralResponseDto } from '../../../search/data-access/model/general-response.dto';
 import { ProfileComponent } from "../../ui/profile/profile.component";
 import { ProfileData } from "../../data-access/model/profile-data";
 import { ProfileConfigModel } from "../../data-access/model/profile-config.model";
@@ -30,6 +34,8 @@ export class ProfilePersonComponent implements OnInit {
 
   public profileState = inject(ProfileStateService);
   private personService = inject(PersonService);
+  private searchService = inject(SearchService);
+  private destroyRef = inject(DestroyRef);
   private route = inject(ActivatedRoute);
   public ProfileTooth = ProfileTooth;
 
@@ -46,7 +52,7 @@ export class ProfilePersonComponent implements OnInit {
 
   // Add-item form state
   isAddingItem = signal<boolean>(false);
-  newItemType = signal<'PLATFORM_PLACE' | 'EXTERNAL'>('EXTERNAL');
+  newItemMode = signal<'event' | 'place' | 'external'>('external');
   newItemPlaceAlias = signal<string>('');
   newItemTitle = signal<string>('');
   newItemDate = signal<string>('');
@@ -55,6 +61,14 @@ export class ProfilePersonComponent implements OnInit {
   newItemNotes = signal<string>('');
   isSavingItem = signal<boolean>(false);
 
+  // Search state (for event/place mode)
+  searchQuery = signal<string>('');
+  searchResults = signal<GeneralResponseDto[]>([]);
+  isSearching = signal<boolean>(false);
+  showSearchResults = signal<boolean>(false);
+  selectedItem = signal<GeneralResponseDto | null>(null);
+  private searchSubject = new Subject<string>();
+
   constructor() {
     effect(() => {
       const isAgendaOpen = this.profileState.activePanel() === ProfileTooth.Agenda;
@@ -62,6 +76,29 @@ export class ProfilePersonComponent implements OnInit {
       if (isAgendaOpen && !alreadyLoaded) {
         this.onAgendaPanelActivated();
       }
+    });
+
+    this.searchSubject.pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      switchMap(query => {
+        if (!query || query.length < 2) {
+          this.searchResults.set([]);
+          this.isSearching.set(false);
+          return EMPTY;
+        }
+        this.isSearching.set(true);
+        const entityType = this.newItemMode() === 'event' ? 'event' : 'place';
+        return this.searchService.searchWithFilters({ query, entityType }, 0);
+      }),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe({
+      next: (response) => {
+        this.searchResults.set(response.results.slice(0, 6));
+        this.isSearching.set(false);
+        this.showSearchResults.set(true);
+      },
+      error: () => this.isSearching.set(false)
     });
   }
 
@@ -96,15 +133,43 @@ export class ProfilePersonComponent implements OnInit {
     if (!this.isAddingItem()) this.resetForm();
   }
 
+  onModeChange(mode: 'event' | 'place' | 'external'): void {
+    this.newItemMode.set(mode);
+    this.searchQuery.set('');
+    this.searchResults.set([]);
+    this.selectedItem.set(null);
+    this.showSearchResults.set(false);
+    this.newItemPlaceAlias.set('');
+  }
+
+  onSearchQueryChange(value: string): void {
+    this.searchQuery.set(value);
+    this.selectedItem.set(null);
+    this.newItemPlaceAlias.set('');
+    this.searchSubject.next(value);
+  }
+
+  selectSearchResult(result: GeneralResponseDto): void {
+    this.selectedItem.set(result);
+    this.newItemPlaceAlias.set(result.aliasName);
+    this.showSearchResults.set(false);
+    this.searchResults.set([]);
+  }
+
+  onSearchBlur(): void {
+    setTimeout(() => this.showSearchResults.set(false), 200);
+  }
+
   submitAgendaItem(): void {
     const date = this.newItemDate();
     if (!date) return;
 
+    const type: 'PLATFORM_PLACE' | 'EXTERNAL' = this.newItemMode() === 'external' ? 'EXTERNAL' : 'PLATFORM_PLACE';
     const dto: CreateAgendaItemDto = {
-      type: this.newItemType(),
+      type,
       scheduledDate: date,
-      ...(this.newItemType() === 'PLATFORM_PLACE' && { placeAliasName: this.newItemPlaceAlias() }),
-      ...(this.newItemType() === 'EXTERNAL' && { title: this.newItemTitle() }),
+      ...(type === 'PLATFORM_PLACE' && { placeAliasName: this.newItemPlaceAlias() }),
+      ...(type === 'EXTERNAL' && { title: this.newItemTitle() }),
       ...(this.newItemStartTime() && { scheduledStartTime: this.newItemStartTime() }),
       ...(this.newItemLocationName() && { locationName: this.newItemLocationName() }),
       ...(this.newItemNotes() && { notes: this.newItemNotes() }),
@@ -188,7 +253,11 @@ export class ProfilePersonComponent implements OnInit {
   }
 
   private resetForm(): void {
-    this.newItemType.set('EXTERNAL');
+    this.newItemMode.set('external');
+    this.searchQuery.set('');
+    this.searchResults.set([]);
+    this.selectedItem.set(null);
+    this.showSearchResults.set(false);
     this.newItemPlaceAlias.set('');
     this.newItemTitle.set('');
     this.newItemDate.set('');

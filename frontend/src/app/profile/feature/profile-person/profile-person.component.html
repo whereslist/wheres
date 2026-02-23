@@ -7,10 +7,10 @@
     <div class="agenda-preview">
 
       <!-- Add-item button (own profile only) -->
-      @if (profileState.isCurrentUser() && profileState.isLoggedIn()) {
+      @if (profileState.isCurrentUser() && profileState.isLoggedIn() && !isAddingItem()) {
       <div class="agenda-toolbar">
         <button class="agenda-add-btn" (click)="toggleAddForm()">
-          {{ isAddingItem() ? ('agenda.cancel' | translate) : ('agenda.addItem' | translate) }}
+          {{ 'agenda.addItem' | translate }}
         </button>
       </div>
       }
@@ -18,53 +18,71 @@
       <!-- Inline form -->
       @if (isAddingItem()) {
       <div class="agenda-form">
-        <div class="agenda-form-row">
-          <label class="agenda-form-label">{{ 'agenda.form.type' | translate }}</label>
-          <select class="agenda-form-input" [ngModel]="newItemType()" (ngModelChange)="newItemType.set($event)">
-            <option value="EXTERNAL">{{ 'agenda.type.EXTERNAL' | translate }}</option>
-            <option value="PLATFORM_PLACE">{{ 'agenda.type.PLATFORM_PLACE' | translate }}</option>
-          </select>
+
+        <!-- Mode selector -->
+        <div class="agenda-mode-selector">
+          <button class="agenda-mode-btn" [class.active]="newItemMode() === 'event'"
+            (click)="onModeChange('event')">{{ 'agenda.mode.event' | translate }}</button>
+          <button class="agenda-mode-btn" [class.active]="newItemMode() === 'place'"
+            (click)="onModeChange('place')">{{ 'agenda.mode.place' | translate }}</button>
+          <button class="agenda-mode-btn" [class.active]="newItemMode() === 'external'"
+            (click)="onModeChange('external')">{{ 'agenda.mode.external' | translate }}</button>
         </div>
 
-        @if (newItemType() === 'PLATFORM_PLACE') {
-        <div class="agenda-form-row">
-          <label class="agenda-form-label">{{ 'agenda.form.placeAlias' | translate }}</label>
-          <input class="agenda-form-input" type="text" [ngModel]="newItemPlaceAlias()"
-            (ngModelChange)="newItemPlaceAlias.set($event)" placeholder="ex: villagevanguard" />
+        @if (newItemMode() !== 'external') {
+        <div class="agenda-search-wrapper">
+          @if (selectedItem()) {
+          <div class="agenda-selected-item">
+            <span class="agenda-selected-name">{{ selectedItem()!.name }}</span>
+            <button class="agenda-selected-clear" type="button" (click)="onSearchQueryChange('')">×</button>
+          </div>
+          } @else {
+          <input class="agenda-form-input" type="text" autocomplete="off"
+            [placeholder]="(newItemMode() === 'event' ? 'agenda.form.searchEvent' : 'agenda.form.searchPlace') | translate"
+            [ngModel]="searchQuery()" (ngModelChange)="onSearchQueryChange($event)"
+            (focus)="showSearchResults.set(searchResults().length > 0)"
+            (blur)="onSearchBlur()" />
+          }
+          @if (isSearching()) {
+          <div class="agenda-search-dropdown">
+            <span class="agenda-search-loading">{{ 'agenda.form.searching' | translate }}</span>
+          </div>
+          } @else if (showSearchResults() && searchResults().length > 0) {
+          <div class="agenda-search-dropdown">
+            @for (result of searchResults(); track result.aliasName) {
+            <button class="agenda-search-result" type="button" (mousedown)="selectSearchResult(result)">
+              <span class="agenda-result-name">{{ result.name }}</span>
+              @if (result.startDate) {
+              <span class="agenda-result-meta">{{ result.startDate | date:'d MMM' }}</span>
+              } @else if (result.address) {
+              <span class="agenda-result-meta">{{ result.address }}</span>
+              }
+            </button>
+            }
+          </div>
+          }
         </div>
         }
 
-        @if (newItemType() === 'EXTERNAL') {
-        <div class="agenda-form-row">
-          <label class="agenda-form-label">{{ 'agenda.form.title' | translate }}</label>
-          <input class="agenda-form-input" type="text" [ngModel]="newItemTitle()"
-            (ngModelChange)="newItemTitle.set($event)" />
-        </div>
-        <div class="agenda-form-row">
-          <label class="agenda-form-label">{{ 'agenda.form.locationName' | translate }}</label>
-          <input class="agenda-form-input" type="text" [ngModel]="newItemLocationName()"
-            (ngModelChange)="newItemLocationName.set($event)" />
-        </div>
+        @if (newItemMode() === 'external') {
+        <input class="agenda-form-input" type="text"
+          [placeholder]="'agenda.form.titlePlaceholder' | translate"
+          [ngModel]="newItemTitle()" (ngModelChange)="newItemTitle.set($event)" />
+        <input class="agenda-form-input" type="text"
+          [placeholder]="'agenda.form.locationPlaceholder' | translate"
+          [ngModel]="newItemLocationName()" (ngModelChange)="newItemLocationName.set($event)" />
         }
 
-        <div class="agenda-form-row agenda-form-row--inline">
-          <div class="agenda-form-col">
-            <label class="agenda-form-label">{{ 'agenda.form.date' | translate }}</label>
-            <input class="agenda-form-input" type="date" [ngModel]="newItemDate()"
-              (ngModelChange)="newItemDate.set($event)" />
-          </div>
-          <div class="agenda-form-col">
-            <label class="agenda-form-label">{{ 'agenda.form.time' | translate }}</label>
-            <input class="agenda-form-input" type="time" [ngModel]="newItemStartTime()"
-              (ngModelChange)="newItemStartTime.set($event)" />
-          </div>
+        <div class="agenda-form-datetime">
+          <input class="agenda-form-input" type="date"
+            [ngModel]="newItemDate()" (ngModelChange)="newItemDate.set($event)" />
+          <input class="agenda-form-input" type="time"
+            [ngModel]="newItemStartTime()" (ngModelChange)="newItemStartTime.set($event)" />
         </div>
 
-        <div class="agenda-form-row">
-          <label class="agenda-form-label">{{ 'agenda.form.notes' | translate }}</label>
-          <textarea class="agenda-form-input agenda-form-textarea" [ngModel]="newItemNotes()"
-            (ngModelChange)="newItemNotes.set($event)" rows="2"></textarea>
-        </div>
+        <textarea class="agenda-form-input agenda-form-textarea"
+          [placeholder]="'agenda.form.notesPlaceholder' | translate"
+          [ngModel]="newItemNotes()" (ngModelChange)="newItemNotes.set($event)" rows="2"></textarea>
 
         <div class="agenda-form-actions">
           <button class="agenda-btn-save" (click)="submitAgendaItem()" [disabled]="isSavingItem()">
