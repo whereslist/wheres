@@ -35,7 +35,22 @@ public class SearchPresenter {
 
     private GeneralResponseDTO toGeneralDocumentDTO(SearchResult result) {
         String securePhotoUrl = generateSecurePhotoUrl(result.photoUrl());
-        
+
+        // Check if this is a product result (must come first — products may have address/locationLabel set)
+        if ("products".equals(result.type()) || result.price() != null || result.condition() != null || result.productStatus() != null) {
+            return GeneralResponseDTO.forProduct(
+                    result.type(),
+                    result.aliasName(),
+                    securePhotoUrl,
+                    result.name(),
+                    result.description(),
+                    result.address(),
+                    result.price(),
+                    result.condition(),
+                    result.productStatus()
+            );
+        }
+
         // Check if this is a place result (has category or address)
         if (result.category() != null || result.address() != null || result.isOpen() != null
             || result.rating() != null || result.priceRange() != null || "places".equals(result.type())) {
@@ -118,6 +133,9 @@ public class SearchPresenter {
     private String generateSecurePhotoUrl(String photoPath) {
         if (photoPath == null || photoPath.isBlank()) {
             return null;
+        }
+        if (photoPath.startsWith("http://") || photoPath.startsWith("https://")) {
+            return photoPath;
         }
         return storageGateway.generateTemporaryAccessUrl(
                 photoPath,

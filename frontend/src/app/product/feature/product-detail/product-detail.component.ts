@@ -1,0 +1,55 @@
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { TranslateModule } from '@ngx-translate/core';
+import { ProductService } from '../../data-access/product.service';
+import { ProductResponse } from '../../data-access/model/product.model';
+
+@Component({
+  selector: 'app-product-detail',
+  imports: [
+    CommonModule,
+    RouterModule,
+    MatIconModule,
+    MatButtonModule,
+    MatProgressSpinnerModule,
+    TranslateModule,
+    CurrencyPipe,
+    DatePipe
+  ],
+  templateUrl: './product-detail.component.html',
+  styleUrl: './product-detail.component.css'
+})
+export class ProductDetailComponent implements OnInit {
+  private productService = inject(ProductService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+
+  product = signal<ProductResponse | null>(null);
+  isLoading = signal(true);
+  activePhotoIndex = signal(0);
+
+  ngOnInit(): void {
+    const slug = this.route.snapshot.paramMap.get('slug') ?? '';
+    this.productService.getBySlug(slug).subscribe({
+      next: (p) => {
+        this.product.set(p);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.isLoading.set(false);
+      }
+    });
+  }
+
+  goBack(): void {
+    this.router.navigate(['/feed']);
+  }
+
+  get conditionKey(): string {
+    return 'product.condition.' + (this.product()?.condition?.toLowerCase() ?? 'used');
+  }
+}

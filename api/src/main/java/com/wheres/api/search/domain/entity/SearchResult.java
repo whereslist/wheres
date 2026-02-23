@@ -31,12 +31,18 @@ public record SearchResult(
 
         // Person-specific fields (optional)
         Long followerCount,
-        Long followingCount
+        Long followingCount,
+
+        // Product-specific fields (optional)
+        Double price,
+        String condition,
+        String productStatus
 ) {
     public SearchResult(String type, String aliasName, String photoUrl, String name, String description) {
         this(type, aliasName, photoUrl, name, description,
                 null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null);
+                null, null, null, null, null, null,
+                null, null, null);
     }
 
     public static SearchResult forPlace(String type, String aliasName, String photoUrl, String name,
@@ -47,7 +53,8 @@ public record SearchResult(
         return new SearchResult(type, aliasName, photoUrl, name, description,
                 category, address, isOpen, rating, priceRange,
                 isCommercial, isNature, isPublicSpace, isMobile, isResidence,
-                null, null, null, null, followerCount, null);
+                null, null, null, null, followerCount, null,
+                null, null, null);
     }
 
     public static SearchResult forEvent(String type, String aliasName, String photoUrl, String name,
@@ -55,13 +62,24 @@ public record SearchResult(
                                          String placeName, Boolean isHappening, Long followerCount) {
         return new SearchResult(type, aliasName, photoUrl, name, description,
                 null, null, null, null, null, null, null, null, null, null,
-                startDate, eventType, placeName, isHappening, followerCount, null);
+                startDate, eventType, placeName, isHappening, followerCount, null,
+                null, null, null);
     }
 
     public static SearchResult forPerson(String type, String aliasName, String photoUrl, String name,
                                           String description, Long followerCount, Long followingCount) {
         return new SearchResult(type, aliasName, photoUrl, name, description,
                 null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null, followerCount, followingCount);
+                null, null, null, null, followerCount, followingCount,
+                null, null, null);
+    }
+
+    public static SearchResult forProduct(String type, String aliasName, String photoUrl, String name,
+                                           String description, String locationLabel, Double price,
+                                           String condition, String productStatus) {
+        return new SearchResult(type, aliasName, photoUrl, name, description,
+                null, locationLabel, null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null,
+                price, condition, productStatus);
     }
 }

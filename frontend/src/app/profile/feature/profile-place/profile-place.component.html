@@ -7,32 +7,21 @@
     <!-- 3. O @switch reage ao Signal do painel ativo, que vem do state -->
     @switch (profileState.activePanel()) {
 
-      <!-- EXEMPLO PARA "PRODUTOS" -->
       @case (ProfileTooth.Product) {
         <app-profile-panel-loader
           [panelType]="ProfileTooth.Product"
-          >
-        <ng-template #item let-product>
-          <div class="mock-card product-card">
-            Card de Produto (Quadrado) para {{ product.name }}
-          </div>
-        </ng-template>
-
+          [fetchDataFn]="fetchProductsFn">
+          <ng-template #item let-product>
+            <app-product-card [product]="product"></app-product-card>
+          </ng-template>
         </app-profile-panel-loader>
       }
 
-      <!-- EXEMPLO PARA "SERVIÇOS" -->
       @case (ProfileTooth.Service) {
-        <app-profile-panel-loader
-          [panelType]="ProfileTooth.Service"
-          >
-
-        <ng-template #item let-service>
-          <div class="mock-card service-card">
-            Card de Serviço (Retangular) para {{ service.name }}
-          </div>
-        </ng-template>
-
+        <app-profile-panel-loader [panelType]="ProfileTooth.Service">
+          <ng-template #item let-service>
+            <div class="mock-card service-card">{{ service.name }}</div>
+          </ng-template>
         </app-profile-panel-loader>
       }
 

@@ -61,6 +61,16 @@
         </app-profile-panel-loader>
       }
 
+      @case (ProfileTooth.Product) {
+        <app-profile-panel-loader
+          [panelType]="ProfileTooth.Product"
+          [fetchDataFn]="fetchProductsFn">
+          <ng-template #item let-product>
+            <app-product-card [product]="product"></app-product-card>
+          </ng-template>
+        </app-profile-panel-loader>
+      }
+
     }
   </div>
 </app-profile>

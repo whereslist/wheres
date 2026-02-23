@@ -14,7 +14,8 @@
     "about": "About",
     "create": "Create",
     "favorites": "Favorites",
-    "categories": "Categories"
+    "categories": "Categories",
+    "products": "Products"
   },
   "auth": {
     "login": {
@@ -295,6 +296,14 @@
       "explore": "Connect with people",
       "useSearch": "Use the search above to find people"
     },
+    "products": {
+      "placeholder": "Search products...",
+      "searching": "Searching products...",
+      "found": "products found",
+      "noResults": "No products found for",
+      "explore": "Explore products for sale",
+      "useSearch": "Use the search above to find products"
+    },
     "filters": {
       "all": "All",
       "places": "Places",
@@ -405,7 +414,8 @@
       "viewAll": "View all",
       "viewMore": "View more",
       "myPlaces": "My Places",
-      "myEvents": "My Events"
+      "myEvents": "My Events",
+      "myProducts": "My Products"
     },
     "status": {
       "active": "Active",
@@ -430,6 +440,21 @@
       "clearFilters": "Clear filters",
       "empty": "No places registered",
       "emptyHint": "Create your first place to appear here"
+    },
+    "myProducts": {
+      "title": "My Products",
+      "loading": "Loading...",
+      "product": "product",
+      "products": "products",
+      "recent": "Recent",
+      "name": "Name",
+      "price": "Price",
+      "all": "All",
+      "noResults": "No products found",
+      "clearFilters": "Clear filters",
+      "empty": "No products yet",
+      "emptyHint": "Publish your first product",
+      "new": "New product"
     },
     "myEvents": {
       "title": "My Events",
@@ -835,5 +860,49 @@
     "loading": "Loading...",
     "linkCopied": "Link copied",
     "linkCopyError": "Error copying link."
+  },
+  "product": {
+    "condition": {
+      "new": "New",
+      "used": "Used"
+    },
+    "status": {
+      "active": "Active",
+      "sold": "Sold",
+      "paused": "Paused"
+    },
+    "noPrice": "Price negotiable",
+    "contact": "How to get in touch",
+    "viewSeller": "View seller profile",
+    "postedOn": "Posted on",
+    "location": "Location",
+    "description": "Description",
+    "back": "Back",
+    "products": "Products",
+    "noProducts": "No products available.",
+    "form": {
+      "title": "Title",
+      "titlePlaceholder": "E.g. iPhone 15 Pro 128GB",
+      "description": "Description",
+      "price": "Price",
+      "pricePlaceholder": "E.g. 3500",
+      "negotiable": "Negotiable (no fixed price)",
+      "condition": "Condition",
+      "location": "Location",
+      "locationPlaceholder": "E.g. Brooklyn, NY",
+      "contactPhone": "Phone / WhatsApp",
+      "contactEmail": "Contact e-mail",
+      "showSeller": "Show my profile as seller",
+      "listOnProfile": "Show in my profile tab",
+      "save": "Publish product",
+      "saveEdit": "Save changes",
+      "cancel": "Cancel",
+      "changeStatus": "Change status",
+      "photos": "Photos",
+      "addPhoto": "Add photo",
+      "photoSuccess": "Photo added!",
+      "photoRemoved": "Photo removed.",
+      "photoError": "Error processing photo."
+    }
   }
 }

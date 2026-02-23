@@ -12,15 +12,17 @@ import { TranslateModule } from '@ngx-translate/core';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { PlaceService } from '../../../place/data-access/place.service';
 import { EventService } from '../../../event/data-access/event.service';
+import { ProductService } from '../../../product/data-access/product.service';
 import { PlaceResponse } from '../../../place/data-access/place-response';
 import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
+import { ProductResponse } from '../../../product/data-access/model/product.model';
 import { CreationCardComponent, CreationCardData } from '../creation-card/creation-card.component';
 import { SelectionPlaceService } from '../../../place/data-access/selection-place.service';
 
 interface CreationSection {
   title: string;
   icon: string;
-  type: 'places' | 'events';
+  type: 'places' | 'events' | 'products';
   items: CreationCardData[];
   originalItems: any[];
   routerLink: string[];
@@ -47,6 +49,7 @@ export class CreationDetailComponent implements OnInit {
   private navigationService = inject(NavigationService);
   private placeService = inject(PlaceService);
   private eventService = inject(EventService);
+  private productService = inject(ProductService);
   private selectionPlaceService = inject(SelectionPlaceService);
 
   isLoading = true;
@@ -60,15 +63,17 @@ export class CreationDetailComponent implements OnInit {
   }
 
   private loadCreations(): void {
-    // Load both places and events - the backend will return empty if user doesn't have permission
     forkJoin({
       places: this.placeService.getPlacesByPlaceOwner().pipe(
         catchError(() => of([] as PlaceResponse[]))
       ),
       events: this.eventService.getEventsByOwner().pipe(
         catchError(() => of([] as EventProfileResponse[]))
+      ),
+      products: this.productService.getMyProducts(0, 100).pipe(
+        catchError(() => of({ content: [] as ProductResponse[], totalElements: 0, totalPages: 0, number: 0, size: 100, first: true, last: true, empty: true }))
       )
-    }).subscribe(({ places, events }) => {
+    }).subscribe(({ places, events, products }) => {
       this.sections = [];
 
       if (places.length > 0) {
@@ -77,6 +82,10 @@ export class CreationDetailComponent implements OnInit {
 
       if (events.length > 0) {
         this.sections.push(this.createEventsSection(events));
+      }
+
+      if (products.content.length > 0) {
+        this.sections.push(this.createProductsSection(products.content));
       }
 
       this.isLoading = false;
@@ -131,6 +140,30 @@ export class CreationDetailComponent implements OnInit {
     };
   }
 
+  private createProductsSection(products: ProductResponse[]): CreationSection {
+    const items: CreationCardData[] = products.map(p => ({
+      name: p.title,
+      aliasName: p.slug,
+      photoUrl: p.photoUrls[0] ?? undefined,
+      description: p.description ?? undefined,
+      subtitle: p.locationLabel ?? undefined,
+      status: p.status === 'ACTIVE' ? 'active' : p.status === 'SOLD' ? 'past' : 'inactive',
+      badge: p.condition === 'NEW' ? 'Novo' : 'Usado'
+    }));
+
+    return {
+      title: 'creation.detail.myProducts',
+      icon: 'storefront',
+      type: 'products',
+      items: items.slice(0, this.MAX_VISIBLE_ITEMS),
+      originalItems: products,
+      routerLink: ['/my-creations', 'products'],
+      maxVisible: this.MAX_VISIBLE_ITEMS,
+      hasMore: products.length > this.MAX_VISIBLE_ITEMS,
+      totalCount: products.length
+    };
+  }
+
   private getEventStatus(event: EventProfileResponse): 'active' | 'inactive' | 'upcoming' | 'past' {
     if (event.isPast) return 'past';
     if (event.isHappening) return 'active';
@@ -149,11 +182,17 @@ export class CreationDetailComponent implements OnInit {
   }
 
   onCardClick(item: CreationCardData, section: CreationSection): void {
-    this.navigationService.navigate(item.aliasName);
+    if (section.type === 'products') {
+      this.navigationService.navigate('/p', item.aliasName);
+    } else {
+      this.navigationService.navigate(item.aliasName);
+    }
   }
 
   onEditClick(item: CreationCardData, section: CreationSection): void {
-    if (section.type === 'places') {
+    if (section.type === 'products') {
+      this.navigationService.navigate('/p', item.aliasName, 'editar');
+    } else if (section.type === 'places') {
       const originalPlace = section.originalItems.find(
         (p: PlaceResponse) => p.aliasName === item.aliasName
       );
@@ -178,7 +217,9 @@ export class CreationDetailComponent implements OnInit {
     return this.sections.reduce((acc, section) => acc + section.originalItems.length, 0);
   }
 
-  getSectionRoute(section: CreationSection): string[] {
-    return section.type === 'places' ? ['/my-creations', 'places'] : ['/my-creations', 'events'];
+  getSectionItemLabel(section: CreationSection): string {
+    if (section.type === 'places') return 'creation.myPlaces.places';
+    if (section.type === 'products') return 'creation.myProducts.products';
+    return 'creation.myEvents.events';
   }
 }

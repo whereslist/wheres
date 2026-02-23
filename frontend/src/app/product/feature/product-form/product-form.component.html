@@ -1,0 +1,112 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="product-form">
+
+  <!-- Alias do vendedor -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'product.form.title' | translate }}</mat-label>
+    <mat-icon matPrefix>label</mat-icon>
+    <input matInput formControlName="ownerAliasName"
+           placeholder="Ex: johndoe"
+           [readOnly]="isEdit" />
+    @if (form.get('ownerAliasName')?.hasError('required')) {
+      <mat-error>Campo obrigatório</mat-error>
+    }
+  </mat-form-field>
+
+  <!-- Título -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'product.form.title' | translate }}</mat-label>
+    <mat-icon matPrefix>inventory_2</mat-icon>
+    <input matInput formControlName="title"
+           [placeholder]="'product.form.titlePlaceholder' | translate" />
+    @if (form.get('title')?.hasError('required')) {
+      <mat-error>Campo obrigatório</mat-error>
+    }
+  </mat-form-field>
+
+  <!-- Descrição -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'product.form.description' | translate }}</mat-label>
+    <mat-icon matPrefix>notes</mat-icon>
+    <textarea matInput formControlName="description" rows="4"></textarea>
+  </mat-form-field>
+
+  <!-- Preço -->
+  <div class="price-row">
+    <mat-form-field appearance="outline" class="price-field">
+      <mat-label>{{ 'product.form.price' | translate }}</mat-label>
+      <mat-icon matPrefix>attach_money</mat-icon>
+      <input matInput type="number" min="0" formControlName="price"
+             [placeholder]="'product.form.pricePlaceholder' | translate" />
+    </mat-form-field>
+    <mat-checkbox formControlName="negotiable" class="negotiable-check">
+      {{ 'product.form.negotiable' | translate }}
+    </mat-checkbox>
+  </div>
+
+  <!-- Condição -->
+  <div class="field-group">
+    <label class="field-label">{{ 'product.form.condition' | translate }}</label>
+    <mat-button-toggle-group formControlName="condition" aria-label="Condição">
+      @for (c of conditions; track c.value) {
+        <mat-button-toggle [value]="c.value">{{ c.labelKey | translate }}</mat-button-toggle>
+      }
+    </mat-button-toggle-group>
+  </div>
+
+  <!-- Localização -->
+  @if (showLocationField) {
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'product.form.location' | translate }}</mat-label>
+    <mat-icon matPrefix>place</mat-icon>
+    <input matInput formControlName="locationLabel"
+           [placeholder]="'product.form.locationPlaceholder' | translate" />
+  </mat-form-field>
+  }
+
+  <!-- Contato -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'product.form.contactPhone' | translate }}</mat-label>
+    <mat-icon matPrefix>phone</mat-icon>
+    <input matInput formControlName="contactPhone" placeholder="Ex: (11) 99999-9999" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'product.form.contactEmail' | translate }}</mat-label>
+    <mat-icon matPrefix>email</mat-icon>
+    <input matInput type="email" formControlName="contactEmail" placeholder="Ex: vendedor@email.com" />
+  </mat-form-field>
+
+  <!-- Toggles -->
+  <div class="toggles-row">
+    <mat-checkbox formControlName="showSeller">
+      {{ 'product.form.showSeller' | translate }}
+    </mat-checkbox>
+    <mat-checkbox formControlName="listedOnProfile">
+      {{ 'product.form.listOnProfile' | translate }}
+    </mat-checkbox>
+  </div>
+
+  <!-- Status (apenas no modo edição) -->
+  @if (isEdit) {
+    <div class="field-group">
+      <label class="field-label">{{ 'product.form.changeStatus' | translate }}</label>
+      <mat-button-toggle-group formControlName="status" aria-label="Status">
+        @for (s of statuses; track s.value) {
+          <mat-button-toggle [value]="s.value">{{ s.labelKey | translate }}</mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+    </div>
+  }
+
+  <!-- Botões -->
+  <div class="form-actions">
+    <button mat-stroked-button type="button" (click)="onCancel()">
+      {{ 'product.form.cancel' | translate }}
+    </button>
+    <button mat-flat-button color="primary" type="submit"
+            [disabled]="form.invalid || isSubmitting">
+      <mat-icon>{{ isSubmitting ? 'sync' : 'check' }}</mat-icon>
+      {{ (isEdit ? 'product.form.saveEdit' : 'product.form.save') | translate }}
+    </button>
+  </div>
+</form>

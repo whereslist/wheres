@@ -1,15 +1,20 @@
 import { Component, computed, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Observable } from 'rxjs';
 import { ActivatedRoute } from "@angular/router";
 import { ProfileComponent } from "../../ui/profile/profile.component";
 import { ProfileConfigModel } from "../../data-access/model/profile-config.model";
 import { ProfileData } from "../../data-access/model/profile-data";
 import { ProfileStateService } from "../../data-access/profile-state.service";
 import { ProfileTooth } from "../../data-access/model/profile-tooth.enum";
+import { PageModel } from '../../../shared/data-access/page.model';
 import { EventService } from "../../../event/data-access/event.service";
 import { ScheduleItemResponse } from "../../../event/data-access/model/event-profile-response";
 import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
 import { ScheduleCardComponent } from "../../../event/ui/schedule-card/schedule-card.component";
+import { ProductService } from '../../../product/data-access/product.service';
+import { ProductResponse } from '../../../product/data-access/model/product.model';
+import { ProductCardComponent } from '../../../product/ui/product-card/product-card.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
 
@@ -19,6 +24,7 @@ import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.comp
     ProfileComponent,
     ProfilePanelLoaderComponent,
     ScheduleCardComponent,
+    ProductCardComponent,
     TranslateModule,
     ButtonComponent
   ],
@@ -29,6 +35,7 @@ export class ProfileEventComponent implements OnInit {
 
   protected profileState = inject(ProfileStateService);
   private eventService = inject(EventService);
+  private productService = inject(ProductService);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
   private translate = inject(TranslateService);
@@ -81,7 +88,7 @@ export class ProfileEventComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Schedule],
+    panels: [ProfileTooth.Schedule, ProfileTooth.Product],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,
@@ -135,6 +142,10 @@ export class ProfileEventComponent implements OnInit {
 
   selectDay(key: string | null): void {
     this.selectedDay.set(key);
+  }
+
+  fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductResponse>> => {
+    return this.productService.getByOwner(this.eventAliasName ?? '', page, size);
   }
 
   private onSchedulePanelActivated(): void {

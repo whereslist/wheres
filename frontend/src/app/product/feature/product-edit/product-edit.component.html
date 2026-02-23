@@ -1,0 +1,65 @@
+<div class="edit-container">
+  @if (isLoading()) {
+    <div class="loading">
+      <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+    </div>
+  } @else if (product()) {
+    <h2>{{ 'product.form.saveEdit' | translate }}</h2>
+
+    <!-- Fotos -->
+    <div class="section-block">
+      <h3 class="section-title">{{ 'product.form.photos' | translate }}</h3>
+      <div class="photos-row" cdkDropList cdkDropListOrientation="horizontal"
+           (cdkDropListDropped)="onPhotoDrop($event)">
+        @for (url of product()!.photoUrls; track url; let i = $index) {
+          <div class="photo-thumb" cdkDrag>
+            <img [src]="url" alt="" />
+            <div class="drag-handle" cdkDragHandle>
+              <mat-icon>drag_indicator</mat-icon>
+            </div>
+            <button mat-icon-button class="remove-photo-btn" (click)="removePhoto(i)"
+                    [disabled]="isUploadingPhoto">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+        }
+        <button mat-stroked-button class="add-photo-btn" (click)="triggerPhotoUpload()"
+                [disabled]="isUploadingPhoto">
+          @if (!isUploadingPhoto) {
+            <mat-icon>add_a_photo</mat-icon>
+          }
+          @if (isUploadingPhoto) {
+            <mat-spinner diameter="20" class="inline-spinner"></mat-spinner>
+          }
+          {{ 'product.form.addPhoto' | translate }}
+        </button>
+        <input #photoInput type="file" accept="image/*"
+               (change)="onPhotoSelected($event)" class="hidden-file-input" />
+      </div>
+    </div>
+
+    <!-- Localização -->
+    <div class="section-block">
+      <h3 class="section-title">{{ 'product.form.location' | translate }}</h3>
+      @if (currentLocationLabel) {
+        <p class="current-location">
+          <mat-icon>place</mat-icon>
+          {{ currentLocationLabel }}
+        </p>
+      }
+      <app-edit-address-section
+        searchMode="geocoding-only"
+        [saveAddress]="saveAddress">
+      </app-edit-address-section>
+    </div>
+
+    <!-- Demais campos -->
+    <app-product-form
+      [initialData]="product()!"
+      [isEdit]="true"
+      [showLocationField]="false"
+      (formSubmit)="onSubmit($event)"
+      (cancel)="onCancel()">
+    </app-product-form>
+  }
+</div>

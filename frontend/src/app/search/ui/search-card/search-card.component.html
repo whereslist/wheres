@@ -26,6 +26,12 @@
       (previewClick)="onPreviewClick($event)">
     </app-person-search-card>
   }
+  @case ('product') {
+    <app-product-search-card
+      [result]="result"
+      (cardClick)="onCardClick($event)">
+    </app-product-search-card>
+  }
   @default {
     <!-- Generic card for unknown types -->
     <app-search-card-base

@@ -1,0 +1,110 @@
+<div class="list-page">
+  <header class="page-header">
+    <div class="header-top">
+      <button mat-icon-button class="back-button" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>{{ 'creation.myProducts.title' | translate }}</h1>
+    </div>
+    <p class="header-subtitle">
+      @if (isLoading) {
+        {{ 'creation.myProducts.loading' | translate }}
+      } @else {
+        {{ products.length }} {{ products.length === 1 ? ('creation.myProducts.product' | translate) : ('creation.myProducts.products' | translate) }}
+      }
+    </p>
+  </header>
+
+  @if (!isLoading && products.length > 0) {
+    <div class="filters-bar">
+      <div class="filter-group">
+        <button mat-stroked-button [matMenuTriggerFor]="sortMenu" class="filter-button">
+          <mat-icon>sort</mat-icon>
+          {{ getSortLabel() }}
+          <mat-icon>expand_more</mat-icon>
+        </button>
+        <mat-menu #sortMenu="matMenu">
+          <button mat-menu-item (click)="onSortChange('recent')">
+            <mat-icon>{{ sortBy === 'recent' ? 'check' : '' }}</mat-icon>
+            {{ 'creation.myProducts.recent' | translate }}
+          </button>
+          <button mat-menu-item (click)="onSortChange('name')">
+            <mat-icon>{{ sortBy === 'name' ? 'check' : '' }}</mat-icon>
+            {{ 'creation.myProducts.name' | translate }}
+          </button>
+          <button mat-menu-item (click)="onSortChange('price')">
+            <mat-icon>{{ sortBy === 'price' ? 'check' : '' }}</mat-icon>
+            {{ 'creation.myProducts.price' | translate }}
+          </button>
+        </mat-menu>
+
+        <button mat-stroked-button [matMenuTriggerFor]="filterMenu" class="filter-button">
+          <mat-icon>filter_list</mat-icon>
+          {{ getFilterLabel() }}
+          <mat-icon>expand_more</mat-icon>
+        </button>
+        <mat-menu #filterMenu="matMenu">
+          <button mat-menu-item (click)="onFilterChange('all')">
+            <mat-icon>{{ filterStatus === 'all' ? 'check' : '' }}</mat-icon>
+            {{ 'creation.myProducts.all' | translate }}
+          </button>
+          <button mat-menu-item (click)="onFilterChange('active')">
+            <mat-icon>{{ filterStatus === 'active' ? 'check' : '' }}</mat-icon>
+            {{ 'product.status.active' | translate }}
+          </button>
+          <button mat-menu-item (click)="onFilterChange('sold')">
+            <mat-icon>{{ filterStatus === 'sold' ? 'check' : '' }}</mat-icon>
+            {{ 'product.status.sold' | translate }}
+          </button>
+          <button mat-menu-item (click)="onFilterChange('paused')">
+            <mat-icon>{{ filterStatus === 'paused' ? 'check' : '' }}</mat-icon>
+            {{ 'product.status.paused' | translate }}
+          </button>
+        </mat-menu>
+
+        <a mat-flat-button color="primary" routerLink="/produto/novo" class="new-btn">
+          <mat-icon>add</mat-icon>
+          {{ 'creation.myProducts.new' | translate }}
+        </a>
+      </div>
+    </div>
+  }
+
+  @if (isLoading) {
+    <div class="loading-container">
+      <mat-spinner diameter="48"></mat-spinner>
+    </div>
+  }
+
+  @if (!isLoading && filtered.length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon"><mat-icon>storefront</mat-icon></div>
+      @if (filterStatus !== 'all') {
+        <h2>{{ 'creation.myProducts.noResults' | translate }}</h2>
+        <button mat-stroked-button (click)="onFilterChange('all')">
+          {{ 'creation.myProducts.clearFilters' | translate }}
+        </button>
+      } @else {
+        <h2>{{ 'creation.myProducts.empty' | translate }}</h2>
+        <p>{{ 'creation.myProducts.emptyHint' | translate }}</p>
+        <a mat-flat-button color="primary" routerLink="/produto/novo">
+          <mat-icon>add</mat-icon>
+          {{ 'creation.myProducts.new' | translate }}
+        </a>
+      }
+    </div>
+  }
+
+  @if (!isLoading && filtered.length > 0) {
+    <div class="cards-grid">
+      @for (product of filtered; track product.slug) {
+        <div class="product-wrapper">
+          <app-product-card [product]="product" (click)="onCardClick(product)"></app-product-card>
+          <button mat-icon-button class="edit-btn" (click)="$event.stopPropagation(); onEditClick(product)">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>

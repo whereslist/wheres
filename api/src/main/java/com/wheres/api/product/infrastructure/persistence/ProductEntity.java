@@ -1,0 +1,78 @@
+package com.wheres.api.product.infrastructure.persistence;
+
+import com.wheres.api.product.domain.model.ProductCondition;
+import com.wheres.api.product.domain.model.ProductStatus;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Entity
+@Table(name = "products")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = "id")
+public class ProductEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    @Column(nullable = false, unique = true, length = 300)
+    private String slug;
+
+    @Column(name = "owner_account_id", nullable = false)
+    private UUID ownerAccountId;
+
+    @Column(name = "owner_alias_name", nullable = false, length = 255)
+    private String ownerAliasName;
+
+    @Column(nullable = false, length = 255)
+    private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    @Column(precision = 12, scale = 2)
+    private BigDecimal price;
+
+    @Column(length = 10)
+    private String currency;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private ProductCondition condition;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private ProductStatus status;
+
+    @Column(name = "location_label", length = 255)
+    private String locationLabel;
+
+    @Column(name = "contact_phone", length = 50)
+    private String contactPhone;
+
+    @Column(name = "contact_email", length = 255)
+    private String contactEmail;
+
+    @Column(name = "show_seller", nullable = false)
+    private boolean showSeller;
+
+    @Column(name = "listed_on_profile", nullable = false)
+    private boolean listedOnProfile;
+
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @OrderBy("displayOrder ASC")
+    private List<ProductPhotoEntity> photos = new ArrayList<>();
+
+    @Column(name = "created_at", nullable = false)
+    private Instant createdAt;
+}

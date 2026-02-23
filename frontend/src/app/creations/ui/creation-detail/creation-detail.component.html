@@ -71,7 +71,7 @@
     <div class="section-footer">
       <a [routerLink]="section.routerLink" class="see-more-button">
         {{ 'creation.detail.viewMore' | translate }} {{ section.totalCount - section.maxVisible }}
-        {{ section.type === 'places' ? ('creation.myPlaces.places' | translate) : ('creation.myEvents.events' | translate) }}
+        {{ getSectionItemLabel(section) | translate }}
         <mat-icon>chevron_right</mat-icon>
       </a>
     </div>

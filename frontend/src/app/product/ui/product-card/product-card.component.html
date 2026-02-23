@@ -1,0 +1,37 @@
+<a class="product-card" [routerLink]="['/p', product.slug]">
+  <div class="card-photo">
+    @if (photoUrl) {
+      <img [src]="photoUrl" [alt]="product.title" />
+    } @else {
+      <div class="card-photo-placeholder">
+        <span class="material-icons">inventory_2</span>
+      </div>
+    }
+    @if (isSold) {
+      <div class="sold-overlay">
+        <span>{{ 'product.status.sold' | translate }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="card-info">
+    <p class="card-title">{{ product.title }}</p>
+
+    <div class="card-meta">
+      @if (product.price != null) {
+        <span class="card-price">
+          {{ product.price | currency:(product.currency ?? 'BRL'):'symbol':'1.0-2' }}
+        </span>
+      } @else {
+        <span class="card-price no-price">{{ 'product.noPrice' | translate }}</span>
+      }
+      <span class="card-condition" [class.new]="product.condition === 'NEW'">
+        {{ conditionKey | translate }}
+      </span>
+    </div>
+
+    @if (product.locationLabel) {
+      <p class="card-location">{{ product.locationLabel }}</p>
+    }
+  </div>
+</a>

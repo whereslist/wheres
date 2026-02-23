@@ -14,7 +14,8 @@
     "about": "Sobre",
     "create": "Criar",
     "favorites": "Favoritos",
-    "categories": "Categorias"
+    "categories": "Categorias",
+    "products": "Produtos"
   },
   "auth": {
     "login": {
@@ -295,6 +296,14 @@
       "explore": "Conecte-se com pessoas",
       "useSearch": "Use a busca acima para encontrar pessoas"
     },
+    "products": {
+      "placeholder": "Buscar produtos...",
+      "searching": "Buscando produtos...",
+      "found": "produtos encontrados",
+      "noResults": "Nenhum produto encontrado para",
+      "explore": "Explore produtos à venda",
+      "useSearch": "Use a busca acima para encontrar produtos"
+    },
     "filters": {
       "all": "Todos",
       "places": "Lugares",
@@ -404,7 +413,8 @@
       "viewAll": "Ver todos",
       "viewMore": "Ver mais",
       "myPlaces": "Meus Lugares",
-      "myEvents": "Meus Eventos"
+      "myEvents": "Meus Eventos",
+      "myProducts": "Meus Produtos"
     },
     "status": {
       "active": "Ativo",
@@ -429,6 +439,21 @@
       "clearFilters": "Limpar filtros",
       "empty": "Nenhum lugar cadastrado",
       "emptyHint": "Crie seu primeiro lugar para aparecer aqui"
+    },
+    "myProducts": {
+      "title": "Meus Produtos",
+      "loading": "Carregando...",
+      "product": "produto",
+      "products": "produtos",
+      "recent": "Recente",
+      "name": "Nome",
+      "price": "Preço",
+      "all": "Todos",
+      "noResults": "Nenhum produto encontrado",
+      "clearFilters": "Limpar filtros",
+      "empty": "Nenhum produto cadastrado",
+      "emptyHint": "Publique seu primeiro produto",
+      "new": "Novo produto"
     },
     "myEvents": {
       "title": "Meus Eventos",
@@ -834,5 +859,49 @@
     "loading": "Carregando...",
     "linkCopied": "Link copiado",
     "linkCopyError": "Erro ao copiar link."
+  },
+  "product": {
+    "condition": {
+      "new": "Novo",
+      "used": "Usado"
+    },
+    "status": {
+      "active": "Ativo",
+      "sold": "Vendido",
+      "paused": "Pausado"
+    },
+    "noPrice": "A combinar",
+    "contact": "Como entrar em contato",
+    "viewSeller": "Ver perfil do vendedor",
+    "postedOn": "Publicado em",
+    "location": "Localização",
+    "description": "Descrição",
+    "back": "Voltar",
+    "products": "Produtos",
+    "noProducts": "Nenhum produto disponível.",
+    "form": {
+      "title": "Título",
+      "titlePlaceholder": "Ex: iPhone 15 Pro 128GB",
+      "description": "Descrição",
+      "price": "Preço",
+      "pricePlaceholder": "Ex: 3500",
+      "negotiable": "A combinar (sem preço fixo)",
+      "condition": "Condição",
+      "location": "Localização",
+      "locationPlaceholder": "Ex: Pinheiros, SP",
+      "contactPhone": "Telefone / WhatsApp",
+      "contactEmail": "E-mail de contato",
+      "showSeller": "Exibir meu perfil como vendedor",
+      "listOnProfile": "Mostrar na aba do meu perfil",
+      "save": "Publicar produto",
+      "saveEdit": "Salvar alterações",
+      "cancel": "Cancelar",
+      "changeStatus": "Alterar status",
+      "photos": "Fotos",
+      "addPhoto": "Adicionar foto",
+      "photoSuccess": "Foto adicionada!",
+      "photoRemoved": "Foto removida.",
+      "photoError": "Erro ao processar foto."
+    }
   }
 }

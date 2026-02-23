@@ -1,0 +1,27 @@
+import { Component, Input } from '@angular/core';
+import { CommonModule, CurrencyPipe } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
+import { ProductResponse } from '../../data-access/model/product.model';
+
+@Component({
+  selector: 'app-product-card',
+  imports: [CommonModule, RouterModule, TranslateModule, CurrencyPipe],
+  templateUrl: './product-card.component.html',
+  styleUrl: './product-card.component.css'
+})
+export class ProductCardComponent {
+  @Input() product!: ProductResponse;
+
+  get photoUrl(): string | null {
+    return this.product?.photoUrls?.[0] ?? null;
+  }
+
+  get isSold(): boolean {
+    return this.product?.status === 'SOLD';
+  }
+
+  get conditionKey(): string {
+    return 'product.condition.' + (this.product?.condition?.toLowerCase() ?? 'used');
+  }
+}

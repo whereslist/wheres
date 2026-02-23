@@ -11,6 +11,9 @@ import com.wheres.api.personDocument.domain.repository.PersonDocumentRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.placeDocument.domain.repository.PlaceDocumentRepository;
+import com.wheres.api.product.domain.entity.Product;
+import com.wheres.api.product.domain.repository.ProductRepository;
+import com.wheres.api.productDocument.domain.repository.ProductDocumentRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -43,6 +46,8 @@ public class ElasticsearchDevInitializer {
     private final EventDocumentRepository eventDocumentRepository;
     private final PlaceRepository placeRepository;
     private final PlaceDocumentRepository placeDocumentRepository;
+    private final ProductRepository productRepository;
+    private final ProductDocumentRepository productDocumentRepository;
 
     public ElasticsearchDevInitializer(ElasticsearchOperations elasticsearchOperations,
                                        PersonRepository personRepository,
@@ -51,7 +56,9 @@ public class ElasticsearchDevInitializer {
                                        EventRepository eventRepository,
                                        EventDocumentRepository eventDocumentRepository,
                                        PlaceRepository placeRepository,
-                                       PlaceDocumentRepository placeDocumentRepository) {
+                                       PlaceDocumentRepository placeDocumentRepository,
+                                       ProductRepository productRepository,
+                                       ProductDocumentRepository productDocumentRepository) {
         this.elasticsearchOperations = elasticsearchOperations;
         this.mappingContext = elasticsearchOperations.getElasticsearchConverter().getMappingContext();
         this.personRepository = personRepository;
@@ -61,6 +68,8 @@ public class ElasticsearchDevInitializer {
         this.eventDocumentRepository = eventDocumentRepository;
         this.placeRepository = placeRepository;
         this.placeDocumentRepository = placeDocumentRepository;
+        this.productRepository = productRepository;
+        this.productDocumentRepository = productDocumentRepository;
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -131,6 +140,12 @@ public class ElasticsearchDevInitializer {
                 placeDocumentRepository.save(place, followerCount);
             });
             logger.info("{} Place entities were synchronized to Elasticsearch.", placesFromDb.size());
+        }
+
+        List<Product> productsFromDb = productRepository.findAll();
+        if (!productsFromDb.isEmpty()) {
+            productsFromDb.forEach(productDocumentRepository::save);
+            logger.info("{} Product entities were synchronized to Elasticsearch.", productsFromDb.size());
         }
 
         logger.info("Data synchronization for Elasticsearch completed.");

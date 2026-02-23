@@ -3,23 +3,30 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from "@angular/router";
 import { DatePipe, LowerCasePipe, SlicePipe } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { Subject, debounceTime, distinctUntilChanged, switchMap, EMPTY } from 'rxjs';
+import { Observable, Subject, debounceTime, distinctUntilChanged, switchMap, EMPTY } from 'rxjs';
 import { PersonService } from '../../../person/data-access/person.service';
 import { SearchService } from '../../../search/data-access/search.service';
 import { GeneralResponseDto } from '../../../search/data-access/model/general-response.dto';
 import { ProfileComponent } from "../../ui/profile/profile.component";
+import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
 import { ProfileData } from "../../data-access/model/profile-data";
 import { ProfileConfigModel } from "../../data-access/model/profile-config.model";
 import { ProfileTooth } from "../../data-access/model/profile-tooth.enum";
 import { ProfileStateService } from "../../data-access/profile-state.service";
+import { PageModel } from '../../../shared/data-access/page.model';
 import { ActivatedRoute } from "@angular/router";
 import { AgendaEntry, CreateAgendaItemDto } from "../../../agenda/data-access/model/agenda-entry.model";
+import { ProductService } from '../../../product/data-access/product.service';
+import { ProductResponse } from '../../../product/data-access/model/product.model';
+import { ProductCardComponent } from '../../../product/ui/product-card/product-card.component';
 import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-profile-person',
   imports: [
     ProfileComponent,
+    ProfilePanelLoaderComponent,
+    ProductCardComponent,
     TranslateModule,
     RouterLink,
     DatePipe,
@@ -34,6 +41,7 @@ export class ProfilePersonComponent implements OnInit {
 
   public profileState = inject(ProfileStateService);
   private personService = inject(PersonService);
+  private productService = inject(ProductService);
   private searchService = inject(SearchService);
   private destroyRef = inject(DestroyRef);
   private route = inject(ActivatedRoute);
@@ -103,7 +111,7 @@ export class ProfilePersonComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Event, ProfileTooth.Service, ProfileTooth.Agenda],
+    panels: [ProfileTooth.Product, ProfileTooth.Event, ProfileTooth.Service, ProfileTooth.Agenda],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true
@@ -266,6 +274,10 @@ export class ProfilePersonComponent implements OnInit {
     const curr = new Date(items[index].scheduledDate);
     const prev = new Date(items[index - 1].scheduledDate);
     return curr.getFullYear() !== prev.getFullYear() || curr.getMonth() !== prev.getMonth();
+  }
+
+  fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductResponse>> => {
+    return this.productService.getByOwner(this.personAliasName ?? '', page, size);
   }
 
   private resetForm(): void {

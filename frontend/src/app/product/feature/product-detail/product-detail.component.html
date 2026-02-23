@@ -1,0 +1,117 @@
+<div class="detail-page">
+  @if (isLoading()) {
+    <div class="loading-state">
+      <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+    </div>
+  } @else if (product()) {
+    <div class="detail-content">
+      <!-- Back button -->
+      <button mat-button class="back-btn" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        {{ 'product.back' | translate }}
+      </button>
+
+      <div class="layout">
+        <!-- Photos -->
+        <div class="photos-section">
+          <div class="main-photo">
+            @if (product()!.photoUrls.length) {
+              <img [src]="product()!.photoUrls[activePhotoIndex()]"
+                   [alt]="product()!.title" />
+            } @else {
+              <div class="photo-placeholder">
+                <span class="material-icons">inventory_2</span>
+              </div>
+            }
+            @if (product()!.status === 'SOLD') {
+              <div class="sold-banner">{{ 'product.status.sold' | translate }}</div>
+            }
+          </div>
+
+          @if (product()!.photoUrls.length > 1) {
+            <div class="photo-thumbs">
+              @for (url of product()!.photoUrls; track url; let i = $index) {
+                <img [src]="url" [alt]="product()!.title"
+                     [class.active]="activePhotoIndex() === i"
+                     (click)="activePhotoIndex.set(i)" />
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Info -->
+        <div class="info-section">
+          <h1 class="product-title">{{ product()!.title }}</h1>
+
+          <div class="price-row">
+            @if (product()!.price != null) {
+              <span class="price">
+                {{ product()!.price | currency:(product()!.currency ?? 'BRL'):'symbol':'1.0-2' }}
+              </span>
+            } @else {
+              <span class="price negotiable">{{ 'product.noPrice' | translate }}</span>
+            }
+            <span class="condition-badge" [class.new]="product()!.condition === 'NEW'">
+              {{ conditionKey | translate }}
+            </span>
+          </div>
+
+          <div class="meta-row">
+            @if (product()!.locationLabel) {
+              <span class="meta-item">
+                <mat-icon>place</mat-icon>
+                {{ product()!.locationLabel }}
+              </span>
+            }
+            @if (product()!.createdAt) {
+              <span class="meta-item">
+                <mat-icon>schedule</mat-icon>
+                {{ 'product.postedOn' | translate }}
+                {{ product()!.createdAt | date:'dd MMM yyyy' }}
+              </span>
+            }
+          </div>
+
+          @if (product()!.description) {
+            <div class="description-section">
+              <h3>{{ 'product.description' | translate }}</h3>
+              <p class="description-text">{{ product()!.description }}</p>
+            </div>
+          }
+
+          <!-- Contact box -->
+          <div class="contact-box">
+            <h3>{{ 'product.contact' | translate }}</h3>
+            @if (product()!.contactPhone) {
+              <a class="contact-item" [href]="'https://wa.me/' + product()!.contactPhone?.replace(/\D/g, '')"
+                 target="_blank" rel="noopener">
+                <mat-icon>phone</mat-icon>
+                <span>{{ product()!.contactPhone }}</span>
+              </a>
+            }
+            @if (product()!.contactEmail) {
+              <a class="contact-item" [href]="'mailto:' + product()!.contactEmail">
+                <mat-icon>email</mat-icon>
+                <span>{{ product()!.contactEmail }}</span>
+              </a>
+            }
+            @if (product()!.showSeller) {
+              <a class="seller-link" [routerLink]="['/', product()!.ownerAliasName]">
+                <mat-icon>person</mat-icon>
+                {{ 'product.viewSeller' | translate }}
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="not-found">
+      <mat-icon>inventory_2</mat-icon>
+      <p>Produto não encontrado.</p>
+      <button mat-flat-button color="primary" (click)="goBack()">
+        {{ 'product.back' | translate }}
+      </button>
+    </div>
+  }
+</div>

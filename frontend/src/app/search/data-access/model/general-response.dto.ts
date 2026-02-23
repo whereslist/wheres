@@ -1,7 +1,7 @@
 /** Represents the type of entity in search results */
-export type EntityType = 'place' | 'event' | 'person';
+export type EntityType = 'place' | 'event' | 'person' | 'product';
 /** Represents the type as returned from backend (index names) */
-export type BackendEntityType = 'places' | 'events' | 'persons';
+export type BackendEntityType = 'places' | 'events' | 'persons' | 'products';
 
 /** Base search result with common fields and optional entity-specific fields */
 export interface GeneralResponseDto {
@@ -32,6 +32,11 @@ export interface GeneralResponseDto {
   // Person-specific fields (optional, returned by backend for persons)
   followerCount?: number;
   followingCount?: number;
+
+  // Product-specific fields (optional, returned by backend for products)
+  price?: number;
+  condition?: string;
+  productStatus?: string;
 }
 
 /** Place-specific search result */
@@ -63,5 +68,13 @@ export interface PersonSearchResultDto extends GeneralResponseDto {
   followingCount?: number;
 }
 
+/** Product-specific search result */
+export interface ProductSearchResultDto extends GeneralResponseDto {
+  type: 'product' | 'products';
+  price?: number;
+  condition?: string;
+  productStatus?: string;
+}
+
 /** Union type for all entity search results */
-export type SearchResultDto = PlaceSearchResultDto | EventSearchResultDto | PersonSearchResultDto | GeneralResponseDto;
+export type SearchResultDto = PlaceSearchResultDto | EventSearchResultDto | PersonSearchResultDto | ProductSearchResultDto | GeneralResponseDto;

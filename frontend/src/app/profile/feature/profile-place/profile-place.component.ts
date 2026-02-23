@@ -10,6 +10,9 @@ import { ProfileData } from "../../data-access/model/profile-data";
 import { ProfileTooth } from "../../data-access/model/profile-tooth.enum";
 import { ProfileStateService } from "../../data-access/profile-state.service";
 import { PageModel } from '../../../shared/data-access/page.model';
+import { ProductService } from '../../../product/data-access/product.service';
+import { ProductResponse } from '../../../product/data-access/model/product.model';
+import { ProductCardComponent } from '../../../product/ui/product-card/product-card.component';
 
 import { ProfileComponent } from "../../ui/profile/profile.component";
 import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
@@ -22,6 +25,7 @@ import { TranslateModule } from '@ngx-translate/core';
     ProfileComponent,
     ProfilePanelLoaderComponent,
     ReviewCardComponent,
+    ProductCardComponent,
     TranslateModule
   ],
   templateUrl: './profile-place.component.html',
@@ -31,6 +35,7 @@ export class ProfilePlaceComponent implements OnInit {
 
   protected profileState = inject(ProfileStateService);
   private placeService = inject(PlaceService);
+  private productService = inject(ProductService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
@@ -121,5 +126,9 @@ export class ProfilePlaceComponent implements OnInit {
   // Keep for other panels that still use profile-panel-loader
   fetchReviewsFn = (page: number, size: number): Observable<PageModel<ReviewResponseDto>> => {
     return this.placeService.getReviewsByAliasName(this.aliasName);
+  }
+
+  fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductResponse>> => {
+    return this.productService.getByOwner(this.aliasName, page, size);
   }
 }

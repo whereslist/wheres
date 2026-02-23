@@ -1,0 +1,62 @@
+<div class="products-search-container">
+  <!-- Search Input -->
+  <div class="search-section">
+    <div class="compact-search">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input
+        type="text"
+        [(ngModel)]="query"
+        [placeholder]="'search.products.placeholder' | translate"
+        class="search-input"
+        (keyup.enter)="onSearch()">
+      @if (query) {
+        <button mat-icon-button class="clear-btn" (click)="clearSearch()">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Results -->
+  @if (isLoading) {
+    <div class="loading-state">
+      <mat-icon class="loading-icon">hourglass_empty</mat-icon>
+      <p>{{ 'search.products.searching' | translate }}</p>
+    </div>
+  } @else if (products.length > 0) {
+    <div class="results-section">
+      <p class="result-count">{{ totalHits }} {{ 'search.products.found' | translate }}</p>
+
+      <div class="results-grid">
+        @for (product of products; track product.slug) {
+          <app-product-card [product]="product" (click)="onCardClick(product)"></app-product-card>
+        }
+      </div>
+
+      @if (totalHits > pageSize) {
+        <div class="pagination-container">
+          <mat-paginator
+            [length]="totalHits"
+            [pageSize]="pageSize"
+            [pageIndex]="currentPage"
+            [pageSizeOptions]="[16, 32, 64]"
+            [hidePageSize]="true"
+            (page)="onPageChange($event)"
+            aria-label="Selecionar página">
+          </mat-paginator>
+        </div>
+      }
+    </div>
+  } @else if (query) {
+    <div class="empty-state">
+      <mat-icon class="empty-icon">inventory_2</mat-icon>
+      <p>{{ 'search.products.noResults' | translate }} "{{ query }}"</p>
+    </div>
+  } @else {
+    <div class="initial-state">
+      <mat-icon class="initial-icon">storefront</mat-icon>
+      <p>{{ 'search.products.explore' | translate }}</p>
+      <span class="hint">{{ 'search.products.useSearch' | translate }}</span>
+    </div>
+  }
+</div>

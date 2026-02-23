@@ -127,7 +127,12 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
   }
 
   onCardClick(result: GeneralResponseDto): void {
-    this.navigationService.navigate(result.aliasName);
+    const type = result.type?.toLowerCase();
+    if (type === 'product' || type === 'products') {
+      this.navigationService.navigate('/p', result.aliasName);
+    } else {
+      this.navigationService.navigate(result.aliasName);
+    }
   }
 
   onPreviewClick(result: GeneralResponseDto): void {
