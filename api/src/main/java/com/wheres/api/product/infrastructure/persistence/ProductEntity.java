@@ -2,10 +2,10 @@ package com.wheres.api.product.infrastructure.persistence;
 
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
+import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,11 +40,12 @@ public class ProductEntity {
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    @Column(precision = 12, scale = 2)
-    private BigDecimal price;
-
-    @Column(length = 10)
-    private String currency;
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "price", column = @Column(name = "price", precision = 12, scale = 2)),
+            @AttributeOverride(name = "currency", column = @Column(name = "currency", length = 3))
+    })
+    private PriceEmbeddable price;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)

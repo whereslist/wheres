@@ -52,15 +52,15 @@ public class DevProductInitializer implements CommandLineRunner {
         if (fredAccount != null) {
             created += create(fredAccount.getId(), "fred",
                     "guitarra-acustica-vintage-fred01",
-                    "Guitarra Acústica Vintage",
-                    "Violão folk dos anos 70, excelente estado, com case original. Perfeita para quem curte um som clássico.",
+                    "Vintage Acoustic Guitar",
+                    "1970s folk guitar in excellent condition, with original case. Perfect for classic tones.",
                     new BigDecimal("1200.00"), ProductCondition.USED,
                     "Crystal Cove, CA", "(11) 98765-0001", null, true);
 
             created += create(fredAccount.getId(), "fred",
                     "kit-investigacao-misterio-fred02",
-                    "Kit Investigação Mistério",
-                    "Kit profissional de investigação: lanterna LED de alta potência, lupa, luvas e caderno de anotações. Nunca usado.",
+                    "Mystery Investigation Kit",
+                    "Professional investigation kit: high-power LED flashlight, magnifying glass, gloves and notebook. Never used.",
                     new BigDecimal("350.00"), ProductCondition.NEW,
                     "Crystal Cove, CA", "(11) 98765-0001", null, true);
         }
@@ -69,15 +69,15 @@ public class DevProductInitializer implements CommandLineRunner {
         if (shaggyAccount != null) {
             created += create(shaggyAccount.getId(), "shaggy",
                     "sanduicheira-industrial-shag01",
-                    "Sanduicheira Industrial",
-                    "Sanduicheira profissional com capacidade para 4 sanduíches simultâneos. Usada por 1 ano, em ótimo estado.",
+                    "Industrial Sandwich Maker",
+                    "Professional sandwich press with capacity for 4 sandwiches simultaneously. Used for 1 year, in great condition.",
                     new BigDecimal("280.00"), ProductCondition.USED,
                     "Crystal Cove, CA", "(11) 98765-0002", null, true);
 
             created += create(shaggyAccount.getId(), "shaggy",
                     "colecao-snacks-gourmet-shag02",
-                    "Coleção de Snacks Gourmet",
-                    "Lote de snacks artesanais importados — perfeito para quem aprecia os melhores petiscos. Preço a combinar conforme o lote.",
+                    "Gourmet Snacks Collection",
+                    "Batch of artisanal imported snacks — perfect for snack lovers. Price negotiable depending on the lot.",
                     null, ProductCondition.NEW,
                     "Crystal Cove, CA", "(11) 98765-0002", null, true);
         }
@@ -86,15 +86,15 @@ public class DevProductInitializer implements CommandLineRunner {
         if (velmaAccount != null) {
             created += create(velmaAccount.getId(), "velma",
                     "enciclopedia-misteri-velma01",
-                    "Enciclopédia do Mistério (vol. 1-12)",
-                    "Coleção completa em 12 volumes sobre casos sobrenaturais não resolvidos. Ótimo estado, pequenas marcações a lápis.",
+                    "Mystery Encyclopedia (vol. 1-12)",
+                    "Complete 12-volume collection on unresolved supernatural cases. Good condition, small pencil markings.",
                     new BigDecimal("150.00"), ProductCondition.USED,
                     "Crystal Cove, CA", null, "velma@mysterymachine.com", true);
 
             created += create(velmaAccount.getId(), "velma",
                     "lupa-profissional-velma02",
-                    "Lupa Profissional 10x",
-                    "Lupa com aumento 10x, lente de cristal óptico anti-reflexo, cabo ergonômico. Ideal para análise de pistas.",
+                    "Professional 10x Magnifier",
+                    "10x magnifier with anti-reflective crystal lens and ergonomic handle. Ideal for examining clues.",
                     new BigDecimal("89.00"), ProductCondition.NEW,
                     "Crystal Cove, CA", null, "velma@mysterymachine.com", true);
         }
@@ -103,32 +103,32 @@ public class DevProductInitializer implements CommandLineRunner {
         if (dylanAccount != null) {
             created += create(dylanAccount.getId(), "bobdylan",
                     "harmonica-hohner-bd01",
-                    "Harmônica Hohner Special 20",
-                    "Harmônica diatônica em C, série Special 20, pouco usada. Perfeita para folk e blues.",
+                    "Hohner Special 20 Harmonica",
+                    "Diatonic harmonica in C, Special 20 series, lightly used. Great for folk and blues.",
                     new BigDecimal("180.00"), ProductCondition.USED,
                     "Greenwich Village, New York", "(21) 98800-1111", null, true);
 
             created += create(dylanAccount.getId(), "bobdylan",
                     "coletanea-vinil-folk-bd02",
-                    "Coletânea de Discos de Vinil Folk",
-                    "Lote com 8 discos de vinil em excelente estado: Bob Dylan, Joan Baez, Pete Seeger, Woody Guthrie e outros. Venda do lote completo.",
+                    "Folk Vinyl Records Collection",
+                    "Lot of 8 vinyl records in excellent condition: Bob Dylan, Joan Baez, Pete Seeger, Woody Guthrie and others. Sold as a complete lot.",
                     new BigDecimal("420.00"), ProductCondition.USED,
                     "Greenwich Village, New York", "(21) 98800-1111", null, false);
         }
 
         // Uri Levine — tech and books
         if (uriAccount != null) {
-            created += create(uriAccount.getId(), "uriilevine",
+            created += create(uriAccount.getId(), "urilevine",
                     "iphone-15-pro-256gb-uri01",
                     "iPhone 15 Pro 256GB",
-                    "iPhone 15 Pro titânio preto, 256GB, desbloqueado. Usado por 6 meses, sem arranhões, com caixa original.",
+                    "iPhone 15 Pro titanium black, 256GB, unlocked. Used for 6 months, no scratches, with original box.",
                     new BigDecimal("4500.00"), ProductCondition.USED,
                     "New York, NY", null, "uri@levine.vc", true);
 
-            created += create(uriAccount.getId(), "uriilevine",
+            created += create(uriAccount.getId(), "urilevine",
                     "livro-fall-in-love-problem-uri02",
-                    "Livro: Fall in Love with the Problem",
-                    "Exemplar autografado do livro de Uri Levine, fundador do Waze. Ideal para empreendedores e entusiastas de startups.",
+                    "Book: Fall in Love with the Problem",
+                    "Signed copy of Uri Levine's book — ideal for entrepreneurs and startup enthusiasts.",
                     new BigDecimal("120.00"), ProductCondition.NEW,
                     "New York, NY", null, "uri@levine.vc", true);
         }
@@ -137,8 +137,8 @@ public class DevProductInitializer implements CommandLineRunner {
         if (johndoeAccount != null) {
             created += create(johndoeAccount.getId(), "johndoe",
                     "mesa-madeira-macica-jd01",
-                    "Mesa de Madeira Maciça",
-                    "Mesa de jantar em madeira maciça, 6 lugares, estilo rústico. Retire na zona sul de São Paulo.",
+                    "Solid Wood Dining Table",
+                    "Solid wood dining table, seats 6, rustic style. Pickup in south São Paulo.",
                     new BigDecimal("900.00"), ProductCondition.USED,
                     "São Paulo, SP", "(11) 99000-0001", null, true);
         }
@@ -157,6 +157,7 @@ public class DevProductInitializer implements CommandLineRunner {
                        boolean showSeller) {
         if (productRepository.findBySlug(slug).isPresent()) return 0;
 
+        // Create product (id will be assigned by persistence)
         Product product = new Product(
                 null,
                 slug,
@@ -173,11 +174,18 @@ public class DevProductInitializer implements CommandLineRunner {
                 contactEmail,
                 showSeller,
                 true,
-                List.of(),
+                null,
                 null
         );
-        productRepository.save(product);
-        logger.info("Created test product: '{}' (@{})", title, ownerAliasName);
+
+        Product saved = productRepository.save(product);
+        // Move any seeded files from aliasName -> generated id and collect photo paths
+        java.util.List<String> photoUrls = DevSeedFileHelper.moveAliasFilesToId("products", ownerAliasName, saved.getId(), "photos");
+        if (!photoUrls.isEmpty()) {
+            saved.setPhotoUrls(photoUrls);
+            productRepository.save(saved);
+        }
+        logger.info("Created test product: '{}' (@{}) with {} photo(s)", title, ownerAliasName, photoUrls.size());
         return 1;
     }
 }

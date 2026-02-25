@@ -128,9 +128,6 @@
       <button mat-menu-item (click)="onTimeFilterChange('')">{{ 'search.filters.any' | translate }}</button>
       @for (option of timeFilterOptions; track option.value) {
       <button mat-menu-item (click)="onTimeFilterChange(option.value)">
-        @if (option.icon) {
-        <mat-icon>{{ option.icon }}</mat-icon>
-        }
         {{ option.label }}
       </button>
       }

@@ -4,6 +4,7 @@
       [result]="result"
       [compact]="compact"
       [showPreview]="showPreview"
+      [showEntityBadge]="true"
       (cardClick)="onCardClick($event)"
       (previewClick)="onPreviewClick($event)">
     </app-place-search-card>
@@ -13,6 +14,7 @@
       [result]="result"
       [compact]="compact"
       [showPreview]="showPreview"
+      [showEntityBadge]="true"
       (cardClick)="onCardClick($event)"
       (previewClick)="onPreviewClick($event)">
     </app-event-search-card>
@@ -22,6 +24,7 @@
       [result]="result"
       [compact]="compact"
       [showPreview]="showPreview"
+      [showEntityBadge]="true"
       (cardClick)="onCardClick($event)"
       (previewClick)="onPreviewClick($event)">
     </app-person-search-card>
@@ -29,6 +32,7 @@
   @case ('product') {
     <app-product-search-card
       [result]="result"
+      [showEntityBadge]="true"
       (cardClick)="onCardClick($event)">
     </app-product-search-card>
   }

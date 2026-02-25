@@ -2,8 +2,8 @@ package com.wheres.api.product.application.dto;
 
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
+import com.wheres.api.shared.feature.application.dto.PriceDTO;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -13,8 +13,7 @@ public record ProductResponseDTO(
         boolean showSeller,
         String title,
         String description,
-        BigDecimal price,
-        String currency,
+        PriceDTO price,
         ProductCondition condition,
         ProductStatus status,
         String locationLabel,

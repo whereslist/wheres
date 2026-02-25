@@ -45,16 +45,23 @@ export class CreatePlaceComponent {
           appearance: 'fill',
           iconPrefix: 'home',
           validators: [
-            { type: 'required' }
+            { type: 'required' },
+            { type: 'maxLength', value: 60 }
           ],
+          hintNumber: 60,
         },
         {
           name: 'description',
-          type: 'text',
+          type: 'textarea',
           label: this.translate.instant('createPlace.description'),
           hideLabel: true,
           iconPrefix: 'description',
-          appearance: 'fill'
+          appearance: 'fill',
+          rows: 3,
+          validators: [
+            { type: 'maxLength', value: 150 }
+          ],
+          hintNumber: 150,
         },
         {
           name: 'category',

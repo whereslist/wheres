@@ -275,11 +275,10 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         }
 
         if (specificResult instanceof SearchPlaceResult spr) {
-            String description = buildPlaceDescription(spr.category(), spr.address());
             Boolean isOpen = calculateIsOpen(spr.aliasName());
 
             return SearchResult.forPlace(type, spr.aliasName(), spr.photoUrl(), spr.name(),
-                                         description, spr.category(), spr.address(), isOpen,
+                                         spr.description(), spr.category(), spr.address(), isOpen,
                                          spr.rating(), spr.priceRange(), spr.followerCount(),
                                          spr.isCommercial(), spr.isNature(), spr.isPublicSpace(),
                                          spr.isMobile(), spr.isResidence());

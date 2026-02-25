@@ -616,17 +616,31 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                         savedAddress = addressRepository.save(addr);
                 }
 
-        Place place = Place.builder()
-                .alias(alias)
-                .profile(profile)
-                .category(category)
-                .address(savedAddress)
-                .parentPlace(parentPlace)
-                .placeFilter(filter)
-                .placeOwner(owner)
-                .build();
+                Place place = Place.builder()
+                                .alias(alias)
+                                .profile(profile)
+                                .category(category)
+                                .address(savedAddress)
+                                .parentPlace(parentPlace)
+                                .placeFilter(filter)
+                                .placeOwner(owner)
+                                .build();
 
-        return placeRepository.save(place);
+                // Persist first so JPA assigns an id
+                Place saved = placeRepository.save(place);
+
+                // Attach seeded profile photo if present
+                try {
+                        java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("places", aliasName, saved.getId(), "profile-photos");
+                        if (!photos.isEmpty()) {
+                                saved.getProfile().setPhotoUrl(photos.get(0));
+                                saved = placeRepository.save(saved);
+                        }
+                } catch (Exception e) {
+                        logger.warn("Failed to attach seeded photo for place {}: {}", aliasName, e.getMessage());
+                }
+
+                return saved;
     }
 
     /**
@@ -646,16 +660,27 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
         profile.setDescription(description);
 
         // No address - will inherit from parent
-        Place place = Place.builder()
-                .alias(alias)
-                .profile(profile)
-                .category(category)
-                .parentPlace(parentPlace)
-                .placeFilter(filter)
-                .placeOwner(owner)
-                .build();
+                Place place = Place.builder()
+                                .alias(alias)
+                                .profile(profile)
+                                .category(category)
+                                .parentPlace(parentPlace)
+                                .placeFilter(filter)
+                                .placeOwner(owner)
+                                .build();
 
-        return placeRepository.save(place);
+                // Persist then attach any seeded photo
+                Place saved = placeRepository.save(place);
+                try {
+                        java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("places", aliasName, saved.getId(), "profile-photos");
+                        if (!photos.isEmpty()) {
+                                saved.getProfile().setPhotoUrl(photos.get(0));
+                                saved = placeRepository.save(saved);
+                        }
+                } catch (Exception e) {
+                        logger.warn("Failed to attach seeded photo for place {}: {}", aliasName, e.getMessage());
+                }
+                return saved;
     }
 
     private PlaceOwner getOrCreatePlaceOwner(Account account) {

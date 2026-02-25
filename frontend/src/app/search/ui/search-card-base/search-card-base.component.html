@@ -19,10 +19,10 @@
       <ng-content select="[card-image-overlay]"></ng-content>
 
       <!-- Entity Type Badge -->
-      @if (!compact) {
+      @if (!compact && showEntityBadge) {
       <div class="entity-badge">
         <mat-icon>{{ getEntityIcon() }}</mat-icon>
-        <span>{{ getEntityLabel() }}</span>
+        <span>{{ getEntityLabel() | translate }}</span>
       </div>
       }
     </div>
@@ -31,7 +31,9 @@
     <div class="card-content">
       <div class="card-header">
         <h3 class="card-title">{{ result.name }}</h3>
+        @if (showAlias) {
         <span class="card-alias">&amp;{{ result.aliasName }}</span>
+        }
       </div>
 
       <!-- Slot for entity-specific content (always visible) -->

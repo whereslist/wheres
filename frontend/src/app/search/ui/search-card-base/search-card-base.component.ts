@@ -26,7 +26,9 @@ export class SearchCardBaseComponent {
   @Input() result!: GeneralResponseDto;
   @Input() showPreviewButton = true;
   @Input() compact = false;
-  @Input() entityColor = '#f99c57'; // Default Wheres orange, customized per entity
+  @Input() entityColor = '#f99c57';
+  @Input() showAlias = true;
+  @Input() showEntityBadge = true;
 
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
@@ -68,18 +70,20 @@ export class SearchCardBaseComponent {
 
   getEntityIcon(): string {
     switch (this.result?.type) {
-      case 'place': return 'location_on';
-      case 'event': return 'event';
-      case 'person': return 'person';
+      case 'places': return 'location_on';
+      case 'events': return 'event';
+      case 'persons': return 'person';
+      case 'products': return 'inventory_2';
       default: return 'search';
     }
   }
 
   getEntityLabel(): string {
     switch (this.result?.type) {
-      case 'place': return 'Lugar';
-      case 'event': return 'Evento';
-      case 'person': return 'Pessoa';
+      case 'places': return 'search.card.type.place';
+      case 'events': return 'search.card.type.event';
+      case 'persons': return 'search.card.type.person';
+      case 'products': return 'search.card.type.product';
       default: return '';
     }
   }

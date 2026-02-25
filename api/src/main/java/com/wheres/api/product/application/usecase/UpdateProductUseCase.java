@@ -40,8 +40,10 @@ public class UpdateProductUseCase {
 
         if (dto.title() != null && !dto.title().isBlank()) product.setTitle(dto.title());
         if (dto.description() != null) product.setDescription(dto.description());
-        if (dto.price() != null) product.setPrice(dto.price());
-        if (dto.currency() != null) product.setCurrency(dto.currency());
+        if (dto.price() != null) {
+            product.setPrice(dto.price().price());
+            if (dto.price().currency() != null) product.setCurrency(dto.price().currency().getCurrencyCode());
+        }
         if (dto.condition() != null) product.setCondition(dto.condition());
         if (dto.locationLabel() != null) product.setLocationLabel(dto.locationLabel());
         if (dto.contactPhone() != null) product.setContactPhone(dto.contactPhone());

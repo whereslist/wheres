@@ -1,5 +1,5 @@
 <app-search-card-base [result]="result" [compact]="compact" [showPreviewButton]="showPreview"
-  [entityColor]="personColor" (cardClick)="onCardClick($event)" (previewClick)="onPreviewClick($event)">
+  [entityColor]="personColor" [showEntityBadge]="showEntityBadge" (cardClick)="onCardClick($event)" (previewClick)="onPreviewClick($event)">
 
   <!-- Person-specific details (always visible) -->
   <div card-details class="person-details">

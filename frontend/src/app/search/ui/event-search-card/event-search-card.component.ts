@@ -25,6 +25,7 @@ export class EventSearchCardComponent {
   @Input() result!: EventSearchResultDto | GeneralResponseDto;
   @Input() compact = false;
   @Input() showPreview = true;
+  @Input() showEntityBadge = false;
 
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();

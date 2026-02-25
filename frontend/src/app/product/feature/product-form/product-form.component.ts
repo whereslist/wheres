@@ -7,8 +7,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatIconModule } from '@angular/material/icon';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { CreateProductDto, ProductCondition, ProductResponse, ProductStatus, UpdateProductDto } from '../../data-access/model/product.model';
+import { ControlMoneyComponent } from '../../../form/ui/control-money/control-money.component';
+import { FormFieldModel } from '../../../form/data-access/model/form-field.model';
+import { CurrencyService } from '../../../shared/data-access/currency.service';
 
 @Component({
   selector: 'app-product-form',
@@ -21,7 +24,8 @@ import { CreateProductDto, ProductCondition, ProductResponse, ProductStatus, Upd
     MatCheckboxModule,
     MatButtonToggleModule,
     MatIconModule,
-    TranslateModule
+    TranslateModule,
+    ControlMoneyComponent
   ],
   templateUrl: './product-form.component.html',
   styleUrl: './product-form.component.css'
@@ -35,8 +39,12 @@ export class ProductFormComponent implements OnInit {
   @Output() cancel = new EventEmitter<void>();
 
   private fb = inject(FormBuilder);
+  private translate = inject(TranslateService);
+  private currencyService = inject(CurrencyService);
+
   form!: FormGroup;
   isSubmitting = false;
+  priceField!: FormFieldModel;
 
   readonly conditions: { value: ProductCondition; labelKey: string }[] = [
     { value: 'NEW', labelKey: 'product.condition.new' },
@@ -51,23 +59,46 @@ export class ProductFormComponent implements OnInit {
 
   ngOnInit(): void {
     const d = this.initialData;
+    this.buildForm(d);
+
+    this.currencyService.getCurrencies().subscribe({
+      next: (currencies) => {
+        const options = currencies.map(c => ({ value: c.code, label: `${c.code} - ${c.name}` }));
+        this.priceField = { ...this.priceField, currencies: options };
+      }
+    });
+  }
+
+  private buildForm(d?: ProductResponse): void {
     this.form = this.fb.group({
-      ownerAliasName: [d?.ownerAliasName ?? this.ownerAlias, [Validators.required]],
+      ownerAliasName: [d?.ownerAliasName ?? this.ownerAlias, [Validators.required, Validators.maxLength(255)]],
       title: [d?.title ?? '', [Validators.required, Validators.maxLength(255)]],
       description: [d?.description ?? ''],
       negotiable: [d?.price == null],
-      price: [d?.price ?? null],
+      priceAmount: [d?.price?.price ?? null],
+      priceCurrency: [d?.price?.currency ?? 'BRL'],
       condition: [d?.condition ?? 'USED', [Validators.required]],
-      locationLabel: [d?.locationLabel ?? ''],
-      contactPhone: [d?.contactPhone ?? ''],
-      contactEmail: [d?.contactEmail ?? ''],
+      locationLabel: [d?.locationLabel ?? '', [Validators.maxLength(255)]],
+      contactPhone: [d?.contactPhone ?? '', [Validators.maxLength(50)]],
+      contactEmail: [d?.contactEmail ?? '', [Validators.maxLength(255), Validators.email]],
       showSeller: [d?.showSeller ?? true],
       listedOnProfile: [d?.listedOnProfile ?? true],
       status: [d?.status ?? 'ACTIVE']
     });
 
+    this.priceField = {
+      name: 'price',
+      type: 'money',
+      label: this.translate.instant('product.form.price'),
+      priceControlName: 'priceAmount',
+      currencyControlName: 'priceCurrency',
+      currencies: [{ value: 'BRL', label: 'BRL - Real Brasileiro' }],
+      inputMode: 'decimal',
+      placeholder: '0,00'
+    };
+
     this.form.get('negotiable')!.valueChanges.subscribe(negotiable => {
-      const priceCtrl = this.form.get('price')!;
+      const priceCtrl = this.form.get('priceAmount')!;
       if (negotiable) {
         priceCtrl.setValue(null);
         priceCtrl.disable();
@@ -77,7 +108,7 @@ export class ProductFormComponent implements OnInit {
     });
 
     if (this.form.get('negotiable')!.value) {
-      this.form.get('price')!.disable();
+      this.form.get('priceAmount')!.disable();
     }
   }
 
@@ -86,12 +117,12 @@ export class ProductFormComponent implements OnInit {
     this.isSubmitting = true;
 
     const v = this.form.getRawValue();
+    const priceAmount = v.priceAmount != null && v.priceAmount !== '' ? Number(v.priceAmount) : null;
     const dto: CreateProductDto | UpdateProductDto = {
       ownerAliasName: v.ownerAliasName,
       title: v.title,
       description: v.description || undefined,
-      price: v.negotiable ? undefined : (v.price ? Number(v.price) : undefined),
-      currency: 'BRL',
+      price: v.negotiable || priceAmount == null ? undefined : { price: priceAmount, currency: v.priceCurrency || 'BRL' },
       condition: v.condition,
       locationLabel: v.locationLabel || undefined,
       contactPhone: v.contactPhone || undefined,

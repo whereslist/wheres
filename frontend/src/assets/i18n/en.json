@@ -347,7 +347,13 @@
       "collapse": "Collapse",
       "viewProfile": "View profile",
       "viewFullProfile": "View full profile",
-      "close": "Close"
+      "close": "Close",
+      "type": {
+        "place": "Place",
+        "event": "Event",
+        "person": "Person",
+        "product": "Product"
+      }
     }
   },
   "favorites": {
@@ -902,7 +908,14 @@
       "addPhoto": "Add photo",
       "photoSuccess": "Photo added!",
       "photoRemoved": "Photo removed.",
-      "photoError": "Error processing photo."
+      "photoError": "Error processing photo.",
+      "ownerAlias": "Seller alias"
     }
+  },
+  "createProduct": {
+    "title": "Publish product",
+    "subtitle": "Fill in your product details",
+    "successMessage": "Product published successfully!",
+    "errorMessage": "Error publishing. Please try again."
   }
 }

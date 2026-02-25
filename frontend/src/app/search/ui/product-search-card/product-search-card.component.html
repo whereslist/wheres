@@ -1,32 +1,34 @@
-<div class="product-card" [class.sold]="isSold" (click)="cardClick.emit(result)">
-  <div class="photo-wrap">
-    @if (result.photoUrl) {
-      <img [src]="result.photoUrl" [alt]="result.name" />
-    } @else {
-      <div class="photo-placeholder">
-        <span class="material-icons">inventory_2</span>
-      </div>
-    }
+<app-search-card-base
+  [result]="result"
+  [compact]="compact"
+  [showPreviewButton]="showPreview"
+  [entityColor]="productColor"
+  [showAlias]="false"
+  [showEntityBadge]="showEntityBadge"
+  (cardClick)="onCardClick($event)"
+  (previewClick)="onPreviewClick($event)">
+
+  <!-- Product-specific details (always visible) -->
+  <div card-details class="product-details">
+    <div class="product-quick-info">
+      @if (price != null) {
+        <span class="product-price">
+          {{ price | currency:'BRL':'symbol':'1.0-2' }}
+        </span>
+      } @else {
+        <span class="product-price negotiable">{{ 'product.noPrice' | translate }}</span>
+      }
+      @if (condition) {
+        <span class="condition-badge" [class.new]="condition === 'NEW'">
+          {{ conditionKey | translate }}
+        </span>
+      }
+    </div>
     @if (isSold) {
-      <div class="sold-overlay">{{ 'product.status.sold' | translate }}</div>
-    }
-    @if (result.condition) {
-      <span class="condition-badge" [class.new]="result.condition === 'NEW'">
-        {{ conditionKey | translate }}
+      <span class="status-badge sold">
+        <mat-icon>sell</mat-icon>
+        {{ 'product.status.sold' | translate }}
       </span>
     }
   </div>
-  <div class="card-body">
-    <p class="product-title">{{ result.name }}</p>
-    @if (result.price != null) {
-      <p class="product-price">
-        {{ result.price | currency:'BRL':'symbol':'1.0-2' }}
-      </p>
-    } @else {
-      <p class="product-price negotiable">{{ 'product.noPrice' | translate }}</p>
-    }
-    @if (result.description) {
-      <p class="product-location">{{ result.description }}</p>
-    }
-  </div>
-</div>
+</app-search-card-base>

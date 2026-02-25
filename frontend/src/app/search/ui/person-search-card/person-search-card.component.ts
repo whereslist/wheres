@@ -29,6 +29,7 @@ export class PersonSearchCardComponent implements OnChanges {
   @Input() result!: PersonSearchResultDto | GeneralResponseDto;
   @Input() compact = false;
   @Input() showPreview = true;
+  @Input() showEntityBadge = false;
 
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();

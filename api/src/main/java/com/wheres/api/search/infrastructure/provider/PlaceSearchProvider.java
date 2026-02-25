@@ -46,6 +46,7 @@ public class PlaceSearchProvider implements SearchProvider<SearchPlaceResult> {
                 (String) source.get("aliasName"),
                 (String) source.get("photoUrl"),
                 (String) source.get("name"),
+                (String) source.get("description"),
                 (String) source.get("address"),
                 (String) source.get("category"),
                 rating,

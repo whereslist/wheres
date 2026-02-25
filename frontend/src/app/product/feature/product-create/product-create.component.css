@@ -1,11 +1,4 @@
-.create-container {
-  max-width: 640px;
-  margin: 32px auto;
-  padding: 0 16px;
-}
-
-h2 {
-  margin-bottom: 24px;
-  font-size: 22px;
-  font-weight: 700;
+.create-page {
+  max-width: 630px;
+  margin: auto;
 }

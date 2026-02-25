@@ -10,9 +10,11 @@ import { Title } from '@angular/platform-browser';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Subject, takeUntil } from 'rxjs';
 
-import { ProductService } from '../../../product/data-access/product.service';
-import { ProductResponse } from '../../../product/data-access/model/product.model';
-import { ProductCardComponent } from '../../../product/ui/product-card/product-card.component';
+import { SearchService } from '../../data-access/search.service';
+import { SearchGeneralResponseDto } from '../../data-access/model/search-general-response.dto';
+import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
+import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { ProductSearchCardComponent } from '../../ui/product-search-card/product-search-card.component';
 
 @Component({
   selector: 'app-products-search',
@@ -24,7 +26,7 @@ import { ProductCardComponent } from '../../../product/ui/product-card/product-c
     MatButtonModule,
     FormsModule,
     TranslateModule,
-    ProductCardComponent
+    ProductSearchCardComponent
   ],
   templateUrl: './products-search.component.html',
   styleUrl: './products-search.component.css'
@@ -32,15 +34,15 @@ import { ProductCardComponent } from '../../../product/ui/product-card/product-c
 export class ProductsSearchComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
-  private productService = inject(ProductService);
+  private searchService = inject(SearchService);
   private titleService = inject(Title);
+  private navigationService = inject(NavigationService);
   private translate = inject(TranslateService);
   private router = inject(Router);
 
-  products: ProductResponse[] = [];
-  totalHits = 0;
+  searchResponse: SearchGeneralResponseDto = { results: [], totalHits: 0 };
   query = '';
-  pageSize = 16;
+  pageSize = 12;
   currentPage = 0;
   isLoading = false;
 
@@ -62,15 +64,13 @@ export class ProductsSearchComponent implements OnInit, OnDestroy {
 
   executeSearch(): void {
     this.isLoading = true;
-    this.productService.search(this.query, this.currentPage, this.pageSize).subscribe({
-      next: page => {
-        this.products = page.content;
-        this.totalHits = page.totalElements;
+    this.searchService.searchWithFilters({ query: this.query || '', entityType: 'product' }, this.currentPage).subscribe({
+      next: response => {
+        this.searchResponse = response;
         this.isLoading = false;
       },
       error: () => {
-        this.products = [];
-        this.totalHits = 0;
+        this.searchResponse = { results: [], totalHits: 0 };
         this.isLoading = false;
       }
     });
@@ -96,7 +96,7 @@ export class ProductsSearchComponent implements OnInit, OnDestroy {
     this.executeSearch();
   }
 
-  onCardClick(product: ProductResponse): void {
-    this.router.navigate(['/p', product.slug]);
+  onCardClick(result: GeneralResponseDto): void {
+    this.navigationService.navigate('/p', result.aliasName);
   }
 }

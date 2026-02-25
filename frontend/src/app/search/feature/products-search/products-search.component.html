@@ -23,23 +23,27 @@
       <mat-icon class="loading-icon">hourglass_empty</mat-icon>
       <p>{{ 'search.products.searching' | translate }}</p>
     </div>
-  } @else if (products.length > 0) {
+  } @else if (searchResponse.results.length > 0) {
     <div class="results-section">
-      <p class="result-count">{{ totalHits }} {{ 'search.products.found' | translate }}</p>
+      <p class="result-count">{{ searchResponse.totalHits }} {{ 'search.products.found' | translate }}</p>
 
       <div class="results-grid">
-        @for (product of products; track product.slug) {
-          <app-product-card [product]="product" (click)="onCardClick(product)"></app-product-card>
+        @for (result of searchResponse.results; track result.aliasName) {
+          <app-product-search-card
+            [result]="result"
+            [showPreview]="true"
+            (cardClick)="onCardClick($event)">
+          </app-product-search-card>
         }
       </div>
 
-      @if (totalHits > pageSize) {
+      @if (searchResponse.totalHits > pageSize) {
         <div class="pagination-container">
           <mat-paginator
-            [length]="totalHits"
+            [length]="searchResponse.totalHits"
             [pageSize]="pageSize"
             [pageIndex]="currentPage"
-            [pageSizeOptions]="[16, 32, 64]"
+            [pageSizeOptions]="[12, 24, 48]"
             [hidePageSize]="true"
             (page)="onPageChange($event)"
             aria-label="Selecionar página">

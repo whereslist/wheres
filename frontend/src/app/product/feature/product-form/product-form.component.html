@@ -2,13 +2,16 @@
 
   <!-- Alias do vendedor -->
   <mat-form-field appearance="outline" class="full-width">
-    <mat-label>{{ 'product.form.title' | translate }}</mat-label>
-    <mat-icon matPrefix>label</mat-icon>
+    <mat-label>{{ 'product.form.ownerAlias' | translate }}</mat-label>
+    <mat-icon matPrefix>person</mat-icon>
     <input matInput formControlName="ownerAliasName"
            placeholder="Ex: johndoe"
-           [readOnly]="isEdit" />
+           [readonly]="isEdit" />
+    <mat-hint align="end">{{ form.get('ownerAliasName')?.value?.length || 0 }}/255</mat-hint>
     @if (form.get('ownerAliasName')?.hasError('required')) {
       <mat-error>Campo obrigatório</mat-error>
+    } @else if (form.get('ownerAliasName')?.hasError('maxlength')) {
+      <mat-error>Máximo 255 caracteres</mat-error>
     }
   </mat-form-field>
 
@@ -18,26 +21,26 @@
     <mat-icon matPrefix>inventory_2</mat-icon>
     <input matInput formControlName="title"
            [placeholder]="'product.form.titlePlaceholder' | translate" />
+    <mat-hint align="end">{{ form.get('title')?.value?.length || 0 }}/255</mat-hint>
     @if (form.get('title')?.hasError('required')) {
       <mat-error>Campo obrigatório</mat-error>
+    } @else if (form.get('title')?.hasError('maxlength')) {
+      <mat-error>Máximo 255 caracteres</mat-error>
     }
   </mat-form-field>
 
   <!-- Descrição -->
   <mat-form-field appearance="outline" class="full-width">
-    <mat-label>{{ 'product.form.description' | translate }}</mat-label>
+    <mat-label>{{ 'product.form.description' | translate }} <small>(opcional)</small></mat-label>
     <mat-icon matPrefix>notes</mat-icon>
     <textarea matInput formControlName="description" rows="4"></textarea>
   </mat-form-field>
 
   <!-- Preço -->
   <div class="price-row">
-    <mat-form-field appearance="outline" class="price-field">
-      <mat-label>{{ 'product.form.price' | translate }}</mat-label>
-      <mat-icon matPrefix>attach_money</mat-icon>
-      <input matInput type="number" min="0" formControlName="price"
-             [placeholder]="'product.form.pricePlaceholder' | translate" />
-    </mat-form-field>
+    @if (priceField) {
+      <app-control-money [formGroup]="form" [field]="priceField" class="price-field"></app-control-money>
+    }
     <mat-checkbox formControlName="negotiable" class="negotiable-check">
       {{ 'product.form.negotiable' | translate }}
     </mat-checkbox>
@@ -56,24 +59,38 @@
   <!-- Localização -->
   @if (showLocationField) {
   <mat-form-field appearance="outline" class="full-width">
-    <mat-label>{{ 'product.form.location' | translate }}</mat-label>
+    <mat-label>{{ 'product.form.location' | translate }} <small>(opcional)</small></mat-label>
     <mat-icon matPrefix>place</mat-icon>
     <input matInput formControlName="locationLabel"
            [placeholder]="'product.form.locationPlaceholder' | translate" />
+    <mat-hint align="end">{{ form.get('locationLabel')?.value?.length || 0 }}/255</mat-hint>
+    @if (form.get('locationLabel')?.hasError('maxlength')) {
+      <mat-error>Máximo 255 caracteres</mat-error>
+    }
   </mat-form-field>
   }
 
   <!-- Contato -->
   <mat-form-field appearance="outline" class="full-width">
-    <mat-label>{{ 'product.form.contactPhone' | translate }}</mat-label>
+    <mat-label>{{ 'product.form.contactPhone' | translate }} <small>(opcional)</small></mat-label>
     <mat-icon matPrefix>phone</mat-icon>
     <input matInput formControlName="contactPhone" placeholder="Ex: (11) 99999-9999" />
+    <mat-hint align="end">{{ form.get('contactPhone')?.value?.length || 0 }}/50</mat-hint>
+    @if (form.get('contactPhone')?.hasError('maxlength')) {
+      <mat-error>Máximo 50 caracteres</mat-error>
+    }
   </mat-form-field>
 
   <mat-form-field appearance="outline" class="full-width">
-    <mat-label>{{ 'product.form.contactEmail' | translate }}</mat-label>
+    <mat-label>{{ 'product.form.contactEmail' | translate }} <small>(opcional)</small></mat-label>
     <mat-icon matPrefix>email</mat-icon>
     <input matInput type="email" formControlName="contactEmail" placeholder="Ex: vendedor@email.com" />
+    <mat-hint align="end">{{ form.get('contactEmail')?.value?.length || 0 }}/255</mat-hint>
+    @if (form.get('contactEmail')?.hasError('maxlength')) {
+      <mat-error>Máximo 255 caracteres</mat-error>
+    } @else if (form.get('contactEmail')?.hasError('email')) {
+      <mat-error>E-mail inválido</mat-error>
+    }
   </mat-form-field>
 
   <!-- Toggles -->

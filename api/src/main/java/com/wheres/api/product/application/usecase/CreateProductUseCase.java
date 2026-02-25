@@ -35,6 +35,10 @@ public class CreateProductUseCase {
         UUID productId = UUID.randomUUID();
         String slug = generateSlug(dto.title(), productId.toString().substring(0, 6));
 
+        java.math.BigDecimal price = dto.price() != null ? dto.price().price() : null;
+        String currency = dto.price() != null && dto.price().currency() != null
+                ? dto.price().currency().getCurrencyCode() : "BRL";
+
         Product product = new Product(
                 productId,
                 slug,
@@ -42,8 +46,8 @@ public class CreateProductUseCase {
                 dto.ownerAliasName(),
                 dto.title(),
                 dto.description(),
-                dto.price(),
-                dto.currency(),
+                price,
+                currency,
                 dto.condition(),
                 ProductStatus.ACTIVE,
                 dto.locationLabel(),

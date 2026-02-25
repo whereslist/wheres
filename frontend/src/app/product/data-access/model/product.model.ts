@@ -1,14 +1,18 @@
 export type ProductCondition = 'NEW' | 'USED';
 export type ProductStatus = 'ACTIVE' | 'SOLD' | 'PAUSED';
 
+export interface PriceDto {
+  price: number;
+  currency: string;
+}
+
 export interface ProductResponse {
   slug: string;
   ownerAliasName: string;
   showSeller: boolean;
   title: string;
   description: string | null;
-  price: number | null;
-  currency: string;
+  price: PriceDto | null;
   condition: ProductCondition;
   status: ProductStatus;
   locationLabel: string | null;
@@ -23,8 +27,7 @@ export interface CreateProductDto {
   ownerAliasName: string;
   title: string;
   description?: string;
-  price?: number;
-  currency?: string;
+  price?: PriceDto;
   condition: ProductCondition;
   locationLabel?: string;
   contactPhone?: string;
@@ -37,8 +40,7 @@ export interface CreateProductDto {
 export interface UpdateProductDto {
   title?: string;
   description?: string;
-  price?: number | null;
-  currency?: string;
+  price?: PriceDto | null;
   condition?: ProductCondition;
   locationLabel?: string;
   contactPhone?: string;

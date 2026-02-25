@@ -61,8 +61,10 @@ export class CreateEventComponent {
           appearance: 'fill',
           iconPrefix: 'event',
           validators: [
-            { type: 'required' }
+            { type: 'required' },
+            { type: 'maxLength', value: 60 }
           ],
+          hintNumber: 60,
         },
         {
           name: 'description',
@@ -71,7 +73,11 @@ export class CreateEventComponent {
           hideLabel: true,
           iconPrefix: 'description',
           appearance: 'fill',
-          rows: 3
+          rows: 3,
+          validators: [
+            { type: 'maxLength', value: 150 }
+          ],
+          hintNumber: 150,
         },
         {
           name: 'eventType',

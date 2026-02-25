@@ -5,6 +5,7 @@ public record SearchPlaceResult(
         String aliasName,
         String photoUrl,
         String name,
+        String description,
         String address,
         String category,
         Float rating,

@@ -344,15 +344,15 @@ public class DevEventDataInitializer implements CommandLineRunner {
                         buildItem("The Waze Origin Story",
                                 "How a traffic jam in Tel Aviv became a $1.1B acquisition",
                                 k1Start, k1Start.plusMinutes(30), 0,
-                                List.of(participant("uriilevine", "Uri Levine"))),
+                                List.of(participant("urilevine", "Uri Levine"))),
                         buildItem("Fall in Love with the Problem",
                                 "The core framework: define the pain, validate the market, build the minimum",
                                 k1Start.plusMinutes(30), k1Start.plusHours(1).plusMinutes(15), 1,
-                                List.of(participant("uriilevine", "Uri Levine"))),
+                                List.of(participant("urilevine", "Uri Levine"))),
                         buildItem("Q&A",
                                 "Open questions from the audience",
                                 k1Start.plusHours(1).plusMinutes(15), k1End, 2,
-                                List.of(participant("uriilevine", "Uri Levine")))
+                                List.of(participant("urilevine", "Uri Levine")))
                 ));
             }
         }
@@ -374,19 +374,19 @@ public class DevEventDataInitializer implements CommandLineRunner {
                         buildItem("From Idea to First User",
                                 "The MVP mindset — ship fast, learn faster",
                                 k2Start, k2Start.plusMinutes(45), 0,
-                                List.of(participant("uriilevine", "Uri Levine"))),
+                                List.of(participant("urilevine", "Uri Levine"))),
                         buildItem("Growing Without a Map",
                                 "Scaling a two-sided marketplace with zero marketing budget",
                                 k2Start.plusMinutes(45), k2Start.plusHours(1).plusMinutes(30), 1,
-                                List.of(participant("uriilevine", "Uri Levine"))),
+                                List.of(participant("urilevine", "Uri Levine"))),
                         buildItem("The $1.1B Acquisition",
                                 "What Google bought — and what that process really looked like from the inside",
                                 k2Start.plusHours(1).plusMinutes(30), k2Start.plusHours(2).plusMinutes(15), 2,
-                                List.of(participant("uriilevine", "Uri Levine"))),
+                                List.of(participant("urilevine", "Uri Levine"))),
                         buildItem("What I Would Do Differently",
                                 "Honest reflection on mistakes, missed turns and better routes",
                                 k2Start.plusHours(2).plusMinutes(15), k2End, 3,
-                                List.of(participant("uriilevine", "Uri Levine")))
+                                List.of(participant("urilevine", "Uri Levine")))
                 ));
             }
         }
@@ -408,21 +408,21 @@ public class DevEventDataInitializer implements CommandLineRunner {
                         buildItem("What Uri Looks For in a Startup",
                                 "A 30-minute primer before the pitches begin",
                                 k3Start, k3Start.plusMinutes(30), 0,
-                                List.of(participant("uriilevine", "Uri Levine"))),
+                                List.of(participant("urilevine", "Uri Levine"))),
                         buildItem("Startup Pitches — Batch 1",
                                 "Five startups, five minutes each. Judges score in real time.",
                                 k3Start.plusMinutes(30), k3Start.plusHours(1).plusMinutes(30), 1,
-                                List.of(participant("uriilevine", "Uri Levine"),
+                                List.of(participant("urilevine", "Uri Levine"),
                                         participant(null, "Panel of Judges"))),
                         buildItem("Startup Pitches — Batch 2",
                                 "Five more startups battle for the top spot",
                                 k3Start.plusHours(1).plusMinutes(30), k3Start.plusHours(2).plusMinutes(30), 2,
-                                List.of(participant("uriilevine", "Uri Levine"),
+                                List.of(participant("urilevine", "Uri Levine"),
                                         participant(null, "Panel of Judges"))),
                         buildItem("Live Feedback & Winner Announcement",
                                 "Uri gives detailed feedback on each pitch and announces the winner",
                                 k3Start.plusHours(2).plusMinutes(30), k3Start.plusHours(3), 3,
-                                List.of(participant("uriilevine", "Uri Levine"))),
+                                List.of(participant("urilevine", "Uri Levine"))),
                         buildItem("Networking & Drinks",
                                 "Founders, investors and builders mingle",
                                 k3Start.plusHours(3), k3End, 4,
@@ -481,15 +481,15 @@ public class DevEventDataInitializer implements CommandLineRunner {
                         buildItem("Context: What Uri Is Working On Now",
                                 "A brief update on current investments and the problems he's obsessing over",
                                 qaStart, qaStart.plusMinutes(20), 0,
-                                List.of(participant("uriilevine", "Uri Levine"))),
+                                List.of(participant("urilevine", "Uri Levine"))),
                         buildItem("On Startups & Problem-Solving",
                                 "How to validate a problem, find early adopters and know when to pivot",
                                 qaStart.plusMinutes(20), qaStart.plusHours(1), 1,
-                                List.of(participant("uriilevine", "Uri Levine"))),
+                                List.of(participant("urilevine", "Uri Levine"))),
                         buildItem("Open Q&A",
                                 "Anything goes — fundraising, scaling, hiring, exits",
                                 qaStart.plusHours(1), qaStart.plusHours(2), 2,
-                                List.of(participant("uriilevine", "Uri Levine")))
+                                List.of(participant("urilevine", "Uri Levine")))
                 ));
             }
         }
@@ -771,7 +771,6 @@ public class DevEventDataInitializer implements CommandLineRunner {
         if (eventRepository.findByAliasName(aliasName).isPresent()) {
             return null;
         }
-
         Alias alias = Alias.builder()
                 .aliasName(aliasName)
                 .aliasType(AliasType.EVENT)
@@ -794,8 +793,13 @@ public class DevEventDataInitializer implements CommandLineRunner {
                 .build();
 
         Event saved = eventRepository.save(event);
-        logger.info("Created test event: {} with alias @{} at place @{}", name, aliasName,
-                place.getAliasName());
+        java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("events", aliasName, saved.getId(), "profile-photos");
+        if (!photos.isEmpty()) {
+            saved.getProfile().setPhotoUrl(photos.get(0));
+            saved = eventRepository.save(saved);
+        }
+        logger.info("Created test event: {} with alias @{} at place @{} (photos={})", name, aliasName,
+                place.getAliasName(), photos.size());
         return saved;
     }
 
@@ -805,7 +809,6 @@ public class DevEventDataInitializer implements CommandLineRunner {
         if (eventRepository.findByAliasName(aliasName).isPresent()) {
             return null;
         }
-
         Alias alias = Alias.builder()
                 .aliasName(aliasName)
                 .aliasType(AliasType.EVENT)
@@ -827,7 +830,12 @@ public class DevEventDataInitializer implements CommandLineRunner {
                 .build();
 
         Event saved = eventRepository.save(event);
-        logger.info("Created test event: {} with alias @{} (online)", name, aliasName);
+        java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("events", aliasName, saved.getId(), "profile-photos");
+        if (!photos.isEmpty()) {
+            saved.getProfile().setPhotoUrl(photos.get(0));
+            saved = eventRepository.save(saved);
+        }
+        logger.info("Created test event: {} with alias @{} (online) (photos={})", name, aliasName, photos.size());
         return saved;
     }
 
@@ -839,7 +847,6 @@ public class DevEventDataInitializer implements CommandLineRunner {
         if (eventRepository.findByAliasName(aliasName).isPresent()) {
             return null;
         }
-
         Alias alias = Alias.builder()
                 .aliasName(aliasName)
                 .aliasType(AliasType.EVENT)
@@ -871,7 +878,12 @@ public class DevEventDataInitializer implements CommandLineRunner {
                 .build();
 
         Event saved = eventRepository.save(event);
-        logger.info("Created test event: {} with alias @{} at {}", name, aliasName, formattedAddress);
+        java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("events", aliasName, saved.getId(), "profile-photos");
+        if (!photos.isEmpty()) {
+            saved.getProfile().setPhotoUrl(photos.get(0));
+            saved = eventRepository.save(saved);
+        }
+        logger.info("Created test event: {} with alias @{} at {} (photos={})", name, aliasName, formattedAddress, photos.size());
         return saved;
     }
 

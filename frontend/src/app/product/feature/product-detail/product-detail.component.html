@@ -44,9 +44,9 @@
           <h1 class="product-title">{{ product()!.title }}</h1>
 
           <div class="price-row">
-            @if (product()!.price != null) {
+            @if (product()!.price?.price != null) {
               <span class="price">
-                {{ product()!.price | currency:(product()!.currency ?? 'BRL'):'symbol':'1.0-2' }}
+                {{ product()!.price!.price | currency:product()!.price!.currency:'symbol':'1.0-2' }}
               </span>
             } @else {
               <span class="price negotiable">{{ 'product.noPrice' | translate }}</span>

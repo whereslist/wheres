@@ -1,8 +1,8 @@
-<div class="create-container">
-  <h2>{{ 'product.form.save' | translate }}</h2>
-  <app-product-form
-    [ownerAlias]="ownerAlias"
-    (formSubmit)="onSubmit($event)"
-    (cancel)="onCancel()">
-  </app-product-form>
+<div class="create-page">
+  <app-dynamic-page
+    [pageConfig]="pageConfig"
+    [formConfig]="formConfig"
+    [saveData]="saveData"
+    [onSuccess]="onSuccess">
+  </app-dynamic-page>
 </div>

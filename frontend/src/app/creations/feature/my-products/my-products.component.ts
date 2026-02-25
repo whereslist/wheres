@@ -59,7 +59,7 @@ export class MyProductsComponent implements OnInit {
     if (this.sortBy === 'name') {
       list.sort((a, b) => a.title.localeCompare(b.title));
     } else if (this.sortBy === 'price') {
-      list.sort((a, b) => (b.price ?? 0) - (a.price ?? 0));
+      list.sort((a, b) => (b.price?.price ?? 0) - (a.price?.price ?? 0));
     }
     // 'recent' keeps server order (already sorted by createdAt desc)
 

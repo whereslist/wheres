@@ -18,9 +18,9 @@
     <p class="card-title">{{ product.title }}</p>
 
     <div class="card-meta">
-      @if (product.price != null) {
+      @if (product.price?.price != null) {
         <span class="card-price">
-          {{ product.price | currency:(product.currency ?? 'BRL'):'symbol':'1.0-2' }}
+          {{ product.price!.price | currency:product.price!.currency:'symbol':'1.0-2' }}
         </span>
       } @else {
         <span class="card-price no-price">{{ 'product.noPrice' | translate }}</span>

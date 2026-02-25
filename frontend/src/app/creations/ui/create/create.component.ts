@@ -47,7 +47,7 @@ export class CreateComponent {
     } else if (this.selected == 'event') {
       this.navigationService.navigate('create/event');
     } else if (this.selected == 'product') {
-      this.navigationService.navigate('/produto/novo');
+      this.navigationService.navigate('/create/product');
     }
   }
 

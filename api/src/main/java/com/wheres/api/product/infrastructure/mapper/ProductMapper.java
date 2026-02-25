@@ -3,20 +3,38 @@ package com.wheres.api.product.infrastructure.mapper;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.product.infrastructure.persistence.ProductEntity;
 import com.wheres.api.product.infrastructure.persistence.ProductPhotoEntity;
+import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import java.math.BigDecimal;
 import java.util.Comparator;
+import java.util.Currency;
 import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface ProductMapper {
 
     @Mapping(target = "photoUrls", expression = "java(toPhotoUrls(entity.getPhotos()))")
+    @Mapping(target = "price", expression = "java(entity.getPrice() != null ? entity.getPrice().getPrice() : null)")
+    @Mapping(target = "currency", expression = "java(entity.getPrice() != null && entity.getPrice().getCurrency() != null ? entity.getPrice().getCurrency().getCurrencyCode() : null)")
     Product toDomain(ProductEntity entity);
 
+    @Mapping(target = "price", expression = "java(toPriceEmbeddable(domain.getPrice(), domain.getCurrency()))")
     @Mapping(target = "photos", ignore = true)
     ProductEntity toEntity(Product domain);
+
+    default PriceEmbeddable toPriceEmbeddable(BigDecimal price, String currencyCode) {
+        if (price == null) return null;
+        PriceEmbeddable pe = new PriceEmbeddable();
+        pe.setPrice(price);
+        try {
+            pe.setCurrency(Currency.getInstance(currencyCode != null ? currencyCode : "BRL"));
+        } catch (IllegalArgumentException ignored) {
+            pe.setCurrency(Currency.getInstance("BRL"));
+        }
+        return pe;
+    }
 
     default List<String> toPhotoUrls(List<ProductPhotoEntity> photos) {
         if (photos == null) return List.of();
