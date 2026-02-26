@@ -55,6 +55,8 @@ public class UpdateProductUseCase {
             product.setPrice(dto.price().price());
             if (dto.price().currency() != null) product.setCurrency(dto.price().currency().getCurrencyCode());
         }
+        if (dto.type() != null) product.setProductType(dto.type());
+        if (dto.priceUnit() != null) product.setPriceUnit(dto.priceUnit());
         if (dto.condition() != null) product.setCondition(dto.condition());
 
         if (dto.placeId() != null || (dto.placeAliasName() != null && !dto.placeAliasName().isBlank())) {

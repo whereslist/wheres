@@ -75,4 +75,12 @@ export class ReusableFormComponent implements OnChanges {
     this.photoSelected.emit(file);
   }
 
+  public isFieldHidden(field: FormFieldModel): boolean {
+    if (field.hide) return true;
+    if (field.hideWhen) {
+      return this.form?.get(field.hideWhen.field)?.value === field.hideWhen.value;
+    }
+    return false;
+  }
+
 }

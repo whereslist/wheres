@@ -2,10 +2,20 @@
   max-width: 640px;
   margin: 32px auto;
   padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-h2 {
-  margin-bottom: 24px;
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.page-header h2 {
+  margin: 0;
   font-size: 22px;
   font-weight: 700;
 }
@@ -14,19 +24,6 @@ h2 {
   display: flex;
   justify-content: center;
   padding: 64px 0;
-}
-
-.section-block {
-  margin-bottom: 28px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid #ebebeb;
-}
-
-.section-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: #222;
-  margin: 0 0 12px 0;
 }
 
 /* Photos */

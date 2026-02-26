@@ -3,13 +3,17 @@ package com.wheres.api.product.application.usecase;
 import com.wheres.api.account.domain.gateway.AccountGateway;
 import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.product.application.dto.CreateProductRequestDTO;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.product.domain.event.ProductSavedEvent;
+import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductStatus;
+import com.wheres.api.product.domain.model.ProductType;
 import com.wheres.api.product.domain.repository.ProductRepository;
+import com.wheres.api.shared.exception.RecordNotFoundException;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
@@ -23,24 +27,31 @@ public class CreateProductUseCase {
     private final ApplicationEventPublisher eventPublisher;
     private final PlaceRepository placeRepository;
     private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
+    private final PersonRepository personRepository;
 
     public CreateProductUseCase(
             ProductRepository productRepository,
             AccountGateway accountGateway,
             ApplicationEventPublisher eventPublisher,
             PlaceRepository placeRepository,
-            FindOrCreateAddressUseCase findOrCreateAddressUseCase) {
+            FindOrCreateAddressUseCase findOrCreateAddressUseCase,
+            PersonRepository personRepository) {
         this.productRepository = productRepository;
         this.accountGateway = accountGateway;
         this.eventPublisher = eventPublisher;
         this.placeRepository = placeRepository;
         this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
+        this.personRepository = personRepository;
     }
 
     public Product execute(CreateProductRequestDTO dto) {
         UUID accountId = accountGateway.getSessionAccount()
                 .orElseThrow(() -> new IllegalStateException("User must be authenticated"))
                 .getId();
+
+        String ownerAliasName = personRepository.findByAccountId(accountId)
+                .map(p -> p.getAliasName())
+                .orElseThrow(() -> new RecordNotFoundException("person for account " + accountId));
 
         UUID productId = UUID.randomUUID();
         String slug = generateSlug(dto.title(), productId.toString().substring(0, 6));
@@ -65,12 +76,14 @@ public class CreateProductUseCase {
                 productId,
                 slug,
                 accountId,
-                dto.ownerAliasName(),
+                ownerAliasName,
                 dto.title(),
                 dto.description(),
                 dto.additionalInfo(),
                 price,
                 currency,
+                dto.type() != null ? dto.type() : ProductType.SALE,
+                dto.priceUnit() != null ? dto.priceUnit() : PriceUnit.TOTAL,
                 dto.condition(),
                 ProductStatus.ACTIVE,
                 place,

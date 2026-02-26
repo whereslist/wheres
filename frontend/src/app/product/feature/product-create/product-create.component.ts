@@ -1,36 +1,33 @@
 import { Component, inject } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Observable, throwError, of } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ActivatedRoute, Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
-import { DynamicPageComponent } from '../../../page/ui/dynamic-page/dynamic-page.component';
 import { PageConfigModel } from '../../../page/data-access/model/page-config.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
+import { DynamicPageComponent } from '../../../page/ui/dynamic-page/dynamic-page.component';
+import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ProductService } from '../../data-access/product.service';
 import { CreateProductDto } from '../../data-access/model/product.model';
 import { CountryService } from '../../../country/data-access/country.service';
 import { RegionService } from '../../../region/data-access/region.service';
 import { LocationSearchService } from '../../../address/data-access/location-search.service';
-import { LocationResult } from '../../../address/data-access/model/location-result';
-import { NewAddressDto } from '../../../address/data-access/model/new-address.dto';
+import type { LocationResult } from '../../../address/data-access/model/location-result';
 
 @Component({
   selector: 'app-product-create',
-  imports: [DynamicPageComponent],
+  imports: [DynamicPageComponent, TranslateModule],
   templateUrl: './product-create.component.html',
   styleUrl: './product-create.component.css'
 })
 export class ProductCreateComponent {
-  private productService = inject(ProductService);
-  private router = inject(Router);
-  private route = inject(ActivatedRoute);
-  private snackBar = inject(MatSnackBar);
-  private translate = inject(TranslateService);
+
   private countryService = inject(CountryService);
   private regionService = inject(RegionService);
   private locationSearchService = inject(LocationSearchService);
-
-  readonly ownerAlias = this.route.snapshot.queryParamMap.get('alias') ?? '';
+  private translate = inject(TranslateService);
+  private productService = inject(ProductService);
+  private navigationService = inject(NavigationService);
+  private snackBar = inject(MatSnackBar);
 
   public get pageConfig(): PageConfigModel {
     return {
@@ -44,76 +41,90 @@ export class ProductCreateComponent {
     return {
       fields: [
         {
-          name: 'ownerAliasName',
-          type: 'text',
-          label: this.translate.instant('product.form.ownerAlias'),
-          hideLabel: true,
-          iconPrefix: 'person',
-          appearance: 'fill',
-          defaultValue: this.ownerAlias,
-          validators: [
-            { type: 'required' },
-            { type: 'maxLength', value: 255 }
-          ],
-          hintNumber: 255,
-        },
-        {
           name: 'title',
           type: 'text',
           label: this.translate.instant('product.form.title'),
-          hideLabel: true,
           iconPrefix: 'inventory_2',
           appearance: 'fill',
-          validators: [
-            { type: 'required' },
-            { type: 'maxLength', value: 255 }
-          ],
+          hideLabel: true,
+          validators: [{ type: 'required' }, { type: 'maxLength', value: 255 }],
           hintNumber: 255,
         },
         {
-          name: 'description',
-          type: 'textarea',
-          label: this.translate.instant('product.form.description'),
-          hideLabel: true,
-          iconPrefix: 'notes',
-          appearance: 'fill',
-          rows: 4,
-        },
-        {
-          name: 'additionalInfo',
-          type: 'textarea',
-          label: this.translate.instant('product.form.additionalInfo'),
-          hideLabel: true,
-          iconPrefix: 'info_outline',
-          appearance: 'fill',
-          placeholder: this.translate.instant('product.form.additionalInfoPlaceholder'),
-          rows: 4,
-        },
-        {
-          name: 'price',
-          type: 'money',
-          label: this.translate.instant('product.form.price'),
-          appearance: 'fill',
-          priceControlName: 'priceAmount',
-          currencyControlName: 'priceCurrency',
-          currencies: [
-            { value: 'BRL', label: 'R$ - BRL' },
-            { value: 'USD', label: '$ - USD' },
-            { value: 'EUR', label: '€ - EUR' }
+          name: 'type',
+          type: 'toggle-group',
+          label: this.translate.instant('product.form.type'),
+          defaultValue: 'SALE',
+          options: [
+            { value: 'SALE', label: this.translate.instant('product.type.sale') },
+            { value: 'RENT', label: this.translate.instant('product.type.rent') },
+            { value: 'OFFER', label: this.translate.instant('product.type.offer') },
           ],
-          defaultValue: { price: '', currency: 'BRL' },
-          hintText: this.translate.instant('product.form.negotiable'),
+          validators: [{ type: 'required' }],
+        },
+        {
+          name: 'priceUnit',
+          type: 'toggle-group',
+          label: this.translate.instant('product.form.priceUnit'),
+          defaultValue: 'TOTAL',
+          disabled: true,
+          enableWhen: { field: 'type', value: 'RENT' },
+          hintText: this.translate.instant('product.form.priceUnitHint'),
+          options: [
+            { value: 'TOTAL', label: this.translate.instant('product.priceUnit.total') },
+            { value: 'MONTHLY', label: this.translate.instant('product.priceUnit.monthly') },
+            { value: 'DAILY', label: this.translate.instant('product.priceUnit.daily') },
+            { value: 'HOURLY', label: this.translate.instant('product.priceUnit.hourly') },
+          ],
         },
         {
           name: 'condition',
           type: 'toggle-group',
           label: this.translate.instant('product.form.condition'),
+          defaultValue: 'USED',
           options: [
             { value: 'NEW', label: this.translate.instant('product.condition.new') },
-            { value: 'USED', label: this.translate.instant('product.condition.used') }
+            { value: 'USED', label: this.translate.instant('product.condition.used') },
           ],
-          defaultValue: 'USED',
           validators: [{ type: 'required' }],
+        },
+        {
+          name: 'price',
+          type: 'money',
+          label: this.translate.instant('product.form.price'),
+          priceControlName: 'priceAmount',
+          currencyControlName: 'priceCurrency',
+          hideWhen: { field: 'negotiable', value: true },
+          currencies: [
+            { value: 'BRL', label: 'R$ - BRL' },
+            { value: 'USD', label: '$ - USD' },
+            { value: 'EUR', label: '€ - EUR' },
+          ],
+        },
+        {
+          name: 'negotiable',
+          type: 'checkbox',
+          label: this.translate.instant('product.form.negotiable'),
+        },
+        {
+          name: 'description',
+          type: 'textarea',
+          label: this.translate.instant('product.form.description'),
+          iconPrefix: 'notes',
+          appearance: 'fill',
+          hideLabel: true,
+          rows: 2,
+          validators: [{ type: 'maxLength', value: 150 }],
+          hintNumber: 150,
+        },
+        {
+          name: 'additionalInfo',
+          type: 'textarea',
+          label: this.translate.instant('product.form.additionalInfo'),
+          iconPrefix: 'info_outline',
+          appearance: 'fill',
+          hideLabel: true,
+          rows: 4,
         },
         {
           name: 'country',
@@ -122,11 +133,7 @@ export class ProductCreateComponent {
           iconPrefix: 'flag',
           appearance: 'fill',
           row: 'location-row',
-          containerClass: 'field-container',
-          dataSource: {
-            type: 'remote',
-            load: () => this.countryService.list()
-          },
+          dataSource: { type: 'remote', load: () => this.countryService.list() },
           trackBy: 'countryCode',
           displayBy: 'name',
           hintText: this.translate.instant('createPlace.locationHint'),
@@ -142,11 +149,11 @@ export class ProductCreateComponent {
           dependsOn: 'country',
           dataSource: {
             type: 'remote',
-            load: (dependencies?: { [key: string]: any }) => {
-              const country = dependencies?.['country'];
-              if (!country || !country.countryCode) return of([]);
-              return this.regionService.listByCountry(country.countryCode);
-            }
+            load: (deps?: { [key: string]: any }) => {
+              const c = deps?.['country'];
+              if (!c?.countryCode) return of([]);
+              return this.regionService.listByCountry(c.countryCode);
+            },
           },
           trackBy: 'regionShortCode',
           displayBy: 'name',
@@ -157,13 +164,16 @@ export class ProductCreateComponent {
           label: this.translate.instant('product.form.location'),
           iconPrefix: 'place',
           appearance: 'fill',
-          dependsOn: ['country', 'region'],
           disabled: true,
+          dependsOn: ['country', 'region'],
           placeholder: this.translate.instant('product.form.locationPlaceholder'),
           dataSource: {
             type: 'remote-search',
-            search: (query: string, dependencies?: { [key: string]: any }) =>
-              this.searchUnifiedLocations(query, dependencies)
+            search: (query: string, deps?: { [key: string]: any }) => {
+              const countryCodeAlpha2 = deps?.['country']?.countryCodeAlpha2;
+              const regionShortCode = deps?.['region']?.regionShortCode;
+              return this.locationSearchService.searchUnified(query, countryCodeAlpha2, regionShortCode);
+            },
           },
           trackBy: 'fullAddress',
           displayBy: 'fullAddress',
@@ -174,6 +184,7 @@ export class ProductCreateComponent {
           label: this.translate.instant('product.form.contactPhone'),
           iconPrefix: 'phone',
           appearance: 'fill',
+          hideLabel: true,
           validators: [{ type: 'maxLength', value: 50 }],
           hintNumber: 50,
         },
@@ -183,60 +194,56 @@ export class ProductCreateComponent {
           label: this.translate.instant('product.form.contactEmail'),
           iconPrefix: 'email',
           appearance: 'fill',
-          validators: [
-            { type: 'maxLength', value: 255 },
-            { type: 'email' }
-          ],
+          hideLabel: true,
+          validators: [{ type: 'maxLength', value: 255 }, { type: 'email' }],
           hintNumber: 255,
         },
         {
           name: 'showSeller',
           type: 'checkbox',
           label: this.translate.instant('product.form.showSeller'),
-          iconPrefix: 'visibility',
           defaultValue: true,
         },
         {
           name: 'listedOnProfile',
           type: 'checkbox',
           label: this.translate.instant('product.form.listOnProfile'),
-          iconPrefix: 'list',
           defaultValue: true,
         },
       ]
     };
   }
 
-  private searchUnifiedLocations(query: string, dependencies?: { [key: string]: any }): Observable<LocationResult[]> {
-    const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2;
-    const regionShortCode = dependencies?.['region']?.regionShortCode;
-    return this.locationSearchService.searchUnified(query, countryCodeAlpha2, regionShortCode);
-  }
-
   public saveData = (data: any): Observable<any> => {
-    const dto: CreateProductDto = this.transformFormData(data);
-    return this.productService.create(dto);
+    try {
+      const dto = this.transformFormData(data);
+      return this.productService.create(dto);
+    } catch (err) {
+      return throwError(() => err);
+    }
+  };
+
+  public onSuccess = () => {
+    this.snackBar.open(this.translate.instant('createProduct.successMessage'), 'Ok');
+    this.navigationService.navigate('/feed');
   };
 
   private transformFormData(data: any): CreateProductDto {
     const location: LocationResult | null = data?.location ?? null;
     let placeAliasName: string | undefined;
-    let addressDto: NewAddressDto | undefined;
+    let addressDto: any | undefined;
 
-    if (location) {
+    if (location && typeof location === 'object') {
       if (location.isPlace && location.placeAliasName) {
         placeAliasName = location.placeAliasName;
-      } else if (!location.isPlace && location.geocodingData) {
-        const country = data?.country;
-        const region = data?.region;
-        addressDto = {
-          ...location.geocodingData,
-          countryCode: country?.countryCode ?? location.geocodingData?.countryCode,
-          regionCode: region?.regionShortCode ?? location.geocodingData?.regionCode,
-          latitude: location.latitude,
-          longitude: location.longitude,
-          formattedAddress: location.fullAddress,
-        };
+      } else if (location.geocodingData) {
+        addressDto = this.locationSearchService.buildAddressDto(
+          location.geocodingData, data?.country?.countryCode, data?.region?.regionShortCode
+        );
+      } else if ((location as any).featureType) {
+        addressDto = this.locationSearchService.buildAddressDto(
+          location as any, data?.country?.countryCode, data?.region?.regionShortCode
+        );
       }
     }
 
@@ -245,11 +252,14 @@ export class ProductCreateComponent {
       : null;
 
     return {
-      ownerAliasName: data.ownerAliasName,
       title: data.title,
       description: data.description || undefined,
       additionalInfo: data.additionalInfo || undefined,
-      price: priceAmount != null ? { price: priceAmount, currency: data.priceCurrency || 'BRL' } : undefined,
+      price: !data.negotiable && priceAmount != null
+        ? { price: priceAmount, currency: data.priceCurrency || 'BRL' }
+        : undefined,
+      type: data.type || 'SALE',
+      priceUnit: data.type === 'RENT' ? (data.priceUnit || 'MONTHLY') : undefined,
       condition: data.condition || 'USED',
       placeAliasName,
       address: addressDto,
@@ -260,9 +270,4 @@ export class ProductCreateComponent {
       photoUrls: [],
     };
   }
-
-  public onSuccess = () => {
-    this.snackBar.open(this.translate.instant('createProduct.successMessage'), 'Ok');
-    this.router.navigate(['/feed']);
-  };
 }

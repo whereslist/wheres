@@ -47,6 +47,8 @@ public class ProductPresenter {
                 product.getDescription(),
                 product.getAdditionalInfo(),
                 price,
+                product.getProductType(),
+                product.getPriceUnit(),
                 product.getCondition(),
                 product.getStatus(),
                 product.getPlaceAliasName(),

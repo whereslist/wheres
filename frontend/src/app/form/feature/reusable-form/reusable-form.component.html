@@ -1,7 +1,7 @@
 @for (row of fieldRows; track $index) {
 <div class="form-row">
   @for (field of row; track field.name) {
-  @if (!field.hide) {
+  @if (!isFieldHidden(field)) {
   <div [class]="field.containerClass || 'field-container'">
     @switch (field.type) {
     @case ('text') {

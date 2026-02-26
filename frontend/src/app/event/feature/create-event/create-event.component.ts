@@ -73,7 +73,7 @@ export class CreateEventComponent {
           hideLabel: true,
           iconPrefix: 'description',
           appearance: 'fill',
-          rows: 3,
+          rows: 2,
           validators: [
             { type: 'maxLength', value: 150 }
           ],

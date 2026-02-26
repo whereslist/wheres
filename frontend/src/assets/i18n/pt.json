@@ -876,6 +876,17 @@
       "sold": "Vendido",
       "paused": "Pausado"
     },
+    "type": {
+      "sale": "Venda",
+      "rent": "Aluguel",
+      "offer": "Oferta"
+    },
+    "priceUnit": {
+      "total": "Total",
+      "monthly": "Por mês",
+      "daily": "Por dia",
+      "hourly": "Por hora"
+    },
     "noPrice": "A combinar",
     "contact": "Como entrar em contato",
     "viewSeller": "Ver perfil do vendedor",
@@ -889,8 +900,8 @@
     "form": {
       "title": "Título",
       "titlePlaceholder": "Ex: iPhone 15 Pro 128GB",
-      "description": "Descrição",
-      "additionalInfo": "Informações adicionais",
+      "description": "Descrição (Opcional)",
+      "additionalInfo": "Informações adicionais (Opcional)",
       "additionalInfoPlaceholder": "Ex: retira em mãos, informações sobre garantia, estado de conservação...",
       "price": "Preço",
       "pricePlaceholder": "Ex: 3500",
@@ -906,12 +917,22 @@
       "saveEdit": "Salvar alterações",
       "cancel": "Cancelar",
       "changeStatus": "Alterar status",
+      "type": "Tipo",
+      "priceUnit": "Período",
+      "priceUnitHint": "Aplicável apenas quando o tipo for Aluguel",
       "photos": "Fotos",
       "addPhoto": "Adicionar foto",
       "photoSuccess": "Foto adicionada!",
       "photoRemoved": "Foto removida.",
-      "photoError": "Erro ao processar foto.",
-      "ownerAlias": "Alias do vendedor"
+      "photoError": "Erro ao processar foto."
+    },
+    "edit": {
+      "title": "Editar produto",
+      "sectionListing": "Tipo e condição",
+      "sectionBasicInfo": "Informações básicas",
+      "sectionPrice": "Preço",
+      "sectionContact": "Contato",
+      "sectionVisibility": "Visibilidade"
     }
   },
   "createProduct": {

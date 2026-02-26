@@ -1,8 +1,10 @@
 package com.wheres.api.product.application.dto;
 
 import com.wheres.api.address.application.dto.AddressResponseDTO;
+import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
+import com.wheres.api.product.domain.model.ProductType;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 
 import java.time.LocalDate;
@@ -16,6 +18,8 @@ public record ProductResponseDTO(
         String description,
         String additionalInfo,
         PriceDTO price,
+        ProductType type,
+        PriceUnit priceUnit,
         ProductCondition condition,
         ProductStatus status,
         String placeAliasName,

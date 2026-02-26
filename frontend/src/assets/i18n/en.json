@@ -877,6 +877,17 @@
       "sold": "Sold",
       "paused": "Paused"
     },
+    "type": {
+      "sale": "Sale",
+      "rent": "Rent",
+      "offer": "Offer"
+    },
+    "priceUnit": {
+      "total": "Total",
+      "monthly": "Per month",
+      "daily": "Per day",
+      "hourly": "Per hour"
+    },
     "noPrice": "Price negotiable",
     "contact": "How to get in touch",
     "viewSeller": "View seller profile",
@@ -890,8 +901,8 @@
     "form": {
       "title": "Title",
       "titlePlaceholder": "E.g. iPhone 15 Pro 128GB",
-      "description": "Description",
-      "additionalInfo": "Additional information",
+      "description": "Description (optional)",
+      "additionalInfo": "Additional information (optional)",
       "additionalInfoPlaceholder": "E.g. pickup only, warranty details, accessories included...",
       "price": "Price",
       "pricePlaceholder": "E.g. 3500",
@@ -907,12 +918,22 @@
       "saveEdit": "Save changes",
       "cancel": "Cancel",
       "changeStatus": "Change status",
+      "type": "Type",
+      "priceUnit": "Period",
+      "priceUnitHint": "Applies only when type is Rent",
       "photos": "Photos",
       "addPhoto": "Add photo",
       "photoSuccess": "Photo added!",
       "photoRemoved": "Photo removed.",
-      "photoError": "Error processing photo.",
-      "ownerAlias": "Seller alias"
+      "photoError": "Error processing photo."
+    },
+    "edit": {
+      "title": "Edit product",
+      "sectionListing": "Type & Condition",
+      "sectionBasicInfo": "Basic Information",
+      "sectionPrice": "Price",
+      "sectionContact": "Contact",
+      "sectionVisibility": "Visibility"
     }
   },
   "createProduct": {

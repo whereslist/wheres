@@ -2,8 +2,10 @@ package com.wheres.api.product.domain.entity;
 
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
+import com.wheres.api.product.domain.model.ProductType;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -29,6 +31,9 @@ public class Product {
 
     private BigDecimal price;
     private String currency;
+
+    private ProductType productType;
+    private PriceUnit priceUnit;
 
     private ProductCondition condition;
     private ProductStatus status;
@@ -56,6 +61,8 @@ public class Product {
             String additionalInfo,
             BigDecimal price,
             String currency,
+            ProductType productType,
+            PriceUnit priceUnit,
             ProductCondition condition,
             ProductStatus status,
             Place place,
@@ -81,6 +88,8 @@ public class Product {
         this.additionalInfo = additionalInfo;
         this.price = price;
         this.currency = currency != null ? currency : "BRL";
+        this.productType = productType != null ? productType : ProductType.SALE;
+        this.priceUnit = priceUnit != null ? priceUnit : PriceUnit.TOTAL;
         this.condition = condition;
         this.status = status != null ? status : ProductStatus.ACTIVE;
         this.place = place;

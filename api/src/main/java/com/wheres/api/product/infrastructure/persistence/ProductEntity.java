@@ -2,8 +2,10 @@ package com.wheres.api.product.infrastructure.persistence;
 
 import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
+import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
+import com.wheres.api.product.domain.model.ProductType;
 import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import jakarta.persistence.*;
 import lombok.*;
@@ -51,6 +53,14 @@ public class ProductEntity {
             @AttributeOverride(name = "currency", column = @Column(name = "currency", length = 3))
     })
     private PriceEmbeddable price;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "product_type", nullable = false, length = 10)
+    private ProductType productType = ProductType.SALE;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "price_unit", nullable = false, length = 10)
+    private PriceUnit priceUnit = PriceUnit.TOTAL;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)

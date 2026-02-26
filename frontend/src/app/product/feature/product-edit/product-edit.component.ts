@@ -7,20 +7,21 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Observable, tap } from 'rxjs';
 import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
-import { ProductFormComponent } from '../product-form/product-form.component';
+import { EditSectionComponent } from '../../../shared/ui/edit-section/edit-section.component';
+import { EditAddressSectionComponent } from '../../../address/feature/edit-address-section/edit-address-section.component';
 import { ProductService } from '../../data-access/product.service';
 import { ProductResponse, UpdateProductDto } from '../../data-access/model/product.model';
-import { EditAddressSectionComponent } from '../../../address/feature/edit-address-section/edit-address-section.component';
+import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
 
 @Component({
   selector: 'app-product-edit',
   imports: [
-    ProductFormComponent,
+    EditSectionComponent,
+    EditAddressSectionComponent,
     MatProgressSpinnerModule,
     MatButtonModule,
     MatIconModule,
     TranslateModule,
-    EditAddressSectionComponent,
     DragDropModule
   ],
   templateUrl: './product-edit.component.html',
@@ -55,21 +56,278 @@ export class ProductEditComponent implements OnInit {
     });
   }
 
-  onSubmit(dto: UpdateProductDto | any): void {
-    this.productService.update(this.slug, dto as UpdateProductDto).subscribe({
-      next: (updated) => {
-        this.snackBar.open(this.translate.instant('product.form.saveEdit'), 'Ok', { duration: 3000 });
-        this.router.navigate(['/p', updated.slug]);
-      },
-      error: () => {
-        this.snackBar.open('Erro ao salvar produto. Tente novamente.', 'Ok', { duration: 4000 });
-      }
-    });
-  }
-
-  onCancel(): void {
+  onBack(): void {
     this.router.navigate(['/p', this.slug]);
   }
+
+  // ── Section: Tipo e condição ──────────────────────────────────────────────
+
+  get listingFormConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'type',
+          type: 'toggle-group',
+          label: this.translate.instant('product.form.type'),
+          options: [
+            { value: 'SALE', label: this.translate.instant('product.type.sale') },
+            { value: 'RENT', label: this.translate.instant('product.type.rent') },
+            { value: 'OFFER', label: this.translate.instant('product.type.offer') },
+          ],
+          validators: [{ type: 'required' }],
+        },
+        {
+          name: 'priceUnit',
+          type: 'toggle-group',
+          label: this.translate.instant('product.form.priceUnit'),
+          defaultValue: 'TOTAL',
+          disabled: true,
+          enableWhen: { field: 'type', value: 'RENT' },
+          hintText: this.translate.instant('product.form.priceUnitHint'),
+          options: [
+            { value: 'TOTAL', label: this.translate.instant('product.priceUnit.total') },
+            { value: 'MONTHLY', label: this.translate.instant('product.priceUnit.monthly') },
+            { value: 'DAILY', label: this.translate.instant('product.priceUnit.daily') },
+            { value: 'HOURLY', label: this.translate.instant('product.priceUnit.hourly') },
+          ],
+        },
+        {
+          name: 'condition',
+          type: 'toggle-group',
+          label: this.translate.instant('product.form.condition'),
+          options: [
+            { value: 'NEW', label: this.translate.instant('product.condition.new') },
+            { value: 'USED', label: this.translate.instant('product.condition.used') },
+          ],
+          validators: [{ type: 'required' }],
+        },
+      ]
+    };
+  }
+
+  get listingData() {
+    const p = this.product();
+    if (!p) return undefined;
+    return { type: p.type, priceUnit: p.priceUnit ?? 'TOTAL', condition: p.condition };
+  }
+
+  saveListing = (data: any): Observable<any> => {
+    const dto: UpdateProductDto = {
+      type: data.type,
+      priceUnit: data.type === 'RENT' ? data.priceUnit : undefined,
+      condition: data.condition,
+    };
+    return this.productService.update(this.slug, dto).pipe(
+      tap(updated => this.product.set(updated))
+    );
+  };
+
+  // ── Section: Preço ────────────────────────────────────────────────────────
+
+  get priceFormConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'price',
+          type: 'money',
+          label: this.translate.instant('product.form.price'),
+          priceControlName: 'priceAmount',
+          currencyControlName: 'priceCurrency',
+          hideWhen: { field: 'negotiable', value: true },
+          currencies: [
+            { value: 'BRL', label: 'R$ - BRL' },
+            { value: 'USD', label: '$ - USD' },
+            { value: 'EUR', label: '€ - EUR' },
+          ],
+        },
+        {
+          name: 'negotiable',
+          type: 'checkbox',
+          label: this.translate.instant('product.form.negotiable'),
+        },
+      ]
+    };
+  }
+
+  get priceData() {
+    const p = this.product();
+    if (!p) return undefined;
+    return {
+      negotiable: p.price == null,
+      priceAmount: p.price?.price ?? null,
+      priceCurrency: p.price?.currency ?? 'BRL',
+    };
+  }
+
+  savePrice = (data: any): Observable<any> => {
+    const priceAmount = data.priceAmount != null && String(data.priceAmount).trim() !== ''
+      ? Number(data.priceAmount) : null;
+    const dto: UpdateProductDto = {
+      price: !data.negotiable && priceAmount != null
+        ? { price: priceAmount, currency: data.priceCurrency || 'BRL' }
+        : undefined,
+    };
+    return this.productService.update(this.slug, dto).pipe(
+      tap(updated => this.product.set(updated))
+    );
+  };
+
+  // ── Section: Informações básicas ─────────────────────────────────────────
+
+  get basicInfoFormConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'title',
+          type: 'text',
+          label: this.translate.instant('product.form.title'),
+          iconPrefix: 'inventory_2',
+          appearance: 'fill',
+          hideLabel: true,
+          validators: [{ type: 'required' }, { type: 'maxLength', value: 255 }],
+          hintNumber: 255,
+        },
+        {
+          name: 'description',
+          type: 'textarea',
+          label: this.translate.instant('product.form.description'),
+          iconPrefix: 'notes',
+          appearance: 'fill',
+          hideLabel: true,
+          rows: 3,
+          validators: [{ type: 'maxLength', value: 150 }],
+          hintNumber: 150,
+        },
+        {
+          name: 'additionalInfo',
+          type: 'textarea',
+          label: this.translate.instant('product.form.additionalInfo'),
+          iconPrefix: 'info_outline',
+          appearance: 'fill',
+          hideLabel: true,
+          rows: 4,
+        },
+      ]
+    };
+  }
+
+  get basicInfoData() {
+    const p = this.product();
+    if (!p) return undefined;
+    return { title: p.title, description: p.description ?? '', additionalInfo: p.additionalInfo ?? '' };
+  }
+
+  saveBasicInfo = (data: any): Observable<any> => {
+    const dto: UpdateProductDto = {
+      title: data.title,
+      description: data.description || undefined,
+      additionalInfo: data.additionalInfo || undefined,
+    };
+    return this.productService.update(this.slug, dto).pipe(
+      tap(updated => this.product.set(updated))
+    );
+  };
+
+  // ── Section: Contato ──────────────────────────────────────────────────────
+
+  get contactFormConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'contactPhone',
+          type: 'text',
+          label: this.translate.instant('product.form.contactPhone'),
+          iconPrefix: 'phone',
+          appearance: 'fill',
+          hideLabel: true,
+          validators: [{ type: 'maxLength', value: 50 }],
+          hintNumber: 50,
+        },
+        {
+          name: 'contactEmail',
+          type: 'text',
+          label: this.translate.instant('product.form.contactEmail'),
+          iconPrefix: 'email',
+          appearance: 'fill',
+          hideLabel: true,
+          validators: [{ type: 'maxLength', value: 255 }, { type: 'email' }],
+          hintNumber: 255,
+        },
+      ]
+    };
+  }
+
+  get contactData() {
+    const p = this.product();
+    if (!p) return undefined;
+    return { contactPhone: p.contactPhone ?? '', contactEmail: p.contactEmail ?? '' };
+  }
+
+  saveContact = (data: any): Observable<any> => {
+    const dto: UpdateProductDto = {
+      contactPhone: data.contactPhone || undefined,
+      contactEmail: data.contactEmail || undefined,
+    };
+    return this.productService.update(this.slug, dto).pipe(
+      tap(updated => this.product.set(updated))
+    );
+  };
+
+  // ── Section: Visibilidade ─────────────────────────────────────────────────
+
+  get visibilityFormConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'status',
+          type: 'toggle-group',
+          label: this.translate.instant('product.form.changeStatus'),
+          options: [
+            { value: 'ACTIVE', label: this.translate.instant('product.status.active') },
+            { value: 'SOLD', label: this.translate.instant('product.status.sold') },
+            { value: 'PAUSED', label: this.translate.instant('product.status.paused') },
+          ],
+        },
+        {
+          name: 'showSeller',
+          type: 'checkbox',
+          label: this.translate.instant('product.form.showSeller'),
+          defaultValue: true,
+        },
+        {
+          name: 'listedOnProfile',
+          type: 'checkbox',
+          label: this.translate.instant('product.form.listOnProfile'),
+          defaultValue: true,
+        },
+      ]
+    };
+  }
+
+  get visibilityData() {
+    const p = this.product();
+    if (!p) return undefined;
+    return { status: p.status, showSeller: p.showSeller, listedOnProfile: p.listedOnProfile };
+  }
+
+  saveVisibility = (data: any): Observable<any> => {
+    const dto: UpdateProductDto = {
+      status: data.status,
+      showSeller: data.showSeller,
+      listedOnProfile: data.listedOnProfile,
+    };
+    return this.productService.update(this.slug, dto).pipe(
+      tap(updated => this.product.set(updated))
+    );
+  };
+
+  // ── Common success ─────────────────────────────────────────────────────────
+
+  onSectionSuccess = () => {
+    this.snackBar.open(this.translate.instant('product.form.saveEdit'), 'Ok', { duration: 3000 });
+  };
+
+  // ── Photos ────────────────────────────────────────────────────────────────
 
   triggerPhotoUpload(): void {
     this.photoInput?.nativeElement.click();
@@ -116,6 +374,8 @@ export class ProductEditComponent implements OnInit {
       }
     });
   }
+
+  // ── Location ──────────────────────────────────────────────────────────────
 
   saveAddress = (dto: any): Observable<any> => {
     const updateDto: UpdateProductDto = dto.placeAliasName

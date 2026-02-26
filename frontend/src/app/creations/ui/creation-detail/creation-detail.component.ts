@@ -191,7 +191,7 @@ export class CreationDetailComponent implements OnInit {
 
   onEditClick(item: CreationCardData, section: CreationSection): void {
     if (section.type === 'products') {
-      this.navigationService.navigate('/p', item.aliasName, 'editar');
+      this.navigationService.navigate('/my-creations/products', item.aliasName);
     } else if (section.type === 'places') {
       const originalPlace = section.originalItems.find(
         (p: PlaceResponse) => p.aliasName === item.aliasName

@@ -5,9 +5,12 @@ import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.product.domain.entity.Product;
+import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
+import com.wheres.api.product.domain.model.ProductType;
 import com.wheres.api.product.domain.repository.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,7 +18,10 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.math.BigDecimal;
 import java.util.UUID;
@@ -30,13 +36,20 @@ public class DevProductInitializer implements CommandLineRunner {
     private final ProductRepository productRepository;
     private final AccountRepository accountRepository;
     private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
+    private final PersonRepository personRepository;
+    private final TransactionTemplate requiresNewTx;
 
     public DevProductInitializer(ProductRepository productRepository,
                                  AccountRepository accountRepository,
-                                 FindOrCreateAddressUseCase findOrCreateAddressUseCase) {
+                                 FindOrCreateAddressUseCase findOrCreateAddressUseCase,
+                                 PersonRepository personRepository,
+                                 PlatformTransactionManager transactionManager) {
         this.productRepository = productRepository;
         this.accountRepository = accountRepository;
         this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
+        this.personRepository = personRepository;
+        this.requiresNewTx = new TransactionTemplate(transactionManager);
+        this.requiresNewTx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
     // Reusable address DTOs
@@ -76,7 +89,7 @@ public class DevProductInitializer implements CommandLineRunner {
 
         // Fred — mystery investigation gear
         if (fredAccount != null) {
-            created += create(fredAccount.getId(), "fred",
+            created += create(fredAccount.getId(),
                     "guitarra-acustica-vintage-fred01",
                     "Vintage Acoustic Guitar",
                     "1970s folk guitar in excellent condition, with original case. Perfect for classic tones.",
@@ -84,7 +97,7 @@ public class DevProductInitializer implements CommandLineRunner {
                     new BigDecimal("1200.00"), ProductCondition.USED,
                     CRYSTAL_COVE_CA, "(11) 98765-0001", null, true);
 
-            created += create(fredAccount.getId(), "fred",
+            created += create(fredAccount.getId(),
                     "kit-investigacao-misterio-fred02",
                     "Mystery Investigation Kit",
                     "Professional investigation kit: high-power LED flashlight, magnifying glass, gloves and notebook. Never used.",
@@ -95,7 +108,7 @@ public class DevProductInitializer implements CommandLineRunner {
 
         // Shaggy — food and kitchen items
         if (shaggyAccount != null) {
-            created += create(shaggyAccount.getId(), "shaggy",
+            created += create(shaggyAccount.getId(),
                     "sanduicheira-industrial-shag01",
                     "Industrial Sandwich Maker",
                     "Professional sandwich press with capacity for 4 sandwiches simultaneously. Used for 1 year, in great condition.",
@@ -103,7 +116,7 @@ public class DevProductInitializer implements CommandLineRunner {
                     new BigDecimal("280.00"), ProductCondition.USED,
                     CRYSTAL_COVE_CA, "(11) 98765-0002", null, true);
 
-            created += create(shaggyAccount.getId(), "shaggy",
+            created += create(shaggyAccount.getId(),
                     "colecao-snacks-gourmet-shag02",
                     "Gourmet Snacks Collection",
                     "Batch of artisanal imported snacks — perfect for snack lovers. Price negotiable depending on the lot.",
@@ -114,7 +127,7 @@ public class DevProductInitializer implements CommandLineRunner {
 
         // Velma — books and research equipment
         if (velmaAccount != null) {
-            created += create(velmaAccount.getId(), "velma",
+            created += create(velmaAccount.getId(),
                     "enciclopedia-misteri-velma01",
                     "Mystery Encyclopedia (vol. 1-12)",
                     "Complete 12-volume collection on unresolved supernatural cases. Good condition, small pencil markings.",
@@ -122,7 +135,7 @@ public class DevProductInitializer implements CommandLineRunner {
                     new BigDecimal("150.00"), ProductCondition.USED,
                     CRYSTAL_COVE_CA, null, "velma@mysterymachine.com", true);
 
-            created += create(velmaAccount.getId(), "velma",
+            created += create(velmaAccount.getId(),
                     "lupa-profissional-velma02",
                     "Professional 10x Magnifier",
                     "10x magnifier with anti-reflective crystal lens and ergonomic handle. Ideal for examining clues.",
@@ -133,7 +146,7 @@ public class DevProductInitializer implements CommandLineRunner {
 
         // Bob Dylan — instruments and records
         if (dylanAccount != null) {
-            created += create(dylanAccount.getId(), "bobdylan",
+            created += create(dylanAccount.getId(),
                     "harmonica-hohner-bd01",
                     "Hohner Special 20 Harmonica",
                     "Diatonic harmonica in C, Special 20 series, lightly used. Great for folk and blues.",
@@ -141,7 +154,7 @@ public class DevProductInitializer implements CommandLineRunner {
                     new BigDecimal("180.00"), ProductCondition.USED,
                     GREENWICH_VILLAGE_NY, "(21) 98800-1111", null, true);
 
-            created += create(dylanAccount.getId(), "bobdylan",
+            created += create(dylanAccount.getId(),
                     "coletanea-vinil-folk-bd02",
                     "Folk Vinyl Records Collection",
                     "Lot of 8 vinyl records in excellent condition: Bob Dylan, Joan Baez, Pete Seeger, Woody Guthrie and others. Sold as a complete lot.",
@@ -152,7 +165,7 @@ public class DevProductInitializer implements CommandLineRunner {
 
         // Uri Levine — tech and books
         if (uriAccount != null) {
-            created += create(uriAccount.getId(), "urilevine",
+            created += create(uriAccount.getId(),
                     "iphone-15-pro-256gb-uri01",
                     "iPhone 15 Pro 256GB",
                     "iPhone 15 Pro titanium black, 256GB, unlocked. Used for 6 months, no scratches, with original box.",
@@ -160,7 +173,7 @@ public class DevProductInitializer implements CommandLineRunner {
                     new BigDecimal("4500.00"), ProductCondition.USED,
                     NEW_YORK_NY, null, "uri@levine.vc", true);
 
-            created += create(uriAccount.getId(), "urilevine",
+            created += create(uriAccount.getId(),
                     "livro-fall-in-love-problem-uri02",
                     "Book: Fall in Love with the Problem",
                     "Signed copy of Uri Levine's book — ideal for entrepreneurs and startup enthusiasts.",
@@ -171,7 +184,7 @@ public class DevProductInitializer implements CommandLineRunner {
 
         // John Doe — generic items
         if (johndoeAccount != null) {
-            created += create(johndoeAccount.getId(), "johndoe",
+            created += create(johndoeAccount.getId(),
                     "mesa-madeira-macica-jd01",
                     "Solid Wood Dining Table",
                     "Solid wood dining table, seats 6, rustic style. Pickup in south São Paulo.",
@@ -187,7 +200,7 @@ public class DevProductInitializer implements CommandLineRunner {
         }
     }
 
-    private int create(UUID ownerAccountId, String ownerAliasName,
+    private int create(UUID ownerAccountId,
                        String slug, String title, String description,
                        String additionalInfo,
                        BigDecimal price, ProductCondition condition,
@@ -195,9 +208,13 @@ public class DevProductInitializer implements CommandLineRunner {
                        boolean showSeller) {
         if (productRepository.findBySlug(slug).isPresent()) return 0;
 
+        String ownerAliasName = personRepository.findByAccountId(ownerAccountId)
+                .map(p -> p.getAliasName())
+                .orElse("unknown");
+
         Address address = null;
         try {
-            address = findOrCreateAddressUseCase.execute(addressDTO);
+            address = requiresNewTx.execute(status -> findOrCreateAddressUseCase.execute(addressDTO));
         } catch (Exception e) {
             logger.warn("Could not resolve address for product '{}': {}", slug, e.getMessage());
         }
@@ -212,6 +229,8 @@ public class DevProductInitializer implements CommandLineRunner {
                 additionalInfo,
                 price,
                 "BRL",
+                ProductType.SALE,
+                PriceUnit.TOTAL,
                 condition,
                 ProductStatus.ACTIVE,
                 null,

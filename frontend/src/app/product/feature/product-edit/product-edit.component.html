@@ -1,64 +1,78 @@
 <div class="edit-container">
   @if (isLoading()) {
-    <div class="loading">
-      <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
-    </div>
+  <div class="loading">
+    <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+  </div>
   } @else if (product()) {
-    <h2>{{ 'product.form.saveEdit' | translate }}</h2>
 
-    <!-- Fotos -->
-    <div class="section-block">
-      <h3 class="section-title">{{ 'product.form.photos' | translate }}</h3>
-      <div class="photos-row" cdkDropList cdkDropListOrientation="horizontal"
-           (cdkDropListDropped)="onPhotoDrop($event)">
-        @for (url of product()!.photoUrls; track url; let i = $index) {
-          <div class="photo-thumb" cdkDrag>
-            <img [src]="url" alt="" />
-            <div class="drag-handle" cdkDragHandle>
-              <mat-icon>drag_indicator</mat-icon>
-            </div>
-            <button mat-icon-button class="remove-photo-btn" (click)="removePhoto(i)"
-                    [disabled]="isUploadingPhoto">
-              <mat-icon>close</mat-icon>
-            </button>
-          </div>
-        }
-        <button mat-stroked-button class="add-photo-btn" (click)="triggerPhotoUpload()"
-                [disabled]="isUploadingPhoto">
-          @if (!isUploadingPhoto) {
-            <mat-icon>add_a_photo</mat-icon>
-          }
-          @if (isUploadingPhoto) {
-            <mat-spinner diameter="20" class="inline-spinner"></mat-spinner>
-          }
-          {{ 'product.form.addPhoto' | translate }}
+  <div class="page-header">
+    <button mat-icon-button (click)="onBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h2>{{ 'product.edit.title' | translate }}</h2>
+  </div>
+
+  <!-- Fotos -->
+  <app-edit-section [sectionTitle]="'product.form.photos' | translate" sectionIcon="photo_library">
+    <div class="photos-row" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="onPhotoDrop($event)">
+      @for (url of product()!.photoUrls; track url; let i = $index) {
+      <div class="photo-thumb" cdkDrag>
+        <img [src]="url" alt="" />
+        <div class="drag-handle" cdkDragHandle>
+          <mat-icon>drag_indicator</mat-icon>
+        </div>
+        <button mat-icon-button class="remove-photo-btn" (click)="removePhoto(i)" [disabled]="isUploadingPhoto">
+          <mat-icon>close</mat-icon>
         </button>
-        <input #photoInput type="file" accept="image/*"
-               (change)="onPhotoSelected($event)" class="hidden-file-input" />
       </div>
-    </div>
-
-    <!-- Localização -->
-    <div class="section-block">
-      <h3 class="section-title">{{ 'product.form.location' | translate }}</h3>
-      @if (currentLocationLabel) {
-        <p class="current-location">
-          <mat-icon>place</mat-icon>
-          {{ currentLocationLabel }}
-        </p>
       }
-      <app-edit-address-section
-        searchMode="geocoding-only"
-        [saveAddress]="saveAddress">
-      </app-edit-address-section>
+      <button mat-stroked-button class="add-photo-btn" (click)="triggerPhotoUpload()" [disabled]="isUploadingPhoto">
+        @if (!isUploadingPhoto) {
+        <mat-icon>add_a_photo</mat-icon>
+        }
+        @if (isUploadingPhoto) {
+        <mat-spinner diameter="20" class="inline-spinner"></mat-spinner>
+        }
+        {{ 'product.form.addPhoto' | translate }}
+      </button>
+      <input #photoInput type="file" accept="image/*" (change)="onPhotoSelected($event)" class="hidden-file-input" />
     </div>
+  </app-edit-section>
 
-    <!-- Demais campos -->
-    <app-product-form
-      [initialData]="product()!"
-      [isEdit]="true"
-      (formSubmit)="onSubmit($event)"
-      (cancel)="onCancel()">
-    </app-product-form>
+  <!-- Informações básicas -->
+  <app-edit-section [sectionTitle]="'product.edit.sectionBasicInfo' | translate" sectionIcon="inventory_2"
+    [formConfig]="basicInfoFormConfig" [initialData]="basicInfoData" [saveData]="saveBasicInfo"
+    [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+
+  <!-- Localização -->
+  <app-edit-address-section searchMode="geocoding-only" [existingAddressFormatted]="currentLocationLabel"
+    [saveAddress]="saveAddress">
+  </app-edit-address-section>
+
+  <!-- Tipo e condição -->
+  <app-edit-section [sectionTitle]="'product.edit.sectionListing' | translate" sectionIcon="category"
+    [formConfig]="listingFormConfig" [initialData]="listingData" [saveData]="saveListing"
+    [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+
+
+  <!-- Preço -->
+  <app-edit-section [sectionTitle]="'product.edit.sectionPrice' | translate" sectionIcon="sell"
+    [formConfig]="priceFormConfig" [initialData]="priceData" [saveData]="savePrice" [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+
+  <!-- Contato -->
+  <app-edit-section [sectionTitle]="'product.edit.sectionContact' | translate" sectionIcon="contact_phone"
+    [formConfig]="contactFormConfig" [initialData]="contactData" [saveData]="saveContact"
+    [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+
+  <!-- Visibilidade -->
+  <app-edit-section [sectionTitle]="'product.edit.sectionVisibility' | translate" sectionIcon="visibility"
+    [formConfig]="visibilityFormConfig" [initialData]="visibilityData" [saveData]="saveVisibility"
+    [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+
   }
 </div>

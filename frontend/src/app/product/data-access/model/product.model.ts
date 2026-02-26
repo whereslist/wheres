@@ -2,6 +2,8 @@ import { NewAddressDto } from '../../../address/data-access/model/new-address.dt
 
 export type ProductCondition = 'NEW' | 'USED';
 export type ProductStatus = 'ACTIVE' | 'SOLD' | 'PAUSED';
+export type ProductType = 'SALE' | 'RENT' | 'OFFER';
+export type PriceUnit = 'TOTAL' | 'MONTHLY' | 'DAILY' | 'HOURLY';
 
 export interface PriceDto {
   price: number;
@@ -27,6 +29,8 @@ export interface ProductResponse {
   description: string | null;
   additionalInfo: string | null;
   price: PriceDto | null;
+  type: ProductType;
+  priceUnit: PriceUnit;
   condition: ProductCondition;
   status: ProductStatus;
   placeAliasName: string | null;
@@ -41,11 +45,12 @@ export interface ProductResponse {
 }
 
 export interface CreateProductDto {
-  ownerAliasName: string;
   title: string;
   description?: string;
   additionalInfo?: string;
   price?: PriceDto;
+  type?: ProductType;
+  priceUnit?: PriceUnit;
   condition: ProductCondition;
   placeId?: string;
   placeAliasName?: string;
@@ -62,6 +67,8 @@ export interface UpdateProductDto {
   description?: string;
   additionalInfo?: string;
   price?: PriceDto | null;
+  type?: ProductType;
+  priceUnit?: PriceUnit;
   condition?: ProductCondition;
   placeId?: string;
   placeAliasName?: string;
@@ -70,5 +77,6 @@ export interface UpdateProductDto {
   contactEmail?: string;
   showSeller?: boolean;
   listedOnProfile?: boolean;
+  status?: ProductStatus;
   photoUrls?: string[];
 }

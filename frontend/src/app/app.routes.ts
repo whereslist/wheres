@@ -24,7 +24,6 @@ import { EventsSearchComponent } from './search/feature/events-search/events-sea
 import { PersonsSearchComponent } from './search/feature/persons-search/persons-search.component';
 import { ReviewsPageComponent } from './review/feature/reviews-page/reviews-page.component';
 import { PersonAgendaPageComponent } from './profile/feature/person-agenda-page/person-agenda-page.component';
-import { ProductEditComponent } from './product/feature/product-edit/product-edit.component';
 import { ProductDetailComponent } from './product/feature/product-detail/product-detail.component';
 import { ProductsSearchComponent } from './search/feature/products-search/products-search.component';
 
@@ -125,10 +124,6 @@ export const APP_ROUTES: Routes = [
   {
     path: 'p/:slug', title: 'Produto', component: ProductDetailComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
-  },
-  {
-    path: 'p/:slug/editar', title: 'Editar Produto', component: ProductEditComponent, canActivate: [authGuard],
-    data: { isPublic: false, layout: 'main' }
   },
   {
     path: ':aliasName', title: 'Profile', component: ProfileOperatorComponent, canActivate: [authGuard],

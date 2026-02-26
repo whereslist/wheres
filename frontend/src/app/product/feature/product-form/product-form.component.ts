@@ -8,7 +8,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { CreateProductDto, ProductCondition, ProductResponse, ProductStatus, UpdateProductDto } from '../../data-access/model/product.model';
+import { CreateProductDto, PriceUnit, ProductCondition, ProductResponse, ProductStatus, ProductType, UpdateProductDto } from '../../data-access/model/product.model';
 import { ControlMoneyComponent } from '../../../form/ui/control-money/control-money.component';
 import { FormFieldModel } from '../../../form/data-access/model/form-field.model';
 import { CurrencyService } from '../../../shared/data-access/currency.service';
@@ -33,7 +33,6 @@ import { CurrencyService } from '../../../shared/data-access/currency.service';
 export class ProductFormComponent implements OnInit {
   @Input() initialData?: ProductResponse;
   @Input() isEdit = false;
-  @Input() ownerAlias = '';
   @Output() formSubmit = new EventEmitter<CreateProductDto | UpdateProductDto>();
   @Output() cancel = new EventEmitter<void>();
 
@@ -56,6 +55,19 @@ export class ProductFormComponent implements OnInit {
     { value: 'PAUSED', labelKey: 'product.status.paused' }
   ];
 
+  readonly types: { value: ProductType; labelKey: string }[] = [
+    { value: 'SALE', labelKey: 'product.type.sale' },
+    { value: 'RENT', labelKey: 'product.type.rent' },
+    { value: 'OFFER', labelKey: 'product.type.offer' }
+  ];
+
+  readonly priceUnits: { value: PriceUnit; labelKey: string }[] = [
+    { value: 'TOTAL', labelKey: 'product.priceUnit.total' },
+    { value: 'MONTHLY', labelKey: 'product.priceUnit.monthly' },
+    { value: 'DAILY', labelKey: 'product.priceUnit.daily' },
+    { value: 'HOURLY', labelKey: 'product.priceUnit.hourly' }
+  ];
+
   ngOnInit(): void {
     const d = this.initialData;
     this.buildForm(d);
@@ -70,13 +82,14 @@ export class ProductFormComponent implements OnInit {
 
   private buildForm(d?: ProductResponse): void {
     this.form = this.fb.group({
-      ownerAliasName: [d?.ownerAliasName ?? this.ownerAlias, [Validators.required, Validators.maxLength(255)]],
       title: [d?.title ?? '', [Validators.required, Validators.maxLength(255)]],
       description: [d?.description ?? ''],
       additionalInfo: [d?.additionalInfo ?? ''],
       negotiable: [d?.price == null],
       priceAmount: [d?.price?.price ?? null],
       priceCurrency: [d?.price?.currency ?? 'BRL'],
+      type: [d?.type ?? 'SALE', [Validators.required]],
+      priceUnit: [d?.priceUnit ?? 'TOTAL'],
       condition: [d?.condition ?? 'USED', [Validators.required]],
       contactPhone: [d?.contactPhone ?? '', [Validators.maxLength(50)]],
       contactEmail: [d?.contactEmail ?? '', [Validators.maxLength(255), Validators.email]],
@@ -118,11 +131,12 @@ export class ProductFormComponent implements OnInit {
     const v = this.form.getRawValue();
     const priceAmount = v.priceAmount != null && v.priceAmount !== '' ? Number(v.priceAmount) : null;
     const dto: CreateProductDto | UpdateProductDto = {
-      ownerAliasName: v.ownerAliasName,
       title: v.title,
       description: v.description || undefined,
       additionalInfo: v.additionalInfo || undefined,
       price: v.negotiable || priceAmount == null ? undefined : { price: priceAmount, currency: v.priceCurrency || 'BRL' },
+      type: v.type,
+      priceUnit: v.type === 'RENT' ? v.priceUnit : undefined,
       condition: v.condition,
       contactPhone: v.contactPhone || undefined,
       contactEmail: v.contactEmail || undefined,

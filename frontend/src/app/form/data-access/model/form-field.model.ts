@@ -225,4 +225,16 @@ export interface FormFieldModel {
    */
   step?: number;
 
+  /**
+   * When set, this field is enabled only when the specified sibling field has the specified value.
+   * Otherwise the field is disabled. The field resets to `defaultValue` when disabled.
+   * Currently supported by: toggle-group.
+   */
+  enableWhen?: { field: string; value: any };
+
+  /**
+   * When set, this field is hidden from the form when the specified sibling field has the specified value.
+   */
+  hideWhen?: { field: string; value: any };
+
 }

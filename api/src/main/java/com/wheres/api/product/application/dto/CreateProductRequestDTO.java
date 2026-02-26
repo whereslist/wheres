@@ -1,7 +1,9 @@
 package com.wheres.api.product.application.dto;
 
 import com.wheres.api.address.application.dto.NewAddressDTO;
+import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCondition;
+import com.wheres.api.product.domain.model.ProductType;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -11,11 +13,12 @@ import java.util.List;
 import java.util.UUID;
 
 public record CreateProductRequestDTO(
-        @NotBlank String ownerAliasName,
         @NotBlank String title,
         String description,
         String additionalInfo,
         PriceDTO price,
+        ProductType type,
+        PriceUnit priceUnit,
         @NotNull ProductCondition condition,
         UUID placeId,
         String placeAliasName,
