@@ -33,19 +33,19 @@ export const APP_ROUTES: Routes = [
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 'places', title: 'Lugares', component: PlacesSearchComponent, canActivate: [authGuard],
+    path: 'places', title: 'Places', component: PlacesSearchComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 'events', title: 'Eventos', component: EventsSearchComponent, canActivate: [authGuard],
+    path: 'events', title: 'Events', component: EventsSearchComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 'persons', title: 'Pessoas', component: PersonsSearchComponent, canActivate: [authGuard],
+    path: 'persons', title: 'Persons', component: PersonsSearchComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 'products', title: 'Produtos', component: ProductsSearchComponent, canActivate: [authGuard],
+    path: 'market', title: 'Items', component: ProductsSearchComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
@@ -92,11 +92,11 @@ export const APP_ROUTES: Routes = [
     data: { isPublic: false, layout: 'main' }
   },
   {
-    path: 'following', title: 'Quem eu sigo', component: FollowingListComponent, canActivate: [authGuard],
+    path: 'following', title: 'Following', component: FollowingListComponent, canActivate: [authGuard],
     data: { isPublic: false, layout: 'main' }
   },
   {
-    path: 'favorites', title: 'Favoritos', component: FavoritesListComponent, canActivate: [authGuard],
+    path: 'favorites', title: 'Favorites', component: FavoritesListComponent, canActivate: [authGuard],
     data: { isPublic: false, layout: 'main' }
   },
   {
@@ -122,7 +122,7 @@ export const APP_ROUTES: Routes = [
     data: { isGuestOnly: true, layout: 'main' }
   },
   {
-    path: 'p/:slug', title: 'Produto', component: ProductDetailComponent, canActivate: [authGuard],
+    path: 'p/:slug', title: 'Market', component: ProductDetailComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
@@ -137,7 +137,7 @@ export const APP_ROUTES: Routes = [
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: ':aliasName/reviews', title: 'Avaliações', component: ReviewsPageComponent, canActivate: [authGuard],
+    path: ':aliasName/reviews', title: 'Reviews', component: ReviewsPageComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {

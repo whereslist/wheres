@@ -169,6 +169,49 @@ export class SearchFiltersComponent {
     this.filterChange.emit(newFilter);
   }
 
+  get productTypeOptions(): FilterOption[] {
+    return [
+      { label: this.translate.instant('product.type.sale'), value: 'SALE', icon: 'sell' },
+      { label: this.translate.instant('product.type.rent'), value: 'RENT', icon: 'key' },
+      { label: this.translate.instant('product.type.offer'), value: 'OFFER', icon: 'redeem' }
+    ];
+  }
+
+  get conditionOptions(): FilterOption[] {
+    return [
+      { label: this.translate.instant('product.condition.new'), value: 'NEW' },
+      { label: this.translate.instant('product.condition.used'), value: 'USED' }
+    ];
+  }
+
+  onProductTypeChange(productType: string): void {
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      productType: productType === '' ? undefined : productType as 'SALE' | 'RENT' | 'OFFER'
+    };
+    this.filterChange.emit(newFilter);
+  }
+
+  onConditionChange(condition: string): void {
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      condition: condition === '' ? undefined : condition as 'NEW' | 'USED'
+    };
+    this.filterChange.emit(newFilter);
+  }
+
+  getSelectedProductTypeLabel(): string {
+    if (!this.currentFilter.productType) return this.translate.instant('search.filters.productType');
+    const selected = this.productTypeOptions.find(o => o.value === this.currentFilter.productType);
+    return selected?.label || this.translate.instant('search.filters.productType');
+  }
+
+  getSelectedConditionLabel(): string {
+    if (!this.currentFilter.condition) return this.translate.instant('search.filters.condition');
+    const selected = this.conditionOptions.find(o => o.value === this.currentFilter.condition);
+    return selected?.label || this.translate.instant('search.filters.condition');
+  }
+
   hasPlaceTypeFilters(): boolean {
     return !!(
       this.currentFilter.isCommercial ||
@@ -200,7 +243,9 @@ export class SearchFiltersComponent {
       this.currentFilter.isNature !== undefined ||
       this.currentFilter.isPublicSpace !== undefined ||
       this.currentFilter.eventType ||
-      this.currentFilter.timeFilter
+      this.currentFilter.timeFilter ||
+      this.currentFilter.productType ||
+      this.currentFilter.condition
     );
   }
 

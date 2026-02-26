@@ -157,7 +157,7 @@ export class CreationDetailComponent implements OnInit {
       type: 'products',
       items: items.slice(0, this.MAX_VISIBLE_ITEMS),
       originalItems: products,
-      routerLink: ['/my-creations', 'products'],
+      routerLink: ['/my-creations', 'items'],
       maxVisible: this.MAX_VISIBLE_ITEMS,
       hasMore: products.length > this.MAX_VISIBLE_ITEMS,
       totalCount: products.length
@@ -191,7 +191,7 @@ export class CreationDetailComponent implements OnInit {
 
   onEditClick(item: CreationCardData, section: CreationSection): void {
     if (section.type === 'products') {
-      this.navigationService.navigate('/my-creations/products', item.aliasName);
+      this.navigationService.navigate('/my-creations/items', item.aliasName);
     } else if (section.type === 'places') {
       const originalPlace = section.originalItems.find(
         (p: PlaceResponse) => p.aliasName === item.aliasName

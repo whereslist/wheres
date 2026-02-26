@@ -135,6 +135,43 @@
 
     }
 
+    <!-- Product-specific filters (only when type=product) -->
+    @if (currentFilter.entityType === 'product') {
+
+    <!-- Product Type Filter -->
+    <button mat-stroked-button [matMenuTriggerFor]="productTypeMenu" class="filter-btn"
+      [class.active]="!!currentFilter.productType">
+      <mat-icon>local_offer</mat-icon>
+      {{ getSelectedProductTypeLabel() }}
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    <mat-menu #productTypeMenu="matMenu">
+      <button mat-menu-item (click)="onProductTypeChange('')">{{ 'search.filters.any' | translate }}</button>
+      @for (option of productTypeOptions; track option.value) {
+      <button mat-menu-item (click)="onProductTypeChange(option.value)">
+        {{ option.label }}
+      </button>
+      }
+    </mat-menu>
+
+    <!-- Condition Filter -->
+    <button mat-stroked-button [matMenuTriggerFor]="conditionMenu" class="filter-btn"
+      [class.active]="!!currentFilter.condition">
+      <mat-icon>new_releases</mat-icon>
+      {{ getSelectedConditionLabel() }}
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    <mat-menu #conditionMenu="matMenu">
+      <button mat-menu-item (click)="onConditionChange('')">{{ 'search.filters.any' | translate }}</button>
+      @for (option of conditionOptions; track option.value) {
+      <button mat-menu-item (click)="onConditionChange(option.value)">
+        {{ option.label }}
+      </button>
+      }
+    </mat-menu>
+
+    }
+
     <!-- Category Filter (if categories available) -->
     @if (categories.length > 0) {
     <button mat-stroked-button [matMenuTriggerFor]="categoryMenu" class="filter-btn">

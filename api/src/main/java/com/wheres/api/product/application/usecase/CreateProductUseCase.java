@@ -107,7 +107,7 @@ public class CreateProductUseCase {
                 .trim()
                 .replaceAll("\\s+", "-")
                 .replaceAll("-+", "-");
-        if (base.isEmpty()) base = "produto";
+        if (base.isEmpty()) base = "product";
         return base + "-" + suffix;
     }
 }

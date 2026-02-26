@@ -18,7 +18,7 @@ export const CREATE_ROUTES: Routes = [
     data: { layout: 'main' }
   },
   {
-    path: 'product', title: 'New product', component: ProductCreateComponent,
+    path: 'item', title: 'New item', component: ProductCreateComponent,
     data: { layout: 'main' }
   }
 ]

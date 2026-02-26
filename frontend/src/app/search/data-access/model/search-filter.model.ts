@@ -18,6 +18,9 @@ export interface SearchFilter {
   // Event-specific filters
   eventType?: 'ONLINE' | 'PRESENTIAL' | 'HYBRID';
   timeFilter?: 'upcoming' | 'past';
+  // Product-specific filters
+  productType?: 'SALE' | 'RENT' | 'OFFER';
+  condition?: 'NEW' | 'USED';
 }
 
 /** Price range options for filtering */

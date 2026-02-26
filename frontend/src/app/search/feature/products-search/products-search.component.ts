@@ -13,8 +13,10 @@ import { Subject, takeUntil } from 'rxjs';
 import { SearchService } from '../../data-access/search.service';
 import { SearchGeneralResponseDto } from '../../data-access/model/search-general-response.dto';
 import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
+import { SearchFilter } from '../../data-access/model/search-filter.model';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { ProductSearchCardComponent } from '../../ui/product-search-card/product-search-card.component';
+import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.component';
 
 @Component({
   selector: 'app-products-search',
@@ -26,7 +28,8 @@ import { ProductSearchCardComponent } from '../../ui/product-search-card/product
     MatButtonModule,
     FormsModule,
     TranslateModule,
-    ProductSearchCardComponent
+    ProductSearchCardComponent,
+    SearchFiltersComponent
   ],
   templateUrl: './products-search.component.html',
   styleUrl: './products-search.component.css'
@@ -44,6 +47,7 @@ export class ProductsSearchComponent implements OnInit, OnDestroy {
   query = '';
   pageSize = 12;
   currentPage = 0;
+  currentFilter: SearchFilter = { entityType: 'product' };
   isLoading = false;
 
   constructor(private route: ActivatedRoute) {}
@@ -62,9 +66,15 @@ export class ProductsSearchComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
+  onFilterChange(filter: SearchFilter): void {
+    this.currentFilter = { ...filter, entityType: 'product' };
+    this.currentPage = 0;
+    this.executeSearch();
+  }
+
   executeSearch(): void {
     this.isLoading = true;
-    this.searchService.searchWithFilters({ query: this.query || '', entityType: 'product' }, this.currentPage).subscribe({
+    this.searchService.searchWithFilters({ ...this.currentFilter, query: this.query || '' }, this.currentPage).subscribe({
       next: response => {
         this.searchResponse = response;
         this.isLoading = false;

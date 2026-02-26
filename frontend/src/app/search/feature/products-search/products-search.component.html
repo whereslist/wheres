@@ -17,6 +17,13 @@
     </div>
   </div>
 
+  <!-- Filters -->
+  <app-search-filters
+    [currentFilter]="currentFilter"
+    [showEntityTypeFilter]="false"
+    (filterChange)="onFilterChange($event)">
+  </app-search-filters>
+
   <!-- Results -->
   @if (isLoading) {
     <div class="loading-state">

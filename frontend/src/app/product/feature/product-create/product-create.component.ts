@@ -44,7 +44,7 @@ export class ProductCreateComponent {
           name: 'title',
           type: 'text',
           label: this.translate.instant('product.form.title'),
-          iconPrefix: 'inventory_2',
+          iconPrefix: 'label',
           appearance: 'fill',
           hideLabel: true,
           validators: [{ type: 'required' }, { type: 'maxLength', value: 255 }],

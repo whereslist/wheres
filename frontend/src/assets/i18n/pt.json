@@ -15,7 +15,7 @@
     "create": "Criar",
     "favorites": "Favoritos",
     "categories": "Categorias",
-    "products": "Produtos"
+    "products": "Mercado"
   },
   "auth": {
     "login": {
@@ -86,11 +86,11 @@
       }
     },
     "dynamicFeature": {
-      "products": "Produtos",
+      "products": "Mercado",
       "services": "Serviços",
       "activities": "Atividades",
       "andMore": "E mais",
-      "example1": "Encontre produtos locais",
+      "example1": "Encontre itens no mercado",
       "example2": "Descubra serviços",
       "example3": "Participe de atividades",
       "example4": "E muito mais"
@@ -100,7 +100,7 @@
     "teeth": {
       "Review": "Avaliações",
       "Event": "Eventos",
-      "Product": "Produtos",
+      "Product": "Itens",
       "Service": "Serviços",
       "Schedule": "Cronograma",
       "Announcement": "Anúncios",
@@ -297,12 +297,12 @@
       "useSearch": "Use a busca acima para encontrar pessoas"
     },
     "products": {
-      "placeholder": "Buscar produtos...",
-      "searching": "Buscando produtos...",
-      "found": "produtos encontrados",
-      "noResults": "Nenhum produto encontrado para",
-      "explore": "Explore produtos à venda",
-      "useSearch": "Use a busca acima para encontrar produtos"
+      "placeholder": "Buscar no mercado...",
+      "searching": "Buscando...",
+      "found": "itens encontrados",
+      "noResults": "Nenhum item encontrado para",
+      "explore": "Explore o mercado",
+      "useSearch": "Use a busca acima para encontrar itens"
     },
     "filters": {
       "all": "Todos",
@@ -331,7 +331,9 @@
         "label": "Quando",
         "upcoming": "Próximos",
         "past": "Passados"
-      }
+      },
+      "productType": "Tipo",
+      "condition": "Condição"
     },
     "card": {
       "followers": "seguidores",
@@ -351,7 +353,7 @@
         "place": "Lugar",
         "event": "Evento",
         "person": "Pessoa",
-        "product": "Produto"
+        "product": "Item"
       }
     }
   },
@@ -398,8 +400,8 @@
       "eventDesc": "Compartilhe sua agenda",
       "service": "Serviço",
       "serviceDesc": "Ofereça suas habilidades",
-      "product": "Produto",
-      "productDesc": "Venda ou compartilhe itens",
+      "product": "Itens e Imóveis",
+      "productDesc": "Venda, alugue ou compartilhe qualquer coisa",
       "activity": "Atividades",
       "activityDesc": "Esportes, hobbies, lazer",
       "announcement": "Anúncio",
@@ -420,7 +422,7 @@
       "viewMore": "Ver mais",
       "myPlaces": "Meus Lugares",
       "myEvents": "Meus Eventos",
-      "myProducts": "Meus Produtos"
+      "myProducts": "Meus Itens"
     },
     "status": {
       "active": "Ativo",
@@ -447,19 +449,19 @@
       "emptyHint": "Crie seu primeiro lugar para aparecer aqui"
     },
     "myProducts": {
-      "title": "Meus Produtos",
+      "title": "Meus Itens",
       "loading": "Carregando...",
-      "product": "produto",
-      "products": "produtos",
+      "product": "item",
+      "products": "itens",
       "recent": "Recente",
       "name": "Nome",
       "price": "Preço",
       "all": "Todos",
-      "noResults": "Nenhum produto encontrado",
+      "noResults": "Nenhum item encontrado",
       "clearFilters": "Limpar filtros",
-      "empty": "Nenhum produto cadastrado",
-      "emptyHint": "Publique seu primeiro produto",
-      "new": "Novo produto"
+      "empty": "Nenhum item cadastrado",
+      "emptyHint": "Publique seu primeiro item",
+      "new": "Novo item"
     },
     "myEvents": {
       "title": "Meus Eventos",
@@ -620,8 +622,8 @@
     "eventDesc": "Compartilhe sua agenda",
     "service": "Serviço",
     "serviceDesc": "Ofereça suas habilidades",
-    "product": "Produto",
-    "productDesc": "Venda ou compartilhe itens",
+    "product": "Itens e Imóveis",
+    "productDesc": "Venda, alugue ou compartilhe qualquer coisa",
     "activities": "Atividades",
     "activitiesDesc": "Esportes, hobbies, lazer",
     "announcement": "Anúncio",
@@ -895,8 +897,8 @@
     "description": "Descrição",
     "additionalInfo": "Informações adicionais",
     "back": "Voltar",
-    "products": "Produtos",
-    "noProducts": "Nenhum produto disponível.",
+    "products": "Mercado",
+    "noProducts": "Nenhum item disponível.",
     "form": {
       "title": "Título",
       "titlePlaceholder": "Ex: iPhone 15 Pro 128GB",
@@ -913,7 +915,7 @@
       "contactEmail": "E-mail de contato",
       "showSeller": "Exibir meu perfil como vendedor",
       "listOnProfile": "Mostrar na aba do meu perfil",
-      "save": "Publicar produto",
+      "save": "Publicar item",
       "saveEdit": "Salvar alterações",
       "cancel": "Cancelar",
       "changeStatus": "Alterar status",
@@ -927,7 +929,7 @@
       "photoError": "Erro ao processar foto."
     },
     "edit": {
-      "title": "Editar produto",
+      "title": "Editar item",
       "sectionListing": "Tipo e condição",
       "sectionBasicInfo": "Informações básicas",
       "sectionPrice": "Preço",
@@ -936,9 +938,9 @@
     }
   },
   "createProduct": {
-    "title": "Publicar produto",
-    "subtitle": "Preencha as informações do produto",
-    "successMessage": "Produto publicado com sucesso!",
+    "title": "Publicar item",
+    "subtitle": "Preencha as informações do item",
+    "successMessage": "Item publicado com sucesso!",
     "errorMessage": "Erro ao publicar. Tente novamente."
   }
 }

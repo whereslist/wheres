@@ -13,6 +13,6 @@ export const CREATION_ROUTES: Routes = [
   { path: 'places/:id', title: 'Edit place', component: UpdatePlaceComponent, data: { layout: 'main' } },
   { path: 'events', title: 'Events', component: MyEventsComponent, data: { layout: 'main' } },
   { path: 'events/:id', title: 'Edit event', component: UpdateEventComponent, data: { layout: 'main' } },
-  { path: 'products', title: 'Products', component: MyProductsComponent, data: { layout: 'main' } },
-  { path: 'products/:slug', title: 'Edit product', component: ProductEditComponent, data: { layout: 'main' } },
+  { path: 'items', title: 'Market', component: MyProductsComponent, data: { layout: 'main' } },
+  { path: 'items/:slug', title: 'Edit item', component: ProductEditComponent, data: { layout: 'main' } },
 ];

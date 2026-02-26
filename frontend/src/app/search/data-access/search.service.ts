@@ -68,6 +68,12 @@ export class SearchService {
     if (filter.sortBy) {
       params = params.set('sortBy', filter.sortBy);
     }
+    if (filter.productType) {
+      params = params.set('productType', filter.productType);
+    }
+    if (filter.condition) {
+      params = params.set('condition', filter.condition);
+    }
 
     return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });
   }
