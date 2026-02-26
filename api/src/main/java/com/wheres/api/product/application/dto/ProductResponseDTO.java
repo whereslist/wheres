@@ -1,5 +1,6 @@
 package com.wheres.api.product.application.dto;
 
+import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
@@ -13,10 +14,14 @@ public record ProductResponseDTO(
         boolean showSeller,
         String title,
         String description,
+        String additionalInfo,
         PriceDTO price,
         ProductCondition condition,
         ProductStatus status,
-        String locationLabel,
+        String placeAliasName,
+        String placeName,
+        String addressFormatted,
+        AddressResponseDTO address,
         String contactPhone,
         String contactEmail,
         List<String> photoUrls,

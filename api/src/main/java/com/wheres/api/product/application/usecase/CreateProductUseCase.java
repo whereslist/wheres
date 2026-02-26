@@ -1,6 +1,10 @@
 package com.wheres.api.product.application.usecase;
 
 import com.wheres.api.account.domain.gateway.AccountGateway;
+import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
+import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.product.application.dto.CreateProductRequestDTO;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.product.domain.event.ProductSavedEvent;
@@ -17,14 +21,20 @@ public class CreateProductUseCase {
     private final ProductRepository productRepository;
     private final AccountGateway accountGateway;
     private final ApplicationEventPublisher eventPublisher;
+    private final PlaceRepository placeRepository;
+    private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
 
     public CreateProductUseCase(
             ProductRepository productRepository,
             AccountGateway accountGateway,
-            ApplicationEventPublisher eventPublisher) {
+            ApplicationEventPublisher eventPublisher,
+            PlaceRepository placeRepository,
+            FindOrCreateAddressUseCase findOrCreateAddressUseCase) {
         this.productRepository = productRepository;
         this.accountGateway = accountGateway;
         this.eventPublisher = eventPublisher;
+        this.placeRepository = placeRepository;
+        this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
     }
 
     public Product execute(CreateProductRequestDTO dto) {
@@ -39,6 +49,18 @@ public class CreateProductUseCase {
         String currency = dto.price() != null && dto.price().currency() != null
                 ? dto.price().currency().getCurrencyCode() : "BRL";
 
+        Place place = null;
+        if (dto.placeId() != null) {
+            place = placeRepository.findById(dto.placeId()).orElse(null);
+        } else if (dto.placeAliasName() != null && !dto.placeAliasName().isBlank()) {
+            place = placeRepository.findByAliasName(dto.placeAliasName()).orElse(null);
+        }
+
+        Address address = null;
+        if (place == null && dto.address() != null) {
+            address = findOrCreateAddressUseCase.execute(dto.address());
+        }
+
         Product product = new Product(
                 productId,
                 slug,
@@ -46,11 +68,13 @@ public class CreateProductUseCase {
                 dto.ownerAliasName(),
                 dto.title(),
                 dto.description(),
+                dto.additionalInfo(),
                 price,
                 currency,
                 dto.condition(),
                 ProductStatus.ACTIVE,
-                dto.locationLabel(),
+                place,
+                address,
                 dto.contactPhone(),
                 dto.contactEmail(),
                 dto.showSeller(),

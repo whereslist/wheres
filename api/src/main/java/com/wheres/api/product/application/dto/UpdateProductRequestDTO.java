@@ -1,16 +1,22 @@
 package com.wheres.api.product.application.dto;
 
+import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
+import jakarta.validation.Valid;
 
 import java.util.List;
+import java.util.UUID;
 
 public record UpdateProductRequestDTO(
         String title,
         String description,
+        String additionalInfo,
         PriceDTO price,
         ProductCondition condition,
-        String locationLabel,
+        UUID placeId,
+        String placeAliasName,
+        @Valid NewAddressDTO address,
         String contactPhone,
         String contactEmail,
         Boolean showSeller,

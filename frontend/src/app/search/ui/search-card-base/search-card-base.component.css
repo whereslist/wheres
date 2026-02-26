@@ -104,7 +104,7 @@
 }
 
 .entity-badge mat-icon {
-  font-size: 14px;
+  font-size: 16px;
   width: 14px;
   height: 14px;
   color: var(--entity-color);
@@ -139,13 +139,14 @@
 }
 
 .compact .card-title {
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .card-alias {
-  font-size: 12px;
-  color: #aaa;
+  font-size: 14px;
+  color: #555;
   font-weight: 400;
+  font-style: italic;
 }
 
 /* Expand toggle — chevron discreto na base do conteúdo */
@@ -256,6 +257,6 @@
   }
 
   .card-title {
-    font-size: 14px;
+    font-size: 16px;
   }
 }

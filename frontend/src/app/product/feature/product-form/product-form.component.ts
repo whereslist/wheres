@@ -34,7 +34,6 @@ export class ProductFormComponent implements OnInit {
   @Input() initialData?: ProductResponse;
   @Input() isEdit = false;
   @Input() ownerAlias = '';
-  @Input() showLocationField = true;
   @Output() formSubmit = new EventEmitter<CreateProductDto | UpdateProductDto>();
   @Output() cancel = new EventEmitter<void>();
 
@@ -74,11 +73,11 @@ export class ProductFormComponent implements OnInit {
       ownerAliasName: [d?.ownerAliasName ?? this.ownerAlias, [Validators.required, Validators.maxLength(255)]],
       title: [d?.title ?? '', [Validators.required, Validators.maxLength(255)]],
       description: [d?.description ?? ''],
+      additionalInfo: [d?.additionalInfo ?? ''],
       negotiable: [d?.price == null],
       priceAmount: [d?.price?.price ?? null],
       priceCurrency: [d?.price?.currency ?? 'BRL'],
       condition: [d?.condition ?? 'USED', [Validators.required]],
-      locationLabel: [d?.locationLabel ?? '', [Validators.maxLength(255)]],
       contactPhone: [d?.contactPhone ?? '', [Validators.maxLength(50)]],
       contactEmail: [d?.contactEmail ?? '', [Validators.maxLength(255), Validators.email]],
       showSeller: [d?.showSeller ?? true],
@@ -122,9 +121,9 @@ export class ProductFormComponent implements OnInit {
       ownerAliasName: v.ownerAliasName,
       title: v.title,
       description: v.description || undefined,
+      additionalInfo: v.additionalInfo || undefined,
       price: v.negotiable || priceAmount == null ? undefined : { price: priceAmount, currency: v.priceCurrency || 'BRL' },
       condition: v.condition,
-      locationLabel: v.locationLabel || undefined,
       contactPhone: v.contactPhone || undefined,
       contactEmail: v.contactEmail || undefined,
       showSeller: v.showSeller,

@@ -29,7 +29,7 @@
 }
 
 .header-subtitle {
-  font-size: 14px;
+  font-size: 16px;
   color: #888;
   margin: 0;
   padding-left: 40px;
@@ -55,7 +55,7 @@
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   border-radius: 20px;
   border-color: #e0dcd8;
@@ -121,7 +121,7 @@
 }
 
 .empty-state p {
-  font-size: 14px;
+  font-size: 16px;
   color: #888;
   margin: 0 0 20px 0;
 }

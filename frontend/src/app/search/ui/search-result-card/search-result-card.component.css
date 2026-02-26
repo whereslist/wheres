@@ -10,6 +10,7 @@
   --border: 1px solid rgb(1, 173, 239);
   --border-radius: 10px;
   --background-color: #f2f2f2;
+
   .result-name {
     text-decoration: underline;
   }
@@ -29,7 +30,7 @@
   --margin-right: 15px;
 }
 
-.result-photo img{
+.result-photo img {
   object-fit: cover;
   border-radius: 10px;
 }
@@ -40,7 +41,7 @@
 }
 
 .result-alias {
-  font-size: 14px;
+  font-size: 16px;
   color: gray;
 }
 

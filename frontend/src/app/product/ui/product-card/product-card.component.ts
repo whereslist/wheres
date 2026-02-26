@@ -3,10 +3,11 @@ import { CommonModule, CurrencyPipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { ProductResponse } from '../../data-access/model/product.model';
+import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
 
 @Component({
   selector: 'app-product-card',
-  imports: [CommonModule, RouterModule, TranslateModule, CurrencyPipe],
+  imports: [CommonModule, RouterModule, TranslateModule, CurrencyPipe, AvatarComponent],
   templateUrl: './product-card.component.html',
   styleUrl: './product-card.component.css'
 })

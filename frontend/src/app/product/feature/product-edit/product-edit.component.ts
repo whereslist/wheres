@@ -118,13 +118,15 @@ export class ProductEditComponent implements OnInit {
   }
 
   saveAddress = (dto: any): Observable<any> => {
-    const locationLabel = dto.formattedAddress || dto.fullAddress || '';
-    return this.productService.update(this.slug, { locationLabel }).pipe(
+    const updateDto: UpdateProductDto = dto.placeAliasName
+      ? { placeAliasName: dto.placeAliasName }
+      : { address: dto };
+    return this.productService.update(this.slug, updateDto).pipe(
       tap((updated) => this.product.set(updated))
     );
   };
 
   get currentLocationLabel(): string | null {
-    return this.product()?.locationLabel ?? null;
+    return this.product()?.addressFormatted ?? null;
   }
 }

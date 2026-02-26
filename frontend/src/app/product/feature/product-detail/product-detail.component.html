@@ -5,44 +5,42 @@
     </div>
   } @else if (product()) {
     <div class="detail-content">
-      <!-- Back button -->
-      <button mat-button class="back-btn" (click)="goBack()">
-        <mat-icon>arrow_back</mat-icon>
-        {{ 'product.back' | translate }}
-      </button>
+      <!-- Header with back button -->
+      <h2 class="page-header">
+        <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'">
+        </app-button>
+        {{ product()!.title }}
+      </h2>
 
-      <div class="layout">
-        <!-- Photos -->
-        <div class="photos-section">
-          <div class="main-photo">
-            @if (product()!.photoUrls.length) {
+      <div class="layout" [class.no-photos]="!product()!.photoUrls.length">
+        <!-- Photos — only rendered when there are photos -->
+        @if (product()!.photoUrls.length) {
+          <div class="photos-section">
+            <div class="main-photo">
               <img [src]="product()!.photoUrls[activePhotoIndex()]"
                    [alt]="product()!.title" />
-            } @else {
-              <div class="photo-placeholder">
-                <span class="material-icons">inventory_2</span>
-              </div>
-            }
-            @if (product()!.status === 'SOLD') {
-              <div class="sold-banner">{{ 'product.status.sold' | translate }}</div>
-            }
-          </div>
-
-          @if (product()!.photoUrls.length > 1) {
-            <div class="photo-thumbs">
-              @for (url of product()!.photoUrls; track url; let i = $index) {
-                <img [src]="url" [alt]="product()!.title"
-                     [class.active]="activePhotoIndex() === i"
-                     (click)="activePhotoIndex.set(i)" />
+              <span class="photo-counter">
+                {{ activePhotoIndex() + 1 }} / {{ product()!.photoUrls.length }}
+              </span>
+              @if (product()!.status === 'SOLD') {
+                <div class="sold-banner">{{ 'product.status.sold' | translate }}</div>
               }
             </div>
-          }
-        </div>
+
+            @if (product()!.photoUrls.length > 1) {
+              <div class="photo-thumbs">
+                @for (url of product()!.photoUrls; track url; let i = $index) {
+                  <img [src]="url" [alt]="product()!.title"
+                       [class.active]="activePhotoIndex() === i"
+                       (click)="activePhotoIndex.set(i)" />
+                }
+              </div>
+            }
+          </div>
+        }
 
         <!-- Info -->
         <div class="info-section">
-          <h1 class="product-title">{{ product()!.title }}</h1>
-
           <div class="price-row">
             @if (product()!.price?.price != null) {
               <span class="price">
@@ -54,13 +52,16 @@
             <span class="condition-badge" [class.new]="product()!.condition === 'NEW'">
               {{ conditionKey | translate }}
             </span>
+            @if (product()!.status === 'SOLD') {
+              <span class="sold-badge">{{ 'product.status.sold' | translate }}</span>
+            }
           </div>
 
           <div class="meta-row">
-            @if (product()!.locationLabel) {
+            @if (product()!.addressFormatted) {
               <span class="meta-item">
                 <mat-icon>place</mat-icon>
-                {{ product()!.locationLabel }}
+                {{ product()!.addressFormatted }}
               </span>
             }
             @if (product()!.createdAt) {
@@ -104,6 +105,14 @@
           </div>
         </div>
       </div>
+
+      <!-- Additional info — full width below the grid -->
+      @if (product()!.additionalInfo) {
+        <div class="additional-info-section">
+          <h3>{{ 'product.additionalInfo' | translate }}</h3>
+          <p class="additional-info-text">{{ product()!.additionalInfo }}</p>
+        </div>
+      }
     </div>
   } @else {
     <div class="not-found">

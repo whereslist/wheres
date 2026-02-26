@@ -2,6 +2,9 @@ package com.wheres.api.shared.config;
 
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.repository.AccountRepository;
+import com.wheres.api.address.application.dto.NewAddressDTO;
+import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
+import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
@@ -15,7 +18,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.util.List;
 import java.util.UUID;
 
 @Component
@@ -27,12 +29,36 @@ public class DevProductInitializer implements CommandLineRunner {
 
     private final ProductRepository productRepository;
     private final AccountRepository accountRepository;
+    private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
 
     public DevProductInitializer(ProductRepository productRepository,
-                                 AccountRepository accountRepository) {
+                                 AccountRepository accountRepository,
+                                 FindOrCreateAddressUseCase findOrCreateAddressUseCase) {
         this.productRepository = productRepository;
         this.accountRepository = accountRepository;
+        this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
     }
+
+    // Reusable address DTOs
+    private static final NewAddressDTO CRYSTAL_COVE_CA = new NewAddressDTO(
+            "USA", new BigDecimal("33.5950"), new BigDecimal("-117.8311"),
+            "CA", null, null, "Crystal Cove", null, null, null,
+            "Crystal Cove, CA, USA", null, null);
+
+    private static final NewAddressDTO GREENWICH_VILLAGE_NY = new NewAddressDTO(
+            "USA", new BigDecimal("40.7335"), new BigDecimal("-74.0027"),
+            "NY", null, "Greenwich Village", "New York", null, null, null,
+            "Greenwich Village, New York, NY, USA", null, null);
+
+    private static final NewAddressDTO NEW_YORK_NY = new NewAddressDTO(
+            "USA", new BigDecimal("40.7128"), new BigDecimal("-74.0060"),
+            "NY", null, null, "New York", null, null, null,
+            "New York, NY, USA", null, null);
+
+    private static final NewAddressDTO SAO_PAULO_SP = new NewAddressDTO(
+            "BRA", new BigDecimal("-23.5505"), new BigDecimal("-46.6333"),
+            "SP", null, null, "São Paulo", null, null, null,
+            "São Paulo, SP, Brasil", null, null);
 
     @Override
     @Transactional
@@ -54,15 +80,17 @@ public class DevProductInitializer implements CommandLineRunner {
                     "guitarra-acustica-vintage-fred01",
                     "Vintage Acoustic Guitar",
                     "1970s folk guitar in excellent condition, with original case. Perfect for classic tones.",
+                    "Includes original hard case and spare strings. Serial number available on request. Pickup only — no shipping.",
                     new BigDecimal("1200.00"), ProductCondition.USED,
-                    "Crystal Cove, CA", "(11) 98765-0001", null, true);
+                    CRYSTAL_COVE_CA, "(11) 98765-0001", null, true);
 
             created += create(fredAccount.getId(), "fred",
                     "kit-investigacao-misterio-fred02",
                     "Mystery Investigation Kit",
                     "Professional investigation kit: high-power LED flashlight, magnifying glass, gloves and notebook. Never used.",
+                    "Batteries included. Originally purchased for a field expedition that never happened. Selling below cost.",
                     new BigDecimal("350.00"), ProductCondition.NEW,
-                    "Crystal Cove, CA", "(11) 98765-0001", null, true);
+                    CRYSTAL_COVE_CA, "(11) 98765-0001", null, true);
         }
 
         // Shaggy — food and kitchen items
@@ -71,15 +99,17 @@ public class DevProductInitializer implements CommandLineRunner {
                     "sanduicheira-industrial-shag01",
                     "Industrial Sandwich Maker",
                     "Professional sandwich press with capacity for 4 sandwiches simultaneously. Used for 1 year, in great condition.",
+                    "Comes with original instruction manual and 2 replacement non-stick plates. Can deliver within Crystal Cove.",
                     new BigDecimal("280.00"), ProductCondition.USED,
-                    "Crystal Cove, CA", "(11) 98765-0002", null, true);
+                    CRYSTAL_COVE_CA, "(11) 98765-0002", null, true);
 
             created += create(shaggyAccount.getId(), "shaggy",
                     "colecao-snacks-gourmet-shag02",
                     "Gourmet Snacks Collection",
                     "Batch of artisanal imported snacks — perfect for snack lovers. Price negotiable depending on the lot.",
+                    null,
                     null, ProductCondition.NEW,
-                    "Crystal Cove, CA", "(11) 98765-0002", null, true);
+                    CRYSTAL_COVE_CA, "(11) 98765-0002", null, true);
         }
 
         // Velma — books and research equipment
@@ -88,15 +118,17 @@ public class DevProductInitializer implements CommandLineRunner {
                     "enciclopedia-misteri-velma01",
                     "Mystery Encyclopedia (vol. 1-12)",
                     "Complete 12-volume collection on unresolved supernatural cases. Good condition, small pencil markings.",
+                    "Pencil annotations are mine — mostly references and cross-index notes. Volumes 3 and 7 have minor spine wear. Selling because I finally digitized my notes.",
                     new BigDecimal("150.00"), ProductCondition.USED,
-                    "Crystal Cove, CA", null, "velma@mysterymachine.com", true);
+                    CRYSTAL_COVE_CA, null, "velma@mysterymachine.com", true);
 
             created += create(velmaAccount.getId(), "velma",
                     "lupa-profissional-velma02",
                     "Professional 10x Magnifier",
                     "10x magnifier with anti-reflective crystal lens and ergonomic handle. Ideal for examining clues.",
+                    null,
                     new BigDecimal("89.00"), ProductCondition.NEW,
-                    "Crystal Cove, CA", null, "velma@mysterymachine.com", true);
+                    CRYSTAL_COVE_CA, null, "velma@mysterymachine.com", true);
         }
 
         // Bob Dylan — instruments and records
@@ -105,15 +137,17 @@ public class DevProductInitializer implements CommandLineRunner {
                     "harmonica-hohner-bd01",
                     "Hohner Special 20 Harmonica",
                     "Diatonic harmonica in C, Special 20 series, lightly used. Great for folk and blues.",
+                    "Played maybe 10 hours total. Reed response is still crisp. Comes with original box and belt clip case.",
                     new BigDecimal("180.00"), ProductCondition.USED,
-                    "Greenwich Village, New York", "(21) 98800-1111", null, true);
+                    GREENWICH_VILLAGE_NY, "(21) 98800-1111", null, true);
 
             created += create(dylanAccount.getId(), "bobdylan",
                     "coletanea-vinil-folk-bd02",
                     "Folk Vinyl Records Collection",
                     "Lot of 8 vinyl records in excellent condition: Bob Dylan, Joan Baez, Pete Seeger, Woody Guthrie and others. Sold as a complete lot.",
+                    "All records are VG+ to NM condition, stored in poly-lined sleeves. No separating the lot — collection price only. Can meet in Greenwich Village for handoff.",
                     new BigDecimal("420.00"), ProductCondition.USED,
-                    "Greenwich Village, New York", "(21) 98800-1111", null, false);
+                    GREENWICH_VILLAGE_NY, "(21) 98800-1111", null, false);
         }
 
         // Uri Levine — tech and books
@@ -122,15 +156,17 @@ public class DevProductInitializer implements CommandLineRunner {
                     "iphone-15-pro-256gb-uri01",
                     "iPhone 15 Pro 256GB",
                     "iPhone 15 Pro titanium black, 256GB, unlocked. Used for 6 months, no scratches, with original box.",
+                    "Upgraded to iPhone 16, so selling this. Face ID and all cameras work perfectly. Battery health at 97%. Unlocked for any carrier worldwide.",
                     new BigDecimal("4500.00"), ProductCondition.USED,
-                    "New York, NY", null, "uri@levine.vc", true);
+                    NEW_YORK_NY, null, "uri@levine.vc", true);
 
             created += create(uriAccount.getId(), "urilevine",
                     "livro-fall-in-love-problem-uri02",
                     "Book: Fall in Love with the Problem",
                     "Signed copy of Uri Levine's book — ideal for entrepreneurs and startup enthusiasts.",
+                    null,
                     new BigDecimal("120.00"), ProductCondition.NEW,
-                    "New York, NY", null, "uri@levine.vc", true);
+                    NEW_YORK_NY, null, "uri@levine.vc", true);
         }
 
         // John Doe — generic items
@@ -139,8 +175,9 @@ public class DevProductInitializer implements CommandLineRunner {
                     "mesa-madeira-macica-jd01",
                     "Solid Wood Dining Table",
                     "Solid wood dining table, seats 6, rustic style. Pickup in south São Paulo.",
+                    "Table dimensions: 200cm x 90cm x 78cm. Chairs not included. Minor scuff on one leg — invisible once placed. Buyer must arrange transport.",
                     new BigDecimal("900.00"), ProductCondition.USED,
-                    "São Paulo, SP", "(11) 99000-0001", null, true);
+                    SAO_PAULO_SP, "(11) 99000-0001", null, true);
         }
 
         if (created > 0) {
@@ -152,12 +189,19 @@ public class DevProductInitializer implements CommandLineRunner {
 
     private int create(UUID ownerAccountId, String ownerAliasName,
                        String slug, String title, String description,
+                       String additionalInfo,
                        BigDecimal price, ProductCondition condition,
-                       String locationLabel, String contactPhone, String contactEmail,
+                       NewAddressDTO addressDTO, String contactPhone, String contactEmail,
                        boolean showSeller) {
         if (productRepository.findBySlug(slug).isPresent()) return 0;
 
-        // Create product (id will be assigned by persistence)
+        Address address = null;
+        try {
+            address = findOrCreateAddressUseCase.execute(addressDTO);
+        } catch (Exception e) {
+            logger.warn("Could not resolve address for product '{}': {}", slug, e.getMessage());
+        }
+
         Product product = new Product(
                 null,
                 slug,
@@ -165,11 +209,13 @@ public class DevProductInitializer implements CommandLineRunner {
                 ownerAliasName,
                 title,
                 description,
+                additionalInfo,
                 price,
                 "BRL",
                 condition,
                 ProductStatus.ACTIVE,
-                locationLabel,
+                null,
+                address,
                 contactPhone,
                 contactEmail,
                 showSeller,
@@ -179,7 +225,6 @@ public class DevProductInitializer implements CommandLineRunner {
         );
 
         Product saved = productRepository.save(product);
-        // Move any seeded files from aliasName -> generated id and collect photo paths
         java.util.List<String> photoUrls = DevSeedFileHelper.moveAliasFilesToId("products", ownerAliasName, saved.getId(), "photos");
         if (!photoUrls.isEmpty()) {
             saved.setPhotoUrls(photoUrls);

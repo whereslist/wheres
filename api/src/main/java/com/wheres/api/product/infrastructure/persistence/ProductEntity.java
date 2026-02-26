@@ -1,5 +1,7 @@
 package com.wheres.api.product.infrastructure.persistence;
 
+import com.wheres.api.address.infrastructure.persistence.AddressEntity;
+import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
 import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
@@ -40,6 +42,9 @@ public class ProductEntity {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Column(name = "additional_info", columnDefinition = "TEXT")
+    private String additionalInfo;
+
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name = "price", column = @Column(name = "price", precision = 12, scale = 2)),
@@ -55,8 +60,13 @@ public class ProductEntity {
     @Column(nullable = false, length = 10)
     private ProductStatus status;
 
-    @Column(name = "location_label", length = 255)
-    private String locationLabel;
+    @JoinColumn(name = "place_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private PlaceEntity placeEntity;
+
+    @JoinColumn(name = "address_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AddressEntity addressEntity;
 
     @Column(name = "contact_phone", length = 50)
     private String contactPhone;

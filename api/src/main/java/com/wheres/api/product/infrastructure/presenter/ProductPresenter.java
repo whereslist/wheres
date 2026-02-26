@@ -1,9 +1,12 @@
 package com.wheres.api.product.infrastructure.presenter;
 
+import com.wheres.api.address.application.dto.AddressResponseDTO;
+import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.product.application.dto.ProductResponseDTO;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
@@ -42,10 +45,14 @@ public class ProductPresenter {
                 product.isShowSeller(),
                 product.getTitle(),
                 product.getDescription(),
+                product.getAdditionalInfo(),
                 price,
                 product.getCondition(),
                 product.getStatus(),
-                product.getLocationLabel(),
+                product.getPlaceAliasName(),
+                product.getPlaceName(),
+                product.getAddressFormatted(),
+                buildAddressResponseDTO(product),
                 product.getContactPhone(),
                 product.getContactEmail(),
                 photoUrls,
@@ -55,6 +62,48 @@ public class ProductPresenter {
 
     public Page<ProductResponseDTO> toResponsePage(Page<Product> page) {
         return page.map(this::toResponseDTO);
+    }
+
+    private AddressResponseDTO buildAddressResponseDTO(Product product) {
+        Address address = product.getAddress();
+        if (address == null && product.getPlace() != null) {
+            address = product.getPlace().getAddress();
+        }
+        if (address == null) return null;
+
+        AddressResponseDTO.CountryDTO countryDto = null;
+        if (address.getCountry() != null) {
+            var locale = LocaleContextHolder.getLocale();
+            countryDto = new AddressResponseDTO.CountryDTO(
+                    address.getCountry().getCountryCode(),
+                    address.getCountry().getCountryCodeAlpha2(),
+                    address.getCountry().getName(locale)
+            );
+        }
+
+        AddressResponseDTO.RegionDTO regionDto = null;
+        var region = address.getRegion();
+        if (region == null && address.getStreet() != null && address.getStreet().getCity() != null) {
+            region = address.getStreet().getCity().getRegion();
+        }
+        if (region != null) {
+            var locale = LocaleContextHolder.getLocale();
+            regionDto = new AddressResponseDTO.RegionDTO(
+                    region.getRegionShortCode(),
+                    region.getName(locale)
+            );
+        }
+
+        return new AddressResponseDTO(
+                address.getId(),
+                address.getFormattedAddress(),
+                address.getLatitude(),
+                address.getLongitude(),
+                address.getNumber(),
+                address.getUnitNumber(),
+                countryDto,
+                regionDto
+        );
     }
 
     private Currency toCurrency(String code) {

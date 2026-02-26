@@ -7,6 +7,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
 import { ProductService } from '../../data-access/product.service';
 import { ProductResponse } from '../../data-access/model/product.model';
+import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
 
 @Component({
   selector: 'app-product-detail',
@@ -18,7 +19,8 @@ import { ProductResponse } from '../../data-access/model/product.model';
     MatProgressSpinnerModule,
     TranslateModule,
     CurrencyPipe,
-    DatePipe
+    DatePipe,
+    ButtonComponent
   ],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.css'

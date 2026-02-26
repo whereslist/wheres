@@ -12,6 +12,7 @@ import { CountryService } from '../../../country/data-access/country.service';
 import { RegionService } from '../../../region/data-access/region.service';
 import { LocationSearchService } from '../../../address/data-access/location-search.service';
 import { LocationResult } from '../../../address/data-access/model/location-result';
+import { NewAddressDto } from '../../../address/data-access/model/new-address.dto';
 
 @Component({
   selector: 'app-product-create',
@@ -76,6 +77,16 @@ export class ProductCreateComponent {
           hideLabel: true,
           iconPrefix: 'notes',
           appearance: 'fill',
+          rows: 4,
+        },
+        {
+          name: 'additionalInfo',
+          type: 'textarea',
+          label: this.translate.instant('product.form.additionalInfo'),
+          hideLabel: true,
+          iconPrefix: 'info_outline',
+          appearance: 'fill',
+          placeholder: this.translate.instant('product.form.additionalInfoPlaceholder'),
           rows: 4,
         },
         {
@@ -208,13 +219,24 @@ export class ProductCreateComponent {
   };
 
   private transformFormData(data: any): CreateProductDto {
-    const location = data?.location;
-    let locationLabel: string | undefined;
+    const location: LocationResult | null = data?.location ?? null;
+    let placeAliasName: string | undefined;
+    let addressDto: NewAddressDto | undefined;
+
     if (location) {
-      if (typeof location === 'string' && location.trim()) {
-        locationLabel = location.trim();
-      } else if (typeof location === 'object' && location.fullAddress) {
-        locationLabel = location.fullAddress;
+      if (location.isPlace && location.placeAliasName) {
+        placeAliasName = location.placeAliasName;
+      } else if (!location.isPlace && location.geocodingData) {
+        const country = data?.country;
+        const region = data?.region;
+        addressDto = {
+          ...location.geocodingData,
+          countryCode: country?.countryCode ?? location.geocodingData?.countryCode,
+          regionCode: region?.regionShortCode ?? location.geocodingData?.regionCode,
+          latitude: location.latitude,
+          longitude: location.longitude,
+          formattedAddress: location.fullAddress,
+        };
       }
     }
 
@@ -226,9 +248,11 @@ export class ProductCreateComponent {
       ownerAliasName: data.ownerAliasName,
       title: data.title,
       description: data.description || undefined,
+      additionalInfo: data.additionalInfo || undefined,
       price: priceAmount != null ? { price: priceAmount, currency: data.priceCurrency || 'BRL' } : undefined,
       condition: data.condition || 'USED',
-      locationLabel,
+      placeAliasName,
+      address: addressDto,
       contactPhone: data.contactPhone || undefined,
       contactEmail: data.contactEmail || undefined,
       showSeller: data.showSeller ?? true,

@@ -36,6 +36,14 @@
     <textarea matInput formControlName="description" rows="4"></textarea>
   </mat-form-field>
 
+  <!-- Informações adicionais -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'product.form.additionalInfo' | translate }} <small>(opcional)</small></mat-label>
+    <mat-icon matPrefix>info_outline</mat-icon>
+    <textarea matInput formControlName="additionalInfo" rows="4"
+              [placeholder]="'product.form.additionalInfoPlaceholder' | translate"></textarea>
+  </mat-form-field>
+
   <!-- Preço -->
   <div class="price-row">
     @if (priceField) {
@@ -56,18 +64,12 @@
     </mat-button-toggle-group>
   </div>
 
-  <!-- Localização -->
-  @if (showLocationField) {
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>{{ 'product.form.location' | translate }} <small>(opcional)</small></mat-label>
-    <mat-icon matPrefix>place</mat-icon>
-    <input matInput formControlName="locationLabel"
-           [placeholder]="'product.form.locationPlaceholder' | translate" />
-    <mat-hint align="end">{{ form.get('locationLabel')?.value?.length || 0 }}/255</mat-hint>
-    @if (form.get('locationLabel')?.hasError('maxlength')) {
-      <mat-error>Máximo 255 caracteres</mat-error>
-    }
-  </mat-form-field>
+  <!-- Localização atual (somente leitura) -->
+  @if (initialData?.addressFormatted) {
+    <div class="location-readonly">
+      <mat-icon>place</mat-icon>
+      <span>{{ initialData!.addressFormatted }}</span>
+    </div>
   }
 
   <!-- Contato -->

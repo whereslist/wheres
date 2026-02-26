@@ -22,7 +22,7 @@ public class ProductDocumentMapper {
                 product.getCurrency(),
                 product.getCondition() != null ? product.getCondition().name() : null,
                 product.getStatus() != null ? product.getStatus().name() : null,
-                product.getLocationLabel()
+                product.getAddressFormatted()
         );
     }
 }

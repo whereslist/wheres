@@ -24,10 +24,11 @@
 }
 
 .option-alias {
-  font-size: 14px;
+  font-size: 16px;
   color: gray;
 }
-.option-description{
-  font-size: 14px;
+
+.option-description {
+  font-size: 16px;
   color: gray;
 }

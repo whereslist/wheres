@@ -74,7 +74,7 @@
   padding: 9px 12px;
   border: 1px solid #e0d9d2;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 16px;
   background: #fff;
   outline: none;
   transition: border-color 0.15s;
@@ -163,7 +163,7 @@
   background: #fff;
   border: 1px solid #e0d9d2;
   border-radius: 10px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
   z-index: 100;
   overflow: hidden;
 }
@@ -192,12 +192,12 @@
   background: #fff5e8;
 }
 
-.agenda-search-result + .agenda-search-result {
+.agenda-search-result+.agenda-search-result {
   border-top: 1px solid #f2efeb;
 }
 
 .agenda-result-name {
-  font-size: 14px;
+  font-size: 16px;
   color: #1a1a1a;
   flex: 1;
   min-width: 0;
@@ -221,7 +221,7 @@
   padding: 10px 14px;
 }
 
-.agenda-search-noresult > span {
+.agenda-search-noresult>span {
   font-size: 13px;
   color: #aaa;
 }
@@ -254,7 +254,7 @@
 }
 
 .agenda-selected-name {
-  font-size: 14px;
+  font-size: 16px;
   color: #1a1a1a;
   flex: 1;
   min-width: 0;
@@ -289,7 +289,7 @@
   padding: 48px 16px;
   text-align: center;
   color: #c8c8c8;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 /* ── Month grouping header ──────────────────────────────── */
@@ -343,9 +343,17 @@
   gap: 2px;
 }
 
-.agenda-date-block--confirmed_event { background: #fff5e8; }
-.agenda-date-block--platform_place  { background: #e8f0fb; }
-.agenda-date-block--external        { background: #f2efeb; }
+.agenda-date-block--confirmed_event {
+  background: #fff5e8;
+}
+
+.agenda-date-block--platform_place {
+  background: #e8f0fb;
+}
+
+.agenda-date-block--external {
+  background: #f2efeb;
+}
 
 .agenda-date-day {
   font-size: 26px;
@@ -353,9 +361,17 @@
   line-height: 1;
 }
 
-.agenda-date-block--confirmed_event .agenda-date-day { color: #f99c57; }
-.agenda-date-block--platform_place  .agenda-date-day { color: #4a90e2; }
-.agenda-date-block--external        .agenda-date-day { color: #555; }
+.agenda-date-block--confirmed_event .agenda-date-day {
+  color: #f99c57;
+}
+
+.agenda-date-block--platform_place .agenda-date-day {
+  color: #4a90e2;
+}
+
+.agenda-date-block--external .agenda-date-day {
+  color: #555;
+}
 
 .agenda-date-mon {
   font-size: 10px;
@@ -365,9 +381,17 @@
   line-height: 1;
 }
 
-.agenda-date-block--confirmed_event .agenda-date-mon { color: #c97b2b; }
-.agenda-date-block--platform_place  .agenda-date-mon { color: #5a88d4; }
-.agenda-date-block--external        .agenda-date-mon { color: #999; }
+.agenda-date-block--confirmed_event .agenda-date-mon {
+  color: #c97b2b;
+}
+
+.agenda-date-block--platform_place .agenda-date-mon {
+  color: #5a88d4;
+}
+
+.agenda-date-block--external .agenda-date-mon {
+  color: #999;
+}
 
 /* ── Row body ───────────────────────────────────────────── */
 .agenda-row-body {
@@ -416,7 +440,7 @@
   text-overflow: ellipsis;
 }
 
-.agenda-meta-item + .agenda-meta-item::before {
+.agenda-meta-item+.agenda-meta-item::before {
   content: '·';
   margin: 0 6px;
   color: #bbb;
@@ -461,17 +485,41 @@
   color: #555;
 }
 
-.agenda-row--past .agenda-date-block--confirmed_event { background: #fdf8f3; }
-.agenda-row--past .agenda-date-block--platform_place  { background: #f0f5fc; }
-.agenda-row--past .agenda-date-block--external        { background: #f5f3f0; }
+.agenda-row--past .agenda-date-block--confirmed_event {
+  background: #fdf8f3;
+}
 
-.agenda-row--past .agenda-date-block--confirmed_event .agenda-date-day { color: #e0b07e; }
-.agenda-row--past .agenda-date-block--platform_place  .agenda-date-day { color: #8ab4e8; }
-.agenda-row--past .agenda-date-block--external        .agenda-date-day { color: #aaa; }
+.agenda-row--past .agenda-date-block--platform_place {
+  background: #f0f5fc;
+}
 
-.agenda-row--past .agenda-date-block--confirmed_event .agenda-date-mon { color: #e0c09e; }
-.agenda-row--past .agenda-date-block--platform_place  .agenda-date-mon { color: #a8c4e8; }
-.agenda-row--past .agenda-date-block--external        .agenda-date-mon { color: #ccc; }
+.agenda-row--past .agenda-date-block--external {
+  background: #f5f3f0;
+}
+
+.agenda-row--past .agenda-date-block--confirmed_event .agenda-date-day {
+  color: #e0b07e;
+}
+
+.agenda-row--past .agenda-date-block--platform_place .agenda-date-day {
+  color: #8ab4e8;
+}
+
+.agenda-row--past .agenda-date-block--external .agenda-date-day {
+  color: #aaa;
+}
+
+.agenda-row--past .agenda-date-block--confirmed_event .agenda-date-mon {
+  color: #e0c09e;
+}
+
+.agenda-row--past .agenda-date-block--platform_place .agenda-date-mon {
+  color: #a8c4e8;
+}
+
+.agenda-row--past .agenda-date-block--external .agenda-date-mon {
+  color: #ccc;
+}
 
 /* ── View full agenda link ──────────────────────────────── */
 .agenda-view-full {

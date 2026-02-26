@@ -1,5 +1,7 @@
 package com.wheres.api.product.domain.entity;
 
+import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
 import lombok.*;
@@ -23,6 +25,7 @@ public class Product {
 
     private String title;
     private String description;
+    private String additionalInfo;
 
     private BigDecimal price;
     private String currency;
@@ -30,7 +33,9 @@ public class Product {
     private ProductCondition condition;
     private ProductStatus status;
 
-    private String locationLabel;
+    private Place place;
+    private Address address;
+
     private String contactPhone;
     private String contactEmail;
 
@@ -48,11 +53,13 @@ public class Product {
             String ownerAliasName,
             String title,
             String description,
+            String additionalInfo,
             BigDecimal price,
             String currency,
             ProductCondition condition,
             ProductStatus status,
-            String locationLabel,
+            Place place,
+            Address address,
             String contactPhone,
             String contactEmail,
             boolean showSeller,
@@ -71,16 +78,34 @@ public class Product {
         this.ownerAliasName = ownerAliasName;
         this.title = title;
         this.description = description;
+        this.additionalInfo = additionalInfo;
         this.price = price;
         this.currency = currency != null ? currency : "BRL";
         this.condition = condition;
         this.status = status != null ? status : ProductStatus.ACTIVE;
-        this.locationLabel = locationLabel;
+        this.place = place;
+        this.address = address;
         this.contactPhone = contactPhone;
         this.contactEmail = contactEmail;
         this.showSeller = showSeller;
         this.listedOnProfile = listedOnProfile;
         this.photoUrls = photoUrls != null ? photoUrls : List.of();
         this.createdAt = createdAt != null ? createdAt : Instant.now();
+    }
+
+    public String getPlaceName() {
+        return place != null ? place.getName() : null;
+    }
+
+    public String getPlaceAliasName() {
+        return place != null ? place.getAliasName() : null;
+    }
+
+    public String getAddressFormatted() {
+        if (place != null) {
+            Address eff = place.getEffectiveAddress();
+            if (eff != null) return eff.getFormattedAddress();
+        }
+        return address != null ? address.getFormattedAddress() : null;
     }
 }

@@ -146,7 +146,7 @@ export class CreationDetailComponent implements OnInit {
       aliasName: p.slug,
       photoUrl: p.photoUrls[0] ?? undefined,
       description: p.description ?? undefined,
-      subtitle: p.locationLabel ?? undefined,
+      subtitle: p.addressFormatted ?? undefined,
       status: p.status === 'ACTIVE' ? 'active' : p.status === 'SOLD' ? 'past' : 'inactive',
       badge: p.condition === 'NEW' ? 'Novo' : 'Usado'
     }));

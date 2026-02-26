@@ -1,3 +1,5 @@
+import { NewAddressDto } from '../../../address/data-access/model/new-address.dto';
+
 export type ProductCondition = 'NEW' | 'USED';
 export type ProductStatus = 'ACTIVE' | 'SOLD' | 'PAUSED';
 
@@ -6,16 +8,31 @@ export interface PriceDto {
   currency: string;
 }
 
+export interface AddressResponseDto {
+  id: number;
+  formattedAddress: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  number: string | null;
+  unitNumber: string | null;
+  country: { countryCode: string; countryCodeAlpha2: string; name: string } | null;
+  region: { regionShortCode: string; name: string } | null;
+}
+
 export interface ProductResponse {
   slug: string;
   ownerAliasName: string;
   showSeller: boolean;
   title: string;
   description: string | null;
+  additionalInfo: string | null;
   price: PriceDto | null;
   condition: ProductCondition;
   status: ProductStatus;
-  locationLabel: string | null;
+  placeAliasName: string | null;
+  placeName: string | null;
+  addressFormatted: string | null;
+  address: AddressResponseDto | null;
   contactPhone: string | null;
   contactEmail: string | null;
   photoUrls: string[];
@@ -27,9 +44,12 @@ export interface CreateProductDto {
   ownerAliasName: string;
   title: string;
   description?: string;
+  additionalInfo?: string;
   price?: PriceDto;
   condition: ProductCondition;
-  locationLabel?: string;
+  placeId?: string;
+  placeAliasName?: string;
+  address?: NewAddressDto;
   contactPhone?: string;
   contactEmail?: string;
   showSeller: boolean;
@@ -40,9 +60,12 @@ export interface CreateProductDto {
 export interface UpdateProductDto {
   title?: string;
   description?: string;
+  additionalInfo?: string;
   price?: PriceDto | null;
   condition?: ProductCondition;
-  locationLabel?: string;
+  placeId?: string;
+  placeAliasName?: string;
+  address?: NewAddressDto;
   contactPhone?: string;
   contactEmail?: string;
   showSeller?: boolean;

@@ -3,9 +3,7 @@
     @if (photoUrl) {
       <img [src]="photoUrl" [alt]="product.title" />
     } @else {
-      <div class="card-photo-placeholder">
-        <span class="material-icons">inventory_2</span>
-      </div>
+      <app-avatar [name]="product.title" width="100%" height="100%" borderRadius="0"></app-avatar>
     }
     @if (isSold) {
       <div class="sold-overlay">
@@ -30,8 +28,8 @@
       </span>
     </div>
 
-    @if (product.locationLabel) {
-      <p class="card-location">{{ product.locationLabel }}</p>
+    @if (product.addressFormatted) {
+      <p class="card-location">{{ product.addressFormatted }}</p>
     }
   </div>
 </a>

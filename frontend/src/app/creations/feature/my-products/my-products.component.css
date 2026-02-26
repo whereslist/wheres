@@ -4,7 +4,9 @@
   padding: 24px;
 }
 
-.page-header { margin-bottom: 24px; }
+.page-header {
+  margin-bottom: 24px;
+}
 
 .header-top {
   display: flex;
@@ -13,7 +15,9 @@
   margin-bottom: 4px;
 }
 
-.back-button { margin-left: -12px; }
+.back-button {
+  margin-left: -12px;
+}
 
 .page-header h1 {
   font-size: 28px;
@@ -23,7 +27,7 @@
 }
 
 .header-subtitle {
-  font-size: 14px;
+  font-size: 16px;
   color: #717171;
   margin: 0;
   padding-left: 40px;
@@ -47,13 +51,15 @@
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   border-radius: 8px;
   border-color: #dddddd;
 }
 
-.new-btn { margin-left: auto; }
+.new-btn {
+  margin-left: auto;
+}
 
 .loading-container {
   display: flex;
@@ -99,7 +105,7 @@
 }
 
 .empty-state p {
-  font-size: 14px;
+  font-size: 16px;
   color: #717171;
   margin: 0;
 }
@@ -118,8 +124,8 @@
   position: absolute;
   top: 6px;
   right: 6px;
-  background: rgba(255,255,255,0.9);
-  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
   width: 32px !important;
   height: 32px !important;
   line-height: 32px !important;
@@ -138,12 +144,24 @@
 }
 
 @media (max-width: 600px) {
-  .list-page { padding: 16px; }
-  .page-header h1 { font-size: 22px; }
-  .header-subtitle { padding-left: 32px; }
+  .list-page {
+    padding: 16px;
+  }
+
+  .page-header h1 {
+    font-size: 22px;
+  }
+
+  .header-subtitle {
+    padding-left: 32px;
+  }
+
   .cards-grid {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 12px;
   }
-  .new-btn { margin-left: 0; }
+
+  .new-btn {
+    margin-left: 0;
+  }
 }
