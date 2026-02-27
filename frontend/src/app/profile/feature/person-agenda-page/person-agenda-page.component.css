@@ -73,7 +73,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #888;
+  color: #777;
 }
 
 .agenda-month-header::after {
@@ -199,7 +199,7 @@
 }
 
 .agenda-meta-item {
-  font-size: 13px;
+  font-size: 14px;
   color: #555;
   white-space: nowrap;
   overflow: hidden;
@@ -214,9 +214,8 @@
 
 /* ── Notes ──────────────────────────────────────────────── */
 .agenda-row-notes {
-  font-size: 13px;
-  color: #888;
-  font-style: italic;
+  font-size: 15px;
+  color: #444;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

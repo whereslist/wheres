@@ -20,14 +20,14 @@
 
 .date-label {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: #888;
   margin-bottom: 2px;
 }
 
 .time-label {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: #777;
   font-variant-numeric: tabular-nums;
@@ -107,8 +107,8 @@
 
 .description {
   margin-top: 4px;
-  font-size: 0.85rem;
-  color: #888;
+  font-size: 1rem;
+  color: #555;
   line-height: 1.5;
 }
 
@@ -145,7 +145,7 @@
 }
 
 .host-name {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: #555;
 }
