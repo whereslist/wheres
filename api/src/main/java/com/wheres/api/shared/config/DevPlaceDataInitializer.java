@@ -578,6 +578,15 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 .placeFilter(filter).placeOwner(owner)
                 .build();
         Place saved = placeRepository.save(place);
+        try {
+            java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("places", aliasName, saved.getId(), "profile-photos");
+            if (!photos.isEmpty()) {
+                saved.getProfile().setPhotoUrl(photos.get(0));
+                placeRepository.save(saved);
+            }
+        } catch (Exception e) {
+            logger.warn("Failed to attach seeded photo for place {}: {}", aliasName, e.getMessage());
+        }
         logger.info("Created test place: {} with alias @{} in {}", saved.getName(), saved.getAliasName(), formattedAddress);
         return 1;
     }

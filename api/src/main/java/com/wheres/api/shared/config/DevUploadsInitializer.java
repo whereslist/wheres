@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.Comparator;
+import java.util.UUID;
 
 @Component
 @Profile("dev")
@@ -26,8 +27,30 @@ public class DevUploadsInitializer implements CommandLineRunner {
         try {
             logger.info("DevUploadsInitializer: ensuring uploads from seeds (uploadsRoot={} , seedsRoot={})", uploadsRoot, seedsRoot);
 
-            // Ensure uploads root exists (do not delete existing uploads - preserve host bind-mount)
+            // Ensure uploads root exists
             Files.createDirectories(uploadsRoot);
+
+            // Remove stale UUID directories from previous runs.
+            // With H2 create-drop, all entity IDs change on every restart, so UUID-named
+            // subdirectories are always obsolete. Alias-named directories (e.g. "fred",
+            // "bitterend") are kept because they serve as the seed staging area.
+            if (Files.exists(uploadsRoot)) {
+                try (DirectoryStream<Path> entityTypes = Files.newDirectoryStream(uploadsRoot)) {
+                    for (Path entityTypeDir : entityTypes) {
+                        if (!Files.isDirectory(entityTypeDir)) continue;
+                        try (DirectoryStream<Path> entries = Files.newDirectoryStream(entityTypeDir)) {
+                            for (Path entry : entries) {
+                                if (!Files.isDirectory(entry)) continue;
+                                if (isUUID(entry.getFileName().toString())) {
+                                    deleteRecursively(entry);
+                                    logger.debug("  Removed stale UUID dir {}", entry);
+                                }
+                            }
+                        }
+                    }
+                }
+                logger.info("  Stale UUID directories cleaned up");
+            }
 
             // If seeds exist, copy them into uploads only when missing
             if (Files.exists(seedsRoot)) {
@@ -58,5 +81,22 @@ public class DevUploadsInitializer implements CommandLineRunner {
         } catch (Exception e) {
             logger.error("DevUploadsInitializer failed: {}", e.getMessage(), e);
         }
+    }
+
+    private static boolean isUUID(String name) {
+        try {
+            UUID.fromString(name);
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    private static void deleteRecursively(Path path) throws IOException {
+        Files.walk(path)
+                .sorted(Comparator.reverseOrder())
+                .forEach(p -> {
+                    try { Files.delete(p); } catch (IOException ignored) {}
+                });
     }
 }

@@ -246,7 +246,7 @@ public class DevProductInitializer implements CommandLineRunner {
         );
 
         Product saved = productRepository.save(product);
-        java.util.List<String> photoUrls = DevSeedFileHelper.moveAliasFilesToId("products", ownerAliasName, saved.getId(), "photos");
+        java.util.List<String> photoUrls = DevSeedFileHelper.moveAliasFilesToId("products", slug, saved.getId(), "photos");
         if (!photoUrls.isEmpty()) {
             saved.setPhotoUrls(photoUrls);
             productRepository.save(saved);
