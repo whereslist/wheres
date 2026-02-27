@@ -1,0 +1,94 @@
+package com.wheres.api.service.infrastructure.persistence;
+
+import com.wheres.api.service.domain.entity.Service;
+import com.wheres.api.service.domain.repository.ServiceRepository;
+import com.wheres.api.service.infrastructure.mapper.ServiceMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Repository;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+@Repository
+public class JpaServiceRepository implements ServiceRepository {
+
+    private final SpringDataServiceRepository springDataServiceRepository;
+    private final ServiceMapper serviceMapper;
+
+    public JpaServiceRepository(SpringDataServiceRepository springDataServiceRepository,
+                                ServiceMapper serviceMapper) {
+        this.springDataServiceRepository = springDataServiceRepository;
+        this.serviceMapper = serviceMapper;
+    }
+
+    @Override
+    public Service save(Service service) {
+        ServiceEntity entity = serviceMapper.toEntity(service);
+        setPhotos(entity, service.getPhotoUrls());
+        ServiceEntity saved = springDataServiceRepository.save(entity);
+        return serviceMapper.toDomain(saved);
+    }
+
+    @Override
+    public Optional<Service> findBySlug(String slug) {
+        return springDataServiceRepository.findBySlug(slug)
+                .map(serviceMapper::toDomain);
+    }
+
+    @Override
+    public Page<Service> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable) {
+        return springDataServiceRepository
+                .findByOwnerAlias_AliasNameAndListedOnProfileTrueOrderByCreatedAtDesc(ownerAliasName, pageable)
+                .map(serviceMapper::toDomain);
+    }
+
+    @Override
+    public Page<Service> findByOwnerAccountId(UUID ownerAccountId, Pageable pageable) {
+        return springDataServiceRepository
+                .findByOwnerAccountIdOrderByCreatedAtDesc(ownerAccountId, pageable)
+                .map(serviceMapper::toDomain);
+    }
+
+    @Override
+    public Page<Service> findAllActive(Pageable pageable) {
+        return springDataServiceRepository.findAllActive(pageable)
+                .map(serviceMapper::toDomain);
+    }
+
+    @Override
+    public Page<Service> findAllActiveByQuery(String query, Pageable pageable) {
+        return springDataServiceRepository.findAllActiveByQuery(query, pageable)
+                .map(serviceMapper::toDomain);
+    }
+
+    @Override
+    public List<Service> findAll() {
+        return springDataServiceRepository.findAll().stream()
+                .map(serviceMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public void delete(Service service) {
+        springDataServiceRepository.findBySlug(service.getSlug())
+                .ifPresent(springDataServiceRepository::delete);
+    }
+
+    private void setPhotos(ServiceEntity entity, List<String> photoUrls) {
+        if (entity.getPhotos() == null) {
+            entity.setPhotos(new ArrayList<>());
+        }
+        entity.getPhotos().clear();
+        if (photoUrls == null) return;
+        for (int i = 0; i < photoUrls.size(); i++) {
+            ServicePhotoEntity photo = new ServicePhotoEntity();
+            photo.setService(entity);
+            photo.setUrl(photoUrls.get(i));
+            photo.setDisplayOrder(i);
+            entity.getPhotos().add(photo);
+        }
+    }
+}

@@ -19,6 +19,9 @@ import { AgendaEntry, CreateAgendaItemDto } from "../../../agenda/data-access/mo
 import { ProductService } from '../../../product/data-access/product.service';
 import { ProductResponse } from '../../../product/data-access/model/product.model';
 import { ProductCardComponent } from '../../../product/ui/product-card/product-card.component';
+import { ServiceApiService } from '../../../service/data-access/service-api.service';
+import { ServiceResponse } from '../../../service/data-access/model/service.model';
+import { ServiceCardComponent } from '../../../service/ui/service-card/service-card.component';
 import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
@@ -27,6 +30,7 @@ import { TranslateModule } from "@ngx-translate/core";
     ProfileComponent,
     ProfilePanelLoaderComponent,
     ProductCardComponent,
+    ServiceCardComponent,
     TranslateModule,
     RouterLink,
     DatePipe,
@@ -42,6 +46,7 @@ export class ProfilePersonComponent implements OnInit {
   public profileState = inject(ProfileStateService);
   private personService = inject(PersonService);
   private productService = inject(ProductService);
+  private serviceApi = inject(ServiceApiService);
   private searchService = inject(SearchService);
   private destroyRef = inject(DestroyRef);
   private route = inject(ActivatedRoute);
@@ -52,13 +57,11 @@ export class ProfilePersonComponent implements OnInit {
   isLoadingAgenda = signal<boolean>(false);
   agendaItems = signal<AgendaEntry[]>([]);
 
-  // History (past items)
   showHistory = signal<boolean>(false);
   hasLoadedHistory = signal<boolean>(false);
   isLoadingHistory = signal<boolean>(false);
   historyItems = signal<AgendaEntry[]>([]);
 
-  // Add-item form state
   isAddingItem = signal<boolean>(false);
   newItemMode = signal<'event' | 'place' | 'external'>('external');
   newItemPlaceAlias = signal<string>('');
@@ -69,7 +72,6 @@ export class ProfilePersonComponent implements OnInit {
   newItemNotes = signal<string>('');
   isSavingItem = signal<boolean>(false);
 
-  // Search state (for event/place mode)
   searchQuery = signal<string>('');
   searchResults = signal<GeneralResponseDto[]>([]);
   isSearching = signal<boolean>(false);
@@ -111,7 +113,7 @@ export class ProfilePersonComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Product, ProfileTooth.Event, ProfileTooth.Service, ProfileTooth.Agenda],
+    panels: [ProfileTooth.Product, ProfileTooth.Service, ProfileTooth.Event, ProfileTooth.Agenda],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true
@@ -278,6 +280,10 @@ export class ProfilePersonComponent implements OnInit {
 
   fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductResponse>> => {
     return this.productService.getByOwner(this.personAliasName ?? '', page, size);
+  }
+
+  fetchServicesFn = (page: number, size: number): Observable<PageModel<ServiceResponse>> => {
+    return this.serviceApi.getByOwner(this.personAliasName ?? '', page, size);
   }
 
   private resetForm(): void {

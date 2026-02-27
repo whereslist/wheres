@@ -1,0 +1,94 @@
+package com.wheres.api.service.infrastructure.persistence;
+
+import com.wheres.api.address.infrastructure.persistence.AddressEntity;
+import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
+import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
+import com.wheres.api.service.domain.model.ServicePriceUnit;
+import com.wheres.api.service.domain.model.ServiceStatus;
+import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Entity
+@Table(name = "services")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(of = "id")
+@ToString(of = "id")
+public class ServiceEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    @Column(nullable = false, unique = true, length = 300)
+    private String slug;
+
+    @Column(name = "owner_account_id", nullable = false)
+    private UUID ownerAccountId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_alias_id", nullable = false)
+    private AliasEntity ownerAlias;
+
+    @Column(nullable = false, length = 255)
+    private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    @Column(name = "additional_info", columnDefinition = "TEXT")
+    private String additionalInfo;
+
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "price", column = @Column(name = "price", precision = 12, scale = 2)),
+            @AttributeOverride(name = "currency", column = @Column(name = "currency", length = 3))
+    })
+    private PriceEmbeddable price;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "price_unit", nullable = false, length = 15)
+    private ServicePriceUnit priceUnit = ServicePriceUnit.HOURLY;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private ServiceStatus status = ServiceStatus.ACTIVE;
+
+    @Column(name = "is_remote", nullable = false)
+    private boolean isRemote = false;
+
+    @JoinColumn(name = "place_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private PlaceEntity placeEntity;
+
+    @JoinColumn(name = "address_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AddressEntity addressEntity;
+
+    @Column(name = "contact_phone", length = 50)
+    private String contactPhone;
+
+    @Column(name = "contact_email", length = 255)
+    private String contactEmail;
+
+    @Column(name = "show_provider", nullable = false)
+    private boolean showProvider;
+
+    @Column(name = "listed_on_profile", nullable = false)
+    private boolean listedOnProfile;
+
+    @OneToMany(mappedBy = "service", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @OrderBy("displayOrder ASC")
+    private List<ServicePhotoEntity> photos = new ArrayList<>();
+
+    @Column(name = "created_at", nullable = false)
+    private Instant createdAt;
+}

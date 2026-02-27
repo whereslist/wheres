@@ -1,0 +1,66 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
+import { PageModel } from '../../shared/data-access/page.model';
+import { CreateServiceDto, ServiceResponse, UpdateServiceDto } from './model/service.model';
+
+@Injectable({ providedIn: 'root' })
+export class ServiceApiService {
+
+  private readonly url = environment.BASE_URL;
+  private readonly http = inject(HttpClient);
+
+  getBySlug(slug: string): Observable<ServiceResponse> {
+    return this.http.get<ServiceResponse>(`${this.url}/public/services/${slug}`);
+  }
+
+  getByOwner(ownerAlias: string, page: number, size: number): Observable<PageModel<ServiceResponse>> {
+    return this.http.get<PageModel<ServiceResponse>>(
+      `${this.url}/public/services?ownerAlias=${ownerAlias}&page=${page}&size=${size}`
+    );
+  }
+
+  getMyServices(page: number, size: number): Observable<PageModel<ServiceResponse>> {
+    return this.http.get<PageModel<ServiceResponse>>(
+      `${this.url}/auth/services/mine?page=${page}&size=${size}`
+    );
+  }
+
+  search(query: string, page: number, size: number): Observable<PageModel<ServiceResponse>> {
+    const q = query ? `&q=${encodeURIComponent(query)}` : '';
+    return this.http.get<PageModel<ServiceResponse>>(
+      `${this.url}/public/services?page=${page}&size=${size}${q}`
+    );
+  }
+
+  create(dto: CreateServiceDto): Observable<ServiceResponse> {
+    return this.http.post<ServiceResponse>(`${this.url}/auth/services`, dto);
+  }
+
+  update(slug: string, dto: UpdateServiceDto): Observable<ServiceResponse> {
+    return this.http.put<ServiceResponse>(`${this.url}/auth/services/${slug}`, dto);
+  }
+
+  delete(slug: string): Observable<void> {
+    return this.http.delete<void>(`${this.url}/auth/services/${slug}`);
+  }
+
+  changeStatus(slug: string, status: 'ACTIVE' | 'PAUSED'): Observable<ServiceResponse> {
+    return this.http.patch<ServiceResponse>(`${this.url}/auth/services/${slug}/status`, { status });
+  }
+
+  uploadPhoto(slug: string, file: File): Observable<ServiceResponse> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<ServiceResponse>(`${this.url}/auth/services/${slug}/photos`, formData);
+  }
+
+  reorderPhotos(slug: string, order: number[]): Observable<ServiceResponse> {
+    return this.http.patch<ServiceResponse>(`${this.url}/auth/services/${slug}/photos/reorder`, { order });
+  }
+
+  removePhotoByIndex(slug: string, index: number): Observable<ServiceResponse> {
+    return this.http.delete<ServiceResponse>(`${this.url}/auth/services/${slug}/photos/${index}`);
+  }
+}

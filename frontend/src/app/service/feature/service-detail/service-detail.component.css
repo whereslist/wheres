@@ -1,0 +1,249 @@
+.detail-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.layout.no-photos {
+  grid-template-columns: 1fr;
+}
+
+.main-photo {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.main-photo img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+.photo-counter {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+}
+
+.paused-banner {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: rgba(150,150,150,0.85);
+  color: white;
+  text-align: center;
+  padding: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.photo-thumbs {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.photo-thumbs img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.photo-thumbs img.active {
+  border-color: var(--primary, #1976d2);
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.price {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.price.negotiable {
+  color: var(--text-secondary, #666);
+  font-size: 1rem;
+}
+
+.price-unit-badge {
+  background: var(--surface-variant, #f0f0f0);
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.modality-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: #e8f5e9;
+  color: #388e3c;
+}
+
+.modality-badge.remote {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.modality-badge mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary, #666);
+  font-size: 0.9rem;
+}
+
+.meta-item mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.description-section {
+  margin-bottom: 16px;
+}
+
+.description-section h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  color: var(--text-secondary, #666);
+}
+
+.description-text {
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.contact-box {
+  border: 1px solid var(--border, #e0e0e0);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.contact-box h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  padding: 6px 0;
+  font-size: 0.9rem;
+}
+
+.provider-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--primary, #1976d2);
+  padding: 6px 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.additional-info-section {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border, #e0e0e0);
+}
+
+.additional-info-section h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  color: var(--text-secondary, #666);
+}
+
+.additional-info-text {
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px;
+  text-align: center;
+}
+
+.not-found mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: var(--text-secondary, #999);
+}
+
+@media (max-width: 600px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,124 @@
+package com.wheres.api.service.domain.entity;
+
+import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.alias.domain.entity.Alias;
+import com.wheres.api.alias.domain.model.AliasType;
+import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.service.domain.model.ServicePriceUnit;
+import com.wheres.api.service.domain.model.ServiceStatus;
+import lombok.*;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
+
+@Getter
+@Setter
+@Builder
+@EqualsAndHashCode(of = "id")
+@ToString(of = {"id", "slug", "ownerAlias"})
+public class Service {
+
+    private UUID id;
+    private String slug;
+    private UUID ownerAccountId;
+    private Alias ownerAlias;
+
+    private String title;
+    private String description;
+    private String additionalInfo;
+
+    private BigDecimal price;
+    private String currency;
+
+    private ServicePriceUnit priceUnit;
+    private ServiceStatus status;
+
+    private boolean isRemote;
+
+    private Place place;
+    private Address address;
+
+    private String contactPhone;
+    private String contactEmail;
+
+    private boolean showProvider;
+    private boolean listedOnProfile;
+
+    private List<String> photoUrls;
+
+    private Instant createdAt;
+
+    public Service(
+            UUID id,
+            String slug,
+            UUID ownerAccountId,
+            Alias ownerAlias,
+            String title,
+            String description,
+            String additionalInfo,
+            BigDecimal price,
+            String currency,
+            ServicePriceUnit priceUnit,
+            ServiceStatus status,
+            boolean isRemote,
+            Place place,
+            Address address,
+            String contactPhone,
+            String contactEmail,
+            boolean showProvider,
+            boolean listedOnProfile,
+            List<String> photoUrls,
+            Instant createdAt) {
+
+        if (ownerAccountId == null) throw new IllegalArgumentException("ownerAccountId cannot be null");
+        if (ownerAlias == null) throw new IllegalArgumentException("ownerAlias cannot be null");
+        if (title == null || title.isBlank()) throw new IllegalArgumentException("title cannot be blank");
+
+        this.id = id;
+        this.slug = slug;
+        this.ownerAccountId = ownerAccountId;
+        this.ownerAlias = ownerAlias;
+        this.title = title;
+        this.description = description;
+        this.additionalInfo = additionalInfo;
+        this.price = price;
+        this.currency = currency != null ? currency : "BRL";
+        this.priceUnit = priceUnit != null ? priceUnit : ServicePriceUnit.HOURLY;
+        this.status = status != null ? status : ServiceStatus.ACTIVE;
+        this.isRemote = isRemote;
+        this.place = place;
+        this.address = address;
+        this.contactPhone = contactPhone;
+        this.contactEmail = contactEmail;
+        this.showProvider = showProvider;
+        this.listedOnProfile = listedOnProfile;
+        this.photoUrls = photoUrls != null ? photoUrls : List.of();
+        this.createdAt = createdAt != null ? createdAt : Instant.now();
+    }
+
+    public String getOwnerAliasName() {
+        return ownerAlias != null ? ownerAlias.getAliasName() : null;
+    }
+
+    public AliasType getOwnerAliasType() {
+        return ownerAlias != null ? ownerAlias.getAliasType() : null;
+    }
+
+    public String getPlaceName() {
+        return place != null ? place.getName() : null;
+    }
+
+    public String getPlaceAliasName() {
+        return place != null ? place.getAliasName() : null;
+    }
+
+    public String getAddressFormatted() {
+        if (place != null) {
+            Address eff = place.getEffectiveAddress();
+            if (eff != null) return eff.getFormattedAddress();
+        }
+        return address != null ? address.getFormattedAddress() : null;
+    }
+}

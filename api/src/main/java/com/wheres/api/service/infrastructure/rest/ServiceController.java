@@ -1,0 +1,140 @@
+package com.wheres.api.service.infrastructure.rest;
+
+import com.wheres.api.service.application.dto.*;
+import com.wheres.api.service.application.usecase.*;
+import com.wheres.api.service.infrastructure.presenter.ServicePresenter;
+import com.wheres.api.upload.application.dto.FileInput;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+
+@RestController
+@RequestMapping("/api")
+public class ServiceController {
+
+    private final CreateServiceUseCase createServiceUseCase;
+    private final GetServiceBySlugUseCase getServiceBySlugUseCase;
+    private final GetServicesByOwnerUseCase getServicesByOwnerUseCase;
+    private final SearchServicesUseCase searchServicesUseCase;
+    private final GetMyServicesUseCase getMyServicesUseCase;
+    private final UpdateServiceUseCase updateServiceUseCase;
+    private final DeleteServiceUseCase deleteServiceUseCase;
+    private final ChangeServiceStatusUseCase changeServiceStatusUseCase;
+    private final UploadServicePhotoUseCase uploadServicePhotoUseCase;
+    private final ReorderServicePhotosUseCase reorderServicePhotosUseCase;
+    private final RemoveServicePhotoUseCase removeServicePhotoUseCase;
+    private final ServicePresenter servicePresenter;
+
+    public ServiceController(
+            CreateServiceUseCase createServiceUseCase,
+            GetServiceBySlugUseCase getServiceBySlugUseCase,
+            GetServicesByOwnerUseCase getServicesByOwnerUseCase,
+            SearchServicesUseCase searchServicesUseCase,
+            GetMyServicesUseCase getMyServicesUseCase,
+            UpdateServiceUseCase updateServiceUseCase,
+            DeleteServiceUseCase deleteServiceUseCase,
+            ChangeServiceStatusUseCase changeServiceStatusUseCase,
+            UploadServicePhotoUseCase uploadServicePhotoUseCase,
+            ReorderServicePhotosUseCase reorderServicePhotosUseCase,
+            RemoveServicePhotoUseCase removeServicePhotoUseCase,
+            ServicePresenter servicePresenter) {
+        this.createServiceUseCase = createServiceUseCase;
+        this.getServiceBySlugUseCase = getServiceBySlugUseCase;
+        this.getServicesByOwnerUseCase = getServicesByOwnerUseCase;
+        this.searchServicesUseCase = searchServicesUseCase;
+        this.getMyServicesUseCase = getMyServicesUseCase;
+        this.updateServiceUseCase = updateServiceUseCase;
+        this.deleteServiceUseCase = deleteServiceUseCase;
+        this.changeServiceStatusUseCase = changeServiceStatusUseCase;
+        this.uploadServicePhotoUseCase = uploadServicePhotoUseCase;
+        this.reorderServicePhotosUseCase = reorderServicePhotosUseCase;
+        this.removeServicePhotoUseCase = removeServicePhotoUseCase;
+        this.servicePresenter = servicePresenter;
+    }
+
+    @GetMapping("/public/services/{slug}")
+    public ResponseEntity<ServiceResponseDTO> getBySlug(@PathVariable String slug) {
+        var service = getServiceBySlugUseCase.execute(slug);
+        return ResponseEntity.ok(servicePresenter.toResponseDTO(service));
+    }
+
+    @GetMapping("/public/services")
+    public ResponseEntity<Page<ServiceResponseDTO>> getServices(
+            @RequestParam(required = false) String ownerAlias,
+            @RequestParam(required = false) String q,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        if (ownerAlias != null && !ownerAlias.isBlank()) {
+            var services = getServicesByOwnerUseCase.execute(ownerAlias, page, size);
+            return ResponseEntity.ok(servicePresenter.toResponsePage(services));
+        }
+        var services = searchServicesUseCase.execute(q, page, size);
+        return ResponseEntity.ok(servicePresenter.toResponsePage(services));
+    }
+
+    @GetMapping("/auth/services/mine")
+    public ResponseEntity<Page<ServiceResponseDTO>> getMyServices(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        var services = getMyServicesUseCase.execute(page, size);
+        return ResponseEntity.ok(servicePresenter.toResponsePage(services));
+    }
+
+    @PostMapping("/auth/services")
+    public ResponseEntity<ServiceResponseDTO> create(@RequestBody @Valid CreateServiceRequestDTO dto) {
+        var service = createServiceUseCase.execute(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(servicePresenter.toResponseDTO(service));
+    }
+
+    @PutMapping("/auth/services/{slug}")
+    public ResponseEntity<ServiceResponseDTO> update(
+            @PathVariable String slug,
+            @RequestBody UpdateServiceRequestDTO dto) {
+        var service = updateServiceUseCase.execute(slug, dto);
+        return ResponseEntity.ok(servicePresenter.toResponseDTO(service));
+    }
+
+    @PostMapping("/auth/services/{slug}/photos")
+    public ResponseEntity<ServiceResponseDTO> uploadPhoto(
+            @PathVariable String slug,
+            @RequestParam("file") MultipartFile file) throws IOException {
+        FileInput fileInput = new FileInput(file.getInputStream(), file.getOriginalFilename(), file.getContentType());
+        var service = uploadServicePhotoUseCase.execute(slug, fileInput);
+        return ResponseEntity.ok(servicePresenter.toResponseDTO(service));
+    }
+
+    @PatchMapping("/auth/services/{slug}/photos/reorder")
+    public ResponseEntity<ServiceResponseDTO> reorderPhotos(
+            @PathVariable String slug,
+            @RequestBody ReorderServicePhotosRequestDTO dto) {
+        var service = reorderServicePhotosUseCase.execute(slug, dto.order());
+        return ResponseEntity.ok(servicePresenter.toResponseDTO(service));
+    }
+
+    @DeleteMapping("/auth/services/{slug}/photos/{index}")
+    public ResponseEntity<ServiceResponseDTO> removePhoto(
+            @PathVariable String slug,
+            @PathVariable int index) {
+        var service = removeServicePhotoUseCase.execute(slug, index);
+        return ResponseEntity.ok(servicePresenter.toResponseDTO(service));
+    }
+
+    @DeleteMapping("/auth/services/{slug}")
+    public ResponseEntity<Void> delete(@PathVariable String slug) {
+        deleteServiceUseCase.execute(slug);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/auth/services/{slug}/status")
+    public ResponseEntity<ServiceResponseDTO> changeStatus(
+            @PathVariable String slug,
+            @RequestBody @Valid ChangeServiceStatusRequestDTO dto) {
+        var service = changeServiceStatusUseCase.execute(slug, dto);
+        return ResponseEntity.ok(servicePresenter.toResponseDTO(service));
+    }
+}

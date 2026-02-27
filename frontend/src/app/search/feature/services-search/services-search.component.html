@@ -1,0 +1,60 @@
+<div class="services-search-container">
+  <div class="search-section">
+    <div class="compact-search">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input
+        type="text"
+        [(ngModel)]="query"
+        [placeholder]="'search.services.placeholder' | translate"
+        class="search-input"
+        (keyup.enter)="onSearch()">
+      @if (query) {
+        <button mat-icon-button class="clear-btn" (click)="clearSearch()">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-state">
+      <mat-icon class="loading-icon">hourglass_empty</mat-icon>
+      <p>{{ 'search.services.searching' | translate }}</p>
+    </div>
+  } @else if (results.length > 0) {
+    <div class="results-section">
+      <p class="result-count">{{ totalHits }} {{ 'search.services.found' | translate }}</p>
+
+      <div class="results-grid">
+        @for (service of results; track service.slug) {
+          <app-service-card [service]="service"></app-service-card>
+        }
+      </div>
+
+      @if (totalHits > pageSize) {
+        <div class="pagination-container">
+          <mat-paginator
+            [length]="totalHits"
+            [pageSize]="pageSize"
+            [pageIndex]="currentPage"
+            [pageSizeOptions]="[12, 24, 48]"
+            [hidePageSize]="true"
+            (page)="onPageChange($event)"
+            aria-label="Selecionar página">
+          </mat-paginator>
+        </div>
+      }
+    </div>
+  } @else if (query) {
+    <div class="empty-state">
+      <mat-icon class="empty-icon">work_off</mat-icon>
+      <p>{{ 'search.services.noResults' | translate }} "{{ query }}"</p>
+    </div>
+  } @else {
+    <div class="initial-state">
+      <mat-icon class="initial-icon">build</mat-icon>
+      <p>{{ 'search.services.explore' | translate }}</p>
+      <span class="hint">{{ 'search.services.useSearch' | translate }}</span>
+    </div>
+  }
+</div>

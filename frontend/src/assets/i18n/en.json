@@ -435,7 +435,8 @@
       "viewMore": "View more",
       "myPlaces": "My Places",
       "myEvents": "My Events",
-      "myProducts": "My Items"
+      "myProducts": "My Items",
+      "myServices": "My Services"
     },
     "status": {
       "active": "Active",
@@ -475,6 +476,21 @@
       "empty": "No items yet",
       "emptyHint": "Publish your first item",
       "new": "New item"
+    },
+    "myServices": {
+      "title": "My Services",
+      "loading": "Loading...",
+      "service": "service",
+      "services": "services",
+      "recent": "Recent",
+      "name": "Name",
+      "price": "Price",
+      "all": "All",
+      "noResults": "No services found",
+      "clearFilters": "Clear filters",
+      "empty": "No services yet",
+      "emptyHint": "Publish your first service",
+      "new": "New service"
     },
     "myEvents": {
       "title": "My Events",
@@ -960,6 +976,78 @@
     "title": "Publish item",
     "subtitle": "Fill in your item details",
     "successMessage": "Item published successfully!",
+    "errorMessage": "Error publishing. Please try again."
+  },
+  "service": {
+    "status": {
+      "active": "Active",
+      "paused": "Paused"
+    },
+    "priceUnit": {
+      "total": "Fixed price",
+      "hourly": "Per hour",
+      "daily": "Per day",
+      "monthly": "Per month",
+      "perSession": "Per session"
+    },
+    "modality": {
+      "inPerson": "In person",
+      "remote": "Remote"
+    },
+    "noPrice": "Price on request",
+    "contact": "How to get in touch",
+    "viewProvider": "View provider profile",
+    "postedOn": "Published on",
+    "location": "Location",
+    "description": "Description",
+    "additionalInfo": "Additional info",
+    "back": "Back",
+    "services": "Services",
+    "noServices": "No services available.",
+    "form": {
+      "title": "Title",
+      "titlePlaceholder": "e.g. Web Design, Tutoring, Carpentry",
+      "description": "Description (Optional)",
+      "additionalInfo": "Additional information (Optional)",
+      "price": "Price",
+      "negotiable": "Price on request (no fixed price)",
+      "modality": "Modality",
+      "location": "Location",
+      "locationPlaceholder": "e.g. São Paulo, SP",
+      "contactPhone": "Phone / WhatsApp",
+      "contactEmail": "Contact email",
+      "showProvider": "Show my profile as provider",
+      "listOnProfile": "Show on the selected profile tab",
+      "save": "Publish service",
+      "saveEdit": "Save changes",
+      "cancel": "Cancel",
+      "changeStatus": "Change status",
+      "priceUnit": "Billing period",
+      "photos": "Photos",
+      "addPhoto": "Add photo",
+      "photoSuccess": "Photo added!",
+      "photoRemoved": "Photo removed.",
+      "photoError": "Error processing photo."
+    },
+    "edit": {
+      "title": "Edit service",
+      "sectionListing": "Modality & billing",
+      "sectionBasicInfo": "Basic info",
+      "sectionPrice": "Price",
+      "sectionContact": "Contact",
+      "sectionVisibility": "Visibility",
+      "sectionProfile": "Public profile",
+      "publishAs": "Choose which profile this service belongs to:",
+      "profilePerson": "Personal profile",
+      "profilePlace": "Establishment",
+      "profileEvent": "Event",
+      "profileSaveSuccess": "Profile updated."
+    }
+  },
+  "createService": {
+    "title": "Publish service",
+    "subtitle": "Fill in your service details",
+    "successMessage": "Service published successfully!",
     "errorMessage": "Error publishing. Please try again."
   }
 }

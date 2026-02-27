@@ -1,0 +1,126 @@
+package com.wheres.api.service.infrastructure.presenter;
+
+import com.wheres.api.address.application.dto.AddressResponseDTO;
+import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.service.application.dto.ServiceResponseDTO;
+import com.wheres.api.service.domain.entity.Service;
+import com.wheres.api.shared.feature.application.dto.PriceDTO;
+import com.wheres.api.upload.domain.gateway.StorageGateway;
+import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.data.domain.Page;
+import org.springframework.stereotype.Component;
+
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Currency;
+import java.util.List;
+
+@Component
+public class ServicePresenter {
+
+    private final StorageGateway storageGateway;
+
+    public ServicePresenter(StorageGateway storageGateway) {
+        this.storageGateway = storageGateway;
+    }
+
+    public ServiceResponseDTO toResponseDTO(Service service) {
+        LocalDate createdAt = service.getCreatedAt() != null
+                ? service.getCreatedAt().atZone(ZoneId.of("America/Sao_Paulo")).toLocalDate()
+                : null;
+
+        List<String> photoUrls = service.getPhotoUrls() == null ? List.of() :
+                service.getPhotoUrls().stream()
+                        .map(this::generateSecurePhotoUrl)
+                        .toList();
+
+        PriceDTO price = service.getPrice() != null
+                ? new PriceDTO(service.getPrice(), toCurrency(service.getCurrency()))
+                : null;
+
+        return new ServiceResponseDTO(
+                service.getSlug(),
+                service.getOwnerAliasName(),
+                service.getOwnerAliasType(),
+                service.isShowProvider(),
+                service.getTitle(),
+                service.getDescription(),
+                service.getAdditionalInfo(),
+                price,
+                service.getPriceUnit(),
+                service.getStatus(),
+                service.isRemote(),
+                service.getPlaceAliasName(),
+                service.getPlaceName(),
+                service.getAddressFormatted(),
+                buildAddressResponseDTO(service),
+                service.getContactPhone(),
+                service.getContactEmail(),
+                photoUrls,
+                createdAt
+        );
+    }
+
+    public Page<ServiceResponseDTO> toResponsePage(Page<Service> page) {
+        return page.map(this::toResponseDTO);
+    }
+
+    private AddressResponseDTO buildAddressResponseDTO(Service service) {
+        Address address = service.getAddress();
+        if (address == null && service.getPlace() != null) {
+            address = service.getPlace().getAddress();
+        }
+        if (address == null) return null;
+
+        AddressResponseDTO.CountryDTO countryDto = null;
+        if (address.getCountry() != null) {
+            var locale = LocaleContextHolder.getLocale();
+            countryDto = new AddressResponseDTO.CountryDTO(
+                    address.getCountry().getCountryCode(),
+                    address.getCountry().getCountryCodeAlpha2(),
+                    address.getCountry().getName(locale)
+            );
+        }
+
+        AddressResponseDTO.RegionDTO regionDto = null;
+        var region = address.getRegion();
+        if (region == null && address.getStreet() != null && address.getStreet().getCity() != null) {
+            region = address.getStreet().getCity().getRegion();
+        }
+        if (region != null) {
+            var locale = LocaleContextHolder.getLocale();
+            regionDto = new AddressResponseDTO.RegionDTO(
+                    region.getRegionShortCode(),
+                    region.getName(locale)
+            );
+        }
+
+        return new AddressResponseDTO(
+                address.getId(),
+                address.getFormattedAddress(),
+                address.getLatitude(),
+                address.getLongitude(),
+                address.getNumber(),
+                address.getUnitNumber(),
+                countryDto,
+                regionDto
+        );
+    }
+
+    private Currency toCurrency(String code) {
+        try {
+            return Currency.getInstance(code != null ? code : "BRL");
+        } catch (IllegalArgumentException e) {
+            return Currency.getInstance("BRL");
+        }
+    }
+
+    private String generateSecurePhotoUrl(String photoPath) {
+        if (photoPath == null) return null;
+        if (photoPath.startsWith("http://") || photoPath.startsWith("https://")) {
+            return photoPath;
+        }
+        return storageGateway.generateTemporaryAccessUrl(photoPath, Duration.ofMinutes(5));
+    }
+}

@@ -1,0 +1,37 @@
+<a class="service-card" [routerLink]="['/s', service.slug]">
+  <div class="card-photo">
+    @if (photoUrl) {
+      <img [src]="photoUrl" [alt]="service.title" />
+    } @else {
+      <app-avatar [name]="service.title" width="100%" height="100%" borderRadius="0"></app-avatar>
+    }
+    @if (isPaused) {
+      <div class="paused-overlay">
+        <span>{{ 'service.status.paused' | translate }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="card-info">
+    <p class="card-title">{{ service.title }}</p>
+
+    <div class="card-meta">
+      @if (service.price?.price != null) {
+        <span class="card-price">
+          {{ service.price!.price | currency:service.price!.currency:'symbol':'1.0-2' }}
+        </span>
+        <span class="card-unit">{{ priceUnitKey | translate }}</span>
+      } @else {
+        <span class="card-price no-price">{{ 'service.noPrice' | translate }}</span>
+      }
+    </div>
+
+    <span class="modality-badge" [class.remote]="service.isRemote">
+      {{ (service.isRemote ? 'service.modality.remote' : 'service.modality.inPerson') | translate }}
+    </span>
+
+    @if (service.addressFormatted) {
+      <p class="card-location">{{ service.addressFormatted }}</p>
+    }
+  </div>
+</a>

@@ -3,6 +3,7 @@ import { CreateComponent } from "./ui/create/create.component";
 import { CreatePlaceComponent } from "../place/feature/create-place/create-place.component";
 import { CreateEventComponent } from "../event/feature/create-event/create-event.component";
 import { ProductCreateComponent } from "../product/feature/product-create/product-create.component";
+import { ServiceCreateComponent } from "../service/feature/service-create/service-create.component";
 
 export const CREATE_ROUTES: Routes = [
   {
@@ -19,6 +20,10 @@ export const CREATE_ROUTES: Routes = [
   },
   {
     path: 'item', title: 'New item', component: ProductCreateComponent,
+    data: { layout: 'main' }
+  },
+  {
+    path: 'service', title: 'New service', component: ServiceCreateComponent,
     data: { layout: 'main' }
   }
 ]

@@ -1,0 +1,139 @@
+package com.wheres.api.service.application.usecase;
+
+import com.wheres.api.account.domain.gateway.AccountGateway;
+import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
+import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.alias.domain.entity.Alias;
+import com.wheres.api.alias.domain.repository.AliasRepository;
+import com.wheres.api.event.domain.repository.EventRepository;
+import com.wheres.api.person.domain.entity.Person;
+import com.wheres.api.person.domain.repository.PersonRepository;
+import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.service.application.dto.UpdateServiceRequestDTO;
+import com.wheres.api.service.domain.entity.Service;
+import com.wheres.api.service.domain.event.ServiceSavedEvent;
+import com.wheres.api.service.domain.repository.ServiceRepository;
+import com.wheres.api.shared.exception.RecordNotFoundException;
+import org.springframework.context.ApplicationEventPublisher;
+
+import java.util.UUID;
+
+@org.springframework.stereotype.Service
+public class UpdateServiceUseCase {
+
+    private final ServiceRepository serviceRepository;
+    private final AccountGateway accountGateway;
+    private final ApplicationEventPublisher eventPublisher;
+    private final PlaceRepository placeRepository;
+    private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
+    private final PersonRepository personRepository;
+    private final AliasRepository aliasRepository;
+    private final EventRepository eventRepository;
+
+    public UpdateServiceUseCase(
+            ServiceRepository serviceRepository,
+            AccountGateway accountGateway,
+            ApplicationEventPublisher eventPublisher,
+            PlaceRepository placeRepository,
+            FindOrCreateAddressUseCase findOrCreateAddressUseCase,
+            PersonRepository personRepository,
+            AliasRepository aliasRepository,
+            EventRepository eventRepository) {
+        this.serviceRepository = serviceRepository;
+        this.accountGateway = accountGateway;
+        this.eventPublisher = eventPublisher;
+        this.placeRepository = placeRepository;
+        this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
+        this.personRepository = personRepository;
+        this.aliasRepository = aliasRepository;
+        this.eventRepository = eventRepository;
+    }
+
+    public Service execute(String slug, UpdateServiceRequestDTO dto) {
+        UUID accountId = accountGateway.getSessionAccount()
+                .orElseThrow(() -> new IllegalStateException("User must be authenticated"))
+                .getId();
+
+        Service service = serviceRepository.findBySlug(slug)
+                .orElseThrow(() -> new RecordNotFoundException(slug));
+
+        if (!service.getOwnerAccountId().equals(accountId)) {
+            throw new IllegalStateException("Not authorized to update this service");
+        }
+
+        if (dto.title() != null && !dto.title().isBlank()) service.setTitle(dto.title());
+        if (dto.description() != null) service.setDescription(dto.description());
+        if (dto.additionalInfo() != null) service.setAdditionalInfo(dto.additionalInfo());
+        if (dto.price() != null) {
+            service.setPrice(dto.price().price());
+            if (dto.price().currency() != null) service.setCurrency(dto.price().currency().getCurrencyCode());
+        }
+        if (dto.priceUnit() != null) service.setPriceUnit(dto.priceUnit());
+        if (dto.isRemote() != null) service.setRemote(dto.isRemote());
+        if (dto.status() != null) service.setStatus(dto.status());
+
+        if (dto.ownerAliasName() != null) {
+            Alias newAlias = dto.ownerAliasName().isBlank()
+                    ? personRepository.findByAccountId(accountId)
+                            .map(Person::getAlias)
+                            .orElseThrow(() -> new RecordNotFoundException("person for account " + accountId))
+                    : resolveAndValidateAlias(dto.ownerAliasName(), accountId);
+            service.setOwnerAlias(newAlias);
+        }
+
+        if (dto.placeId() != null || (dto.placeAliasName() != null && !dto.placeAliasName().isBlank())) {
+            Place place = dto.placeId() != null
+                    ? placeRepository.findById(dto.placeId()).orElse(null)
+                    : placeRepository.findByAliasName(dto.placeAliasName()).orElse(null);
+            if (place != null) {
+                service.setPlace(place);
+                service.setAddress(null);
+            }
+        } else if (dto.address() != null) {
+            Address addr = findOrCreateAddressUseCase.execute(dto.address());
+            service.setAddress(addr);
+            service.setPlace(null);
+        }
+
+        if (dto.contactPhone() != null) service.setContactPhone(dto.contactPhone());
+        if (dto.contactEmail() != null) service.setContactEmail(dto.contactEmail());
+        if (dto.showProvider() != null) service.setShowProvider(dto.showProvider());
+        if (dto.listedOnProfile() != null) service.setListedOnProfile(dto.listedOnProfile());
+        if (dto.photoUrls() != null) service.setPhotoUrls(dto.photoUrls());
+
+        Service saved = serviceRepository.save(service);
+        eventPublisher.publishEvent(new ServiceSavedEvent(saved));
+        return saved;
+    }
+
+    private Alias resolveAndValidateAlias(String aliasName, UUID accountId) {
+        Alias alias = aliasRepository.findByAliasName(aliasName)
+                .orElseThrow(() -> new RecordNotFoundException("alias " + aliasName));
+
+        switch (alias.getAliasType()) {
+            case PERSON -> {
+                Person person = personRepository.findByAccountId(accountId)
+                        .orElseThrow(() -> new RecordNotFoundException("person for account " + accountId));
+                if (!person.getAliasName().equals(aliasName)) {
+                    throw new IllegalArgumentException("Cannot publish as another person's profile");
+                }
+            }
+            case PLACE -> {
+                Place place = placeRepository.findByAliasName(aliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("place " + aliasName));
+                if (!place.getPlaceOwnerAccountId().equals(accountId)) {
+                    throw new IllegalArgumentException("Not authorized to publish as this place");
+                }
+            }
+            case EVENT -> {
+                var event = eventRepository.findByAliasName(aliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("event " + aliasName));
+                if (!event.getOwnerAccountId().equals(accountId)) {
+                    throw new IllegalArgumentException("Not authorized to publish as this event");
+                }
+            }
+        }
+        return alias;
+    }
+}

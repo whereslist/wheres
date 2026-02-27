@@ -1,0 +1,126 @@
+<div class="edit-container">
+  @if (isLoading()) {
+  <div class="loading">
+    <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+  </div>
+  } @else if (service()) {
+
+  <div class="page-header">
+    <button mat-icon-button (click)="onBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h2>{{ 'service.edit.title' | translate }}</h2>
+  </div>
+
+  <!-- Fotos -->
+  <app-edit-section [sectionTitle]="'service.form.photos' | translate" sectionIcon="photo_library">
+    <div class="photos-row" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="onPhotoDrop($event)">
+      @for (url of service()!.photoUrls; track url; let i = $index) {
+      <div class="photo-thumb" cdkDrag>
+        <img [src]="url" alt="" />
+        <div class="drag-handle" cdkDragHandle>
+          <mat-icon>drag_indicator</mat-icon>
+        </div>
+        <button mat-icon-button class="remove-photo-btn" (click)="removePhoto(i)" [disabled]="isUploadingPhoto">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      }
+      <button mat-stroked-button class="add-photo-btn" (click)="triggerPhotoUpload()" [disabled]="isUploadingPhoto">
+        @if (!isUploadingPhoto) {
+        <mat-icon>add_a_photo</mat-icon>
+        }
+        @if (isUploadingPhoto) {
+        <mat-spinner diameter="20" class="inline-spinner"></mat-spinner>
+        }
+        {{ 'service.form.addPhoto' | translate }}
+      </button>
+      <input #photoInput type="file" accept="image/*" (change)="onPhotoSelected($event)" class="hidden-file-input" />
+    </div>
+  </app-edit-section>
+
+  <!-- Informações básicas -->
+  <app-edit-section [sectionTitle]="'service.edit.sectionBasicInfo' | translate" sectionIcon="build"
+    [formConfig]="basicInfoFormConfig" [initialData]="basicInfoData" [saveData]="saveBasicInfo"
+    [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+
+  <!-- Localização -->
+  <app-edit-address-section searchMode="geocoding-only" [existingAddressFormatted]="currentLocationLabel"
+    [saveAddress]="saveAddress">
+  </app-edit-address-section>
+
+  <!-- Modalidade e período -->
+  <app-edit-section [sectionTitle]="'service.edit.sectionListing' | translate" sectionIcon="tune"
+    [formConfig]="listingFormConfig" [initialData]="listingData" [saveData]="saveListing"
+    [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+
+  <!-- Preço -->
+  <app-edit-section [sectionTitle]="'service.edit.sectionPrice' | translate" sectionIcon="sell"
+    [formConfig]="priceFormConfig" [initialData]="priceData" [saveData]="savePrice" [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+
+  <!-- Contato -->
+  <app-edit-section [sectionTitle]="'service.edit.sectionContact' | translate" sectionIcon="contact_phone"
+    [formConfig]="contactFormConfig" [initialData]="contactData" [saveData]="saveContact"
+    [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+
+  <!-- Perfil público -->
+  <app-edit-section [sectionTitle]="'service.edit.sectionProfile' | translate" sectionIcon="badge">
+    <p class="profile-hint">{{ 'service.edit.publishAs' | translate }}</p>
+    <div class="profile-options">
+
+      @if (personAliasName()) {
+      <button class="profile-option"
+        [class.selected]="selectedOwnerAlias() === personAliasName()"
+        (click)="selectOwnerAlias(personAliasName()!)">
+        <mat-icon>person</mat-icon>
+        <span class="option-name">{{ personAliasName() }}</span>
+        <span class="option-type">{{ 'service.edit.profilePerson' | translate }}</span>
+      </button>
+      }
+
+      @for (place of availablePlaces(); track place.aliasName) {
+      <button class="profile-option"
+        [class.selected]="selectedOwnerAlias() === place.aliasName"
+        (click)="selectOwnerAlias(place.aliasName)">
+        <mat-icon>store</mat-icon>
+        <span class="option-name">{{ place.profile.name }}</span>
+        <span class="option-type">{{ 'service.edit.profilePlace' | translate }}</span>
+      </button>
+      }
+
+      @for (event of availableEvents(); track event.aliasName) {
+      <button class="profile-option"
+        [class.selected]="selectedOwnerAlias() === event.aliasName"
+        (click)="selectOwnerAlias(event.aliasName)">
+        <mat-icon>event</mat-icon>
+        <span class="option-name">{{ event.profile.name }}</span>
+        <span class="option-type">{{ 'service.edit.profileEvent' | translate }}</span>
+      </button>
+      }
+
+    </div>
+    <div class="section-save">
+      <button mat-stroked-button color="primary" (click)="saveOwnerAlias()"
+        [disabled]="!isOwnerAliasDirty() || isSavingOwnerAlias()">
+        @if (isSavingOwnerAlias()) {
+          <mat-icon class="spin">sync</mat-icon>
+        } @else {
+          <mat-icon>save</mat-icon>
+        }
+        {{ 'form.save' | translate }}
+      </button>
+    </div>
+  </app-edit-section>
+
+  <!-- Visibilidade -->
+  <app-edit-section [sectionTitle]="'service.edit.sectionVisibility' | translate" sectionIcon="visibility"
+    [formConfig]="visibilityFormConfig" [initialData]="visibilityData" [saveData]="saveVisibility"
+    [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+
+  }
+</div>

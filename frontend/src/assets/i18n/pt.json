@@ -434,7 +434,8 @@
       "viewMore": "Ver mais",
       "myPlaces": "Meus Lugares",
       "myEvents": "Meus Eventos",
-      "myProducts": "Meus Itens"
+      "myProducts": "Meus Itens",
+      "myServices": "Meus Serviços"
     },
     "status": {
       "active": "Ativo",
@@ -474,6 +475,21 @@
       "empty": "Nenhum item cadastrado",
       "emptyHint": "Publique seu primeiro item",
       "new": "Novo item"
+    },
+    "myServices": {
+      "title": "Meus Serviços",
+      "loading": "Carregando...",
+      "service": "serviço",
+      "services": "serviços",
+      "recent": "Recente",
+      "name": "Nome",
+      "price": "Preço",
+      "all": "Todos",
+      "noResults": "Nenhum serviço encontrado",
+      "clearFilters": "Limpar filtros",
+      "empty": "Nenhum serviço cadastrado",
+      "emptyHint": "Publique seu primeiro serviço",
+      "new": "Novo serviço"
     },
     "myEvents": {
       "title": "Meus Eventos",
@@ -959,6 +975,78 @@
     "title": "Publicar item",
     "subtitle": "Preencha as informações do item",
     "successMessage": "Item publicado com sucesso!",
+    "errorMessage": "Erro ao publicar. Tente novamente."
+  },
+  "service": {
+    "status": {
+      "active": "Ativo",
+      "paused": "Pausado"
+    },
+    "priceUnit": {
+      "total": "Valor fechado",
+      "hourly": "Por hora",
+      "daily": "Por dia",
+      "monthly": "Por mês",
+      "perSession": "Por sessão"
+    },
+    "modality": {
+      "inPerson": "Presencial",
+      "remote": "Remoto / Online"
+    },
+    "noPrice": "A combinar",
+    "contact": "Como entrar em contato",
+    "viewProvider": "Ver perfil do prestador",
+    "postedOn": "Publicado em",
+    "location": "Localização",
+    "description": "Descrição",
+    "additionalInfo": "Informações adicionais",
+    "back": "Voltar",
+    "services": "Serviços",
+    "noServices": "Nenhum serviço disponível.",
+    "form": {
+      "title": "Título",
+      "titlePlaceholder": "Ex: Design Web, Aulas de Inglês, Pedreiro",
+      "description": "Descrição (Opcional)",
+      "additionalInfo": "Informações adicionais (Opcional)",
+      "price": "Preço",
+      "negotiable": "A combinar (sem preço fixo)",
+      "modality": "Modalidade",
+      "location": "Localização",
+      "locationPlaceholder": "Ex: Pinheiros, SP",
+      "contactPhone": "Telefone / WhatsApp",
+      "contactEmail": "E-mail de contato",
+      "showProvider": "Exibir meu perfil como prestador",
+      "listOnProfile": "Mostrar na aba do perfil selecionado",
+      "save": "Publicar serviço",
+      "saveEdit": "Salvar alterações",
+      "cancel": "Cancelar",
+      "changeStatus": "Alterar status",
+      "priceUnit": "Cobrança",
+      "photos": "Fotos",
+      "addPhoto": "Adicionar foto",
+      "photoSuccess": "Foto adicionada!",
+      "photoRemoved": "Foto removida.",
+      "photoError": "Erro ao processar foto."
+    },
+    "edit": {
+      "title": "Editar serviço",
+      "sectionListing": "Modalidade e cobrança",
+      "sectionBasicInfo": "Informações básicas",
+      "sectionPrice": "Preço",
+      "sectionContact": "Contato",
+      "sectionVisibility": "Visibilidade",
+      "sectionProfile": "Perfil público",
+      "publishAs": "Escolha em qual perfil este serviço pertence:",
+      "profilePerson": "Perfil pessoal",
+      "profilePlace": "Estabelecimento",
+      "profileEvent": "Evento",
+      "profileSaveSuccess": "Perfil atualizado."
+    }
+  },
+  "createService": {
+    "title": "Publicar serviço",
+    "subtitle": "Preencha as informações do serviço",
+    "successMessage": "Serviço publicado com sucesso!",
     "errorMessage": "Erro ao publicar. Tente novamente."
   }
 }
