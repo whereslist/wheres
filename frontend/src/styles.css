@@ -3,6 +3,7 @@ html,
 body {
   height: 100%;
   margin: 0;
+  overflow-x: hidden;
 }
 
 img {
@@ -152,6 +153,19 @@ mat-expansion-panel {
 .mat-mdc-menu-panel {
   box-shadow: none !important;
   border: 1px solid #f2f2f2 !important;
+  overflow: hidden !important;
+}
+
+/* Filter panel menus (date range & price range) */
+.filter-panel-menu.mat-mdc-menu-panel {
+  max-width: none !important;
+  max-height: none !important;
+  overflow: auto !important;
+}
+
+.filter-panel-menu .mat-mdc-menu-content {
+  padding: 0 !important;
+  overflow: auto !important;
 }
 
 .mat-mdc-dialog-surface {

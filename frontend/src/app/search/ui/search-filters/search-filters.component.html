@@ -133,6 +133,37 @@
       }
     </mat-menu>
 
+    <!-- Date Range Filter -->
+    <button mat-stroked-button [matMenuTriggerFor]="dateRangeMenu" class="filter-btn"
+      [class.active]="hasDateFilter()"
+      (menuOpened)="onOpenDateMenu()">
+      <mat-icon>date_range</mat-icon>
+      {{ getDateFilterLabel() }}
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    <mat-menu #dateRangeMenu="matMenu" panelClass="filter-panel-menu">
+      <div class="filter-panel" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+        <div class="panel-inputs-row panel-inputs-col">
+          <div class="panel-date-field">
+            <label class="panel-label">{{ 'search.filters.dateRange.from' | translate }}</label>
+            <input class="panel-input" type="date" [value]="tempDateFrom" (input)="onDateFromInput($event)">
+          </div>
+          <div class="panel-date-field">
+            <label class="panel-label">{{ 'search.filters.dateRange.to' | translate }}</label>
+            <input class="panel-input" type="date" [value]="tempDateTo" (input)="onDateToInput($event)">
+          </div>
+        </div>
+        <div class="panel-actions">
+          @if (hasDateFilter()) {
+            <button mat-button (click)="onClearDateFilter()">{{ 'search.filters.clearFilters' | translate }}</button>
+          }
+          <button mat-flat-button color="primary" (click)="onApplyDateFilter()">
+            {{ 'search.filters.dateRange.apply' | translate }}
+          </button>
+        </div>
+      </div>
+    </mat-menu>
+
     }
 
     <!-- Product-specific filters (only when type=product) -->
@@ -170,6 +201,53 @@
       }
     </mat-menu>
 
+    }
+
+    <!-- Price Range Filter (literal value, for product and place) -->
+    @if (currentFilter.entityType === 'product' || currentFilter.entityType === 'place') {
+    <button mat-stroked-button [matMenuTriggerFor]="priceValueMenu" class="filter-btn"
+      [class.active]="hasPriceFilter()"
+      (menuOpened)="onOpenPriceMenu()">
+      <mat-icon>payments</mat-icon>
+      {{ getPriceFilterLabel() }}
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    <mat-menu #priceValueMenu="matMenu" panelClass="filter-panel-menu">
+      <div class="filter-panel" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+        <!-- Currency selector (like control-money) -->
+        <button type="button" class="currency-selector-btn" [matMenuTriggerFor]="currencyMenu">
+          <span class="currency-sym">{{ getCurrencySymbol(tempCurrency) }}</span>
+          <span class="currency-code">{{ tempCurrency }}</span>
+          <mat-icon>expand_more</mat-icon>
+        </button>
+        <mat-menu #currencyMenu="matMenu">
+          @for (c of priceFilterCurrencies; track c) {
+            <button mat-menu-item (click)="tempCurrency = c" [class.active]="tempCurrency === c">
+              <span class="menu-currency-sym">{{ getCurrencySymbol(c) }}</span>
+              <span>{{ c }}</span>
+            </button>
+          }
+        </mat-menu>
+        <!-- Price inputs -->
+        <div class="panel-inputs-row">
+          <input class="panel-input" type="number"
+            [placeholder]="'search.filters.priceRange.min' | translate"
+            [value]="tempMinPrice ?? ''" (input)="onMinPriceInput($event)" min="0">
+          <span class="panel-sep">–</span>
+          <input class="panel-input" type="number"
+            [placeholder]="'search.filters.priceRange.max' | translate"
+            [value]="tempMaxPrice ?? ''" (input)="onMaxPriceInput($event)" min="0">
+        </div>
+        <div class="panel-actions">
+          @if (hasPriceFilter()) {
+            <button mat-button (click)="onClearPriceFilter()">{{ 'search.filters.clearFilters' | translate }}</button>
+          }
+          <button mat-flat-button color="primary" (click)="onApplyPriceFilter()">
+            {{ 'search.filters.priceRange.apply' | translate }}
+          </button>
+        </div>
+      </div>
+    </mat-menu>
     }
 
     <!-- Category Filter (if categories available) -->

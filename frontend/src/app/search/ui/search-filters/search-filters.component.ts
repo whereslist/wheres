@@ -27,7 +27,7 @@ interface FilterOption {
     MatChipsModule,
     MatIconModule,
     MatButtonModule,
-    MatMenuModule
+    MatMenuModule,
   ],
   templateUrl: './search-filters.component.html',
   styleUrl: './search-filters.component.css'
@@ -212,6 +212,135 @@ export class SearchFiltersComponent {
     return selected?.label || this.translate.instant('search.filters.condition');
   }
 
+  private static readonly SYMBOL_MAP: Record<string, string> = {
+    BRL: 'R$', USD: '$', EUR: '€', GBP: '£',
+    JPY: '¥', ARS: '$', CLP: '$', COP: '$',
+    MXN: '$', PEN: 'S/', UYU: '$U', CAD: 'C$', AUD: 'A$', CHF: 'Fr',
+  };
+
+  getCurrencySymbol(code: string): string {
+    if (!code) return '';
+    if (SearchFiltersComponent.SYMBOL_MAP[code]) return SearchFiltersComponent.SYMBOL_MAP[code];
+    try {
+      const parts = new Intl.NumberFormat(undefined, {
+        style: 'currency', currency: code, currencyDisplay: 'narrowSymbol'
+      }).formatToParts(1);
+      const sym = parts.find(p => p.type === 'currency');
+      if (sym?.value) return sym.value;
+    } catch { /* fallback */ }
+    return code;
+  }
+
+  readonly priceFilterCurrencies = ['BRL', 'USD', 'EUR', 'GBP', 'ARS', 'COP'];
+  tempMinPrice: number | null = null;
+  tempMaxPrice: number | null = null;
+  tempCurrency = 'BRL';
+
+  onOpenPriceMenu(): void {
+    this.tempMinPrice = this.currentFilter.minPrice ?? null;
+    this.tempMaxPrice = this.currentFilter.maxPrice ?? null;
+    this.tempCurrency = this.currentFilter.currency ?? 'BRL';
+  }
+
+  onMinPriceInput(event: Event): void {
+    const val = (event.target as HTMLInputElement).value;
+    this.tempMinPrice = val !== '' ? parseFloat(val) : null;
+  }
+
+  onMaxPriceInput(event: Event): void {
+    const val = (event.target as HTMLInputElement).value;
+    this.tempMaxPrice = val !== '' ? parseFloat(val) : null;
+  }
+
+  onApplyPriceFilter(): void {
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      minPrice: this.tempMinPrice != null ? this.tempMinPrice : undefined,
+      maxPrice: this.tempMaxPrice != null ? this.tempMaxPrice : undefined,
+      currency: this.tempCurrency
+    };
+    this.filterChange.emit(newFilter);
+  }
+
+  onClearPriceFilter(): void {
+    this.tempMinPrice = null;
+    this.tempMaxPrice = null;
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      minPrice: undefined,
+      maxPrice: undefined,
+      currency: undefined
+    };
+    this.filterChange.emit(newFilter);
+  }
+
+  hasPriceFilter(): boolean {
+    return this.currentFilter.minPrice !== undefined || this.currentFilter.maxPrice !== undefined;
+  }
+
+  tempDateFrom = '';
+  tempDateTo = '';
+
+  onOpenDateMenu(): void {
+    this.tempDateFrom = this.currentFilter.dateFrom
+      ? this.currentFilter.dateFrom.toISOString().substring(0, 10)
+      : '';
+    this.tempDateTo = this.currentFilter.dateTo
+      ? this.currentFilter.dateTo.toISOString().substring(0, 10)
+      : '';
+  }
+
+  onDateFromInput(event: Event): void {
+    this.tempDateFrom = (event.target as HTMLInputElement).value;
+  }
+
+  onDateToInput(event: Event): void {
+    this.tempDateTo = (event.target as HTMLInputElement).value;
+  }
+
+  onApplyDateFilter(): void {
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      dateFrom: this.tempDateFrom ? new Date(this.tempDateFrom) : undefined,
+      dateTo: this.tempDateTo ? new Date(this.tempDateTo) : undefined
+    };
+    this.filterChange.emit(newFilter);
+  }
+
+  onClearDateFilter(): void {
+    this.tempDateFrom = '';
+    this.tempDateTo = '';
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      dateFrom: undefined,
+      dateTo: undefined
+    };
+    this.filterChange.emit(newFilter);
+  }
+
+  hasDateFilter(): boolean {
+    return !!(this.currentFilter.dateFrom || this.currentFilter.dateTo);
+  }
+
+  getDateFilterLabel(): string {
+    if (!this.hasDateFilter()) return this.translate.instant('search.filters.dateRange.label');
+    const from = this.currentFilter.dateFrom?.toLocaleDateString();
+    const to = this.currentFilter.dateTo?.toLocaleDateString();
+    if (from && to) return `${from} – ${to}`;
+    if (from) return `≥ ${from}`;
+    return `≤ ${to}`;
+  }
+
+  getPriceFilterLabel(): string {
+    if (!this.hasPriceFilter()) return this.translate.instant('search.filters.priceRange.label');
+    const cur = this.currentFilter.currency ?? '';
+    const min = this.currentFilter.minPrice;
+    const max = this.currentFilter.maxPrice;
+    if (min !== undefined && max !== undefined) return `${cur} ${min}–${max}`;
+    if (min !== undefined) return `${cur} ≥ ${min}`;
+    return `${cur} ≤ ${max}`;
+  }
+
   hasPlaceTypeFilters(): boolean {
     return !!(
       this.currentFilter.isCommercial ||
@@ -245,7 +374,11 @@ export class SearchFiltersComponent {
       this.currentFilter.eventType ||
       this.currentFilter.timeFilter ||
       this.currentFilter.productType ||
-      this.currentFilter.condition
+      this.currentFilter.condition ||
+      this.currentFilter.minPrice !== undefined ||
+      this.currentFilter.maxPrice !== undefined ||
+      this.currentFilter.dateFrom !== undefined ||
+      this.currentFilter.dateTo !== undefined
     );
   }
 

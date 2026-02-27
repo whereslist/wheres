@@ -20,6 +20,7 @@ public record CreateProductRequestDTO(
         ProductType type,
         PriceUnit priceUnit,
         @NotNull ProductCondition condition,
+        String ownerAliasName,
         UUID placeId,
         String placeAliasName,
         @Valid NewAddressDTO address,

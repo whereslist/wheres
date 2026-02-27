@@ -18,6 +18,7 @@ public record UpdateProductRequestDTO(
         ProductType type,
         PriceUnit priceUnit,
         ProductCondition condition,
+        String ownerAliasName,
         UUID placeId,
         String placeAliasName,
         @Valid NewAddressDTO address,

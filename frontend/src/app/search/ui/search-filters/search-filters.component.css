@@ -126,6 +126,123 @@
   color: #bbb;
 }
 
+/* Regras do filter-panel-menu estão em styles.css (global), pois o overlay CDK
+   renderiza fora do escopo do componente e ::ng-deep não é confiável aqui */
+
+.filter-panel {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(280px, calc(100vw - 48px));
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Currency selector button */
+.currency-selector-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #e0dcd8;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  transition: border-color 0.15s ease;
+  align-self: flex-start;
+}
+
+.currency-selector-btn:hover {
+  border-color: #f5b97a;
+  background: #fff9f5;
+}
+
+.currency-selector-btn mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: #999;
+}
+
+.currency-sym {
+  font-weight: 700;
+  color: #333;
+}
+
+.currency-code {
+  color: #666;
+}
+
+.menu-currency-sym {
+  display: inline-block;
+  width: 20px;
+  font-weight: 700;
+  color: #f99c57;
+  margin-right: 4px;
+}
+
+/* Panel inputs */
+.panel-inputs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-inputs-col {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.panel-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.panel-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.panel-input {
+  flex: 1;
+  border: 1.5px solid #e0dcd8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #333;
+  background: #fff;
+  outline: none;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.panel-input:focus {
+  border-color: #f99c57;
+}
+
+.panel-sep {
+  color: #bbb;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  align-items: center;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .filters-container {

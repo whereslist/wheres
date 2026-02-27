@@ -333,7 +333,19 @@
         "past": "Passados"
       },
       "productType": "Tipo",
-      "condition": "Condição"
+      "condition": "Condição",
+      "priceRange": {
+        "label": "Faixa de preço",
+        "min": "Mínimo",
+        "max": "Máximo",
+        "apply": "Aplicar"
+      },
+      "dateRange": {
+        "label": "Período",
+        "from": "De",
+        "to": "Até",
+        "apply": "Aplicar"
+      }
     },
     "card": {
       "followers": "seguidores",
@@ -914,7 +926,7 @@
       "contactPhone": "Telefone / WhatsApp",
       "contactEmail": "E-mail de contato",
       "showSeller": "Exibir meu perfil como vendedor",
-      "listOnProfile": "Mostrar na aba do meu perfil",
+      "listOnProfile": "Mostrar na aba do perfil selecionado",
       "save": "Publicar item",
       "saveEdit": "Salvar alterações",
       "cancel": "Cancelar",
@@ -934,7 +946,13 @@
       "sectionBasicInfo": "Informações básicas",
       "sectionPrice": "Preço",
       "sectionContact": "Contato",
-      "sectionVisibility": "Visibilidade"
+      "sectionVisibility": "Visibilidade",
+      "sectionProfile": "Perfil público",
+      "publishAs": "Escolha em qual perfil este produto pertence:",
+      "profilePerson": "Perfil pessoal",
+      "profilePlace": "Estabelecimento",
+      "profileEvent": "Evento",
+      "profileSaveSuccess": "Perfil atualizado."
     }
   },
   "createProduct": {

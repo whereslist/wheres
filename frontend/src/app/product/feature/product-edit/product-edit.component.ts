@@ -12,6 +12,11 @@ import { EditAddressSectionComponent } from '../../../address/feature/edit-addre
 import { ProductService } from '../../data-access/product.service';
 import { ProductResponse, UpdateProductDto } from '../../data-access/model/product.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
+import { PersonService } from '../../../person/data-access/person.service';
+import { PlaceService } from '../../../place/data-access/place.service';
+import { EventService } from '../../../event/data-access/event.service';
+import { PlaceResponse } from '../../../place/data-access/place-response';
+import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
 
 @Component({
   selector: 'app-product-edit',
@@ -31,6 +36,9 @@ export class ProductEditComponent implements OnInit {
   @ViewChild('photoInput') photoInput!: ElementRef<HTMLInputElement>;
 
   private productService = inject(ProductService);
+  private personService = inject(PersonService);
+  private placeService = inject(PlaceService);
+  private eventService = inject(EventService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private snackBar = inject(MatSnackBar);
@@ -41,12 +49,21 @@ export class ProductEditComponent implements OnInit {
   isUploadingPhoto = false;
   private slug!: string;
 
+  // ── Section: Perfil público ───────────────────────────────────────────────
+  personAliasName = signal<string | null>(null);
+  availablePlaces = signal<PlaceResponse[]>([]);
+  availableEvents = signal<EventProfileResponse[]>([]);
+  selectedOwnerAlias = signal<string | null>(null);
+  isSavingOwnerAlias = signal(false);
+
   ngOnInit(): void {
     this.slug = this.route.snapshot.paramMap.get('slug') ?? '';
     this.productService.getBySlug(this.slug).subscribe({
       next: (p) => {
         this.product.set(p);
+        this.selectedOwnerAlias.set(p.ownerAliasName);
         this.isLoading.set(false);
+        this.loadOwnerOptions();
       },
       error: () => {
         this.isLoading.set(false);
@@ -54,6 +71,47 @@ export class ProductEditComponent implements OnInit {
         this.router.navigate(['/feed']);
       }
     });
+  }
+
+  private loadOwnerOptions(): void {
+    this.personService.getCurrentPerson().subscribe({
+      next: (person) => this.personAliasName.set(person.aliasName)
+    });
+    this.placeService.getPlacesByPlaceOwner().subscribe({
+      next: (places) => this.availablePlaces.set(places)
+    });
+    this.eventService.getEventsByOwner().subscribe({
+      next: (events) => this.availableEvents.set(events)
+    });
+  }
+
+  selectOwnerAlias(aliasName: string): void {
+    this.selectedOwnerAlias.set(aliasName);
+  }
+
+  saveOwnerAlias(): void {
+    const selected = this.selectedOwnerAlias();
+    const current = this.product()?.ownerAliasName;
+    if (!selected || selected === current) return;
+    const personAlias = this.personAliasName();
+    const ownerAliasName = selected === personAlias ? '' : selected;
+    this.isSavingOwnerAlias.set(true);
+    this.productService.update(this.slug, { ownerAliasName }).subscribe({
+      next: (updated) => {
+        this.product.set(updated);
+        this.selectedOwnerAlias.set(updated.ownerAliasName);
+        this.isSavingOwnerAlias.set(false);
+        this.snackBar.open(this.translate.instant('product.edit.profileSaveSuccess'), 'Ok', { duration: 3000 });
+      },
+      error: () => {
+        this.isSavingOwnerAlias.set(false);
+        this.snackBar.open(this.translate.instant('product.form.saveEdit'), 'Ok', { duration: 3000 });
+      }
+    });
+  }
+
+  isOwnerAliasDirty(): boolean {
+    return this.selectedOwnerAlias() !== this.product()?.ownerAliasName;
   }
 
   onBack(): void {

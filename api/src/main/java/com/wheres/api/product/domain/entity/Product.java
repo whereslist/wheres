@@ -1,6 +1,8 @@
 package com.wheres.api.product.domain.entity;
 
 import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.alias.domain.entity.Alias;
+import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCondition;
@@ -17,13 +19,13 @@ import java.util.UUID;
 @Setter
 @Builder
 @EqualsAndHashCode(of = "id")
-@ToString(of = {"id", "slug", "ownerAliasName"})
+@ToString(of = {"id", "slug", "ownerAlias"})
 public class Product {
 
     private UUID id;
     private String slug;
     private UUID ownerAccountId;
-    private String ownerAliasName;
+    private Alias ownerAlias;
 
     private String title;
     private String description;
@@ -55,7 +57,7 @@ public class Product {
             UUID id,
             String slug,
             UUID ownerAccountId,
-            String ownerAliasName,
+            Alias ownerAlias,
             String title,
             String description,
             String additionalInfo,
@@ -75,14 +77,14 @@ public class Product {
             Instant createdAt) {
 
         if (ownerAccountId == null) throw new IllegalArgumentException("ownerAccountId cannot be null");
-        if (ownerAliasName == null || ownerAliasName.isBlank()) throw new IllegalArgumentException("ownerAliasName cannot be blank");
+        if (ownerAlias == null) throw new IllegalArgumentException("ownerAlias cannot be null");
         if (title == null || title.isBlank()) throw new IllegalArgumentException("title cannot be blank");
         if (condition == null) throw new IllegalArgumentException("condition cannot be null");
 
         this.id = id;
         this.slug = slug;
         this.ownerAccountId = ownerAccountId;
-        this.ownerAliasName = ownerAliasName;
+        this.ownerAlias = ownerAlias;
         this.title = title;
         this.description = description;
         this.additionalInfo = additionalInfo;
@@ -100,6 +102,14 @@ public class Product {
         this.listedOnProfile = listedOnProfile;
         this.photoUrls = photoUrls != null ? photoUrls : List.of();
         this.createdAt = createdAt != null ? createdAt : Instant.now();
+    }
+
+    public String getOwnerAliasName() {
+        return ownerAlias != null ? ownerAlias.getAliasName() : null;
+    }
+
+    public AliasType getOwnerAliasType() {
+        return ownerAlias != null ? ownerAlias.getAliasType() : null;
     }
 
     public String getPlaceName() {

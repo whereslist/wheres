@@ -42,6 +42,7 @@ public class ProductPresenter {
         return new ProductResponseDTO(
                 product.getSlug(),
                 product.getOwnerAliasName(),
+                product.getOwnerAliasType(),
                 product.isShowSeller(),
                 product.getTitle(),
                 product.getDescription(),

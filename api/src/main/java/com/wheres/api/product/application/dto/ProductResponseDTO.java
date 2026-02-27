@@ -1,6 +1,7 @@
 package com.wheres.api.product.application.dto;
 
 import com.wheres.api.address.application.dto.AddressResponseDTO;
+import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
@@ -13,6 +14,7 @@ import java.util.List;
 public record ProductResponseDTO(
         String slug,
         String ownerAliasName,
+        AliasType ownerAliasType,
         boolean showSeller,
         String title,
         String description,

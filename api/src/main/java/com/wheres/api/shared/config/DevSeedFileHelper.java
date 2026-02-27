@@ -26,7 +26,9 @@ public final class DevSeedFileHelper {
         List<String> result = new ArrayList<>();
         try {
             Path srcDir = ROOT.resolve(Paths.get(entityType, aliasName, category));
+            logger.debug("DevSeedFileHelper: checking srcDir={}", srcDir.toString());
             if (!Files.exists(srcDir) || !Files.isDirectory(srcDir)) {
+                logger.debug("DevSeedFileHelper: srcDir does not exist or is not a directory: {}", srcDir.toString());
                 return result;
             }
 
@@ -40,6 +42,8 @@ public final class DevSeedFileHelper {
                     if (Files.isRegularFile(p)) files.add(p);
                 });
             }
+
+            logger.debug("DevSeedFileHelper: discovered {} candidate files in {}", files.size(), srcDir.toString());
 
             // sort by filename to make ordering deterministic
             files.sort(Comparator.comparing(p -> p.getFileName().toString().toLowerCase()));
@@ -62,7 +66,9 @@ public final class DevSeedFileHelper {
                     Files.copy(source, dest, StandardCopyOption.REPLACE_EXISTING);
                     String relative = Paths.get(entityType, entityId.toString(), category, name).toString();
                     // normalize to forward slashes
-                    result.add(relative.replace("\\", "/"));
+                    String normalized = relative.replace("\\", "/");
+                    result.add(normalized);
+                    logger.debug("DevSeedFileHelper: copied {} -> {} (relative={})", source.toString(), dest.toString(), normalized);
                 } catch (IOException e) {
                     logger.warn("Failed to copy seed file {} -> {}: {}", source, targetDir, e.getMessage());
                 }

@@ -21,6 +21,10 @@ export interface SearchFilter {
   // Product-specific filters
   productType?: 'SALE' | 'RENT' | 'OFFER';
   condition?: 'NEW' | 'USED';
+  // Price range (literal value, currency-specific)
+  minPrice?: number;
+  maxPrice?: number;
+  currency?: string;
 }
 
 /** Price range options for filtering */

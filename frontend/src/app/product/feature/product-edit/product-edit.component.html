@@ -68,6 +68,55 @@
     [onSuccess]="onSectionSuccess">
   </app-edit-section>
 
+  <!-- Perfil público -->
+  <app-edit-section [sectionTitle]="'product.edit.sectionProfile' | translate" sectionIcon="badge">
+    <p class="profile-hint">{{ 'product.edit.publishAs' | translate }}</p>
+    <div class="profile-options">
+
+      @if (personAliasName()) {
+      <button class="profile-option"
+        [class.selected]="selectedOwnerAlias() === personAliasName()"
+        (click)="selectOwnerAlias(personAliasName()!)">
+        <mat-icon>person</mat-icon>
+        <span class="option-name">{{ personAliasName() }}</span>
+        <span class="option-type">{{ 'product.edit.profilePerson' | translate }}</span>
+      </button>
+      }
+
+      @for (place of availablePlaces(); track place.aliasName) {
+      <button class="profile-option"
+        [class.selected]="selectedOwnerAlias() === place.aliasName"
+        (click)="selectOwnerAlias(place.aliasName)">
+        <mat-icon>store</mat-icon>
+        <span class="option-name">{{ place.profile.name }}</span>
+        <span class="option-type">{{ 'product.edit.profilePlace' | translate }}</span>
+      </button>
+      }
+
+      @for (event of availableEvents(); track event.aliasName) {
+      <button class="profile-option"
+        [class.selected]="selectedOwnerAlias() === event.aliasName"
+        (click)="selectOwnerAlias(event.aliasName)">
+        <mat-icon>event</mat-icon>
+        <span class="option-name">{{ event.profile.name }}</span>
+        <span class="option-type">{{ 'product.edit.profileEvent' | translate }}</span>
+      </button>
+      }
+
+    </div>
+    <div class="section-save">
+      <button mat-stroked-button color="primary" (click)="saveOwnerAlias()"
+        [disabled]="!isOwnerAliasDirty() || isSavingOwnerAlias()">
+        @if (isSavingOwnerAlias()) {
+          <mat-icon class="spin">sync</mat-icon>
+        } @else {
+          <mat-icon>save</mat-icon>
+        }
+        {{ 'form.save' | translate }}
+      </button>
+    </div>
+  </app-edit-section>
+
   <!-- Visibilidade -->
   <app-edit-section [sectionTitle]="'product.edit.sectionVisibility' | translate" sectionIcon="visibility"
     [formConfig]="visibilityFormConfig" [initialData]="visibilityData" [saveData]="saveVisibility"

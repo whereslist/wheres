@@ -42,7 +42,7 @@ public class JpaProductRepository implements ProductRepository {
     @Override
     public Page<Product> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable) {
         return springDataProductRepository
-                .findByOwnerAliasNameAndListedOnProfileTrueOrderByCreatedAtDesc(ownerAliasName, pageable)
+                .findByOwnerAlias_AliasNameAndListedOnProfileTrueOrderByCreatedAtDesc(ownerAliasName, pageable)
                 .map(productMapper::toDomain);
     }
 

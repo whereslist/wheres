@@ -5,6 +5,7 @@ import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.product.domain.model.PriceUnit;
@@ -208,9 +209,10 @@ public class DevProductInitializer implements CommandLineRunner {
                        boolean showSeller) {
         if (productRepository.findBySlug(slug).isPresent()) return 0;
 
-        String ownerAliasName = personRepository.findByAccountId(ownerAccountId)
-                .map(p -> p.getAliasName())
-                .orElse("unknown");
+        var personOpt = personRepository.findByAccountId(ownerAccountId);
+        if (personOpt.isEmpty()) return 0;
+        Alias ownerAlias = personOpt.get().getAlias();
+        String ownerAliasName = personOpt.get().getAliasName();
 
         Address address = null;
         try {
@@ -223,7 +225,7 @@ public class DevProductInitializer implements CommandLineRunner {
                 null,
                 slug,
                 ownerAccountId,
-                ownerAliasName,
+                ownerAlias,
                 title,
                 description,
                 additionalInfo,

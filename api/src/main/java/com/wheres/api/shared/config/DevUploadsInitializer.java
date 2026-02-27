@@ -24,28 +24,14 @@ public class DevUploadsInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
         try {
-            logger.info("DevUploadsInitializer: resetting uploads from seeds (uploadsRoot={} , seedsRoot={})", uploadsRoot, seedsRoot);
+            logger.info("DevUploadsInitializer: ensuring uploads from seeds (uploadsRoot={} , seedsRoot={})", uploadsRoot, seedsRoot);
 
-            // Delete uploads root completely if exists
-            if (Files.exists(uploadsRoot)) {
-                logger.info("  Deleting existing uploads folder: {}", uploadsRoot);
-                Files.walk(uploadsRoot)
-                        .sorted(Comparator.reverseOrder())
-                        .forEach(path -> {
-                            try {
-                                Files.deleteIfExists(path);
-                            } catch (IOException e) {
-                                logger.warn("  Failed to delete {}: {}", path, e.getMessage());
-                            }
-                        });
-            }
-
-            // Recreate uploads root
+            // Ensure uploads root exists (do not delete existing uploads - preserve host bind-mount)
             Files.createDirectories(uploadsRoot);
 
-            // If seeds exist, copy them into uploads
+            // If seeds exist, copy them into uploads only when missing
             if (Files.exists(seedsRoot)) {
-                logger.info("  Copying seeds into uploads from {}", seedsRoot);
+                logger.info("  Copying missing seed files into uploads from {}", seedsRoot);
                 Files.walk(seedsRoot).forEach(source -> {
                     try {
                         Path relative = seedsRoot.relativize(source);
@@ -53,17 +39,22 @@ public class DevUploadsInitializer implements CommandLineRunner {
                         if (Files.isDirectory(source)) {
                             Files.createDirectories(target);
                         } else {
-                            Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);
+                            if (!Files.exists(target)) {
+                                Files.copy(source, target);
+                                logger.debug("  Copied seed {} -> {}", source, target);
+                            } else {
+                                logger.trace("  Skipping existing upload {}", target);
+                            }
                         }
                     } catch (IOException e) {
                         logger.warn("  Failed to copy seed file {}: {}", source, e.getMessage());
                     }
                 });
             } else {
-                logger.info("  No seeds folder found at {} — uploads left empty", seedsRoot);
+                logger.info("  No seeds folder found at {} — uploads left as-is", seedsRoot);
             }
 
-            logger.info("DevUploadsInitializer completed");
+            logger.info("DevUploadsInitializer completed (uploads ensured)");
         } catch (Exception e) {
             logger.error("DevUploadsInitializer failed: {}", e.getMessage(), e);
         }

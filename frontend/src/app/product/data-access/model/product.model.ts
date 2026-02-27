@@ -21,9 +21,12 @@ export interface AddressResponseDto {
   region: { regionShortCode: string; name: string } | null;
 }
 
+export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT';
+
 export interface ProductResponse {
   slug: string;
   ownerAliasName: string;
+  ownerAliasType: OwnerAliasType;
   showSeller: boolean;
   title: string;
   description: string | null;
@@ -70,6 +73,7 @@ export interface UpdateProductDto {
   type?: ProductType;
   priceUnit?: PriceUnit;
   condition?: ProductCondition;
+  ownerAliasName?: string;
   placeId?: string;
   placeAliasName?: string;
   address?: NewAddressDto;

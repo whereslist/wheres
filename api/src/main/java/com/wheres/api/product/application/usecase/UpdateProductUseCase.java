@@ -3,6 +3,11 @@ package com.wheres.api.product.application.usecase;
 import com.wheres.api.account.domain.gateway.AccountGateway;
 import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.alias.domain.entity.Alias;
+import com.wheres.api.alias.domain.repository.AliasRepository;
+import com.wheres.api.event.domain.repository.EventRepository;
+import com.wheres.api.person.domain.entity.Person;
+import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.product.application.dto.UpdateProductRequestDTO;
@@ -23,17 +28,26 @@ public class UpdateProductUseCase {
     private final ApplicationEventPublisher eventPublisher;
     private final PlaceRepository placeRepository;
     private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
+    private final PersonRepository personRepository;
+    private final AliasRepository aliasRepository;
+    private final EventRepository eventRepository;
 
     public UpdateProductUseCase(ProductRepository productRepository,
                                 AccountGateway accountGateway,
                                 ApplicationEventPublisher eventPublisher,
                                 PlaceRepository placeRepository,
-                                FindOrCreateAddressUseCase findOrCreateAddressUseCase) {
+                                FindOrCreateAddressUseCase findOrCreateAddressUseCase,
+                                PersonRepository personRepository,
+                                AliasRepository aliasRepository,
+                                EventRepository eventRepository) {
         this.productRepository = productRepository;
         this.accountGateway = accountGateway;
         this.eventPublisher = eventPublisher;
         this.placeRepository = placeRepository;
         this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
+        this.personRepository = personRepository;
+        this.aliasRepository = aliasRepository;
+        this.eventRepository = eventRepository;
     }
 
     public Product execute(String slug, UpdateProductRequestDTO dto) {
@@ -59,6 +73,15 @@ public class UpdateProductUseCase {
         if (dto.priceUnit() != null) product.setPriceUnit(dto.priceUnit());
         if (dto.condition() != null) product.setCondition(dto.condition());
 
+        if (dto.ownerAliasName() != null) {
+            Alias newAlias = dto.ownerAliasName().isBlank()
+                    ? personRepository.findByAccountId(accountId)
+                            .map(Person::getAlias)
+                            .orElseThrow(() -> new RecordNotFoundException("person for account " + accountId))
+                    : resolveAndValidateAlias(dto.ownerAliasName(), accountId);
+            product.setOwnerAlias(newAlias);
+        }
+
         if (dto.placeId() != null || (dto.placeAliasName() != null && !dto.placeAliasName().isBlank())) {
             Place place = dto.placeId() != null
                     ? placeRepository.findById(dto.placeId()).orElse(null)
@@ -82,5 +105,35 @@ public class UpdateProductUseCase {
         Product saved = productRepository.save(product);
         eventPublisher.publishEvent(new ProductSavedEvent(saved));
         return saved;
+    }
+
+    private Alias resolveAndValidateAlias(String aliasName, UUID accountId) {
+        Alias alias = aliasRepository.findByAliasName(aliasName)
+                .orElseThrow(() -> new RecordNotFoundException("alias " + aliasName));
+
+        switch (alias.getAliasType()) {
+            case PERSON -> {
+                Person person = personRepository.findByAccountId(accountId)
+                        .orElseThrow(() -> new RecordNotFoundException("person for account " + accountId));
+                if (!person.getAliasName().equals(aliasName)) {
+                    throw new IllegalArgumentException("Cannot publish as another person's profile");
+                }
+            }
+            case PLACE -> {
+                Place place = placeRepository.findByAliasName(aliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("place " + aliasName));
+                if (!place.getPlaceOwnerAccountId().equals(accountId)) {
+                    throw new IllegalArgumentException("Not authorized to publish as this place");
+                }
+            }
+            case EVENT -> {
+                var event = eventRepository.findByAliasName(aliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("event " + aliasName));
+                if (!event.getOwnerAccountId().equals(accountId)) {
+                    throw new IllegalArgumentException("Not authorized to publish as this event");
+                }
+            }
+        }
+        return alias;
     }
 }

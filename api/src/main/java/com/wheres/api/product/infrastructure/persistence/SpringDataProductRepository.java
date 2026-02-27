@@ -13,7 +13,7 @@ public interface SpringDataProductRepository extends JpaRepository<ProductEntity
 
     Optional<ProductEntity> findBySlug(String slug);
 
-    Page<ProductEntity> findByOwnerAliasNameAndListedOnProfileTrueOrderByCreatedAtDesc(
+    Page<ProductEntity> findByOwnerAlias_AliasNameAndListedOnProfileTrueOrderByCreatedAtDesc(
             String ownerAliasName, Pageable pageable);
 
     Page<ProductEntity> findByOwnerAccountIdOrderByCreatedAtDesc(UUID ownerAccountId, Pageable pageable);

@@ -107,6 +107,8 @@ services:
       - target:/app/target
       # Mount seeds from host so DevUploadsInitializer can copy them on startup
       - ./api/local/seeds:/app/local/seeds:ro
+      # Persist uploads on the host so files survive container recreation
+      - ./api/local/uploads:/app/local/uploads
       # Mounts the local Maven repository cache into the container.
       # This speeds up subsequent builds by avoiding re-downloading dependencies.
       - ~/.m2:/root/.m2

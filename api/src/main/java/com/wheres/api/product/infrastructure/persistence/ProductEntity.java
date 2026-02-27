@@ -1,6 +1,7 @@
 package com.wheres.api.product.infrastructure.persistence;
 
 import com.wheres.api.address.infrastructure.persistence.AddressEntity;
+import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
 import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCondition;
@@ -35,8 +36,9 @@ public class ProductEntity {
     @Column(name = "owner_account_id", nullable = false)
     private UUID ownerAccountId;
 
-    @Column(name = "owner_alias_name", nullable = false, length = 255)
-    private String ownerAliasName;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_alias_id", nullable = false)
+    private AliasEntity ownerAlias;
 
     @Column(nullable = false, length = 255)
     private String title;

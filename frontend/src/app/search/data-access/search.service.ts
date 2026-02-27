@@ -74,6 +74,27 @@ export class SearchService {
     if (filter.condition) {
       params = params.set('condition', filter.condition);
     }
+    if (filter.minPrice !== undefined) {
+      params = params.set('minPrice', filter.minPrice.toString());
+    }
+    if (filter.maxPrice !== undefined) {
+      params = params.set('maxPrice', filter.maxPrice.toString());
+    }
+    if (filter.currency) {
+      params = params.set('currency', filter.currency);
+    }
+    if (filter.dateFrom) {
+      params = params.set('dateFrom', filter.dateFrom.toISOString().substring(0, 10));
+    }
+    if (filter.dateTo) {
+      params = params.set('dateTo', filter.dateTo.toISOString().substring(0, 10));
+    }
+    if (filter.eventType) {
+      params = params.set('eventType', filter.eventType);
+    }
+    if (filter.timeFilter) {
+      params = params.set('timeFilter', filter.timeFilter);
+    }
 
     return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });
   }
@@ -127,6 +148,12 @@ export class SearchService {
     }
     if (filter?.timeFilter) {
       params = params.set('timeFilter', filter.timeFilter);
+    }
+    if (filter?.dateFrom) {
+      params = params.set('dateFrom', filter.dateFrom.toISOString().substring(0, 10));
+    }
+    if (filter?.dateTo) {
+      params = params.set('dateTo', filter.dateTo.toISOString().substring(0, 10));
     }
 
     return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });

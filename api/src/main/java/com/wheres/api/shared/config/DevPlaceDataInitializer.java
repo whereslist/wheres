@@ -515,9 +515,26 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
     private int createIfNotExists(String aliasName, String name, String description, Category category,
                                    Country country, Region region, String formattedAddress, PlaceFilter filter,
                                    PlaceOwner owner) {
-        if (placeRepository.findByAliasName(aliasName).isPresent()) {
-            return 0;
-        }
+                var existingOpt = placeRepository.findByAliasName(aliasName);
+                if (existingOpt.isPresent()) {
+                        var existing = existingOpt.get();
+                        try {
+                                var profile = existing.getProfile();
+                                if (profile != null && (profile.getPhotoUrl() == null || profile.getPhotoUrl().isBlank())) {
+                                        java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("places", aliasName, existing.getId(), "profile-photos");
+                                                logger.debug("DevPlaceDataInitializer: moveAliasFilesToId returned {} photos for existing {}", photos.size(), aliasName);
+                                                if (!photos.isEmpty()) {
+                                                        logger.info("DevPlaceDataInitializer: attaching photo {} to existing place {}", photos.get(0), aliasName);
+                                                        existing.getProfile().setPhotoUrl(photos.get(0));
+                                                        placeRepository.save(existing);
+                                                        logger.info("Attached seeded photo to existing place {}", aliasName);
+                                                }
+                                }
+                        } catch (Exception e) {
+                                logger.warn("Failed to attach seeded photo for existing place {}: {}", aliasName, e.getMessage());
+                        }
+                        return 0;
+                }
         Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null, filter, owner);
         logger.info("Created test place: {} with alias @{} in {}", place.getName(), place.getAliasName(), formattedAddress);
         return 1;
@@ -527,9 +544,24 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
     private int createIfNotExists(String aliasName, String name, String description, Category category,
                                    Country country, Region region, String formattedAddress,
                                    BigDecimal lat, BigDecimal lng, PlaceFilter filter, PlaceOwner owner) {
-        if (placeRepository.findByAliasName(aliasName).isPresent()) {
-            return 0;
-        }
+                var existingOpt = placeRepository.findByAliasName(aliasName);
+                if (existingOpt.isPresent()) {
+                        var existing = existingOpt.get();
+                        try {
+                                var profile = existing.getProfile();
+                                if (profile != null && (profile.getPhotoUrl() == null || profile.getPhotoUrl().isBlank())) {
+                                        java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("places", aliasName, existing.getId(), "profile-photos");
+                                        if (!photos.isEmpty()) {
+                                                existing.getProfile().setPhotoUrl(photos.get(0));
+                                                placeRepository.save(existing);
+                                                logger.info("Attached seeded photo to existing place {}", aliasName);
+                                        }
+                                }
+                        } catch (Exception e) {
+                                logger.warn("Failed to attach seeded photo for existing place {}: {}", aliasName, e.getMessage());
+                        }
+                        return 0;
+                }
         Alias alias = Alias.builder().aliasName(aliasName).aliasType(AliasType.PLACE).build();
         com.wheres.api.shared.feature.domain.entity.Profile profile = new com.wheres.api.shared.feature.domain.entity.Profile();
         profile.setName(name);
@@ -632,9 +664,12 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 // Attach seeded profile photo if present
                 try {
                         java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("places", aliasName, saved.getId(), "profile-photos");
+                        logger.debug("DevPlaceDataInitializer: moveAliasFilesToId returned {} photos for new {}", photos.size(), aliasName);
                         if (!photos.isEmpty()) {
+                                logger.info("DevPlaceDataInitializer: attaching photo {} to new place {}", photos.get(0), aliasName);
                                 saved.getProfile().setPhotoUrl(photos.get(0));
                                 saved = placeRepository.save(saved);
+                                logger.info("Attached seeded photo to new place {}", aliasName);
                         }
                 } catch (Exception e) {
                         logger.warn("Failed to attach seeded photo for place {}: {}", aliasName, e.getMessage());

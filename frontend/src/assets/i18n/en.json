@@ -86,11 +86,11 @@
       }
     },
     "dynamicFeature": {
-      "products": "Marketplace",
+      "products": "Market",
       "services": "Services",
       "activities": "Activities",
       "andMore": "And more",
-      "example1": "Find items on the marketplace",
+      "example1": "Find items on the market",
       "example2": "Discover services",
       "example3": "Join activities",
       "example4": "And much more"
@@ -297,11 +297,11 @@
       "useSearch": "Use the search above to find people"
     },
     "products": {
-      "placeholder": "Search marketplace...",
+      "placeholder": "Search market...",
       "searching": "Searching...",
       "found": "items found",
       "noResults": "No items found for",
-      "explore": "Explore the marketplace",
+      "explore": "Explore the market",
       "useSearch": "Use the search above to find items"
     },
     "filters": {
@@ -333,7 +333,19 @@
         "past": "Past"
       },
       "productType": "Type",
-      "condition": "Condition"
+      "condition": "Condition",
+      "priceRange": {
+        "label": "Price range",
+        "min": "Minimum",
+        "max": "Maximum",
+        "apply": "Apply"
+      },
+      "dateRange": {
+        "label": "Date range",
+        "from": "From",
+        "to": "To",
+        "apply": "Apply"
+      }
     },
     "card": {
       "followers": "followers",
@@ -898,7 +910,7 @@
     "description": "Description",
     "additionalInfo": "Additional information",
     "back": "Back",
-    "products": "Marketplace",
+    "products": "Market",
     "noProducts": "No items available.",
     "form": {
       "title": "Title",
@@ -915,7 +927,7 @@
       "contactPhone": "Phone / WhatsApp",
       "contactEmail": "Contact e-mail",
       "showSeller": "Show my profile as seller",
-      "listOnProfile": "Show in my profile tab",
+      "listOnProfile": "Show in selected profile tab",
       "save": "Publish item",
       "saveEdit": "Save changes",
       "cancel": "Cancel",
@@ -935,7 +947,13 @@
       "sectionBasicInfo": "Basic Information",
       "sectionPrice": "Price",
       "sectionContact": "Contact",
-      "sectionVisibility": "Visibility"
+      "sectionVisibility": "Visibility",
+      "sectionProfile": "Public profile",
+      "publishAs": "Choose which profile this product belongs to:",
+      "profilePerson": "Personal profile",
+      "profilePlace": "Establishment",
+      "profileEvent": "Event",
+      "profileSaveSuccess": "Profile updated."
     }
   },
   "createProduct": {
