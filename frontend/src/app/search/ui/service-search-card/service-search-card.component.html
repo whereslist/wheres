@@ -1,0 +1,38 @@
+<app-search-card-base
+  [result]="result"
+  [compact]="compact"
+  [showPreviewButton]="showPreview"
+  [entityColor]="serviceColor"
+  [showAlias]="false"
+  [showEntityBadge]="showEntityBadge"
+  (cardClick)="onCardClick($event)"
+  (previewClick)="onPreviewClick($event)">
+
+  <!-- Service-specific details -->
+  <div card-details class="service-details">
+    <div class="service-quick-info">
+      @if (price != null) {
+        <span class="service-price">
+          {{ price | currency:'BRL':'symbol':'1.0-2' }}
+        </span>
+        @if (priceUnit) {
+          <span class="price-unit">/ {{ priceUnitKey | translate }}</span>
+        }
+      } @else {
+        <span class="service-price negotiable">{{ 'product.noPrice' | translate }}</span>
+      }
+    </div>
+    @if (isRemote != null) {
+      <span class="modality-badge" [class.remote]="isRemote">
+        <mat-icon>{{ isRemote ? 'wifi' : 'place' }}</mat-icon>
+        {{ (isRemote ? 'service.remote' : 'service.presential') | translate }}
+      </span>
+    }
+    @if (isPaused) {
+      <span class="status-badge paused">
+        <mat-icon>pause_circle</mat-icon>
+        {{ 'service.status.paused' | translate }}
+      </span>
+    }
+  </div>
+</app-search-card-base>

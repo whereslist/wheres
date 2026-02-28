@@ -5,6 +5,7 @@ import { CreationDetailComponent } from "./ui/creation-detail/creation-detail.co
 import { UpdatePlaceComponent } from "./feature/update-place/update-place.component";
 import { UpdateEventComponent } from "./feature/update-event/update-event.component";
 import { MyProductsComponent } from "./feature/my-products/my-products.component";
+import { MyServicesComponent } from "./feature/my-services/my-services.component";
 import { ProductEditComponent } from "../product/feature/product-edit/product-edit.component";
 import { ServiceEditComponent } from "../service/feature/service-edit/service-edit.component";
 
@@ -16,5 +17,6 @@ export const CREATION_ROUTES: Routes = [
   { path: 'events/:id', title: 'Edit event', component: UpdateEventComponent, data: { layout: 'main' } },
   { path: 'items', title: 'Market', component: MyProductsComponent, data: { layout: 'main' } },
   { path: 'items/:slug', title: 'Edit item', component: ProductEditComponent, data: { layout: 'main' } },
+  { path: 'services', title: 'My Services', component: MyServicesComponent, data: { layout: 'main' } },
   { path: 'services/:slug', title: 'Edit service', component: ServiceEditComponent, data: { layout: 'main' } },
 ];

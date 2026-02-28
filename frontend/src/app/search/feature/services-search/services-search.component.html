@@ -1,4 +1,5 @@
 <div class="services-search-container">
+  <!-- Search Input -->
   <div class="search-section">
     <div class="compact-search">
       <mat-icon class="search-icon">search</mat-icon>
@@ -16,25 +17,37 @@
     </div>
   </div>
 
+  <!-- Filters -->
+  <app-search-filters
+    [currentFilter]="currentFilter"
+    [showEntityTypeFilter]="false"
+    (filterChange)="onFilterChange($event)">
+  </app-search-filters>
+
+  <!-- Results -->
   @if (isLoading) {
     <div class="loading-state">
       <mat-icon class="loading-icon">hourglass_empty</mat-icon>
       <p>{{ 'search.services.searching' | translate }}</p>
     </div>
-  } @else if (results.length > 0) {
+  } @else if (searchResponse.results.length > 0) {
     <div class="results-section">
-      <p class="result-count">{{ totalHits }} {{ 'search.services.found' | translate }}</p>
+      <p class="result-count">{{ searchResponse.totalHits }} {{ 'search.services.found' | translate }}</p>
 
       <div class="results-grid">
-        @for (service of results; track service.slug) {
-          <app-service-card [service]="service"></app-service-card>
+        @for (result of searchResponse.results; track result.aliasName) {
+          <app-service-search-card
+            [result]="result"
+            [showPreview]="false"
+            (cardClick)="onCardClick($event)">
+          </app-service-search-card>
         }
       </div>
 
-      @if (totalHits > pageSize) {
+      @if (searchResponse.totalHits > pageSize) {
         <div class="pagination-container">
           <mat-paginator
-            [length]="totalHits"
+            [length]="searchResponse.totalHits"
             [pageSize]="pageSize"
             [pageIndex]="currentPage"
             [pageSizeOptions]="[12, 24, 48]"

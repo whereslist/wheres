@@ -1,132 +1,130 @@
 <div class="detail-page">
   @if (isLoading()) {
-    <div class="loading-state">
-      <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
-    </div>
+  <div class="loading-state">
+    <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+  </div>
   } @else if (service()) {
-    <div class="detail-content">
-      <!-- Header with back button -->
-      <h2 class="page-header">
-        <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'">
-        </app-button>
-        {{ service()!.title }}
-      </h2>
+  <div class="detail-content">
+    <!-- Header with back button -->
+    <h2 class="page-header">
+      <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'">
+      </app-button>
+      {{ service()!.title }}
+    </h2>
 
-      <div class="layout" [class.no-photos]="!service()!.photoUrls.length">
-        <!-- Photos -->
-        @if (service()!.photoUrls.length) {
-          <div class="photos-section">
-            <div class="main-photo">
-              <img [src]="service()!.photoUrls[activePhotoIndex()]"
-                   [alt]="service()!.title" />
-              <span class="photo-counter">
-                {{ activePhotoIndex() + 1 }} / {{ service()!.photoUrls.length }}
-              </span>
-              @if (service()!.status === 'PAUSED') {
-                <div class="paused-banner">{{ 'service.status.paused' | translate }}</div>
-              }
-            </div>
+    <div class="layout" [class.no-photos]="!service()!.photoUrls.length">
+      <!-- Photos -->
+      @if (service()!.photoUrls.length) {
+      <div class="photos-section">
+        <div class="main-photo">
+          <img [src]="service()!.photoUrls[activePhotoIndex()]" [alt]="service()!.title" />
+          <span class="photo-counter">
+            {{ activePhotoIndex() + 1 }} / {{ service()!.photoUrls.length }}
+          </span>
+          @if (service()!.status === 'PAUSED') {
+          <div class="paused-banner">{{ 'service.status.paused' | translate }}</div>
+          }
+        </div>
 
-            @if (service()!.photoUrls.length > 1) {
-              <div class="photo-thumbs">
-                @for (url of service()!.photoUrls; track url; let i = $index) {
-                  <img [src]="url" [alt]="service()!.title"
-                       [class.active]="activePhotoIndex() === i"
-                       (click)="activePhotoIndex.set(i)" />
-                }
-              </div>
+        @if (service()!.photoUrls.length > 1) {
+        <div class="photo-thumbs">
+          @for (url of service()!.photoUrls; track url; let i = $index) {
+          <img [src]="url" [alt]="service()!.title" [class.active]="activePhotoIndex() === i"
+            (click)="activePhotoIndex.set(i)" />
+          }
+        </div>
+        }
+      </div>
+      }
+
+      <!-- Info -->
+      <div class="info-section">
+        <div class="price-row">
+          @if (service()!.price?.price != null) {
+          <span class="price">
+            {{ service()!.price!.price | currency:service()!.price!.currency:'symbol':'1.0-2' }}
+          </span>
+          <span class="price-unit-badge">
+            {{ priceUnitKey | translate }}
+          </span>
+          } @else {
+          <span class="price negotiable">{{ 'service.noPrice' | translate }}</span>
+          }
+          <span class="modality-badge" [class.remote]="service()!.isRemote">
+            @if (service()!.isRemote) {
+            <mat-icon>wifi</mat-icon>
+            {{ 'service.modality.remote' | translate }}
+            } @else {
+            <mat-icon>place</mat-icon>
+            {{ 'service.modality.inPerson' | translate }}
             }
-          </div>
+          </span>
+        </div>
+
+        <div class="meta-row">
+          @if (service()!.addressFormatted) {
+          <span class="meta-item">
+            <mat-icon>place</mat-icon>
+            {{ service()!.addressFormatted }}
+          </span>
+          }
+          @if (service()!.createdAt) {
+          <span class="meta-item">
+            <mat-icon>schedule</mat-icon>
+            {{ 'service.postedOn' | translate }}
+            {{ service()!.createdAt | date:'dd MMM yyyy' }}
+          </span>
+          }
+        </div>
+
+        @if (service()!.description) {
+        <div class="description-section">
+          <h3>{{ 'service.description' | translate }}</h3>
+          <p class="description-text">{{ service()!.description }}</p>
+        </div>
         }
 
-        <!-- Info -->
-        <div class="info-section">
-          <div class="price-row">
-            @if (service()!.price?.price != null) {
-              <span class="price">
-                {{ service()!.price!.price | currency:service()!.price!.currency:'symbol':'1.0-2' }}
-              </span>
-              <span class="price-unit-badge">
-                {{ priceUnitKey | translate }}
-              </span>
-            } @else {
-              <span class="price negotiable">{{ 'service.noPrice' | translate }}</span>
-            }
-            <span class="modality-badge" [class.remote]="service()!.isRemote">
-              @if (service()!.isRemote) {
-                <mat-icon>wifi</mat-icon>
-                {{ 'service.modality.remote' | translate }}
-              } @else {
-                <mat-icon>place</mat-icon>
-                {{ 'service.modality.inPerson' | translate }}
-              }
-            </span>
-          </div>
-
-          <div class="meta-row">
-            @if (service()!.addressFormatted) {
-              <span class="meta-item">
-                <mat-icon>place</mat-icon>
-                {{ service()!.addressFormatted }}
-              </span>
-            }
-            @if (service()!.createdAt) {
-              <span class="meta-item">
-                <mat-icon>schedule</mat-icon>
-                {{ 'service.postedOn' | translate }}
-                {{ service()!.createdAt | date:'dd MMM yyyy' }}
-              </span>
-            }
-          </div>
-
-          @if (service()!.description) {
-            <div class="description-section">
-              <h3>{{ 'service.description' | translate }}</h3>
-              <p class="description-text">{{ service()!.description }}</p>
-            </div>
+        <!-- Contact box -->
+        <div class="contact-box">
+          <h3>{{ 'service.contact' | translate }}</h3>
+          @if (service()!.contactPhone) {
+          <a class="contact-item" [href]="'https://wa.me/' + service()!.contactPhone?.replace(/\D/g, '')"
+            target="_blank" rel="noopener">
+            <mat-icon>phone</mat-icon>
+            <span>{{ service()!.contactPhone }}</span>
+          </a>
           }
-
-          <!-- Contact box -->
-          <div class="contact-box">
-            <h3>{{ 'service.contact' | translate }}</h3>
-            @if (service()!.contactPhone) {
-              <a class="contact-item" [href]="'https://wa.me/' + service()!.contactPhone?.replace(/\D/g, '')"
-                 target="_blank" rel="noopener">
-                <mat-icon>phone</mat-icon>
-                <span>{{ service()!.contactPhone }}</span>
-              </a>
-            }
-            @if (service()!.contactEmail) {
-              <a class="contact-item" [href]="'mailto:' + service()!.contactEmail">
-                <mat-icon>email</mat-icon>
-                <span>{{ service()!.contactEmail }}</span>
-              </a>
-            }
-            @if (service()!.showProvider) {
-              <a class="provider-link" [routerLink]="['/', service()!.ownerAliasName]">
-                <mat-icon>person</mat-icon>
-                {{ 'service.viewProvider' | translate }}
-              </a>
-            }
-          </div>
+          @if (service()!.contactEmail) {
+          <a class="contact-item" [href]="'mailto:' + service()!.contactEmail">
+            <mat-icon>email</mat-icon>
+            <span>{{ service()!.contactEmail }}</span>
+          </a>
+          }
+          @if (service()!.showProvider) {
+          <a class="provider-link" [routerLink]="['/', service()!.ownerAliasName]">
+            <mat-icon>person</mat-icon>
+            {{ 'service.viewProvider' | translate }}
+          </a>
+          }
         </div>
       </div>
+    </div>
 
-      <!-- Additional info -->
-      @if (service()!.additionalInfo) {
-        <div class="additional-info-section">
-          <h3>{{ 'service.additionalInfo' | translate }}</h3>
-          <p class="additional-info-text">{{ service()!.additionalInfo }}</p>
-        </div>
-      }
+    <!-- Additional info -->
+    @if (service()!.additionalInfo) {
+    <div class="additional-info-section">
+      <h3>{{ 'service.additionalInfo' | translate }}</h3>
+      <p class="additional-info-text">{{ service()!.additionalInfo }}</p>
     </div>
+    }
+  </div>
   } @else {
-    <div class="not-found">
-      <mat-icon>build_circle</mat-icon>
-      <p>Serviço não encontrado.</p>
-      <button mat-flat-button color="primary" (click)="goBack()">
-        {{ 'service.back' | translate }}
-      </button>
-    </div>
+  <div class="not-found">
+    <mat-icon>star_outline</mat-icon>
+    <p>Serviço não encontrado.</p>
+    <button mat-flat-button color="primary" (click)="goBack()">
+      {{ 'service.back' | translate }}
+    </button>
+  </div>
   }
 </div>

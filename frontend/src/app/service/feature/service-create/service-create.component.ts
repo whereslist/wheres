@@ -60,7 +60,7 @@ export class ServiceCreateComponent {
             { value: 'HOURLY', label: this.translate.instant('service.priceUnit.hourly') },
             { value: 'DAILY', label: this.translate.instant('service.priceUnit.daily') },
             { value: 'MONTHLY', label: this.translate.instant('service.priceUnit.monthly') },
-            { value: 'PER_SESSION', label: this.translate.instant('service.priceUnit.perSession') },
+            { value: 'PER_SESSION', label: this.translate.instant('service.priceUnit.persession') },
           ],
           validators: [{ type: 'required' }],
         },

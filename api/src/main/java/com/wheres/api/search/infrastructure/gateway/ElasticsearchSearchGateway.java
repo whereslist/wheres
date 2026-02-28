@@ -30,14 +30,15 @@ public class ElasticsearchSearchGateway implements SearchGateway {
 
     private static final Logger log = LoggerFactory.getLogger(ElasticsearchSearchGateway.class);
     private static final int PAGE_SIZE = 15;
-    private static final List<String> DEFAULT_INDICES = List.of("persons", "places", "events", "products");
+    private static final List<String> DEFAULT_INDICES = List.of("persons", "places", "events", "products", "services");
 
     // Maps entity type (singular form) to Elasticsearch index name
     private static final Map<String, String> TYPE_TO_INDEX = Map.of(
             "place", "places",
             "event", "events",
             "person", "persons",
-            "product", "products"
+            "product", "products",
+            "service", "services"
     );
 
     private final ElasticsearchClient elasticsearchClient;
@@ -212,6 +213,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             case "events" -> "event";
             case "persons" -> "person";
             case "products" -> "product";
+            case "services" -> "service";
             default -> type;
         };
     }
@@ -259,6 +261,10 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         String type = hit.index();
 
         if (specificResult instanceof SearchResult sr) {
+            if ("services".equals(type)) {
+                return SearchResult.forService(type, sr.aliasName(), sr.photoUrl(), sr.name(),
+                        sr.description(), sr.address(), sr.price(), sr.priceUnit(), sr.serviceStatus(), sr.isRemote());
+            }
             if ("products".equals(type)) {
                 return SearchResult.forProduct(type, sr.aliasName(), sr.photoUrl(), sr.name(),
                         sr.description(), sr.address(), sr.price(), sr.condition(), sr.productStatus());

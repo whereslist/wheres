@@ -1,7 +1,7 @@
 /** Represents the type of entity in search results */
-export type EntityType = 'place' | 'event' | 'person' | 'product';
+export type EntityType = 'place' | 'event' | 'person' | 'product' | 'service';
 /** Represents the type as returned from backend (index names) */
-export type BackendEntityType = 'places' | 'events' | 'persons' | 'products';
+export type BackendEntityType = 'places' | 'events' | 'persons' | 'products' | 'services';
 
 /** Base search result with common fields and optional entity-specific fields */
 export interface GeneralResponseDto {
@@ -37,6 +37,11 @@ export interface GeneralResponseDto {
   price?: number;
   condition?: string;
   productStatus?: string;
+
+  // Service-specific fields (optional, returned by backend for services)
+  priceUnit?: string;
+  serviceStatus?: string;
+  isRemote?: boolean;
 }
 
 /** Place-specific search result */
@@ -76,5 +81,14 @@ export interface ProductSearchResultDto extends GeneralResponseDto {
   productStatus?: string;
 }
 
+/** Service-specific search result */
+export interface ServiceSearchResultDto extends GeneralResponseDto {
+  type: 'service' | 'services';
+  price?: number;
+  priceUnit?: string;
+  serviceStatus?: string;
+  isRemote?: boolean;
+}
+
 /** Union type for all entity search results */
-export type SearchResultDto = PlaceSearchResultDto | EventSearchResultDto | PersonSearchResultDto | ProductSearchResultDto | GeneralResponseDto;
+export type SearchResultDto = PlaceSearchResultDto | EventSearchResultDto | PersonSearchResultDto | ProductSearchResultDto | ServiceSearchResultDto | GeneralResponseDto;

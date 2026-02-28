@@ -132,7 +132,7 @@
 /* Profile section */
 .profile-hint {
   font-size: 13px;
-  color: #666;
+  color: #555;
   margin: 0 0 12px 0;
 }
 
@@ -159,7 +159,7 @@
 
 .profile-option:hover {
   border-color: #aaa;
-  background: rgba(0,0,0,0.03);
+  background: rgba(0, 0, 0, 0.03);
 }
 
 .profile-option.selected {

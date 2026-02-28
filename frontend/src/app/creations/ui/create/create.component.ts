@@ -48,6 +48,8 @@ export class CreateComponent {
       this.navigationService.navigate('create/event');
     } else if (this.selected == 'product') {
       this.navigationService.navigate('/create/item');
+    } else if (this.selected == 'service') {
+      this.navigationService.navigate('/create/service');
     }
   }
 

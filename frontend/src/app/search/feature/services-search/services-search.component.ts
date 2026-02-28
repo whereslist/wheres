@@ -10,9 +10,13 @@ import { Title } from '@angular/platform-browser';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Subject, takeUntil } from 'rxjs';
 
-import { ServiceApiService } from '../../../service/data-access/service-api.service';
-import { ServiceResponse } from '../../../service/data-access/model/service.model';
-import { ServiceCardComponent } from '../../../service/ui/service-card/service-card.component';
+import { SearchService } from '../../data-access/search.service';
+import { SearchGeneralResponseDto } from '../../data-access/model/search-general-response.dto';
+import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
+import { SearchFilter } from '../../data-access/model/search-filter.model';
+import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { ServiceSearchCardComponent } from '../../ui/service-search-card/service-search-card.component';
+import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.component';
 
 @Component({
   selector: 'app-services-search',
@@ -24,7 +28,8 @@ import { ServiceCardComponent } from '../../../service/ui/service-card/service-c
     MatButtonModule,
     FormsModule,
     TranslateModule,
-    ServiceCardComponent
+    ServiceSearchCardComponent,
+    SearchFiltersComponent
   ],
   templateUrl: './services-search.component.html',
   styleUrl: './services-search.component.css'
@@ -32,16 +37,17 @@ import { ServiceCardComponent } from '../../../service/ui/service-card/service-c
 export class ServicesSearchComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
-  private serviceApi = inject(ServiceApiService);
+  private searchService = inject(SearchService);
   private titleService = inject(Title);
+  private navigationService = inject(NavigationService);
   private translate = inject(TranslateService);
   private router = inject(Router);
 
-  results: ServiceResponse[] = [];
-  totalHits = 0;
+  searchResponse: SearchGeneralResponseDto = { results: [], totalHits: 0 };
   query = '';
   pageSize = 12;
   currentPage = 0;
+  currentFilter: SearchFilter = { entityType: 'service' };
   isLoading = false;
 
   constructor(private route: ActivatedRoute) {}
@@ -60,17 +66,21 @@ export class ServicesSearchComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
+  onFilterChange(filter: SearchFilter): void {
+    this.currentFilter = { ...filter, entityType: 'service' };
+    this.currentPage = 0;
+    this.executeSearch();
+  }
+
   executeSearch(): void {
     this.isLoading = true;
-    this.serviceApi.search(this.query, this.currentPage, this.pageSize).subscribe({
-      next: (page) => {
-        this.results = page.content;
-        this.totalHits = page.totalElements;
+    this.searchService.searchWithFilters({ ...this.currentFilter, query: this.query || '' }, this.currentPage).subscribe({
+      next: response => {
+        this.searchResponse = response;
         this.isLoading = false;
       },
       error: () => {
-        this.results = [];
-        this.totalHits = 0;
+        this.searchResponse = { results: [], totalHits: 0 };
         this.isLoading = false;
       }
     });
@@ -94,5 +104,9 @@ export class ServicesSearchComponent implements OnInit, OnDestroy {
     this.pageSize = event.pageSize;
     this.currentPage = event.pageIndex;
     this.executeSearch();
+  }
+
+  onCardClick(result: GeneralResponseDto): void {
+    this.navigationService.navigate('/s', result.aliasName);
   }
 }

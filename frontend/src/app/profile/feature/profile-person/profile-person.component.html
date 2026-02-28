@@ -13,6 +13,16 @@
       </app-profile-panel-loader>
     }
 
+    @case (ProfileTooth.Service) {
+      <app-profile-panel-loader
+        [panelType]="ProfileTooth.Service"
+        [fetchDataFn]="fetchServicesFn">
+        <ng-template #item let-service>
+          <app-service-card [service]="service"></app-service-card>
+        </ng-template>
+      </app-profile-panel-loader>
+    }
+
     @case (ProfileTooth.Agenda) {
     <div class="agenda-preview">
 

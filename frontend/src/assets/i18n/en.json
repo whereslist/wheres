@@ -304,11 +304,20 @@
       "explore": "Explore the market",
       "useSearch": "Use the search above to find items"
     },
+    "services": {
+      "placeholder": "Search services...",
+      "searching": "Searching services...",
+      "found": "services found",
+      "noResults": "No services found for",
+      "explore": "Explore services in the community",
+      "useSearch": "Use the search above to find services"
+    },
     "filters": {
       "all": "All",
       "places": "Places",
       "events": "Events",
       "people": "People",
+      "services": "Services",
       "relevance": "Relevance",
       "name": "Name",
       "rating": "Rating",
@@ -988,7 +997,7 @@
       "hourly": "Per hour",
       "daily": "Per day",
       "monthly": "Per month",
-      "perSession": "Per session"
+      "persession": "Per session"
     },
     "modality": {
       "inPerson": "In person",

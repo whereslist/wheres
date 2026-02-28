@@ -15,6 +15,9 @@ import { ScheduleCardComponent } from "../../../event/ui/schedule-card/schedule-
 import { ProductService } from '../../../product/data-access/product.service';
 import { ProductResponse } from '../../../product/data-access/model/product.model';
 import { ProductCardComponent } from '../../../product/ui/product-card/product-card.component';
+import { ServiceApiService } from '../../../service/data-access/service-api.service';
+import { ServiceResponse } from '../../../service/data-access/model/service.model';
+import { ServiceCardComponent } from '../../../service/ui/service-card/service-card.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
 
@@ -25,6 +28,7 @@ import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.comp
     ProfilePanelLoaderComponent,
     ScheduleCardComponent,
     ProductCardComponent,
+    ServiceCardComponent,
     TranslateModule,
     ButtonComponent
   ],
@@ -36,6 +40,7 @@ export class ProfileEventComponent implements OnInit {
   protected profileState = inject(ProfileStateService);
   private eventService = inject(EventService);
   private productService = inject(ProductService);
+  private serviceApi = inject(ServiceApiService);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
   private translate = inject(TranslateService);
@@ -47,7 +52,6 @@ export class ProfileEventComponent implements OnInit {
   scheduleItems = signal<ScheduleItemResponse[]>([]);
   selectedDay = signal<string | null>(null);
 
-  /** Unique days extracted from schedule items, in chronological order. */
   scheduleDays = computed<{ key: string; label: string }[]>(() => {
     const seen = new Set<string>();
     const days: { key: string; label: string }[] = [];
@@ -56,7 +60,6 @@ export class ProfileEventComponent implements OnInit {
       const key = item.startDateTime.substring(0, 10);
       if (!seen.has(key)) {
         seen.add(key);
-        // Parse as local time to avoid UTC-midnight-offset issues
         const date = new Date(key + 'T00:00:00');
         const label = date.toLocaleDateString(this.translate.currentLang, { weekday: 'short', day: '2-digit', month: 'short' });
         days.push({ key, label });
@@ -65,10 +68,8 @@ export class ProfileEventComponent implements OnInit {
     return days;
   });
 
-  /** True when the schedule spans more than one calendar day. */
   isMultiDay = computed<boolean>(() => this.scheduleDays().length > 1);
 
-  /** Items visible after applying the day filter (or all items when no day is selected). */
   filteredScheduleItems = computed<ScheduleItemResponse[]>(() => {
     const day = this.selectedDay();
     if (!day) return this.scheduleItems();
@@ -76,8 +77,6 @@ export class ProfileEventComponent implements OnInit {
   });
 
   constructor() {
-    // Tracks both activePanel and hasLoadedSchedule so the effect re-runs when
-    // the user navigates to a different event while the Schedule tab is already open.
     effect(() => {
       const isScheduleOpen = this.profileState.activePanel() === ProfileTooth.Schedule;
       const alreadyLoaded = this.hasLoadedSchedule();
@@ -88,7 +87,7 @@ export class ProfileEventComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Schedule, ProfileTooth.Product],
+    panels: [ProfileTooth.Schedule, ProfileTooth.Product, ProfileTooth.Service],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,
@@ -106,10 +105,6 @@ export class ProfileEventComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // paramMap is guaranteed to emit on every alias change, including event-to-event
-    // navigation where the route component is reused (same routeConfig, different params).
-    // We guard against non-event aliases using the resolver result on the snapshot,
-    // which Angular updates atomically before any route observable emits.
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       if (this.route.snapshot.data['aliasType'] !== 'EVENT') {
         return;
@@ -129,7 +124,6 @@ export class ProfileEventComponent implements OnInit {
   }
 
   shouldShowDate(index: number): boolean {
-    // No date header needed when a single day is already selected via the filter chip
     if (this.selectedDay()) return false;
     const items = this.filteredScheduleItems();
     const current = items[index];
@@ -146,6 +140,10 @@ export class ProfileEventComponent implements OnInit {
 
   fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductResponse>> => {
     return this.productService.getByOwner(this.eventAliasName ?? '', page, size);
+  }
+
+  fetchServicesFn = (page: number, size: number): Observable<PageModel<ServiceResponse>> => {
+    return this.serviceApi.getByOwner(this.eventAliasName ?? '', page, size);
   }
 
   private onSchedulePanelActivated(): void {
@@ -171,5 +169,4 @@ export class ProfileEventComponent implements OnInit {
       }
     });
   }
-
 }

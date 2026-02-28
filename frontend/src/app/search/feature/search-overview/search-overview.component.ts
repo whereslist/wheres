@@ -130,6 +130,8 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
     const type = result.type?.toLowerCase();
     if (type === 'product' || type === 'products') {
       this.navigationService.navigate('/p', result.aliasName);
+    } else if (type === 'service' || type === 'services') {
+      this.navigationService.navigate('/s', result.aliasName);
     } else {
       this.navigationService.navigate(result.aliasName);
     }

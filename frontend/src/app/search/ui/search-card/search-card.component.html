@@ -36,6 +36,13 @@
       (cardClick)="onCardClick($event)">
     </app-product-search-card>
   }
+  @case ('service') {
+    <app-service-search-card
+      [result]="result"
+      [showEntityBadge]="true"
+      (cardClick)="onCardClick($event)">
+    </app-service-search-card>
+  }
   @default {
     <!-- Generic card for unknown types -->
     <app-search-card-base

@@ -42,12 +42,18 @@ public record GeneralResponseDTO(
         // Product-specific fields (optional)
         Double price,
         String condition,
-        String productStatus
+        String productStatus,
+
+        // Service-specific fields (optional)
+        String priceUnit,
+        String serviceStatus,
+        Boolean isRemote
 ) {
     public GeneralResponseDTO(String type, String aliasName, String photoUrl, String name, String description) {
         this(type, aliasName, photoUrl, name, description,
                 null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
+                null, null, null,
                 null, null, null);
     }
 
@@ -60,6 +66,7 @@ public record GeneralResponseDTO(
                 category, address, isOpen, rating, priceRange,
                 isCommercial, isNature, isPublicSpace, isMobile, isResidence,
                 null, null, null, null, followerCount, null,
+                null, null, null,
                 null, null, null);
     }
 
@@ -69,6 +76,7 @@ public record GeneralResponseDTO(
         return new GeneralResponseDTO(type, aliasName, photoUrl, name, description,
                 null, null, null, null, null, null, null, null, null, null,
                 startDate, eventType, placeName, isHappening, followerCount, null,
+                null, null, null,
                 null, null, null);
     }
 
@@ -77,6 +85,7 @@ public record GeneralResponseDTO(
         return new GeneralResponseDTO(type, aliasName, photoUrl, name, description,
                 null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, followerCount, followingCount,
+                null, null, null,
                 null, null, null);
     }
 
@@ -86,6 +95,17 @@ public record GeneralResponseDTO(
         return new GeneralResponseDTO(type, aliasName, photoUrl, name, description,
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
-                price, condition, productStatus);
+                price, condition, productStatus,
+                null, null, null);
+    }
+
+    public static GeneralResponseDTO forService(String type, String aliasName, String photoUrl, String name,
+                                                 String description, String locationLabel, Double price,
+                                                 String priceUnit, String serviceStatus, Boolean isRemote) {
+        return new GeneralResponseDTO(type, aliasName, photoUrl, name, description,
+                null, locationLabel, null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null,
+                price, null, null,
+                priceUnit, serviceStatus, isRemote);
     }
 }

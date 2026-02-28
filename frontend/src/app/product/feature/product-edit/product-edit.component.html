@@ -40,7 +40,7 @@
   </app-edit-section>
 
   <!-- Informações básicas -->
-  <app-edit-section [sectionTitle]="'product.edit.sectionBasicInfo' | translate" sectionIcon="inventory_2"
+  <app-edit-section [sectionTitle]="'product.edit.sectionBasicInfo' | translate" sectionIcon="info"
     [formConfig]="basicInfoFormConfig" [initialData]="basicInfoData" [saveData]="saveBasicInfo"
     [onSuccess]="onSectionSuccess">
   </app-edit-section>
@@ -74,8 +74,7 @@
     <div class="profile-options">
 
       @if (personAliasName()) {
-      <button class="profile-option"
-        [class.selected]="selectedOwnerAlias() === personAliasName()"
+      <button class="profile-option" [class.selected]="selectedOwnerAlias() === personAliasName()"
         (click)="selectOwnerAlias(personAliasName()!)">
         <mat-icon>person</mat-icon>
         <span class="option-name">{{ personAliasName() }}</span>
@@ -84,8 +83,7 @@
       }
 
       @for (place of availablePlaces(); track place.aliasName) {
-      <button class="profile-option"
-        [class.selected]="selectedOwnerAlias() === place.aliasName"
+      <button class="profile-option" [class.selected]="selectedOwnerAlias() === place.aliasName"
         (click)="selectOwnerAlias(place.aliasName)">
         <mat-icon>store</mat-icon>
         <span class="option-name">{{ place.profile.name }}</span>
@@ -94,8 +92,7 @@
       }
 
       @for (event of availableEvents(); track event.aliasName) {
-      <button class="profile-option"
-        [class.selected]="selectedOwnerAlias() === event.aliasName"
+      <button class="profile-option" [class.selected]="selectedOwnerAlias() === event.aliasName"
         (click)="selectOwnerAlias(event.aliasName)">
         <mat-icon>event</mat-icon>
         <span class="option-name">{{ event.profile.name }}</span>
@@ -108,9 +105,9 @@
       <button mat-stroked-button color="primary" (click)="saveOwnerAlias()"
         [disabled]="!isOwnerAliasDirty() || isSavingOwnerAlias()">
         @if (isSavingOwnerAlias()) {
-          <mat-icon class="spin">sync</mat-icon>
+        <mat-icon class="spin">sync</mat-icon>
         } @else {
-          <mat-icon>save</mat-icon>
+        <mat-icon>save</mat-icon>
         }
         {{ 'form.save' | translate }}
       </button>

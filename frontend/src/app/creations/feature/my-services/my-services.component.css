@@ -1,0 +1,86 @@
+.list-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-top h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.header-subtitle {
+    color: #555;
+    margin: 4px 0 0;
+}
+
+.filters-bar {
+    margin-bottom: 24px;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.new-btn {
+    margin-left: auto;
+}
+
+.loading-container {
+    display: flex;
+    justify-content: center;
+    padding: 48px;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 64px 24px;
+    text-align: center;
+}
+
+.empty-icon mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #ccc;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.service-wrapper {
+    position: relative;
+    cursor: pointer;
+}
+
+.edit-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(255, 255, 255, 0.9);
+}

@@ -13,6 +13,9 @@ import { PageModel } from '../../../shared/data-access/page.model';
 import { ProductService } from '../../../product/data-access/product.service';
 import { ProductResponse } from '../../../product/data-access/model/product.model';
 import { ProductCardComponent } from '../../../product/ui/product-card/product-card.component';
+import { ServiceApiService } from '../../../service/data-access/service-api.service';
+import { ServiceResponse } from '../../../service/data-access/model/service.model';
+import { ServiceCardComponent } from '../../../service/ui/service-card/service-card.component';
 
 import { ProfileComponent } from "../../ui/profile/profile.component";
 import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
@@ -26,6 +29,7 @@ import { TranslateModule } from '@ngx-translate/core';
     ProfilePanelLoaderComponent,
     ReviewCardComponent,
     ProductCardComponent,
+    ServiceCardComponent,
     TranslateModule
   ],
   templateUrl: './profile-place.component.html',
@@ -36,6 +40,7 @@ export class ProfilePlaceComponent implements OnInit {
   protected profileState = inject(ProfileStateService);
   private placeService = inject(PlaceService);
   private productService = inject(ProductService);
+  private serviceApi = inject(ServiceApiService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
@@ -75,8 +80,6 @@ export class ProfilePlaceComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // paramMap emits on every aliasName change, including place-to-parent-place
-    // navigation where the route component is reused (same routeConfig, different params).
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       if (this.route.snapshot.data['aliasType'] !== 'PLACE') {
         return;
@@ -123,12 +126,15 @@ export class ProfilePlaceComponent implements OnInit {
     this.router.navigate(['/', this.aliasName, 'reviews']);
   }
 
-  // Keep for other panels that still use profile-panel-loader
   fetchReviewsFn = (page: number, size: number): Observable<PageModel<ReviewResponseDto>> => {
     return this.placeService.getReviewsByAliasName(this.aliasName);
   }
 
   fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductResponse>> => {
     return this.productService.getByOwner(this.aliasName, page, size);
+  }
+
+  fetchServicesFn = (page: number, size: number): Observable<PageModel<ServiceResponse>> => {
+    return this.serviceApi.getByOwner(this.aliasName, page, size);
   }
 }

@@ -27,6 +27,7 @@ import { PersonAgendaPageComponent } from './profile/feature/person-agenda-page/
 import { ProductDetailComponent } from './product/feature/product-detail/product-detail.component';
 import { ProductsSearchComponent } from './search/feature/products-search/products-search.component';
 import { ServiceDetailComponent } from './service/feature/service-detail/service-detail.component';
+import { ServicesSearchComponent } from './search/feature/services-search/services-search.component';
 
 export const APP_ROUTES: Routes = [
   {
@@ -47,6 +48,10 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'market', title: 'Items', component: ProductsSearchComponent, canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: 'services', title: 'Services', component: ServicesSearchComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {

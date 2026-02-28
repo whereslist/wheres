@@ -11,6 +11,7 @@ import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
 import com.wheres.api.service.domain.repository.ServiceRepository;
+import com.wheres.api.serviceDocument.application.usecase.IndexServiceUseCase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
@@ -36,17 +37,20 @@ public class DevServiceInitializer implements CommandLineRunner {
     private final AccountRepository accountRepository;
     private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
     private final PersonRepository personRepository;
+    private final IndexServiceUseCase indexServiceUseCase;
     private final TransactionTemplate requiresNewTx;
 
     public DevServiceInitializer(ServiceRepository serviceRepository,
                                  AccountRepository accountRepository,
                                  FindOrCreateAddressUseCase findOrCreateAddressUseCase,
                                  PersonRepository personRepository,
+                                 IndexServiceUseCase indexServiceUseCase,
                                  PlatformTransactionManager transactionManager) {
         this.serviceRepository = serviceRepository;
         this.accountRepository = accountRepository;
         this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
         this.personRepository = personRepository;
+        this.indexServiceUseCase = indexServiceUseCase;
         this.requiresNewTx = new TransactionTemplate(transactionManager);
         this.requiresNewTx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
@@ -168,7 +172,11 @@ public class DevServiceInitializer implements CommandLineRunner {
                        BigDecimal price, ServicePriceUnit priceUnit, boolean isRemote,
                        NewAddressDTO addressDTO, String contactPhone, String contactEmail,
                        boolean showProvider) {
-        if (serviceRepository.findBySlug(slug).isPresent()) return 0;
+        var existing = serviceRepository.findBySlug(slug);
+        if (existing.isPresent()) {
+            indexServiceUseCase.execute(existing.get());
+            return 0;
+        }
 
         var personOpt = personRepository.findByAccountId(ownerAccountId);
         if (personOpt.isEmpty()) return 0;
@@ -211,6 +219,7 @@ public class DevServiceInitializer implements CommandLineRunner {
             saved.setPhotoUrls(photoUrls);
             serviceRepository.save(saved);
         }
+        indexServiceUseCase.execute(saved);
         logger.info("Created test service: '{}' (@{}) with {} photo(s)", title, ownerAliasName, photoUrls.size());
         return 1;
     }

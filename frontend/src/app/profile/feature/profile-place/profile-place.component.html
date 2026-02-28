@@ -18,9 +18,11 @@
       }
 
       @case (ProfileTooth.Service) {
-        <app-profile-panel-loader [panelType]="ProfileTooth.Service">
+        <app-profile-panel-loader
+          [panelType]="ProfileTooth.Service"
+          [fetchDataFn]="fetchServicesFn">
           <ng-template #item let-service>
-            <div class="mock-card service-card">{{ service.name }}</div>
+            <app-service-card [service]="service"></app-service-card>
           </ng-template>
         </app-profile-panel-loader>
       }
