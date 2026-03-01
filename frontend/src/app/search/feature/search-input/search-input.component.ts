@@ -12,6 +12,7 @@ import { SearchSuggestionCardComponent } from '../../ui/search-suggestion-card/s
 import { SharedResultService } from '../../data-access/shared-result.service';
 import { Router } from '@angular/router';
 import { SearchGeneralResponseDto } from '../../data-access/model/search-general-response.dto';
+import { TranslateModule } from '@ngx-translate/core';
 
 /**
  * Search input component with autocomplete suggestions.
@@ -25,6 +26,7 @@ import { SearchGeneralResponseDto } from '../../data-access/model/search-general
     MatFormFieldModule,
     MatInputModule,
     MatIconModule,
+    TranslateModule,
     MatAutocompleteModule,
     MatButtonModule,
     SearchSuggestionCardComponent

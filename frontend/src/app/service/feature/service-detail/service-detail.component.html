@@ -67,7 +67,7 @@
 
           <div class="meta-row">
             @if (service()!.addressFormatted) {
-              <span class="meta-item">
+              <span class="meta-item clickable" (click)="toggleMap()">
                 <mat-icon>place</mat-icon>
                 {{ service()!.addressFormatted }}
               </span>
@@ -142,7 +142,7 @@
           </div>
 
           @if (service()!.address?.latitude && service()!.address?.longitude) {
-            <app-profile-mini-map
+            <app-profile-mini-map #miniMap
               [latitude]="service()!.address!.latitude!"
               [longitude]="service()!.address!.longitude!"
               [label]="service()!.title">

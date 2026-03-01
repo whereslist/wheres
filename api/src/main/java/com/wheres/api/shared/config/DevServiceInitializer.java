@@ -2,19 +2,20 @@ package com.wheres.api.shared.config;
 
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.repository.AccountRepository;
-import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.address.domain.entity.Address;
-import com.wheres.api.address.domain.repository.AddressRepository;
+import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.alias.domain.entity.Alias;
-import com.wheres.api.country.domain.repository.CountryRepository;
+import com.wheres.api.country.infrastructure.persistence.CountryEntity;
 import com.wheres.api.person.domain.repository.PersonRepository;
-import com.wheres.api.region.domain.repository.RegionRepository;
+import com.wheres.api.region.infrastructure.persistence.RegionEntity;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
 import com.wheres.api.service.domain.repository.ServiceRepository;
 import com.wheres.api.serviceDocument.application.usecase.IndexServiceUseCase;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
@@ -33,49 +34,30 @@ public class DevServiceInitializer implements CommandLineRunner {
 
     private static final Logger logger = LoggerFactory.getLogger(DevServiceInitializer.class);
 
+    @PersistenceContext
+    private EntityManager em;
+
     private final ServiceRepository serviceRepository;
     private final AccountRepository accountRepository;
     private final PersonRepository personRepository;
     private final IndexServiceUseCase indexServiceUseCase;
-    private final CountryRepository countryRepository;
-    private final RegionRepository regionRepository;
-    private final AddressRepository addressRepository;
 
     public DevServiceInitializer(ServiceRepository serviceRepository,
                                  AccountRepository accountRepository,
                                  PersonRepository personRepository,
-                                 IndexServiceUseCase indexServiceUseCase,
-                                 CountryRepository countryRepository,
-                                 RegionRepository regionRepository,
-                                 AddressRepository addressRepository) {
+                                 IndexServiceUseCase indexServiceUseCase) {
         this.serviceRepository = serviceRepository;
         this.accountRepository = accountRepository;
         this.personRepository = personRepository;
         this.indexServiceUseCase = indexServiceUseCase;
-        this.countryRepository = countryRepository;
-        this.regionRepository = regionRepository;
-        this.addressRepository = addressRepository;
     }
 
-    private static final NewAddressDTO CRYSTAL_COVE_CA = new NewAddressDTO(
-            "USA", new BigDecimal("33.5950"), new BigDecimal("-117.8311"),
-            "US-CA", null, null, "Crystal Cove", null, null, null,
-            "Crystal Cove, CA, USA", null, null);
-
-    private static final NewAddressDTO GREENWICH_VILLAGE_NY = new NewAddressDTO(
-            "USA", new BigDecimal("40.7335"), new BigDecimal("-74.0027"),
-            "US-NY", null, "Greenwich Village", "New York", null, null, null,
-            "Greenwich Village, New York, NY, USA", null, null);
-
-    private static final NewAddressDTO NEW_YORK_NY = new NewAddressDTO(
-            "USA", new BigDecimal("40.7128"), new BigDecimal("-74.0060"),
-            "US-NY", null, null, "New York", null, null, null,
-            "New York, NY, USA", null, null);
-
-    private static final NewAddressDTO SAO_PAULO_SP = new NewAddressDTO(
-            "BRA", new BigDecimal("-23.5505"), new BigDecimal("-46.6333"),
-            "BR-SP", null, null, "São Paulo", null, null, null,
-            "São Paulo, SP, Brasil", null, null);
+    // country / region codes
+    private static final String USA = "USA";
+    private static final String BRA = "BRA";
+    private static final String US_CA = "US-CA";
+    private static final String US_NY = "US-NY";
+    private static final String BR_SP = "BR-SP";
 
     @Override
     @Transactional
@@ -98,7 +80,8 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Private consulting for unexplained phenomena and mystery investigations. Online or in-person sessions.",
                     "Specializing in supernatural occurrences, haunted locations, and corporate fraud. 15+ years experience with the Mystery Machine team.",
                     new BigDecimal("150.00"), ServicePriceUnit.HOURLY, ServiceMode.BOTH,
-                    CRYSTAL_COVE_CA, "(11) 98765-0001", null, true);
+                    USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
+                    "(11) 98765-0001", null, true);
         }
 
         // Velma — research and tutoring
@@ -109,7 +92,8 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Expert tutoring in science, history, and research methodology. Remote sessions available worldwide.",
                     "PhD-level knowledge in cryptozoology, ancient history, and forensic science. Customized study plans for all levels.",
                     new BigDecimal("90.00"), ServicePriceUnit.HOURLY, ServiceMode.REMOTE,
-                    CRYSTAL_COVE_CA, null, "velma@mysterymachine.com", true);
+                    USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
+                    null, "velma@mysterymachine.com", true);
 
             created += create(velmaAccount.getId(),
                     "data-analysis-velma02",
@@ -117,7 +101,8 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Professional data analysis, report writing, and evidence compilation for research projects.",
                     "Specialized in anomaly detection and pattern recognition. Deliverables include full written reports with citations.",
                     new BigDecimal("800.00"), ServicePriceUnit.TOTAL, ServiceMode.REMOTE,
-                    CRYSTAL_COVE_CA, null, "velma@mysterymachine.com", true);
+                    USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
+                    null, "velma@mysterymachine.com", true);
         }
 
         // Bob Dylan — music lessons
@@ -128,7 +113,8 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Learn folk, blues, and acoustic guitar techniques from an experienced musician. In-person or online.",
                     "Lessons tailored for beginners to advanced players. Covers fingerpicking, chord theory, songwriting basics. Flexible scheduling.",
                     new BigDecimal("120.00"), ServicePriceUnit.PER_SESSION, ServiceMode.BOTH,
-                    GREENWICH_VILLAGE_NY, "(21) 98800-1111", null, true);
+                    USA, US_NY, new BigDecimal("40.7335"), new BigDecimal("-74.0027"), "Greenwich Village, New York, NY, USA",
+                    "(21) 98800-1111", null, true);
 
             created += create(dylanAccount.getId(),
                     "songwriting-coaching-bd02",
@@ -136,7 +122,8 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "One-on-one songwriting coaching — develop your voice, craft better lyrics, and structure compelling songs.",
                     "Monthly package includes 4 sessions + unlimited feedback via email. Portfolio review available.",
                     new BigDecimal("400.00"), ServicePriceUnit.MONTHLY, ServiceMode.REMOTE,
-                    GREENWICH_VILLAGE_NY, "(21) 98800-1111", null, true);
+                    USA, US_NY, new BigDecimal("40.7335"), new BigDecimal("-74.0027"), "Greenwich Village, New York, NY, USA",
+                    "(21) 98800-1111", null, true);
         }
 
         // Uri — startup mentoring
@@ -147,7 +134,8 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "One-on-one mentoring for early-stage startup founders. Problem validation, growth strategy, and investor pitch review.",
                     "Author of 'Fall in Love with the Problem'. Founder of Waze. Session includes pre-call questionnaire and follow-up notes.",
                     new BigDecimal("500.00"), ServicePriceUnit.PER_SESSION, ServiceMode.REMOTE,
-                    NEW_YORK_NY, null, "uri@levine.vc", true);
+                    USA, US_NY, new BigDecimal("40.7128"), new BigDecimal("-74.0060"), "New York, NY, USA",
+                    null, "uri@levine.vc", true);
         }
 
         // John Doe — home services
@@ -158,7 +146,8 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "General carpentry, furniture assembly, and small home renovations in São Paulo.",
                     "10+ years experience with residential projects. Budget estimate provided before work begins. Available weekdays and Saturdays.",
                     new BigDecimal("250.00"), ServicePriceUnit.DAILY, ServiceMode.ON_SITE,
-                    SAO_PAULO_SP, "(11) 99000-0001", null, true);
+                    BRA, BR_SP, new BigDecimal("-23.5505"), new BigDecimal("-46.6333"), "São Paulo, SP, Brasil",
+                    "(11) 99000-0001", null, true);
         }
 
         if (created > 0) {
@@ -172,7 +161,9 @@ public class DevServiceInitializer implements CommandLineRunner {
                        String slug, String title, String description,
                        String additionalInfo,
                        BigDecimal price, ServicePriceUnit priceUnit, ServiceMode mode,
-                       NewAddressDTO addressDTO, String contactPhone, String contactEmail,
+                       String countryCode, String regionCode,
+                       BigDecimal lat, BigDecimal lng, String formattedAddress,
+                       String contactPhone, String contactEmail,
                        boolean showProvider) {
         var existing = serviceRepository.findBySlug(slug);
         if (existing.isPresent()) {
@@ -185,7 +176,7 @@ public class DevServiceInitializer implements CommandLineRunner {
         Alias ownerAlias = personOpt.get().getAlias();
         String ownerAliasName = personOpt.get().getAliasName();
 
-        Address address = createAddress(addressDTO);
+        Address address = createAddress(countryCode, regionCode, lat, lng, formattedAddress);
 
         Service service = new Service(
                 null,
@@ -225,20 +216,38 @@ public class DevServiceInitializer implements CommandLineRunner {
         return 1;
     }
 
-    private Address createAddress(NewAddressDTO dto) {
+    /**
+     * Creates an Address using EntityManager directly, ensuring managed JPA entities
+     * are used (same pattern as DevLocationDataInitializer). Returns a minimal domain
+     * Address whose ID can be used as an FK reference by ServiceMapper.
+     */
+    private Address createAddress(String countryCode, String regionCode,
+                                  BigDecimal lat, BigDecimal lng, String formatted) {
         try {
-            var country = countryRepository.findByCountryCode(dto.countryCode()).orElse(null);
-            if (country == null) return null;
-            var region = dto.regionCode() != null
-                    ? regionRepository.findByRegionCodeAndCountry(dto.regionCode(), country).orElse(null)
-                    : null;
-            return addressRepository.save(Address.builder()
-                    .country(country).region(region)
-                    .latitude(dto.latitude()).longitude(dto.longitude())
-                    .formattedAddress(dto.formattedAddress())
-                    .build());
+            CountryEntity country = em.find(CountryEntity.class, countryCode);
+            if (country == null) {
+                logger.warn("Country '{}' not found — service will have no address", countryCode);
+                return null;
+            }
+            RegionEntity region = regionCode != null ? em.find(RegionEntity.class, regionCode) : null;
+
+            AddressEntity addr = new AddressEntity();
+            addr.setCountryEntity(country);
+            addr.setRegionEntity(region);
+            addr.setLatitude(lat);
+            addr.setLongitude(lng);
+            addr.setFormattedAddress(formatted);
+            em.persist(addr);
+            em.flush(); // ensure the ID is assigned before we read it
+
+            return Address.builder()
+                    .id(addr.getId())
+                    .latitude(lat)
+                    .longitude(lng)
+                    .formattedAddress(formatted)
+                    .build();
         } catch (Exception e) {
-            logger.warn("Could not create address: {}", e.getMessage());
+            logger.warn("Could not create address for service: {}", e.getMessage());
             return null;
         }
     }

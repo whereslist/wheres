@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -32,6 +32,8 @@ export class ProductDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
+  @ViewChild('miniMap') miniMap?: ProfileMiniMapComponent;
+
   product = signal<ProductResponse | null>(null);
   isLoading = signal(true);
   activePhotoIndex = signal(0);
@@ -52,6 +54,10 @@ export class ProductDetailComponent implements OnInit {
 
   goBack(): void {
     this.router.navigate(['/feed']);
+  }
+
+  toggleMap(): void {
+    this.miniMap?.toggle();
   }
 
   get conditionKey(): string {

@@ -270,6 +270,7 @@
     "excellent": "Excellent"
   },
   "search": {
+    "placeholder": "Search...",
     "resultsFor": "results for",
     "noResultsFor": "No results for",
     "places": {

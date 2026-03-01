@@ -203,6 +203,11 @@
   color: #555;
 }
 
+.meta-item.clickable {
+  cursor: pointer;
+  text-decoration: underline dotted #aaa;
+}
+
 .facts-section {
   display: flex;
   flex-wrap: wrap;
