@@ -12,6 +12,7 @@ import { EditAddressSectionComponent } from '../../../address/feature/edit-addre
 import { ServiceApiService } from '../../data-access/service-api.service';
 import { ServiceResponse, UpdateServiceDto } from '../../data-access/model/service.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
+import { CategoryService } from '../../../category/data-access/category.service';
 import { PersonService } from '../../../person/data-access/person.service';
 import { PlaceService } from '../../../place/data-access/place.service';
 import { EventService } from '../../../event/data-access/event.service';
@@ -36,6 +37,7 @@ export class ServiceEditComponent implements OnInit {
   @ViewChild('photoInput') photoInput!: ElementRef<HTMLInputElement>;
 
   private serviceApiService = inject(ServiceApiService);
+  private categoryService = inject(CategoryService);
   private personService = inject(PersonService);
   private placeService = inject(PlaceService);
   private eventService = inject(EventService);
@@ -117,6 +119,45 @@ export class ServiceEditComponent implements OnInit {
   onBack(): void {
     this.router.navigate(['/s', this.slug]);
   }
+
+  // ── Section: Categoria ────────────────────────────────────────────────────
+
+  get categoryFormConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'category',
+          type: 'autocomplete',
+          label: this.translate.instant('service.form.category'),
+          iconPrefix: 'category',
+          appearance: 'fill',
+          dataSource: {
+            type: 'remote-search',
+            search: (query: string) => this.categoryService.search(query),
+          },
+          trackBy: 'id',
+          displayBy: 'name',
+        },
+      ]
+    };
+  }
+
+  get categoryData() {
+    const s = this.service();
+    if (!s) return undefined;
+    return {
+      category: s.categoryId ? { id: s.categoryId, name: s.categoryName ?? '' } : null,
+    };
+  }
+
+  saveCategory = (data: any): Observable<any> => {
+    const dto: UpdateServiceDto = {
+      categoryId: data.category?.id ?? undefined,
+    };
+    return this.serviceApiService.update(this.slug, dto).pipe(
+      tap(updated => this.service.set(updated))
+    );
+  };
 
   // ── Section: Modalidade e preço unitário ──────────────────────────────────
 
@@ -250,8 +291,8 @@ export class ServiceEditComponent implements OnInit {
           type: 'text',
           label: this.translate.instant('service.form.title'),
           appearance: 'fill',
-          validators: [{ type: 'required' }, { type: 'maxLength', value: 255 }],
-          hintNumber: 255,
+          validators: [{ type: 'required' }, { type: 'maxLength', value: 100 }],
+          hintNumber: 100,
         },
         {
           name: 'description',

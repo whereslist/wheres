@@ -53,6 +53,7 @@ public class ProductPresenter {
                 price,
                 product.getProductType(),
                 product.getPriceUnit(),
+                product.getCategory(),
                 product.getCondition(),
                 product.getStatus(),
                 product.getPlaceAliasName(),
@@ -66,7 +67,11 @@ public class ProductPresenter {
                 updatedAt,
                 product.getViewCount(),
                 product.isNegotiable(),
-                product.getDeliveryType()
+                product.getDeliveryType(),
+                product.getBedrooms(),
+                product.getAreaM2(),
+                product.getVehicleYear(),
+                product.getMileageKm()
         );
     }
 

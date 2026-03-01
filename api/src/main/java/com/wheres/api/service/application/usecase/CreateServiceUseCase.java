@@ -10,6 +10,8 @@ import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.category.domain.entity.Category;
+import com.wheres.api.category.domain.repository.CategoryRepository;
 import com.wheres.api.service.application.dto.CreateServiceRequestDTO;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.event.ServiceSavedEvent;
@@ -32,6 +34,7 @@ public class CreateServiceUseCase {
     private final PersonRepository personRepository;
     private final AliasRepository aliasRepository;
     private final EventRepository eventRepository;
+    private final CategoryRepository categoryRepository;
 
     public CreateServiceUseCase(
             ServiceRepository serviceRepository,
@@ -41,7 +44,8 @@ public class CreateServiceUseCase {
             FindOrCreateAddressUseCase findOrCreateAddressUseCase,
             PersonRepository personRepository,
             AliasRepository aliasRepository,
-            EventRepository eventRepository) {
+            EventRepository eventRepository,
+            CategoryRepository categoryRepository) {
         this.serviceRepository = serviceRepository;
         this.accountGateway = accountGateway;
         this.eventPublisher = eventPublisher;
@@ -50,6 +54,7 @@ public class CreateServiceUseCase {
         this.personRepository = personRepository;
         this.aliasRepository = aliasRepository;
         this.eventRepository = eventRepository;
+        this.categoryRepository = categoryRepository;
     }
 
     public Service execute(CreateServiceRequestDTO dto) {
@@ -78,6 +83,11 @@ public class CreateServiceUseCase {
             address = findOrCreateAddressUseCase.execute(dto.address());
         }
 
+        Category category = null;
+        if (dto.categoryId() != null) {
+            category = categoryRepository.findById(dto.categoryId()).orElse(null);
+        }
+
         Service service = new Service(
                 serviceId,
                 slug,
@@ -102,7 +112,9 @@ public class CreateServiceUseCase {
                 null,
                 dto.experienceYears(),
                 dto.sessionDurationMinutes(),
-                dto.negotiable() != null && dto.negotiable()
+                dto.negotiable() != null && dto.negotiable(),
+                category,
+                null
         );
 
         Service saved = serviceRepository.save(service);

@@ -5,6 +5,7 @@ import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
 import com.wheres.api.product.domain.model.DeliveryType;
 import com.wheres.api.product.domain.model.PriceUnit;
+import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
 import com.wheres.api.product.domain.model.ProductType;
@@ -66,7 +67,11 @@ public class ProductEntity {
     private PriceUnit priceUnit = PriceUnit.TOTAL;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 10)
+    @Column(name = "category", length = 20)
+    private ProductCategory category = ProductCategory.GENERAL;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 10)
     private ProductCondition condition;
 
     @Enumerated(EnumType.STRING)
@@ -112,4 +117,16 @@ public class ProductEntity {
     @Enumerated(EnumType.STRING)
     @Column(name = "delivery_type", length = 10)
     private DeliveryType deliveryType;
+
+    @Column(name = "bedrooms")
+    private Integer bedrooms;
+
+    @Column(name = "area_m2")
+    private Integer areaM2;
+
+    @Column(name = "vehicle_year")
+    private Integer vehicleYear;
+
+    @Column(name = "mileage_km")
+    private Integer mileageKm;
 }

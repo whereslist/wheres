@@ -202,7 +202,9 @@ public class DevServiceInitializer implements CommandLineRunner {
                 null,
                 null,
                 null,
-                false
+                false,
+                null,
+                null
         );
 
         Service saved = serviceRepository.save(service);

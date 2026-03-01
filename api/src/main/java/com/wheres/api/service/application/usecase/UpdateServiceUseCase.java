@@ -10,6 +10,8 @@ import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.category.domain.entity.Category;
+import com.wheres.api.category.domain.repository.CategoryRepository;
 import com.wheres.api.service.application.dto.UpdateServiceRequestDTO;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.event.ServiceSavedEvent;
@@ -31,6 +33,7 @@ public class UpdateServiceUseCase {
     private final PersonRepository personRepository;
     private final AliasRepository aliasRepository;
     private final EventRepository eventRepository;
+    private final CategoryRepository categoryRepository;
 
     public UpdateServiceUseCase(
             ServiceRepository serviceRepository,
@@ -40,7 +43,8 @@ public class UpdateServiceUseCase {
             FindOrCreateAddressUseCase findOrCreateAddressUseCase,
             PersonRepository personRepository,
             AliasRepository aliasRepository,
-            EventRepository eventRepository) {
+            EventRepository eventRepository,
+            CategoryRepository categoryRepository) {
         this.serviceRepository = serviceRepository;
         this.accountGateway = accountGateway;
         this.eventPublisher = eventPublisher;
@@ -49,6 +53,7 @@ public class UpdateServiceUseCase {
         this.personRepository = personRepository;
         this.aliasRepository = aliasRepository;
         this.eventRepository = eventRepository;
+        this.categoryRepository = categoryRepository;
     }
 
     public Service execute(String slug, UpdateServiceRequestDTO dto) {
@@ -106,6 +111,10 @@ public class UpdateServiceUseCase {
         if (dto.showProvider() != null) service.setShowProvider(dto.showProvider());
         if (dto.listedOnProfile() != null) service.setListedOnProfile(dto.listedOnProfile());
         if (dto.photoUrls() != null) service.setPhotoUrls(dto.photoUrls());
+        if (dto.categoryId() != null) {
+            Category category = categoryRepository.findById(dto.categoryId()).orElse(null);
+            service.setCategory(category);
+        }
 
         Service saved = serviceRepository.save(service);
         eventPublisher.publishEvent(new ServiceSavedEvent(saved));

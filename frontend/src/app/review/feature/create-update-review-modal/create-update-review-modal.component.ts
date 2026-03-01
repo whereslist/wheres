@@ -151,6 +151,9 @@ export class CreateUpdateReviewModalComponent implements OnInit {
       delete payload.averageSpentPrice;
       delete payload.averageSpentCurrency;
 
+      if (this.data.saveFn) {
+        return this.data.saveFn(payload);
+      }
       return this.placeService.saveReview(this.data.placeAliasName, payload);
     };
 
@@ -172,7 +175,10 @@ export class CreateUpdateReviewModalComponent implements OnInit {
     if (!this.isEditMode) return;
 
     this.isLoading = true;
-    this.placeService.deleteReview(this.data.placeAliasName).subscribe({
+    const deleteObs = this.data.deleteFn
+      ? this.data.deleteFn()
+      : this.placeService.deleteReview(this.data.placeAliasName);
+    deleteObs.subscribe({
       next: () => {
         this.isLoading = false;
         this.snackBar.open(this.translate.instant('review.modal.deleteSuccess'), 'Ok', { duration: 3000 });

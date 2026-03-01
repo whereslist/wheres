@@ -5,6 +5,8 @@ import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.review.domain.entity.Review;
+import com.wheres.api.service.domain.entity.Service;
+import com.wheres.api.service.domain.repository.ServiceRepository;
 import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import com.wheres.api.shared.enumerator.PriceRange;
 import org.slf4j.Logger;
@@ -22,18 +24,21 @@ import java.util.UUID;
 
 @Component
 @Profile("dev")
-@Order(4)
+@Order(6)
 public class DevReviewDataInitializer implements CommandLineRunner {
 
     private static final Logger logger = LoggerFactory.getLogger(DevReviewDataInitializer.class);
 
     private final PersonRepository personRepository;
     private final PlaceRepository placeRepository;
+    private final ServiceRepository serviceRepository;
 
     public DevReviewDataInitializer(PersonRepository personRepository,
-                                    PlaceRepository placeRepository) {
+                                    PlaceRepository placeRepository,
+                                    ServiceRepository serviceRepository) {
         this.personRepository = personRepository;
         this.placeRepository = placeRepository;
+        this.serviceRepository = serviceRepository;
     }
 
     @Override
@@ -86,6 +91,41 @@ public class DevReviewDataInitializer implements CommandLineRunner {
             placeRepository.save(beach);
             created++;
             logger.info("Created review by @{} for place @{}", shaggy.getAliasName(), beach.getAliasName());
+        }
+
+        // Service reviews
+        Service guitarLessons = serviceRepository.findBySlug("guitar-lessons-bd01").orElse(null);
+        Service investigation  = serviceRepository.findBySlug("investigation-consulting-fred01").orElse(null);
+        Service renovation     = serviceRepository.findBySlug("home-renovation-jd01").orElse(null);
+
+        if (guitarLessons != null && fred != null && guitarLessons.findReviewByPerson(fred).isEmpty()) {
+            Review review = createReview(fred, 5f, PriceRange.MODERATE, BigDecimal.valueOf(120),
+                    "Best guitar teacher around. Very patient and structured lessons.");
+            guitarLessons.addReview(review);
+            guitarLessons.updateReviewSummary();
+            serviceRepository.save(guitarLessons);
+            created++;
+            logger.info("Created review by @{} for service @{}", fred.getAliasName(), guitarLessons.getSlug());
+        }
+
+        if (investigation != null && velma != null && investigation.findReviewByPerson(velma).isEmpty()) {
+            Review review = createReview(velma, 4.5f, PriceRange.ELEVATED, BigDecimal.valueOf(150),
+                    "Very thorough and methodical. Solved our case in two sessions.");
+            investigation.addReview(review);
+            investigation.updateReviewSummary();
+            serviceRepository.save(investigation);
+            created++;
+            logger.info("Created review by @{} for service @{}", velma.getAliasName(), investigation.getSlug());
+        }
+
+        if (renovation != null && shaggy != null && renovation.findReviewByPerson(shaggy).isEmpty()) {
+            Review review = createReview(shaggy, 4f, PriceRange.MODERATE, BigDecimal.valueOf(250),
+                    "Great work, finished on time. Would definitely hire again.");
+            renovation.addReview(review);
+            renovation.updateReviewSummary();
+            serviceRepository.save(renovation);
+            created++;
+            logger.info("Created review by @{} for service @{}", shaggy.getAliasName(), renovation.getSlug());
         }
 
         if (created > 0) {

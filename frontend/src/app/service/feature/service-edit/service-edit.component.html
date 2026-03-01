@@ -50,6 +50,12 @@
     [saveAddress]="saveAddress">
   </app-edit-address-section>
 
+  <!-- Categoria -->
+  <app-edit-section [sectionTitle]="'service.edit.sectionCategory' | translate" sectionIcon="category"
+    [formConfig]="categoryFormConfig" [initialData]="categoryData" [saveData]="saveCategory"
+    [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+
   <!-- Modalidade e período -->
   <app-edit-section [sectionTitle]="'service.edit.sectionListing' | translate" sectionIcon="tune"
     [formConfig]="listingFormConfig" [initialData]="listingData" [saveData]="saveListing"

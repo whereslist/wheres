@@ -10,7 +10,7 @@ import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-
 import { EditSectionComponent } from '../../../shared/ui/edit-section/edit-section.component';
 import { EditAddressSectionComponent } from '../../../address/feature/edit-address-section/edit-address-section.component';
 import { ProductService } from '../../data-access/product.service';
-import { ProductResponse, UpdateProductDto } from '../../data-access/model/product.model';
+import { ProductCategory, ProductResponse, UpdateProductDto } from '../../data-access/model/product.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
 import { PersonService } from '../../../person/data-access/person.service';
 import { PlaceService } from '../../../place/data-access/place.service';
@@ -150,14 +150,31 @@ export class ProductEditComponent implements OnInit {
           ],
         },
         {
+          name: 'category',
+          type: 'toggle-group',
+          label: this.translate.instant('product.form.category'),
+          options: [
+            { value: 'GENERAL', label: this.translate.instant('product.category.general') },
+            { value: 'ELECTRONICS', label: this.translate.instant('product.category.electronics') },
+            { value: 'VEHICLES', label: this.translate.instant('product.category.vehicles') },
+            { value: 'REAL_ESTATE', label: this.translate.instant('product.category.realEstate') },
+            { value: 'CLOTHING', label: this.translate.instant('product.category.clothing') },
+            { value: 'FURNITURE', label: this.translate.instant('product.category.furniture') },
+            { value: 'SPORTS', label: this.translate.instant('product.category.sports') },
+            { value: 'BOOKS_MEDIA', label: this.translate.instant('product.category.booksMedia') },
+            { value: 'TOOLS', label: this.translate.instant('product.category.tools') },
+            { value: 'FOOD', label: this.translate.instant('product.category.food') },
+          ],
+        },
+        {
           name: 'condition',
           type: 'toggle-group',
           label: this.translate.instant('product.form.condition'),
+          hideWhen: { field: 'category', value: 'REAL_ESTATE' },
           options: [
             { value: 'NEW', label: this.translate.instant('product.condition.new') },
             { value: 'USED', label: this.translate.instant('product.condition.used') },
           ],
-          validators: [{ type: 'required' }],
         },
         {
           name: 'deliveryType',
@@ -176,15 +193,102 @@ export class ProductEditComponent implements OnInit {
   get listingData() {
     const p = this.product();
     if (!p) return undefined;
-    return { type: p.type, priceUnit: p.priceUnit ?? 'TOTAL', condition: p.condition, deliveryType: p.deliveryType ?? null };
+    return {
+      type: p.type,
+      priceUnit: p.priceUnit ?? 'TOTAL',
+      category: p.category ?? 'GENERAL',
+      condition: p.condition,
+      deliveryType: p.deliveryType ?? null,
+    };
   }
 
   saveListing = (data: any): Observable<any> => {
     const dto: UpdateProductDto = {
       type: data.type,
       priceUnit: data.type === 'RENT' ? data.priceUnit : undefined,
-      condition: data.condition,
+      category: data.category as ProductCategory,
+      condition: data.category === 'REAL_ESTATE' ? undefined : data.condition,
       deliveryType: data.deliveryType || undefined,
+    };
+    return this.productService.update(this.slug, dto).pipe(
+      tap(updated => this.product.set(updated))
+    );
+  };
+
+  // ── Section: Campos especializados ────────────────────────────────────────
+
+  get showRealEstateSection(): boolean {
+    return this.product()?.category === 'REAL_ESTATE';
+  }
+
+  get showVehicleSection(): boolean {
+    return this.product()?.category === 'VEHICLES';
+  }
+
+  get realEstateFormConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'bedrooms',
+          type: 'number',
+          label: this.translate.instant('product.form.bedrooms'),
+          appearance: 'fill',
+        },
+        {
+          name: 'areaM2',
+          type: 'number',
+          label: this.translate.instant('product.form.areaM2'),
+          appearance: 'fill',
+        },
+      ]
+    };
+  }
+
+  get realEstateData() {
+    const p = this.product();
+    if (!p) return undefined;
+    return { bedrooms: p.bedrooms ?? null, areaM2: p.areaM2 ?? null };
+  }
+
+  saveRealEstate = (data: any): Observable<any> => {
+    const dto: UpdateProductDto = {
+      bedrooms: data.bedrooms != null ? Number(data.bedrooms) : undefined,
+      areaM2: data.areaM2 != null ? Number(data.areaM2) : undefined,
+    };
+    return this.productService.update(this.slug, dto).pipe(
+      tap(updated => this.product.set(updated))
+    );
+  };
+
+  get vehicleFormConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'vehicleYear',
+          type: 'number',
+          label: this.translate.instant('product.form.vehicleYear'),
+          appearance: 'fill',
+        },
+        {
+          name: 'mileageKm',
+          type: 'number',
+          label: this.translate.instant('product.form.mileageKm'),
+          appearance: 'fill',
+        },
+      ]
+    };
+  }
+
+  get vehicleData() {
+    const p = this.product();
+    if (!p) return undefined;
+    return { vehicleYear: p.vehicleYear ?? null, mileageKm: p.mileageKm ?? null };
+  }
+
+  saveVehicle = (data: any): Observable<any> => {
+    const dto: UpdateProductDto = {
+      vehicleYear: data.vehicleYear != null ? Number(data.vehicleYear) : undefined,
+      mileageKm: data.mileageKm != null ? Number(data.mileageKm) : undefined,
     };
     return this.productService.update(this.slug, dto).pipe(
       tap(updated => this.product.set(updated))
@@ -251,8 +355,8 @@ export class ProductEditComponent implements OnInit {
           type: 'text',
           label: this.translate.instant('product.form.title'),
           appearance: 'fill',
-          validators: [{ type: 'required' }, { type: 'maxLength', value: 255 }],
-          hintNumber: 255,
+          validators: [{ type: 'required' }, { type: 'maxLength', value: 100 }],
+          hintNumber: 100,
         },
         {
           name: 'description',

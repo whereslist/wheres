@@ -17,6 +17,7 @@ public record CreateServiceRequestDTO(
         PriceDTO price,
         ServicePriceUnit priceUnit,
         ServiceMode mode,
+        UUID categoryId,
         String ownerAliasName,
         UUID placeId,
         String placeAliasName,

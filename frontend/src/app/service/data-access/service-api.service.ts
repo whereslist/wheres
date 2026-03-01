@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { PageModel } from '../../shared/data-access/page.model';
 import { CreateServiceDto, ServiceResponse, UpdateServiceDto } from './model/service.model';
+import { ReviewResponseDto } from '../../review/data-access/model/review-response.dto';
 
 @Injectable({ providedIn: 'root' })
 export class ServiceApiService {
@@ -62,5 +63,23 @@ export class ServiceApiService {
 
   removePhotoByIndex(slug: string, index: number): Observable<ServiceResponse> {
     return this.http.delete<ServiceResponse>(`${this.url}/auth/services/${slug}/photos/${index}`);
+  }
+
+  saveReview(slug: string, reviewData: any): Observable<void> {
+    return this.http.post<void>(`${this.url}/auth/services/${slug}/review`, reviewData);
+  }
+
+  deleteReview(slug: string): Observable<void> {
+    return this.http.delete<void>(`${this.url}/auth/services/${slug}/review`);
+  }
+
+  getMyReview(slug: string): Observable<ReviewResponseDto | null> {
+    return this.http.get<ReviewResponseDto | null>(`${this.url}/auth/services/${slug}/my-review`);
+  }
+
+  getReviews(slug: string, page: number, size: number): Observable<PageModel<ReviewResponseDto>> {
+    return this.http.get<PageModel<ReviewResponseDto>>(
+      `${this.url}/public/services/${slug}/reviews?page=${page}&size=${size}`
+    );
   }
 }

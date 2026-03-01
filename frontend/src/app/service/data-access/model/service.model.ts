@@ -5,6 +5,14 @@ export type ServicePriceUnit = 'TOTAL' | 'HOURLY' | 'DAILY' | 'MONTHLY' | 'PER_S
 export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT';
 export type ServiceMode = 'REMOTE' | 'ON_SITE' | 'BOTH';
 
+export interface ReviewSummaryDto {
+  reviewsQuantity: number;
+  score: number | null;
+  averageSpent: { price: number; currency: string } | null;
+  priceRange: string | null;
+  priceRangeLabel: string | null;
+}
+
 export interface PriceDto {
   price: number;
   currency: string;
@@ -33,6 +41,8 @@ export interface ServiceResponse {
   priceUnit: ServicePriceUnit;
   status: ServiceStatus;
   mode: string;
+  categoryId?: string;
+  categoryName?: string;
   placeAliasName: string | null;
   placeName: string | null;
   addressFormatted: string | null;
@@ -46,6 +56,7 @@ export interface ServiceResponse {
   experienceYears?: number;
   sessionDurationMinutes?: number;
   negotiable: boolean;
+  reviewSummary?: ReviewSummaryDto;
 }
 
 export interface CreateServiceDto {
@@ -55,6 +66,7 @@ export interface CreateServiceDto {
   price?: PriceDto;
   priceUnit?: ServicePriceUnit;
   mode: ServiceMode;
+  categoryId?: string;
   ownerAliasName?: string;
   placeId?: string;
   placeAliasName?: string;
@@ -77,6 +89,7 @@ export interface UpdateServiceDto {
   priceUnit?: ServicePriceUnit;
   mode?: ServiceMode;
   status?: ServiceStatus;
+  categoryId?: string;
   ownerAliasName?: string;
   placeId?: string;
   placeAliasName?: string;

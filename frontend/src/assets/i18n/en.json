@@ -187,6 +187,8 @@
     "loadMore": "Load more",
     "loadingMore": "Loading...",
     "seeAll": "See all {{count}} reviews",
+    "add": "Review",
+    "edit": "Edit review",
     "averageSpent": "Average spent",
     "modal": {
       "editTitle": "Edit your Review",
@@ -965,6 +967,11 @@
       "pricePlaceholder": "E.g. 3500",
       "negotiable": "Negotiable (no fixed price)",
       "condition": "Condition",
+      "category": "Category",
+      "bedrooms": "Bedrooms",
+      "areaM2": "Area (m²)",
+      "vehicleYear": "Vehicle year",
+      "mileageKm": "Mileage (km)",
       "location": "Location",
       "locationPlaceholder": "E.g. Brooklyn, NY",
       "contactPhone": "Phone / WhatsApp",
@@ -991,6 +998,8 @@
       "sectionBasicInfo": "Basic Information",
       "sectionPrice": "Price",
       "sectionContact": "Contact",
+      "sectionRealEstate": "Real Estate Details",
+      "sectionVehicle": "Vehicle Details",
       "sectionVisibility": "Visibility",
       "sectionProfile": "Public profile",
       "publishAs": "Choose which profile this product belongs to:",
@@ -998,6 +1007,18 @@
       "profilePlace": "Place",
       "profileEvent": "Event",
       "profileSaveSuccess": "Profile updated."
+    },
+    "category": {
+      "general": "General",
+      "electronics": "Electronics",
+      "vehicles": "Vehicles",
+      "realEstate": "Real Estate",
+      "clothing": "Clothing",
+      "furniture": "Furniture",
+      "sports": "Sports",
+      "booksMedia": "Books & Media",
+      "tools": "Tools",
+      "food": "Food"
     }
   },
   "createProduct": {
@@ -1051,6 +1072,7 @@
       "price": "Price",
       "negotiable": "Price on request (no fixed price)",
       "modality": "Modality",
+      "category": "Category",
       "location": "Location",
       "locationPlaceholder": "e.g. São Paulo, SP",
       "contactPhone": "Phone / WhatsApp",
@@ -1072,6 +1094,7 @@
     },
     "edit": {
       "title": "Edit service",
+      "sectionCategory": "Category",
       "sectionListing": "Modality & billing",
       "sectionBasicInfo": "Basic info",
       "sectionPrice": "Price",

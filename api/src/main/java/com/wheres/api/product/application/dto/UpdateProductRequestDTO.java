@@ -3,6 +3,7 @@ package com.wheres.api.product.application.dto;
 import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.product.domain.model.DeliveryType;
 import com.wheres.api.product.domain.model.PriceUnit;
+import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductType;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
@@ -18,6 +19,7 @@ public record UpdateProductRequestDTO(
         PriceDTO price,
         ProductType type,
         PriceUnit priceUnit,
+        ProductCategory category,
         ProductCondition condition,
         String ownerAliasName,
         UUID placeId,
@@ -29,5 +31,9 @@ public record UpdateProductRequestDTO(
         Boolean listedOnProfile,
         List<String> photoUrls,
         Boolean negotiable,
-        DeliveryType deliveryType
+        DeliveryType deliveryType,
+        Integer bedrooms,
+        Integer areaM2,
+        Integer vehicleYear,
+        Integer mileageKm
 ) {}

@@ -31,6 +31,12 @@
         <mat-icon>{{ service.mode === 'REMOTE' ? 'wifi' : service.mode === 'BOTH' ? 'sync_alt' : 'place' }}</mat-icon>
         {{ (service.mode === 'REMOTE' ? 'service.modality.remote' : service.mode === 'BOTH' ? 'service.modality.both' : 'service.modality.inPerson') | translate }}
       </span>
+      @if (service.reviewSummary?.score != null) {
+        <span class="card-review">
+          <mat-icon>star</mat-icon>
+          {{ service.reviewSummary!.score | number:'1.1-1' }}
+        </span>
+      }
       @if (service.experienceYears) {
         <span class="card-experience">{{ service.experienceYears }} {{ 'service.experienceYears' | translate }}</span>
       }

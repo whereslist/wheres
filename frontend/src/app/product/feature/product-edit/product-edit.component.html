@@ -57,6 +57,22 @@
   </app-edit-section>
 
 
+  <!-- Campos: Imóvel -->
+  @if (showRealEstateSection) {
+  <app-edit-section [sectionTitle]="'product.edit.sectionRealEstate' | translate" sectionIcon="home"
+    [formConfig]="realEstateFormConfig" [initialData]="realEstateData" [saveData]="saveRealEstate"
+    [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+  }
+
+  <!-- Campos: Veículo -->
+  @if (showVehicleSection) {
+  <app-edit-section [sectionTitle]="'product.edit.sectionVehicle' | translate" sectionIcon="directions_car"
+    [formConfig]="vehicleFormConfig" [initialData]="vehicleData" [saveData]="saveVehicle"
+    [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+  }
+
   <!-- Preço -->
   <app-edit-section [sectionTitle]="'product.edit.sectionPrice' | translate" sectionIcon="sell"
     [formConfig]="priceFormConfig" [initialData]="priceData" [saveData]="savePrice" [onSuccess]="onSectionSuccess">

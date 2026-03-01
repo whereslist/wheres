@@ -187,6 +187,8 @@
     "loadMore": "Carregar mais",
     "loadingMore": "Carregando...",
     "seeAll": "Ver todas as {{count}} avaliações",
+    "add": "Avaliar",
+    "edit": "Editar avaliação",
     "averageSpent": "Gasto médio",
     "modal": {
       "editTitle": "Editar sua Avaliação",
@@ -963,6 +965,11 @@
       "pricePlaceholder": "Ex: 3500",
       "negotiable": "A combinar (sem preço fixo)",
       "condition": "Condição",
+      "category": "Categoria",
+      "bedrooms": "Quartos",
+      "areaM2": "Área (m²)",
+      "vehicleYear": "Ano do veículo",
+      "mileageKm": "Quilometragem (km)",
       "location": "Localização",
       "locationPlaceholder": "Ex: Pinheiros, SP",
       "contactPhone": "Telefone / WhatsApp",
@@ -991,11 +998,25 @@
       "sectionContact": "Contato",
       "sectionVisibility": "Visibilidade",
       "sectionProfile": "Perfil público",
+      "sectionRealEstate": "Informações do Imóvel",
+      "sectionVehicle": "Informações do Veículo",
       "publishAs": "Escolha em qual perfil este produto pertence:",
       "profilePerson": "Perfil pessoal",
       "profilePlace": "Lugar",
       "profileEvent": "Evento",
       "profileSaveSuccess": "Perfil atualizado."
+    },
+    "category": {
+      "general": "Geral",
+      "electronics": "Eletrônicos",
+      "vehicles": "Veículos",
+      "realEstate": "Imóveis",
+      "clothing": "Roupas",
+      "furniture": "Móveis",
+      "sports": "Esportes",
+      "booksMedia": "Livros e Mídia",
+      "tools": "Ferramentas",
+      "food": "Alimentos"
     }
   },
   "createProduct": {
@@ -1049,6 +1070,7 @@
       "price": "Preço",
       "negotiable": "A combinar (sem preço fixo)",
       "modality": "Modalidade",
+      "category": "Categoria",
       "location": "Localização",
       "locationPlaceholder": "Ex: Pinheiros, SP",
       "contactPhone": "Telefone / WhatsApp",
@@ -1070,6 +1092,7 @@
     },
     "edit": {
       "title": "Editar serviço",
+      "sectionCategory": "Categoria",
       "sectionListing": "Modalidade e cobrança",
       "sectionBasicInfo": "Informações básicas",
       "sectionPrice": "Preço",

@@ -6,4 +6,5 @@ import org.springframework.data.domain.Pageable;
 
 public interface ReviewRepository {
     Page<Review> findByPlaceAliasName(String aliasName, Pageable pageable);
+    Page<Review> findByServiceSlug(String slug, Pageable pageable);
 }

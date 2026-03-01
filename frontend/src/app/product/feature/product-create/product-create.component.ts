@@ -7,7 +7,7 @@ import { DynamicPageComponent } from '../../../page/ui/dynamic-page/dynamic-page
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ProductService } from '../../data-access/product.service';
-import { CreateProductDto } from '../../data-access/model/product.model';
+import { CreateProductDto, ProductCategory } from '../../data-access/model/product.model';
 import { CountryService } from '../../../country/data-access/country.service';
 import { RegionService } from '../../../region/data-access/region.service';
 import { LocationSearchService } from '../../../address/data-access/location-search.service';
@@ -47,8 +47,8 @@ export class ProductCreateComponent {
           iconPrefix: 'label',
           appearance: 'fill',
           hideLabel: true,
-          validators: [{ type: 'required' }, { type: 'maxLength', value: 255 }],
-          hintNumber: 255,
+          validators: [{ type: 'required' }, { type: 'maxLength', value: 100 }],
+          hintNumber: 100,
         },
         {
           name: 'type',
@@ -78,15 +78,33 @@ export class ProductCreateComponent {
           ],
         },
         {
+          name: 'category',
+          type: 'toggle-group',
+          label: this.translate.instant('product.form.category'),
+          defaultValue: 'GENERAL',
+          options: [
+            { value: 'GENERAL', label: this.translate.instant('product.category.general') },
+            { value: 'ELECTRONICS', label: this.translate.instant('product.category.electronics') },
+            { value: 'VEHICLES', label: this.translate.instant('product.category.vehicles') },
+            { value: 'REAL_ESTATE', label: this.translate.instant('product.category.realEstate') },
+            { value: 'CLOTHING', label: this.translate.instant('product.category.clothing') },
+            { value: 'FURNITURE', label: this.translate.instant('product.category.furniture') },
+            { value: 'SPORTS', label: this.translate.instant('product.category.sports') },
+            { value: 'BOOKS_MEDIA', label: this.translate.instant('product.category.booksMedia') },
+            { value: 'TOOLS', label: this.translate.instant('product.category.tools') },
+            { value: 'FOOD', label: this.translate.instant('product.category.food') },
+          ],
+        },
+        {
           name: 'condition',
           type: 'toggle-group',
           label: this.translate.instant('product.form.condition'),
           defaultValue: 'USED',
+          hideWhen: { field: 'category', value: 'REAL_ESTATE' },
           options: [
             { value: 'NEW', label: this.translate.instant('product.condition.new') },
             { value: 'USED', label: this.translate.instant('product.condition.used') },
           ],
-          validators: [{ type: 'required' }],
         },
         {
           name: 'deliveryType',
@@ -271,7 +289,8 @@ export class ProductCreateComponent {
         : undefined,
       type: data.type || 'SALE',
       priceUnit: data.type === 'RENT' ? (data.priceUnit || 'MONTHLY') : undefined,
-      condition: data.condition || 'USED',
+      category: (data.category || 'GENERAL') as ProductCategory,
+      condition: data.category === 'REAL_ESTATE' ? undefined : (data.condition || 'USED'),
       deliveryType: data.deliveryType || 'PICKUP',
       placeAliasName,
       address: addressDto,

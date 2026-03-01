@@ -17,6 +17,7 @@ public record UpdateServiceRequestDTO(
         ServicePriceUnit priceUnit,
         ServiceMode mode,
         ServiceStatus status,
+        UUID categoryId,
         String ownerAliasName,
         UUID placeId,
         String placeAliasName,

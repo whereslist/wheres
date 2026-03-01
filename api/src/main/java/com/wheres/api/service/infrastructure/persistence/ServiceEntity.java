@@ -2,10 +2,12 @@ package com.wheres.api.service.infrastructure.persistence;
 
 import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
+import com.wheres.api.category.infrastructure.persistence.CategoryEntity;
 import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
 import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
+import com.wheres.api.review.infrastructure.persistence.ReviewSummaryEmbeddable;
 import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import jakarta.persistence.*;
 import lombok.*;
@@ -105,4 +107,11 @@ public class ServiceEntity {
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id")
+    private CategoryEntity categoryEntity;
+
+    @Embedded
+    private ReviewSummaryEmbeddable reviewSummary = new ReviewSummaryEmbeddable();
 }

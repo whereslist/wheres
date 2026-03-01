@@ -5,6 +5,7 @@ export type ProductStatus = 'ACTIVE' | 'SOLD' | 'PAUSED';
 export type ProductType = 'SALE' | 'RENT' | 'OFFER';
 export type PriceUnit = 'TOTAL' | 'MONTHLY' | 'DAILY' | 'HOURLY';
 export type DeliveryType = 'PICKUP' | 'DELIVERY' | 'BOTH';
+export type ProductCategory = 'GENERAL' | 'ELECTRONICS' | 'VEHICLES' | 'REAL_ESTATE' | 'CLOTHING' | 'FURNITURE' | 'SPORTS' | 'BOOKS_MEDIA' | 'TOOLS' | 'FOOD';
 
 export interface PriceDto {
   price: number;
@@ -35,7 +36,8 @@ export interface ProductResponse {
   price: PriceDto | null;
   type: ProductType;
   priceUnit: PriceUnit;
-  condition: ProductCondition;
+  category?: ProductCategory;
+  condition: ProductCondition | null;
   status: ProductStatus;
   placeAliasName: string | null;
   placeName: string | null;
@@ -50,6 +52,10 @@ export interface ProductResponse {
   negotiable: boolean;
   deliveryType?: DeliveryType;
   updatedAt?: string;
+  bedrooms?: number;
+  areaM2?: number;
+  vehicleYear?: number;
+  mileageKm?: number;
 }
 
 export interface CreateProductDto {
@@ -59,7 +65,8 @@ export interface CreateProductDto {
   price?: PriceDto;
   type?: ProductType;
   priceUnit?: PriceUnit;
-  condition: ProductCondition;
+  category?: ProductCategory;
+  condition?: ProductCondition;
   placeId?: string;
   placeAliasName?: string;
   address?: NewAddressDto;
@@ -70,6 +77,10 @@ export interface CreateProductDto {
   photoUrls: string[];
   negotiable?: boolean;
   deliveryType?: DeliveryType;
+  bedrooms?: number;
+  areaM2?: number;
+  vehicleYear?: number;
+  mileageKm?: number;
 }
 
 export interface UpdateProductDto {
@@ -79,6 +90,7 @@ export interface UpdateProductDto {
   price?: PriceDto | null;
   type?: ProductType;
   priceUnit?: PriceUnit;
+  category?: ProductCategory;
   condition?: ProductCondition;
   ownerAliasName?: string;
   placeId?: string;
@@ -92,4 +104,8 @@ export interface UpdateProductDto {
   photoUrls?: string[];
   negotiable?: boolean;
   deliveryType?: DeliveryType;
+  bedrooms?: number;
+  areaM2?: number;
+  vehicleYear?: number;
+  mileageKm?: number;
 }

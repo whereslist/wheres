@@ -6,6 +6,7 @@ import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.product.domain.model.DeliveryType;
 import com.wheres.api.product.domain.model.PriceUnit;
+import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
 import com.wheres.api.product.domain.model.ProductType;
@@ -38,6 +39,7 @@ public class Product {
     private ProductType productType;
     private PriceUnit priceUnit;
 
+    private ProductCategory category;
     private ProductCondition condition;
     private ProductStatus status;
 
@@ -58,6 +60,11 @@ public class Product {
     private boolean negotiable;
     private DeliveryType deliveryType;
 
+    private Integer bedrooms;
+    private Integer areaM2;
+    private Integer vehicleYear;
+    private Integer mileageKm;
+
     public Product(
             UUID id,
             String slug,
@@ -70,6 +77,7 @@ public class Product {
             String currency,
             ProductType productType,
             PriceUnit priceUnit,
+            ProductCategory category,
             ProductCondition condition,
             ProductStatus status,
             Place place,
@@ -83,12 +91,15 @@ public class Product {
             Instant updatedAt,
             long viewCount,
             boolean negotiable,
-            DeliveryType deliveryType) {
+            DeliveryType deliveryType,
+            Integer bedrooms,
+            Integer areaM2,
+            Integer vehicleYear,
+            Integer mileageKm) {
 
         if (ownerAccountId == null) throw new IllegalArgumentException("ownerAccountId cannot be null");
         if (ownerAlias == null) throw new IllegalArgumentException("ownerAlias cannot be null");
         if (title == null || title.isBlank()) throw new IllegalArgumentException("title cannot be blank");
-        if (condition == null) throw new IllegalArgumentException("condition cannot be null");
 
         this.id = id;
         this.slug = slug;
@@ -101,6 +112,7 @@ public class Product {
         this.currency = currency != null ? currency : "BRL";
         this.productType = productType != null ? productType : ProductType.SALE;
         this.priceUnit = priceUnit != null ? priceUnit : PriceUnit.TOTAL;
+        this.category = category != null ? category : ProductCategory.GENERAL;
         this.condition = condition;
         this.status = status != null ? status : ProductStatus.ACTIVE;
         this.place = place;
@@ -115,6 +127,10 @@ public class Product {
         this.viewCount = viewCount;
         this.negotiable = negotiable;
         this.deliveryType = deliveryType;
+        this.bedrooms = bedrooms;
+        this.areaM2 = areaM2;
+        this.vehicleYear = vehicleYear;
+        this.mileageKm = mileageKm;
     }
 
     public String getOwnerAliasName() {

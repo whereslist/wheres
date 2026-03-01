@@ -66,7 +66,7 @@
           </div>
 
           <div class="meta-row">
-            @if (service()!.addressFormatted) {
+            @if (service()!.addressFormatted && !isModeRemote) {
               <span class="meta-item clickable" (click)="toggleMap()">
                 <mat-icon>place</mat-icon>
                 {{ service()!.addressFormatted }}
@@ -141,7 +141,19 @@
             }
           </div>
 
-          @if (service()!.address?.latitude && service()!.address?.longitude) {
+          @if (service()!.reviewSummary) {
+            <div class="review-section">
+              <app-summary-review [data]="service()!" (clicked)="navigateToReviews()"></app-summary-review>
+              @if (isLoggedIn()) {
+                <button mat-stroked-button class="review-btn" (click)="openReviewModal()">
+                  <mat-icon>rate_review</mat-icon>
+                  {{ (myReview() ? 'review.edit' : 'review.add') | translate }}
+                </button>
+              }
+            </div>
+          }
+
+          @if (service()!.address?.latitude && service()!.address?.longitude && !isModeRemote) {
             <app-profile-mini-map #miniMap
               [latitude]="service()!.address!.latitude!"
               [longitude]="service()!.address!.longitude!"

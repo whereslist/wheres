@@ -2,6 +2,7 @@ package com.wheres.api.service.infrastructure.presenter;
 
 import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.review.infrastructure.presenter.ReviewPresenter;
 import com.wheres.api.service.application.dto.ServiceResponseDTO;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
@@ -20,9 +21,11 @@ import java.util.List;
 public class ServicePresenter {
 
     private final StorageGateway storageGateway;
+    private final ReviewPresenter reviewPresenter;
 
-    public ServicePresenter(StorageGateway storageGateway) {
+    public ServicePresenter(StorageGateway storageGateway, ReviewPresenter reviewPresenter) {
         this.storageGateway = storageGateway;
+        this.reviewPresenter = reviewPresenter;
     }
 
     public ServiceResponseDTO toResponseDTO(Service service) {
@@ -39,6 +42,10 @@ public class ServicePresenter {
                 ? new PriceDTO(service.getPrice(), toCurrency(service.getCurrency()))
                 : null;
 
+        var locale = LocaleContextHolder.getLocale();
+        java.util.UUID categoryId = service.getCategory() != null ? service.getCategory().getId() : null;
+        String categoryName = service.getCategory() != null ? service.getCategory().getName(locale) : null;
+
         return new ServiceResponseDTO(
                 service.getSlug(),
                 service.getOwnerAliasName(),
@@ -51,6 +58,8 @@ public class ServicePresenter {
                 service.getPriceUnit(),
                 service.getStatus(),
                 service.getMode() != null ? service.getMode().name() : null,
+                categoryId,
+                categoryName,
                 service.getPlaceAliasName(),
                 service.getPlaceName(),
                 service.getAddressFormatted(),
@@ -62,7 +71,8 @@ public class ServicePresenter {
                 service.getUpdatedAt(),
                 service.getExperienceYears(),
                 service.getSessionDurationMinutes(),
-                service.isNegotiable()
+                service.isNegotiable(),
+                reviewPresenter.toReviewSummaryDTO(service.getReviewSummary())
         );
     }
 

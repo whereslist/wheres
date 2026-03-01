@@ -24,4 +24,10 @@ public class JpaReviewRepository implements ReviewRepository {
         return springDataReviewRepository.findByPlaceAliasName(aliasName, pageable)
                 .map(reviewMapper::toDomain);
     }
+
+    @Override
+    public Page<Review> findByServiceSlug(String slug, Pageable pageable) {
+        return springDataReviewRepository.findByServiceSlug(slug, pageable)
+                .map(reviewMapper::toDomain);
+    }
 }

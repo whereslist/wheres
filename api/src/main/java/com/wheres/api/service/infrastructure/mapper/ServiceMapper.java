@@ -2,7 +2,9 @@ package com.wheres.api.service.infrastructure.mapper;
 
 import com.wheres.api.address.infrastructure.mapper.AddressMapper;
 import com.wheres.api.alias.infrastructure.mapper.AliasMapper;
+import com.wheres.api.category.infrastructure.mapper.CategoryMapper;
 import com.wheres.api.place.infrastructure.mapper.PlaceMapper;
+import com.wheres.api.review.infrastructure.mapper.ReviewSummaryMapper;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.infrastructure.persistence.ServiceEntity;
 import com.wheres.api.service.infrastructure.persistence.ServicePhotoEntity;
@@ -15,7 +17,7 @@ import java.util.Comparator;
 import java.util.Currency;
 import java.util.List;
 
-@Mapper(componentModel = "spring", uses = {PlaceMapper.class, AddressMapper.class, AliasMapper.class})
+@Mapper(componentModel = "spring", uses = {PlaceMapper.class, AddressMapper.class, AliasMapper.class, CategoryMapper.class, ReviewSummaryMapper.class})
 public interface ServiceMapper {
 
     @Mapping(target = "photoUrls", expression = "java(toPhotoUrls(entity.getPhotos()))")
@@ -24,6 +26,7 @@ public interface ServiceMapper {
     @Mapping(source = "placeEntity", target = "place")
     @Mapping(source = "addressEntity", target = "address")
     @Mapping(source = "ownerAlias", target = "ownerAlias")
+    @Mapping(source = "categoryEntity", target = "category")
     Service toDomain(ServiceEntity entity);
 
     @Mapping(target = "price", expression = "java(toPriceEmbeddable(domain.getPrice(), domain.getCurrency()))")
@@ -31,6 +34,7 @@ public interface ServiceMapper {
     @Mapping(source = "place", target = "placeEntity")
     @Mapping(source = "address", target = "addressEntity")
     @Mapping(source = "ownerAlias", target = "ownerAlias")
+    @Mapping(source = "category", target = "categoryEntity")
     ServiceEntity toEntity(Service domain);
 
     default PriceEmbeddable toPriceEmbeddable(BigDecimal price, String currencyCode) {

@@ -1,11 +1,15 @@
 package com.wheres.api.service.infrastructure.rest;
 
+import com.wheres.api.review.application.dto.NewReviewRequestDTO;
+import com.wheres.api.review.application.dto.ReviewDTO;
+import com.wheres.api.review.infrastructure.presenter.ReviewPresenter;
 import com.wheres.api.service.application.dto.*;
 import com.wheres.api.service.application.usecase.*;
 import com.wheres.api.service.infrastructure.presenter.ServicePresenter;
 import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,7 +32,12 @@ public class ServiceController {
     private final UploadServicePhotoUseCase uploadServicePhotoUseCase;
     private final ReorderServicePhotosUseCase reorderServicePhotosUseCase;
     private final RemoveServicePhotoUseCase removeServicePhotoUseCase;
+    private final SaveServiceReviewUseCase saveServiceReviewUseCase;
+    private final DeleteServiceReviewUseCase deleteServiceReviewUseCase;
+    private final GetMyReviewForServiceUseCase getMyReviewForServiceUseCase;
+    private final GetServiceReviewsUseCase getServiceReviewsUseCase;
     private final ServicePresenter servicePresenter;
+    private final ReviewPresenter reviewPresenter;
 
     public ServiceController(
             CreateServiceUseCase createServiceUseCase,
@@ -42,7 +51,12 @@ public class ServiceController {
             UploadServicePhotoUseCase uploadServicePhotoUseCase,
             ReorderServicePhotosUseCase reorderServicePhotosUseCase,
             RemoveServicePhotoUseCase removeServicePhotoUseCase,
-            ServicePresenter servicePresenter) {
+            SaveServiceReviewUseCase saveServiceReviewUseCase,
+            DeleteServiceReviewUseCase deleteServiceReviewUseCase,
+            GetMyReviewForServiceUseCase getMyReviewForServiceUseCase,
+            GetServiceReviewsUseCase getServiceReviewsUseCase,
+            ServicePresenter servicePresenter,
+            ReviewPresenter reviewPresenter) {
         this.createServiceUseCase = createServiceUseCase;
         this.getServiceBySlugUseCase = getServiceBySlugUseCase;
         this.getServicesByOwnerUseCase = getServicesByOwnerUseCase;
@@ -54,7 +68,12 @@ public class ServiceController {
         this.uploadServicePhotoUseCase = uploadServicePhotoUseCase;
         this.reorderServicePhotosUseCase = reorderServicePhotosUseCase;
         this.removeServicePhotoUseCase = removeServicePhotoUseCase;
+        this.saveServiceReviewUseCase = saveServiceReviewUseCase;
+        this.deleteServiceReviewUseCase = deleteServiceReviewUseCase;
+        this.getMyReviewForServiceUseCase = getMyReviewForServiceUseCase;
+        this.getServiceReviewsUseCase = getServiceReviewsUseCase;
         this.servicePresenter = servicePresenter;
+        this.reviewPresenter = reviewPresenter;
     }
 
     @GetMapping("/public/services/{slug}")
@@ -136,5 +155,35 @@ public class ServiceController {
             @RequestBody @Valid ChangeServiceStatusRequestDTO dto) {
         var service = changeServiceStatusUseCase.execute(slug, dto);
         return ResponseEntity.ok(servicePresenter.toResponseDTO(service));
+    }
+
+    @PostMapping("/auth/services/{slug}/review")
+    public ResponseEntity<Void> addReview(
+            @PathVariable String slug,
+            @RequestBody @Valid NewReviewRequestDTO dto) {
+        saveServiceReviewUseCase.execute(slug, dto.rating(), dto.commentary(), dto.averageSpent(), dto.priceRange());
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @DeleteMapping("/auth/services/{slug}/review")
+    public ResponseEntity<Void> deleteReview(@PathVariable String slug) {
+        deleteServiceReviewUseCase.execute(slug);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/auth/services/{slug}/my-review")
+    public ResponseEntity<ReviewDTO> getMyReview(@PathVariable String slug) {
+        var review = getMyReviewForServiceUseCase.execute(slug);
+        return ResponseEntity.ok(reviewPresenter.toReviewDTO(review));
+    }
+
+    @GetMapping("/public/services/{slug}/reviews")
+    public ResponseEntity<Page<ReviewDTO>> getServiceReviews(
+            @PathVariable String slug,
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            @RequestParam(name = "size", defaultValue = "10") int size) {
+        var reviewsPage = getServiceReviewsUseCase.execute(slug, PageRequest.of(page, size));
+        var dtoPage = reviewsPage.map(reviewPresenter::toReviewDTO);
+        return ResponseEntity.ok(dtoPage);
     }
 }

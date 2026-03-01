@@ -3,7 +3,11 @@ package com.wheres.api.service.domain.entity;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
+import com.wheres.api.category.domain.entity.Category;
+import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.review.domain.entity.Review;
+import com.wheres.api.review.domain.entity.ReviewSummary;
 import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
@@ -12,6 +16,7 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Getter
@@ -55,6 +60,10 @@ public class Service {
     private Integer sessionDurationMinutes;
     private boolean negotiable;
 
+    private Category category;
+
+    private ReviewSummary reviewSummary = new ReviewSummary();
+
     public Service(
             UUID id,
             String slug,
@@ -79,7 +88,9 @@ public class Service {
             Instant updatedAt,
             Integer experienceYears,
             Integer sessionDurationMinutes,
-            boolean negotiable) {
+            boolean negotiable,
+            Category category,
+            ReviewSummary reviewSummary) {
 
         if (ownerAccountId == null) throw new IllegalArgumentException("ownerAccountId cannot be null");
         if (ownerAlias == null) throw new IllegalArgumentException("ownerAlias cannot be null");
@@ -109,6 +120,8 @@ public class Service {
         this.experienceYears = experienceYears;
         this.sessionDurationMinutes = sessionDurationMinutes;
         this.negotiable = negotiable;
+        this.category = category;
+        this.reviewSummary = reviewSummary != null ? reviewSummary : new ReviewSummary();
     }
 
     public String getOwnerAliasName() {
@@ -133,5 +146,36 @@ public class Service {
             if (eff != null) return eff.getFormattedAddress();
         }
         return address != null ? address.getFormattedAddress() : null;
+    }
+
+    public Optional<Review> findReviewByPerson(Person person) {
+        if (this.reviewSummary == null || this.reviewSummary.getReviews() == null) {
+            return Optional.empty();
+        }
+        return this.reviewSummary.getReviews().stream()
+                .filter(review -> review.getPerson().getId().equals(person.getId()))
+                .findFirst();
+    }
+
+    public void addReview(Review review) {
+        if (this.reviewSummary == null) {
+            this.reviewSummary = new ReviewSummary();
+        }
+        this.reviewSummary.addReview(review);
+    }
+
+    public void removeReview(Review review) {
+        if (this.reviewSummary == null) {
+            return;
+        }
+        this.reviewSummary.removeReview(review);
+    }
+
+    public void updateReviewSummary() {
+        if (this.reviewSummary != null) {
+            this.reviewSummary.updateScore();
+            this.reviewSummary.updateAverageSpent();
+            this.reviewSummary.updatePriceRange();
+        }
     }
 }

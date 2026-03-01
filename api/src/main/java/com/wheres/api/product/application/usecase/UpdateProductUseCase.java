@@ -104,6 +104,11 @@ public class UpdateProductUseCase {
         if (dto.photoUrls() != null) product.setPhotoUrls(dto.photoUrls());
         if (dto.negotiable() != null) product.setNegotiable(dto.negotiable());
         if (dto.deliveryType() != null) product.setDeliveryType(dto.deliveryType());
+        if (dto.category() != null) product.setCategory(dto.category());
+        if (dto.bedrooms() != null) product.setBedrooms(dto.bedrooms());
+        if (dto.areaM2() != null) product.setAreaM2(dto.areaM2());
+        if (dto.vehicleYear() != null) product.setVehicleYear(dto.vehicleYear());
+        if (dto.mileageKm() != null) product.setMileageKm(dto.mileageKm());
         product.setUpdatedAt(Instant.now());
 
         Product saved = productRepository.save(product);

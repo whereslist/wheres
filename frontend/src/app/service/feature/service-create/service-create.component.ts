@@ -12,6 +12,7 @@ import { CountryService } from '../../../country/data-access/country.service';
 import { RegionService } from '../../../region/data-access/region.service';
 import { LocationSearchService } from '../../../address/data-access/location-search.service';
 import type { LocationResult } from '../../../address/data-access/model/location-result';
+import { CategoryService } from '../../../category/data-access/category.service';
 
 @Component({
   selector: 'app-service-create',
@@ -24,6 +25,7 @@ export class ServiceCreateComponent {
   private countryService = inject(CountryService);
   private regionService = inject(RegionService);
   private locationSearchService = inject(LocationSearchService);
+  private categoryService = inject(CategoryService);
   private translate = inject(TranslateService);
   private serviceApiService = inject(ServiceApiService);
   private navigationService = inject(NavigationService);
@@ -47,8 +49,8 @@ export class ServiceCreateComponent {
           iconPrefix: 'build',
           appearance: 'fill',
           hideLabel: true,
-          validators: [{ type: 'required' }, { type: 'maxLength', value: 255 }],
-          hintNumber: 255,
+          validators: [{ type: 'required' }, { type: 'maxLength', value: 100 }],
+          hintNumber: 100,
         },
         {
           name: 'priceUnit',
@@ -75,6 +77,19 @@ export class ServiceCreateComponent {
             { value: 'BOTH', label: this.translate.instant('service.modality.both') },
           ],
           validators: [{ type: 'required' }],
+        },
+        {
+          name: 'category',
+          type: 'autocomplete',
+          label: this.translate.instant('service.form.category'),
+          iconPrefix: 'category',
+          appearance: 'fill',
+          dataSource: {
+            type: 'remote-search',
+            search: (query: string) => this.categoryService.search(query),
+          },
+          trackBy: 'id',
+          displayBy: 'name',
         },
         {
           name: 'price',
@@ -248,6 +263,7 @@ export class ServiceCreateComponent {
         : undefined,
       priceUnit: data.priceUnit || 'HOURLY',
       mode: data.mode || 'ON_SITE',
+      categoryId: data.category?.id ?? undefined,
       placeAliasName,
       address: addressDto,
       contactPhone: data.contactPhone || undefined,

@@ -14,6 +14,7 @@ import com.wheres.api.product.application.dto.CreateProductRequestDTO;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.product.domain.event.ProductSavedEvent;
 import com.wheres.api.product.domain.model.PriceUnit;
+import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductStatus;
 import com.wheres.api.product.domain.model.ProductType;
 import com.wheres.api.product.domain.repository.ProductRepository;
@@ -92,6 +93,7 @@ public class CreateProductUseCase {
                 currency,
                 dto.type() != null ? dto.type() : ProductType.SALE,
                 dto.priceUnit() != null ? dto.priceUnit() : PriceUnit.TOTAL,
+                dto.category() != null ? dto.category() : ProductCategory.GENERAL,
                 dto.condition(),
                 ProductStatus.ACTIVE,
                 place,
@@ -102,7 +104,8 @@ public class CreateProductUseCase {
                 dto.listedOnProfile(),
                 dto.photoUrls(),
                 null,
-                null, 0L, dto.negotiable() != null && dto.negotiable(), dto.deliveryType()
+                null, 0L, dto.negotiable() != null && dto.negotiable(), dto.deliveryType(),
+                null, null, null, null
         );
 
         Product saved = productRepository.save(product);

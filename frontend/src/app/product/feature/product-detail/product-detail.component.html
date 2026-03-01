@@ -61,7 +61,7 @@
           </div>
 
           <div class="meta-row">
-            @if (product()!.addressFormatted) {
+            @if (product()!.addressFormatted && product()!.deliveryType !== 'DELIVERY') {
               <span class="meta-item clickable" (click)="toggleMap()">
                 <mat-icon>place</mat-icon>
                 {{ product()!.addressFormatted }}
@@ -129,7 +129,7 @@
             }
           </div>
 
-          @if (product()!.address?.latitude && product()!.address?.longitude) {
+          @if (product()!.address?.latitude && product()!.address?.longitude && product()!.deliveryType !== 'DELIVERY') {
             <app-profile-mini-map #miniMap
               [latitude]="product()!.address!.latitude!"
               [longitude]="product()!.address!.longitude!"

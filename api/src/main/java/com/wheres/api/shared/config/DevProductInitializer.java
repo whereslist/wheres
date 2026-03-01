@@ -223,6 +223,7 @@ public class DevProductInitializer implements CommandLineRunner {
                 "BRL",
                 ProductType.SALE,
                 PriceUnit.TOTAL,
+                null,
                 condition,
                 ProductStatus.ACTIVE,
                 null,
@@ -233,7 +234,8 @@ public class DevProductInitializer implements CommandLineRunner {
                 true,
                 null,
                 null,
-                null, 0L, false, null
+                null, 0L, false, null,
+                null, null, null, null
         );
 
         Product saved = productRepository.save(product);
