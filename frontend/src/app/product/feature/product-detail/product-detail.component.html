@@ -52,6 +52,12 @@
             @if (product()!.status === 'SOLD') {
               <span class="sold-badge">{{ 'product.status.sold' | translate }}</span>
             }
+            @if (product()!.type && product()!.type !== 'SALE') {
+              <span class="type-badge">{{ typeKey | translate }}</span>
+            }
+            @if (product()!.priceUnit && product()!.priceUnit !== 'TOTAL' && product()!.price?.price != null) {
+              <span class="price-unit-badge">{{ priceUnitKey | translate }}</span>
+            }
           </div>
 
           <div class="meta-row">

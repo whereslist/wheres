@@ -26,6 +26,9 @@
       <span class="card-condition" [class.new]="product.condition === 'NEW'">
         {{ conditionKey | translate }}
       </span>
+      @if (typeKey) {
+        <span class="card-type">{{ typeKey | translate }}</span>
+      }
     </div>
 
     @if (product.addressFormatted) {

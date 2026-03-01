@@ -117,6 +117,15 @@
   color: #1a6abf;
 }
 
+.card-type {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: #fff3e0;
+  color: #e65100;
+}
+
 .card-location {
   margin: 0;
   font-size: 11px;

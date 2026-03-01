@@ -61,4 +61,12 @@ export class ProductDetailComponent implements OnInit {
   get deliveryTypeKey(): string {
     return 'product.deliveryType.' + (this.product()?.deliveryType?.toLowerCase() ?? '');
   }
+
+  get typeKey(): string {
+    return 'product.type.' + (this.product()?.type?.toLowerCase() ?? 'sale');
+  }
+
+  get priceUnitKey(): string {
+    return 'product.priceUnit.' + (this.product()?.priceUnit?.toLowerCase() ?? 'total');
+  }
 }

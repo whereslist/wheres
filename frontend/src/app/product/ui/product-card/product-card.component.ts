@@ -25,4 +25,10 @@ export class ProductCardComponent {
   get conditionKey(): string {
     return 'product.condition.' + (this.product?.condition?.toLowerCase() ?? 'used');
   }
+
+  get typeKey(): string | null {
+    const type = this.product?.type;
+    if (!type || type === 'SALE') return null;
+    return 'product.type.' + type.toLowerCase();
+  }
 }

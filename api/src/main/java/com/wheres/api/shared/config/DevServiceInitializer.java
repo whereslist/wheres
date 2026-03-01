@@ -3,10 +3,12 @@ package com.wheres.api.shared.config;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.address.application.dto.NewAddressDTO;
-import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.address.domain.repository.AddressRepository;
 import com.wheres.api.alias.domain.entity.Alias;
+import com.wheres.api.country.domain.repository.CountryRepository;
 import com.wheres.api.person.domain.repository.PersonRepository;
+import com.wheres.api.region.domain.repository.RegionRepository;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
@@ -19,10 +21,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.support.TransactionTemplate;
 
 import java.math.BigDecimal;
 import java.util.UUID;
@@ -36,24 +35,26 @@ public class DevServiceInitializer implements CommandLineRunner {
 
     private final ServiceRepository serviceRepository;
     private final AccountRepository accountRepository;
-    private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
     private final PersonRepository personRepository;
     private final IndexServiceUseCase indexServiceUseCase;
-    private final TransactionTemplate requiresNewTx;
+    private final CountryRepository countryRepository;
+    private final RegionRepository regionRepository;
+    private final AddressRepository addressRepository;
 
     public DevServiceInitializer(ServiceRepository serviceRepository,
                                  AccountRepository accountRepository,
-                                 FindOrCreateAddressUseCase findOrCreateAddressUseCase,
                                  PersonRepository personRepository,
                                  IndexServiceUseCase indexServiceUseCase,
-                                 PlatformTransactionManager transactionManager) {
+                                 CountryRepository countryRepository,
+                                 RegionRepository regionRepository,
+                                 AddressRepository addressRepository) {
         this.serviceRepository = serviceRepository;
         this.accountRepository = accountRepository;
-        this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
         this.personRepository = personRepository;
         this.indexServiceUseCase = indexServiceUseCase;
-        this.requiresNewTx = new TransactionTemplate(transactionManager);
-        this.requiresNewTx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+        this.countryRepository = countryRepository;
+        this.regionRepository = regionRepository;
+        this.addressRepository = addressRepository;
     }
 
     private static final NewAddressDTO CRYSTAL_COVE_CA = new NewAddressDTO(
@@ -184,12 +185,7 @@ public class DevServiceInitializer implements CommandLineRunner {
         Alias ownerAlias = personOpt.get().getAlias();
         String ownerAliasName = personOpt.get().getAliasName();
 
-        Address address = null;
-        try {
-            address = requiresNewTx.execute(status -> findOrCreateAddressUseCase.execute(addressDTO));
-        } catch (Exception e) {
-            logger.warn("Could not resolve address for service '{}': {}", slug, e.getMessage());
-        }
+        Address address = createAddress(addressDTO);
 
         Service service = new Service(
                 null,
@@ -227,5 +223,23 @@ public class DevServiceInitializer implements CommandLineRunner {
         indexServiceUseCase.execute(saved);
         logger.info("Created test service: '{}' (@{}) with {} photo(s)", title, ownerAliasName, photoUrls.size());
         return 1;
+    }
+
+    private Address createAddress(NewAddressDTO dto) {
+        try {
+            var country = countryRepository.findByCountryCode(dto.countryCode()).orElse(null);
+            if (country == null) return null;
+            var region = dto.regionCode() != null
+                    ? regionRepository.findByRegionCodeAndCountry(dto.regionCode(), country).orElse(null)
+                    : null;
+            return addressRepository.save(Address.builder()
+                    .country(country).region(region)
+                    .latitude(dto.latitude()).longitude(dto.longitude())
+                    .formattedAddress(dto.formattedAddress())
+                    .build());
+        } catch (Exception e) {
+            logger.warn("Could not create address: {}", e.getMessage());
+            return null;
+        }
     }
 }

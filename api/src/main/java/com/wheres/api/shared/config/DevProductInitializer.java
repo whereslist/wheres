@@ -3,9 +3,10 @@ package com.wheres.api.shared.config;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.address.application.dto.NewAddressDTO;
-import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.address.domain.repository.AddressRepository;
 import com.wheres.api.alias.domain.entity.Alias;
+import com.wheres.api.country.domain.repository.CountryRepository;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.product.domain.model.PriceUnit;
@@ -13,16 +14,14 @@ import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
 import com.wheres.api.product.domain.model.ProductType;
 import com.wheres.api.product.domain.repository.ProductRepository;
+import com.wheres.api.region.domain.repository.RegionRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.support.TransactionTemplate;
 
 import java.math.BigDecimal;
 import java.util.UUID;
@@ -36,21 +35,23 @@ public class DevProductInitializer implements CommandLineRunner {
 
     private final ProductRepository productRepository;
     private final AccountRepository accountRepository;
-    private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
     private final PersonRepository personRepository;
-    private final TransactionTemplate requiresNewTx;
+    private final CountryRepository countryRepository;
+    private final RegionRepository regionRepository;
+    private final AddressRepository addressRepository;
 
     public DevProductInitializer(ProductRepository productRepository,
                                  AccountRepository accountRepository,
-                                 FindOrCreateAddressUseCase findOrCreateAddressUseCase,
                                  PersonRepository personRepository,
-                                 PlatformTransactionManager transactionManager) {
+                                 CountryRepository countryRepository,
+                                 RegionRepository regionRepository,
+                                 AddressRepository addressRepository) {
         this.productRepository = productRepository;
         this.accountRepository = accountRepository;
-        this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
         this.personRepository = personRepository;
-        this.requiresNewTx = new TransactionTemplate(transactionManager);
-        this.requiresNewTx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+        this.countryRepository = countryRepository;
+        this.regionRepository = regionRepository;
+        this.addressRepository = addressRepository;
     }
 
     // Reusable address DTOs
@@ -214,12 +215,7 @@ public class DevProductInitializer implements CommandLineRunner {
         Alias ownerAlias = personOpt.get().getAlias();
         String ownerAliasName = personOpt.get().getAliasName();
 
-        Address address = null;
-        try {
-            address = requiresNewTx.execute(status -> findOrCreateAddressUseCase.execute(addressDTO));
-        } catch (Exception e) {
-            logger.warn("Could not resolve address for product '{}': {}", slug, e.getMessage());
-        }
+        Address address = createAddress(addressDTO);
 
         Product product = new Product(
                 null,
@@ -254,5 +250,23 @@ public class DevProductInitializer implements CommandLineRunner {
         }
         logger.info("Created test product: '{}' (@{}) with {} photo(s)", title, ownerAliasName, photoUrls.size());
         return 1;
+    }
+
+    private Address createAddress(NewAddressDTO dto) {
+        try {
+            var country = countryRepository.findByCountryCode(dto.countryCode()).orElse(null);
+            if (country == null) return null;
+            var region = dto.regionCode() != null
+                    ? regionRepository.findByRegionCodeAndCountry(dto.regionCode(), country).orElse(null)
+                    : null;
+            return addressRepository.save(Address.builder()
+                    .country(country).region(region)
+                    .latitude(dto.latitude()).longitude(dto.longitude())
+                    .formattedAddress(dto.formattedAddress())
+                    .build());
+        } catch (Exception e) {
+            logger.warn("Could not create address: {}", e.getMessage());
+            return null;
+        }
     }
 }

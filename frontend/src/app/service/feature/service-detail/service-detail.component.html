@@ -48,6 +48,9 @@
             } @else {
               <span class="price negotiable">{{ 'service.noPrice' | translate }}</span>
             }
+            @if (service()!.status === 'PAUSED') {
+              <span class="paused-badge">{{ 'service.status.paused' | translate }}</span>
+            }
             <span class="modality-badge" [class.remote]="isModeRemote" [class.both]="!isModeRemote && !isModeInPerson">
               @if (isModeRemote) {
                 <mat-icon>wifi</mat-icon>
@@ -96,6 +99,15 @@
                 <mat-icon>handshake</mat-icon>
                 {{ 'product.negotiableLabel' | translate }}
               </span>
+            </div>
+          }
+
+          @if (service()!.showProvider) {
+            <div class="provider-row">
+              <a class="provider-link" [routerLink]="['/', service()!.ownerAliasName]">
+                <mat-icon>person</mat-icon>
+                {{ service()!.ownerAliasName }}
+              </a>
             </div>
           }
 
