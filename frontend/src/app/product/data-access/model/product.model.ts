@@ -68,6 +68,8 @@ export interface CreateProductDto {
   showSeller: boolean;
   listedOnProfile: boolean;
   photoUrls: string[];
+  negotiable?: boolean;
+  deliveryType?: DeliveryType;
 }
 
 export interface UpdateProductDto {
@@ -88,4 +90,6 @@ export interface UpdateProductDto {
   listedOnProfile?: boolean;
   status?: ProductStatus;
   photoUrls?: string[];
+  negotiable?: boolean;
+  deliveryType?: DeliveryType;
 }

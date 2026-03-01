@@ -41,7 +41,7 @@ public class ProductEntity {
     @JoinColumn(name = "owner_alias_id", nullable = false)
     private AliasEntity ownerAlias;
 
-    @Column(nullable = false, length = 255)
+    @Column(nullable = false, length = 100)
     private String title;
 
     @Column(columnDefinition = "TEXT")

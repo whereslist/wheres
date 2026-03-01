@@ -159,6 +159,16 @@ export class ProductEditComponent implements OnInit {
           ],
           validators: [{ type: 'required' }],
         },
+        {
+          name: 'deliveryType',
+          type: 'toggle-group',
+          label: this.translate.instant('product.form.deliveryType'),
+          options: [
+            { value: 'PICKUP', label: this.translate.instant('product.deliveryType.pickup') },
+            { value: 'DELIVERY', label: this.translate.instant('product.deliveryType.delivery') },
+            { value: 'BOTH', label: this.translate.instant('product.deliveryType.both') },
+          ],
+        },
       ]
     };
   }
@@ -166,7 +176,7 @@ export class ProductEditComponent implements OnInit {
   get listingData() {
     const p = this.product();
     if (!p) return undefined;
-    return { type: p.type, priceUnit: p.priceUnit ?? 'TOTAL', condition: p.condition };
+    return { type: p.type, priceUnit: p.priceUnit ?? 'TOTAL', condition: p.condition, deliveryType: p.deliveryType ?? null };
   }
 
   saveListing = (data: any): Observable<any> => {
@@ -174,6 +184,7 @@ export class ProductEditComponent implements OnInit {
       type: data.type,
       priceUnit: data.type === 'RENT' ? data.priceUnit : undefined,
       condition: data.condition,
+      deliveryType: data.deliveryType || undefined,
     };
     return this.productService.update(this.slug, dto).pipe(
       tap(updated => this.product.set(updated))

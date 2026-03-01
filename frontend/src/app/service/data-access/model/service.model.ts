@@ -64,6 +64,9 @@ export interface CreateServiceDto {
   showProvider: boolean;
   listedOnProfile: boolean;
   photoUrls: string[];
+  negotiable?: boolean;
+  experienceYears?: number;
+  sessionDurationMinutes?: number;
 }
 
 export interface UpdateServiceDto {

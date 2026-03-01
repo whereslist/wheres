@@ -31,6 +31,9 @@
         <mat-icon>{{ service.mode === 'REMOTE' ? 'wifi' : service.mode === 'BOTH' ? 'sync_alt' : 'place' }}</mat-icon>
         {{ (service.mode === 'REMOTE' ? 'service.modality.remote' : service.mode === 'BOTH' ? 'service.modality.both' : 'service.modality.inPerson') | translate }}
       </span>
+      @if (service.experienceYears) {
+        <span class="card-experience">{{ service.experienceYears }} {{ 'service.experienceYears' | translate }}</span>
+      }
       @if (service.addressFormatted) {
         <span class="card-location">{{ service.addressFormatted }}</span>
       }

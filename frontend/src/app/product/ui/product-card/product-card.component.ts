@@ -31,4 +31,10 @@ export class ProductCardComponent {
     if (!type || type === 'SALE') return null;
     return 'product.type.' + type.toLowerCase();
   }
+
+  get deliveryTypeKey(): string | null {
+    const dt = this.product?.deliveryType;
+    if (!dt) return null;
+    return 'product.deliveryType.' + dt.toLowerCase();
+  }
 }

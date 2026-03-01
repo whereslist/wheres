@@ -147,6 +147,22 @@ export class ServiceEditComponent implements OnInit {
           ],
           validators: [{ type: 'required' }],
         },
+        {
+          name: 'experienceYears',
+          type: 'number',
+          label: this.translate.instant('service.form.experienceYears'),
+          appearance: 'fill',
+          iconPrefix: 'workspace_premium',
+          validators: [{ type: 'min', value: 0 }, { type: 'max', value: 100 }],
+        },
+        {
+          name: 'sessionDurationMinutes',
+          type: 'number',
+          label: this.translate.instant('service.form.sessionDurationMinutes'),
+          appearance: 'fill',
+          iconPrefix: 'schedule',
+          validators: [{ type: 'min', value: 1 }],
+        },
       ]
     };
   }
@@ -154,13 +170,20 @@ export class ServiceEditComponent implements OnInit {
   get listingData() {
     const s = this.service();
     if (!s) return undefined;
-    return { priceUnit: s.priceUnit ?? 'HOURLY', mode: s.mode ?? 'ON_SITE' };
+    return {
+      priceUnit: s.priceUnit ?? 'HOURLY',
+      mode: s.mode ?? 'ON_SITE',
+      experienceYears: s.experienceYears ?? null,
+      sessionDurationMinutes: s.sessionDurationMinutes ?? null,
+    };
   }
 
   saveListing = (data: any): Observable<any> => {
     const dto: UpdateServiceDto = {
       priceUnit: data.priceUnit,
       mode: data.mode || 'ON_SITE',
+      experienceYears: data.experienceYears != null && data.experienceYears !== '' ? Number(data.experienceYears) : undefined,
+      sessionDurationMinutes: data.sessionDurationMinutes != null && data.sessionDurationMinutes !== '' ? Number(data.sessionDurationMinutes) : undefined,
     };
     return this.serviceApiService.update(this.slug, dto).pipe(
       tap(updated => this.service.set(updated))

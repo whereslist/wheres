@@ -89,6 +89,17 @@ export class ProductCreateComponent {
           validators: [{ type: 'required' }],
         },
         {
+          name: 'deliveryType',
+          type: 'toggle-group',
+          label: this.translate.instant('product.form.deliveryType'),
+          defaultValue: 'PICKUP',
+          options: [
+            { value: 'PICKUP', label: this.translate.instant('product.deliveryType.pickup') },
+            { value: 'DELIVERY', label: this.translate.instant('product.deliveryType.delivery') },
+            { value: 'BOTH', label: this.translate.instant('product.deliveryType.both') },
+          ],
+        },
+        {
           name: 'price',
           type: 'money',
           label: this.translate.instant('product.form.price'),
@@ -261,6 +272,7 @@ export class ProductCreateComponent {
       type: data.type || 'SALE',
       priceUnit: data.type === 'RENT' ? (data.priceUnit || 'MONTHLY') : undefined,
       condition: data.condition || 'USED',
+      deliveryType: data.deliveryType || 'PICKUP',
       placeAliasName,
       address: addressDto,
       contactPhone: data.contactPhone || undefined,

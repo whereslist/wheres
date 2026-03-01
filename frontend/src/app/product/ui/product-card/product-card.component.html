@@ -34,5 +34,8 @@
     @if (product.addressFormatted) {
       <p class="card-location">{{ product.addressFormatted }}</p>
     }
+    @if (deliveryTypeKey) {
+      <span class="card-delivery">{{ deliveryTypeKey | translate }}</span>
+    }
   </div>
 </a>
