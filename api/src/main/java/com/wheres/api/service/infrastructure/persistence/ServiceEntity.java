@@ -3,6 +3,7 @@ package com.wheres.api.service.infrastructure.persistence;
 import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
+import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
 import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
@@ -62,8 +63,21 @@ public class ServiceEntity {
     @Column(nullable = false, length = 10)
     private ServiceStatus status = ServiceStatus.ACTIVE;
 
-    @Column(name = "is_remote", nullable = false)
-    private boolean isRemote = false;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "mode", length = 10)
+    private ServiceMode mode;
+
+    @Column(name = "updated_at", nullable = false)
+    private Instant updatedAt;
+
+    @Column(name = "experience_years")
+    private Integer experienceYears;
+
+    @Column(name = "session_duration_minutes")
+    private Integer sessionDurationMinutes;
+
+    @Column(name = "negotiable", nullable = false)
+    private boolean negotiable = false;
 
     @JoinColumn(name = "place_id")
     @ManyToOne(fetch = FetchType.LAZY)

@@ -63,4 +63,8 @@ export class ProductService {
   removePhotoByIndex(slug: string, index: number): Observable<ProductResponse> {
     return this.http.delete<ProductResponse>(`${this.url}/auth/products/${slug}/photos/${index}`);
   }
+
+  incrementView(slug: string): Observable<void> {
+    return this.http.post<void>(`${this.url}/public/products/${slug}/view`, null);
+  }
 }

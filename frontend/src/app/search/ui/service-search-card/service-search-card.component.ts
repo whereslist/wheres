@@ -40,8 +40,8 @@ export class ServiceSearchCardComponent {
     return (this.result as GeneralResponseDto)?.serviceStatus === 'PAUSED';
   }
 
-  get isRemote(): boolean | undefined {
-    return (this.result as GeneralResponseDto)?.isRemote;
+  get serviceMode(): string | undefined {
+    return (this.result as GeneralResponseDto)?.serviceMode;
   }
 
   get priceUnitKey(): string {

@@ -3,6 +3,7 @@ package com.wheres.api.product.infrastructure.persistence;
 import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
+import com.wheres.api.product.domain.model.DeliveryType;
 import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
@@ -98,4 +99,17 @@ public class ProductEntity {
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private Instant updatedAt;
+
+    @Column(name = "view_count", nullable = false)
+    private long viewCount = 0;
+
+    @Column(name = "negotiable", nullable = false)
+    private boolean negotiable = false;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "delivery_type", length = 10)
+    private DeliveryType deliveryType;
 }

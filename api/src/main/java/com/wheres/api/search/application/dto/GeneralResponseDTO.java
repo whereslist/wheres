@@ -47,7 +47,7 @@ public record GeneralResponseDTO(
         // Service-specific fields (optional)
         String priceUnit,
         String serviceStatus,
-        Boolean isRemote
+        String serviceMode
 ) {
     public GeneralResponseDTO(String type, String aliasName, String photoUrl, String name, String description) {
         this(type, aliasName, photoUrl, name, description,
@@ -101,11 +101,11 @@ public record GeneralResponseDTO(
 
     public static GeneralResponseDTO forService(String type, String aliasName, String photoUrl, String name,
                                                  String description, String locationLabel, Double price,
-                                                 String priceUnit, String serviceStatus, Boolean isRemote) {
+                                                 String priceUnit, String serviceStatus, String serviceMode) {
         return new GeneralResponseDTO(type, aliasName, photoUrl, name, description,
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, null, null,
-                priceUnit, serviceStatus, isRemote);
+                priceUnit, serviceStatus, serviceMode);
     }
 }

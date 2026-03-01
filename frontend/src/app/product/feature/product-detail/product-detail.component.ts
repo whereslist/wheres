@@ -8,6 +8,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ProductService } from '../../data-access/product.service';
 import { ProductResponse } from '../../data-access/model/product.model';
 import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
+import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/profile-mini-map.component';
 
 @Component({
   selector: 'app-product-detail',
@@ -20,7 +21,8 @@ import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.comp
     TranslateModule,
     CurrencyPipe,
     DatePipe,
-    ButtonComponent
+    ButtonComponent,
+    ProfileMiniMapComponent
   ],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.css'
@@ -45,6 +47,7 @@ export class ProductDetailComponent implements OnInit {
         this.isLoading.set(false);
       }
     });
+    this.productService.incrementView(slug).subscribe();
   }
 
   goBack(): void {
@@ -53,5 +56,9 @@ export class ProductDetailComponent implements OnInit {
 
   get conditionKey(): string {
     return 'product.condition.' + (this.product()?.condition?.toLowerCase() ?? 'used');
+  }
+
+  get deliveryTypeKey(): string {
+    return 'product.deliveryType.' + (this.product()?.deliveryType?.toLowerCase() ?? '');
   }
 }

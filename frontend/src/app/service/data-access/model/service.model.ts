@@ -3,6 +3,7 @@ import { NewAddressDto } from '../../../address/data-access/model/new-address.dt
 export type ServiceStatus = 'ACTIVE' | 'PAUSED';
 export type ServicePriceUnit = 'TOTAL' | 'HOURLY' | 'DAILY' | 'MONTHLY' | 'PER_SESSION';
 export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT';
+export type ServiceMode = 'REMOTE' | 'ON_SITE' | 'BOTH';
 
 export interface PriceDto {
   price: number;
@@ -31,7 +32,7 @@ export interface ServiceResponse {
   price: PriceDto | null;
   priceUnit: ServicePriceUnit;
   status: ServiceStatus;
-  isRemote: boolean;
+  mode: string;
   placeAliasName: string | null;
   placeName: string | null;
   addressFormatted: string | null;
@@ -41,6 +42,10 @@ export interface ServiceResponse {
   photoUrls: string[];
   listedOnProfile: boolean;
   createdAt: string;
+  updatedAt?: string;
+  experienceYears?: number;
+  sessionDurationMinutes?: number;
+  negotiable: boolean;
 }
 
 export interface CreateServiceDto {
@@ -49,7 +54,7 @@ export interface CreateServiceDto {
   additionalInfo?: string;
   price?: PriceDto;
   priceUnit?: ServicePriceUnit;
-  isRemote: boolean;
+  mode: ServiceMode;
   ownerAliasName?: string;
   placeId?: string;
   placeAliasName?: string;
@@ -67,7 +72,7 @@ export interface UpdateServiceDto {
   additionalInfo?: string;
   price?: PriceDto | null;
   priceUnit?: ServicePriceUnit;
-  isRemote?: boolean;
+  mode?: ServiceMode;
   status?: ServiceStatus;
   ownerAliasName?: string;
   placeId?: string;
@@ -78,4 +83,7 @@ export interface UpdateServiceDto {
   showProvider?: boolean;
   listedOnProfile?: boolean;
   photoUrls?: string[];
+  experienceYears?: number;
+  sessionDurationMinutes?: number;
+  negotiable?: boolean;
 }

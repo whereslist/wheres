@@ -26,11 +26,7 @@ public class ServiceSearchProvider implements SearchProvider<SearchResult> {
             price = ((Number) priceObj).doubleValue();
         }
 
-        Boolean isRemote = null;
-        Object isRemoteObj = source.get("remote"); // Lombok strips "is" prefix → stored as "remote" in ES
-        if (isRemoteObj instanceof Boolean) {
-            isRemote = (Boolean) isRemoteObj;
-        }
+        String mode = (String) source.get("mode");
 
         return SearchResult.forService(
                 INDEX_NAME,
@@ -42,7 +38,7 @@ public class ServiceSearchProvider implements SearchProvider<SearchResult> {
                 price,
                 (String) source.get("priceUnit"),
                 (String) source.get("status"),
-                isRemote
+                mode
         );
     }
 }

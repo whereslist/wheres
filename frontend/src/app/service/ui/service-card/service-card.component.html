@@ -1,5 +1,5 @@
 <a class="service-card" [routerLink]="['/s', service.slug]">
-  <div class="card-photo">
+  <div class="card-thumb">
     @if (photoUrl) {
       <img [src]="photoUrl" [alt]="service.title" />
     } @else {
@@ -12,26 +12,28 @@
     }
   </div>
 
-  <div class="card-info">
+  <div class="card-body">
     <p class="card-title">{{ service.title }}</p>
 
-    <div class="card-meta">
+    <div class="card-price-row">
       @if (service.price?.price != null) {
         <span class="card-price">
           {{ service.price!.price | currency:service.price!.currency:'symbol':'1.0-2' }}
         </span>
-        <span class="card-unit">{{ priceUnitKey | translate }}</span>
+        <span class="card-unit">/ {{ priceUnitKey | translate }}</span>
       } @else {
         <span class="card-price no-price">{{ 'service.noPrice' | translate }}</span>
       }
     </div>
 
-    <span class="modality-badge" [class.remote]="service.isRemote">
-      {{ (service.isRemote ? 'service.modality.remote' : 'service.modality.inPerson') | translate }}
-    </span>
-
-    @if (service.addressFormatted) {
-      <p class="card-location">{{ service.addressFormatted }}</p>
-    }
+    <div class="card-footer">
+      <span class="modality-badge" [class.remote]="service.mode === 'REMOTE'" [class.both]="service.mode === 'BOTH'">
+        <mat-icon>{{ service.mode === 'REMOTE' ? 'wifi' : service.mode === 'BOTH' ? 'sync_alt' : 'place' }}</mat-icon>
+        {{ (service.mode === 'REMOTE' ? 'service.modality.remote' : service.mode === 'BOTH' ? 'service.modality.both' : 'service.modality.inPerson') | translate }}
+      </span>
+      @if (service.addressFormatted) {
+        <span class="card-location">{{ service.addressFormatted }}</span>
+      }
+    </div>
   </div>
 </a>

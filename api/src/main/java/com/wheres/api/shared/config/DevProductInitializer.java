@@ -56,22 +56,22 @@ public class DevProductInitializer implements CommandLineRunner {
     // Reusable address DTOs
     private static final NewAddressDTO CRYSTAL_COVE_CA = new NewAddressDTO(
             "USA", new BigDecimal("33.5950"), new BigDecimal("-117.8311"),
-            "CA", null, null, "Crystal Cove", null, null, null,
+            "US-CA", null, null, "Crystal Cove", null, null, null,
             "Crystal Cove, CA, USA", null, null);
 
     private static final NewAddressDTO GREENWICH_VILLAGE_NY = new NewAddressDTO(
             "USA", new BigDecimal("40.7335"), new BigDecimal("-74.0027"),
-            "NY", null, "Greenwich Village", "New York", null, null, null,
+            "US-NY", null, "Greenwich Village", "New York", null, null, null,
             "Greenwich Village, New York, NY, USA", null, null);
 
     private static final NewAddressDTO NEW_YORK_NY = new NewAddressDTO(
             "USA", new BigDecimal("40.7128"), new BigDecimal("-74.0060"),
-            "NY", null, null, "New York", null, null, null,
+            "US-NY", null, null, "New York", null, null, null,
             "New York, NY, USA", null, null);
 
     private static final NewAddressDTO SAO_PAULO_SP = new NewAddressDTO(
             "BRA", new BigDecimal("-23.5505"), new BigDecimal("-46.6333"),
-            "SP", null, null, "São Paulo", null, null, null,
+            "BR-SP", null, null, "São Paulo", null, null, null,
             "São Paulo, SP, Brasil", null, null);
 
     @Override
@@ -242,7 +242,8 @@ public class DevProductInitializer implements CommandLineRunner {
                 showSeller,
                 true,
                 null,
-                null
+                null,
+                null, 0L, false, null
         );
 
         Product saved = productRepository.save(product);

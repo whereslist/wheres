@@ -41,7 +41,7 @@ public record SearchResult(
         // Service-specific fields (optional)
         String priceUnit,
         String serviceStatus,
-        Boolean isRemote
+        String serviceMode
 ) {
     public SearchResult(String type, String aliasName, String photoUrl, String name, String description) {
         this(type, aliasName, photoUrl, name, description,
@@ -95,11 +95,11 @@ public record SearchResult(
 
     public static SearchResult forService(String type, String aliasName, String photoUrl, String name,
                                            String description, String locationLabel, Double price,
-                                           String priceUnit, String serviceStatus, Boolean isRemote) {
+                                           String priceUnit, String serviceStatus, String serviceMode) {
         return new SearchResult(type, aliasName, photoUrl, name, description,
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, null, null,
-                priceUnit, serviceStatus, isRemote);
+                priceUnit, serviceStatus, serviceMode);
     }
 }

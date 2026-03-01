@@ -903,7 +903,9 @@
   "common": {
     "loading": "Carregando...",
     "linkCopied": "Link copiado",
-    "linkCopyError": "Erro ao copiar link."
+    "linkCopyError": "Erro ao copiar link.",
+    "yes": "Sim",
+    "no": "Não"
   },
   "product": {
     "condition": {
@@ -927,6 +929,20 @@
       "hourly": "Por hora"
     },
     "noPrice": "A combinar",
+    "negotiable": "A combinar",
+    "negotiableLabel": "Negociável",
+    "views": "visualizações",
+    "publishedBy": "Publicado por",
+    "delivery": "Entrega",
+    "conditions": {
+      "new": "Novo",
+      "used": "Usado"
+    },
+    "deliveryType": {
+      "pickup": "Apenas retirada",
+      "delivery": "Entrega disponível",
+      "both": "Retirada ou entrega"
+    },
     "contact": "Como entrar em contato",
     "viewSeller": "Ver perfil do vendedor",
     "postedOn": "Publicado em",
@@ -1002,9 +1018,19 @@
       "inPerson": "Presencial",
       "remote": "Remoto / Online"
     },
+    "mode": {
+      "label": "Modalidade",
+      "remote": "Online / Remoto",
+      "onsite": "Presencial",
+      "both": "Presencial e Online"
+    },
+    "about": "Sobre o serviço",
+    "provider": "Prestador",
+    "experienceYears": "anos de exp.",
+    "sessionMinutes": "min/sessão",
     "noPrice": "A combinar",
     "contact": "Como entrar em contato",
-    "viewProvider": "Ver perfil do prestador",
+    "viewProvider": "Ver prestador",
     "postedOn": "Publicado em",
     "location": "Localização",
     "description": "Descrição",

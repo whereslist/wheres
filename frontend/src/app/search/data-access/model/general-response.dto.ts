@@ -41,7 +41,7 @@ export interface GeneralResponseDto {
   // Service-specific fields (optional, returned by backend for services)
   priceUnit?: string;
   serviceStatus?: string;
-  isRemote?: boolean;
+  serviceMode?: string;
 }
 
 /** Place-specific search result */
@@ -87,7 +87,7 @@ export interface ServiceSearchResultDto extends GeneralResponseDto {
   price?: number;
   priceUnit?: string;
   serviceStatus?: string;
-  isRemote?: boolean;
+  serviceMode?: string;
 }
 
 /** Union type for all entity search results */

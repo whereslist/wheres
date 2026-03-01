@@ -4,6 +4,7 @@ export type ProductCondition = 'NEW' | 'USED';
 export type ProductStatus = 'ACTIVE' | 'SOLD' | 'PAUSED';
 export type ProductType = 'SALE' | 'RENT' | 'OFFER';
 export type PriceUnit = 'TOTAL' | 'MONTHLY' | 'DAILY' | 'HOURLY';
+export type DeliveryType = 'PICKUP' | 'DELIVERY' | 'BOTH';
 
 export interface PriceDto {
   price: number;
@@ -45,6 +46,10 @@ export interface ProductResponse {
   photoUrls: string[];
   listedOnProfile: boolean;
   createdAt: string;
+  viewCount: number;
+  negotiable: boolean;
+  deliveryType?: DeliveryType;
+  updatedAt?: string;
 }
 
 export interface CreateProductDto {

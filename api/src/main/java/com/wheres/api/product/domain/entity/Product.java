@@ -4,6 +4,7 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.product.domain.model.DeliveryType;
 import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
@@ -52,6 +53,10 @@ public class Product {
     private List<String> photoUrls;
 
     private Instant createdAt;
+    private Instant updatedAt;
+    private long viewCount;
+    private boolean negotiable;
+    private DeliveryType deliveryType;
 
     public Product(
             UUID id,
@@ -74,7 +79,11 @@ public class Product {
             boolean showSeller,
             boolean listedOnProfile,
             List<String> photoUrls,
-            Instant createdAt) {
+            Instant createdAt,
+            Instant updatedAt,
+            long viewCount,
+            boolean negotiable,
+            DeliveryType deliveryType) {
 
         if (ownerAccountId == null) throw new IllegalArgumentException("ownerAccountId cannot be null");
         if (ownerAlias == null) throw new IllegalArgumentException("ownerAlias cannot be null");
@@ -102,6 +111,10 @@ public class Product {
         this.listedOnProfile = listedOnProfile;
         this.photoUrls = photoUrls != null ? photoUrls : List.of();
         this.createdAt = createdAt != null ? createdAt : Instant.now();
+        this.updatedAt = updatedAt != null ? updatedAt : this.createdAt;
+        this.viewCount = viewCount;
+        this.negotiable = negotiable;
+        this.deliveryType = deliveryType;
     }
 
     public String getOwnerAliasName() {
@@ -126,5 +139,9 @@ public class Product {
             if (eff != null) return eff.getFormattedAddress();
         }
         return address != null ? address.getFormattedAddress() : null;
+    }
+
+    public void incrementViewCount() {
+        this.viewCount++;
     }
 }

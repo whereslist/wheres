@@ -37,7 +37,7 @@ public class SearchPresenter {
         String securePhotoUrl = generateSecurePhotoUrl(result.photoUrl());
 
         // Check if this is a service result
-        if ("services".equals(result.type()) || result.priceUnit() != null || result.serviceStatus() != null || result.isRemote() != null) {
+        if ("services".equals(result.type()) || result.priceUnit() != null || result.serviceStatus() != null || result.serviceMode() != null) {
             return GeneralResponseDTO.forService(
                     result.type(),
                     result.aliasName(),
@@ -48,7 +48,7 @@ public class SearchPresenter {
                     result.price(),
                     result.priceUnit(),
                     result.serviceStatus(),
-                    result.isRemote()
+                    result.serviceMode()
             );
         }
 

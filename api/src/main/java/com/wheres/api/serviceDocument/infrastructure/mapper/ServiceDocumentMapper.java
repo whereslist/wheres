@@ -22,7 +22,7 @@ public class ServiceDocumentMapper {
                 service.getCurrency(),
                 service.getPriceUnit() != null ? service.getPriceUnit().name() : null,
                 service.getStatus() != null ? service.getStatus().name() : null,
-                service.isRemote(),
+                service.getMode() != null ? service.getMode().name() : null,
                 service.getAddressFormatted()
         );
     }

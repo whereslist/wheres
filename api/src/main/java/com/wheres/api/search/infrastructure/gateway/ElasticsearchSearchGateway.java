@@ -263,7 +263,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         if (specificResult instanceof SearchResult sr) {
             if ("services".equals(type)) {
                 return SearchResult.forService(type, sr.aliasName(), sr.photoUrl(), sr.name(),
-                        sr.description(), sr.address(), sr.price(), sr.priceUnit(), sr.serviceStatus(), sr.isRemote());
+                        sr.description(), sr.address(), sr.price(), sr.priceUnit(), sr.serviceStatus(), sr.serviceMode());
             }
             if ("products".equals(type)) {
                 return SearchResult.forProduct(type, sr.aliasName(), sr.photoUrl(), sr.name(),

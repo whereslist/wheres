@@ -2,6 +2,7 @@ package com.wheres.api.product.application.dto;
 
 import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.alias.domain.model.AliasType;
+import com.wheres.api.product.domain.model.DeliveryType;
 import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
@@ -31,5 +32,9 @@ public record ProductResponseDTO(
         String contactPhone,
         String contactEmail,
         List<String> photoUrls,
-        LocalDate createdAt
+        LocalDate createdAt,
+        LocalDate updatedAt,
+        long viewCount,
+        boolean negotiable,
+        DeliveryType deliveryType
 ) {}

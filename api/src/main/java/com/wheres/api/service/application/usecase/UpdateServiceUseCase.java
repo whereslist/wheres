@@ -17,6 +17,7 @@ import com.wheres.api.service.domain.repository.ServiceRepository;
 import com.wheres.api.shared.exception.RecordNotFoundException;
 import org.springframework.context.ApplicationEventPublisher;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @org.springframework.stereotype.Service
@@ -70,8 +71,12 @@ public class UpdateServiceUseCase {
             if (dto.price().currency() != null) service.setCurrency(dto.price().currency().getCurrencyCode());
         }
         if (dto.priceUnit() != null) service.setPriceUnit(dto.priceUnit());
-        if (dto.isRemote() != null) service.setRemote(dto.isRemote());
+        if (dto.mode() != null) service.setMode(dto.mode());
         if (dto.status() != null) service.setStatus(dto.status());
+        if (dto.experienceYears() != null) service.setExperienceYears(dto.experienceYears());
+        if (dto.sessionDurationMinutes() != null) service.setSessionDurationMinutes(dto.sessionDurationMinutes());
+        if (dto.negotiable() != null) service.setNegotiable(dto.negotiable());
+        service.setUpdatedAt(Instant.now());
 
         if (dto.ownerAliasName() != null) {
             Alias newAlias = dto.ownerAliasName().isBlank()

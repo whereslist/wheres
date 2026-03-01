@@ -5,7 +5,6 @@
     </div>
   } @else if (product()) {
     <div class="detail-content">
-      <!-- Header with back button -->
       <h2 class="page-header">
         <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'">
         </app-button>
@@ -13,7 +12,6 @@
       </h2>
 
       <div class="layout" [class.no-photos]="!product()!.photoUrls.length">
-        <!-- Photos — only rendered when there are photos -->
         @if (product()!.photoUrls.length) {
           <div class="photos-section">
             <div class="main-photo">
@@ -39,7 +37,6 @@
           </div>
         }
 
-        <!-- Info -->
         <div class="info-section">
           <div class="price-row">
             @if (product()!.price?.price != null) {
@@ -64,6 +61,12 @@
                 {{ product()!.addressFormatted }}
               </span>
             }
+            @if (product()!.viewCount > 0) {
+              <span class="meta-item">
+                <mat-icon>visibility</mat-icon>
+                {{ product()!.viewCount }} {{ 'product.views' | translate }}
+              </span>
+            }
             @if (product()!.createdAt) {
               <span class="meta-item">
                 <mat-icon>schedule</mat-icon>
@@ -73,6 +76,23 @@
             }
           </div>
 
+          @if (product()!.negotiable || product()!.deliveryType) {
+            <div class="facts-section">
+              @if (product()!.negotiable) {
+                <span class="fact-chip negotiable-chip">
+                  <mat-icon>handshake</mat-icon>
+                  {{ 'product.negotiableLabel' | translate }}
+                </span>
+              }
+              @if (product()!.deliveryType) {
+                <span class="fact-chip">
+                  <mat-icon>local_shipping</mat-icon>
+                  {{ deliveryTypeKey | translate }}
+                </span>
+              }
+            </div>
+          }
+
           @if (product()!.description) {
             <div class="description-section">
               <h3>{{ 'product.description' | translate }}</h3>
@@ -80,7 +100,6 @@
             </div>
           }
 
-          <!-- Contact box -->
           <div class="contact-box">
             <h3>{{ 'product.contact' | translate }}</h3>
             @if (product()!.contactPhone) {
@@ -103,10 +122,17 @@
               </a>
             }
           </div>
+
+          @if (product()!.address?.latitude && product()!.address?.longitude) {
+            <app-profile-mini-map
+              [latitude]="product()!.address!.latitude!"
+              [longitude]="product()!.address!.longitude!"
+              [label]="product()!.title">
+            </app-profile-mini-map>
+          }
         </div>
       </div>
 
-      <!-- Additional info — full width below the grid -->
       @if (product()!.additionalInfo) {
         <div class="additional-info-section">
           <h3>{{ 'product.additionalInfo' | translate }}</h3>

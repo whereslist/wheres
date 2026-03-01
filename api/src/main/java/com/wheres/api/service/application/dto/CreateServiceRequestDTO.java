@@ -1,6 +1,7 @@
 package com.wheres.api.service.application.dto;
 
 import com.wheres.api.address.application.dto.NewAddressDTO;
+import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 import jakarta.validation.Valid;
@@ -15,7 +16,7 @@ public record CreateServiceRequestDTO(
         String additionalInfo,
         PriceDTO price,
         ServicePriceUnit priceUnit,
-        boolean isRemote,
+        ServiceMode mode,
         String ownerAliasName,
         UUID placeId,
         String placeAliasName,
@@ -24,5 +25,8 @@ public record CreateServiceRequestDTO(
         String contactEmail,
         boolean showProvider,
         boolean listedOnProfile,
-        List<String> photoUrls
+        List<String> photoUrls,
+        Integer experienceYears,
+        Integer sessionDurationMinutes,
+        Boolean negotiable
 ) {}

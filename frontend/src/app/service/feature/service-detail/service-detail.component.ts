@@ -8,6 +8,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ServiceApiService } from '../../data-access/service-api.service';
 import { ServiceResponse } from '../../data-access/model/service.model';
 import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
+import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/profile-mini-map.component';
 
 @Component({
   selector: 'app-service-detail',
@@ -20,7 +21,8 @@ import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.comp
     TranslateModule,
     CurrencyPipe,
     DatePipe,
-    ButtonComponent
+    ButtonComponent,
+    ProfileMiniMapComponent
   ],
   templateUrl: './service-detail.component.html',
   styleUrl: './service-detail.component.css'
@@ -53,5 +55,17 @@ export class ServiceDetailComponent implements OnInit {
 
   get priceUnitKey(): string {
     return 'service.priceUnit.' + (this.service()?.priceUnit?.toLowerCase().replace('_', '') ?? 'hourly');
+  }
+
+  get modeKey(): string {
+    return 'service.mode.' + (this.service()?.mode?.toLowerCase().replace('_', '') ?? 'onsite');
+  }
+
+  get isModeRemote(): boolean {
+    return this.service()?.mode === 'REMOTE';
+  }
+
+  get isModeInPerson(): boolean {
+    return this.service()?.mode === 'ON_SITE';
   }
 }

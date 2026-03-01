@@ -2,6 +2,7 @@ package com.wheres.api.product.infrastructure.rest;
 
 import com.wheres.api.product.application.dto.*;
 import com.wheres.api.product.application.usecase.*;
+import com.wheres.api.product.application.usecase.IncrementProductViewUseCase;
 import com.wheres.api.product.infrastructure.presenter.ProductPresenter;
 import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
@@ -28,6 +29,7 @@ public class ProductController {
     private final UploadProductPhotoUseCase uploadProductPhotoUseCase;
     private final ReorderProductPhotosUseCase reorderProductPhotosUseCase;
     private final RemoveProductPhotoUseCase removeProductPhotoUseCase;
+    private final IncrementProductViewUseCase incrementProductViewUseCase;
     private final ProductPresenter productPresenter;
 
     public ProductController(
@@ -42,6 +44,7 @@ public class ProductController {
             UploadProductPhotoUseCase uploadProductPhotoUseCase,
             ReorderProductPhotosUseCase reorderProductPhotosUseCase,
             RemoveProductPhotoUseCase removeProductPhotoUseCase,
+            IncrementProductViewUseCase incrementProductViewUseCase,
             ProductPresenter productPresenter) {
         this.createProductUseCase = createProductUseCase;
         this.getProductBySlugUseCase = getProductBySlugUseCase;
@@ -54,6 +57,7 @@ public class ProductController {
         this.uploadProductPhotoUseCase = uploadProductPhotoUseCase;
         this.reorderProductPhotosUseCase = reorderProductPhotosUseCase;
         this.removeProductPhotoUseCase = removeProductPhotoUseCase;
+        this.incrementProductViewUseCase = incrementProductViewUseCase;
         this.productPresenter = productPresenter;
     }
 
@@ -61,6 +65,12 @@ public class ProductController {
     public ResponseEntity<ProductResponseDTO> getBySlug(@PathVariable String slug) {
         var product = getProductBySlugUseCase.execute(slug);
         return ResponseEntity.ok(productPresenter.toResponseDTO(product));
+    }
+
+    @PostMapping("/public/products/{slug}/view")
+    public ResponseEntity<Void> incrementView(@PathVariable String slug) {
+        incrementProductViewUseCase.execute(slug);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/public/products")

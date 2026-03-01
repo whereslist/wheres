@@ -29,6 +29,9 @@ public class ProductPresenter {
         LocalDate createdAt = product.getCreatedAt() != null
                 ? product.getCreatedAt().atZone(ZoneId.of("America/Sao_Paulo")).toLocalDate()
                 : null;
+        LocalDate updatedAt = product.getUpdatedAt() != null
+                ? product.getUpdatedAt().atZone(ZoneId.of("America/Sao_Paulo")).toLocalDate()
+                : null;
 
         List<String> photoUrls = product.getPhotoUrls() == null ? List.of() :
                 product.getPhotoUrls().stream()
@@ -59,7 +62,11 @@ public class ProductPresenter {
                 product.getContactPhone(),
                 product.getContactEmail(),
                 photoUrls,
-                createdAt
+                createdAt,
+                updatedAt,
+                product.getViewCount(),
+                product.isNegotiable(),
+                product.getDeliveryType()
         );
     }
 

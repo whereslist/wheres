@@ -50,7 +50,7 @@ public class ServicePresenter {
                 price,
                 service.getPriceUnit(),
                 service.getStatus(),
-                service.isRemote(),
+                service.getMode() != null ? service.getMode().name() : null,
                 service.getPlaceAliasName(),
                 service.getPlaceName(),
                 service.getAddressFormatted(),
@@ -58,7 +58,11 @@ public class ServicePresenter {
                 service.getContactPhone(),
                 service.getContactEmail(),
                 photoUrls,
-                createdAt
+                createdAt,
+                service.getUpdatedAt(),
+                service.getExperienceYears(),
+                service.getSessionDurationMinutes(),
+                service.isNegotiable()
         );
     }
 

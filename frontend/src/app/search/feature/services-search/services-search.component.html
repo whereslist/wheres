@@ -38,6 +38,7 @@
         @for (result of searchResponse.results; track result.aliasName) {
           <app-service-search-card
             [result]="result"
+            [compact]="true"
             [showPreview]="false"
             (cardClick)="onCardClick($event)">
           </app-service-search-card>

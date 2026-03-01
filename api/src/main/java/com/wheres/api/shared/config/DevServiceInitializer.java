@@ -8,6 +8,7 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.service.domain.entity.Service;
+import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
 import com.wheres.api.service.domain.repository.ServiceRepository;
@@ -57,22 +58,22 @@ public class DevServiceInitializer implements CommandLineRunner {
 
     private static final NewAddressDTO CRYSTAL_COVE_CA = new NewAddressDTO(
             "USA", new BigDecimal("33.5950"), new BigDecimal("-117.8311"),
-            "CA", null, null, "Crystal Cove", null, null, null,
+            "US-CA", null, null, "Crystal Cove", null, null, null,
             "Crystal Cove, CA, USA", null, null);
 
     private static final NewAddressDTO GREENWICH_VILLAGE_NY = new NewAddressDTO(
             "USA", new BigDecimal("40.7335"), new BigDecimal("-74.0027"),
-            "NY", null, "Greenwich Village", "New York", null, null, null,
+            "US-NY", null, "Greenwich Village", "New York", null, null, null,
             "Greenwich Village, New York, NY, USA", null, null);
 
     private static final NewAddressDTO NEW_YORK_NY = new NewAddressDTO(
             "USA", new BigDecimal("40.7128"), new BigDecimal("-74.0060"),
-            "NY", null, null, "New York", null, null, null,
+            "US-NY", null, null, "New York", null, null, null,
             "New York, NY, USA", null, null);
 
     private static final NewAddressDTO SAO_PAULO_SP = new NewAddressDTO(
             "BRA", new BigDecimal("-23.5505"), new BigDecimal("-46.6333"),
-            "SP", null, null, "São Paulo", null, null, null,
+            "BR-SP", null, null, "São Paulo", null, null, null,
             "São Paulo, SP, Brasil", null, null);
 
     @Override
@@ -95,7 +96,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Mystery Investigation Consulting",
                     "Private consulting for unexplained phenomena and mystery investigations. Online or in-person sessions.",
                     "Specializing in supernatural occurrences, haunted locations, and corporate fraud. 15+ years experience with the Mystery Machine team.",
-                    new BigDecimal("150.00"), ServicePriceUnit.HOURLY, false,
+                    new BigDecimal("150.00"), ServicePriceUnit.HOURLY, ServiceMode.BOTH,
                     CRYSTAL_COVE_CA, "(11) 98765-0001", null, true);
         }
 
@@ -106,7 +107,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Academic Research & Tutoring",
                     "Expert tutoring in science, history, and research methodology. Remote sessions available worldwide.",
                     "PhD-level knowledge in cryptozoology, ancient history, and forensic science. Customized study plans for all levels.",
-                    new BigDecimal("90.00"), ServicePriceUnit.HOURLY, true,
+                    new BigDecimal("90.00"), ServicePriceUnit.HOURLY, ServiceMode.REMOTE,
                     CRYSTAL_COVE_CA, null, "velma@mysterymachine.com", true);
 
             created += create(velmaAccount.getId(),
@@ -114,7 +115,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Data Analysis & Reports",
                     "Professional data analysis, report writing, and evidence compilation for research projects.",
                     "Specialized in anomaly detection and pattern recognition. Deliverables include full written reports with citations.",
-                    new BigDecimal("800.00"), ServicePriceUnit.TOTAL,  true,
+                    new BigDecimal("800.00"), ServicePriceUnit.TOTAL, ServiceMode.REMOTE,
                     CRYSTAL_COVE_CA, null, "velma@mysterymachine.com", true);
         }
 
@@ -125,7 +126,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Acoustic Guitar Lessons",
                     "Learn folk, blues, and acoustic guitar techniques from an experienced musician. In-person or online.",
                     "Lessons tailored for beginners to advanced players. Covers fingerpicking, chord theory, songwriting basics. Flexible scheduling.",
-                    new BigDecimal("120.00"), ServicePriceUnit.PER_SESSION, false,
+                    new BigDecimal("120.00"), ServicePriceUnit.PER_SESSION, ServiceMode.BOTH,
                     GREENWICH_VILLAGE_NY, "(21) 98800-1111", null, true);
 
             created += create(dylanAccount.getId(),
@@ -133,7 +134,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Songwriting Coaching",
                     "One-on-one songwriting coaching — develop your voice, craft better lyrics, and structure compelling songs.",
                     "Monthly package includes 4 sessions + unlimited feedback via email. Portfolio review available.",
-                    new BigDecimal("400.00"), ServicePriceUnit.MONTHLY, true,
+                    new BigDecimal("400.00"), ServicePriceUnit.MONTHLY, ServiceMode.REMOTE,
                     GREENWICH_VILLAGE_NY, "(21) 98800-1111", null, true);
         }
 
@@ -144,7 +145,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Startup Mentoring Session",
                     "One-on-one mentoring for early-stage startup founders. Problem validation, growth strategy, and investor pitch review.",
                     "Author of 'Fall in Love with the Problem'. Founder of Waze. Session includes pre-call questionnaire and follow-up notes.",
-                    new BigDecimal("500.00"), ServicePriceUnit.PER_SESSION, true,
+                    new BigDecimal("500.00"), ServicePriceUnit.PER_SESSION, ServiceMode.REMOTE,
                     NEW_YORK_NY, null, "uri@levine.vc", true);
         }
 
@@ -155,7 +156,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Home Renovation & Carpentry",
                     "General carpentry, furniture assembly, and small home renovations in São Paulo.",
                     "10+ years experience with residential projects. Budget estimate provided before work begins. Available weekdays and Saturdays.",
-                    new BigDecimal("250.00"), ServicePriceUnit.DAILY, false,
+                    new BigDecimal("250.00"), ServicePriceUnit.DAILY, ServiceMode.ON_SITE,
                     SAO_PAULO_SP, "(11) 99000-0001", null, true);
         }
 
@@ -169,7 +170,7 @@ public class DevServiceInitializer implements CommandLineRunner {
     private int create(UUID ownerAccountId,
                        String slug, String title, String description,
                        String additionalInfo,
-                       BigDecimal price, ServicePriceUnit priceUnit, boolean isRemote,
+                       BigDecimal price, ServicePriceUnit priceUnit, ServiceMode mode,
                        NewAddressDTO addressDTO, String contactPhone, String contactEmail,
                        boolean showProvider) {
         var existing = serviceRepository.findBySlug(slug);
@@ -202,7 +203,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                 "BRL",
                 priceUnit,
                 ServiceStatus.ACTIVE,
-                isRemote,
+                mode,
                 null,
                 address,
                 contactPhone,
@@ -210,7 +211,11 @@ public class DevServiceInitializer implements CommandLineRunner {
                 showProvider,
                 true,
                 null,
-                null
+                null,
+                null,
+                null,
+                null,
+                false
         );
 
         Service saved = serviceRepository.save(service);

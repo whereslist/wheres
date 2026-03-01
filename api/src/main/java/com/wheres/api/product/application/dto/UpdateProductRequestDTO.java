@@ -1,6 +1,7 @@
 package com.wheres.api.product.application.dto;
 
 import com.wheres.api.address.application.dto.NewAddressDTO;
+import com.wheres.api.product.domain.model.DeliveryType;
 import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductType;
@@ -26,5 +27,7 @@ public record UpdateProductRequestDTO(
         String contactEmail,
         Boolean showSeller,
         Boolean listedOnProfile,
-        List<String> photoUrls
+        List<String> photoUrls,
+        Boolean negotiable,
+        DeliveryType deliveryType
 ) {}

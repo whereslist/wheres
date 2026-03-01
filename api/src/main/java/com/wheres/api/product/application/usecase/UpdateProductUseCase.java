@@ -18,6 +18,7 @@ import com.wheres.api.shared.exception.RecordNotFoundException;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @Service
@@ -101,6 +102,9 @@ public class UpdateProductUseCase {
         if (dto.showSeller() != null) product.setShowSeller(dto.showSeller());
         if (dto.listedOnProfile() != null) product.setListedOnProfile(dto.listedOnProfile());
         if (dto.photoUrls() != null) product.setPhotoUrls(dto.photoUrls());
+        if (dto.negotiable() != null) product.setNegotiable(dto.negotiable());
+        if (dto.deliveryType() != null) product.setDeliveryType(dto.deliveryType());
+        product.setUpdatedAt(Instant.now());
 
         Product saved = productRepository.save(product);
         eventPublisher.publishEvent(new ProductSavedEvent(saved));

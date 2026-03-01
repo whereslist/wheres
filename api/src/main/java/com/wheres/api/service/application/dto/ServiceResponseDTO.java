@@ -6,6 +6,7 @@ import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -20,7 +21,7 @@ public record ServiceResponseDTO(
         PriceDTO price,
         ServicePriceUnit priceUnit,
         ServiceStatus status,
-        boolean isRemote,
+        String mode,
         String placeAliasName,
         String placeName,
         String addressFormatted,
@@ -28,5 +29,9 @@ public record ServiceResponseDTO(
         String contactPhone,
         String contactEmail,
         List<String> photoUrls,
-        LocalDate createdAt
+        LocalDate createdAt,
+        Instant updatedAt,
+        Integer experienceYears,
+        Integer sessionDurationMinutes,
+        boolean negotiable
 ) {}

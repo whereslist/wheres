@@ -90,7 +90,7 @@ public class CreateServiceUseCase {
                 currency,
                 dto.priceUnit() != null ? dto.priceUnit() : ServicePriceUnit.HOURLY,
                 ServiceStatus.ACTIVE,
-                dto.isRemote(),
+                dto.mode(),
                 place,
                 address,
                 dto.contactPhone(),
@@ -98,7 +98,11 @@ public class CreateServiceUseCase {
                 dto.showProvider(),
                 dto.listedOnProfile(),
                 dto.photoUrls(),
-                null
+                null,
+                null,
+                dto.experienceYears(),
+                dto.sessionDurationMinutes(),
+                dto.negotiable() != null && dto.negotiable()
         );
 
         Service saved = serviceRepository.save(service);

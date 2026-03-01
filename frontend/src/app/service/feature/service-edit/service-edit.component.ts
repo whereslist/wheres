@@ -137,12 +137,13 @@ export class ServiceEditComponent implements OnInit {
           validators: [{ type: 'required' }],
         },
         {
-          name: 'isRemote',
+          name: 'mode',
           type: 'toggle-group',
           label: this.translate.instant('service.form.modality'),
           options: [
-            { value: 'false', label: this.translate.instant('service.modality.inPerson') },
-            { value: 'true', label: this.translate.instant('service.modality.remote') },
+            { value: 'ON_SITE', label: this.translate.instant('service.modality.inPerson') },
+            { value: 'REMOTE', label: this.translate.instant('service.modality.remote') },
+            { value: 'BOTH', label: this.translate.instant('service.modality.both') },
           ],
           validators: [{ type: 'required' }],
         },
@@ -153,13 +154,13 @@ export class ServiceEditComponent implements OnInit {
   get listingData() {
     const s = this.service();
     if (!s) return undefined;
-    return { priceUnit: s.priceUnit ?? 'HOURLY', isRemote: String(s.isRemote) };
+    return { priceUnit: s.priceUnit ?? 'HOURLY', mode: s.mode ?? 'ON_SITE' };
   }
 
   saveListing = (data: any): Observable<any> => {
     const dto: UpdateServiceDto = {
       priceUnit: data.priceUnit,
-      isRemote: data.isRemote === 'true' || data.isRemote === true,
+      mode: data.mode || 'ON_SITE',
     };
     return this.serviceApiService.update(this.slug, dto).pipe(
       tap(updated => this.service.set(updated))

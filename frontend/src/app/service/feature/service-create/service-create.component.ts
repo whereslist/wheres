@@ -65,13 +65,14 @@ export class ServiceCreateComponent {
           validators: [{ type: 'required' }],
         },
         {
-          name: 'isRemote',
+          name: 'mode',
           type: 'toggle-group',
           label: this.translate.instant('service.form.modality'),
-          defaultValue: 'false',
+          defaultValue: 'ON_SITE',
           options: [
-            { value: 'false', label: this.translate.instant('service.modality.inPerson') },
-            { value: 'true', label: this.translate.instant('service.modality.remote') },
+            { value: 'ON_SITE', label: this.translate.instant('service.modality.inPerson') },
+            { value: 'REMOTE', label: this.translate.instant('service.modality.remote') },
+            { value: 'BOTH', label: this.translate.instant('service.modality.both') },
           ],
           validators: [{ type: 'required' }],
         },
@@ -246,7 +247,7 @@ export class ServiceCreateComponent {
         ? { price: priceAmount, currency: data.priceCurrency || 'BRL' }
         : undefined,
       priceUnit: data.priceUnit || 'HOURLY',
-      isRemote: data.isRemote === 'true' || data.isRemote === true,
+      mode: data.mode || 'ON_SITE',
       placeAliasName,
       address: addressDto,
       contactPhone: data.contactPhone || undefined,

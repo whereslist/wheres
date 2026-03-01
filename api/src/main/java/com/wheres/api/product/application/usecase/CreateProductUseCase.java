@@ -101,7 +101,8 @@ public class CreateProductUseCase {
                 dto.showSeller(),
                 dto.listedOnProfile(),
                 dto.photoUrls(),
-                null
+                null,
+                null, 0L, dto.negotiable() != null && dto.negotiable(), dto.deliveryType()
         );
 
         Product saved = productRepository.save(product);

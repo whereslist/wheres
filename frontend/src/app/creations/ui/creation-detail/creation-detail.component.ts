@@ -182,7 +182,7 @@ export class CreationDetailComponent implements OnInit {
       description: s.description ?? undefined,
       subtitle: s.addressFormatted ?? undefined,
       status: s.status === 'ACTIVE' ? 'active' : 'inactive',
-      badge: s.isRemote ? 'Remoto' : 'Presencial'
+      badge: s.mode === 'REMOTE' ? 'Remoto' : s.mode === 'BOTH' ? 'Remoto/Presencial' : 'Presencial'
     }));
 
     return {

@@ -25,6 +25,6 @@ public class ServiceDocument {
     private String currency;
     private String priceUnit;   // TOTAL | HOURLY | DAILY | MONTHLY | PER_SESSION
     private String status;      // ACTIVE | PAUSED
-    private boolean isRemote;
+    private String mode;        // REMOTE | ON_SITE | BOTH
     private String locationLabel;
 }

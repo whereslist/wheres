@@ -21,7 +21,6 @@
   height: 48px;
 }
 
-/* Header with back button */
 .page-header {
   display: flex;
   align-items: center;
@@ -44,7 +43,6 @@
   max-width: 600px;
 }
 
-/* Photos */
 .photos-section {
   display: flex;
   flex-direction: column;
@@ -117,7 +115,6 @@
   border-color: #f99c57;
 }
 
-/* Info section */
 .info-section {
   display: flex;
   flex-direction: column;
@@ -176,8 +173,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 16px;
-  color: #444;
+  font-size: 14px;
+  color: #555;
 }
 
 .meta-item mat-icon {
@@ -185,6 +182,35 @@
   width: 17px;
   height: 17px;
   color: #555;
+}
+
+.facts-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #f0f0f0;
+  color: #444;
+}
+
+.fact-chip mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.negotiable-chip {
+  background: #e8f5e9;
+  color: #2e7d32;
 }
 
 .description-section h3 {
@@ -202,7 +228,6 @@
   white-space: pre-wrap;
 }
 
-/* Contact box */
 .contact-box {
   border: 1px solid #e8e8e8;
   border-radius: 10px;
@@ -224,7 +249,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 16px;
+  font-size: 15px;
   color: #1a6abf;
   text-decoration: none;
   font-weight: 500;
@@ -242,10 +267,10 @@
   height: 18px;
 }
 
-/* Additional info block (below photo/info grid) */
 .additional-info-section {
   margin-top: 28px;
   padding-top: 20px;
+  border-top: 1px solid #eee;
 }
 
 .additional-info-section h3 {
@@ -258,13 +283,12 @@
 
 .additional-info-text {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
   color: #444;
   line-height: 1.7;
   white-space: pre-wrap;
 }
 
-/* Responsive */
 @media (max-width: 700px) {
   .layout {
     grid-template-columns: 1fr;

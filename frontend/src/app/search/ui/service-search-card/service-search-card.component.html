@@ -22,10 +22,10 @@
         <span class="service-price negotiable">{{ 'product.noPrice' | translate }}</span>
       }
     </div>
-    @if (isRemote != null) {
-      <span class="modality-badge" [class.remote]="isRemote">
-        <mat-icon>{{ isRemote ? 'wifi' : 'place' }}</mat-icon>
-        {{ (isRemote ? 'service.remote' : 'service.presential') | translate }}
+    @if (serviceMode != null) {
+      <span class="modality-badge" [class.remote]="serviceMode === 'REMOTE'" [class.both]="serviceMode === 'BOTH'">
+        <mat-icon>{{ serviceMode === 'REMOTE' ? 'wifi' : serviceMode === 'BOTH' ? 'sync_alt' : 'place' }}</mat-icon>
+        {{ (serviceMode === 'REMOTE' ? 'service.remote' : serviceMode === 'BOTH' ? 'service.modality.both' : 'service.presential') | translate }}
       </span>
     }
     @if (isPaused) {

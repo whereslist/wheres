@@ -4,6 +4,7 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
 import lombok.*;
@@ -35,7 +36,7 @@ public class Service {
     private ServicePriceUnit priceUnit;
     private ServiceStatus status;
 
-    private boolean isRemote;
+    private ServiceMode mode;
 
     private Place place;
     private Address address;
@@ -49,6 +50,10 @@ public class Service {
     private List<String> photoUrls;
 
     private Instant createdAt;
+    private Instant updatedAt;
+    private Integer experienceYears;
+    private Integer sessionDurationMinutes;
+    private boolean negotiable;
 
     public Service(
             UUID id,
@@ -62,7 +67,7 @@ public class Service {
             String currency,
             ServicePriceUnit priceUnit,
             ServiceStatus status,
-            boolean isRemote,
+            ServiceMode mode,
             Place place,
             Address address,
             String contactPhone,
@@ -70,7 +75,11 @@ public class Service {
             boolean showProvider,
             boolean listedOnProfile,
             List<String> photoUrls,
-            Instant createdAt) {
+            Instant createdAt,
+            Instant updatedAt,
+            Integer experienceYears,
+            Integer sessionDurationMinutes,
+            boolean negotiable) {
 
         if (ownerAccountId == null) throw new IllegalArgumentException("ownerAccountId cannot be null");
         if (ownerAlias == null) throw new IllegalArgumentException("ownerAlias cannot be null");
@@ -87,7 +96,7 @@ public class Service {
         this.currency = currency != null ? currency : "BRL";
         this.priceUnit = priceUnit != null ? priceUnit : ServicePriceUnit.HOURLY;
         this.status = status != null ? status : ServiceStatus.ACTIVE;
-        this.isRemote = isRemote;
+        this.mode = mode != null ? mode : ServiceMode.ON_SITE;
         this.place = place;
         this.address = address;
         this.contactPhone = contactPhone;
@@ -96,6 +105,10 @@ public class Service {
         this.listedOnProfile = listedOnProfile;
         this.photoUrls = photoUrls != null ? photoUrls : List.of();
         this.createdAt = createdAt != null ? createdAt : Instant.now();
+        this.updatedAt = updatedAt != null ? updatedAt : this.createdAt;
+        this.experienceYears = experienceYears;
+        this.sessionDurationMinutes = sessionDurationMinutes;
+        this.negotiable = negotiable;
     }
 
     public String getOwnerAliasName() {
