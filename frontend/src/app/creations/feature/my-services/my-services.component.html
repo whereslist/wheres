@@ -8,99 +8,100 @@
     </div>
     <p class="header-subtitle">
       @if (isLoading) {
-        {{ 'creation.myServices.loading' | translate }}
+      {{ 'creation.myServices.loading' | translate }}
       } @else {
-        {{ services.length }} {{ services.length === 1 ? ('creation.myServices.service' | translate) : ('creation.myServices.services' | translate) }}
+      {{ services.length }} {{ services.length === 1 ? ('creation.myServices.service' | translate) :
+      ('creation.myServices.services' | translate) }}
       }
     </p>
   </header>
 
   @if (!isLoading && services.length > 0) {
-    <div class="filters-bar">
-      <div class="filter-group">
-        <button mat-stroked-button [matMenuTriggerFor]="sortMenu" class="filter-button">
-          <mat-icon>sort</mat-icon>
-          {{ getSortLabel() }}
-          <mat-icon>expand_more</mat-icon>
+  <div class="filters-bar">
+    <div class="filter-group">
+      <button mat-stroked-button [matMenuTriggerFor]="sortMenu" class="filter-button">
+        <mat-icon>sort</mat-icon>
+        {{ getSortLabel() }}
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #sortMenu="matMenu">
+        <button mat-menu-item (click)="onSortChange('recent')">
+          <mat-icon>{{ sortBy === 'recent' ? 'check' : '' }}</mat-icon>
+          {{ 'creation.myServices.recent' | translate }}
         </button>
-        <mat-menu #sortMenu="matMenu">
-          <button mat-menu-item (click)="onSortChange('recent')">
-            <mat-icon>{{ sortBy === 'recent' ? 'check' : '' }}</mat-icon>
-            {{ 'creation.myServices.recent' | translate }}
-          </button>
-          <button mat-menu-item (click)="onSortChange('name')">
-            <mat-icon>{{ sortBy === 'name' ? 'check' : '' }}</mat-icon>
-            {{ 'creation.myServices.name' | translate }}
-          </button>
-          <button mat-menu-item (click)="onSortChange('price')">
-            <mat-icon>{{ sortBy === 'price' ? 'check' : '' }}</mat-icon>
-            {{ 'creation.myServices.price' | translate }}
-          </button>
-        </mat-menu>
-
-        <button mat-stroked-button [matMenuTriggerFor]="filterMenu" class="filter-button">
-          <mat-icon>filter_list</mat-icon>
-          {{ getFilterLabel() }}
-          <mat-icon>expand_more</mat-icon>
+        <button mat-menu-item (click)="onSortChange('name')">
+          <mat-icon>{{ sortBy === 'name' ? 'check' : '' }}</mat-icon>
+          {{ 'creation.myServices.name' | translate }}
         </button>
-        <mat-menu #filterMenu="matMenu">
-          <button mat-menu-item (click)="onFilterChange('all')">
-            <mat-icon>{{ filterStatus === 'all' ? 'check' : '' }}</mat-icon>
-            {{ 'creation.myServices.all' | translate }}
-          </button>
-          <button mat-menu-item (click)="onFilterChange('active')">
-            <mat-icon>{{ filterStatus === 'active' ? 'check' : '' }}</mat-icon>
-            {{ 'service.status.active' | translate }}
-          </button>
-          <button mat-menu-item (click)="onFilterChange('paused')">
-            <mat-icon>{{ filterStatus === 'paused' ? 'check' : '' }}</mat-icon>
-            {{ 'service.status.paused' | translate }}
-          </button>
-        </mat-menu>
+        <button mat-menu-item (click)="onSortChange('price')">
+          <mat-icon>{{ sortBy === 'price' ? 'check' : '' }}</mat-icon>
+          {{ 'creation.myServices.price' | translate }}
+        </button>
+      </mat-menu>
 
-        <a mat-flat-button color="primary" routerLink="/create/service" class="new-btn">
-          <mat-icon>add</mat-icon>
-          {{ 'creation.myServices.new' | translate }}
-        </a>
-      </div>
+      <button mat-stroked-button [matMenuTriggerFor]="filterMenu" class="filter-button">
+        <mat-icon>filter_list</mat-icon>
+        {{ getFilterLabel() }}
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #filterMenu="matMenu">
+        <button mat-menu-item (click)="onFilterChange('all')">
+          <mat-icon>{{ filterStatus === 'all' ? 'check' : '' }}</mat-icon>
+          {{ 'creation.myServices.all' | translate }}
+        </button>
+        <button mat-menu-item (click)="onFilterChange('active')">
+          <mat-icon>{{ filterStatus === 'active' ? 'check' : '' }}</mat-icon>
+          {{ 'service.status.active' | translate }}
+        </button>
+        <button mat-menu-item (click)="onFilterChange('paused')">
+          <mat-icon>{{ filterStatus === 'paused' ? 'check' : '' }}</mat-icon>
+          {{ 'service.status.paused' | translate }}
+        </button>
+      </mat-menu>
+
+      <a mat-flat-button color="primary" routerLink="/create/service" class="new-btn">
+        <mat-icon>add</mat-icon>
+        {{ 'creation.myServices.new' | translate }}
+      </a>
     </div>
+  </div>
   }
 
   @if (isLoading) {
-    <div class="loading-container">
-      <mat-spinner diameter="48"></mat-spinner>
-    </div>
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
   }
 
   @if (!isLoading && filtered.length === 0) {
-    <div class="empty-state">
-      <div class="empty-icon"><mat-icon>build</mat-icon></div>
-      @if (filterStatus !== 'all') {
-        <h2>{{ 'creation.myServices.noResults' | translate }}</h2>
-        <button mat-stroked-button (click)="onFilterChange('all')">
-          {{ 'creation.myServices.clearFilters' | translate }}
-        </button>
-      } @else {
-        <h2>{{ 'creation.myServices.empty' | translate }}</h2>
-        <p>{{ 'creation.myServices.emptyHint' | translate }}</p>
-        <a mat-flat-button color="primary" routerLink="/create/service">
-          <mat-icon>add</mat-icon>
-          {{ 'creation.myServices.new' | translate }}
-        </a>
-      }
-    </div>
+  <div class="empty-state">
+    <div class="empty-icon"><mat-icon>star</mat-icon></div>
+    @if (filterStatus !== 'all') {
+    <h2>{{ 'creation.myServices.noResults' | translate }}</h2>
+    <button mat-stroked-button (click)="onFilterChange('all')">
+      {{ 'creation.myServices.clearFilters' | translate }}
+    </button>
+    } @else {
+    <h2>{{ 'creation.myServices.empty' | translate }}</h2>
+    <p>{{ 'creation.myServices.emptyHint' | translate }}</p>
+    <a mat-flat-button color="primary" routerLink="/create/service">
+      <mat-icon>add</mat-icon>
+      {{ 'creation.myServices.new' | translate }}
+    </a>
+    }
+  </div>
   }
 
   @if (!isLoading && filtered.length > 0) {
-    <div class="cards-grid">
-      @for (service of filtered; track service.slug) {
-        <div class="service-wrapper">
-          <app-service-card [service]="service" (click)="onCardClick(service)"></app-service-card>
-          <button mat-icon-button class="edit-btn" (click)="$event.stopPropagation(); onEditClick(service)">
-            <mat-icon>edit</mat-icon>
-          </button>
-        </div>
-      }
+  <div class="cards-grid">
+    @for (service of filtered; track service.slug) {
+    <div class="service-wrapper">
+      <app-service-card [service]="service" (click)="onCardClick(service)"></app-service-card>
+      <button mat-icon-button class="edit-btn" (click)="$event.stopPropagation(); onEditClick(service)">
+        <mat-icon>edit</mat-icon>
+      </button>
     </div>
+    }
+  </div>
   }
 </div>

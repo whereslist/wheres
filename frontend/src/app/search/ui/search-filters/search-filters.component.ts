@@ -47,7 +47,8 @@ export class SearchFiltersComponent {
       { label: this.translate.instant('search.filters.places'), value: 'place', icon: 'location_on' },
       { label: this.translate.instant('search.filters.events'), value: 'event', icon: 'event' },
       { label: this.translate.instant('search.filters.people'), value: 'person', icon: 'person' },
-      { label: this.translate.instant('search.filters.services'), value: 'service', icon: 'build' }
+      { label: this.translate.instant('search.filters.products'), value: 'product', icon: 'storefront' },
+      { label: this.translate.instant('search.filters.services'), value: 'service', icon: 'star' }
     ];
   }
 

@@ -1016,7 +1016,8 @@
     },
     "modality": {
       "inPerson": "Presencial",
-      "remote": "Remoto / Online"
+      "remote": "Remoto / Online",
+      "both": "Presencial e Online"
     },
     "mode": {
       "label": "Modalidade",

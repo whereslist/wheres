@@ -317,6 +317,7 @@
       "places": "Places",
       "events": "Events",
       "people": "People",
+      "products": "Market",
       "services": "Services",
       "relevance": "Relevance",
       "name": "Name",
@@ -1017,7 +1018,8 @@
     },
     "modality": {
       "inPerson": "In person",
-      "remote": "Remote"
+      "remote": "Remote",
+      "both": "Remote & In person"
     },
     "mode": {
       "label": "Modality",

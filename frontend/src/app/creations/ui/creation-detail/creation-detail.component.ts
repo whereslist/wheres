@@ -187,7 +187,7 @@ export class CreationDetailComponent implements OnInit {
 
     return {
       title: 'creation.detail.myServices',
-      icon: 'build',
+      icon: 'star',
       type: 'services',
       items: items.slice(0, this.MAX_VISIBLE_ITEMS),
       originalItems: services,

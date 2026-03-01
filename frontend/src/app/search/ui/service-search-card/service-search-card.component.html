@@ -1,38 +1,33 @@
-<app-search-card-base
-  [result]="result"
-  [compact]="compact"
-  [showPreviewButton]="showPreview"
-  [entityColor]="serviceColor"
-  [showAlias]="false"
-  [showEntityBadge]="showEntityBadge"
-  (cardClick)="onCardClick($event)"
+<app-search-card-base [result]="result" [compact]="compact" [showPreviewButton]="showPreview"
+  [entityColor]="serviceColor" [showAlias]="false" [showEntityBadge]="showEntityBadge" (cardClick)="onCardClick($event)"
   (previewClick)="onPreviewClick($event)">
 
   <!-- Service-specific details -->
   <div card-details class="service-details">
     <div class="service-quick-info">
       @if (price != null) {
-        <span class="service-price">
-          {{ price | currency:'BRL':'symbol':'1.0-2' }}
-        </span>
-        @if (priceUnit) {
-          <span class="price-unit">/ {{ priceUnitKey | translate }}</span>
-        }
+      <span class="service-price">
+        {{ price | currency:'BRL':'symbol':'1.0-2' }}
+      </span>
+      @if (priceUnit) {
+      <span class="price-unit">/ {{ priceUnitKey | translate }}</span>
+      }
       } @else {
-        <span class="service-price negotiable">{{ 'product.noPrice' | translate }}</span>
+      <span class="service-price negotiable">{{ 'product.noPrice' | translate }}</span>
       }
     </div>
     @if (serviceMode != null) {
-      <span class="modality-badge" [class.remote]="serviceMode === 'REMOTE'" [class.both]="serviceMode === 'BOTH'">
-        <mat-icon>{{ serviceMode === 'REMOTE' ? 'wifi' : serviceMode === 'BOTH' ? 'sync_alt' : 'place' }}</mat-icon>
-        {{ (serviceMode === 'REMOTE' ? 'service.remote' : serviceMode === 'BOTH' ? 'service.modality.both' : 'service.presential') | translate }}
-      </span>
+    <span class="modality-badge" [class.remote]="serviceMode === 'REMOTE'" [class.both]="serviceMode === 'BOTH'">
+      <mat-icon>{{ serviceMode === 'REMOTE' ? 'wifi' : serviceMode === 'BOTH' ? 'sync_alt' : 'place' }}</mat-icon>
+      {{ (serviceMode === 'REMOTE' ? 'service.modality.remote' : serviceMode === 'BOTH' ? 'service.modality.both' :
+      'service.modality.inPerson') | translate }}
+    </span>
     }
     @if (isPaused) {
-      <span class="status-badge paused">
-        <mat-icon>pause_circle</mat-icon>
-        {{ 'service.status.paused' | translate }}
-      </span>
+    <span class="status-badge paused">
+      <mat-icon>pause_circle</mat-icon>
+      {{ 'service.status.paused' | translate }}
+    </span>
     }
   </div>
 </app-search-card-base>

@@ -3,72 +3,58 @@
   <div class="search-section">
     <div class="compact-search">
       <mat-icon class="search-icon">search</mat-icon>
-      <input
-        type="text"
-        [(ngModel)]="query"
-        [placeholder]="'search.services.placeholder' | translate"
-        class="search-input"
-        (keyup.enter)="onSearch()">
+      <input type="text" [(ngModel)]="query" [placeholder]="'search.services.placeholder' | translate"
+        class="search-input" (keyup.enter)="onSearch()">
       @if (query) {
-        <button mat-icon-button class="clear-btn" (click)="clearSearch()">
-          <mat-icon>close</mat-icon>
-        </button>
+      <button mat-icon-button class="clear-btn" (click)="clearSearch()">
+        <mat-icon>close</mat-icon>
+      </button>
       }
     </div>
   </div>
 
   <!-- Filters -->
-  <app-search-filters
-    [currentFilter]="currentFilter"
-    [showEntityTypeFilter]="false"
+  <app-search-filters [currentFilter]="currentFilter" [showEntityTypeFilter]="false"
     (filterChange)="onFilterChange($event)">
   </app-search-filters>
 
   <!-- Results -->
   @if (isLoading) {
-    <div class="loading-state">
-      <mat-icon class="loading-icon">hourglass_empty</mat-icon>
-      <p>{{ 'search.services.searching' | translate }}</p>
-    </div>
+  <div class="loading-state">
+    <mat-icon class="loading-icon">hourglass_empty</mat-icon>
+    <p>{{ 'search.services.searching' | translate }}</p>
+  </div>
   } @else if (searchResponse.results.length > 0) {
-    <div class="results-section">
-      <p class="result-count">{{ searchResponse.totalHits }} {{ 'search.services.found' | translate }}</p>
+  <div class="results-section">
+    <p class="result-count">{{ searchResponse.totalHits }} {{ 'search.services.found' | translate }}</p>
 
-      <div class="results-grid">
-        @for (result of searchResponse.results; track result.aliasName) {
-          <app-service-search-card
-            [result]="result"
-            [compact]="true"
-            [showPreview]="false"
-            (cardClick)="onCardClick($event)">
-          </app-service-search-card>
-        }
-      </div>
-
-      @if (searchResponse.totalHits > pageSize) {
-        <div class="pagination-container">
-          <mat-paginator
-            [length]="searchResponse.totalHits"
-            [pageSize]="pageSize"
-            [pageIndex]="currentPage"
-            [pageSizeOptions]="[12, 24, 48]"
-            [hidePageSize]="true"
-            (page)="onPageChange($event)"
-            aria-label="Selecionar página">
-          </mat-paginator>
-        </div>
+    <div class="results-grid">
+      @for (result of searchResponse.results; track result.aliasName) {
+      <app-service-search-card [result]="result" [compact]="true" [showPreview]="false"
+        (cardClick)="onCardClick($event)">
+      </app-service-search-card>
       }
     </div>
+
+    @if (searchResponse.totalHits > pageSize) {
+    <div class="pagination-container">
+      <mat-paginator [length]="searchResponse.totalHits" [pageSize]="pageSize" [pageIndex]="currentPage"
+        [pageSizeOptions]="[12, 24, 48]" [hidePageSize]="true" (page)="onPageChange($event)"
+        aria-label="Selecionar página">
+      </mat-paginator>
+    </div>
+    }
+  </div>
   } @else if (query) {
-    <div class="empty-state">
-      <mat-icon class="empty-icon">work_off</mat-icon>
-      <p>{{ 'search.services.noResults' | translate }} "{{ query }}"</p>
-    </div>
+  <div class="empty-state">
+    <mat-icon class="empty-icon">work_off</mat-icon>
+    <p>{{ 'search.services.noResults' | translate }} "{{ query }}"</p>
+  </div>
   } @else {
-    <div class="initial-state">
-      <mat-icon class="initial-icon">build</mat-icon>
-      <p>{{ 'search.services.explore' | translate }}</p>
-      <span class="hint">{{ 'search.services.useSearch' | translate }}</span>
-    </div>
+  <div class="initial-state">
+    <mat-icon class="initial-icon">star</mat-icon>
+    <p>{{ 'search.services.explore' | translate }}</p>
+    <span class="hint">{{ 'search.services.useSearch' | translate }}</span>
+  </div>
   }
 </div>
