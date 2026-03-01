@@ -993,7 +993,7 @@
       "sectionProfile": "Public profile",
       "publishAs": "Choose which profile this product belongs to:",
       "profilePerson": "Personal profile",
-      "profilePlace": "Establishment",
+      "profilePlace": "Place",
       "profileEvent": "Event",
       "profileSaveSuccess": "Profile updated."
     }
@@ -1076,7 +1076,7 @@
       "sectionProfile": "Public profile",
       "publishAs": "Choose which profile this service belongs to:",
       "profilePerson": "Personal profile",
-      "profilePlace": "Establishment",
+      "profilePlace": "Place",
       "profileEvent": "Event",
       "profileSaveSuccess": "Profile updated."
     }

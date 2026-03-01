@@ -991,7 +991,7 @@
       "sectionProfile": "Perfil público",
       "publishAs": "Escolha em qual perfil este produto pertence:",
       "profilePerson": "Perfil pessoal",
-      "profilePlace": "Estabelecimento",
+      "profilePlace": "Lugar",
       "profileEvent": "Evento",
       "profileSaveSuccess": "Perfil atualizado."
     }
@@ -1074,7 +1074,7 @@
       "sectionProfile": "Perfil público",
       "publishAs": "Escolha em qual perfil este serviço pertence:",
       "profilePerson": "Perfil pessoal",
-      "profilePlace": "Estabelecimento",
+      "profilePlace": "Lugar",
       "profileEvent": "Evento",
       "profileSaveSuccess": "Perfil atualizado."
     }
