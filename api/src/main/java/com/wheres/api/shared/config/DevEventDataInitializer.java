@@ -744,7 +744,24 @@ public class DevEventDataInitializer implements CommandLineRunner {
             com.wheres.api.account.domain.entity.Account owner, Place place,
             EventType eventType, EventStatus status,
             LocalDateTime startDate, LocalDateTime endDate, Integer capacity, String parentAliasName) {
-        if (eventRepository.findByAliasName(aliasName).isPresent()) return null;
+        var existingOpt = eventRepository.findByAliasName(aliasName);
+        if (existingOpt.isPresent()) {
+            var existing = existingOpt.get();
+            try {
+                var profile = existing.getProfile();
+                if (profile != null && (profile.getPhotoUrl() == null || profile.getPhotoUrl().isBlank())) {
+                    java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("events", aliasName, existing.getId(), "profile-photos");
+                    if (!photos.isEmpty()) {
+                        existing.getProfile().setPhotoUrl(photos.get(0));
+                        eventRepository.save(existing);
+                        logger.info("Attached seeded photo to existing child event {}", aliasName);
+                    }
+                }
+            } catch (Exception e) {
+                logger.warn("Failed to attach seeded photo for existing child event {}: {}", aliasName, e.getMessage());
+            }
+            return null;
+        }
         Alias alias = Alias.builder().aliasName(aliasName).aliasType(AliasType.EVENT).build();
         Profile profile = new Profile();
         profile.setName(name);
@@ -760,7 +777,12 @@ public class DevEventDataInitializer implements CommandLineRunner {
                 .parentApproved(true)
                 .build();
         Event saved = eventRepository.save(event);
-        logger.info("Created child event: @{} → parent @{}", aliasName, parentAliasName);
+        java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("events", aliasName, saved.getId(), "profile-photos");
+        if (!photos.isEmpty()) {
+            saved.getProfile().setPhotoUrl(photos.get(0));
+            saved = eventRepository.save(saved);
+        }
+        logger.info("Created child event: @{} → parent @{} (photos={})", aliasName, parentAliasName, photos.size());
         return saved;
     }
 
@@ -768,7 +790,22 @@ public class DevEventDataInitializer implements CommandLineRunner {
                                     Account owner, Place place, EventType eventType,
                                     EventStatus status, LocalDateTime startDate,
                                     LocalDateTime endDate, Integer capacity) {
-        if (eventRepository.findByAliasName(aliasName).isPresent()) {
+        var existingOpt = eventRepository.findByAliasName(aliasName);
+        if (existingOpt.isPresent()) {
+            var existing = existingOpt.get();
+            try {
+                var profile = existing.getProfile();
+                if (profile != null && (profile.getPhotoUrl() == null || profile.getPhotoUrl().isBlank())) {
+                    java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("events", aliasName, existing.getId(), "profile-photos");
+                    if (!photos.isEmpty()) {
+                        existing.getProfile().setPhotoUrl(photos.get(0));
+                        eventRepository.save(existing);
+                        logger.info("Attached seeded photo to existing event {}", aliasName);
+                    }
+                }
+            } catch (Exception e) {
+                logger.warn("Failed to attach seeded photo for existing event {}: {}", aliasName, e.getMessage());
+            }
             return null;
         }
         Alias alias = Alias.builder()
@@ -806,7 +843,22 @@ public class DevEventDataInitializer implements CommandLineRunner {
     private Event createOnlineEvent(String aliasName, String name, String description,
                                    Account owner, EventType eventType, EventStatus status,
                                    LocalDateTime startDate, LocalDateTime endDate, Integer capacity) {
-        if (eventRepository.findByAliasName(aliasName).isPresent()) {
+        var existingOpt = eventRepository.findByAliasName(aliasName);
+        if (existingOpt.isPresent()) {
+            var existing = existingOpt.get();
+            try {
+                var profile = existing.getProfile();
+                if (profile != null && (profile.getPhotoUrl() == null || profile.getPhotoUrl().isBlank())) {
+                    java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("events", aliasName, existing.getId(), "profile-photos");
+                    if (!photos.isEmpty()) {
+                        existing.getProfile().setPhotoUrl(photos.get(0));
+                        eventRepository.save(existing);
+                        logger.info("Attached seeded photo to existing online event {}", aliasName);
+                    }
+                }
+            } catch (Exception e) {
+                logger.warn("Failed to attach seeded photo for existing online event {}: {}", aliasName, e.getMessage());
+            }
             return null;
         }
         Alias alias = Alias.builder()
@@ -844,7 +896,22 @@ public class DevEventDataInitializer implements CommandLineRunner {
                                         String formattedAddress, EventType eventType,
                                         EventStatus status, LocalDateTime startDate,
                                         LocalDateTime endDate, Integer capacity) {
-        if (eventRepository.findByAliasName(aliasName).isPresent()) {
+        var existingOpt = eventRepository.findByAliasName(aliasName);
+        if (existingOpt.isPresent()) {
+            var existing = existingOpt.get();
+            try {
+                var profile = existing.getProfile();
+                if (profile != null && (profile.getPhotoUrl() == null || profile.getPhotoUrl().isBlank())) {
+                    java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("events", aliasName, existing.getId(), "profile-photos");
+                    if (!photos.isEmpty()) {
+                        existing.getProfile().setPhotoUrl(photos.get(0));
+                        eventRepository.save(existing);
+                        logger.info("Attached seeded photo to existing event with address {}", aliasName);
+                    }
+                }
+            } catch (Exception e) {
+                logger.warn("Failed to attach seeded photo for existing event with address {}: {}", aliasName, e.getMessage());
+            }
             return null;
         }
         Alias alias = Alias.builder()
@@ -1208,7 +1275,22 @@ public class DevEventDataInitializer implements CommandLineRunner {
                                    EventType eventType, EventStatus status,
                                    LocalDateTime startDate, LocalDateTime endDate,
                                    Integer capacity, String parentAliasName) {
-        if (eventRepository.findByAliasName(aliasName).isPresent()) {
+        var existingOpt = eventRepository.findByAliasName(aliasName);
+        if (existingOpt.isPresent()) {
+            var existing = existingOpt.get();
+            try {
+                var profile = existing.getProfile();
+                if (profile != null && (profile.getPhotoUrl() == null || profile.getPhotoUrl().isBlank())) {
+                    java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("events", aliasName, existing.getId(), "profile-photos");
+                    if (!photos.isEmpty()) {
+                        existing.getProfile().setPhotoUrl(photos.get(0));
+                        eventRepository.save(existing);
+                        logger.info("Attached seeded photo to existing child event {}", aliasName);
+                    }
+                }
+            } catch (Exception e) {
+                logger.warn("Failed to attach seeded photo for existing child event {}: {}", aliasName, e.getMessage());
+            }
             return null;
         }
         Alias alias = Alias.builder().aliasName(aliasName).aliasType(AliasType.EVENT).build();
@@ -1235,7 +1317,12 @@ public class DevEventDataInitializer implements CommandLineRunner {
                 .build();
 
         Event saved = eventRepository.save(event);
-        logger.info("Created child event: @{} → parent @{}", aliasName, parentAliasName);
+        java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("events", aliasName, saved.getId(), "profile-photos");
+        if (!photos.isEmpty()) {
+            saved.getProfile().setPhotoUrl(photos.get(0));
+            saved = eventRepository.save(saved);
+        }
+        logger.info("Created child event: @{} → parent @{} (photos={})", aliasName, parentAliasName, photos.size());
         return saved;
     }
 
@@ -1248,7 +1335,22 @@ public class DevEventDataInitializer implements CommandLineRunner {
                                     EventType eventType, EventStatus status,
                                     LocalDateTime startDate, LocalDateTime endDate,
                                     Integer capacity, VinculationMode vinculationMode) {
-        if (eventRepository.findByAliasName(aliasName).isPresent()) {
+        var existingOpt = eventRepository.findByAliasName(aliasName);
+        if (existingOpt.isPresent()) {
+            var existing = existingOpt.get();
+            try {
+                var profile = existing.getProfile();
+                if (profile != null && (profile.getPhotoUrl() == null || profile.getPhotoUrl().isBlank())) {
+                    java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("events", aliasName, existing.getId(), "profile-photos");
+                    if (!photos.isEmpty()) {
+                        existing.getProfile().setPhotoUrl(photos.get(0));
+                        eventRepository.save(existing);
+                        logger.info("Attached seeded photo to existing parent event {}", aliasName);
+                    }
+                }
+            } catch (Exception e) {
+                logger.warn("Failed to attach seeded photo for existing parent event {}: {}", aliasName, e.getMessage());
+            }
             return null;
         }
         Alias alias = Alias.builder().aliasName(aliasName).aliasType(AliasType.EVENT).build();
@@ -1274,7 +1376,12 @@ public class DevEventDataInitializer implements CommandLineRunner {
                 .build();
 
         Event saved = eventRepository.save(event);
-        logger.info("Created parent event: @{} [{}]", aliasName, vinculationMode);
+        java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("events", aliasName, saved.getId(), "profile-photos");
+        if (!photos.isEmpty()) {
+            saved.getProfile().setPhotoUrl(photos.get(0));
+            saved = eventRepository.save(saved);
+        }
+        logger.info("Created parent event: @{} [{}] (photos={})", aliasName, vinculationMode, photos.size());
         return saved;
     }
 
