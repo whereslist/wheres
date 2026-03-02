@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { ProductService } from '../../data-access/product.service';
 import { ProductResponse } from '../../data-access/model/product.model';
@@ -31,6 +32,7 @@ export class ProductDetailComponent implements OnInit {
   private productService = inject(ProductService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private navigationService = inject(NavigationService);
 
   @ViewChild('miniMap') miniMap?: ProfileMiniMapComponent;
 
@@ -53,7 +55,7 @@ export class ProductDetailComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/feed']);
+    this.navigationService.back();
   }
 
   toggleMap(): void {

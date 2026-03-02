@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 import { ServiceApiService } from '../../data-access/service-api.service';
 import { ServiceResponse } from '../../data-access/model/service.model';
 import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
@@ -41,6 +42,7 @@ export class ServiceDetailComponent implements OnInit {
   private dialog = inject(MatDialog);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private navigationService = inject(NavigationService);
 
   @ViewChild('miniMap') miniMap?: ProfileMiniMapComponent;
 
@@ -96,8 +98,9 @@ export class ServiceDetailComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/feed']);
+    this.navigationService.back();
   }
+
 
   toggleMap(): void {
     this.miniMap?.toggle();
