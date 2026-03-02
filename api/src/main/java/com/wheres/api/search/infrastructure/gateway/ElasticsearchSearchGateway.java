@@ -57,7 +57,9 @@ public class ElasticsearchSearchGateway implements SearchGateway {
     public SearchResults search(String query, int page, String type, Boolean isOpen,
                                  Integer minRating, String priceRange,
                                  Boolean isCommercial, Boolean isNature, Boolean isPublicSpace,
-                                 String eventType, String timeFilter) throws IOException {
+                                 String eventType, String timeFilter,
+                                 String condition, Double minPrice, Double maxPrice, String currency,
+                                 String serviceMode) throws IOException {
         // Determine which indices to search
         List<String> indicesToSearch = resolveIndices(type);
 
@@ -124,7 +126,71 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             totalHits = results.size();
         }
 
+        // Apply product-specific filters (condition is product-only; price applies when type=product)
+        String normalizedType = (type != null && !type.trim().isEmpty()) ? normalizeType(type.toLowerCase().trim()) : null;
+        boolean isProductOnly = "product".equals(normalizedType);
+        boolean isServiceOnly = "service".equals(normalizedType);
+
+        boolean hasProductFilters = (condition != null && !condition.isEmpty())
+                || (isProductOnly && (minPrice != null || maxPrice != null));
+        if (hasProductFilters) {
+            int beforeCount = results.size();
+            results = results.stream()
+                    .filter(result -> filterByProductCriteria(result, condition, minPrice, maxPrice, currency))
+                    .toList();
+            log.debug("Product filtered results: {} -> {} (removed {})", beforeCount, results.size(), beforeCount - results.size());
+            totalHits = results.size();
+        }
+
+        // Apply service-specific filters (serviceMode is service-only; price applies when type=service)
+        boolean hasServiceFilters = (serviceMode != null && !serviceMode.isEmpty())
+                || (isServiceOnly && (minPrice != null || maxPrice != null));
+        if (hasServiceFilters) {
+            int beforeCount = results.size();
+            results = results.stream()
+                    .filter(result -> filterByServiceCriteria(result, serviceMode, minPrice, maxPrice, currency))
+                    .toList();
+            log.debug("Service filtered results: {} -> {} (removed {})", beforeCount, results.size(), beforeCount - results.size());
+            totalHits = results.size();
+        }
+
         return new SearchResults(results, totalHits);
+    }
+
+    private boolean filterByProductCriteria(SearchResult result, String condition, Double minPrice, Double maxPrice, String currency) {
+        if (!"products".equals(result.type())) return false;
+
+        if (condition != null && !condition.isEmpty()) {
+            if (result.condition() == null || !result.condition().equalsIgnoreCase(condition)) return false;
+        }
+
+        if (minPrice != null || maxPrice != null) {
+            if (currency != null && !currency.isEmpty() && result.currency() != null
+                    && !result.currency().equalsIgnoreCase(currency)) return false;
+            if (result.price() == null) return false;
+            if (minPrice != null && result.price() < minPrice) return false;
+            if (maxPrice != null && result.price() > maxPrice) return false;
+        }
+
+        return true;
+    }
+
+    private boolean filterByServiceCriteria(SearchResult result, String serviceMode, Double minPrice, Double maxPrice, String currency) {
+        if (!"services".equals(result.type())) return false;
+
+        if (serviceMode != null && !serviceMode.isEmpty()) {
+            if (result.serviceMode() == null || !result.serviceMode().equalsIgnoreCase(serviceMode)) return false;
+        }
+
+        if (minPrice != null || maxPrice != null) {
+            if (currency != null && !currency.isEmpty() && result.currency() != null
+                    && !result.currency().equalsIgnoreCase(currency)) return false;
+            if (result.price() == null) return false;
+            if (minPrice != null && result.price() < minPrice) return false;
+            if (maxPrice != null && result.price() > maxPrice) return false;
+        }
+
+        return true;
     }
 
     private boolean filterByEventCriteria(SearchResult result, String eventType, String timeFilter) {
@@ -263,7 +329,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         if (specificResult instanceof SearchResult sr) {
             if ("services".equals(type)) {
                 return SearchResult.forService(type, sr.aliasName(), sr.photoUrl(), sr.name(),
-                        sr.description(), sr.address(), sr.price(), sr.currency(), sr.priceUnit(), sr.serviceStatus(), sr.serviceMode());
+                        sr.description(), sr.address(), sr.price(), sr.currency(), sr.priceUnit(), sr.serviceStatus(), sr.serviceMode(), sr.rating());
             }
             if ("products".equals(type)) {
                 return SearchResult.forProduct(type, sr.aliasName(), sr.photoUrl(), sr.name(),

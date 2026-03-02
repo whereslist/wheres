@@ -49,7 +49,8 @@ public class SearchPresenter {
                     result.currency(),
                     result.priceUnit(),
                     result.serviceStatus(),
-                    result.serviceMode()
+                    result.serviceMode(),
+                    result.rating()
             );
         }
 

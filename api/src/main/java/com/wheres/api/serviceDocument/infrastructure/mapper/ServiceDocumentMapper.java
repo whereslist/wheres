@@ -11,6 +11,11 @@ public class ServiceDocumentMapper {
         String photoUrl = service.getPhotoUrls() != null && !service.getPhotoUrls().isEmpty()
                 ? service.getPhotoUrls().get(0) : null;
 
+        Double rating = null;
+        if (service.getReviewSummary() != null && service.getReviewSummary().getScore() != null) {
+            rating = service.getReviewSummary().getScore().doubleValue();
+        }
+
         return new ServiceDocument(
                 service.getId(),
                 service.getSlug(),
@@ -23,7 +28,8 @@ public class ServiceDocumentMapper {
                 service.getPriceUnit() != null ? service.getPriceUnit().name() : null,
                 service.getStatus() != null ? service.getStatus().name() : null,
                 service.getMode() != null ? service.getMode().name() : null,
-                service.getAddressFormatted()
+                service.getAddressFormatted(),
+                rating
         );
     }
 }

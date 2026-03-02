@@ -11,6 +11,7 @@ import { ServiceResponse } from '../../data-access/model/service.model';
 import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
 import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/profile-mini-map.component';
 import { SummaryReviewComponent } from '../../../review/ui/summary-review/summary-review.component';
+import { RatingSnippetComponent } from '../../../review/ui/rating-snippet/rating-snippet.component';
 import { ReviewResponseDto } from '../../../review/data-access/model/review-response.dto';
 import { SharedAccountService } from '../../../account/data-access/shared-account.service';
 import { CreateUpdateReviewModalComponent } from '../../../review/feature/create-update-review-modal/create-update-review-modal.component';
@@ -28,7 +29,8 @@ import { CreateUpdateReviewModalComponent } from '../../../review/feature/create
     DatePipe,
     ButtonComponent,
     ProfileMiniMapComponent,
-    SummaryReviewComponent
+    SummaryReviewComponent,
+    RatingSnippetComponent
   ],
   templateUrl: './service-detail.component.html',
   styleUrl: './service-detail.component.css'

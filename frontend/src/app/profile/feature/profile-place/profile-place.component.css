@@ -51,3 +51,7 @@
 .see-all-reviews:hover {
   color: #f99c57;
 }
+
+app-rating-snippet {
+  margin-bottom: 8px;
+}

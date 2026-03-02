@@ -95,6 +95,9 @@ export class SearchService {
     if (filter.timeFilter) {
       params = params.set('timeFilter', filter.timeFilter);
     }
+    if (filter.serviceMode) {
+      params = params.set('serviceMode', filter.serviceMode);
+    }
 
     return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });
   }

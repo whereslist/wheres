@@ -74,6 +74,7 @@ export class SearchCardBaseComponent {
       case 'events': return 'event';
       case 'persons': return 'person';
       case 'products': return 'inventory_2';
+      case 'services': return 'explore';
       default: return 'search';
     }
   }
@@ -84,6 +85,7 @@ export class SearchCardBaseComponent {
       case 'events': return 'search.card.type.event';
       case 'persons': return 'search.card.type.person';
       case 'products': return 'search.card.type.product';
+      case 'services': return 'search.card.type.service';
       default: return '';
     }
   }

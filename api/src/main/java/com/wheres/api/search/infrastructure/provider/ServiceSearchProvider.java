@@ -26,6 +26,12 @@ public class ServiceSearchProvider implements SearchProvider<SearchResult> {
             price = ((Number) priceObj).doubleValue();
         }
 
+        Float rating = null;
+        Object ratingObj = source.get("rating");
+        if (ratingObj instanceof Number) {
+            rating = ((Number) ratingObj).floatValue();
+        }
+
         String mode = (String) source.get("mode");
 
         return SearchResult.forService(
@@ -39,7 +45,8 @@ public class ServiceSearchProvider implements SearchProvider<SearchResult> {
                 (String) source.get("currency"),
                 (String) source.get("priceUnit"),
                 (String) source.get("status"),
-                mode
+                mode,
+                rating
         );
     }
 }

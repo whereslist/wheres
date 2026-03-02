@@ -103,4 +103,14 @@ public record SearchResult(
                 price, currency, null, null,
                 priceUnit, serviceStatus, serviceMode);
     }
+
+    public static SearchResult forService(String type, String aliasName, String photoUrl, String name,
+                                           String description, String locationLabel, Double price,
+                                           String currency, String priceUnit, String serviceStatus, String serviceMode, Float rating) {
+        return new SearchResult(type, aliasName, photoUrl, name, description,
+                null, locationLabel, null, rating, null, null, null, null, null, null,
+                null, null, null, null, null, null,
+                price, currency, null, null,
+                priceUnit, serviceStatus, serviceMode);
+    }
 }

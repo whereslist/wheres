@@ -52,6 +52,10 @@ export class ServiceSearchCardComponent {
     return 'service.priceUnit.' + (this.priceUnit?.toLowerCase().replace('_', '') ?? 'total');
   }
 
+  get rating(): number | undefined {
+    return (this.result as GeneralResponseDto)?.rating;
+  }
+
   onCardClick(result: GeneralResponseDto): void {
     this.cardClick.emit(result);
   }

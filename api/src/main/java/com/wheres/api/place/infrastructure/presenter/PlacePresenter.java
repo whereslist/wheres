@@ -62,7 +62,8 @@ public class PlacePresenter {
                 reviewSummaryDto.score(),
                 null,
                 reviewSummaryDto.priceRange(),
-                reviewSummaryDto.priceRangeLabel()
+                reviewSummaryDto.priceRangeLabel(),
+                reviewSummaryDto.ratingBreakdown()
             );
         }
 

@@ -20,6 +20,7 @@ import { ServiceCardComponent } from '../../../service/ui/service-card/service-c
 import { ProfileComponent } from "../../ui/profile/profile.component";
 import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
 import { ReviewCardComponent } from '../../../review/ui/review-card/review-card.component';
+import { RatingSnippetComponent } from '../../../review/ui/rating-snippet/rating-snippet.component';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
@@ -28,6 +29,7 @@ import { TranslateModule } from '@ngx-translate/core';
     ProfileComponent,
     ProfilePanelLoaderComponent,
     ReviewCardComponent,
+    RatingSnippetComponent,
     ProductCardComponent,
     ServiceCardComponent,
     TranslateModule

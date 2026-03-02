@@ -29,6 +29,7 @@
 
       @case (ProfileTooth.Review) {
         <div class="reviews-preview">
+          <app-rating-snippet [reviewSummary]="profileState.data()?.reviewSummary"></app-rating-snippet>
           @if (reviewsLoading() && previewReviews().length === 0) {
             <div class="reviews-loading">
               <span>{{ 'review.loading' | translate }}</span>

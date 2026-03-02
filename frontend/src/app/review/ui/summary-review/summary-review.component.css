@@ -45,3 +45,31 @@
   color: #777;
   margin-top: 4px;
 }
+
+/* ── Compact mode ─────────────────────────────────── */
+.compact-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.c-star {
+  color: #FFC107;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.c-score {
+  font-weight: 600;
+  color: #98ae42;
+}
+
+.c-sep {
+  color: #ccc;
+}
+
+.c-count {
+  color: #888;
+  font-weight: 400;
+}

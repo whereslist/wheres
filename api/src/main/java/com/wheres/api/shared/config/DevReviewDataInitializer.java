@@ -6,12 +6,14 @@ import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.review.domain.entity.Review;
 import com.wheres.api.service.domain.entity.Service;
+import com.wheres.api.service.domain.event.ServiceSavedEvent;
 import com.wheres.api.service.domain.repository.ServiceRepository;
 import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import com.wheres.api.shared.enumerator.PriceRange;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -20,7 +22,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Locale;
-import java.util.UUID;
 
 @Component
 @Profile("dev")
@@ -32,13 +33,16 @@ public class DevReviewDataInitializer implements CommandLineRunner {
     private final PersonRepository personRepository;
     private final PlaceRepository placeRepository;
     private final ServiceRepository serviceRepository;
+    private final ApplicationEventPublisher eventPublisher;
 
     public DevReviewDataInitializer(PersonRepository personRepository,
                                     PlaceRepository placeRepository,
-                                    ServiceRepository serviceRepository) {
+                                    ServiceRepository serviceRepository,
+                                    ApplicationEventPublisher eventPublisher) {
         this.personRepository = personRepository;
         this.placeRepository = placeRepository;
         this.serviceRepository = serviceRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     @Override
@@ -103,7 +107,8 @@ public class DevReviewDataInitializer implements CommandLineRunner {
                     "Best guitar teacher around. Very patient and structured lessons.");
             guitarLessons.addReview(review);
             guitarLessons.updateReviewSummary();
-            serviceRepository.save(guitarLessons);
+            Service saved = serviceRepository.save(guitarLessons);
+            eventPublisher.publishEvent(new ServiceSavedEvent(saved));
             created++;
             logger.info("Created review by @{} for service @{}", fred.getAliasName(), guitarLessons.getSlug());
         }
@@ -113,7 +118,8 @@ public class DevReviewDataInitializer implements CommandLineRunner {
                     "Very thorough and methodical. Solved our case in two sessions.");
             investigation.addReview(review);
             investigation.updateReviewSummary();
-            serviceRepository.save(investigation);
+            Service saved = serviceRepository.save(investigation);
+            eventPublisher.publishEvent(new ServiceSavedEvent(saved));
             created++;
             logger.info("Created review by @{} for service @{}", velma.getAliasName(), investigation.getSlug());
         }
@@ -123,7 +129,8 @@ public class DevReviewDataInitializer implements CommandLineRunner {
                     "Great work, finished on time. Would definitely hire again.");
             renovation.addReview(review);
             renovation.updateReviewSummary();
-            serviceRepository.save(renovation);
+            Service saved = serviceRepository.save(renovation);
+            eventPublisher.publishEvent(new ServiceSavedEvent(saved));
             created++;
             logger.info("Created review by @{} for service @{}", shaggy.getAliasName(), renovation.getSlug());
         }

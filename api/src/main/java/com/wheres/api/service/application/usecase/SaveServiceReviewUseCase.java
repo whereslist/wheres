@@ -2,11 +2,13 @@ package com.wheres.api.service.application.usecase;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.review.domain.entity.Review;
+import com.wheres.api.service.domain.event.ServiceSavedEvent;
 import com.wheres.api.service.domain.repository.ServiceRepository;
 import com.wheres.api.shared.enumerator.PriceRange;
 import com.wheres.api.shared.exception.RecordNotFoundException;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -20,11 +22,14 @@ public class SaveServiceReviewUseCase {
 
     private final ServiceRepository serviceRepository;
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
+    private final ApplicationEventPublisher eventPublisher;
 
     public SaveServiceReviewUseCase(ServiceRepository serviceRepository,
-                                    GetCurrentAccountUseCase getCurrentAccountUseCase) {
+                                    GetCurrentAccountUseCase getCurrentAccountUseCase,
+                                    ApplicationEventPublisher eventPublisher) {
         this.serviceRepository = serviceRepository;
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -63,6 +68,7 @@ public class SaveServiceReviewUseCase {
             service.addReview(newReview);
         }
 
-        serviceRepository.save(service);
+        var savedService = serviceRepository.save(service);
+        eventPublisher.publishEvent(new ServiceSavedEvent(savedService));
     }
 }

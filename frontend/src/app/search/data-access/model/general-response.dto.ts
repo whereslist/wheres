@@ -91,6 +91,7 @@ export interface ServiceSearchResultDto extends GeneralResponseDto {
   priceUnit?: string;
   serviceStatus?: string;
   serviceMode?: string;
+  rating?: number;
 }
 
 /** Union type for all entity search results */

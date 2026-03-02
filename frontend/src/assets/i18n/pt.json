@@ -357,6 +357,7 @@
       },
       "productType": "Tipo",
       "condition": "Condição",
+      "serviceMode": "Modalidade",
       "priceRange": {
         "label": "Faixa de preço",
         "min": "Mínimo",
@@ -388,7 +389,8 @@
         "place": "Lugar",
         "event": "Evento",
         "person": "Pessoa",
-        "product": "Item"
+        "product": "Item",
+        "service": "Serviço"
       }
     }
   },

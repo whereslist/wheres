@@ -21,6 +21,8 @@ export interface SearchFilter {
   // Product-specific filters
   productType?: 'SALE' | 'RENT' | 'OFFER';
   condition?: 'NEW' | 'USED';
+  // Service-specific filters
+  serviceMode?: 'REMOTE' | 'ON_SITE' | 'BOTH';
   // Price range (literal value, currency-specific)
   minPrice?: number;
   maxPrice?: number;

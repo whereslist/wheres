@@ -23,6 +23,12 @@
       'service.modality.inPerson') | translate }}
     </span>
     }
+    @if (rating != null) {
+    <span class="card-review">
+      <mat-icon>star</mat-icon>
+      {{ rating | number:'1.1-1' }}
+    </span>
+    }
     @if (isPaused) {
     <span class="status-badge paused">
       <mat-icon>pause_circle</mat-icon>

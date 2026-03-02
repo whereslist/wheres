@@ -11,6 +11,7 @@ export interface ReviewSummaryDto {
   averageSpent: { price: number; currency: string } | null;
   priceRange: string | null;
   priceRangeLabel: string | null;
+  ratingBreakdown?: Record<string, number>;
 }
 
 export interface PriceDto {

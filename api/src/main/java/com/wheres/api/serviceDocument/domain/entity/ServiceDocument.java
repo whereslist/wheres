@@ -27,4 +27,5 @@ public class ServiceDocument {
     private String status;      // ACTIVE | PAUSED
     private String mode;        // REMOTE | ON_SITE | BOTH
     private String locationLabel;
+    private Double rating;      // Score 1-5 from reviews
 }

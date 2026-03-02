@@ -1,14 +1,14 @@
 <a class="service-card" [routerLink]="['/s', service.slug]">
   <div class="card-thumb">
     @if (photoUrl) {
-      <img [src]="photoUrl" [alt]="service.title" />
+    <img [src]="photoUrl" [alt]="service.title" />
     } @else {
-      <app-avatar [name]="service.title" width="100%" height="100%" borderRadius="0"></app-avatar>
+    <app-avatar [name]="service.title" width="100%" height="100%" borderRadius="0"></app-avatar>
     }
     @if (isPaused) {
-      <div class="paused-overlay">
-        <span>{{ 'service.status.paused' | translate }}</span>
-      </div>
+    <div class="paused-overlay">
+      <span>{{ 'service.status.paused' | translate }}</span>
+    </div>
     }
   </div>
 
@@ -17,31 +17,32 @@
 
     <div class="card-price-row">
       @if (service.price?.price != null) {
-        <span class="card-price">
-          {{ service.price!.price | currency:service.price!.currency:'symbol':'1.0-2' }}
-        </span>
-        <span class="card-unit">/ {{ priceUnitKey | translate }}</span>
+      <span class="card-price">
+        {{ service.price!.price | currency:service.price!.currency:'symbol':'1.0-2' }}
+      </span>
+      <span class="card-unit">/ {{ priceUnitKey | translate }}</span>
       } @else {
-        <span class="card-price no-price">{{ 'service.noPrice' | translate }}</span>
+      <span class="card-price no-price">{{ 'service.noPrice' | translate }}</span>
       }
     </div>
 
     <div class="card-footer">
       <span class="modality-badge" [class.remote]="service.mode === 'REMOTE'" [class.both]="service.mode === 'BOTH'">
         <mat-icon>{{ service.mode === 'REMOTE' ? 'wifi' : service.mode === 'BOTH' ? 'sync_alt' : 'place' }}</mat-icon>
-        {{ (service.mode === 'REMOTE' ? 'service.modality.remote' : service.mode === 'BOTH' ? 'service.modality.both' : 'service.modality.inPerson') | translate }}
+        {{ (service.mode === 'REMOTE' ? 'service.modality.remote' : service.mode === 'BOTH' ? 'service.modality.both' :
+        'service.modality.inPerson') | translate }}
       </span>
       @if (service.reviewSummary?.score != null) {
-        <span class="card-review">
-          <mat-icon>star</mat-icon>
-          {{ service.reviewSummary!.score | number:'1.1-1' }}
-        </span>
+      <span class="card-review">
+        <mat-icon>star</mat-icon>
+        {{ service.reviewSummary!.score | number:'1.1-1' }}
+      </span>
       }
       @if (service.experienceYears) {
-        <span class="card-experience">{{ service.experienceYears }} {{ 'service.experienceYears' | translate }}</span>
+      <span class="card-experience">{{ service.experienceYears }} {{ 'service.experienceYears' | translate }}</span>
       }
       @if (service.addressFormatted) {
-        <span class="card-location">{{ service.addressFormatted }}</span>
+      <span class="card-location">{{ service.addressFormatted }}</span>
       }
     </div>
   </div>

@@ -19,7 +19,9 @@ public interface SearchGateway {
     SearchResults search(String query, int page, String type, Boolean isOpen,
                          Integer minRating, String priceRange,
                          Boolean isCommercial, Boolean isNature, Boolean isPublicSpace,
-                         String eventType, String timeFilter) throws IOException;
+                         String eventType, String timeFilter,
+                         String condition, Double minPrice, Double maxPrice, String currency,
+                         String serviceMode) throws IOException;
 
     SearchPlacesResults searchPlaces(String query, int page) throws IOException;
 }

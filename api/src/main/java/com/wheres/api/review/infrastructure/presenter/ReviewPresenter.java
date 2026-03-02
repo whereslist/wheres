@@ -15,7 +15,9 @@ import com.wheres.api.shared.enumerator.PriceRange;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Component
 public class ReviewPresenter {
@@ -28,7 +30,7 @@ public class ReviewPresenter {
 
     public ReviewSummaryDTO toReviewSummaryDTO(ReviewSummary summary) {
         if (summary == null) {
-            return new ReviewSummaryDTO(0, null, null, null, null); // Updated default values
+            return new ReviewSummaryDTO(0, null, null, null, null, null);
         }
 
         String priceRangeLabel = Optional.ofNullable(summary.getPriceRange())
@@ -40,12 +42,24 @@ public class ReviewPresenter {
             averageSpentDTO = new PriceDTO(summary.getAverageSpent().getPrice(), summary.getAverageSpent().getCurrency());
         }
 
+        Map<Integer, Long> ratingBreakdown = null;
+        List<Review> reviews = summary.getReviews();
+        if (reviews != null && !reviews.isEmpty()) {
+            ratingBreakdown = reviews.stream()
+                    .filter(r -> r.getRating() != null)
+                    .collect(Collectors.groupingBy(
+                            r -> (int) Math.round(r.getRating()),
+                            Collectors.counting()
+                    ));
+        }
+
         return new ReviewSummaryDTO(
                 Optional.ofNullable(summary.getReviewsQuantity()).orElse(0),
                 summary.getScore(),
                 averageSpentDTO,
                 summary.getPriceRange(),
-                priceRangeLabel
+                priceRangeLabel,
+                ratingBreakdown
         );
     }
 

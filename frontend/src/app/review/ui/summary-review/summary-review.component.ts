@@ -15,6 +15,7 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class SummaryReviewComponent {
   @Input() data: any;
+  @Input() compact = false;
   @Output() clicked = new EventEmitter<void>();
 
   public getStars(averageNote: number): string[] {

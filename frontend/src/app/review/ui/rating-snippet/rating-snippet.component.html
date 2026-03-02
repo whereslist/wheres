@@ -1,0 +1,30 @@
+@if (hasData) {
+  <div class="rating-snippet">
+
+    <div class="score-col">
+      <span class="score-big">{{ scoreLabel }}</span>
+      <div class="score-stars-row">
+        @for (s of starIcons; track $index) {
+          <span class="star-ch" [class.star-empty]="s === '☆'">{{ s }}</span>
+        }
+      </div>
+      <span class="score-qty">
+        {{ reviewSummary!.reviewsQuantity }}&nbsp;{{ 'review.title' | translate }}
+      </span>
+    </div>
+
+    <div class="bars-col">
+      @for (row of breakdownRows; track row.star) {
+        <div class="breakdown-row">
+          <span class="star-num">{{ row.star }}</span>
+          <span class="star-ico">★</span>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="row.pct" [class.bar-zero]="row.count === 0"></div>
+          </div>
+          <span class="breakdown-count">{{ row.count }}</span>
+        </div>
+      }
+    </div>
+
+  </div>
+}

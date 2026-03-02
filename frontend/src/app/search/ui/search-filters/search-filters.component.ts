@@ -377,6 +377,7 @@ export class SearchFiltersComponent {
       this.currentFilter.timeFilter ||
       this.currentFilter.productType ||
       this.currentFilter.condition ||
+      this.currentFilter.serviceMode ||
       this.currentFilter.minPrice !== undefined ||
       this.currentFilter.maxPrice !== undefined ||
       this.currentFilter.dateFrom !== undefined ||
@@ -417,5 +418,27 @@ export class SearchFiltersComponent {
     if (!this.currentFilter.timeFilter) return this.translate.instant('search.filters.time.label');
     const selected = this.timeFilterOptions.find(o => o.value === this.currentFilter.timeFilter);
     return selected?.label || this.translate.instant('search.filters.time.label');
+  }
+
+  get serviceModeOptions(): FilterOption[] {
+    return [
+      { label: this.translate.instant('service.mode.remote'), value: 'REMOTE', icon: 'videocam' },
+      { label: this.translate.instant('service.mode.onsite'), value: 'ON_SITE', icon: 'place' },
+      { label: this.translate.instant('service.mode.both'), value: 'BOTH', icon: 'swap_horiz' }
+    ];
+  }
+
+  onServiceModeChange(mode: string): void {
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      serviceMode: mode === '' ? undefined : mode as 'REMOTE' | 'ON_SITE' | 'BOTH'
+    };
+    this.filterChange.emit(newFilter);
+  }
+
+  getSelectedServiceModeLabel(): string {
+    if (!this.currentFilter.serviceMode) return this.translate.instant('search.filters.serviceMode');
+    const selected = this.serviceModeOptions.find(o => o.value === this.currentFilter.serviceMode);
+    return selected?.label || this.translate.instant('search.filters.serviceMode');
   }
 }

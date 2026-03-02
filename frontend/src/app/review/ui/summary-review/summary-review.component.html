@@ -1,18 +1,33 @@
 <div class="profile-reviews clickable" (click)="onClick()">
 
-  <span class="review-count">
-    {{ data.reviewSummary.reviewsQuantity || 0 }} {{ 'review.title' | translate }}
-  </span>
+  @if (compact) {
 
-  @if (data.reviewSummary.score !== null) {
-  <div class="review-score">
-    <span class="score-stars">
-      @for (starIcon of getStars(data.reviewSummary.score); track $index) {
-      <mat-icon>{{ starIcon }}</mat-icon>
-      }
+    @if (data.reviewSummary.score !== null) {
+    <span class="compact-display">
+      <span class="c-star">★</span>
+      <span class="c-score">{{ data.reviewSummary.score | number:'1.1-1' }}</span>
+      <span class="c-sep">·</span>
+      <span class="c-count">{{ data.reviewSummary.reviewsQuantity }}&nbsp;{{ 'review.title' | translate }}</span>
     </span>
-    <span class="score-number">{{ data.reviewSummary.score | number:'1.1-1' }}</span>
-  </div>
+    }
+
+  } @else {
+
+    <span class="review-count">
+      {{ data.reviewSummary.reviewsQuantity || 0 }} {{ 'review.title' | translate }}
+    </span>
+
+    @if (data.reviewSummary.score !== null) {
+    <div class="review-score">
+      <span class="score-stars">
+        @for (starIcon of getStars(data.reviewSummary.score); track $index) {
+        <mat-icon>{{ starIcon }}</mat-icon>
+        }
+      </span>
+      <span class="score-number">{{ data.reviewSummary.score | number:'1.1-1' }}</span>
+    </div>
+    }
+
   }
 
 </div>
