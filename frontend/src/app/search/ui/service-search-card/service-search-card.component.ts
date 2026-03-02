@@ -32,6 +32,10 @@ export class ServiceSearchCardComponent {
     return (this.result as GeneralResponseDto)?.price;
   }
 
+  get currency(): string {
+    return (this.result as GeneralResponseDto)?.currency || 'USD';
+  }
+
   get priceUnit(): string | undefined {
     return (this.result as GeneralResponseDto)?.priceUnit;
   }

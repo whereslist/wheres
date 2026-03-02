@@ -220,7 +220,7 @@ public class DevProductInitializer implements CommandLineRunner {
                 description,
                 additionalInfo,
                 price,
-                "BRL",
+                "USD",
                 ProductType.SALE,
                 PriceUnit.TOTAL,
                 null,

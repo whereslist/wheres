@@ -254,7 +254,18 @@
       "time": "Horário (opcional)",
       "locationName": "Local (opcional)",
       "notesPlaceholder": "observações (opcional)",
-      "notes": "Observações (opcional)"
+      "notes": "Observações (opcional)",
+      "validation": {
+        "required": "Este campo é obrigatório.",
+        "maxlength": "O campo não pode ter mais de {{requiredLength}} caracteres.",
+        "minlength": "O campo não pode ter menos de {{requiredLength}} caracteres.",
+        "min": "O valor mínimo é {{requiredValue}}.",
+        "max": "O valor máximo é {{requiredValue}}.",
+        "pattern": "Formato inválido.",
+        "aliasTaken": "Este apelido já está em uso.",
+        "fieldsMismatch": "Os campos não correspondem.",
+        "passwordStrength": "Senha fraca."
+      }
     }
   },
   "schedule": {
@@ -882,7 +893,18 @@
     "savedSuccessExcl": "Salvo com sucesso!",
     "saveError": "Erro ao salvar.",
     "saveErrorRetry": "Erro ao salvar. Tente novamente.",
-    "step": "Passo"
+    "step": "Passo",
+    "validation": {
+      "required": "Este campo é obrigatório.",
+      "maxlength": "O campo não pode ter mais de {{requiredLength}} caracteres.",
+      "minlength": "O campo não pode ter menos de {{requiredLength}} caracteres.",
+      "min": "O valor mínimo é {{requiredValue}}.",
+      "max": "O valor máximo é {{requiredValue}}.",
+      "pattern": "Formato inválido.",
+      "aliasTaken": "Este apelido já está em uso.",
+      "fieldsMismatch": "Os campos não correspondem.",
+      "passwordStrength": "Senha fraca."
+    }
   },
   "header": {
     "register": "Cadastrar",

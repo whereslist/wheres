@@ -187,7 +187,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                 description,
                 additionalInfo,
                 price,
-                "BRL",
+                "USD",
                 priceUnit,
                 ServiceStatus.ACTIVE,
                 mode,

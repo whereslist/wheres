@@ -34,6 +34,7 @@ public class ProductSearchProvider implements SearchProvider<SearchResult> {
                 (String) source.get("description"),
                 (String) source.get("locationLabel"),
                 price,
+                (String) source.get("currency"),
                 (String) source.get("condition"),
                 (String) source.get("status")
         );

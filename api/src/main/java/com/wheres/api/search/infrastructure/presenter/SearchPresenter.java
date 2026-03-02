@@ -46,6 +46,7 @@ public class SearchPresenter {
                     result.description(),
                     result.address(),
                     result.price(),
+                    result.currency(),
                     result.priceUnit(),
                     result.serviceStatus(),
                     result.serviceMode()
@@ -62,6 +63,7 @@ public class SearchPresenter {
                     result.description(),
                     result.address(),
                     result.price(),
+                    result.currency(),
                     result.condition(),
                     result.productStatus()
             );

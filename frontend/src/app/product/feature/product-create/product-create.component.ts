@@ -125,8 +125,8 @@ export class ProductCreateComponent {
           currencyControlName: 'priceCurrency',
           hideWhen: { field: 'negotiable', value: true },
           currencies: [
-            { value: 'BRL', label: 'R$ - BRL' },
             { value: 'USD', label: '$ - USD' },
+            { value: 'BRL', label: 'R$ - BRL' },
             { value: 'EUR', label: '€ - EUR' },
           ],
         },
@@ -285,7 +285,7 @@ export class ProductCreateComponent {
       description: data.description || undefined,
       additionalInfo: data.additionalInfo || undefined,
       price: !data.negotiable && priceAmount != null
-        ? { price: priceAmount, currency: data.priceCurrency || 'BRL' }
+        ? { price: priceAmount, currency: data.priceCurrency || 'USD' }
         : undefined,
       type: data.type || 'SALE',
       priceUnit: data.type === 'RENT' ? (data.priceUnit || 'MONTHLY') : undefined,

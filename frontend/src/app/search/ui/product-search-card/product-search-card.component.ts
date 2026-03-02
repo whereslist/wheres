@@ -32,6 +32,10 @@ export class ProductSearchCardComponent {
     return (this.result as GeneralResponseDto)?.price;
   }
 
+  get currency(): string {
+    return (this.result as GeneralResponseDto)?.currency || 'USD';
+  }
+
   get condition(): string | undefined {
     return (this.result as GeneralResponseDto)?.condition;
   }

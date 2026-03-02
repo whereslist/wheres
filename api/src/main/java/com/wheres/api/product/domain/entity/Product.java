@@ -109,7 +109,7 @@ public class Product {
         this.description = description;
         this.additionalInfo = additionalInfo;
         this.price = price;
-        this.currency = currency != null ? currency : "BRL";
+        this.currency = currency != null ? currency : "USD";
         this.productType = productType != null ? productType : ProductType.SALE;
         this.priceUnit = priceUnit != null ? priceUnit : PriceUnit.TOTAL;
         this.category = category != null ? category : ProductCategory.GENERAL;

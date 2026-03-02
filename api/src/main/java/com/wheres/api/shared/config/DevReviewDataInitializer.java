@@ -136,7 +136,7 @@ public class DevReviewDataInitializer implements CommandLineRunner {
     }
 
     private Review createReview(Person person, Float rating, PriceRange priceRange, BigDecimal averageSpent, String commentary) {
-        var price = new PriceEmbeddable(averageSpent, Locale.forLanguageTag("pt-BR"));
+        var price = new PriceEmbeddable(averageSpent, Locale.US);
         return Review.builder()
             .rating(rating)
             .priceRange(priceRange)

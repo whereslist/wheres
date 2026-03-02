@@ -87,7 +87,7 @@ export class ProductFormComponent implements OnInit {
       additionalInfo: [d?.additionalInfo ?? ''],
       negotiable: [d?.price == null],
       priceAmount: [d?.price?.price ?? null],
-      priceCurrency: [d?.price?.currency ?? 'BRL'],
+      priceCurrency: [d?.price?.currency ?? 'USD'],
       type: [d?.type ?? 'SALE', [Validators.required]],
       priceUnit: [d?.priceUnit ?? 'TOTAL'],
       condition: [d?.condition ?? 'USED', [Validators.required]],
@@ -104,7 +104,7 @@ export class ProductFormComponent implements OnInit {
       label: this.translate.instant('product.form.price'),
       priceControlName: 'priceAmount',
       currencyControlName: 'priceCurrency',
-      currencies: [{ value: 'BRL', label: 'BRL - Real Brasileiro' }],
+      currencies: [{ value: 'USD', label: 'USD - US Dollar' }],
       inputMode: 'decimal',
       placeholder: '0,00'
     };
@@ -134,7 +134,7 @@ export class ProductFormComponent implements OnInit {
       title: v.title,
       description: v.description || undefined,
       additionalInfo: v.additionalInfo || undefined,
-      price: v.negotiable || priceAmount == null ? undefined : { price: priceAmount, currency: v.priceCurrency || 'BRL' },
+      price: v.negotiable || priceAmount == null ? undefined : { price: priceAmount, currency: v.priceCurrency || 'USD' },
       type: v.type,
       priceUnit: v.type === 'RENT' ? v.priceUnit : undefined,
       condition: v.condition,

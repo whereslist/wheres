@@ -69,7 +69,7 @@ public class CreateServiceUseCase {
 
         java.math.BigDecimal price = dto.price() != null ? dto.price().price() : null;
         String currency = dto.price() != null && dto.price().currency() != null
-                ? dto.price().currency().getCurrencyCode() : "BRL";
+                ? dto.price().currency().getCurrencyCode() : "USD";
 
         Place place = null;
         if (dto.placeId() != null) {

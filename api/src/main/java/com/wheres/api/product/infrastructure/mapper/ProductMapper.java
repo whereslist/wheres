@@ -38,9 +38,9 @@ public interface ProductMapper {
         PriceEmbeddable pe = new PriceEmbeddable();
         pe.setPrice(price);
         try {
-            pe.setCurrency(Currency.getInstance(currencyCode != null ? currencyCode : "BRL"));
+            pe.setCurrency(Currency.getInstance(currencyCode != null ? currencyCode : "USD"));
         } catch (IllegalArgumentException ignored) {
-            pe.setCurrency(Currency.getInstance("BRL"));
+            pe.setCurrency(Currency.getInstance("USD"));
         }
         return pe;
     }

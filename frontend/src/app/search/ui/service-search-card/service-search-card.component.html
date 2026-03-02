@@ -7,7 +7,7 @@
     <div class="service-quick-info">
       @if (price != null) {
       <span class="service-price">
-        {{ price | currency:'BRL':'symbol':'1.0-2' }}
+        {{ price | currency:currency:'symbol':'1.0-2' }}
       </span>
       @if (priceUnit) {
       <span class="price-unit">/ {{ priceUnitKey | translate }}</span>

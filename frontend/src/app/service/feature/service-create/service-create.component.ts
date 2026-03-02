@@ -99,8 +99,8 @@ export class ServiceCreateComponent {
           currencyControlName: 'priceCurrency',
           hideWhen: { field: 'negotiable', value: true },
           currencies: [
-            { value: 'BRL', label: 'R$ - BRL' },
             { value: 'USD', label: '$ - USD' },
+            { value: 'BRL', label: 'R$ - BRL' },
             { value: 'EUR', label: '€ - EUR' },
           ],
         },
@@ -259,7 +259,7 @@ export class ServiceCreateComponent {
       description: data.description || undefined,
       additionalInfo: data.additionalInfo || undefined,
       price: !data.negotiable && priceAmount != null
-        ? { price: priceAmount, currency: data.priceCurrency || 'BRL' }
+        ? { price: priceAmount, currency: data.priceCurrency || 'USD' }
         : undefined,
       priceUnit: data.priceUnit || 'HOURLY',
       mode: data.mode || 'ON_SITE',

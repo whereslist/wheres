@@ -124,9 +124,9 @@ public class ServicePresenter {
 
     private Currency toCurrency(String code) {
         try {
-            return Currency.getInstance(code != null ? code : "BRL");
+            return Currency.getInstance(code != null ? code : "USD");
         } catch (IllegalArgumentException e) {
-            return Currency.getInstance("BRL");
+            return Currency.getInstance("USD");
         }
     }
 

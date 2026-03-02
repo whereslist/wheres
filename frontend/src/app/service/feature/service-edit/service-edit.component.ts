@@ -244,8 +244,8 @@ export class ServiceEditComponent implements OnInit {
           currencyControlName: 'priceCurrency',
           hideWhen: { field: 'negotiable', value: true },
           currencies: [
-            { value: 'BRL', label: 'R$ - BRL' },
             { value: 'USD', label: '$ - USD' },
+            { value: 'BRL', label: 'R$ - BRL' },
             { value: 'EUR', label: '€ - EUR' },
           ],
         },
@@ -264,7 +264,7 @@ export class ServiceEditComponent implements OnInit {
     return {
       negotiable: s.price == null,
       priceAmount: s.price?.price ?? null,
-      priceCurrency: s.price?.currency ?? 'BRL',
+      priceCurrency: s.price?.currency ?? 'USD',
     };
   }
 
@@ -273,7 +273,7 @@ export class ServiceEditComponent implements OnInit {
       ? Number(data.priceAmount) : null;
     const dto: UpdateServiceDto = {
       price: !data.negotiable && priceAmount != null
-        ? { price: priceAmount, currency: data.priceCurrency || 'BRL' }
+        ? { price: priceAmount, currency: data.priceCurrency || 'USD' }
         : undefined,
     };
     return this.serviceApiService.update(this.slug, dto).pipe(

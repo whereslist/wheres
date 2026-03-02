@@ -308,8 +308,8 @@ export class ProductEditComponent implements OnInit {
           currencyControlName: 'priceCurrency',
           hideWhen: { field: 'negotiable', value: true },
           currencies: [
-            { value: 'BRL', label: 'R$ - BRL' },
             { value: 'USD', label: '$ - USD' },
+            { value: 'BRL', label: 'R$ - BRL' },
             { value: 'EUR', label: '€ - EUR' },
           ],
         },
@@ -328,7 +328,7 @@ export class ProductEditComponent implements OnInit {
     return {
       negotiable: p.price == null,
       priceAmount: p.price?.price ?? null,
-      priceCurrency: p.price?.currency ?? 'BRL',
+      priceCurrency: p.price?.currency ?? 'USD',
     };
   }
 
@@ -337,7 +337,7 @@ export class ProductEditComponent implements OnInit {
       ? Number(data.priceAmount) : null;
     const dto: UpdateProductDto = {
       price: !data.negotiable && priceAmount != null
-        ? { price: priceAmount, currency: data.priceCurrency || 'BRL' }
+        ? { price: priceAmount, currency: data.priceCurrency || 'USD' }
         : undefined,
     };
     return this.productService.update(this.slug, dto).pipe(

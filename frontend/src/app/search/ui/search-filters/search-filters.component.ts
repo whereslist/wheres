@@ -233,15 +233,15 @@ export class SearchFiltersComponent {
     return code;
   }
 
-  readonly priceFilterCurrencies = ['BRL', 'USD', 'EUR', 'GBP', 'ARS', 'COP'];
+  readonly priceFilterCurrencies = ['USD', 'BRL', 'EUR', 'GBP', 'ARS', 'COP'];
   tempMinPrice: number | null = null;
   tempMaxPrice: number | null = null;
-  tempCurrency = 'BRL';
+  tempCurrency = 'USD';
 
   onOpenPriceMenu(): void {
     this.tempMinPrice = this.currentFilter.minPrice ?? null;
     this.tempMaxPrice = this.currentFilter.maxPrice ?? null;
-    this.tempCurrency = this.currentFilter.currency ?? 'BRL';
+    this.tempCurrency = this.currentFilter.currency ?? 'USD';
   }
 
   onMinPriceInput(event: Event): void {

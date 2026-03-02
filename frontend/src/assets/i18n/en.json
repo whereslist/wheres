@@ -254,7 +254,18 @@
       "time": "Time (optional)",
       "locationName": "Location (optional)",
       "notesPlaceholder": "notes (optional)",
-      "notes": "Notes (optional)"
+      "notes": "Notes (optional)",
+      "validation": {
+        "required": "This field is required.",
+        "maxlength": "Field cannot be more than {{requiredLength}} characters long.",
+        "minlength": "Field cannot be less than {{requiredLength}} characters long.",
+        "min": "Minimum value is {{requiredValue}}.",
+        "max": "Maximum value is {{requiredValue}}.",
+        "pattern": "Invalid format.",
+        "aliasTaken": "This alias is already in use.",
+        "fieldsMismatch": "The fields do not match.",
+        "passwordStrength": "Weak password."
+      }
     }
   },
   "schedule": {
@@ -884,7 +895,18 @@
     "savedSuccessExcl": "Saved successfully!",
     "saveError": "Error saving.",
     "saveErrorRetry": "Error saving. Please try again.",
-    "step": "Step"
+    "step": "Step",
+    "validation": {
+      "required": "This field is required.",
+      "maxlength": "Field cannot be more than {{requiredLength}} characters long.",
+      "minlength": "Field cannot be less than {{requiredLength}} characters long.",
+      "min": "Minimum value is {{requiredValue}}.",
+      "max": "Maximum value is {{requiredValue}}.",
+      "pattern": "Invalid format.",
+      "aliasTaken": "This alias is already in use.",
+      "fieldsMismatch": "The fields do not match.",
+      "passwordStrength": "Weak password."
+    }
   },
   "header": {
     "register": "Register",

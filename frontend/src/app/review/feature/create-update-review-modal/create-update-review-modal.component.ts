@@ -66,7 +66,7 @@ export class CreateUpdateReviewModalComponent implements OnInit {
   }
 
   private initializeForm(): void {
-    const defaultCurrency = this.availableCurrencies.length > 0 ? this.availableCurrencies[0].value : 'BRL';
+    const defaultCurrency = this.availableCurrencies.length > 0 ? this.availableCurrencies[0].value : 'USD';
 
     this.formConfig.fields = [
       {

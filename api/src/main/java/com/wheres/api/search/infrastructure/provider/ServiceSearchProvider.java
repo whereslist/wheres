@@ -36,6 +36,7 @@ public class ServiceSearchProvider implements SearchProvider<SearchResult> {
                 (String) source.get("description"),
                 (String) source.get("locationLabel"),
                 price,
+                (String) source.get("currency"),
                 (String) source.get("priceUnit"),
                 (String) source.get("status"),
                 mode

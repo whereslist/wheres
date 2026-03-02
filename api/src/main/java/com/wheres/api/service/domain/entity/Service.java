@@ -104,7 +104,7 @@ public class Service {
         this.description = description;
         this.additionalInfo = additionalInfo;
         this.price = price;
-        this.currency = currency != null ? currency : "BRL";
+        this.currency = currency != null ? currency : "USD";
         this.priceUnit = priceUnit != null ? priceUnit : ServicePriceUnit.HOURLY;
         this.status = status != null ? status : ServiceStatus.ACTIVE;
         this.mode = mode != null ? mode : ServiceMode.ON_SITE;

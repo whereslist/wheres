@@ -15,7 +15,7 @@ public class GetSupportedCurrenciesUseCase {
     public List<CurrencyResponseDTO> execute(String acceptLanguage) {
         // For simplicity, defining a fixed list of common currencies.
         // In a real application, this could come from a configuration or a dedicated service.
-        List<String> supportedCurrencyCodes = Arrays.asList("BRL", "USD", "EUR", "GBP", "JPY");
+        List<String> supportedCurrencyCodes = Arrays.asList("USD", "EUR", "GBP", "JPY", "BRL");
 
         // Parse the acceptLanguage string to a Locale
         // Example: "pt-BR", "en-US"

@@ -35,6 +35,7 @@ export interface GeneralResponseDto {
 
   // Product-specific fields (optional, returned by backend for products)
   price?: number;
+  currency?: string;
   condition?: string;
   productStatus?: string;
 
@@ -77,6 +78,7 @@ export interface PersonSearchResultDto extends GeneralResponseDto {
 export interface ProductSearchResultDto extends GeneralResponseDto {
   type: 'product' | 'products';
   price?: number;
+  currency?: string;
   condition?: string;
   productStatus?: string;
 }
@@ -85,6 +87,7 @@ export interface ProductSearchResultDto extends GeneralResponseDto {
 export interface ServiceSearchResultDto extends GeneralResponseDto {
   type: 'service' | 'services';
   price?: number;
+  currency?: string;
   priceUnit?: string;
   serviceStatus?: string;
   serviceMode?: string;
