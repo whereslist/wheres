@@ -1137,5 +1137,26 @@
     "subtitle": "Fill in your service details",
     "successMessage": "Service published successfully!",
     "errorMessage": "Error publishing. Please try again."
+  },
+  "feed": {
+    "title": "Feed",
+    "emptyTitle": "Nothing here yet",
+    "emptyHint": "Follow or favorite people, places and events to see their activity.",
+    "exploreCta": "Explore",
+    "type": {
+      "PRODUCT": "Product",
+      "SERVICE": "Service",
+      "EVENT": "Event"
+    },
+    "activity": {
+      "PRODUCT": "published a product",
+      "SERVICE": "is offering a service",
+      "EVENT": "is organizing an event"
+    },
+    "view": {
+      "PRODUCT": "View product",
+      "SERVICE": "View service",
+      "EVENT": "View event"
+    }
   }
 }

@@ -70,6 +70,16 @@ public class JpaPlaceRepository implements PlaceRepository {
     }
 
     @Override
+    public Optional<String> findAliasNameById(UUID id) {
+        return springDataPlaceRepository.findAliasNameById(id);
+    }
+
+    @Override
+    public Optional<String> findPhotoUrlByAliasName(String aliasName) {
+        return springDataPlaceRepository.findPhotoUrlByAliasName(aliasName);
+    }
+
+    @Override
     public void delete(Place place) {
         var placeEntity = placeMapper.toEntity(place);
         springDataPlaceRepository.delete(placeEntity);

@@ -5,10 +5,13 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import org.springframework.data.domain.Pageable;
+
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -175,4 +178,16 @@ public interface SpringDataEventRepository extends JpaRepository<EventEntity, UU
     List<EventEntity> findPastByConfirmedParticipant(
             @Param("accountId") UUID accountId,
             @Param("cutoff") LocalDateTime cutoff);
+
+    @Query("SELECT e.aliasEntity.aliasName FROM EventEntity e WHERE e.id = :id")
+    Optional<String> findAliasNameById(@Param("id") UUID id);
+
+    @Query("SELECT e FROM EventEntity e JOIN FETCH e.aliasEntity a "
+            + "WHERE a.aliasName IN :aliasNames AND e.status IN ('PUBLISHED', 'ONGOING') "
+            + "ORDER BY e.startDate ASC")
+    List<EventEntity> findPublishedOrOngoingByAliasNameIn(
+            @Param("aliasNames") Set<String> aliasNames, Pageable pageable);
+
+    @Query("SELECT e.profile.photoUrl FROM EventEntity e JOIN e.aliasEntity a WHERE a.aliasName = :aliasName")
+    Optional<String> findPhotoUrlByAliasName(@Param("aliasName") String aliasName);
 }

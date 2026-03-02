@@ -5,6 +5,7 @@ import com.wheres.api.follow.domain.entity.TargetType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -23,4 +24,6 @@ public interface FavoriteRepository {
     long countFavorites(TargetType type, UUID targetId);
 
     long countFavoriting(UUID followerId);
+
+    List<Favorite> findAllByFollower(UUID followerId);
 }

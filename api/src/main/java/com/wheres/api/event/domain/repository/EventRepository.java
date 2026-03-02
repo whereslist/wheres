@@ -7,6 +7,7 @@ import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -95,6 +96,12 @@ public interface EventRepository {
      * Finds past confirmed events (startDate < cutoff) for a participant, DESC.
      */
     List<Event> findPastByParticipantAccountId(UUID accountId, LocalDateTime cutoff);
+
+    Optional<String> findAliasNameById(UUID id);
+
+    Optional<String> findPhotoUrlByAliasName(String aliasName);
+
+    List<Event> findPublishedOrOngoingByAliasNameIn(Set<String> aliasNames, int limit);
 
     /**
      * Deletes an event.

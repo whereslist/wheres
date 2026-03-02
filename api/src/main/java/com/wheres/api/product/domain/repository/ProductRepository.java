@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 public interface ProductRepository {
@@ -23,6 +24,8 @@ public interface ProductRepository {
     Page<Product> findAllActiveByQuery(String query, Pageable pageable);
 
     List<Product> findAll();
+
+    List<Product> findActiveListedByOwnerAliasNameIn(Set<String> aliasNames, int limit);
 
     void delete(Product product);
 }

@@ -65,4 +65,12 @@ public class JpaFollowRepository implements FollowRepository {
     public long countFollowing(UUID followerId) {
         return springDataFollowRepository.countByFollowerId(followerId);
     }
+
+    @Override
+    public List<Follow> findAllByFollower(UUID followerId) {
+        return springDataFollowRepository.findAllByFollowerId(followerId)
+                .stream()
+                .map(followMapper::toDomain)
+                .toList();
+    }
 }

@@ -7,9 +7,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
+import org.springframework.data.domain.Pageable;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 @Repository
@@ -68,6 +71,15 @@ public class JpaProductRepository implements ProductRepository {
     @Override
     public List<Product> findAll() {
         return springDataProductRepository.findAll().stream()
+                .map(productMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Product> findActiveListedByOwnerAliasNameIn(Set<String> aliasNames, int limit) {
+        if (aliasNames == null || aliasNames.isEmpty()) return List.of();
+        return springDataProductRepository.findActiveListedByOwnerAliasNameIn(aliasNames, Pageable.ofSize(limit))
+                .stream()
                 .map(productMapper::toDomain)
                 .toList();
     }

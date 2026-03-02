@@ -4,6 +4,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -20,4 +21,6 @@ public interface SpringDataFollowRepository extends JpaRepository<FollowEntity, 
     long countByTargetTypeAndTargetId(String targetType, UUID targetId);
 
     long countByFollowerId(UUID followerId);
+
+    List<FollowEntity> findAllByFollowerId(UUID followerId);
 }

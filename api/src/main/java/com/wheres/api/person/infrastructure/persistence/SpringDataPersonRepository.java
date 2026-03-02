@@ -35,4 +35,10 @@ public interface SpringDataPersonRepository extends JpaRepository<PersonEntity, 
            + "JOIN p.accountEntity acc "
            + "WHERE acc.id IN :accountIds")
     List<PersonEntity> findAllByAccountIdIn(@Param("accountIds") Collection<UUID> accountIds);
+
+    @Query("SELECT p.aliasEntity.aliasName FROM PersonEntity p WHERE p.id = :id")
+    Optional<String> findAliasNameById(@Param("id") UUID id);
+
+    @Query("SELECT p.profile.photoUrl FROM PersonEntity p JOIN p.aliasEntity a WHERE a.aliasName = :aliasName")
+    Optional<String> findPhotoUrlByAliasName(@Param("aliasName") String aliasName);
 }

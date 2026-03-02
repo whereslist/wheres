@@ -61,4 +61,12 @@ public class JpaFavoriteRepository implements FavoriteRepository {
     public long countFavoriting(UUID followerId) {
         return springDataFavoriteRepository.countByFollowerId(followerId);
     }
+
+    @Override
+    public java.util.List<Favorite> findAllByFollower(UUID followerId) {
+        return springDataFavoriteRepository.findAllByFollowerId(followerId)
+                .stream()
+                .map(favoriteMapper::toDomain)
+                .toList();
+    }
 }

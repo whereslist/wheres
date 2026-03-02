@@ -23,4 +23,6 @@ public interface SpringDataFavoriteRepository extends JpaRepository<FavoriteEnti
     long countByTargetTypeAndTargetId(String targetType, UUID targetId);
 
     long countByFollowerId(UUID followerId);
+
+    java.util.List<FavoriteEntity> findAllByFollowerId(UUID followerId);
 }

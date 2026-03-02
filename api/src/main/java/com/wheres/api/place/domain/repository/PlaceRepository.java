@@ -19,5 +19,9 @@ public interface PlaceRepository {
 
     List<Place> findAll();
 
+    Optional<String> findAliasNameById(UUID id);
+
+    Optional<String> findPhotoUrlByAliasName(String aliasName);
+
     void delete(Place place);
 }

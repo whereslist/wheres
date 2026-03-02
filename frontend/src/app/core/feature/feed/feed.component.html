@@ -1,3 +1,31 @@
 <div class="feed-container">
-  feed works!
+  <h2 class="feed-title">{{ 'feed.title' | translate }}</h2>
+
+  @if (loading()) {
+    <div class="feed-loading">
+      <mat-spinner diameter="40" />
+    </div>
+  } @else if (items().length === 0) {
+    <div class="feed-empty">
+      <mat-icon class="empty-icon">dynamic_feed</mat-icon>
+      <p class="empty-title">{{ 'feed.emptyTitle' | translate }}</p>
+      <p class="empty-hint">{{ 'feed.emptyHint' | translate }}</p>
+      <button mat-flat-button color="primary" (click)="goExplore()">
+        {{ 'feed.exploreCta' | translate }}
+      </button>
+    </div>
+  } @else {
+    <div class="feed-list">
+      @for (item of items(); track item.slug) {
+        <app-feed-item-card [item]="item" />
+      }
+    </div>
+
+    <mat-paginator
+      [length]="totalElements()"
+      [pageSize]="pageSize"
+      [pageIndex]="currentPage()"
+      [hidePageSize]="true"
+      (page)="onPageChange($event)" />
+  }
 </div>

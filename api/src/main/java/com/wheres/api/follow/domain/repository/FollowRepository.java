@@ -22,4 +22,6 @@ public interface FollowRepository {
     long countFollowers(TargetType type, UUID targetId);
 
     long countFollowing(UUID followerId);
+
+    List<Follow> findAllByFollower(UUID followerId);
 }

@@ -5,6 +5,7 @@ import lombok.*;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -20,7 +21,7 @@ public class Alias implements Serializable {
     @Serial
     private static final long serialVersionUID = -5274739887916532731L;
 
-    private Long id;
+    private UUID id;
     private String aliasName;
     private AliasType aliasType;
 }

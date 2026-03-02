@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 public interface ServiceRepository {
@@ -16,5 +17,8 @@ public interface ServiceRepository {
     Page<Service> findAllActive(Pageable pageable);
     Page<Service> findAllActiveByQuery(String query, Pageable pageable);
     List<Service> findAll();
+
+    List<Service> findActiveListedByOwnerAliasNameIn(Set<String> aliasNames, int limit);
+
     void delete(Service service);
 }

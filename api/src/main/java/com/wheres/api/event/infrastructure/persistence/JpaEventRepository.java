@@ -6,10 +6,13 @@ import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.event.infrastructure.mapper.EventMapper;
 import org.springframework.stereotype.Repository;
 
+import org.springframework.data.domain.Pageable;
+
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -138,6 +141,25 @@ public class JpaEventRepository implements EventRepository {
                 .stream()
                 .map(eventMapper::toDomain)
                 .toList();
+    }
+
+    @Override
+    public Optional<String> findAliasNameById(UUID id) {
+        return springDataEventRepository.findAliasNameById(id);
+    }
+
+    @Override
+    public List<Event> findPublishedOrOngoingByAliasNameIn(Set<String> aliasNames, int limit) {
+        if (aliasNames == null || aliasNames.isEmpty()) return List.of();
+        return springDataEventRepository.findPublishedOrOngoingByAliasNameIn(aliasNames, Pageable.ofSize(limit))
+                .stream()
+                .map(eventMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public Optional<String> findPhotoUrlByAliasName(String aliasName) {
+        return springDataEventRepository.findPhotoUrlByAliasName(aliasName);
     }
 
     @Override

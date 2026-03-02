@@ -38,4 +38,10 @@ public interface SpringDataPlaceRepository extends JpaRepository<PlaceEntity, UU
                     + "WHERE a.id = :accountId"
     )
     List<PlaceEntity> findAllByAccountId(@Param("accountId") UUID accountId);
+
+    @Query("SELECT p.aliasEntity.aliasName FROM PlaceEntity p WHERE p.id = :id")
+    Optional<String> findAliasNameById(@Param("id") UUID id);
+
+    @Query("SELECT p.profile.photoUrl FROM PlaceEntity p JOIN p.aliasEntity a WHERE a.aliasName = :aliasName")
+    Optional<String> findPhotoUrlByAliasName(@Param("aliasName") String aliasName);
 }

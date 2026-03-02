@@ -24,5 +24,9 @@ public interface PersonRepository {
     /** Batch-load persons by their linked account IDs (used to resolve confirmed event attendees). */
     List<Person> findAllByAccountIdIn(Collection<UUID> accountIds);
 
+    Optional<String> findAliasNameById(UUID id);
+
+    Optional<String> findPhotoUrlByAliasName(String aliasName);
+
     Person save(Person person);
 }

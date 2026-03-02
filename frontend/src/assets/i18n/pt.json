@@ -1135,5 +1135,26 @@
     "subtitle": "Preencha as informações do serviço",
     "successMessage": "Serviço publicado com sucesso!",
     "errorMessage": "Erro ao publicar. Tente novamente."
+  },
+  "feed": {
+    "title": "Feed",
+    "emptyTitle": "Nada por aqui ainda",
+    "emptyHint": "Siga ou favorite pessoas, lugares e eventos para ver as atividades deles.",
+    "exploreCta": "Explorar",
+    "type": {
+      "PRODUCT": "Produto",
+      "SERVICE": "Serviço",
+      "EVENT": "Evento"
+    },
+    "activity": {
+      "PRODUCT": "publicou um produto",
+      "SERVICE": "está oferecendo um serviço",
+      "EVENT": "está organizando um evento"
+    },
+    "view": {
+      "PRODUCT": "Ver produto",
+      "SERVICE": "Ver serviço",
+      "EVENT": "Ver evento"
+    }
   }
 }

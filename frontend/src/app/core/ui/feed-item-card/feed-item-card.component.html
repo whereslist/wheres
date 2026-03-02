@@ -1,0 +1,53 @@
+<article class="post" (click)="navigate()">
+
+  <!-- ── Header: avatar · alias · activity · time · badge ── -->
+  <div class="post-header">
+    <app-avatar [name]="item.ownerAliasName" [photoUrl]="item.ownerPhotoUrl" width="38px" height="38px" borderRadius="50%" />
+
+    <div class="post-meta">
+      <button class="alias-btn" (click)="navigateToAlias($event)">
+        &amp;{{ item.ownerAliasName }}
+      </button>
+      <span class="activity-line">
+        {{ 'feed.activity.' + item.type | translate }}
+        <span class="dot">·</span>
+        {{ timeAgo }}
+      </span>
+    </div>
+
+    <span class="type-badge" [style.color]="typeColor" [style.border-color]="typeColor">
+      <mat-icon>{{ typeIcon }}</mat-icon>
+      {{ 'feed.type.' + item.type | translate }}
+    </span>
+  </div>
+
+  <!-- ── Media ── -->
+  <div class="post-media">
+    @if (item.thumbnailUrl) {
+    <img [src]="item.thumbnailUrl" [alt]="item.title" class="post-image" />
+    } @else {
+    <div class="post-media-placeholder" [style.background]="placeholderGradient">
+      <mat-icon [style.color]="typeColor">{{ typeIcon }}</mat-icon>
+    </div>
+    }
+  </div>
+
+  <!-- ── Content ── -->
+  <div class="post-content">
+    <p class="post-title">{{ item.title }}</p>
+
+    @if (item.price != null && item.currency) {
+    <p class="post-price">
+      {{ item.price | currency:item.currency:'symbol':'1.0-2' }}
+    </p>
+    } @else if (item.subtitle) {
+    <p class="post-subtitle">{{ item.subtitle }}</p>
+    }
+
+    <button class="post-cta" (click)="navigate(); $event.stopPropagation()">
+      {{ 'feed.view.' + item.type | translate }}
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </div>
+
+</article>

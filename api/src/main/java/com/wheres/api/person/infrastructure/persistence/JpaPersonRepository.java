@@ -77,6 +77,16 @@ public class JpaPersonRepository implements PersonRepository {
     }
 
     @Override
+    public Optional<String> findAliasNameById(UUID id) {
+        return springDataPersonRepository.findAliasNameById(id);
+    }
+
+    @Override
+    public Optional<String> findPhotoUrlByAliasName(String aliasName) {
+        return springDataPersonRepository.findPhotoUrlByAliasName(aliasName);
+    }
+
+    @Override
     @Transactional
     public Person save(Person person) {
         var entity = personMapper.toEntity(person);
