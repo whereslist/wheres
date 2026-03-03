@@ -5,6 +5,7 @@ import com.wheres.api.search.domain.gateway.SearchGateway;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 
 @Service
 public class SearchUseCase {
@@ -29,7 +30,8 @@ public class SearchUseCase {
                                   Boolean isCommercial, Boolean isNature, Boolean isPublicSpace,
                                   String eventType, String timeFilter,
                                   String condition, Double minPrice, Double maxPrice, String currency,
-                                  String serviceMode) throws IOException {
-        return searchGateway.search(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace, eventType, timeFilter, condition, minPrice, maxPrice, currency, serviceMode);
+                                  String serviceMode,
+                                  BigDecimal lat, BigDecimal lon, Double radiusKm) throws IOException {
+        return searchGateway.search(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace, eventType, timeFilter, condition, minPrice, maxPrice, currency, serviceMode, lat, lon, radiusKm);
     }
 }

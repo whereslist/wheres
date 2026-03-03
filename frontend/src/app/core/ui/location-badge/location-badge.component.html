@@ -1,0 +1,9 @@
+<button *ngIf="show" class="location-badge" (click)="onOpen()" [matTooltip]="'location.badge.tooltip' | translate">
+    <mat-icon class="badge-icon">place</mat-icon>
+    <span class="badge-text">
+        {{ locationService.hasLocation() ? locationService.summary() : ('location.badge.set' | translate) }}
+    </span>
+    <mat-icon class="badge-chevron">expand_more</mat-icon>
+</button>
+
+<div *ngIf="!show" class="location-placeholder" aria-hidden="true"></div>

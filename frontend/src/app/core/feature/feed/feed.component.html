@@ -58,8 +58,8 @@
   </div>
   }
 
-  <!-- ── Feed list ── -->
-  @if (!loading() && items().length > 0) {
+  <!-- ── Feed list (Following) ── -->
+  @if (!loading() && items().length > 0 && activeTab() === 'following') {
   <div class="feed-list">
     @for (item of items(); track item.slug) {
     <app-feed-item-card [item]="item" />
@@ -68,5 +68,40 @@
 
   <mat-paginator [length]="totalElements()" [pageSize]="pageSize" [pageIndex]="currentPage()" [hidePageSize]="true"
     (page)="onPageChange($event)" />
+  }
+
+  <!-- ── Community Discover ── -->
+  @if (!loading() && items().length > 0 && activeTab() === 'community') {
+  <div class="community-discover">
+
+    <!-- Featured "postcard" -->
+    @if (featuredItem(); as hero) {
+    <section class="discover-featured">
+      <app-community-hero-card [item]="hero" />
+    </section>
+    }
+
+    <!-- Category carousels -->
+    @for (row of categoryRows(); track row.type) {
+    <section class="discover-category">
+      <div class="category-header">
+        <div class="category-label">
+          <mat-icon class="category-icon" [style.color]="row.color">{{ row.icon }}</mat-icon>
+          <h3 class="category-title">{{ 'feed.section.' + row.type | translate }}</h3>
+        </div>
+        <button class="category-see-more" (click)="seeMore(row.route)">
+          {{ 'feed.seeMore' | translate }}
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+      <div class="category-carousel">
+        @for (item of row.items; track item.slug) {
+        <app-community-card [item]="item" />
+        }
+      </div>
+    </section>
+    }
+
+  </div>
   }
 </div>

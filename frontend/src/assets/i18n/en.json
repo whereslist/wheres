@@ -1192,6 +1192,14 @@
       "REVIEW": "View review",
       "AGENDA_ITEM": "View place"
     },
+    "section": {
+      "EVENT": "Events nearby",
+      "SERVICE": "Services nearby",
+      "PRODUCT": "Products nearby",
+      "REVIEW": "Reviews nearby",
+      "AGENDA_ITEM": "Agenda nearby"
+    },
+    "seeMore": "See all",
     "time": {
       "now": "now",
       "minutes": "{{count}}m",

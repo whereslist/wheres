@@ -9,9 +9,9 @@
 .feed-tabs {
   display: flex;
   justify-content: center;
-  gap: 24px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--mat-sys-outline-variant, #e0e0e0);
+  gap: 8px;
+  margin-bottom: 24px;
+  padding-bottom: 4px;
 }
 
 .feed-tab {
@@ -19,38 +19,29 @@
   border: none;
   outline: none;
   cursor: pointer;
-  padding: 8px 4px 10px;
-  font-size: 13px;
+  padding: 10px 24px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--mat-sys-on-surface-variant, #666);
   position: relative;
-  transition: color 0.2s ease;
+  transition: all 0.2s ease;
+  border-radius: 10px;
 }
 
 .feed-tab::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: transparent;
-  border-radius: 2px 2px 0 0;
-  transition: background 0.2s ease;
+  display: none;
 }
 
 .feed-tab.active {
   color: var(--mat-sys-on-surface, #1a1a1a);
   font-weight: 600;
-}
-
-.feed-tab.active::after {
-  background: var(--mat-sys-primary, #1976d2);
+  background: var(--mat-sys-surface-container-low, #f5f5f5);
 }
 
 .feed-tab:hover:not(.active) {
-  color: var(--mat-sys-on-surface, #1a1a1a);
+  color: var(--mat-sys-on-surface, #333);
+  background: rgba(0, 0, 0, 0.04);
 }
 
 /* ── Feed title (removed, tabs replace it) ── */
@@ -100,4 +91,99 @@
 mat-paginator {
   margin-top: 24px;
   background: transparent;
+}
+
+/* ── Community Discover ── */
+.community-discover {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Featured hero */
+.discover-featured {
+  margin-bottom: 4px;
+}
+
+/* Category section */
+.discover-category {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Category header — label + see more */
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.category-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.category-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mat-sys-on-surface, #1a1a1a);
+}
+
+.category-see-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mat-sys-primary, #1976d2);
+  padding: 4px 2px;
+  transition: opacity 0.15s;
+}
+
+.category-see-more:hover {
+  opacity: 0.8;
+}
+
+.category-see-more mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+/* Horizontal carousel */
+.category-carousel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.category-carousel::-webkit-scrollbar {
+  height: 0;
+  display: none;
+}
+
+.category-carousel>* {
+  flex: 0 0 180px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 480px) {
+  .category-carousel>* {
+    flex: 0 0 160px;
+  }
 }

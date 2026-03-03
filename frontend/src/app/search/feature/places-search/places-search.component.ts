@@ -15,6 +15,7 @@ import { SearchGeneralResponseDto } from '../../data-access/model/search-general
 import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
 import { SearchFilter } from '../../data-access/model/search-filter.model';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { LocationService } from '../../../shared/data-access/location.service';
 
 import { PlaceSearchCardComponent } from '../../ui/place-search-card/place-search-card.component';
 import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.component';
@@ -45,6 +46,7 @@ export class PlacesSearchComponent implements OnInit, OnDestroy {
   private searchService = inject(SearchService);
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
+  private locationService = inject(LocationService);
   private translate = inject(TranslateService);
   private router = inject(Router);
 
@@ -62,8 +64,17 @@ export class PlacesSearchComponent implements OnInit, OnDestroy {
 
     this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
       this.query = params['q'] || '';
+      this.applyLocationToFilter(params);
       this.executeSearch();
     });
+  }
+
+  private applyLocationToFilter(params: Record<string, string>): void {
+    if (params['lat'] && params['lon']) {
+      this.currentFilter = { ...this.currentFilter, lat: +params['lat'], lon: +params['lon'], radiusKm: params['radiusKm'] ? +params['radiusKm'] : undefined };
+    } else if (this.locationService.hasLocation()) {
+      this.currentFilter = { ...this.currentFilter, lat: this.locationService.latitude()!, lon: this.locationService.longitude()!, radiusKm: this.locationService.radiusKm() };
+    }
   }
 
   ngOnDestroy(): void {

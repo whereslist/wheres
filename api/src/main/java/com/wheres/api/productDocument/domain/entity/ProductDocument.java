@@ -26,4 +26,6 @@ public class ProductDocument {
     private String condition;    // NEW | USED
     private String status;       // ACTIVE | SOLD | PAUSED
     private String locationLabel;
+    private Double latitude;
+    private Double longitude;
 }

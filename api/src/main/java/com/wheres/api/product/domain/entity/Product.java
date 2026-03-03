@@ -157,6 +157,17 @@ public class Product {
         return address != null ? address.getFormattedAddress() : null;
     }
 
+    /**
+     * Returns the effective address object (place address first, then direct address).
+     */
+    public Address getEffectiveAddress() {
+        if (place != null) {
+            Address eff = place.getEffectiveAddress();
+            if (eff != null) return eff;
+        }
+        return address;
+    }
+
     public void incrementViewCount() {
         this.viewCount++;
     }

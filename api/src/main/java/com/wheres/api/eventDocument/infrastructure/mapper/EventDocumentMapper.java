@@ -1,5 +1,6 @@
 package com.wheres.api.eventDocument.infrastructure.mapper;
 
+import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.eventDocument.domain.entity.EventDocument;
 import org.mapstruct.Mapper;
@@ -27,6 +28,8 @@ public interface EventDocumentMapper {
     @Mapping(source = "event", target = "placeName", qualifiedByName = "mapPlaceName")
     @Mapping(source = "event", target = "address", qualifiedByName = "mapAddress")
     @Mapping(source = "followerCount", target = "followerCount")
+    @Mapping(source = "event", target = "latitude", qualifiedByName = "mapLatitude")
+    @Mapping(source = "event", target = "longitude", qualifiedByName = "mapLongitude")
     EventDocument toDocument(Event event, Long followerCount);
     
     @Named("mapPlaceName")
@@ -48,5 +51,27 @@ public interface EventDocumentMapper {
             return event.getAddress().getFormattedAddress();
         }
         return null;
+    }
+
+    @Named("mapLatitude")
+    default Double mapLatitude(Event event) {
+        Address addr = null;
+        if (event.getPlace() != null && event.getPlace().getAddress() != null) {
+            addr = event.getPlace().getAddress();
+        } else if (event.getAddress() != null) {
+            addr = event.getAddress();
+        }
+        return (addr != null && addr.getLatitude() != null) ? addr.getLatitude().doubleValue() : null;
+    }
+
+    @Named("mapLongitude")
+    default Double mapLongitude(Event event) {
+        Address addr = null;
+        if (event.getPlace() != null && event.getPlace().getAddress() != null) {
+            addr = event.getPlace().getAddress();
+        } else if (event.getAddress() != null) {
+            addr = event.getAddress();
+        }
+        return (addr != null && addr.getLongitude() != null) ? addr.getLongitude().doubleValue() : null;
     }
 }

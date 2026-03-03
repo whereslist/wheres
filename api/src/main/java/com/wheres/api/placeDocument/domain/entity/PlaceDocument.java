@@ -30,4 +30,6 @@ public class PlaceDocument {
     private boolean nature;
     private boolean residence;
     private boolean publicSpace;
+    private Double latitude;
+    private Double longitude;
 }

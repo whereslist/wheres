@@ -148,6 +148,17 @@ public class Service {
         return address != null ? address.getFormattedAddress() : null;
     }
 
+    /**
+     * Returns the effective address object (place address first, then direct address).
+     */
+    public Address getEffectiveAddress() {
+        if (place != null) {
+            Address eff = place.getEffectiveAddress();
+            if (eff != null) return eff;
+        }
+        return address;
+    }
+
     public Optional<Review> findReviewByPerson(Person person) {
         if (this.reviewSummary == null || this.reviewSummary.getReviews() == null) {
             return Optional.empty();

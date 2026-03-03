@@ -1,0 +1,45 @@
+<article class="hero" (click)="navigate()">
+
+    <!-- Image / Placeholder -->
+    <div class="hero-media">
+        @if (item.thumbnailUrl) {
+        <img [src]="item.thumbnailUrl" [alt]="item.title" />
+        } @else {
+        <div class="hero-placeholder" [style.background]="placeholderGradient">
+            <mat-icon [style.color]="typeColor">{{ typeIcon }}</mat-icon>
+        </div>
+        }
+
+        <!-- Gradient overlay for text readability -->
+        <div class="hero-overlay"></div>
+
+        <!-- Type badge -->
+        <span class="hero-badge" [style.background]="typeColor">
+            <mat-icon>{{ typeIcon }}</mat-icon>
+            {{ typeLabel }}
+        </span>
+    </div>
+
+    <!-- Content -->
+    <div class="hero-content">
+        <h2 class="hero-title">{{ item.title }}</h2>
+
+        @if (item.subtitle) {
+        <p class="hero-subtitle">{{ item.subtitle }}</p>
+        }
+
+        @if (item.price != null && item.currency) {
+        <p class="hero-price">{{ item.price | currency:item.currency:'symbol':'1.0-2' }}</p>
+        }
+
+        <div class="hero-meta">
+            @if (item.ownerPhotoUrl) {
+            <img class="hero-avatar" [src]="item.ownerPhotoUrl" [alt]="item.ownerAliasName" />
+            }
+            <span class="hero-owner">{{ item.ownerAliasName }}</span>
+            <span class="hero-dot">·</span>
+            <span class="hero-time">{{ timeAgo }}</span>
+        </div>
+    </div>
+
+</article>

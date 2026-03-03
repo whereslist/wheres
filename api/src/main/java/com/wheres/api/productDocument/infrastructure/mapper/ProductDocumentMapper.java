@@ -1,5 +1,6 @@
 package com.wheres.api.productDocument.infrastructure.mapper;
 
+import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.productDocument.domain.entity.ProductDocument;
 import org.springframework.stereotype.Component;
@@ -10,6 +11,14 @@ public class ProductDocumentMapper {
     public ProductDocument toDocument(Product product) {
         String photoUrl = product.getPhotoUrls() != null && !product.getPhotoUrls().isEmpty()
                 ? product.getPhotoUrls().get(0) : null;
+
+        Double latitude = null;
+        Double longitude = null;
+        Address eff = product.getEffectiveAddress();
+        if (eff != null) {
+            if (eff.getLatitude() != null) latitude = eff.getLatitude().doubleValue();
+            if (eff.getLongitude() != null) longitude = eff.getLongitude().doubleValue();
+        }
 
         return new ProductDocument(
                 product.getId(),
@@ -22,7 +31,9 @@ public class ProductDocumentMapper {
                 product.getCurrency(),
                 product.getCondition() != null ? product.getCondition().name() : null,
                 product.getStatus() != null ? product.getStatus().name() : null,
-                product.getAddressFormatted()
+                product.getAddressFormatted(),
+                latitude,
+                longitude
         );
     }
 }

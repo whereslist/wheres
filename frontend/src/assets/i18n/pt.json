@@ -1190,6 +1190,14 @@
       "REVIEW": "Ver avaliação",
       "AGENDA_ITEM": "Ver lugar"
     },
+    "section": {
+      "EVENT": "Eventos por perto",
+      "SERVICE": "Serviços por perto",
+      "PRODUCT": "Produtos por perto",
+      "REVIEW": "Avaliações por perto",
+      "AGENDA_ITEM": "Agenda por perto"
+    },
+    "seeMore": "Ver tudo",
     "time": {
       "now": "agora",
       "minutes": "{{count}}m",

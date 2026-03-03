@@ -1,5 +1,6 @@
 package com.wheres.api.placeDocument.infrastructure.infrastructure.mapper;
 
+import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.placeDocument.domain.entity.PlaceDocument;
 import com.wheres.api.review.domain.entity.ReviewSummary;
@@ -33,6 +34,8 @@ public interface PlaceDocumentMapper {
     @Mapping(source = "place.placeFilter.nature", target = "nature")
     @Mapping(source = "place.placeFilter.residence", target = "residence")
     @Mapping(source = "place.placeFilter.publicSpace", target = "publicSpace")
+    @Mapping(source = "place", target = "latitude", qualifiedByName = "mapLatitude")
+    @Mapping(source = "place", target = "longitude", qualifiedByName = "mapLongitude")
     PlaceDocument toDocument(Place place, Long followerCount);
     
     @Named("mapCategory")
@@ -68,5 +71,23 @@ public interface PlaceDocumentMapper {
             return null;
         }
         return reviewSummary.getPriceRange().name();
+    }
+
+    @Named("mapLatitude")
+    default Double mapLatitude(Place place) {
+        Address address = place.getEffectiveAddress();
+        if (address != null && address.getLatitude() != null) {
+            return address.getLatitude().doubleValue();
+        }
+        return null;
+    }
+
+    @Named("mapLongitude")
+    default Double mapLongitude(Place place) {
+        Address address = place.getEffectiveAddress();
+        if (address != null && address.getLongitude() != null) {
+            return address.getLongitude().doubleValue();
+        }
+        return null;
     }
 }

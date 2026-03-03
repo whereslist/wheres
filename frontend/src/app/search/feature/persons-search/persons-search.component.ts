@@ -15,6 +15,7 @@ import { SearchGeneralResponseDto } from '../../data-access/model/search-general
 import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
 import { SearchFilter } from '../../data-access/model/search-filter.model';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { LocationService } from '../../../shared/data-access/location.service';
 import { FollowStateService } from '../../../follow/data-access/follow-state.service';
 
 import { PersonSearchCardComponent } from '../../ui/person-search-card/person-search-card.component';
@@ -46,6 +47,7 @@ export class PersonsSearchComponent implements OnInit, OnDestroy {
   private searchService = inject(SearchService);
   private titleService = inject(Title);
   private navigationService = inject(NavigationService);
+  private locationService = inject(LocationService);
   private followStateService = inject(FollowStateService);
   private translate = inject(TranslateService);
   private router = inject(Router);
@@ -64,8 +66,17 @@ export class PersonsSearchComponent implements OnInit, OnDestroy {
 
     this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
       this.query = params['q'] || '';
+      this.applyLocationToFilter(params);
       this.executeSearch();
     });
+  }
+
+  private applyLocationToFilter(params: Record<string, string>): void {
+    if (params['lat'] && params['lon']) {
+      this.currentFilter = { ...this.currentFilter, lat: +params['lat'], lon: +params['lon'], radiusKm: params['radiusKm'] ? +params['radiusKm'] : undefined };
+    } else if (this.locationService.hasLocation()) {
+      this.currentFilter = { ...this.currentFilter, lat: this.locationService.latitude()!, lon: this.locationService.longitude()!, radiusKm: this.locationService.radiusKm() };
+    }
   }
 
   ngOnDestroy(): void {
@@ -76,7 +87,12 @@ export class PersonsSearchComponent implements OnInit, OnDestroy {
   executeSearch(): void {
     this.isLoading = true;
 
-    this.searchService.searchPersons(this.query || '', this.currentPage).subscribe({
+    const filter: SearchFilter = {
+      ...this.currentFilter,
+      query: this.query || '',
+      entityType: 'person'
+    };
+    this.searchService.searchWithFilters(filter, this.currentPage).subscribe({
       next: response => {
         this.searchResponse = response;
         this.isLoading = false;

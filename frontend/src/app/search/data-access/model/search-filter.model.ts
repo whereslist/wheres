@@ -27,6 +27,10 @@ export interface SearchFilter {
   minPrice?: number;
   maxPrice?: number;
   currency?: string;
+  // Geo proximity filtering
+  lat?: number;
+  lon?: number;
+  radiusKm?: number;
 }
 
 /** Price range options for filtering */

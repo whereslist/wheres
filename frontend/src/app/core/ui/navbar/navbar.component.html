@@ -1,11 +1,7 @@
 <div class="navbar-container">
-  <button class="location-badge" (click)="openLocationPicker()" [matTooltip]="'location.badge.tooltip' | translate">
-    <mat-icon class="badge-icon">place</mat-icon>
-    @if (locationService.hasLocation()) {
-    <span class="badge-text">{{ locationService.summary() }}</span>
-    } @else {
-    <span class="badge-text">{{ 'location.badge.set' | translate }}</span>
-    }
-    <mat-icon class="badge-chevron">expand_more</mat-icon>
-  </button>
+  <div class="location-slot">
+    <app-location-badge [show]="mustShowLocationPicker()" (open)="openLocationPicker()"></app-location-badge>
+  </div>
+
+  <!-- other navbar content remains here -->
 </div>

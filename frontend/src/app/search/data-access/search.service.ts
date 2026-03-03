@@ -98,6 +98,15 @@ export class SearchService {
     if (filter.serviceMode) {
       params = params.set('serviceMode', filter.serviceMode);
     }
+    if (filter.lat !== undefined) {
+      params = params.set('lat', filter.lat.toString());
+    }
+    if (filter.lon !== undefined) {
+      params = params.set('lon', filter.lon.toString());
+    }
+    if (filter.radiusKm !== undefined) {
+      params = params.set('radiusKm', filter.radiusKm.toString());
+    }
 
     return this.httpClient.get<SearchGeneralResponseDto>(`${this.url}/public/search`, { params });
   }

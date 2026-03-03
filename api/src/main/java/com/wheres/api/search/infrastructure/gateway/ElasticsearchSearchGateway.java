@@ -18,6 +18,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -59,21 +60,25 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                                  Boolean isCommercial, Boolean isNature, Boolean isPublicSpace,
                                  String eventType, String timeFilter,
                                  String condition, Double minPrice, Double maxPrice, String currency,
-                                 String serviceMode) throws IOException {
+                                 String serviceMode,
+                                 BigDecimal lat, BigDecimal lon, Double radiusKm) throws IOException {
         // Determine which indices to search
         List<String> indicesToSearch = resolveIndices(type);
 
-        // If query is empty, return all results from the selected indices
         boolean isEmptyQuery = query == null || query.trim().isEmpty();
+        boolean hasGeoFilter = lat != null && lon != null;
+
+        // When geo filtering, request a larger buffer to compensate for post-filter reduction
+        int fetchSize = hasGeoFilter ? PAGE_SIZE * 5 : PAGE_SIZE;
+        int fetchFrom = hasGeoFilter ? 0 : page * PAGE_SIZE;
 
         SearchResponse<Map> response;
         if (isEmptyQuery) {
-            // Match all documents when no query is provided
             response = elasticsearchClient.search(s -> s
                             .index(indicesToSearch)
                             .query(q -> q.matchAll(m -> m))
-                            .from(page * PAGE_SIZE)
-                            .size(PAGE_SIZE),
+                            .from(fetchFrom)
+                            .size(fetchSize),
                     Map.class
             );
         } else {
@@ -81,15 +86,33 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             response = elasticsearchClient.search(s -> s
                             .index(indicesToSearch)
                             .query(querySupplier.get())
-                            .from(page * PAGE_SIZE)
-                            .size(PAGE_SIZE),
+                            .from(fetchFrom)
+                            .size(fetchSize),
                     Map.class
             );
         }
 
-        long totalHits = response.hits().total() != null ? response.hits().total().value() : 0;
+        // Apply geo-proximity pre-filter on raw hits before mapping
+        var hits = response.hits().hits();
+        if (hasGeoFilter) {
+            double latD = lat.doubleValue();
+            double lonD = lon.doubleValue();
+            double radius = radiusKm != null ? radiusKm : 25.0;
+            hits = hits.stream()
+                    .filter(hit -> {
+                        Map<String, Object> source = hit.source();
+                        if (source == null) return false;
+                        Double hitLat = source.get("latitude") instanceof Number n ? n.doubleValue() : null;
+                        Double hitLon = source.get("longitude") instanceof Number n ? n.doubleValue() : null;
+                        if (hitLat == null || hitLon == null) return false;
+                        return haversineKm(latD, lonD, hitLat, hitLon) <= radius;
+                    })
+                    .toList();
+        }
 
-        List<SearchResult> results = response.hits().hits().stream()
+        long totalHits = hasGeoFilter ? hits.size() : (response.hits().total() != null ? response.hits().total().value() : 0);
+
+        List<SearchResult> results = hits.stream()
                 .map(hit -> {
                     return providerRegistry.getProviderForIndex(hit.index())
                             .map(provider -> mapToCommonResult(provider, hit))
@@ -152,6 +175,14 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                     .toList();
             log.debug("Service filtered results: {} -> {} (removed {})", beforeCount, results.size(), beforeCount - results.size());
             totalHits = results.size();
+        }
+
+        // Apply geo pagination after all filters
+        if (hasGeoFilter) {
+            int startIndex = page * PAGE_SIZE;
+            int endIndex = Math.min(startIndex + PAGE_SIZE, results.size());
+            totalHits = results.size();
+            results = startIndex < results.size() ? results.subList(startIndex, endIndex) : List.of();
         }
 
         return new SearchResults(results, totalHits);
@@ -397,5 +428,17 @@ public class ElasticsearchSearchGateway implements SearchGateway {
 
     private boolean isInvalidQuery(String query) {
         return query == null || query.trim().isEmpty();
+    }
+
+    /**
+     * Haversine formula — returns distance in km between two lat/lon pairs.
+     */
+    private static double haversineKm(double lat1, double lon1, double lat2, double lon2) {
+        double dLat = Math.toRadians(lat2 - lat1);
+        double dLon = Math.toRadians(lon2 - lon1);
+        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+                 + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
+                 * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 }

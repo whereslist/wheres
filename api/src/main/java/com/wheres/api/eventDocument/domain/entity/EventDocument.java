@@ -28,4 +28,6 @@ public class EventDocument {
     private String placeName;
     private String address;
     private Long followerCount;    // Number of users interested in this event
+    private Double latitude;
+    private Double longitude;
 }

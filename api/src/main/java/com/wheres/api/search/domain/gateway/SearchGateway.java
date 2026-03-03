@@ -4,6 +4,7 @@ import com.wheres.api.search.domain.entity.SearchPlacesResults;
 import com.wheres.api.search.domain.entity.SearchResults;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 
 public interface SearchGateway {
 
@@ -21,7 +22,8 @@ public interface SearchGateway {
                          Boolean isCommercial, Boolean isNature, Boolean isPublicSpace,
                          String eventType, String timeFilter,
                          String condition, Double minPrice, Double maxPrice, String currency,
-                         String serviceMode) throws IOException;
+                         String serviceMode,
+                         BigDecimal lat, BigDecimal lon, Double radiusKm) throws IOException;
 
     SearchPlacesResults searchPlaces(String query, int page) throws IOException;
 }

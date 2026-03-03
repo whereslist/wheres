@@ -1,0 +1,32 @@
+<article class="card" (click)="navigate()">
+
+  <!-- Thumbnail -->
+  <div class="card-thumb">
+    @if (item.thumbnailUrl) {
+      <img [src]="item.thumbnailUrl" [alt]="item.title" />
+    } @else {
+      <div class="card-thumb-placeholder" [style.background]="placeholderGradient">
+        <mat-icon [style.color]="typeColor">{{ typeIcon }}</mat-icon>
+      </div>
+    }
+  </div>
+
+  <!-- Body -->
+  <div class="card-body">
+    <p class="card-title">{{ item.title }}</p>
+
+    @if (item.price != null && item.currency) {
+      <p class="card-price">{{ item.price | currency:item.currency:'symbol':'1.0-2' }}</p>
+    }
+
+    @if (item.type === 'EVENT' && item.subtitle) {
+      <p class="card-detail">{{ item.subtitle | date:'mediumDate' }}</p>
+    }
+
+    <div class="card-footer">
+      <span class="card-owner">{{ item.ownerAliasName }}</span>
+      <span class="card-time">{{ timeAgo }}</span>
+    </div>
+  </div>
+
+</article>
