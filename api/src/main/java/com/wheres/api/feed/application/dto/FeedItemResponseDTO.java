@@ -4,6 +4,7 @@ import com.wheres.api.feed.domain.model.FeedItemType;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
 
 public record FeedItemResponseDTO(
         String slug,
@@ -15,5 +16,8 @@ public record FeedItemResponseDTO(
         String ownerPhotoUrl,
         Instant createdAt,
         BigDecimal price,
-        String currency
+        String currency,
+        Float rating,
+        String reviewedEntityType,
+        LocalDate scheduledDate
 ) {}

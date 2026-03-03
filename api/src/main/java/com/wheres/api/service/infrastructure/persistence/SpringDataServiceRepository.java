@@ -30,4 +30,39 @@ public interface SpringDataServiceRepository extends JpaRepository<ServiceEntity
             + "AND s.listedOnProfile = true AND s.status = 'ACTIVE' ORDER BY s.createdAt DESC")
     List<ServiceEntity> findActiveListedByOwnerAliasNameIn(
             @Param("aliasNames") Set<String> aliasNames, Pageable pageable);
+
+    @Query("SELECT sp.url FROM ServicePhotoEntity sp WHERE sp.service.slug = :slug AND sp.displayOrder = 0")
+    Optional<String> findFirstPhotoUrlBySlug(@Param("slug") String slug);
+
+    /**
+     * Community feed: finds active services within a geographic radius using the Haversine formula.
+     * Falls back to the service's place address when the service has no direct address.
+     */
+    @Query(nativeQuery = true, value = """
+            SELECT s.* FROM services s
+            LEFT JOIN addresses a  ON a.id = s.address_id
+            LEFT JOIN places    pl ON pl.id = s.place_id
+            LEFT JOIN addresses pa ON pa.id = pl.address_id
+            WHERE s.listed_on_profile = true
+              AND s.status = 'ACTIVE'
+              AND COALESCE(a.latitude, pa.latitude) IS NOT NULL
+              AND COALESCE(a.longitude, pa.longitude) IS NOT NULL
+              AND s.created_at >= DATEADD('DAY', -:maxAgeDays, CURRENT_TIMESTAMP)
+              AND (
+                6371 * ACOS(
+                  LEAST(1.0, GREATEST(-1.0,
+                    COS(RADIANS(:lat)) * COS(RADIANS(COALESCE(a.latitude, pa.latitude)))
+                    * COS(RADIANS(COALESCE(a.longitude, pa.longitude)) - RADIANS(:lon))
+                    + SIN(RADIANS(:lat)) * SIN(RADIANS(COALESCE(a.latitude, pa.latitude)))
+                  ))
+                )
+              ) <= :radiusKm
+            ORDER BY s.created_at DESC
+            """)
+    List<ServiceEntity> findNearbyActive(
+            @Param("lat") double lat,
+            @Param("lon") double lon,
+            @Param("radiusKm") double radiusKm,
+            @Param("maxAgeDays") int maxAgeDays,
+            Pageable pageable);
 }

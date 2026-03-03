@@ -3,11 +3,13 @@ package com.wheres.api.agenda.infrastructure.persistence;
 import com.wheres.api.agenda.domain.entity.AgendaItem;
 import com.wheres.api.agenda.domain.repository.AgendaItemRepository;
 import com.wheres.api.agenda.infrastructure.mapper.AgendaItemMapper;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 @Repository
@@ -66,5 +68,15 @@ public class JpaAgendaItemRepository implements AgendaItemRepository {
     public void delete(AgendaItem item) {
         AgendaItemEntity entity = agendaItemMapper.toEntity(item);
         springDataAgendaItemRepository.delete(entity);
+    }
+
+    @Override
+    public List<AgendaItem> findByPersonAliasNames(Set<String> aliasNames, int limit) {
+        if (aliasNames == null || aliasNames.isEmpty()) return List.of();
+        return springDataAgendaItemRepository
+                .findByPersonAliasNames(aliasNames, PageRequest.of(0, limit))
+                .stream()
+                .map(agendaItemMapper::toDomain)
+                .toList();
     }
 }

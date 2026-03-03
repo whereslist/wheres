@@ -30,4 +30,36 @@ public interface SpringDataProductRepository extends JpaRepository<ProductEntity
             + "AND p.listedOnProfile = true AND p.status = 'ACTIVE' ORDER BY p.createdAt DESC")
     List<ProductEntity> findActiveListedByOwnerAliasNameIn(
             @Param("aliasNames") Set<String> aliasNames, Pageable pageable);
+
+    /**
+     * Community feed: finds active products within a geographic radius using the Haversine formula.
+     * Falls back to the product's place address when the product has no direct address.
+     */
+    @Query(nativeQuery = true, value = """
+            SELECT p.* FROM products p
+            LEFT JOIN addresses a  ON a.id = p.address_id
+            LEFT JOIN places    pl ON pl.id = p.place_id
+            LEFT JOIN addresses pa ON pa.id = pl.address_id
+            WHERE p.listed_on_profile = true
+              AND p.status = 'ACTIVE'
+              AND COALESCE(a.latitude, pa.latitude) IS NOT NULL
+              AND COALESCE(a.longitude, pa.longitude) IS NOT NULL
+              AND p.created_at >= DATEADD('DAY', -:maxAgeDays, CURRENT_TIMESTAMP)
+              AND (
+                6371 * ACOS(
+                  LEAST(1.0, GREATEST(-1.0,
+                    COS(RADIANS(:lat)) * COS(RADIANS(COALESCE(a.latitude, pa.latitude)))
+                    * COS(RADIANS(COALESCE(a.longitude, pa.longitude)) - RADIANS(:lon))
+                    + SIN(RADIANS(:lat)) * SIN(RADIANS(COALESCE(a.latitude, pa.latitude)))
+                  ))
+                )
+              ) <= :radiusKm
+            ORDER BY p.created_at DESC
+            """)
+    List<ProductEntity> findNearbyActive(
+            @Param("lat") double lat,
+            @Param("lon") double lon,
+            @Param("radiusKm") double radiusKm,
+            @Param("maxAgeDays") int maxAgeDays,
+            Pageable pageable);
 }

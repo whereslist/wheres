@@ -7,6 +7,7 @@ import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 public interface FavoriteRepository {
@@ -20,10 +21,12 @@ public interface FavoriteRepository {
 
     Page<Favorite> findFavorites(TargetType type, UUID targetId, Pageable pageable);
 
-    // Count / existence helpers
     long countFavorites(TargetType type, UUID targetId);
 
     long countFavoriting(UUID followerId);
 
     List<Favorite> findAllByFollower(UUID followerId);
+
+    /** Feed: favorites made BY persons whose alias names are in the given set. */
+    List<Favorite> findByFollowerPersonAliasNames(Set<String> aliasNames, int limit);
 }

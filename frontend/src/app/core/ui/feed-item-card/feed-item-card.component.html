@@ -1,27 +1,25 @@
 <article class="post" (click)="navigate()">
 
-  <!-- ── Header: avatar · alias · activity · time · badge ── -->
+  <!-- ── Header (identical for ALL types) ── -->
   <div class="post-header">
-    <app-avatar [name]="item.ownerAliasName" [photoUrl]="item.ownerPhotoUrl" width="38px" height="38px" borderRadius="50%" />
-
+    <app-avatar [name]="item.ownerAliasName" [photoUrl]="item.ownerPhotoUrl" width="38px" height="38px"
+      borderRadius="50%" />
     <div class="post-meta">
-      <button class="alias-btn" (click)="navigateToAlias($event)">
-        &amp;{{ item.ownerAliasName }}
-      </button>
+      <button class="alias-btn" (click)="navigateToAlias($event)">&amp;{{ item.ownerAliasName }}</button>
       <span class="activity-line">
         {{ 'feed.activity.' + item.type | translate }}
         <span class="dot">·</span>
         {{ timeAgo }}
       </span>
     </div>
-
     <span class="type-badge" [style.color]="typeColor" [style.border-color]="typeColor">
       <mat-icon>{{ typeIcon }}</mat-icon>
       {{ 'feed.type.' + item.type | translate }}
     </span>
   </div>
 
-  <!-- ── Media ── -->
+  <!-- ── Body: PRODUCT / SERVICE / EVENT — full media ── -->
+  @if (item.type === 'PRODUCT' || item.type === 'SERVICE' || item.type === 'EVENT') {
   <div class="post-media">
     @if (item.thumbnailUrl) {
     <img [src]="item.thumbnailUrl" [alt]="item.title" class="post-image" />
@@ -31,20 +29,67 @@
     </div>
     }
   </div>
+  }
 
-  <!-- ── Content ── -->
+  <!-- ── Body: REVIEW — stars + blockquote + inline thumbnail ── -->
+  @if (item.type === 'REVIEW') {
+  <div class="review-body">
+    @if (item.rating) {
+    <div class="review-stars" [style.color]="typeColor">{{ starRating }}</div>
+    }
+    @if (item.subtitle) {
+    <blockquote class="review-comment">"{{ item.subtitle }}"</blockquote>
+    }
+    @if (item.thumbnailUrl) {
+    <div class="review-target-row">
+      <img [src]="item.thumbnailUrl" [alt]="item.title" class="review-thumb" />
+      <span class="review-target-name">{{ item.title }}</span>
+    </div>
+    }
+  </div>
+  }
+
+  <!-- ── Body: AGENDA_ITEM — media + scheduled date ── -->
+  @if (item.type === 'AGENDA_ITEM') {
+  <div class="post-media">
+    @if (item.thumbnailUrl) {
+    <img [src]="item.thumbnailUrl" [alt]="item.title" class="post-image" />
+    } @else {
+    <div class="post-media-placeholder" [style.background]="placeholderGradient">
+      <mat-icon [style.color]="typeColor">{{ typeIcon }}</mat-icon>
+    </div>
+    }
+  </div>
+  }
+
+  <!-- ── Footer (identical for ALL types) ── -->
   <div class="post-content">
     <p class="post-title">{{ item.title }}</p>
 
     @if (item.price != null && item.currency) {
-    <p class="post-price">
-      {{ item.price | currency:item.currency:'symbol':'1.0-2' }}
+    <p class="post-price">{{ item.price | currency:item.currency:'symbol':'1.0-2' }}</p>
+    }
+
+    @if (item.type === 'AGENDA_ITEM' && item.scheduledDate) {
+    <p class="post-detail">
+      <mat-icon>calendar_today</mat-icon>
+      {{ item.scheduledDate | date:'mediumDate' }}
     </p>
-    } @else if (item.subtitle) {
+    }
+
+    @if (item.type === 'EVENT' && item.subtitle) {
+    <p class="post-detail">
+      <mat-icon>event</mat-icon>
+      {{ item.subtitle | date:'medium' }}
+    </p>
+    }
+
+    @if ((item.type === 'PRODUCT' || item.type === 'SERVICE') && item.subtitle && !(item.price != null &&
+    item.currency)) {
     <p class="post-subtitle">{{ item.subtitle }}</p>
     }
 
-    <button class="post-cta" (click)="navigate(); $event.stopPropagation()">
+    <button class="post-cta" [style.color]="typeColor" (click)="navigate(); $event.stopPropagation()">
       {{ 'feed.view.' + item.type | translate }}
       <mat-icon>arrow_forward</mat-icon>
     </button>

@@ -6,6 +6,7 @@ import lombok.Getter;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
 
 /**
  * A unified item that can appear in the social feed.
@@ -45,4 +46,14 @@ public class FeedItem {
 
     private final BigDecimal price;
     private final String currency;
+
+    // ── Review fields ──────────────────────────────────────────────────────────
+    /** Star rating (1–5). Populated for REVIEW items. */
+    private final Float rating;
+    /** PLACE or SERVICE. Populated for REVIEW items. */
+    private final String reviewedEntityType;
+
+    // ── Agenda fields ──────────────────────────────────────────────────────────
+    /** Scheduled date for the agenda entry. Populated for AGENDA_ITEM items. */
+    private final LocalDate scheduledDate;
 }

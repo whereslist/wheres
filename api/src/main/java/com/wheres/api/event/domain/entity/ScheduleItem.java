@@ -4,6 +4,7 @@ import lombok.*;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -45,4 +46,7 @@ public class ScheduleItem implements Serializable {
      * Displayed alongside or instead of the parent event's main address.
      */
     private String locationName;
+
+    /** When this schedule item was created/last updated. Used for feed ordering. */
+    private Instant createdAt;
 }

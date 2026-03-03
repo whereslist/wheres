@@ -1,6 +1,6 @@
 export interface FeedItemDto {
   slug: string;
-  type: 'PRODUCT' | 'SERVICE' | 'EVENT';
+  type: 'PRODUCT' | 'SERVICE' | 'EVENT' | 'REVIEW' | 'AGENDA_ITEM';
   title: string;
   subtitle: string | null;
   thumbnailUrl: string | null;
@@ -9,4 +9,7 @@ export interface FeedItemDto {
   createdAt: string;
   price: number | null;
   currency: string | null;
+  rating: number | null;
+  reviewedEntityType: string | null;
+  scheduledDate: string | null;
 }

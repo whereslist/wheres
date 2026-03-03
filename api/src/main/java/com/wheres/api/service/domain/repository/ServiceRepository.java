@@ -19,6 +19,7 @@ public interface ServiceRepository {
     List<Service> findAll();
 
     List<Service> findActiveListedByOwnerAliasNameIn(Set<String> aliasNames, int limit);
-
+    /** Returns the unsigned storage path of the first photo for the given service slug. */
+    Optional<String> findPhotoUrlBySlug(String slug);
     void delete(Service service);
 }

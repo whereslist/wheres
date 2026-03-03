@@ -2,17 +2,17 @@ package com.wheres.api.review.infrastructure.persistence;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.wheres.api.person.infrastructure.persistence.PersonEntity;
+import com.wheres.api.review.domain.model.ReviewedEntityType;
 import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import com.wheres.api.shared.enumerator.PriceRange;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.PastOrPresent;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
-import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -68,12 +68,10 @@ public class ReviewEntity {
     private String commentary;
 
     /**
-     * The creation date of the review. Must be in the past or present.
+     * The creation timestamp of the review.
      */
-    @Column(columnDefinition = "DATE", length = 10, nullable = false)
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-    @PastOrPresent(message = "The date of creation must be in the past or present.")
-    private LocalDate createdAt;
+    @Column(nullable = false)
+    private Instant createdAt;
 
     /**
      * (Optional) The last update date of the review. Must be in the future or present.
@@ -89,4 +87,13 @@ public class ReviewEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "person_id", nullable = false)
     private PersonEntity personEntity;
+
+    /** Slug or alias name of the reviewed entity (place aliasName or service slug). */
+    @Column(name = "reviewed_entity_slug", length = 100)
+    private String reviewedEntitySlug;
+
+    /** Type of the reviewed entity. */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "reviewed_entity_type", length = 20)
+    private ReviewedEntityType reviewedEntityType;
 }

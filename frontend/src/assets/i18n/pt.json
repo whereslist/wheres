@@ -1136,25 +1136,65 @@
     "successMessage": "Serviço publicado com sucesso!",
     "errorMessage": "Erro ao publicar. Tente novamente."
   },
+  "location": {
+    "badge": {
+      "set": "Definir localização",
+      "tooltip": "Alterar sua localização e raio"
+    },
+    "noGeolocation": "Seu navegador não suporta geolocalização.",
+    "denied": "Acesso à localização negado",
+    "dialog": {
+      "title": "Sua localização",
+      "searchPlaceholder": "Buscar cidade ou bairro...",
+      "useMyLocation": "Usar minha localização atual",
+      "radius": "Raio",
+      "cancel": "Cancelar",
+      "save": "Salvar"
+    }
+  },
   "feed": {
     "title": "Feed",
+    "tabs": {
+      "following": "Seguindo",
+      "community": "Comunidade"
+    },
     "emptyTitle": "Nada por aqui ainda",
     "emptyHint": "Siga ou favorite pessoas, lugares e eventos para ver as atividades deles.",
     "exploreCta": "Explorar",
+    "community": {
+      "locating": "Encontrando sua localização...",
+      "noGeolocation": "Seu navegador não suporta geolocalização.",
+      "locationDenied": "Acesso à localização negado",
+      "locationHint": "Ative o acesso à localização nas configurações do seu navegador para ver o que está acontecendo perto de você.",
+      "emptyTitle": "Nada por perto ainda",
+      "emptyHint": "Não há produtos, serviços ou eventos neste raio. Tente aumentar a distância."
+    },
     "type": {
       "PRODUCT": "Produto",
       "SERVICE": "Serviço",
-      "EVENT": "Evento"
+      "EVENT": "Evento",
+      "REVIEW": "Avaliação",
+      "AGENDA_ITEM": "Agenda"
     },
     "activity": {
       "PRODUCT": "publicou um produto",
       "SERVICE": "está oferecendo um serviço",
-      "EVENT": "está organizando um evento"
+      "EVENT": "está organizando um evento",
+      "REVIEW": "deixou uma avaliação",
+      "AGENDA_ITEM": "adicionou à agenda"
     },
     "view": {
       "PRODUCT": "Ver produto",
       "SERVICE": "Ver serviço",
-      "EVENT": "Ver evento"
+      "EVENT": "Ver evento",
+      "REVIEW": "Ver avaliação",
+      "AGENDA_ITEM": "Ver lugar"
+    },
+    "time": {
+      "now": "agora",
+      "minutes": "{{count}}m",
+      "hours": "{{count}}h",
+      "days": "{{count}}d"
     }
   }
 }

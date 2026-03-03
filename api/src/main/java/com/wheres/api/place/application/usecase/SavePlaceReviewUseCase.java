@@ -4,6 +4,7 @@ import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.place.domain.event.PlaceSavedEvent;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.review.domain.entity.Review;
+import com.wheres.api.review.domain.model.ReviewedEntityType;
 import com.wheres.api.shared.exception.RecordNotFoundException;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -67,11 +68,12 @@ public class SavePlaceReviewUseCase {
             var newReview = Review.builder()
                     .rating(rating)
                     .commentary(commentary)
-                    // Use the converted PriceEmbeddable
                     .averageSpent(averageSpentEmbeddable)
                     .priceRange(priceRange)
-                    .createdAt(LocalDate.now())
+                    .createdAt(java.time.Instant.now())
                     .person(person)
+                    .reviewedEntitySlug(placeAliasName)
+                    .reviewedEntityType(ReviewedEntityType.PLACE)
                     .build();
             place.addReview(newReview);
         }

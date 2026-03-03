@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 @Repository
@@ -69,6 +70,16 @@ public class JpaFollowRepository implements FollowRepository {
     @Override
     public List<Follow> findAllByFollower(UUID followerId) {
         return springDataFollowRepository.findAllByFollowerId(followerId)
+                .stream()
+                .map(followMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Follow> findByFollowerPersonAliasNames(Set<String> aliasNames, int limit) {
+        if (aliasNames == null || aliasNames.isEmpty()) return List.of();
+        return springDataFollowRepository
+                .findByFollowerPersonAliasNames(aliasNames, PageRequest.of(0, limit))
                 .stream()
                 .map(followMapper::toDomain)
                 .toList();

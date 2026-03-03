@@ -5,10 +5,12 @@ import com.wheres.api.favorite.domain.repository.FavoriteRepository;
 import com.wheres.api.favorite.infrastructure.mapper.FavoriteMapper;
 import com.wheres.api.follow.domain.entity.TargetType;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 @Repository
@@ -63,8 +65,18 @@ public class JpaFavoriteRepository implements FavoriteRepository {
     }
 
     @Override
-    public java.util.List<Favorite> findAllByFollower(UUID followerId) {
+    public List<Favorite> findAllByFollower(UUID followerId) {
         return springDataFavoriteRepository.findAllByFollowerId(followerId)
+                .stream()
+                .map(favoriteMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Favorite> findByFollowerPersonAliasNames(Set<String> aliasNames, int limit) {
+        if (aliasNames == null || aliasNames.isEmpty()) return List.of();
+        return springDataFavoriteRepository
+                .findByFollowerPersonAliasNames(aliasNames, PageRequest.of(0, limit))
                 .stream()
                 .map(favoriteMapper::toDomain)
                 .toList();

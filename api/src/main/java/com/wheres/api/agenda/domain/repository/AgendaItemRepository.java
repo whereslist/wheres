@@ -5,6 +5,7 @@ import com.wheres.api.agenda.domain.entity.AgendaItem;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 public interface AgendaItemRepository {
@@ -22,4 +23,7 @@ public interface AgendaItemRepository {
     List<AgendaItem> findPastByAccountId(UUID accountId, LocalDate before);
 
     void delete(AgendaItem item);
+
+    /** Feed: PLATFORM_PLACE agenda items added by persons whose alias names are in the given set. */
+    List<AgendaItem> findByPersonAliasNames(Set<String> aliasNames, int limit);
 }

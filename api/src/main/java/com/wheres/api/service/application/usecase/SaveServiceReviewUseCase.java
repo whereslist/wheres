@@ -2,6 +2,7 @@ package com.wheres.api.service.application.usecase;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.review.domain.entity.Review;
+import com.wheres.api.review.domain.model.ReviewedEntityType;
 import com.wheres.api.service.domain.event.ServiceSavedEvent;
 import com.wheres.api.service.domain.repository.ServiceRepository;
 import com.wheres.api.shared.enumerator.PriceRange;
@@ -62,8 +63,10 @@ public class SaveServiceReviewUseCase {
                     .commentary(commentary)
                     .averageSpent(averageSpentEmbeddable)
                     .priceRange(priceRange)
-                    .createdAt(LocalDate.now())
+                    .createdAt(java.time.Instant.now())
                     .person(person)
+                    .reviewedEntitySlug(slug)
+                    .reviewedEntityType(ReviewedEntityType.SERVICE)
                     .build();
             service.addReview(newReview);
         }

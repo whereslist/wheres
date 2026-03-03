@@ -1138,25 +1138,65 @@
     "successMessage": "Service published successfully!",
     "errorMessage": "Error publishing. Please try again."
   },
+  "location": {
+    "badge": {
+      "set": "Set location",
+      "tooltip": "Change your location and radius"
+    },
+    "noGeolocation": "Your browser does not support geolocation.",
+    "denied": "Location access denied",
+    "dialog": {
+      "title": "Your location",
+      "searchPlaceholder": "Search city or neighborhood...",
+      "useMyLocation": "Use my current location",
+      "radius": "Radius",
+      "cancel": "Cancel",
+      "save": "Save"
+    }
+  },
   "feed": {
     "title": "Feed",
+    "tabs": {
+      "following": "Following",
+      "community": "Community"
+    },
     "emptyTitle": "Nothing here yet",
     "emptyHint": "Follow or favorite people, places and events to see their activity.",
     "exploreCta": "Explore",
+    "community": {
+      "locating": "Finding your location...",
+      "noGeolocation": "Your browser does not support geolocation.",
+      "locationDenied": "Location access denied",
+      "locationHint": "Enable location access in your browser settings to see what's happening near you.",
+      "emptyTitle": "Nothing nearby yet",
+      "emptyHint": "There are no products, services or events within this radius. Try increasing the distance."
+    },
     "type": {
       "PRODUCT": "Product",
       "SERVICE": "Service",
-      "EVENT": "Event"
+      "EVENT": "Event",
+      "REVIEW": "Review",
+      "AGENDA_ITEM": "Agenda"
     },
     "activity": {
       "PRODUCT": "published a product",
       "SERVICE": "is offering a service",
-      "EVENT": "is organizing an event"
+      "EVENT": "is organizing an event",
+      "REVIEW": "left a review",
+      "AGENDA_ITEM": "added to agenda"
     },
     "view": {
       "PRODUCT": "View product",
       "SERVICE": "View service",
-      "EVENT": "View event"
+      "EVENT": "View event",
+      "REVIEW": "View review",
+      "AGENDA_ITEM": "View place"
+    },
+    "time": {
+      "now": "now",
+      "minutes": "{{count}}m",
+      "hours": "{{count}}h",
+      "days": "{{count}}d"
     }
   }
 }

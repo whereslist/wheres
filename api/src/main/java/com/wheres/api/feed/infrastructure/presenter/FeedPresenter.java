@@ -34,7 +34,10 @@ public class FeedPresenter {
                 ownerPhotoUrl,
                 item.getCreatedAt(),
                 item.getPrice(),
-                item.getCurrency()
+                item.getCurrency(),
+                item.getRating(),
+                item.getReviewedEntityType(),
+                item.getScheduledDate()
         );
     }
 

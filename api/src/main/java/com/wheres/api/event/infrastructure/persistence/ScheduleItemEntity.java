@@ -5,6 +5,7 @@ import lombok.*;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -69,4 +70,8 @@ public class ScheduleItemEntity implements Serializable {
      */
     @Column(name = "location_name")
     private String locationName;
+
+    /** Timestamp when this item was created/published. Used for feed ordering. */
+    @Column(name = "created_at")
+    private Instant createdAt;
 }

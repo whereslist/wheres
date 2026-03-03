@@ -84,6 +84,11 @@ public class JpaServiceRepository implements ServiceRepository {
     }
 
     @Override
+    public Optional<String> findPhotoUrlBySlug(String slug) {
+        return springDataServiceRepository.findFirstPhotoUrlBySlug(slug);
+    }
+
+    @Override
     public void delete(Service service) {
         springDataServiceRepository.findBySlug(service.getSlug())
                 .ifPresent(springDataServiceRepository::delete);

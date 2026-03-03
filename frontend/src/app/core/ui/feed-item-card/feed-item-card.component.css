@@ -1,3 +1,6 @@
+/* ══════════════════════════════════════════════════════════════════
+   UNIFIED FEED CARD — one frame, contextual body
+   ══════════════════════════════════════════════════════════════════ */
 .post {
   display: flex;
   flex-direction: column;
@@ -80,7 +83,7 @@
   height: 14px;
 }
 
-/* ── Media ── */
+/* ── Media body (Product / Service / Event / Agenda) ── */
 .post-media {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -114,7 +117,7 @@
   opacity: 0.35;
 }
 
-/* ── Content ── */
+/* ── Footer ── */
 .post-content {
   padding: 14px 16px 16px;
   display: flex;
@@ -147,6 +150,21 @@
   color: #666;
 }
 
+.post-detail {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.post-detail mat-icon {
+  font-size: 15px;
+  width: 15px;
+  height: 15px;
+}
+
 .post-cta {
   display: inline-flex;
   align-items: center;
@@ -157,7 +175,6 @@
   padding: 0;
   font-size: 13px;
   font-weight: 600;
-  color: #f57c00;
   cursor: pointer;
   align-self: flex-start;
   transition: opacity 0.2s;
@@ -171,4 +188,54 @@
   font-size: 16px;
   width: 16px;
   height: 16px;
+}
+
+/* ── Review body ── */
+.review-body {
+  padding: 2px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-stars {
+  font-size: 20px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.review-comment {
+  margin: 0;
+  padding: 10px 14px;
+  background: #f9f7f5;
+  border-left: 3px solid #f9a825;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+  font-style: italic;
+  color: #444;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.review-target-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.review-target-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
 }

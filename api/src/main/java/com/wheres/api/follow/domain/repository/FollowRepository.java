@@ -5,6 +5,7 @@ import com.wheres.api.follow.domain.entity.TargetType;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 public interface FollowRepository {
@@ -18,10 +19,12 @@ public interface FollowRepository {
 
     List<Follow> findFollowers(TargetType type, UUID targetId, int page, int size);
 
-    // Count methods for statistics
     long countFollowers(TargetType type, UUID targetId);
 
     long countFollowing(UUID followerId);
 
     List<Follow> findAllByFollower(UUID followerId);
+
+    /** Feed: follows made BY persons whose alias names are in the given set. */
+    List<Follow> findByFollowerPersonAliasNames(Set<String> aliasNames, int limit);
 }

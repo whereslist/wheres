@@ -1,0 +1,71 @@
+<div class="location-dialog">
+    <!-- ── Header ── -->
+    <div class="dialog-header">
+        <h2>{{ 'location.dialog.title' | translate }}</h2>
+        <button mat-icon-button (click)="cancel()" class="close-btn">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <!-- ── Search bar ── -->
+    <div class="search-bar">
+        <mat-icon class="search-icon">search</mat-icon>
+        <input type="text" class="search-input" [placeholder]="'location.dialog.searchPlaceholder' | translate"
+            [value]="searchQuery()" (input)="onSearchInput($any($event.target).value)" [matAutocomplete]="auto" />
+        <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selectSuggestion($event.option.value)">
+            @for (s of suggestions(); track s.fullAddress) {
+            <mat-option [value]="s">
+                <mat-icon class="suggestion-icon">place</mat-icon>
+                <span class="suggestion-text">
+                    <span class="suggestion-name">{{ s.name }}</span>
+                    <span class="suggestion-address">{{ s.fullAddress }}</span>
+                </span>
+            </mat-option>
+            }
+        </mat-autocomplete>
+    </div>
+
+    <!-- ── Map ── -->
+    <div class="map-wrapper">
+        <div #mapEl class="map-container"></div>
+        <!-- Locate me FAB -->
+        <button mat-mini-fab class="locate-fab" (click)="useMyLocation()" [disabled]="locating()"
+            [matTooltip]="'location.dialog.useMyLocation' | translate">
+            @if (locating()) {
+            <mat-spinner diameter="20" />
+            } @else {
+            <mat-icon>my_location</mat-icon>
+            }
+        </button>
+    </div>
+
+    <!-- ── Radius slider ── -->
+    <div class="radius-section">
+        <div class="radius-header">
+            <mat-icon class="radius-icon">radar</mat-icon>
+            <span class="radius-label">{{ 'location.dialog.radius' | translate }}</span>
+            <span class="radius-value">{{ radiusKm() }} km</span>
+        </div>
+        <mat-slider min="5" max="50" step="5" [discrete]="true" showTickMarks class="radius-slider">
+            <input matSliderThumb [value]="radiusKm()" (valueChange)="onRadiusChange($event)" />
+        </mat-slider>
+    </div>
+
+    <!-- ── Selection summary ── -->
+    @if (cityName()) {
+    <div class="selection-summary">
+        <mat-icon>place</mat-icon>
+        <span>{{ cityName() }}</span>
+    </div>
+    }
+
+    <!-- ── Footer ── -->
+    <div class="dialog-footer">
+        <button mat-button (click)="cancel()">
+            {{ 'location.dialog.cancel' | translate }}
+        </button>
+        <button mat-flat-button color="primary" (click)="save()" [disabled]="lat() === null">
+            {{ 'location.dialog.save' | translate }}
+        </button>
+    </div>
+</div>

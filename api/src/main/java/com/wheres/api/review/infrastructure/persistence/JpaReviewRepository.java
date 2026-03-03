@@ -4,8 +4,12 @@ import com.wheres.api.review.domain.entity.Review;
 import com.wheres.api.review.domain.repository.ReviewRepository;
 import com.wheres.api.review.infrastructure.mapper.ReviewMapper;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Set;
 
 @Repository
 public class JpaReviewRepository implements ReviewRepository {
@@ -29,5 +33,15 @@ public class JpaReviewRepository implements ReviewRepository {
     public Page<Review> findByServiceSlug(String slug, Pageable pageable) {
         return springDataReviewRepository.findByServiceSlug(slug, pageable)
                 .map(reviewMapper::toDomain);
+    }
+
+    @Override
+    public List<Review> findByReviewerAliasNames(Set<String> aliasNames, int limit) {
+        if (aliasNames == null || aliasNames.isEmpty()) return List.of();
+        return springDataReviewRepository
+                .findByReviewerAliasNames(aliasNames, PageRequest.of(0, limit))
+                .stream()
+                .map(reviewMapper::toDomain)
+                .toList();
     }
 }

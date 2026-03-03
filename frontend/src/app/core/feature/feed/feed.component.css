@@ -5,12 +5,55 @@
   padding: 24px 16px 40px;
 }
 
-.feed-title {
-  font-size: 20px;
+/* ── Tab toggle ── */
+.feed-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant, #e0e0e0);
+}
+
+.feed-tab {
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 8px 4px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--mat-sys-on-surface-variant, #666);
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.feed-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  border-radius: 2px 2px 0 0;
+  transition: background 0.2s ease;
+}
+
+.feed-tab.active {
+  color: var(--mat-sys-on-surface, #1a1a1a);
   font-weight: 600;
-  margin: 0 0 20px;
+}
+
+.feed-tab.active::after {
+  background: var(--mat-sys-primary, #1976d2);
+}
+
+.feed-tab:hover:not(.active) {
   color: var(--mat-sys-on-surface, #1a1a1a);
 }
+
+/* ── Feed title (removed, tabs replace it) ── */
 
 .feed-loading {
   display: flex;

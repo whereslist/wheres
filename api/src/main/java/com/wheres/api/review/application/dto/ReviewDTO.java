@@ -4,6 +4,7 @@ import com.wheres.api.shared.enumerator.PriceRange;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -13,7 +14,7 @@ public record ReviewDTO(
         PriceRange priceRange,
         String commentary,
         PriceDTO averageSpent,
-        LocalDate createdAt,
+        Instant createdAt,
         LocalDate updatedAt,
         ReviewerDTO reviewer
 ) {

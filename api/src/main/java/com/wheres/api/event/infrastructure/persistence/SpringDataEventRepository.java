@@ -190,4 +190,37 @@ public interface SpringDataEventRepository extends JpaRepository<EventEntity, UU
 
     @Query("SELECT e.profile.photoUrl FROM EventEntity e JOIN e.aliasEntity a WHERE a.aliasName = :aliasName")
     Optional<String> findPhotoUrlByAliasName(@Param("aliasName") String aliasName);
+
+    /**
+     * Community feed: finds published/ongoing events within a geographic radius using the Haversine formula.
+     * Falls back to the event's place address when the event has no direct address.
+     */
+    @Query(nativeQuery = true, value = """
+            SELECT e.* FROM events e
+            LEFT JOIN addresses a  ON a.id = e.address_id
+            LEFT JOIN places    pl ON pl.id = e.place_id
+            LEFT JOIN addresses pa ON pa.id = pl.address_id
+            WHERE e.status IN ('PUBLISHED', 'ONGOING')
+              AND COALESCE(a.latitude, pa.latitude) IS NOT NULL
+              AND COALESCE(a.longitude, pa.longitude) IS NOT NULL
+              AND (e.start_date >= DATEADD('DAY', -:maxAgeDays, CURRENT_TIMESTAMP)
+                   OR e.end_date IS NULL
+                   OR e.end_date >= CURRENT_TIMESTAMP)
+              AND (
+                6371 * ACOS(
+                  LEAST(1.0, GREATEST(-1.0,
+                    COS(RADIANS(:lat)) * COS(RADIANS(COALESCE(a.latitude, pa.latitude)))
+                    * COS(RADIANS(COALESCE(a.longitude, pa.longitude)) - RADIANS(:lon))
+                    + SIN(RADIANS(:lat)) * SIN(RADIANS(COALESCE(a.latitude, pa.latitude)))
+                  ))
+                )
+              ) <= :radiusKm
+            ORDER BY e.start_date ASC
+            """)
+    List<EventEntity> findNearbyPublished(
+            @Param("lat") double lat,
+            @Param("lon") double lon,
+            @Param("radiusKm") double radiusKm,
+            @Param("maxAgeDays") int maxAgeDays,
+            Pageable pageable);
 }

@@ -1,31 +1,72 @@
 <div class="feed-container">
-  <h2 class="feed-title">{{ 'feed.title' | translate }}</h2>
 
-  @if (loading()) {
-    <div class="feed-loading">
-      <mat-spinner diameter="40" />
-    </div>
-  } @else if (items().length === 0) {
-    <div class="feed-empty">
-      <mat-icon class="empty-icon">dynamic_feed</mat-icon>
-      <p class="empty-title">{{ 'feed.emptyTitle' | translate }}</p>
-      <p class="empty-hint">{{ 'feed.emptyHint' | translate }}</p>
-      <button mat-flat-button color="primary" (click)="goExplore()">
-        {{ 'feed.exploreCta' | translate }}
-      </button>
-    </div>
-  } @else {
-    <div class="feed-list">
-      @for (item of items(); track item.slug) {
-        <app-feed-item-card [item]="item" />
-      }
-    </div>
+  <!-- ── Tab toggle: Following / Community ── -->
+  <div class="feed-tabs">
+    <button class="feed-tab" [class.active]="activeTab() === 'following'" (click)="switchTab('following')">
+      {{ 'feed.tabs.following' | translate }}
+    </button>
+    <button class="feed-tab" [class.active]="activeTab() === 'community'" (click)="switchTab('community')">
+      {{ 'feed.tabs.community' | translate }}
+    </button>
+  </div>
 
-    <mat-paginator
-      [length]="totalElements()"
-      [pageSize]="pageSize"
-      [pageIndex]="currentPage()"
-      [hidePageSize]="true"
-      (page)="onPageChange($event)" />
+  <!-- ── Community: location loading ── -->
+  @if (activeTab() === 'community' && locationService.loading()) {
+  <div class="feed-empty">
+    <mat-spinner diameter="36" />
+    <p class="empty-hint">{{ 'feed.community.locating' | translate }}</p>
+  </div>
+  }
+
+  <!-- ── Community: location error ── -->
+  @if (activeTab() === 'community' && locationService.error()) {
+  <div class="feed-empty">
+    <mat-icon class="empty-icon">location_off</mat-icon>
+    <p class="empty-title">{{ locationService.error()! | translate }}</p>
+    <p class="empty-hint">{{ 'feed.community.locationHint' | translate }}</p>
+  </div>
+  }
+
+  <!-- ── Loading ── -->
+  @if (loading() && !locationService.loading()) {
+  <div class="feed-loading">
+    <mat-spinner diameter="40" />
+  </div>
+  }
+
+  <!-- ── Empty state (Following) ── -->
+  @if (!loading() && !locationService.loading() && !locationService.error() && items().length === 0 && activeTab() ===
+  'following') {
+  <div class="feed-empty">
+    <mat-icon class="empty-icon">dynamic_feed</mat-icon>
+    <p class="empty-title">{{ 'feed.emptyTitle' | translate }}</p>
+    <p class="empty-hint">{{ 'feed.emptyHint' | translate }}</p>
+    <button mat-flat-button color="primary" (click)="goExplore()">
+      {{ 'feed.exploreCta' | translate }}
+    </button>
+  </div>
+  }
+
+  <!-- ── Empty state (Community) ── -->
+  @if (!loading() && !locationService.loading() && !locationService.error() && items().length === 0 && activeTab() ===
+  'community' &&
+  locationService.hasLocation()) {
+  <div class="feed-empty">
+    <mat-icon class="empty-icon">explore_off</mat-icon>
+    <p class="empty-title">{{ 'feed.community.emptyTitle' | translate }}</p>
+    <p class="empty-hint">{{ 'feed.community.emptyHint' | translate }}</p>
+  </div>
+  }
+
+  <!-- ── Feed list ── -->
+  @if (!loading() && items().length > 0) {
+  <div class="feed-list">
+    @for (item of items(); track item.slug) {
+    <app-feed-item-card [item]="item" />
+    }
+  </div>
+
+  <mat-paginator [length]="totalElements()" [pageSize]="pageSize" [pageIndex]="currentPage()" [hidePageSize]="true"
+    (page)="onPageChange($event)" />
   }
 </div>

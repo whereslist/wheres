@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
@@ -14,6 +14,23 @@ export class FeedService {
   getFeed(page: number, size: number): Observable<PageModel<FeedItemDto>> {
     return this.http.get<PageModel<FeedItemDto>>(
       `${this.url}/auth/feed?page=${page}&size=${size}`
+    );
+  }
+
+  getCommunityFeed(
+    lat: number, lon: number,
+    page: number, size: number,
+    radiusKm?: number, maxAgeDays?: number
+  ): Observable<PageModel<FeedItemDto>> {
+    let params = new HttpParams()
+      .set('lat', lat.toString())
+      .set('lon', lon.toString())
+      .set('page', page.toString())
+      .set('size', size.toString());
+    if (radiusKm) params = params.set('radiusKm', radiusKm.toString());
+    if (maxAgeDays) params = params.set('maxAgeDays', maxAgeDays.toString());
+    return this.http.get<PageModel<FeedItemDto>>(
+      `${this.url}/auth/feed/community`, { params }
     );
   }
 }

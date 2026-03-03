@@ -6,7 +6,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 public interface SpringDataFavoriteRepository extends JpaRepository<FavoriteEntity, UUID> {
@@ -24,5 +26,17 @@ public interface SpringDataFavoriteRepository extends JpaRepository<FavoriteEnti
 
     long countByFollowerId(UUID followerId);
 
-    java.util.List<FavoriteEntity> findAllByFollowerId(UUID followerId);
+    List<FavoriteEntity> findAllByFollowerId(UUID followerId);
+
+    /** Feed: favorites made BY persons whose alias names are in the given set. */
+    @Query("""
+            SELECT f FROM FavoriteEntity f
+            WHERE f.followerId IN (
+                SELECT p.accountEntity.id FROM PersonEntity p
+                JOIN p.aliasEntity a
+                WHERE a.aliasName IN :aliasNames
+            )
+            ORDER BY f.createdAt DESC
+            """)
+    List<FavoriteEntity> findByFollowerPersonAliasNames(@Param("aliasNames") Set<String> aliasNames, Pageable pageable);
 }

@@ -45,7 +45,15 @@ export class LeftSidebarComponent implements OnInit {
   sidebarItems = computed<ButtonConfigModel[]>(() => {
     const _ = this.lang();
     return [
-      { type: 'link', appearance: 'pill', icon: 'home', text: this.translate.instant('nav.home'), style: "basic", link: '/feed', exactLink: true },
+      {
+        type: 'link',
+        appearance: 'pill',
+        icon: 'home',
+        text: this.translate.instant('nav.home'),
+        style: "basic",
+        link: this.isLoggedIn() ? '/feed' : '/home',
+        exactLink: true
+      },
       { type: 'link', appearance: 'pill', icon: 'people', text: this.translate.instant('nav.people'), style: "basic", link: '/persons' },
       { type: 'link', appearance: 'pill', icon: 'location_on', text: this.translate.instant('nav.places'), style: "basic", link: '/places' },
       { type: 'link', appearance: 'pill', icon: 'event', text: this.translate.instant('nav.events'), style: "basic", link: '/events' },
