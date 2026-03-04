@@ -3,11 +3,23 @@
   <!-- Thumbnail -->
   <div class="card-thumb">
     @if (item.thumbnailUrl) {
-      <img [src]="item.thumbnailUrl" [alt]="item.title" />
+    <img [src]="item.thumbnailUrl" [alt]="item.title" />
     } @else {
-      <div class="card-thumb-placeholder" [style.background]="placeholderGradient">
-        <mat-icon [style.color]="typeColor">{{ typeIcon }}</mat-icon>
-      </div>
+    <div class="card-thumb-placeholder" [style.background]="placeholderGradient">
+      <mat-icon [style.color]="typeColor">{{ typeIcon }}</mat-icon>
+    </div>
+    }
+
+    <!-- Live indicator (events only) -->
+    @if (item.isLive && item.type === 'EVENT') {
+    <span class="card-live-dot"></span>
+    }
+
+    <!-- Evidence micro-badge -->
+    @if (item.evidenceTag && evidenceIcon) {
+    <span class="card-evidence-chip" [style.background]="evidenceColor">
+      <mat-icon>{{ evidenceIcon }}</mat-icon>
+    </span>
     }
   </div>
 
@@ -15,12 +27,16 @@
   <div class="card-body">
     <p class="card-title">{{ item.title }}</p>
 
-    @if (item.price != null && item.currency) {
-      <p class="card-price">{{ item.price | currency:item.currency:'symbol':'1.0-2' }}</p>
+    @if (item.evidenceDetail) {
+    <p class="card-evidence-detail" [style.color]="evidenceColor">{{ item.evidenceDetail }}</p>
     }
 
-    @if (item.type === 'EVENT' && item.subtitle) {
-      <p class="card-detail">{{ item.subtitle | date:'mediumDate' }}</p>
+    @if (item.price != null && item.currency && !item.evidenceDetail) {
+    <p class="card-price">{{ item.price | currency:item.currency:'symbol':'1.0-2' }}</p>
+    }
+
+    @if (item.type === 'EVENT' && item.subtitle && !item.evidenceDetail) {
+    <p class="card-detail">{{ item.subtitle | date:'mediumDate' }}</p>
     }
 
     <div class="card-footer">

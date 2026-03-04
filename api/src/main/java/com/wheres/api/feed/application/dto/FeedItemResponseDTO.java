@@ -19,5 +19,10 @@ public record FeedItemResponseDTO(
         String currency,
         Float rating,
         String reviewedEntityType,
-        LocalDate scheduledDate
+        LocalDate scheduledDate,
+        Long followerCount,
+        Long recentEngagement,
+        Boolean isLive,
+        String evidenceTag,
+        String evidenceDetail
 ) {}

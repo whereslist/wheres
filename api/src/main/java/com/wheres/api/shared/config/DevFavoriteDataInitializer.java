@@ -83,6 +83,12 @@ public class DevFavoriteDataInitializer implements CommandLineRunner {
         Account uriAcct      = account("uri@levine.vc");
         Account johndoeAcct  = account("johndoe@email.com");
         Account janesmithAcct = account("janesmith@email.com");
+        Account peterAcct    = account("peter@dailybugle.com");
+        Account mjAcct       = account("mj@midtown.edu");
+        Account nedAcct      = account("ned@midtown.edu");
+        Account tonyAcct     = account("tony@starkindustries.com");
+        Account steveAcct    = account("steve@avengers.org");
+        Account natashaAcct  = account("natasha@avengers.org");
 
         // ── Load persons ───────────────────────────────────────────────────────
         Person fred     = person("fred");
@@ -96,6 +102,12 @@ public class DevFavoriteDataInitializer implements CommandLineRunner {
         Person baez     = person("joanbaez");
         Person vanronk  = person("davevanronk");
         Person uri      = person("urilevine");
+        Person peter    = person("peterparker");
+        Person mj       = person("mjwatson");
+        Person ned      = person("nedleeds");
+        Person tony     = person("tonystark");
+        Person steve    = person("steverogers");
+        Person natasha  = person("natasharomanoff");
 
         // ── Load places ────────────────────────────────────────────────────────
         Place mysteryInc       = place("mysteryinc");
@@ -110,6 +122,11 @@ public class DevFavoriteDataInitializer implements CommandLineRunner {
         Place villageVanguard  = place("villagevanguard");
         Place garageVC         = place("garagevcnyc");
         Place techStartHub     = place("techstarthubnyc");
+        Place starkTower       = place("starktower");
+        Place dailyBugle       = place("dailybugle");
+        Place avengersCompound = place("avengerscompound");
+        Place midtownSchool    = place("midtownschooloftech");
+        Place shieldHQ         = place("shieldheadquarters");
 
         // ── Load events ────────────────────────────────────────────────────────
         Event mysteryNight     = event("mysterynightatmuseum");
@@ -124,6 +141,12 @@ public class DevFavoriteDataInitializer implements CommandLineRunner {
         Event beatLiterary     = event("beatliterarycircle");
         Event startupWeek      = event("uristartupweek");
         Event keynote          = event("fallinlovekeynote");
+        Event starkExpo        = event("starkexpolive");
+        Event spideyPresser    = event("spideyphotopresser");
+        Event avengersTraining = event("avengerstrainingday");
+        Event spideyQA         = event("friendlyneighborhoodqa");
+        Event scienceFair      = event("midtownsciencefair");
+        Event shieldBriefing   = event("shieldsecuritybriefing");
 
         int created = 0;
         Instant base = Instant.now().minus(20, ChronoUnit.DAYS);
@@ -256,6 +279,46 @@ public class DevFavoriteDataInitializer implements CommandLineRunner {
         created += fav(janesmithAcct, EVENT, la2028, base.plus(25, ChronoUnit.HOURS));
         created += fav(janesmithAcct, EVENT, howlPoetry, base.plus(26, ChronoUnit.HOURS));
         created += fav(janesmithAcct, EVENT, beachBonfire, base.plus(27, ChronoUnit.HOURS));
+
+        // =====================================================================
+        // MARVEL — Spider-Man / Avengers favorites
+        // =====================================================================
+
+        // Peter & friends — tight-knit bond
+        created += fav(peterAcct, PERSON, mj, base.plus(28, ChronoUnit.HOURS));
+        created += fav(peterAcct, PERSON, ned, base.plus(29, ChronoUnit.HOURS));
+        created += fav(peterAcct, PERSON, tony, base.plus(30, ChronoUnit.HOURS));
+        created += fav(mjAcct, PERSON, peter, base.plus(28, ChronoUnit.HOURS));
+        created += fav(nedAcct, PERSON, peter, base.plus(29, ChronoUnit.HOURS));
+
+        // Avengers — mutual respect
+        created += fav(tonyAcct, PERSON, peter, base.plus(31, ChronoUnit.HOURS));
+        created += fav(tonyAcct, PERSON, steve, base.plus(32, ChronoUnit.HOURS));
+        created += fav(steveAcct, PERSON, natasha, base.plus(31, ChronoUnit.HOURS));
+        created += fav(natashaAcct, PERSON, steve, base.plus(31, ChronoUnit.HOURS));
+
+        // Marvel places
+        created += fav(peterAcct, PLACE, dailyBugle, base.plus(33, ChronoUnit.HOURS));
+        created += fav(peterAcct, PLACE, midtownSchool, base.plus(34, ChronoUnit.HOURS));
+        created += fav(mjAcct, PLACE, midtownSchool, base.plus(33, ChronoUnit.HOURS));
+        created += fav(nedAcct, PLACE, midtownSchool, base.plus(33, ChronoUnit.HOURS));
+        created += fav(tonyAcct, PLACE, starkTower, base.plus(35, ChronoUnit.HOURS));
+        created += fav(steveAcct, PLACE, avengersCompound, base.plus(35, ChronoUnit.HOURS));
+        created += fav(natashaAcct, PLACE, shieldHQ, base.plus(36, ChronoUnit.HOURS));
+
+        // Cross-universe place favorites
+        created += fav(uriAcct, PLACE, starkTower, base.plus(37, ChronoUnit.HOURS));
+        created += fav(johndoeAcct, PLACE, starkTower, base.plus(38, ChronoUnit.HOURS));
+
+        // Marvel events
+        created += fav(peterAcct, EVENT, starkExpo, base.plus(39, ChronoUnit.HOURS));
+        created += fav(peterAcct, EVENT, scienceFair, base.plus(40, ChronoUnit.HOURS));
+        created += fav(mjAcct, EVENT, scienceFair, base.plus(39, ChronoUnit.HOURS));
+        created += fav(nedAcct, EVENT, starkExpo, base.plus(40, ChronoUnit.HOURS));
+        created += fav(tonyAcct, EVENT, starkExpo, base.plus(41, ChronoUnit.HOURS));
+        created += fav(steveAcct, EVENT, avengersTraining, base.plus(41, ChronoUnit.HOURS));
+        created += fav(natashaAcct, EVENT, shieldBriefing, base.plus(42, ChronoUnit.HOURS));
+        created += fav(uriAcct, EVENT, starkExpo, base.plus(43, ChronoUnit.HOURS));
 
         if (created > 0) {
             logger.info("Created {} new test favorite(s)", created);

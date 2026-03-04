@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { PageModel } from '../../shared/data-access/page.model';
-import { FeedItemDto } from './model/feed-item.dto';
+import { FeedItemDto, CommunitySectionsDto } from './model/feed-item.dto';
 
 @Injectable({ providedIn: 'root' })
 export class FeedService {
@@ -31,6 +31,20 @@ export class FeedService {
     if (maxAgeDays) params = params.set('maxAgeDays', maxAgeDays.toString());
     return this.http.get<PageModel<FeedItemDto>>(
       `${this.url}/auth/feed/community`, { params }
+    );
+  }
+
+  getCommunitySections(
+    lat: number, lon: number,
+    radiusKm?: number, maxAgeDays?: number
+  ): Observable<CommunitySectionsDto> {
+    let params = new HttpParams()
+      .set('lat', lat.toString())
+      .set('lon', lon.toString());
+    if (radiusKm) params = params.set('radiusKm', radiusKm.toString());
+    if (maxAgeDays) params = params.set('maxAgeDays', maxAgeDays.toString());
+    return this.http.get<CommunitySectionsDto>(
+      `${this.url}/auth/feed/community/sections`, { params }
     );
   }
 }

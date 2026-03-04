@@ -48,7 +48,8 @@
   }
 
   <!-- ── Empty state (Community) ── -->
-  @if (!loading() && !locationService.loading() && !locationService.error() && items().length === 0 && activeTab() ===
+  @if (!loading() && !locationService.loading() && !locationService.error() && heroItem() === null && sections().length
+  === 0 && activeTab() ===
   'community' &&
   locationService.hasLocation()) {
   <div class="feed-empty">
@@ -71,31 +72,35 @@
   }
 
   <!-- ── Community Discover ── -->
-  @if (!loading() && items().length > 0 && activeTab() === 'community') {
+  @if (!loading() && activeTab() === 'community' && (heroItem() || sections().length > 0)) {
   <div class="community-discover">
 
-    <!-- Featured "postcard" -->
-    @if (featuredItem(); as hero) {
+    <!-- Featured hero card -->
+    @if (heroItem(); as hero) {
     <section class="discover-featured">
       <app-community-hero-card [item]="hero" />
     </section>
     }
 
-    <!-- Category carousels -->
-    @for (row of categoryRows(); track row.type) {
+    <!-- Thematic sections -->
+    @for (section of sections(); track section.key) {
     <section class="discover-category">
       <div class="category-header">
         <div class="category-label">
-          <mat-icon class="category-icon" [style.color]="row.color">{{ row.icon }}</mat-icon>
-          <h3 class="category-title">{{ 'feed.section.' + row.type | translate }}</h3>
+          <mat-icon class="category-icon" [style.color]="sectionMeta(section.key).color">
+            {{ sectionMeta(section.key).icon }}
+          </mat-icon>
+          <h3 class="category-title">{{ 'feed.section.' + section.key | translate }}</h3>
         </div>
-        <button class="category-see-more" (click)="seeMore(row.route)">
+        @if (sectionMeta(section.key).route) {
+        <button class="category-see-more" (click)="seeMore(sectionMeta(section.key).route!)">
           {{ 'feed.seeMore' | translate }}
           <mat-icon>arrow_forward</mat-icon>
         </button>
+        }
       </div>
       <div class="category-carousel">
-        @for (item of row.items; track item.slug) {
+        @for (item of section.items; track item.slug) {
         <app-community-card [item]="item" />
         }
       </div>

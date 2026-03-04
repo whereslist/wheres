@@ -18,13 +18,30 @@
             <mat-icon>{{ typeIcon }}</mat-icon>
             {{ typeLabel }}
         </span>
+
+        <!-- Evidence badge (e.g., "Happening now", "Trending") -->
+        @if (item.evidenceTag && evidenceIcon) {
+        <span class="hero-evidence" [style.background]="evidenceColor">
+            <mat-icon>{{ evidenceIcon }}</mat-icon>
+            {{ 'feed.evidence.' + item.evidenceTag | translate }}
+        </span>
+        }
+
+        <!-- Live pulse (events only) -->
+        @if (item.isLive && item.type === 'EVENT') {
+        <span class="hero-live-dot"></span>
+        }
     </div>
 
     <!-- Content -->
     <div class="hero-content">
         <h2 class="hero-title">{{ item.title }}</h2>
 
-        @if (item.subtitle) {
+        @if (item.evidenceDetail) {
+        <p class="hero-evidence-detail">{{ item.evidenceDetail }}</p>
+        }
+
+        @if (item.subtitle && !item.evidenceDetail) {
         <p class="hero-subtitle">{{ item.subtitle }}</p>
         }
 

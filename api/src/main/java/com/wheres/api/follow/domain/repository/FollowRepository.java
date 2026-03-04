@@ -27,4 +27,7 @@ public interface FollowRepository {
 
     /** Feed: follows made BY persons whose alias names are in the given set. */
     List<Follow> findByFollowerPersonAliasNames(Set<String> aliasNames, int limit);
+
+    /** Count followers gained since a given instant (for trending). */
+    long countFollowersSince(TargetType type, UUID targetId, java.time.Instant since);
 }

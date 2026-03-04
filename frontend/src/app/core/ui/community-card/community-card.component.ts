@@ -22,6 +22,7 @@ export class CommunityCardComponent {
             case 'PRODUCT': return 'inventory_2';
             case 'SERVICE': return 'explore';
             case 'EVENT': return 'event';
+            case 'PLACE': return 'place';
             case 'REVIEW': return 'star';
             case 'AGENDA_ITEM': return 'calendar_today';
             default: return 'circle';
@@ -33,6 +34,7 @@ export class CommunityCardComponent {
             case 'PRODUCT': return '#f57c00';
             case 'SERVICE': return '#1976d2';
             case 'EVENT': return '#7b1fa2';
+            case 'PLACE': return '#2e7d32';
             case 'REVIEW': return '#f9a825';
             case 'AGENDA_ITEM': return '#43a047';
             default: return '#757575';
@@ -44,6 +46,7 @@ export class CommunityCardComponent {
             case 'PRODUCT': return 'linear-gradient(135deg, #fff3e0, #ffe0b2)';
             case 'SERVICE': return 'linear-gradient(135deg, #e3f2fd, #bbdefb)';
             case 'EVENT': return 'linear-gradient(135deg, #f3e5f5, #e1bee7)';
+            case 'PLACE': return 'linear-gradient(135deg, #e8f5e9, #c8e6c9)';
             case 'REVIEW': return 'linear-gradient(135deg, #fffde7, #fff9c4)';
             case 'AGENDA_ITEM': return 'linear-gradient(135deg, #e8f5e9, #c8e6c9)';
             default: return 'linear-gradient(135deg, #f5f5f5, #eeeeee)';
@@ -62,12 +65,36 @@ export class CommunityCardComponent {
         return this.translate.instant('feed.time.days', { count: days });
     }
 
+    get evidenceIcon(): string | null {
+        switch (this.item.evidenceTag) {
+            case 'happening_now': return 'sensors';
+            case 'open_now': return 'storefront';
+            case 'new': return 'new_releases';
+            case 'trending': return 'trending_up';
+            case 'local_favorite': return 'favorite';
+            default: return null;
+        }
+    }
+
+    get evidenceColor(): string {
+        switch (this.item.evidenceTag) {
+            case 'happening_now': return '#d32f2f';
+            case 'open_now': return '#2e7d32';
+            case 'new': return '#1976d2';
+            case 'trending': return '#f57c00';
+            case 'local_favorite': return '#c62828';
+            default: return '#757575';
+        }
+    }
+
     navigate(): void {
         switch (this.item.type) {
             case 'PRODUCT':
                 this.router.navigate(['/p', this.item.slug]); break;
             case 'SERVICE':
                 this.router.navigate(['/s', this.item.slug]); break;
+            case 'PLACE':
+                this.router.navigate(['/', this.item.slug]); break;
             case 'EVENT':
             case 'AGENDA_ITEM':
             case 'REVIEW':

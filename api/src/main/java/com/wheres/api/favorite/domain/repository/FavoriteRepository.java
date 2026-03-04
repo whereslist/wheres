@@ -29,4 +29,7 @@ public interface FavoriteRepository {
 
     /** Feed: favorites made BY persons whose alias names are in the given set. */
     List<Favorite> findByFollowerPersonAliasNames(Set<String> aliasNames, int limit);
+
+    /** Count favorites gained since a given instant (for trending). */
+    long countFavoritesSince(com.wheres.api.follow.domain.entity.TargetType type, UUID targetId, java.time.Instant since);
 }

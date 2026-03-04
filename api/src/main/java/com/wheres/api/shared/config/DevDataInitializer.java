@@ -112,6 +112,28 @@ public class DevDataInitializer implements CommandLineRunner {
                 LocalDate.of(1967, 6, 7), Gender.MALE, brazilNationality, englishLanguage,
                 "Co-founder of Waze, entrepreneur and investor. 'Fall in Love with the Problem, Not the Solution.' Build it right, they will come.");
 
+        // Spider-Man universe (MCU / Tom Holland era)
+        created += createIfNotExists("peter@dailybugle.com", "123456", "Peter", "Parker", "peterparker",
+                LocalDate.of(2001, 8, 10), Gender.MALE, brazilNationality, englishLanguage,
+                "Friendly neighborhood Spider-Man. Queens, NY. Photographer at the Daily Bugle. Just your average guy with great responsibility.");
+        created += createIfNotExists("mj@midtown.edu", "123456", "Michelle", "Jones-Watson", "mjwatson",
+                LocalDate.of(2001, 12, 3), Gender.FEMALE, brazilNationality, englishLanguage,
+                "Observant. Sarcastic. Not obsessed with anyone. Currently reading a very long book about the French Revolution.");
+        created += createIfNotExists("ned@midtown.edu", "123456", "Ned", "Leeds", "nedleeds",
+                LocalDate.of(2001, 3, 15), Gender.MALE, brazilNationality, englishLanguage,
+                "Guy in the chair. LEGO Death Star builder. Best friend duties taken very seriously.");
+
+        // Avengers
+        created += createIfNotExists("tony@starkindustries.com", "123456", "Tony", "Stark", "tonystark",
+                LocalDate.of(1970, 5, 29), Gender.MALE, brazilNationality, englishLanguage,
+                "Genius, billionaire, playboy, philanthropist. I am Iron Man.");
+        created += createIfNotExists("steve@avengers.org", "123456", "Steve", "Rogers", "steverogers",
+                LocalDate.of(1918, 7, 4), Gender.MALE, brazilNationality, englishLanguage,
+                "I can do this all day. Brooklyn born, forever an Avenger.");
+        created += createIfNotExists("natasha@avengers.org", "123456", "Natasha", "Romanoff", "natasharomanoff",
+                LocalDate.of(1984, 11, 22), Gender.FEMALE, brazilNationality, englishLanguage,
+                "Former spy. Current Avenger. I have red in my ledger; I'd like to wipe it out.");
+
         if (created > 0) {
             logger.info("Created {} new test user(s)", created);
         } else {

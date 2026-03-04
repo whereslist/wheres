@@ -359,6 +359,64 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                         logger.warn("Region US-NY not found — skipping Greenwich Village places.");
                 }
 
+                // --- Spider-Man / Avengers universe — Midtown & Downtown Manhattan ---
+                Region newYorkForMarvel = regionRepository.findByRegionCodeAndCountry(NEW_YORK_REGION_CODE, usa).orElse(null);
+                if (newYorkForMarvel != null) {
+                        Account peterAccount   = accountRepository.findByUsername("peter@dailybugle.com").orElse(null);
+                        Account tonyAccount    = accountRepository.findByUsername("tony@starkindustries.com").orElse(null);
+                        Account steveAccount   = accountRepository.findByUsername("steve@avengers.org").orElse(null);
+                        Account natashaAccount = accountRepository.findByUsername("natasha@avengers.org").orElse(null);
+
+                        if (peterAccount != null && tonyAccount != null && steveAccount != null && natashaAccount != null) {
+                                PlaceOwner peterOwner   = getOrCreatePlaceOwner(peterAccount);
+                                PlaceOwner tonyOwner    = getOrCreatePlaceOwner(tonyAccount);
+                                PlaceOwner steveOwner   = getOrCreatePlaceOwner(steveAccount);
+                                PlaceOwner natashaOwner = getOrCreatePlaceOwner(natashaAccount);
+
+                                created += createIfNotExists(
+                                        "starktower", "Stark Tower",
+                                        "Avengers Tower. The shining beacon of Midtown Manhattan. Home to Stark Industries R&D and the Avengers' command center.",
+                                        publicSquare, usa, newYorkForMarvel, "200 Park Ave, New York, NY 10166",
+                                        new BigDecimal("40.7527"), new BigDecimal("-73.9772"),
+                                        PlaceFilter.builder().isCommercial(true).isPublicSpace(true).build(), tonyOwner);
+
+                                created += createIfNotExists(
+                                        "dailybugle", "The Daily Bugle",
+                                        "New York's #1 source for news — especially Spider-Man sightings. J. Jonah Jameson wants pictures!",
+                                        publicSquare, usa, newYorkForMarvel, "39th St & Broadway, New York, NY 10018",
+                                        new BigDecimal("40.7534"), new BigDecimal("-73.9878"),
+                                        PlaceFilter.builder().isCommercial(true).build(), peterOwner);
+
+                                created += createIfNotExists(
+                                        "avengerscompound", "Avengers Compound",
+                                        "The Avengers' upstate training and operations facility. Earth's mightiest heroes assemble here.",
+                                        detectiveAgency, usa, newYorkForMarvel, "Upstate New York",
+                                        new BigDecimal("41.0534"), new BigDecimal("-73.7949"),
+                                        PlaceFilter.builder().isCommercial(true).isPublicSpace(true).build(), steveOwner);
+
+                                created += createIfNotExists(
+                                        "midtownschooloftech", "Midtown School of Science & Technology",
+                                        "Queens' premier STEM high school. Home to Academic Decathlon champions and at least one spider-powered student.",
+                                        museum, usa, newYorkForMarvel, "Forest Hills, Queens, NY 11375",
+                                        new BigDecimal("40.7182"), new BigDecimal("-73.8456"),
+                                        PlaceFilter.builder().isPublicSpace(true).build(), peterOwner);
+
+                                created += createIfNotExists(
+                                        "shieldheadquarters", "S.H.I.E.L.D. Safe House",
+                                        "Officially this building doesn't exist. Unofficially, it's where Natasha keeps her backup gear.",
+                                        detectiveAgency, usa, newYorkForMarvel, "Hell's Kitchen, New York, NY 10036",
+                                        new BigDecimal("40.7623"), new BigDecimal("-73.9950"),
+                                        PlaceFilter.builder().isCommercial(true).build(), natashaOwner);
+                        }
+
+                        // Opening hours for Marvel places
+                        populateOpeningHoursIfMissing("starktower");
+                        populateOpeningHoursIfMissing("dailybugle");
+                        populateOpeningHoursIfMissing("avengerscompound");
+                        populateOpeningHoursIfMissing("midtownschooloftech");
+                        populateOpeningHoursIfMissing("shieldheadquarters");
+                }
+
                 if (created > 0) {
                         logger.info("Created {} new test place(s)", created);
                 } else {
@@ -500,6 +558,47 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                                         for (int d = 1; d <= 7; d++) {
                                                 place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
                                                                 .openingTime(LocalTime.of(8, 0)).closingTime(LocalTime.of(22, 0)).build());
+                                        }
+                                        break;
+                                // Marvel / Avengers places
+                                case "starktower":
+                                        // Daily 00:00-23:59 (Avengers never sleep)
+                                        for (int d = 1; d <= 7; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(0, 0)).closingTime(LocalTime.of(23, 59)).build());
+                                        }
+                                        break;
+                                case "dailybugle":
+                                        // Mon-Fri 06:00-22:00, Sat 08:00-18:00, Sun closed
+                                        for (int d = 2; d <= 6; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(6, 0)).closingTime(LocalTime.of(22, 0)).build());
+                                        }
+                                        place.addOpeningHour(7, OpeningHour.builder().dayOfWeek(7)
+                                                        .openingTime(LocalTime.of(8, 0)).closingTime(LocalTime.of(18, 0)).build());
+                                        place.addClosedDay(new ClosedDay(1));
+                                        break;
+                                case "avengerscompound":
+                                        // Daily 00:00-23:59
+                                        for (int d = 1; d <= 7; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(0, 0)).closingTime(LocalTime.of(23, 59)).build());
+                                        }
+                                        break;
+                                case "midtownschooloftech":
+                                        // Mon-Fri 07:00-18:00, Sat-Sun closed
+                                        for (int d = 2; d <= 6; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(7, 0)).closingTime(LocalTime.of(18, 0)).build());
+                                        }
+                                        place.addClosedDay(new ClosedDay(7));
+                                        place.addClosedDay(new ClosedDay(1));
+                                        break;
+                                case "shieldheadquarters":
+                                        // Daily 00:00-23:59 (spies work 24/7)
+                                        for (int d = 1; d <= 7; d++) {
+                                                place.addOpeningHour(d, OpeningHour.builder().dayOfWeek(d)
+                                                                .openingTime(LocalTime.of(0, 0)).closingTime(LocalTime.of(23, 59)).build());
                                         }
                                         break;
                                 default:

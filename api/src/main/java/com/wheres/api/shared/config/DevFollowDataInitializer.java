@@ -81,6 +81,14 @@ public class DevFollowDataInitializer implements CommandLineRunner {
         Account johndoeAcct  = account("johndoe@email.com");
         Account janesmithAcct = account("janesmith@email.com");
 
+        // Marvel accounts
+        Account peterAcct    = account("peter@dailybugle.com");
+        Account mjAcct       = account("mj@midtown.edu");
+        Account nedAcct      = account("ned@midtown.edu");
+        Account tonyAcct     = account("tony@starkindustries.com");
+        Account steveAcct    = account("steve@avengers.org");
+        Account natashaAcct  = account("natasha@avengers.org");
+
         // ── Load persons (target for PERSON follows) ───────────────────────────
         Person fred     = person("fred");
         Person daphne   = person("daphne");
@@ -95,6 +103,14 @@ public class DevFollowDataInitializer implements CommandLineRunner {
         Person uri      = person("urilevine");
         Person johndoe  = person("johndoe");
         Person janesmith = person("janesmith");
+
+        // Marvel persons
+        Person peter    = person("peterparker");
+        Person mj       = person("mjwatson");
+        Person ned      = person("nedleeds");
+        Person tony     = person("tonystark");
+        Person steve    = person("steverogers");
+        Person natasha  = person("natasharomanoff");
 
         // ── Load places (target for PLACE follows) ─────────────────────────────
         Place mysteryInc       = place("mysteryinc");
@@ -114,6 +130,13 @@ public class DevFollowDataInitializer implements CommandLineRunner {
         Place garageVC         = place("garagevcnyc");
         Place techStartHub     = place("techstarthubnyc");
 
+        // Marvel places
+        Place starkTower       = place("starktower");
+        Place dailyBugle       = place("dailybugle");
+        Place avengersCompound = place("avengerscompound");
+        Place midtownSchool    = place("midtownschooloftech");
+        Place shieldHQ         = place("shieldheadquarters");
+
         // ── Load events (target for EVENT follows) ─────────────────────────────
         Event mysteryNight     = event("mysterynightatmuseum");
         Event scoobyMeetup     = event("scoobyfanmeetup");
@@ -132,6 +155,14 @@ public class DevFollowDataInitializer implements CommandLineRunner {
         Event keynote          = event("fallinlovekeynote");
         Event wazeLessons      = event("wazelessonslive");
         Event pitchNight       = event("pitchnighturi");
+
+        // Marvel events
+        Event starkExpo        = event("starkexpolive");
+        Event spideyPresser    = event("spideyphotopresser");
+        Event avengersTraining = event("avengerstrainingday");
+        Event spideyQA         = event("friendlyneighborhoodqa");
+        Event scienceFair      = event("midtownsciencefair");
+        Event shieldBriefing   = event("shieldsecuritybriefing");
 
         int created = 0;
         Instant base = Instant.now().minus(30, ChronoUnit.DAYS);
@@ -294,6 +325,75 @@ public class DevFollowDataInitializer implements CommandLineRunner {
         created += follow(janesmithAcct, EVENT, la2028, base.plus(74, ChronoUnit.HOURS));
         created += follow(janesmithAcct, EVENT, howlPoetry, base.plus(75, ChronoUnit.HOURS));
         created += follow(janesmithAcct, EVENT, mysteryNight, base.plus(76, ChronoUnit.HOURS));
+
+        // =====================================================================
+        // MARVEL — Spider-Man / Avengers follows
+        // =====================================================================
+
+        // Peter, MJ, Ned follow each other
+        created += follow(peterAcct, PERSON, mj, base.plus(77, ChronoUnit.HOURS));
+        created += follow(peterAcct, PERSON, ned, base.plus(78, ChronoUnit.HOURS));
+        created += follow(peterAcct, PERSON, tony, base.plus(79, ChronoUnit.HOURS));
+        created += follow(peterAcct, PERSON, steve, base.plus(80, ChronoUnit.HOURS));
+        created += follow(mjAcct, PERSON, peter, base.plus(77, ChronoUnit.HOURS));
+        created += follow(mjAcct, PERSON, ned, base.plus(81, ChronoUnit.HOURS));
+        created += follow(nedAcct, PERSON, peter, base.plus(78, ChronoUnit.HOURS));
+        created += follow(nedAcct, PERSON, mj, base.plus(82, ChronoUnit.HOURS));
+        created += follow(nedAcct, PERSON, tony, base.plus(83, ChronoUnit.HOURS));
+
+        // Avengers follow each other
+        created += follow(tonyAcct, PERSON, peter, base.plus(84, ChronoUnit.HOURS));
+        created += follow(tonyAcct, PERSON, steve, base.plus(85, ChronoUnit.HOURS));
+        created += follow(tonyAcct, PERSON, natasha, base.plus(86, ChronoUnit.HOURS));
+        created += follow(steveAcct, PERSON, tony, base.plus(85, ChronoUnit.HOURS));
+        created += follow(steveAcct, PERSON, natasha, base.plus(87, ChronoUnit.HOURS));
+        created += follow(steveAcct, PERSON, peter, base.plus(88, ChronoUnit.HOURS));
+        created += follow(natashaAcct, PERSON, steve, base.plus(87, ChronoUnit.HOURS));
+        created += follow(natashaAcct, PERSON, tony, base.plus(89, ChronoUnit.HOURS));
+        created += follow(natashaAcct, PERSON, peter, base.plus(90, ChronoUnit.HOURS));
+
+        // Cross-universe: existing characters follow Marvel characters
+        created += follow(uriAcct, PERSON, tony, base.plus(91, ChronoUnit.HOURS));
+        created += follow(johndoeAcct, PERSON, peter, base.plus(92, ChronoUnit.HOURS));
+        created += follow(janesmithAcct, PERSON, natasha, base.plus(93, ChronoUnit.HOURS));
+
+        // Marvel → places
+        created += follow(peterAcct, PLACE, dailyBugle, base.plus(94, ChronoUnit.HOURS));
+        created += follow(peterAcct, PLACE, midtownSchool, base.plus(95, ChronoUnit.HOURS));
+        created += follow(peterAcct, PLACE, starkTower, base.plus(96, ChronoUnit.HOURS));
+        created += follow(mjAcct, PLACE, midtownSchool, base.plus(94, ChronoUnit.HOURS));
+        created += follow(nedAcct, PLACE, midtownSchool, base.plus(94, ChronoUnit.HOURS));
+        created += follow(nedAcct, PLACE, starkTower, base.plus(97, ChronoUnit.HOURS));
+        created += follow(tonyAcct, PLACE, starkTower, base.plus(96, ChronoUnit.HOURS));
+        created += follow(tonyAcct, PLACE, avengersCompound, base.plus(98, ChronoUnit.HOURS));
+        created += follow(steveAcct, PLACE, avengersCompound, base.plus(98, ChronoUnit.HOURS));
+        created += follow(steveAcct, PLACE, starkTower, base.plus(99, ChronoUnit.HOURS));
+        created += follow(natashaAcct, PLACE, shieldHQ, base.plus(100, ChronoUnit.HOURS));
+        created += follow(natashaAcct, PLACE, avengersCompound, base.plus(101, ChronoUnit.HOURS));
+
+        // Existing chars → Marvel places
+        created += follow(uriAcct, PLACE, starkTower, base.plus(102, ChronoUnit.HOURS));
+        created += follow(johndoeAcct, PLACE, starkTower, base.plus(103, ChronoUnit.HOURS));
+
+        // Marvel → events
+        created += follow(peterAcct, EVENT, starkExpo, base.plus(104, ChronoUnit.HOURS));
+        created += follow(peterAcct, EVENT, scienceFair, base.plus(105, ChronoUnit.HOURS));
+        created += follow(peterAcct, EVENT, spideyQA, base.plus(106, ChronoUnit.HOURS));
+        created += follow(mjAcct, EVENT, scienceFair, base.plus(105, ChronoUnit.HOURS));
+        created += follow(nedAcct, EVENT, scienceFair, base.plus(105, ChronoUnit.HOURS));
+        created += follow(nedAcct, EVENT, starkExpo, base.plus(107, ChronoUnit.HOURS));
+        created += follow(nedAcct, EVENT, spideyQA, base.plus(108, ChronoUnit.HOURS));
+        created += follow(tonyAcct, EVENT, starkExpo, base.plus(104, ChronoUnit.HOURS));
+        created += follow(tonyAcct, EVENT, scienceFair, base.plus(109, ChronoUnit.HOURS));
+        created += follow(steveAcct, EVENT, avengersTraining, base.plus(110, ChronoUnit.HOURS));
+        created += follow(steveAcct, EVENT, starkExpo, base.plus(111, ChronoUnit.HOURS));
+        created += follow(natashaAcct, EVENT, avengersTraining, base.plus(110, ChronoUnit.HOURS));
+        created += follow(natashaAcct, EVENT, shieldBriefing, base.plus(112, ChronoUnit.HOURS));
+
+        // Existing chars → Marvel events
+        created += follow(uriAcct, EVENT, starkExpo, base.plus(113, ChronoUnit.HOURS));
+        created += follow(johndoeAcct, EVENT, starkExpo, base.plus(114, ChronoUnit.HOURS));
+        created += follow(janesmithAcct, EVENT, scienceFair, base.plus(115, ChronoUnit.HOURS));
 
         if (created > 0) {
             logger.info("Created {} new test follow(s)", created);

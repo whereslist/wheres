@@ -37,7 +37,12 @@ public class FeedPresenter {
                 item.getCurrency(),
                 item.getRating(),
                 item.getReviewedEntityType(),
-                item.getScheduledDate()
+                item.getScheduledDate(),
+                item.getFollowerCount(),
+                item.getRecentEngagement(),
+                item.getIsLive(),
+                item.getEvidenceTag(),
+                item.getEvidenceDetail()
         );
     }
 

@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.time.Instant;
 
 @Repository
 public class JpaFollowRepository implements FollowRepository {
@@ -83,5 +84,11 @@ public class JpaFollowRepository implements FollowRepository {
                 .stream()
                 .map(followMapper::toDomain)
                 .toList();
+    }
+
+    @Override
+    public long countFollowersSince(TargetType type, UUID targetId, Instant since) {
+        return springDataFollowRepository.countByTargetTypeAndTargetIdAndCreatedAtGreaterThanEqual(
+                type.name(), targetId, since);
     }
 }

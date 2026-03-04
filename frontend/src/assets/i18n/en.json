@@ -1175,6 +1175,7 @@
       "PRODUCT": "Product",
       "SERVICE": "Service",
       "EVENT": "Event",
+      "PLACE": "Place",
       "REVIEW": "Review",
       "AGENDA_ITEM": "Agenda"
     },
@@ -1182,6 +1183,7 @@
       "PRODUCT": "published a product",
       "SERVICE": "is offering a service",
       "EVENT": "is organizing an event",
+      "PLACE": "is a nearby place",
       "REVIEW": "left a review",
       "AGENDA_ITEM": "added to agenda"
     },
@@ -1189,6 +1191,7 @@
       "PRODUCT": "View product",
       "SERVICE": "View service",
       "EVENT": "View event",
+      "PLACE": "View place",
       "REVIEW": "View review",
       "AGENDA_ITEM": "View place"
     },
@@ -1196,8 +1199,20 @@
       "EVENT": "Events nearby",
       "SERVICE": "Services nearby",
       "PRODUCT": "Products nearby",
+      "PLACE": "Places nearby",
       "REVIEW": "Reviews nearby",
-      "AGENDA_ITEM": "Agenda nearby"
+      "AGENDA_ITEM": "Agenda nearby",
+      "happening_now": "Happening now",
+      "new_nearby": "What's new",
+      "trending": "Trending",
+      "local_favorites": "Favorite places"
+    },
+    "evidence": {
+      "happening_now": "Happening now",
+      "open_now": "Open now",
+      "new": "New",
+      "trending": "Trending",
+      "local_favorite": "Favorite"
     },
     "seeMore": "See all",
     "time": {

@@ -46,7 +46,7 @@ export class ServiceCreateComponent {
           name: 'title',
           type: 'text',
           label: this.translate.instant('service.form.title'),
-          iconPrefix: 'build',
+          iconPrefix: 'explore_outlined',
           appearance: 'fill',
           hideLabel: true,
           validators: [{ type: 'required' }, { type: 'maxLength', value: 100 }],

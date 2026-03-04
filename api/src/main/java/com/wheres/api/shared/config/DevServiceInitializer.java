@@ -150,6 +150,47 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "(11) 99000-0001", null, true);
         }
 
+        // Spider-Man / Avengers universe
+        Account peterAccount   = accountRepository.findByUsername("peter@dailybugle.com").orElse(null);
+        Account tonyAccount    = accountRepository.findByUsername("tony@starkindustries.com").orElse(null);
+        Account natashaAccount = accountRepository.findByUsername("natasha@avengers.org").orElse(null);
+
+        if (peterAccount != null) {
+            created += create(peterAccount.getId(),
+                    "freelance-photography-pp01",
+                    "Freelance Photography — Action Shots",
+                    "Professional action and event photography in the NYC area. Specializing in fast-moving subjects.",
+                    "I have a... unique ability to capture shots from angles most photographers can't reach. Portfolio available on request. " +
+                    "Available evenings and weekends (school schedule permitting).",
+                    new BigDecimal("75.00"), ServicePriceUnit.HOURLY, ServiceMode.ON_SITE,
+                    USA, US_NY, new BigDecimal("40.7534"), new BigDecimal("-73.9878"), "New York, NY, USA",
+                    null, "peter@dailybugle.com", true);
+        }
+
+        if (tonyAccount != null) {
+            created += create(tonyAccount.getId(),
+                    "startup-tech-advisory-ts01",
+                    "Stark Industries Tech Advisory",
+                    "One-on-one advisory sessions with Tony Stark on breakthrough technology, clean energy, and AI/robotics strategy.",
+                    "Not your average consulting. I built an AI butler, a flying suit, and saved the world a few times. " +
+                    "Sessions include hands-on lab time at Stark Tower. NDA required.",
+                    new BigDecimal("5000.00"), ServicePriceUnit.PER_SESSION, ServiceMode.BOTH,
+                    USA, US_NY, new BigDecimal("40.7527"), new BigDecimal("-73.9772"), "Stark Tower, Midtown, New York, NY, USA",
+                    null, "tony@starkindustries.com", true);
+        }
+
+        if (natashaAccount != null) {
+            created += create(natashaAccount.getId(),
+                    "self-defense-training-nr01",
+                    "Advanced Self-Defense Training",
+                    "Personal self-defense and tactical awareness training. Learn from the best — literally.",
+                    "Former intelligence operative offering civilian-adapted self-defense techniques. " +
+                    "De-escalation, situational awareness, and hand-to-hand fundamentals. No prior experience needed.",
+                    new BigDecimal("200.00"), ServicePriceUnit.PER_SESSION, ServiceMode.ON_SITE,
+                    USA, US_NY, new BigDecimal("40.7623"), new BigDecimal("-73.9950"), "Hell's Kitchen, New York, NY, USA",
+                    null, "natasha@avengers.org", true);
+        }
+
         if (created > 0) {
             logger.info("Created {} new test service(s)", created);
         } else {

@@ -1,5 +1,6 @@
 package com.wheres.api.place.infrastructure.persistence;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -44,4 +45,28 @@ public interface SpringDataPlaceRepository extends JpaRepository<PlaceEntity, UU
 
     @Query("SELECT p.profile.photoUrl FROM PlaceEntity p JOIN p.aliasEntity a WHERE a.aliasName = :aliasName")
     Optional<String> findPhotoUrlByAliasName(@Param("aliasName") String aliasName);
+
+    /**
+     * Finds places within a geographic radius using the Haversine formula.
+     */
+    @Query(nativeQuery = true, value = """
+            SELECT p.* FROM places p
+            JOIN addresses a ON a.id = p.address_id
+            WHERE a.latitude IS NOT NULL
+              AND a.longitude IS NOT NULL
+              AND (
+                6371 * ACOS(
+                  LEAST(1.0, GREATEST(-1.0,
+                    COS(RADIANS(:lat)) * COS(RADIANS(a.latitude))
+                    * COS(RADIANS(a.longitude) - RADIANS(:lon))
+                    + SIN(RADIANS(:lat)) * SIN(RADIANS(a.latitude))
+                  ))
+                )
+              ) <= :radiusKm
+            """)
+    List<PlaceEntity> findNearby(
+            @Param("lat") double lat,
+            @Param("lon") double lon,
+            @Param("radiusKm") double radiusKm,
+            Pageable pageable);
 }

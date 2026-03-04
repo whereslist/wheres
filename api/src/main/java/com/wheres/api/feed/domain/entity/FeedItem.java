@@ -56,4 +56,16 @@ public class FeedItem {
     // ── Agenda fields ──────────────────────────────────────────────────────────
     /** Scheduled date for the agenda entry. Populated for AGENDA_ITEM items. */
     private final LocalDate scheduledDate;
+
+    // ── Community evidence fields ──────────────────────────────────────────────
+    /** Follower count (all-time). Used for "local favorites" ranking. */
+    private final Long followerCount;
+    /** Recent engagement score (follows + favorites in last 7 days). */
+    private final Long recentEngagement;
+    /** True if the entity is currently open/happening now. */
+    private final Boolean isLive;
+    /** Evidence tag key for the frontend (e.g., "happening_now", "new", "trending", "local_favorite"). */
+    private final String evidenceTag;
+    /** Human-readable evidence detail (e.g., "Open until 10 PM", "+12 followers this week"). */
+    private final String evidenceDetail;
 }

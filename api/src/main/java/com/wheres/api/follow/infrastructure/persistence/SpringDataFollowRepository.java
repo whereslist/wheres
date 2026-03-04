@@ -37,4 +37,6 @@ public interface SpringDataFollowRepository extends JpaRepository<FollowEntity, 
             ORDER BY f.createdAt DESC
             """)
     List<FollowEntity> findByFollowerPersonAliasNames(@Param("aliasNames") Set<String> aliasNames, Pageable pageable);
+
+    long countByTargetTypeAndTargetIdAndCreatedAtGreaterThanEqual(String targetType, UUID targetId, java.time.Instant since);
 }

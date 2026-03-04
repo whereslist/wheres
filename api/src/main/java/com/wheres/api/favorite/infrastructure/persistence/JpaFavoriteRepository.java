@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.time.Instant;
 
 @Repository
 public class JpaFavoriteRepository implements FavoriteRepository {
@@ -80,5 +81,11 @@ public class JpaFavoriteRepository implements FavoriteRepository {
                 .stream()
                 .map(favoriteMapper::toDomain)
                 .toList();
+    }
+
+    @Override
+    public long countFavoritesSince(TargetType type, UUID targetId, Instant since) {
+        return springDataFavoriteRepository.countByTargetTypeAndTargetIdAndCreatedAtGreaterThanEqual(
+                type.name(), targetId, since);
     }
 }

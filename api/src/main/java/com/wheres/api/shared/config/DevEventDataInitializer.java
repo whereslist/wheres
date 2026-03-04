@@ -290,6 +290,9 @@ public class DevEventDataInitializer implements CommandLineRunner {
         // 9. Uri Levine — investor showcase
         created += createUriLevineEvents(now);
 
+        // 10. Spider-Man / Avengers events — temporal variety showcase
+        created += createMarvelEvents(now);
+
         if (created > 0) {
             logger.info("Created {} new test event(s)", created);
         } else {
@@ -1424,5 +1427,256 @@ public class DevEventDataInitializer implements CommandLineRunner {
             accountRepository.save(account);
             logger.info("Assigned ROLE_EVENT_ORGANIZER to {}", account.getUsername());
         }
+    }
+
+    // =========================================================================
+    // Spider-Man / Avengers — temporal variety showcase
+    // =========================================================================
+
+    /**
+     * Creates Marvel-themed events with intentional temporal variety:
+     * <ul>
+     *   <li><b>Always happening now</b> — starts 2 hours ago, ends 4 hours from now</li>
+     *   <li><b>Already happened</b> — yesterday</li>
+     *   <li><b>Happening tomorrow</b> — starts tomorrow morning</li>
+     *   <li>One online event + one at a place</li>
+     * </ul>
+     */
+    private int createMarvelEvents(LocalDateTime now) {
+        Account peterAccount   = accountRepository.findByUsername("peter@dailybugle.com").orElse(null);
+        Account tonyAccount    = accountRepository.findByUsername("tony@starkindustries.com").orElse(null);
+        Account steveAccount   = accountRepository.findByUsername("steve@avengers.org").orElse(null);
+        Account natashaAccount = accountRepository.findByUsername("natasha@avengers.org").orElse(null);
+
+        if (peterAccount == null || tonyAccount == null || steveAccount == null || natashaAccount == null) {
+            logger.warn("Marvel accounts not found — skipping Marvel events.");
+            return 0;
+        }
+
+        assignEventOrganizerRole(peterAccount);
+        assignEventOrganizerRole(tonyAccount);
+        assignEventOrganizerRole(steveAccount);
+        assignEventOrganizerRole(natashaAccount);
+
+        Place starkTower     = placeRepository.findByAliasName("starktower").orElse(null);
+        Place dailyBugle     = placeRepository.findByAliasName("dailybugle").orElse(null);
+        Place compound       = placeRepository.findByAliasName("avengerscompound").orElse(null);
+        Place midtownSchool  = placeRepository.findByAliasName("midtownschooloftech").orElse(null);
+
+        Country usa = countryRepository.findByCountryCode("USA").orElse(null);
+        Region newYork = usa != null
+                ? regionRepository.findByRegionCodeAndCountry("US-NY", usa).orElse(null)
+                : null;
+
+        int created = 0;
+
+        // ── 1. ALWAYS HAPPENING NOW ──────────────────────────────────────────
+        // Starts 2 h ago, ends 4 h from now → guaranteed to be "happening now" on every boot
+        if (starkTower != null) {
+            LocalDateTime hapStart = now.minusHours(2);
+            LocalDateTime hapEnd   = now.plusHours(4);
+            Event starkExpo = createEventAtPlace(
+                    "starkexpolive",
+                    "Stark Expo — Innovation Showcase",
+                    "Tony Stark opens Stark Tower for a live showcase of next-gen tech. Arc reactor demos, nanotech suits, and clean energy.",
+                    tonyAccount, starkTower, EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    hapStart, hapEnd, 500);
+            if (starkExpo != null) {
+                created++;
+                addScheduleIfEmpty(starkExpo, List.of(
+                        buildItem("Opening: The Next Decade of Stark Industries",
+                                "Tony Stark keynote on AI-powered armor and sustainable energy",
+                                hapStart, hapStart.plusHours(1), 0,
+                                List.of(participant("tonystark", "Tony Stark"))),
+                        buildItem("Nanotech Suit Demo",
+                                "Live demonstration of the Mark L self-assembling nanotech suit",
+                                hapStart.plusHours(1), hapStart.plusHours(2), 1,
+                                List.of(participant("tonystark", "Tony Stark"),
+                                        participant("peterparker", "Peter Parker"))),
+                        buildItem("Clean Energy Expo Floor",
+                                "Browse cutting-edge tech from Stark Industries labs",
+                                hapStart.plusHours(2), hapStart.plusHours(4), 2,
+                                List.of()),
+                        buildItem("Q&A with the Avengers",
+                                "Ask anything — armor specs, battle stories, shawarma recommendations",
+                                hapStart.plusHours(4), hapEnd, 3,
+                                List.of(participant("tonystark", "Tony Stark"),
+                                        participant("steverogers", "Steve Rogers"),
+                                        participant("peterparker", "Peter Parker")))
+                ));
+            }
+        }
+
+        // ── 2. ALREADY HAPPENED (yesterday) ─────────────────────────────────
+        if (dailyBugle != null) {
+            LocalDateTime pastStart = now.minusDays(1).withHour(14).withMinute(0).withSecond(0).withNano(0);
+            LocalDateTime pastEnd   = now.minusDays(1).withHour(17).withMinute(0).withSecond(0).withNano(0);
+            Event spideyPresser = createEventAtPlace(
+                    "spideyphotopresser",
+                    "Spider-Man: Hero or Menace? — Press Conference",
+                    "J. Jonah Jameson hosts a Daily Bugle press conference: is Spider-Man a hero or a menace? Peter Parker will not be there.",
+                    peterAccount, dailyBugle, EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    pastStart, pastEnd, 80);
+            if (spideyPresser != null) {
+                created++;
+                addScheduleIfEmpty(spideyPresser, List.of(
+                        buildItem("Jameson's Opening Statement",
+                                "Why Spider-Man is a menace: the evidence",
+                                pastStart, pastStart.plusMinutes(30), 0,
+                                List.of(participant(null, "J. Jonah Jameson"))),
+                        buildItem("Expert Panel Discussion",
+                                "Journalists, scientists and one very nervous photographer weigh in",
+                                pastStart.plusMinutes(30), pastStart.plusHours(2), 1,
+                                List.of(participant("peterparker", "Peter Parker"),
+                                        participant(null, "J. Jonah Jameson"),
+                                        participant(null, "Betty Brant"))),
+                        buildItem("Open Q&A",
+                                "The public asks questions — things get heated",
+                                pastStart.plusHours(2), pastEnd, 2,
+                                List.of(participant(null, "J. Jonah Jameson")))
+                ));
+            }
+        }
+
+        // ── 3. HAPPENING TOMORROW ───────────────────────────────────────────
+        if (compound != null) {
+            LocalDateTime tmrwStart = now.plusDays(1).withHour(9).withMinute(0).withSecond(0).withNano(0);
+            LocalDateTime tmrwEnd   = now.plusDays(1).withHour(17).withMinute(0).withSecond(0).withNano(0);
+            Event avengersTraining = createEventAtPlace(
+                    "avengerstrainingday",
+                    "Avengers Training Day — Open Recruitment",
+                    "Captain America leads an all-day training session at the compound. Physical tests, strategy drills, and team sparring.",
+                    steveAccount, compound, EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    tmrwStart, tmrwEnd, 30);
+            if (avengersTraining != null) {
+                created++;
+                addScheduleIfEmpty(avengersTraining, List.of(
+                        buildItem("Morning PT — Endurance Run",
+                                "On your left. 5-mile run around the compound perimeter.",
+                                tmrwStart, tmrwStart.plusHours(1).plusMinutes(30), 0,
+                                List.of(participant("steverogers", "Steve Rogers"))),
+                        buildItem("Combat Drills",
+                                "Hand-to-hand combat, shield throwing, and tactical formations",
+                                tmrwStart.plusHours(2), tmrwStart.plusHours(4), 1,
+                                List.of(participant("steverogers", "Steve Rogers"),
+                                        participant("natasharomanoff", "Natasha Romanoff"))),
+                        buildItem("Lunch Break",
+                                "Shawarma provided by Stark Industries catering",
+                                tmrwStart.plusHours(4), tmrwStart.plusHours(5), 2,
+                                List.of()),
+                        buildItem("Team Sparring Session",
+                                "Full team exercises — simulated threat scenarios",
+                                tmrwStart.plusHours(5), tmrwStart.plusHours(7), 3,
+                                List.of(participant("steverogers", "Steve Rogers"),
+                                        participant("natasharomanoff", "Natasha Romanoff"),
+                                        participant("peterparker", "Peter Parker"))),
+                        buildItem("Debrief & Assessment",
+                                "Steve and Natasha review the day's performance",
+                                tmrwStart.plusHours(7), tmrwEnd, 4,
+                                List.of(participant("steverogers", "Steve Rogers"),
+                                        participant("natasharomanoff", "Natasha Romanoff")))
+                ));
+            }
+        }
+
+        // ── 4. ONLINE — happening in 2 days ────────────────────────────────
+        {
+            LocalDateTime onlineStart = now.plusDays(2).withHour(20).withMinute(0).withSecond(0).withNano(0);
+            LocalDateTime onlineEnd   = now.plusDays(2).withHour(22).withMinute(0).withSecond(0).withNano(0);
+            Event spideyOnline = createOnlineEvent(
+                    "friendlyneighborhoodqa",
+                    "Friendly Neighborhood Q&A — Spider-Man Live",
+                    "Your friendly neighborhood Spider-Man answers fan questions. Topics: web-slinging physics, villain encounters, and school-life balance.",
+                    peterAccount, EventType.ONLINE, EventStatus.PUBLISHED,
+                    onlineStart, onlineEnd, null);
+            if (spideyOnline != null) {
+                created++;
+                addScheduleIfEmpty(spideyOnline, List.of(
+                        buildItem("Welcome & Mask Check",
+                                "Making sure the camera angle hides my identity... I mean, setting up the stream",
+                                onlineStart, onlineStart.plusMinutes(10), 0,
+                                List.of(participant("peterparker", "Peter Parker"))),
+                        buildItem("Fan Questions: Spider-Man Edition",
+                                "Is web fluid organic or synthetic? How do you stick to walls? Boxers or briefs?",
+                                onlineStart.plusMinutes(10), onlineStart.plusHours(1), 1,
+                                List.of(participant("peterparker", "Peter Parker"),
+                                        participant("nedleeds", "Ned Leeds"))),
+                        buildItem("Special Guest: The Guy in the Chair",
+                                "Ned Leeds joins to share what it's like being Spider-Man's tech support",
+                                onlineStart.plusHours(1), onlineEnd, 2,
+                                List.of(participant("peterparker", "Peter Parker"),
+                                        participant("nedleeds", "Ned Leeds")))
+                ));
+            }
+        }
+
+        // ── 5. HAPPENING IN 3 DAYS — at Midtown School ──────────────────────
+        if (midtownSchool != null) {
+            LocalDateTime scienceStart = now.plusDays(3).withHour(10).withMinute(0).withSecond(0).withNano(0);
+            LocalDateTime scienceEnd   = now.plusDays(3).withHour(16).withMinute(0).withSecond(0).withNano(0);
+            Event scienceFair = createEventAtPlace(
+                    "midtownsciencefair",
+                    "Midtown Science & Tech Fair",
+                    "Annual science fair at Midtown School of Science & Technology. Projects range from AI chatbots to sticky polymer adhesives.",
+                    peterAccount, midtownSchool, EventType.PRESENTIAL, EventStatus.PUBLISHED,
+                    scienceStart, scienceEnd, 200);
+            if (scienceFair != null) {
+                created++;
+                addScheduleIfEmpty(scienceFair, List.of(
+                        buildItem("Project Setup & Registration",
+                                "Students set up their exhibits in the gymnasium",
+                                scienceStart, scienceStart.plusHours(1), 0,
+                                List.of()),
+                        buildItem("Judging Round 1",
+                                "Panel of scientists evaluates each project",
+                                scienceStart.plusHours(1), scienceStart.plusHours(3), 1,
+                                List.of(participant("peterparker", "Peter Parker"),
+                                        participant("nedleeds", "Ned Leeds"),
+                                        participant("mjwatson", "MJ Watson"))),
+                        buildItem("Guest Speaker: Tony Stark",
+                                "An unexpected visit from Stark Industries' CEO",
+                                scienceStart.plusHours(3), scienceStart.plusHours(4), 2,
+                                List.of(participant("tonystark", "Tony Stark"))),
+                        buildItem("Awards Ceremony",
+                                "Top three projects receive Stark Industries internship offers",
+                                scienceStart.plusHours(5), scienceEnd, 3,
+                                List.of(participant("tonystark", "Tony Stark"),
+                                        participant("peterparker", "Peter Parker")))
+                ));
+            }
+        }
+
+        // ── 6. ANOTHER "ALWAYS HAPPENING" — Natasha's online briefing ───────
+        // Slightly different window: starts 1h ago, ends 3h from now
+        {
+            LocalDateTime briefStart = now.minusHours(1);
+            LocalDateTime briefEnd   = now.plusHours(3);
+            Event shieldBrief = createOnlineEvent(
+                    "shieldsecuritybriefing",
+                    "S.H.I.E.L.D. Global Security Briefing",
+                    "Agent Romanoff hosts a live security briefing: current threat levels, field agent updates, and intel sharing. Level 4+ required.",
+                    natashaAccount, EventType.ONLINE, EventStatus.PUBLISHED,
+                    briefStart, briefEnd, null);
+            if (shieldBrief != null) {
+                created++;
+                addScheduleIfEmpty(shieldBrief, List.of(
+                        buildItem("Threat Assessment Update",
+                                "Current global threat matrix and priority targets",
+                                briefStart, briefStart.plusHours(1), 0,
+                                List.of(participant("natasharomanoff", "Natasha Romanoff"))),
+                        buildItem("Field Agent Reports",
+                                "Status updates from active operations worldwide",
+                                briefStart.plusHours(1), briefStart.plusHours(2).plusMinutes(30), 1,
+                                List.of(participant("natasharomanoff", "Natasha Romanoff"),
+                                        participant("steverogers", "Steve Rogers"))),
+                        buildItem("Q&A & Intel Sharing",
+                                "Open floor for intelligence exchange",
+                                briefStart.plusHours(2).plusMinutes(30), briefEnd, 2,
+                                List.of(participant("natasharomanoff", "Natasha Romanoff")))
+                ));
+            }
+        }
+
+        return created;
     }
 }

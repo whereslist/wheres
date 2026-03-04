@@ -26,6 +26,7 @@ export class CommunityHeroCardComponent {
             case 'PRODUCT': return 'inventory_2';
             case 'SERVICE': return 'explore';
             case 'EVENT': return 'event';
+            case 'PLACE': return 'place';
             case 'REVIEW': return 'star';
             case 'AGENDA_ITEM': return 'calendar_today';
             default: return 'circle';
@@ -37,6 +38,7 @@ export class CommunityHeroCardComponent {
             case 'PRODUCT': return '#f57c00';
             case 'SERVICE': return '#1976d2';
             case 'EVENT': return '#7b1fa2';
+            case 'PLACE': return '#2e7d32';
             case 'REVIEW': return '#f9a825';
             case 'AGENDA_ITEM': return '#43a047';
             default: return '#757575';
@@ -48,6 +50,7 @@ export class CommunityHeroCardComponent {
             case 'PRODUCT': return 'linear-gradient(135deg, #fff3e0 0%, #ffe0b2 50%, #ffcc80 100%)';
             case 'SERVICE': return 'linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%)';
             case 'EVENT': return 'linear-gradient(135deg, #f3e5f5 0%, #e1bee7 50%, #ce93d8 100%)';
+            case 'PLACE': return 'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%)';
             case 'REVIEW': return 'linear-gradient(135deg, #fffde7 0%, #fff9c4 50%, #fff59d 100%)';
             case 'AGENDA_ITEM': return 'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%)';
             default: return 'linear-gradient(135deg, #f5f5f5 0%, #eeeeee 50%, #e0e0e0 100%)';
@@ -66,12 +69,36 @@ export class CommunityHeroCardComponent {
         return this.translate.instant('feed.time.days', { count: days });
     }
 
+    get evidenceIcon(): string | null {
+        switch (this.item.evidenceTag) {
+            case 'happening_now': return 'sensors';
+            case 'open_now': return 'storefront';
+            case 'new': return 'new_releases';
+            case 'trending': return 'trending_up';
+            case 'local_favorite': return 'favorite';
+            default: return null;
+        }
+    }
+
+    get evidenceColor(): string {
+        switch (this.item.evidenceTag) {
+            case 'happening_now': return '#d32f2f';
+            case 'open_now': return '#2e7d32';
+            case 'new': return '#1976d2';
+            case 'trending': return '#f57c00';
+            case 'local_favorite': return '#c62828';
+            default: return '#757575';
+        }
+    }
+
     navigate(): void {
         switch (this.item.type) {
             case 'PRODUCT':
                 this.router.navigate(['/p', this.item.slug]); break;
             case 'SERVICE':
                 this.router.navigate(['/s', this.item.slug]); break;
+            case 'PLACE':
+                this.router.navigate(['/', this.item.slug]); break;
             case 'EVENT':
             case 'AGENDA_ITEM':
             case 'REVIEW':

@@ -187,6 +187,53 @@ public class DevProductInitializer implements CommandLineRunner {
                     "(11) 99000-0001", null, true);
         }
 
+        // Spider-Man / Avengers universe
+        Account peterAccount   = accountRepository.findByUsername("peter@dailybugle.com").orElse(null);
+        Account tonyAccount    = accountRepository.findByUsername("tony@starkindustries.com").orElse(null);
+        Account steveAccount   = accountRepository.findByUsername("steve@avengers.org").orElse(null);
+
+        if (peterAccount != null) {
+            created += create(peterAccount.getId(),
+                    "webshooter-prototype-pp01",
+                    "Web-Shooter Prototype (Non-functional Display)",
+                    "3D-printed replica of a web-shooter. For display only — no actual web fluid included. Great for cosplay.",
+                    "Designed in Fusion 360, printed in PLA+. Wrist-mounted with magnetic clasp. Perfect fit for medium hands.",
+                    new BigDecimal("85.00"), ProductCondition.NEW,
+                    USA, US_NY, new BigDecimal("40.7182"), new BigDecimal("-73.8456"), "Forest Hills, Queens, NY, USA",
+                    null, "peter@dailybugle.com", true);
+
+            created += create(peterAccount.getId(),
+                    "spiderman-photos-pp02",
+                    "Exclusive Spider-Man Photos (Digital Bundle)",
+                    "High-res action shots of Spider-Man swinging through NYC. 50 photos, no watermarks. Taken from impossible angles.",
+                    "Somehow this photographer always gets the best shots. Mysterious. Digital delivery via email within 24h.",
+                    new BigDecimal("45.00"), ProductCondition.NEW,
+                    USA, US_NY, new BigDecimal("40.7534"), new BigDecimal("-73.9878"), "Midtown, New York, NY, USA",
+                    null, "peter@dailybugle.com", true);
+        }
+
+        if (tonyAccount != null) {
+            created += create(tonyAccount.getId(),
+                    "arc-reactor-replica-ts01",
+                    "Arc Reactor Desk Lamp (Limited Edition)",
+                    "Miniaturized arc reactor replica that doubles as a desk lamp. LED-powered, not plutonium-powered. Probably.",
+                    "Officially licensed Stark Industries merch. Aluminum housing, dimmable blue LED. USB-C charging. Proof that Tony Stark has a heart.",
+                    new BigDecimal("350.00"), ProductCondition.NEW,
+                    USA, US_NY, new BigDecimal("40.7527"), new BigDecimal("-73.9772"), "Midtown Manhattan, New York, NY, USA",
+                    null, "tony@starkindustries.com", true);
+        }
+
+        if (steveAccount != null) {
+            created += create(steveAccount.getId(),
+                    "vintage-sketchbook-sr01",
+                    "Vintage Sketchbook — 1940s NYC Scenes",
+                    "Hand-drawn sketches of 1940s Brooklyn. Pencil on aged paper. One of a kind — from a very old artist.",
+                    "Contains 40 pages of original pencil drawings. Subjects include Prospect Park, Coney Island, and various Brooklyn street scenes. Handle with care.",
+                    new BigDecimal("200.00"), ProductCondition.USED,
+                    USA, US_NY, new BigDecimal("40.6782"), new BigDecimal("-73.9442"), "Brooklyn, New York, NY, USA",
+                    null, "steve@avengers.org", false);
+        }
+
         if (created > 0) {
             logger.info("Created {} new test product(s)", created);
         } else {

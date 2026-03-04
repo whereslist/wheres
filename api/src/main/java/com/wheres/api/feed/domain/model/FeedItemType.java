@@ -4,6 +4,7 @@ public enum FeedItemType {
     PRODUCT,
     SERVICE,
     EVENT,
+    PLACE,
     REVIEW,
     AGENDA_ITEM
 }

@@ -39,4 +39,6 @@ public interface SpringDataFavoriteRepository extends JpaRepository<FavoriteEnti
             ORDER BY f.createdAt DESC
             """)
     List<FavoriteEntity> findByFollowerPersonAliasNames(@Param("aliasNames") Set<String> aliasNames, Pageable pageable);
+
+    long countByTargetTypeAndTargetIdAndCreatedAtGreaterThanEqual(String targetType, UUID targetId, java.time.Instant since);
 }
