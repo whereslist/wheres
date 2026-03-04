@@ -1,0 +1,120 @@
+<div class="edit-container">
+    @if (isLoading()) {
+    <div class="loading">
+        <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+    </div>
+    } @else if (announcement()) {
+
+    <div class="page-header">
+        <button mat-icon-button (click)="onBack()">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h2>{{ 'announcement.edit.title' | translate }}</h2>
+    </div>
+
+    <!-- Photos -->
+    <app-edit-section [sectionTitle]="'announcement.edit.sectionPhotos' | translate" sectionIcon="photo_library">
+        <div class="photos-row" cdkDropList cdkDropListOrientation="horizontal"
+            (cdkDropListDropped)="onPhotoDrop($event)">
+            @for (url of announcement()!.photoUrls; track url; let i = $index) {
+            <div class="photo-thumb" cdkDrag>
+                <img [src]="url" alt="" />
+                <div class="drag-handle" cdkDragHandle>
+                    <mat-icon>drag_indicator</mat-icon>
+                </div>
+                <button mat-icon-button class="remove-photo-btn" (click)="removePhoto(i)" [disabled]="isUploadingPhoto">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+            }
+            <button mat-stroked-button class="add-photo-btn" (click)="triggerPhotoUpload()"
+                [disabled]="isUploadingPhoto">
+                @if (!isUploadingPhoto) {
+                <mat-icon>add_a_photo</mat-icon>
+                }
+                @if (isUploadingPhoto) {
+                <mat-spinner diameter="20" class="inline-spinner"></mat-spinner>
+                }
+                {{ 'announcement.edit.addPhoto' | translate }}
+            </button>
+            <input #photoInput type="file" accept="image/*" (change)="onPhotoSelected($event)"
+                class="hidden-file-input" />
+        </div>
+    </app-edit-section>
+
+    <!-- Basic info -->
+    <app-edit-section [sectionTitle]="'announcement.edit.sectionBasicInfo' | translate" sectionIcon="info"
+        [formConfig]="basicInfoFormConfig" [initialData]="basicInfoData" [saveData]="saveBasicInfo"
+        [onSuccess]="onSectionSuccess">
+    </app-edit-section>
+
+    <!-- Location -->
+    <app-edit-address-section searchMode="geocoding-only" [existingAddressFormatted]="currentLocationLabel"
+        [saveAddress]="saveAddress">
+    </app-edit-address-section>
+
+    <!-- Type & expiration -->
+    <app-edit-section [sectionTitle]="'announcement.edit.sectionType' | translate" sectionIcon="campaign"
+        [formConfig]="typeFormConfig" [initialData]="typeData" [saveData]="saveType" [onSuccess]="onSectionSuccess">
+    </app-edit-section>
+
+    <!-- Contact -->
+    <app-edit-section [sectionTitle]="'announcement.edit.sectionContact' | translate" sectionIcon="contact_phone"
+        [formConfig]="contactFormConfig" [initialData]="contactData" [saveData]="saveContact"
+        [onSuccess]="onSectionSuccess">
+    </app-edit-section>
+
+    <!-- Public profile -->
+    <app-edit-section [sectionTitle]="'announcement.edit.sectionProfile' | translate" sectionIcon="badge">
+        <p class="profile-hint">{{ 'announcement.edit.publishAs' | translate }}</p>
+        <div class="profile-options">
+
+            @if (personAliasName()) {
+            <button class="profile-option" [class.selected]="selectedOwnerAlias() === personAliasName()"
+                (click)="selectOwnerAlias(personAliasName()!)">
+                <mat-icon>person</mat-icon>
+                <span class="option-name">{{ personAliasName() }}</span>
+                <span class="option-type">{{ 'announcement.edit.profilePerson' | translate }}</span>
+            </button>
+            }
+
+            @for (place of availablePlaces(); track place.aliasName) {
+            <button class="profile-option" [class.selected]="selectedOwnerAlias() === place.aliasName"
+                (click)="selectOwnerAlias(place.aliasName)">
+                <mat-icon>store</mat-icon>
+                <span class="option-name">{{ place.profile.name }}</span>
+                <span class="option-type">{{ 'announcement.edit.profilePlace' | translate }}</span>
+            </button>
+            }
+
+            @for (event of availableEvents(); track event.aliasName) {
+            <button class="profile-option" [class.selected]="selectedOwnerAlias() === event.aliasName"
+                (click)="selectOwnerAlias(event.aliasName)">
+                <mat-icon>event</mat-icon>
+                <span class="option-name">{{ event.profile.name }}</span>
+                <span class="option-type">{{ 'announcement.edit.profileEvent' | translate }}</span>
+            </button>
+            }
+
+        </div>
+        <div class="section-save">
+            <button mat-stroked-button color="primary" (click)="saveOwnerAlias()"
+                [disabled]="!isOwnerAliasDirty() || isSavingOwnerAlias()">
+                @if (isSavingOwnerAlias()) {
+                <mat-icon class="spin">sync</mat-icon>
+                } @else {
+                <mat-icon>save</mat-icon>
+                }
+                {{ 'form.save' | translate }}
+            </button>
+        </div>
+    </app-edit-section>
+
+    <!-- Visibility -->
+    <app-edit-section [sectionTitle]="'announcement.edit.sectionVisibility' | translate" sectionIcon="visibility"
+        [formConfig]="visibilityFormConfig" [initialData]="visibilityData" [saveData]="saveVisibility"
+        [onSuccess]="onSectionSuccess">
+    </app-edit-section>
+
+    }
+</div>

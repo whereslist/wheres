@@ -3,7 +3,9 @@ package com.wheres.api.follow.domain.repository;
 import com.wheres.api.follow.domain.entity.Follow;
 import com.wheres.api.follow.domain.entity.TargetType;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -30,4 +32,10 @@ public interface FollowRepository {
 
     /** Count followers gained since a given instant (for trending). */
     long countFollowersSince(TargetType type, UUID targetId, java.time.Instant since);
+
+    /** Batch: count followers per target ID for a given type. */
+    Map<UUID, Long> countFollowersByTargetIds(TargetType type, Collection<UUID> targetIds);
+
+    /** Batch: count followers gained since a date per target ID. */
+    Map<UUID, Long> countFollowersSinceByTargetIds(TargetType type, Collection<UUID> targetIds, java.time.Instant since);
 }

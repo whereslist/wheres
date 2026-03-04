@@ -25,6 +25,7 @@ export class FeedItemCardComponent {
       case 'EVENT': return 'event';
       case 'REVIEW': return 'star';
       case 'AGENDA_ITEM': return 'calendar_today';
+      case 'ANNOUNCEMENT': return 'campaign';
       default: return 'circle';
     }
   }
@@ -36,6 +37,7 @@ export class FeedItemCardComponent {
       case 'EVENT': return '#7b1fa2';
       case 'REVIEW': return '#f9a825';
       case 'AGENDA_ITEM': return '#43a047';
+      case 'ANNOUNCEMENT': return '#e67e22';
       default: return '#757575';
     }
   }
@@ -47,6 +49,7 @@ export class FeedItemCardComponent {
       case 'EVENT': return 'linear-gradient(135deg, #f3e5f5, #e1bee7)';
       case 'REVIEW': return 'linear-gradient(135deg, #fffde7, #fff9c4)';
       case 'AGENDA_ITEM': return 'linear-gradient(135deg, #e8f5e9, #c8e6c9)';
+      case 'ANNOUNCEMENT': return 'linear-gradient(135deg, #fff3e0, #ffe0b2)';
       default: return 'linear-gradient(135deg, #f5f5f5, #eeeeee)';
     }
   }
@@ -79,6 +82,8 @@ export class FeedItemCardComponent {
       case 'AGENDA_ITEM':
       case 'REVIEW':
         this.router.navigate(['/', this.item.slug]); break;
+      case 'ANNOUNCEMENT':
+        this.router.navigate(['/a', this.item.slug]); break;
     }
   }
 

@@ -42,7 +42,7 @@ public class PersonEntity {
     /**
      * The alias of the entity.
      */
-    @OneToOne(cascade = CascadeType.ALL, optional = false)
+    @OneToOne(cascade = CascadeType.ALL, optional = false, fetch = FetchType.LAZY)
     @NotNull(message = "The alias cannot be null")
     @JoinColumn(name = "alias_id")
     private AliasEntity aliasEntity;
@@ -51,7 +51,7 @@ public class PersonEntity {
      * The account of the person.
      */
     @NotNull(message = "The account cannot be null")
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "account_id", nullable = false)
     @Valid
     private AccountEntity accountEntity;

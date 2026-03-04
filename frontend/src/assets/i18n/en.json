@@ -15,7 +15,8 @@
     "create": "Create",
     "favorites": "Favorites",
     "categories": "Categories",
-    "products": "Market"
+    "products": "Market",
+    "announcements": "Announcements"
   },
   "auth": {
     "login": {
@@ -326,6 +327,14 @@
       "explore": "Explore services in the community",
       "useSearch": "Use the search above to find services"
     },
+    "announcements": {
+      "placeholder": "Search announcements...",
+      "searching": "Searching announcements...",
+      "found": "announcements found",
+      "noResults": "No announcements found for",
+      "explore": "Explore announcements in the community",
+      "useSearch": "Use the search above to find announcements"
+    },
     "filters": {
       "all": "All",
       "places": "Places",
@@ -333,6 +342,7 @@
       "people": "People",
       "products": "Market",
       "services": "Services",
+      "announcements": "Announcements",
       "relevance": "Relevance",
       "name": "Name",
       "rating": "Rating",
@@ -392,7 +402,8 @@
         "event": "Event",
         "person": "Person",
         "product": "Item",
-        "service": "Service"
+        "service": "Service",
+        "announcement": "Announcement"
       }
     }
   },
@@ -462,7 +473,8 @@
       "myPlaces": "My Places",
       "myEvents": "My Events",
       "myProducts": "My Items",
-      "myServices": "My Services"
+      "myServices": "My Services",
+      "myAnnouncements": "My Announcements"
     },
     "status": {
       "active": "Active",
@@ -535,6 +547,20 @@
       "clearFilters": "Clear filters",
       "empty": "No events registered",
       "emptyHint": "Create your first event to appear here"
+    },
+    "myAnnouncements": {
+      "title": "My Announcements",
+      "loading": "Loading...",
+      "announcement": "announcement",
+      "announcements": "announcements",
+      "recent": "Recent",
+      "name": "Name",
+      "all": "All",
+      "new": "New announcement",
+      "noResults": "No announcements found",
+      "clearFilters": "Clear filters",
+      "empty": "No announcements yet",
+      "emptyHint": "Publish your first announcement"
     }
   },
   "editPlace": {
@@ -684,6 +710,65 @@
     "announcement": "Announcement",
     "announcementDesc": "E.g.: hiring, looking for",
     "comingSoon": "Coming soon..."
+  },
+  "createAnnouncement": {
+    "title": "Create announcement",
+    "subtitle": "Share your announcement with the community.",
+    "successMessage": "Announcement created successfully.",
+    "errorMessage": "Failed to create announcement."
+  },
+  "announcement": {
+    "form": {
+      "title": "Title",
+      "type": "Type",
+      "description": "Description (optional)",
+      "expiresAt": "Expires at",
+      "location": "Location",
+      "locationPlaceholder": "Search address or select a place...",
+      "contactPhone": "Contact phone",
+      "contactEmail": "Contact email",
+      "showAuthor": "Show author",
+      "listOnProfile": "List on profile"
+    },
+    "type": {
+      "looking_for": "Looking for",
+      "offering": "Offering",
+      "lost_and_found": "Lost & Found",
+      "community": "Community"
+    },
+    "status": {
+      "active": "Active",
+      "resolved": "Resolved",
+      "expired": "Expired"
+    },
+    "views": "views",
+    "postedOn": "Posted on",
+    "expiresAt": "Expires at",
+    "description": "Description",
+    "contact": "Contact",
+    "viewAuthor": "View author",
+    "notFound": "Announcement not found",
+    "back": "Back",
+    "edit": {
+      "title": "Edit Announcement",
+      "sectionPhotos": "Photos",
+      "sectionBasicInfo": "Basic information",
+      "sectionType": "Type & Expiration",
+      "sectionContact": "Contact",
+      "sectionProfile": "Public profile",
+      "sectionVisibility": "Visibility",
+      "addPhoto": "Add photo",
+      "publishAs": "Choose who will appear as the author of this announcement:",
+      "profilePerson": "Person",
+      "profilePlace": "Place",
+      "profileEvent": "Event",
+      "profileSaveSuccess": "Profile updated.",
+      "saveSuccess": "Updated successfully.",
+      "saveError": "Failed to save.",
+      "photoSuccess": "Photo added.",
+      "photoRemoved": "Photo removed.",
+      "photoError": "Failed to update photo."
+    }
   },
   "createPlace": {
     "title": "Add a place, company or organization",
@@ -1173,6 +1258,7 @@
     },
     "type": {
       "PRODUCT": "Product",
+      "ANNOUNCEMENT": "Announcement",
       "SERVICE": "Service",
       "EVENT": "Event",
       "PLACE": "Place",
@@ -1181,6 +1267,7 @@
     },
     "activity": {
       "PRODUCT": "published a product",
+      "ANNOUNCEMENT": "published an announcement",
       "SERVICE": "is offering a service",
       "EVENT": "is organizing an event",
       "PLACE": "is a nearby place",
@@ -1189,6 +1276,7 @@
     },
     "view": {
       "PRODUCT": "View product",
+      "ANNOUNCEMENT": "View announcement",
       "SERVICE": "View service",
       "EVENT": "View event",
       "PLACE": "View place",
@@ -1198,6 +1286,7 @@
     "section": {
       "EVENT": "Events nearby",
       "SERVICE": "Services nearby",
+      "ANNOUNCEMENT": "Announcements nearby",
       "PRODUCT": "Products nearby",
       "PLACE": "Places nearby",
       "REVIEW": "Reviews nearby",

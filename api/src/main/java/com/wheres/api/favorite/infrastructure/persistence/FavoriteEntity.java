@@ -7,7 +7,13 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "favorites", uniqueConstraints = @UniqueConstraint(columnNames = {"follower_id", "target_type", "target_id"}))
+@Table(name = "favorites",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"follower_id", "target_type", "target_id"}),
+        indexes = {
+                @Index(name = "idx_favorites_target", columnList = "target_type, target_id"),
+                @Index(name = "idx_favorites_follower", columnList = "follower_id, created_at"),
+                @Index(name = "idx_favorites_target_created", columnList = "target_type, target_id, created_at")
+        })
 @Getter
 @Setter
 @AllArgsConstructor

@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -84,6 +85,15 @@ public class JpaPersonRepository implements PersonRepository {
     @Override
     public Optional<String> findPhotoUrlByAliasName(String aliasName) {
         return springDataPersonRepository.findPhotoUrlByAliasName(aliasName);
+    }
+
+    @Override
+    public Map<String, String> findPhotoUrlsByAliasNameIn(Collection<String> aliasNames) {
+        if (aliasNames == null || aliasNames.isEmpty()) return Map.of();
+        return springDataPersonRepository.findPhotoUrlsByAliasNameIn(aliasNames)
+                .stream()
+                .filter(row -> row[1] != null)
+                .collect(java.util.stream.Collectors.toMap(row -> (String) row[0], row -> (String) row[1], (a, b) -> a));
     }
 
     @Override

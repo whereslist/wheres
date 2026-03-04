@@ -1,0 +1,127 @@
+<div class="list-page">
+  <header class="page-header">
+    <div class="header-top">
+      <button mat-icon-button class="back-button" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>{{ 'creation.myAnnouncements.title' | translate }}</h1>
+    </div>
+    <p class="header-subtitle">
+      @if (isLoading) {
+      {{ 'creation.myAnnouncements.loading' | translate }}
+      } @else {
+      {{ announcements.length }} {{ announcements.length === 1 ? ('creation.myAnnouncements.announcement' | translate) :
+      ('creation.myAnnouncements.announcements' | translate) }}
+      }
+    </p>
+  </header>
+
+  @if (!isLoading && announcements.length > 0) {
+  <div class="filters-bar">
+    <div class="filter-group">
+      <button mat-stroked-button [matMenuTriggerFor]="sortMenu" class="filter-button">
+        <mat-icon>sort</mat-icon>
+        {{ getSortLabel() }}
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #sortMenu="matMenu">
+        <button mat-menu-item (click)="onSortChange('recent')">
+          <mat-icon>{{ sortBy === 'recent' ? 'check' : '' }}</mat-icon>
+          {{ 'creation.myAnnouncements.recent' | translate }}
+        </button>
+        <button mat-menu-item (click)="onSortChange('name')">
+          <mat-icon>{{ sortBy === 'name' ? 'check' : '' }}</mat-icon>
+          {{ 'creation.myAnnouncements.name' | translate }}
+        </button>
+      </mat-menu>
+
+      <button mat-stroked-button [matMenuTriggerFor]="filterMenu" class="filter-button">
+        <mat-icon>filter_list</mat-icon>
+        {{ getFilterLabel() }}
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #filterMenu="matMenu">
+        <button mat-menu-item (click)="onFilterChange('all')">
+          <mat-icon>{{ filterStatus === 'all' ? 'check' : '' }}</mat-icon>
+          {{ 'creation.myAnnouncements.all' | translate }}
+        </button>
+        <button mat-menu-item (click)="onFilterChange('active')">
+          <mat-icon>{{ filterStatus === 'active' ? 'check' : '' }}</mat-icon>
+          {{ 'announcement.status.active' | translate }}
+        </button>
+        <button mat-menu-item (click)="onFilterChange('resolved')">
+          <mat-icon>{{ filterStatus === 'resolved' ? 'check' : '' }}</mat-icon>
+          {{ 'announcement.status.resolved' | translate }}
+        </button>
+        <button mat-menu-item (click)="onFilterChange('expired')">
+          <mat-icon>{{ filterStatus === 'expired' ? 'check' : '' }}</mat-icon>
+          {{ 'announcement.status.expired' | translate }}
+        </button>
+      </mat-menu>
+
+      <a mat-flat-button color="primary" routerLink="/create/announcement" class="new-btn">
+        <mat-icon>add</mat-icon>
+        {{ 'creation.myAnnouncements.new' | translate }}
+      </a>
+    </div>
+  </div>
+  }
+
+  @if (isLoading) {
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+  }
+
+  @if (!isLoading && filtered.length === 0) {
+  <div class="empty-state">
+    <div class="empty-icon"><mat-icon>campaign</mat-icon></div>
+    @if (filterStatus !== 'all') {
+    <h2>{{ 'creation.myAnnouncements.noResults' | translate }}</h2>
+    <button mat-stroked-button (click)="onFilterChange('all')">
+      {{ 'creation.myAnnouncements.clearFilters' | translate }}
+    </button>
+    } @else {
+    <h2>{{ 'creation.myAnnouncements.empty' | translate }}</h2>
+    <p>{{ 'creation.myAnnouncements.emptyHint' | translate }}</p>
+    <a mat-flat-button color="primary" routerLink="/create/announcement">
+      <mat-icon>add</mat-icon>
+      {{ 'creation.myAnnouncements.new' | translate }}
+    </a>
+    }
+  </div>
+  }
+
+  @if (!isLoading && filtered.length > 0) {
+  <div class="cards-grid">
+    @for (ann of filtered; track ann.slug) {
+    <div class="announcement-card" (click)="onCardClick(ann)">
+      <button mat-icon-button class="edit-btn" (click)="$event.stopPropagation(); onEditClick(ann)">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <div class="card-header">
+        <span class="type-chip">{{ getTypeKey(ann.announcementType) | translate }}</span>
+        @if (ann.status !== 'ACTIVE') {
+        <span class="status-chip" [class.resolved]="ann.status === 'RESOLVED'"
+          [class.expired]="ann.status === 'EXPIRED'">
+          {{ 'announcement.status.' + ann.status.toLowerCase() | translate }}
+        </span>
+        }
+      </div>
+      @if (ann.photoUrls.length) {
+      <img class="card-thumb" [src]="ann.photoUrls[0]" [alt]="ann.title" />
+      }
+      <div class="card-body">
+        <h3 class="card-title">{{ ann.title }}</h3>
+        @if (ann.addressFormatted) {
+        <span class="card-location">
+          <mat-icon>place</mat-icon>
+          {{ ann.addressFormatted }}
+        </span>
+        }
+      </div>
+    </div>
+    }
+  </div>
+  }
+</div>

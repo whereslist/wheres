@@ -31,15 +31,16 @@ public class ElasticsearchSearchGateway implements SearchGateway {
 
     private static final Logger log = LoggerFactory.getLogger(ElasticsearchSearchGateway.class);
     private static final int PAGE_SIZE = 15;
-    private static final List<String> DEFAULT_INDICES = List.of("persons", "places", "events", "products", "services");
+    private static final List<String> DEFAULT_INDICES = List.of("persons", "places", "events", "products", "services", "announcements");
 
     // Maps entity type (singular form) to Elasticsearch index name
-    private static final Map<String, String> TYPE_TO_INDEX = Map.of(
-            "place", "places",
-            "event", "events",
-            "person", "persons",
-            "product", "products",
-            "service", "services"
+    private static final Map<String, String> TYPE_TO_INDEX = Map.ofEntries(
+            Map.entry("place", "places"),
+            Map.entry("event", "events"),
+            Map.entry("person", "persons"),
+            Map.entry("product", "products"),
+            Map.entry("service", "services"),
+            Map.entry("announcement", "announcements")
     );
 
     private final ElasticsearchClient elasticsearchClient;
@@ -311,6 +312,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             case "persons" -> "person";
             case "products" -> "product";
             case "services" -> "service";
+            case "announcements" -> "announcement";
             default -> type;
         };
     }

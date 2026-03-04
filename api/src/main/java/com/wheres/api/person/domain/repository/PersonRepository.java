@@ -28,5 +28,8 @@ public interface PersonRepository {
 
     Optional<String> findPhotoUrlByAliasName(String aliasName);
 
+    /** Batch-resolve photo URLs for multiple alias names in a single query. */
+    java.util.Map<String, String> findPhotoUrlsByAliasNameIn(Collection<String> aliasNames);
+
     Person save(Person person);
 }

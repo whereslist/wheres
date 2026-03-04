@@ -42,14 +42,19 @@ public record SearchResult(
         // Service-specific fields (optional)
         String priceUnit,
         String serviceStatus,
-        String serviceMode
+        String serviceMode,
+
+        // Announcement-specific fields (optional)
+        String announcementType,
+        String announcementStatus
 ) {
     public SearchResult(String type, String aliasName, String photoUrl, String name, String description) {
         this(type, aliasName, photoUrl, name, description,
                 null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 null, null, null, null,
-                null, null, null);
+                null, null, null,
+                null, null);
     }
 
     public static SearchResult forPlace(String type, String aliasName, String photoUrl, String name,
@@ -62,7 +67,8 @@ public record SearchResult(
                 isCommercial, isNature, isPublicSpace, isMobile, isResidence,
                 null, null, null, null, followerCount, null,
                 null, null, null, null,
-                null, null, null);
+                null, null, null,
+                null, null);
     }
 
     public static SearchResult forEvent(String type, String aliasName, String photoUrl, String name,
@@ -72,7 +78,8 @@ public record SearchResult(
                 null, null, null, null, null, null, null, null, null, null,
                 startDate, eventType, placeName, isHappening, followerCount, null,
                 null, null, null, null,
-                null, null, null);
+                null, null, null,
+                null, null);
     }
 
     public static SearchResult forPerson(String type, String aliasName, String photoUrl, String name,
@@ -81,7 +88,8 @@ public record SearchResult(
                 null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, followerCount, followingCount,
                 null, null, null, null,
-                null, null, null);
+                null, null, null,
+                null, null);
     }
 
     public static SearchResult forProduct(String type, String aliasName, String photoUrl, String name,
@@ -91,7 +99,8 @@ public record SearchResult(
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, currency, condition, productStatus,
-                null, null, null);
+                null, null, null,
+                null, null);
     }
 
     public static SearchResult forService(String type, String aliasName, String photoUrl, String name,
@@ -101,7 +110,8 @@ public record SearchResult(
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, currency, null, null,
-                priceUnit, serviceStatus, serviceMode);
+                priceUnit, serviceStatus, serviceMode,
+                null, null);
     }
 
     public static SearchResult forService(String type, String aliasName, String photoUrl, String name,
@@ -111,6 +121,18 @@ public record SearchResult(
                 null, locationLabel, null, rating, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, currency, null, null,
-                priceUnit, serviceStatus, serviceMode);
+                priceUnit, serviceStatus, serviceMode,
+                null, null);
+    }
+
+    public static SearchResult forAnnouncement(String type, String aliasName, String photoUrl, String name,
+                                                String description, String locationLabel,
+                                                String announcementType, String announcementStatus) {
+        return new SearchResult(type, aliasName, photoUrl, name, description,
+                null, locationLabel, null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null,
+                null, null, null, null,
+                null, null, null,
+                announcementType, announcementStatus);
     }
 }

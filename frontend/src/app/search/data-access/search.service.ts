@@ -98,6 +98,9 @@ export class SearchService {
     if (filter.serviceMode) {
       params = params.set('serviceMode', filter.serviceMode);
     }
+    if (filter.announcementType) {
+      params = params.set('announcementType', filter.announcementType);
+    }
     if (filter.lat !== undefined) {
       params = params.set('lat', filter.lat.toString());
     }

@@ -14,17 +14,19 @@ import { PlaceService } from '../../../place/data-access/place.service';
 import { EventService } from '../../../event/data-access/event.service';
 import { ProductService } from '../../../product/data-access/product.service';
 import { ServiceApiService } from '../../../service/data-access/service-api.service';
+import { AnnouncementService } from '../../../announcement/data-access/announcement.service';
 import { PlaceResponse } from '../../../place/data-access/place-response';
 import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
 import { ProductResponse } from '../../../product/data-access/model/product.model';
 import { ServiceResponse } from '../../../service/data-access/model/service.model';
+import { AnnouncementResponse } from '../../../announcement/data-access/model/announcement.model';
 import { CreationCardComponent, CreationCardData } from '../creation-card/creation-card.component';
 import { SelectionPlaceService } from '../../../place/data-access/selection-place.service';
 
 interface CreationSection {
   title: string;
   icon: string;
-  type: 'places' | 'events' | 'products' | 'services';
+  type: 'places' | 'events' | 'products' | 'services' | 'announcements';
   items: CreationCardData[];
   originalItems: any[];
   routerLink: string[];
@@ -53,6 +55,7 @@ export class CreationDetailComponent implements OnInit {
   private eventService = inject(EventService);
   private productService = inject(ProductService);
   private serviceApiService = inject(ServiceApiService);
+  private announcementService = inject(AnnouncementService);
   private selectionPlaceService = inject(SelectionPlaceService);
 
   isLoading = true;
@@ -78,8 +81,11 @@ export class CreationDetailComponent implements OnInit {
       ),
       services: this.serviceApiService.getMyServices(0, 100).pipe(
         catchError(() => of({ content: [] as ServiceResponse[], totalElements: 0, totalPages: 0, number: 0, size: 100, first: true, last: true, empty: true }))
+      ),
+      announcements: this.announcementService.getMyAnnouncements(0, 100).pipe(
+        catchError(() => of({ content: [] as AnnouncementResponse[], totalElements: 0, totalPages: 0, number: 0, size: 100, first: true, last: true, empty: true }))
       )
-    }).subscribe(({ places, events, products, services }) => {
+    }).subscribe(({ places, events, products, services, announcements }) => {
       this.sections = [];
 
       if (places.length > 0) {
@@ -96,6 +102,10 @@ export class CreationDetailComponent implements OnInit {
 
       if (services.content.length > 0) {
         this.sections.push(this.createServicesSection(services.content));
+      }
+
+      if (announcements.content.length > 0) {
+        this.sections.push(this.createAnnouncementsSection(announcements.content));
       }
 
       this.isLoading = false;
@@ -198,6 +208,30 @@ export class CreationDetailComponent implements OnInit {
     };
   }
 
+  private createAnnouncementsSection(announcements: AnnouncementResponse[]): CreationSection {
+    const items: CreationCardData[] = announcements.map(a => ({
+      name: a.title,
+      aliasName: a.slug,
+      photoUrl: a.photoUrls[0] ?? undefined,
+      description: a.description ?? undefined,
+      subtitle: a.addressFormatted ?? undefined,
+      status: a.status === 'ACTIVE' ? 'active' : a.status === 'RESOLVED' ? 'past' : 'inactive',
+      badge: a.announcementType
+    }));
+
+    return {
+      title: 'creation.detail.myAnnouncements',
+      icon: 'campaign',
+      type: 'announcements',
+      items: items.slice(0, this.MAX_VISIBLE_ITEMS),
+      originalItems: announcements,
+      routerLink: ['/my-creations', 'announcements'],
+      maxVisible: this.MAX_VISIBLE_ITEMS,
+      hasMore: announcements.length > this.MAX_VISIBLE_ITEMS,
+      totalCount: announcements.length
+    };
+  }
+
   private getEventStatus(event: EventProfileResponse): 'active' | 'inactive' | 'upcoming' | 'past' {
     if (event.isPast) return 'past';
     if (event.isHappening) return 'active';
@@ -220,6 +254,8 @@ export class CreationDetailComponent implements OnInit {
       this.navigationService.navigate('/p', item.aliasName);
     } else if (section.type === 'services') {
       this.navigationService.navigate('/s', item.aliasName);
+    } else if (section.type === 'announcements') {
+      this.navigationService.navigate('/a', item.aliasName);
     } else {
       this.navigationService.navigate(item.aliasName);
     }
@@ -230,6 +266,8 @@ export class CreationDetailComponent implements OnInit {
       this.navigationService.navigate('/my-creations/items', item.aliasName);
     } else if (section.type === 'services') {
       this.navigationService.navigate('/my-creations/services', item.aliasName);
+    } else if (section.type === 'announcements') {
+      this.navigationService.navigate('/my-creations', 'announcements', item.aliasName);
     } else if (section.type === 'places') {
       const originalPlace = section.originalItems.find(
         (p: PlaceResponse) => p.aliasName === item.aliasName
@@ -259,6 +297,7 @@ export class CreationDetailComponent implements OnInit {
     if (section.type === 'places') return 'creation.myPlaces.places';
     if (section.type === 'products') return 'creation.myProducts.products';
     if (section.type === 'services') return 'creation.myServices.services';
+    if (section.type === 'announcements') return 'creation.myAnnouncements.announcements';
     return 'creation.myEvents.events';
   }
 }

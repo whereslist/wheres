@@ -14,7 +14,12 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 /**
  * "Favoritos locais" — nearby places ranked by review score and follower count.
@@ -50,16 +55,26 @@ public class LocalFavoritesFeedSource implements SectionedCommunityFeedSource {
 
     @Override
     public List<FeedItem> getItems(CommunityFeedContext context, int limit) {
-        // Fetch a generous pool of nearby places to score and rank
-        var placeEntities = placeRepository.findNearby(
+        // 1. Fetch nearby places
+        List<Place> places = placeRepository.findNearby(
                 context.latitude().doubleValue(),
                 context.longitude().doubleValue(),
                 context.radiusKm(),
-                PageRequest.of(0, limit * 3));
+                PageRequest.of(0, limit * 3)).stream()
+                .map(placeMapper::toDomain).toList();
 
-        return placeEntities.stream()
-                .map(placeMapper::toDomain)
-                .map(this::toFeedItem)
+        // 2. Batch photo resolve
+        Map<String, AliasType> photoKeys = new HashMap<>();
+        places.forEach(p -> photoKeys.put(p.getAliasName(), AliasType.PLACE));
+        Map<String, String> photos = aliasPhotoResolver.resolveAll(photoKeys);
+
+        // 3. Batch follower counts
+        Set<UUID> placeIds = places.stream().map(Place::getId).collect(Collectors.toSet());
+        Map<UUID, Long> followerCounts = followRepository.countFollowersByTargetIds(TargetType.PLACE, placeIds);
+
+        // 4. Build FeedItems
+        return places.stream()
+                .map(p -> toFeedItem(p, photos, followerCounts))
                 // Only places that have at least a score or some followers
                 .filter(f -> (f.getFollowerCount() != null && f.getFollowerCount() > 0)
                         || f.getRating() != null)
@@ -68,12 +83,12 @@ public class LocalFavoritesFeedSource implements SectionedCommunityFeedSource {
                 .toList();
     }
 
-    private FeedItem toFeedItem(Place p) {
-        long totalFollowers = followRepository.countFollowers(TargetType.PLACE, p.getId());
+    private FeedItem toFeedItem(Place p, Map<String, String> photos, Map<UUID, Long> followerCounts) {
+        long totalFollowers = followerCounts.getOrDefault(p.getId(), 0L);
         Double score = p.getReviewSummary() != null ? p.getReviewSummary().getScore() : null;
         Float rating = score != null ? score.floatValue() : null;
 
-        String ownerPhotoUrl = aliasPhotoResolver.resolve(p.getAliasName(), AliasType.PLACE).orElse(null);
+        String ownerPhotoUrl = photos.get(p.getAliasName());
         String detail = buildDetail(rating, totalFollowers);
 
         return FeedItem.builder()

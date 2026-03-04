@@ -20,8 +20,10 @@ import java.time.ZoneOffset;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 /**
@@ -61,38 +63,42 @@ public class HappeningNowFeedSource implements SectionedCommunityFeedSource {
 
     @Override
     public List<FeedItem> getItems(CommunityFeedContext context, int limit) {
-        List<FeedItem> items = new ArrayList<>();
-
-        // 1. Events currently happening nearby
-        var eventEntities = eventRepository.findNearbyPublished(
+        // 1. Collect filtered domain objects
+        List<Event> happeningEvents = eventRepository.findNearbyPublished(
                 context.latitude().doubleValue(),
                 context.longitude().doubleValue(),
                 context.radiusKm(),
                 context.maxAgeDays(),
-                PageRequest.of(0, limit * 2));
-        eventEntities.stream()
+                PageRequest.of(0, limit * 2)).stream()
                 .map(eventMapper::toDomain)
                 .filter(Event::isHappening)
-                .map(this::eventToFeedItem)
-                .forEach(items::add);
+                .toList();
 
-        // 2. Places currently open nearby
-        var placeEntities = placeRepository.findNearby(
+        List<Place> openPlaces = placeRepository.findNearby(
                 context.latitude().doubleValue(),
                 context.longitude().doubleValue(),
                 context.radiusKm(),
-                PageRequest.of(0, limit * 2));
-        placeEntities.stream()
+                PageRequest.of(0, limit * 2)).stream()
                 .map(placeMapper::toDomain)
                 .filter(Place::isOpen)
-                .map(this::placeToFeedItem)
-                .forEach(items::add);
+                .toList();
+
+        // 2. Batch photo resolve (1 query instead of N)
+        Map<String, AliasType> photoKeys = new HashMap<>();
+        happeningEvents.forEach(e -> photoKeys.put(e.getAliasName(), AliasType.EVENT));
+        openPlaces.forEach(p -> photoKeys.put(p.getAliasName(), AliasType.PLACE));
+        Map<String, String> photos = aliasPhotoResolver.resolveAll(photoKeys);
+
+        // 3. Build FeedItems
+        List<FeedItem> items = new ArrayList<>();
+        happeningEvents.stream().map(e -> eventToFeedItem(e, photos)).forEach(items::add);
+        openPlaces.stream().map(p -> placeToFeedItem(p, photos)).forEach(items::add);
 
         return items.stream().limit(limit).toList();
     }
 
-    private FeedItem eventToFeedItem(Event e) {
-        String ownerPhotoUrl = aliasPhotoResolver.resolve(e.getAliasName(), AliasType.EVENT).orElse(null);
+    private FeedItem eventToFeedItem(Event e, Map<String, String> photos) {
+        String ownerPhotoUrl = photos.get(e.getAliasName());
         String detail = e.getEndDate() != null
                 ? getMessage("evidence.detail.until_time", formatTime(e.getEndDate()))
                 : getMessage("evidence.detail.happening_now");
@@ -113,8 +119,8 @@ public class HappeningNowFeedSource implements SectionedCommunityFeedSource {
                 .build();
     }
 
-    private FeedItem placeToFeedItem(Place p) {
-        String ownerPhotoUrl = aliasPhotoResolver.resolve(p.getAliasName(), AliasType.PLACE).orElse(null);
+    private FeedItem placeToFeedItem(Place p, Map<String, String> photos) {
+        String ownerPhotoUrl = photos.get(p.getAliasName());
         Double score = p.getReviewSummary() != null ? p.getReviewSummary().getScore() : null;
         String detail = score != null
                 ? getMessage("evidence.detail.open_with_rating", String.format("%.1f", score))

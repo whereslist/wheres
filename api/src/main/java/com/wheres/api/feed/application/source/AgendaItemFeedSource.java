@@ -7,14 +7,12 @@ import com.wheres.api.feed.domain.model.FeedContext;
 import com.wheres.api.feed.domain.model.FeedItemType;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
-import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -45,19 +43,26 @@ public class AgendaItemFeedSource implements FeedSource {
         Map<UUID, Person> actorMap = personRepository.findAllByAccountIdIn(accountIds).stream()
                 .collect(Collectors.toMap(Person::getAccountId, p -> p));
 
+        // Batch fetch place data (name + photo) instead of N individual findByAliasName calls
+        Set<String> placeSlugs = items.stream()
+                .map(AgendaItem::getLinkedPlaceAliasName)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+        Map<String, String[]> placeData = placeRepository.findNameAndPhotoByAliasNameIn(placeSlugs);
+
         return items.stream()
-                .map(item -> toFeedItem(item, actorMap))
+                .map(item -> toFeedItem(item, actorMap, placeData))
                 .filter(Objects::nonNull)
                 .toList();
     }
 
-    private FeedItem toFeedItem(AgendaItem item, Map<UUID, Person> actorMap) {
+    private FeedItem toFeedItem(AgendaItem item, Map<UUID, Person> actorMap, Map<String, String[]> placeData) {
         Person actor = actorMap.get(item.getAccountId());
         if (actor == null || item.getLinkedPlaceAliasName() == null) return null;
 
-        Optional<Place> placeOpt = placeRepository.findByAliasName(item.getLinkedPlaceAliasName());
-        String title = placeOpt.map(Place::getName).orElse(item.getLinkedPlaceAliasName());
-        String thumbnailUrl = placeOpt.map(Place::getPhotoUrl).orElse(null);
+        String[] data = placeData.get(item.getLinkedPlaceAliasName());
+        String title = data != null ? data[0] : item.getLinkedPlaceAliasName();
+        String thumbnailUrl = data != null ? data[1] : null;
 
         return FeedItem.builder()
                 .slug(item.getLinkedPlaceAliasName())

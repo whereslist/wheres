@@ -11,6 +11,7 @@ import org.springframework.data.domain.Pageable;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -160,6 +161,15 @@ public class JpaEventRepository implements EventRepository {
     @Override
     public Optional<String> findPhotoUrlByAliasName(String aliasName) {
         return springDataEventRepository.findPhotoUrlByAliasName(aliasName);
+    }
+
+    @Override
+    public Map<String, String> findPhotoUrlsByAliasNameIn(java.util.Collection<String> aliasNames) {
+        if (aliasNames == null || aliasNames.isEmpty()) return Map.of();
+        return springDataEventRepository.findPhotoUrlsByAliasNameIn(aliasNames)
+                .stream()
+                .filter(row -> row[1] != null)
+                .collect(java.util.stream.Collectors.toMap(row -> (String) row[0], row -> (String) row[1], (a, b) -> a));
     }
 
     @Override

@@ -1,0 +1,59 @@
+<div class="announcements-search-container">
+    <!-- Search Input -->
+    <div class="search-section">
+        <div class="compact-search">
+            <mat-icon class="search-icon">search</mat-icon>
+            <input type="text" [(ngModel)]="query" [placeholder]="'search.announcements.placeholder' | translate"
+                class="search-input" (keyup.enter)="onSearch()">
+            @if (query) {
+            <button mat-icon-button class="clear-btn" (click)="clearSearch()">
+                <mat-icon>close</mat-icon>
+            </button>
+            }
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <app-search-filters [currentFilter]="currentFilter" [showEntityTypeFilter]="false"
+        (filterChange)="onFilterChange($event)">
+    </app-search-filters>
+
+    <!-- Results -->
+    @if (isLoading) {
+    <div class="loading-state">
+        <mat-icon class="loading-icon">hourglass_empty</mat-icon>
+        <p>{{ 'search.announcements.searching' | translate }}</p>
+    </div>
+    } @else if (searchResponse.results.length > 0) {
+    <div class="results-section">
+        <p class="result-count">{{ searchResponse.totalHits }} {{ 'search.announcements.found' | translate }}</p>
+
+        <div class="results-grid">
+            @for (result of searchResponse.results; track result.aliasName) {
+            <app-announcement-search-card [result]="result" [showPreview]="true" (cardClick)="onCardClick($event)">
+            </app-announcement-search-card>
+            }
+        </div>
+
+        @if (searchResponse.totalHits > pageSize) {
+        <div class="pagination-container">
+            <mat-paginator [length]="searchResponse.totalHits" [pageSize]="pageSize" [pageIndex]="currentPage"
+                [pageSizeOptions]="[12, 24, 48]" [hidePageSize]="true" (page)="onPageChange($event)"
+                aria-label="Select page">
+            </mat-paginator>
+        </div>
+        }
+    </div>
+    } @else if (query) {
+    <div class="empty-state">
+        <mat-icon class="empty-icon">campaign</mat-icon>
+        <p>{{ 'search.announcements.noResults' | translate }} "{{ query }}"</p>
+    </div>
+    } @else {
+    <div class="initial-state">
+        <mat-icon class="initial-icon">campaign</mat-icon>
+        <p>{{ 'search.announcements.explore' | translate }}</p>
+        <span class="hint">{{ 'search.announcements.useSearch' | translate }}</span>
+    </div>
+    }
+</div>

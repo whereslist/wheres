@@ -15,7 +15,8 @@
     "create": "Criar",
     "favorites": "Favoritos",
     "categories": "Categorias",
-    "products": "Mercado"
+    "products": "Mercado",
+    "announcements": "Anúncios"
   },
   "auth": {
     "login": {
@@ -326,12 +327,22 @@
       "explore": "Explore os serviços da comunidade",
       "useSearch": "Use a busca acima para encontrar serviços"
     },
+    "announcements": {
+      "placeholder": "Buscar anúncios...",
+      "searching": "Buscando anúncios...",
+      "found": "anúncios encontrados",
+      "noResults": "Nenhum anúncio encontrado para",
+      "explore": "Explore os anúncios da comunidade",
+      "useSearch": "Use a busca acima para encontrar anúncios"
+    },
     "filters": {
       "all": "Todos",
       "places": "Lugares",
       "events": "Eventos",
       "people": "Pessoas",
+      "products": "Mercado",
       "services": "Serviços",
+      "announcements": "Anúncios",
       "relevance": "Relevância",
       "name": "Nome",
       "rating": "Avaliação",
@@ -390,7 +401,8 @@
         "event": "Evento",
         "person": "Pessoa",
         "product": "Item",
-        "service": "Serviço"
+        "service": "Serviço",
+        "announcement": "Anúncio"
       }
     }
   },
@@ -460,7 +472,8 @@
       "myPlaces": "Meus Lugares",
       "myEvents": "Meus Eventos",
       "myProducts": "Meus Itens",
-      "myServices": "Meus Serviços"
+      "myServices": "Meus Serviços",
+      "myAnnouncements": "Meus Anúncios"
     },
     "status": {
       "active": "Ativo",
@@ -533,6 +546,20 @@
       "clearFilters": "Limpar filtros",
       "empty": "Nenhum evento cadastrado",
       "emptyHint": "Crie seu primeiro evento para aparecer aqui"
+    },
+    "myAnnouncements": {
+      "title": "Meus Anúncios",
+      "loading": "Carregando...",
+      "announcement": "anúncio",
+      "announcements": "anúncios",
+      "recent": "Recente",
+      "name": "Nome",
+      "all": "Todos",
+      "new": "Novo anúncio",
+      "noResults": "Nenhum anúncio encontrado",
+      "clearFilters": "Limpar filtros",
+      "empty": "Nenhum anúncio ainda",
+      "emptyHint": "Publique seu primeiro anúncio"
     }
   },
   "editPlace": {
@@ -682,6 +709,65 @@
     "announcement": "Anúncio",
     "announcementDesc": "Ex: contrata-se, procura-se",
     "comingSoon": "Em breve..."
+  },
+  "createAnnouncement": {
+    "title": "Criar anúncio",
+    "subtitle": "Compartilhe seu anúncio com a comunidade.",
+    "successMessage": "Anúncio criado com sucesso.",
+    "errorMessage": "Falha ao criar o anúncio."
+  },
+  "announcement": {
+    "form": {
+      "title": "Título",
+      "type": "Tipo",
+      "description": "Descrição (opcional)",
+      "expiresAt": "Expira em",
+      "location": "Local",
+      "locationPlaceholder": "Buscar endereço ou selecionar lugar...",
+      "contactPhone": "Telefone para contato",
+      "contactEmail": "E-mail para contato",
+      "showAuthor": "Mostrar autor",
+      "listOnProfile": "Listar no perfil"
+    },
+    "type": {
+      "looking_for": "Procurando",
+      "offering": "Oferta",
+      "lost_and_found": "Achados e perdidos",
+      "community": "Comunidade"
+    },
+    "status": {
+      "active": "Ativo",
+      "resolved": "Resolvido",
+      "expired": "Expirado"
+    },
+    "views": "visualizações",
+    "postedOn": "Publicado em",
+    "expiresAt": "Expira em",
+    "description": "Descrição",
+    "contact": "Contato",
+    "viewAuthor": "Ver autor",
+    "notFound": "Anúncio não encontrado",
+    "back": "Voltar",
+    "edit": {
+      "title": "Editar Anúncio",
+      "sectionPhotos": "Fotos",
+      "sectionBasicInfo": "Informações básicas",
+      "sectionType": "Tipo e validade",
+      "sectionContact": "Contato",
+      "sectionProfile": "Perfil público",
+      "sectionVisibility": "Visibilidade",
+      "addPhoto": "Adicionar foto",
+      "publishAs": "Escolha quem aparecerá como autor deste anúncio:",
+      "profilePerson": "Pessoa",
+      "profilePlace": "Lugar",
+      "profileEvent": "Evento",
+      "profileSaveSuccess": "Perfil atualizado.",
+      "saveSuccess": "Atualizado com sucesso.",
+      "saveError": "Falha ao salvar.",
+      "photoSuccess": "Foto adicionada.",
+      "photoRemoved": "Foto removida.",
+      "photoError": "Falha ao atualizar foto."
+    }
   },
   "createPlace": {
     "title": "Adicione um local, empresa ou organização",
@@ -1171,6 +1257,7 @@
     },
     "type": {
       "PRODUCT": "Produto",
+      "ANNOUNCEMENT": "Anúncio",
       "SERVICE": "Serviço",
       "EVENT": "Evento",
       "PLACE": "Lugar",
@@ -1179,6 +1266,7 @@
     },
     "activity": {
       "PRODUCT": "publicou um produto",
+      "ANNOUNCEMENT": "publicou um anúncio",
       "SERVICE": "está oferecendo um serviço",
       "EVENT": "está organizando um evento",
       "PLACE": "é um lugar por perto",
@@ -1187,6 +1275,7 @@
     },
     "view": {
       "PRODUCT": "Ver produto",
+      "ANNOUNCEMENT": "Ver anúncio",
       "SERVICE": "Ver serviço",
       "EVENT": "Ver evento",
       "PLACE": "Ver lugar",
@@ -1196,6 +1285,7 @@
     "section": {
       "EVENT": "Eventos por perto",
       "SERVICE": "Serviços por perto",
+      "ANNOUNCEMENT": "Anúncios por perto",
       "PRODUCT": "Produtos por perto",
       "PLACE": "Lugares por perto",
       "REVIEW": "Avaliações por perto",

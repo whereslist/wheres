@@ -39,4 +39,12 @@ public interface SpringDataFollowRepository extends JpaRepository<FollowEntity, 
     List<FollowEntity> findByFollowerPersonAliasNames(@Param("aliasNames") Set<String> aliasNames, Pageable pageable);
 
     long countByTargetTypeAndTargetIdAndCreatedAtGreaterThanEqual(String targetType, UUID targetId, java.time.Instant since);
+
+    /** Batch: count followers per target ID for a given type. */
+    @Query("SELECT f.targetId, COUNT(f) FROM FollowEntity f WHERE f.targetType = :type AND f.targetId IN :targetIds GROUP BY f.targetId")
+    List<Object[]> countFollowersByTargetIds(@Param("type") String type, @Param("targetIds") java.util.Collection<UUID> targetIds);
+
+    /** Batch: count followers gained since a date per target ID. */
+    @Query("SELECT f.targetId, COUNT(f) FROM FollowEntity f WHERE f.targetType = :type AND f.targetId IN :targetIds AND f.createdAt >= :since GROUP BY f.targetId")
+    List<Object[]> countFollowersSinceByTargetIds(@Param("type") String type, @Param("targetIds") java.util.Collection<UUID> targetIds, @Param("since") java.time.Instant since);
 }

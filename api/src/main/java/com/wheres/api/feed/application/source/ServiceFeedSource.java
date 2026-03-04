@@ -9,7 +9,9 @@ import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.repository.ServiceRepository;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Component
 public class ServiceFeedSource implements FeedSource {
@@ -25,22 +27,31 @@ public class ServiceFeedSource implements FeedSource {
 
     @Override
     public List<FeedItem> getItems(FeedContext context, int limit) {
-        return serviceRepository
-                .findActiveListedByOwnerAliasNameIn(context.aliasNames(), limit)
-                .stream()
-                .map(this::toFeedItem)
+        List<Service> services = serviceRepository
+                .findActiveListedByOwnerAliasNameIn(context.aliasNames(), limit);
+
+        Map<String, AliasType> photoKeys = new HashMap<>();
+        services.forEach(s -> {
+            String ownerAlias = s.getOwnerAlias() != null ? s.getOwnerAlias().getAliasName() : null;
+            if (ownerAlias != null) {
+                photoKeys.put(ownerAlias, s.getOwnerAlias().getAliasType());
+            }
+        });
+        Map<String, String> photos = aliasPhotoResolver.resolveAll(photoKeys);
+
+        return services.stream()
+                .map(s -> toFeedItem(s, photos))
                 .toList();
     }
 
-    private FeedItem toFeedItem(Service s) {
+    private FeedItem toFeedItem(Service s, Map<String, String> photos) {
         String thumbnail = (s.getPhotoUrls() != null && !s.getPhotoUrls().isEmpty())
                 ? s.getPhotoUrls().get(0) : null;
         String subtitle = s.getPrice() != null
                 ? s.getPrice().toPlainString() + " " + s.getCurrency()
                 : null;
         String ownerAliasName = s.getOwnerAlias() != null ? s.getOwnerAlias().getAliasName() : null;
-        AliasType ownerType = s.getOwnerAlias() != null ? s.getOwnerAlias().getAliasType() : AliasType.PERSON;
-        String ownerPhotoUrl = aliasPhotoResolver.resolve(ownerAliasName, ownerType).orElse(null);
+        String ownerPhotoUrl = photos.get(ownerAliasName);
         return FeedItem.builder()
                 .slug(s.getSlug())
                 .type(FeedItemType.SERVICE)

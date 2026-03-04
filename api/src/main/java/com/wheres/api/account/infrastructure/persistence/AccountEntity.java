@@ -22,7 +22,11 @@ import java.util.UUID;
  * @since 1.0
  */
 @Entity
-@Table(name = "accounts", uniqueConstraints = {@UniqueConstraint(columnNames = {"username"})})
+@Table(name = "accounts",
+        uniqueConstraints = {@UniqueConstraint(columnNames = {"username"})},
+        indexes = {
+                @Index(name = "idx_accounts_username", columnList = "username")
+        })
 @Getter
 @Setter
 @AllArgsConstructor

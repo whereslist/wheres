@@ -13,7 +13,13 @@ import java.util.UUID;
  * @since 1.0
  */
 @Entity
-@Table(name = "follows", uniqueConstraints = @UniqueConstraint(columnNames = {"follower_id", "target_type", "target_id"}))
+@Table(name = "follows",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"follower_id", "target_type", "target_id"}),
+        indexes = {
+                @Index(name = "idx_follows_target", columnList = "target_type, target_id"),
+                @Index(name = "idx_follows_follower", columnList = "follower_id, created_at"),
+                @Index(name = "idx_follows_target_created", columnList = "target_type, target_id, created_at")
+        })
 @Getter
 @Setter
 @AllArgsConstructor

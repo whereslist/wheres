@@ -31,7 +31,7 @@ export class CreateComponent {
       { value: 'service', title: this.translate.instant('create.service'), desc: this.translate.instant('create.serviceDesc'), icon: 'star', color: '#f39c12' },
       { value: 'product', title: this.translate.instant('create.product'), desc: this.translate.instant('create.productDesc'), icon: 'storefront', color: '#3498db' },
       { value: 'activities', title: this.translate.instant('create.activities'), desc: this.translate.instant('create.activitiesDesc'), icon: 'directions_run', color: '#2ecc71', disabled: true },
-      { value: 'announcement', title: this.translate.instant('create.announcement'), desc: this.translate.instant('create.announcementDesc'), icon: 'campaign', color: '#e67e22', disabled: true },
+      { value: 'announcement', title: this.translate.instant('create.announcement'), desc: this.translate.instant('create.announcementDesc'), icon: 'campaign', color: '#e67e22' },
     ];
   }
 
@@ -50,6 +50,8 @@ export class CreateComponent {
       this.navigationService.navigate('/create/item');
     } else if (this.selected == 'service') {
       this.navigationService.navigate('/create/service');
+    } else if (this.selected == 'announcement') {
+      this.navigationService.navigate('/create/announcement');
     }
   }
 

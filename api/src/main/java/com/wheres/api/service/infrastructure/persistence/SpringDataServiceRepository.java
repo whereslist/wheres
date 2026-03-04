@@ -2,6 +2,7 @@ package com.wheres.api.service.infrastructure.persistence;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -13,6 +14,7 @@ import java.util.UUID;
 
 public interface SpringDataServiceRepository extends JpaRepository<ServiceEntity, UUID> {
 
+    @EntityGraph(attributePaths = {"photos", "ownerAlias", "addressEntity", "placeEntity", "categoryEntity"})
     Optional<ServiceEntity> findBySlug(String slug);
 
     Page<ServiceEntity> findByOwnerAlias_AliasNameAndListedOnProfileTrueOrderByCreatedAtDesc(
@@ -33,6 +35,10 @@ public interface SpringDataServiceRepository extends JpaRepository<ServiceEntity
 
     @Query("SELECT sp.url FROM ServicePhotoEntity sp WHERE sp.service.slug = :slug AND sp.displayOrder = 0")
     Optional<String> findFirstPhotoUrlBySlug(@Param("slug") String slug);
+
+    /** Lightweight projection: title + first photo URL for multiple slugs (for feed). */
+    @Query("SELECT s.slug, s.title, (SELECT sp.url FROM ServicePhotoEntity sp WHERE sp.service = s AND sp.displayOrder = 0) FROM ServiceEntity s WHERE s.slug IN :slugs")
+    List<Object[]> findTitleAndPhotoBySlugIn(@Param("slugs") java.util.Collection<String> slugs);
 
     /**
      * Community feed: finds active services within a geographic radius using the Haversine formula.

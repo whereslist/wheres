@@ -22,7 +22,9 @@ import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * "Novidades" — everything created/published in the last 3 days nearby.
@@ -74,28 +76,36 @@ public class NewNearbyFeedSource implements SectionedCommunityFeedSource {
         double radius = context.radiusKm();
         PageRequest page = PageRequest.of(0, limit);
 
+        // 1. Collect domain objects
+        List<Product> products = productRepository.findNearbyActive(lat, lon, radius, FRESHNESS_DAYS, page)
+                .stream().map(productMapper::toDomain).toList();
+        List<Service> services = serviceRepository.findNearbyActive(lat, lon, radius, FRESHNESS_DAYS, page)
+                .stream().map(serviceMapper::toDomain).toList();
+        List<Event> events = eventRepository.findNearbyPublished(lat, lon, radius, FRESHNESS_DAYS, page)
+                .stream().map(eventMapper::toDomain).toList();
+
+        // 2. Batch photo resolve (1 query instead of N)
+        Map<String, AliasType> photoKeys = new HashMap<>();
+        products.forEach(p -> {
+            String ownerAlias = p.getOwnerAliasName();
+            if (ownerAlias != null) {
+                AliasType t = p.getOwnerAlias() != null ? p.getOwnerAlias().getAliasType() : AliasType.PERSON;
+                photoKeys.put(ownerAlias, t);
+            }
+        });
+        services.forEach(s -> {
+            if (s.getOwnerAlias() != null && s.getOwnerAlias().getAliasName() != null) {
+                photoKeys.put(s.getOwnerAlias().getAliasName(), s.getOwnerAlias().getAliasType());
+            }
+        });
+        events.forEach(e -> photoKeys.put(e.getAliasName(), AliasType.EVENT));
+        Map<String, String> photos = aliasPhotoResolver.resolveAll(photoKeys);
+
+        // 3. Build FeedItems
         List<FeedItem> items = new ArrayList<>();
-
-        // Products created in last 3 days
-        productRepository.findNearbyActive(lat, lon, radius, FRESHNESS_DAYS, page)
-                .stream()
-                .map(productMapper::toDomain)
-                .map(this::productToFeedItem)
-                .forEach(items::add);
-
-        // Services created in last 3 days
-        serviceRepository.findNearbyActive(lat, lon, radius, FRESHNESS_DAYS, page)
-                .stream()
-                .map(serviceMapper::toDomain)
-                .map(this::serviceToFeedItem)
-                .forEach(items::add);
-
-        // Events starting/published in last 3 days
-        eventRepository.findNearbyPublished(lat, lon, radius, FRESHNESS_DAYS, page)
-                .stream()
-                .map(eventMapper::toDomain)
-                .map(this::eventToFeedItem)
-                .forEach(items::add);
+        products.stream().map(p -> productToFeedItem(p, photos)).forEach(items::add);
+        services.stream().map(s -> serviceToFeedItem(s, photos)).forEach(items::add);
+        events.stream().map(e -> eventToFeedItem(e, photos)).forEach(items::add);
 
         // Sort by most recent first and limit
         return items.stream()
@@ -105,15 +115,14 @@ public class NewNearbyFeedSource implements SectionedCommunityFeedSource {
                 .toList();
     }
 
-    private FeedItem productToFeedItem(Product p) {
+    private FeedItem productToFeedItem(Product p, Map<String, String> photos) {
         String thumbnail = (p.getPhotoUrls() != null && !p.getPhotoUrls().isEmpty())
                 ? p.getPhotoUrls().get(0) : null;
         String subtitle = p.getPrice() != null
                 ? p.getPrice().toPlainString() + " " + p.getCurrency()
                 : null;
         String ownerAliasName = p.getOwnerAliasName();
-        AliasType ownerType = p.getOwnerAlias() != null ? p.getOwnerAlias().getAliasType() : AliasType.PERSON;
-        String ownerPhotoUrl = aliasPhotoResolver.resolve(ownerAliasName, ownerType).orElse(null);
+        String ownerPhotoUrl = photos.get(ownerAliasName);
         return FeedItem.builder()
                 .slug(p.getSlug())
                 .type(FeedItemType.PRODUCT)
@@ -130,15 +139,14 @@ public class NewNearbyFeedSource implements SectionedCommunityFeedSource {
                 .build();
     }
 
-    private FeedItem serviceToFeedItem(Service s) {
+    private FeedItem serviceToFeedItem(Service s, Map<String, String> photos) {
         String thumbnail = (s.getPhotoUrls() != null && !s.getPhotoUrls().isEmpty())
                 ? s.getPhotoUrls().get(0) : null;
         String subtitle = s.getPrice() != null
                 ? s.getPrice().toPlainString() + " " + s.getCurrency()
                 : null;
         String ownerAliasName = s.getOwnerAlias() != null ? s.getOwnerAlias().getAliasName() : null;
-        AliasType ownerType = s.getOwnerAlias() != null ? s.getOwnerAlias().getAliasType() : AliasType.PERSON;
-        String ownerPhotoUrl = aliasPhotoResolver.resolve(ownerAliasName, ownerType).orElse(null);
+        String ownerPhotoUrl = photos.get(ownerAliasName);
         return FeedItem.builder()
                 .slug(s.getSlug())
                 .type(FeedItemType.SERVICE)
@@ -155,8 +163,8 @@ public class NewNearbyFeedSource implements SectionedCommunityFeedSource {
                 .build();
     }
 
-    private FeedItem eventToFeedItem(Event e) {
-        String ownerPhotoUrl = aliasPhotoResolver.resolve(e.getAliasName(), AliasType.EVENT).orElse(null);
+    private FeedItem eventToFeedItem(Event e, Map<String, String> photos) {
+        String ownerPhotoUrl = photos.get(e.getAliasName());
         Instant createdAt = e.getStartDate() != null
                 ? e.getStartDate().toInstant(ZoneOffset.UTC) : null;
         return FeedItem.builder()

@@ -7,10 +7,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
-import org.springframework.data.domain.Pageable;
-
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -86,6 +86,15 @@ public class JpaServiceRepository implements ServiceRepository {
     @Override
     public Optional<String> findPhotoUrlBySlug(String slug) {
         return springDataServiceRepository.findFirstPhotoUrlBySlug(slug);
+    }
+
+    @Override
+    public Map<String, String[]> findTitleAndPhotoBySlugIn(Collection<String> slugs) {
+        if (slugs == null || slugs.isEmpty()) return Map.of();
+        var result = new java.util.HashMap<String, String[]>();
+        springDataServiceRepository.findTitleAndPhotoBySlugIn(slugs)
+                .forEach(row -> result.put((String) row[0], new String[]{(String) row[1], (String) row[2]}));
+        return result;
     }
 
     @Override

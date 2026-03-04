@@ -10,7 +10,9 @@ import com.wheres.api.feed.domain.model.FeedItemType;
 import org.springframework.stereotype.Component;
 
 import java.time.ZoneOffset;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Component
 public class EventFeedSource implements FeedSource {
@@ -26,15 +28,20 @@ public class EventFeedSource implements FeedSource {
 
     @Override
     public List<FeedItem> getItems(FeedContext context, int limit) {
-        return eventRepository
-                .findPublishedOrOngoingByAliasNameIn(context.aliasNames(), limit)
-                .stream()
-                .map(this::toFeedItem)
+        List<Event> events = eventRepository
+                .findPublishedOrOngoingByAliasNameIn(context.aliasNames(), limit);
+
+        Map<String, AliasType> photoKeys = new HashMap<>();
+        events.forEach(e -> photoKeys.put(e.getAliasName(), AliasType.EVENT));
+        Map<String, String> photos = aliasPhotoResolver.resolveAll(photoKeys);
+
+        return events.stream()
+                .map(e -> toFeedItem(e, photos))
                 .toList();
     }
 
-    private FeedItem toFeedItem(Event e) {
-        String ownerPhotoUrl = aliasPhotoResolver.resolve(e.getAliasName(), AliasType.EVENT).orElse(null);
+    private FeedItem toFeedItem(Event e, Map<String, String> photos) {
+        String ownerPhotoUrl = photos.get(e.getAliasName());
         return FeedItem.builder()
                 .slug(e.getAliasName())
                 .type(FeedItemType.EVENT)

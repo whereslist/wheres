@@ -46,7 +46,7 @@ public class ScheduleItemEntity implements Serializable {
     @JoinColumn(name = "event_id")
     private EventEntity eventEntity;
 
-    @ElementCollection(fetch = FetchType.EAGER)
+    @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(
             name = "event_schedule_item_participants",
             joinColumns = @JoinColumn(name = "schedule_item_id")

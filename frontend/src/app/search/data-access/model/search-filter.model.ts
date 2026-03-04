@@ -23,6 +23,8 @@ export interface SearchFilter {
   condition?: 'NEW' | 'USED';
   // Service-specific filters
   serviceMode?: 'REMOTE' | 'ON_SITE' | 'BOTH';
+  // Announcement-specific filters
+  announcementType?: 'LOOKING_FOR' | 'OFFERING' | 'LOST_AND_FOUND' | 'COMMUNITY';
   // Price range (literal value, currency-specific)
   minPrice?: number;
   maxPrice?: number;

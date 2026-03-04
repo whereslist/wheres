@@ -52,7 +52,7 @@ public class EventEntity implements Serializable {
 
     @JoinColumn(name = "alias_id", nullable = false)
     @NotNull(message = "The alias cannot be null")
-    @OneToOne(cascade = CascadeType.ALL, optional = false)
+    @OneToOne(cascade = CascadeType.ALL, optional = false, fetch = FetchType.LAZY)
     private AliasEntity aliasEntity;
 
     @Column(name = "owner_account_id", nullable = false)
@@ -90,7 +90,7 @@ public class EventEntity implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     private AddressEntity addressEntity;
 
-    @ElementCollection(fetch = FetchType.EAGER)
+    @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "event_participants", joinColumns = @JoinColumn(name = "event_id"))
     @Column(name = "account_id")
     private Set<UUID> confirmedParticipantsIds = new HashSet<>();

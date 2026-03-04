@@ -25,6 +25,7 @@ const SECTION_META: Record<string, { icon: string; color: string; route: string 
   'EVENT': { icon: 'event', color: '#7b1fa2', route: '/events' },
   'SERVICE': { icon: 'explore', color: '#1976d2', route: '/services' },
   'PRODUCT': { icon: 'inventory_2', color: '#f57c00', route: '/market' },
+  'ANNOUNCEMENT': { icon: 'campaign', color: '#e67e22', route: '/announcements' }
 };
 
 @Component({

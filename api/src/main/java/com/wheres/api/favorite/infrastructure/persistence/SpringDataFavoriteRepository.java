@@ -41,4 +41,12 @@ public interface SpringDataFavoriteRepository extends JpaRepository<FavoriteEnti
     List<FavoriteEntity> findByFollowerPersonAliasNames(@Param("aliasNames") Set<String> aliasNames, Pageable pageable);
 
     long countByTargetTypeAndTargetIdAndCreatedAtGreaterThanEqual(String targetType, UUID targetId, java.time.Instant since);
+
+    /** Batch: count favorites per target ID for a given type. */
+    @Query("SELECT f.targetId, COUNT(f) FROM FavoriteEntity f WHERE f.targetType = :type AND f.targetId IN :targetIds GROUP BY f.targetId")
+    List<Object[]> countFavoritesByTargetIds(@Param("type") String type, @Param("targetIds") java.util.Collection<UUID> targetIds);
+
+    /** Batch: count favorites gained since a date per target ID. */
+    @Query("SELECT f.targetId, COUNT(f) FROM FavoriteEntity f WHERE f.targetType = :type AND f.targetId IN :targetIds AND f.createdAt >= :since GROUP BY f.targetId")
+    List<Object[]> countFavoritesSinceByTargetIds(@Param("type") String type, @Param("targetIds") java.util.Collection<UUID> targetIds, @Param("since") java.time.Instant since);
 }

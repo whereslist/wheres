@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -45,6 +46,13 @@ public interface SpringDataPlaceRepository extends JpaRepository<PlaceEntity, UU
 
     @Query("SELECT p.profile.photoUrl FROM PlaceEntity p JOIN p.aliasEntity a WHERE a.aliasName = :aliasName")
     Optional<String> findPhotoUrlByAliasName(@Param("aliasName") String aliasName);
+
+    @Query("SELECT a.aliasName, p.profile.photoUrl FROM PlaceEntity p JOIN p.aliasEntity a WHERE a.aliasName IN :aliasNames")
+    List<Object[]> findPhotoUrlsByAliasNameIn(@Param("aliasNames") Collection<String> aliasNames);
+
+    /** Lightweight projection: name + photo URL for multiple alias names (for feed). */
+    @Query("SELECT a.aliasName, p.profile.name, p.profile.photoUrl FROM PlaceEntity p JOIN p.aliasEntity a WHERE a.aliasName IN :aliasNames")
+    List<Object[]> findNameAndPhotoByAliasNameIn(@Param("aliasNames") Collection<String> aliasNames);
 
     /**
      * Finds places within a geographic radius using the Haversine formula.

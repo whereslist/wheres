@@ -10,7 +10,11 @@ import java.time.LocalTime;
 import java.util.UUID;
 
 @Entity
-@Table(name = "agenda_items")
+@Table(name = "agenda_items", indexes = {
+        @Index(name = "idx_agenda_account", columnList = "account_id"),
+        @Index(name = "idx_agenda_account_date", columnList = "account_id, scheduled_date"),
+        @Index(name = "idx_agenda_created", columnList = "created_at")
+})
 @Getter
 @Setter
 @AllArgsConstructor

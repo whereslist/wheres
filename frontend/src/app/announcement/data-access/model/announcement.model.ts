@@ -1,0 +1,70 @@
+import { NewAddressDto } from '../../../address/data-access/model/new-address.dto';
+
+export type AnnouncementType = 'LOOKING_FOR' | 'OFFERING' | 'LOST_AND_FOUND' | 'COMMUNITY';
+export type AnnouncementStatus = 'ACTIVE' | 'RESOLVED' | 'EXPIRED';
+export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT';
+
+export interface AddressResponseDto {
+    id: number;
+    formattedAddress: string | null;
+    latitude: number | null;
+    longitude: number | null;
+    number: string | null;
+    unitNumber: string | null;
+    country: { countryCode: string; countryCodeAlpha2: string; name: string } | null;
+    region: { regionShortCode: string; name: string } | null;
+}
+
+export interface AnnouncementResponse {
+    slug: string;
+    ownerAliasName: string;
+    ownerAliasType: OwnerAliasType;
+    showAuthor: boolean;
+    title: string;
+    description: string | null;
+    announcementType: AnnouncementType;
+    status: AnnouncementStatus;
+    placeAliasName: string | null;
+    placeName: string | null;
+    addressFormatted: string | null;
+    address: AddressResponseDto | null;
+    contactPhone: string | null;
+    contactEmail: string | null;
+    photoUrls: string[];
+    listedOnProfile: boolean;
+    expiresAt: string | null;
+    createdAt: string;
+    updatedAt: string | null;
+    viewCount: number;
+}
+
+export interface CreateAnnouncementDto {
+    title: string;
+    description?: string;
+    announcementType: AnnouncementType;
+    placeId?: string;
+    placeAliasName?: string;
+    address?: NewAddressDto;
+    contactPhone?: string;
+    contactEmail?: string;
+    showAuthor: boolean;
+    listedOnProfile: boolean;
+    expiresAt?: string;
+    photoUrls: string[];
+}
+
+export interface UpdateAnnouncementDto {
+    title?: string;
+    description?: string;
+    announcementType?: AnnouncementType;
+    ownerAliasName?: string;
+    placeId?: string;
+    placeAliasName?: string;
+    address?: NewAddressDto;
+    contactPhone?: string;
+    contactEmail?: string;
+    showAuthor?: boolean;
+    listedOnProfile?: boolean;
+    expiresAt?: string;
+    photoUrls?: string[];
+}

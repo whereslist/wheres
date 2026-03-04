@@ -5,7 +5,9 @@ import com.wheres.api.follow.domain.entity.TargetType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -32,4 +34,10 @@ public interface FavoriteRepository {
 
     /** Count favorites gained since a given instant (for trending). */
     long countFavoritesSince(com.wheres.api.follow.domain.entity.TargetType type, UUID targetId, java.time.Instant since);
+
+    /** Batch: count favorites per target ID for a given type. */
+    Map<UUID, Long> countFavoritesByTargetIds(TargetType type, Collection<UUID> targetIds);
+
+    /** Batch: count favorites gained since a date per target ID. */
+    Map<UUID, Long> countFavoritesSinceByTargetIds(TargetType type, Collection<UUID> targetIds, java.time.Instant since);
 }

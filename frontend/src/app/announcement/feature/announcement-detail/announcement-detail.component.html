@@ -1,0 +1,125 @@
+<div class="detail-page">
+    @if (isLoading()) {
+    <div class="loading-state">
+        <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+    </div>
+    } @else if (announcement()) {
+    <div class="detail-content">
+        <h2 class="page-header">
+            <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'">
+            </app-button>
+            {{ announcement()!.title }}
+        </h2>
+
+        <div class="layout" [class.no-photos]="!announcement()!.photoUrls.length">
+            @if (announcement()!.photoUrls.length) {
+            <div class="photos-section">
+                <div class="main-photo">
+                    <img [src]="announcement()!.photoUrls[activePhotoIndex()]" [alt]="announcement()!.title" />
+                    <span class="photo-counter">
+                        {{ activePhotoIndex() + 1 }} / {{ announcement()!.photoUrls.length }}
+                    </span>
+                    @if (announcement()!.status === 'RESOLVED') {
+                    <div class="resolved-banner">{{ 'announcement.status.resolved' | translate }}</div>
+                    }
+                </div>
+
+                @if (announcement()!.photoUrls.length > 1) {
+                <div class="photo-thumbs">
+                    @for (url of announcement()!.photoUrls; track url; let i = $index) {
+                    <img [src]="url" [alt]="announcement()!.title" [class.active]="activePhotoIndex() === i"
+                        (click)="activePhotoIndex.set(i)" />
+                    }
+                </div>
+                }
+            </div>
+            }
+
+            <div class="info-section">
+                <div class="type-row">
+                    <span class="type-badge">{{ typeKey | translate }}</span>
+                    @if (announcement()!.status !== 'ACTIVE') {
+                    <span class="status-badge" [class.resolved]="announcement()!.status === 'RESOLVED'"
+                        [class.expired]="announcement()!.status === 'EXPIRED'">
+                        {{ statusKey | translate }}
+                    </span>
+                    }
+                </div>
+
+                <div class="meta-row">
+                    @if (announcement()!.addressFormatted) {
+                    <span class="meta-item clickable" (click)="toggleMap()">
+                        <mat-icon>place</mat-icon>
+                        {{ announcement()!.addressFormatted }}
+                    </span>
+                    }
+                    @if (announcement()!.viewCount > 0) {
+                    <span class="meta-item">
+                        <mat-icon>visibility</mat-icon>
+                        {{ announcement()!.viewCount }} {{ 'announcement.views' | translate }}
+                    </span>
+                    }
+                    @if (announcement()!.createdAt) {
+                    <span class="meta-item">
+                        <mat-icon>schedule</mat-icon>
+                        {{ 'announcement.postedOn' | translate }}
+                        {{ announcement()!.createdAt | date:'dd MMM yyyy' }}
+                    </span>
+                    }
+                    @if (announcement()!.expiresAt) {
+                    <span class="meta-item">
+                        <mat-icon>event</mat-icon>
+                        {{ 'announcement.expiresAt' | translate }}
+                        {{ announcement()!.expiresAt | date:'dd MMM yyyy' }}
+                    </span>
+                    }
+                </div>
+
+                @if (announcement()!.description) {
+                <div class="description-section">
+                    <h3>{{ 'announcement.description' | translate }}</h3>
+                    <p class="description-text">{{ announcement()!.description }}</p>
+                </div>
+                }
+
+                <div class="contact-box">
+                    <h3>{{ 'announcement.contact' | translate }}</h3>
+                    @if (announcement()!.contactPhone) {
+                    <a class="contact-item" [href]="'https://wa.me/' + announcement()!.contactPhone?.replace(/\D/g, '')"
+                        target="_blank" rel="noopener">
+                        <mat-icon>phone</mat-icon>
+                        <span>{{ announcement()!.contactPhone }}</span>
+                    </a>
+                    }
+                    @if (announcement()!.contactEmail) {
+                    <a class="contact-item" [href]="'mailto:' + announcement()!.contactEmail">
+                        <mat-icon>email</mat-icon>
+                        <span>{{ announcement()!.contactEmail }}</span>
+                    </a>
+                    }
+                    @if (announcement()!.showAuthor) {
+                    <a class="seller-link" [routerLink]="['/', announcement()!.ownerAliasName]">
+                        <mat-icon>person</mat-icon>
+                        {{ 'announcement.viewAuthor' | translate }}
+                    </a>
+                    }
+                </div>
+
+                @if (announcement()!.address?.latitude && announcement()!.address?.longitude) {
+                <app-profile-mini-map #miniMap [latitude]="announcement()!.address!.latitude!"
+                    [longitude]="announcement()!.address!.longitude!" [label]="announcement()!.title">
+                </app-profile-mini-map>
+                }
+            </div>
+        </div>
+    </div>
+    } @else {
+    <div class="not-found">
+        <mat-icon>campaign</mat-icon>
+        <p>{{ 'announcement.notFound' | translate }}</p>
+        <button mat-flat-button color="primary" (click)="goBack()">
+            {{ 'announcement.back' | translate }}
+        </button>
+    </div>
+    }
+</div>

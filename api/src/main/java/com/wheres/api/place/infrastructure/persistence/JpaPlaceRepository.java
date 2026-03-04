@@ -7,7 +7,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -77,6 +80,24 @@ public class JpaPlaceRepository implements PlaceRepository {
     @Override
     public Optional<String> findPhotoUrlByAliasName(String aliasName) {
         return springDataPlaceRepository.findPhotoUrlByAliasName(aliasName);
+    }
+
+    @Override
+    public Map<String, String> findPhotoUrlsByAliasNameIn(Collection<String> aliasNames) {
+        if (aliasNames == null || aliasNames.isEmpty()) return Map.of();
+        return springDataPlaceRepository.findPhotoUrlsByAliasNameIn(aliasNames)
+                .stream()
+                .filter(row -> row[1] != null)
+                .collect(java.util.stream.Collectors.toMap(row -> (String) row[0], row -> (String) row[1], (a, b) -> a));
+    }
+
+    @Override
+    public Map<String, String[]> findNameAndPhotoByAliasNameIn(Collection<String> aliasNames) {
+        if (aliasNames == null || aliasNames.isEmpty()) return Map.of();
+        var result = new HashMap<String, String[]>();
+        springDataPlaceRepository.findNameAndPhotoByAliasNameIn(aliasNames)
+                .forEach(row -> result.put((String) row[0], new String[]{(String) row[1], (String) row[2]}));
+        return result;
     }
 
     @Override

@@ -36,7 +36,7 @@ public class CategoryEntity {
     /**
      * The text of the category.
      */
-    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
     @JoinColumn(name = "text_id", nullable = false)
     @Valid
     private TextEntity textEntity;

@@ -7,7 +7,10 @@ import com.wheres.api.follow.infrastructure.mapper.FollowMapper;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -90,5 +93,23 @@ public class JpaFollowRepository implements FollowRepository {
     public long countFollowersSince(TargetType type, UUID targetId, Instant since) {
         return springDataFollowRepository.countByTargetTypeAndTargetIdAndCreatedAtGreaterThanEqual(
                 type.name(), targetId, since);
+    }
+
+    @Override
+    public Map<UUID, Long> countFollowersByTargetIds(TargetType type, Collection<UUID> targetIds) {
+        if (targetIds == null || targetIds.isEmpty()) return Map.of();
+        Map<UUID, Long> result = new HashMap<>();
+        springDataFollowRepository.countFollowersByTargetIds(type.name(), targetIds)
+                .forEach(row -> result.put((UUID) row[0], (Long) row[1]));
+        return result;
+    }
+
+    @Override
+    public Map<UUID, Long> countFollowersSinceByTargetIds(TargetType type, Collection<UUID> targetIds, Instant since) {
+        if (targetIds == null || targetIds.isEmpty()) return Map.of();
+        Map<UUID, Long> result = new HashMap<>();
+        springDataFollowRepository.countFollowersSinceByTargetIds(type.name(), targetIds, since)
+                .forEach(row -> result.put((UUID) row[0], (Long) row[1]));
+        return result;
     }
 }

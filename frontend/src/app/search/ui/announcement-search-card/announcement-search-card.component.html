@@ -1,0 +1,27 @@
+<app-search-card-base [result]="result" [compact]="compact" [showPreviewButton]="showPreview"
+    [entityColor]="announcementColor" [showAlias]="false" [showEntityBadge]="showEntityBadge"
+    (cardClick)="onCardClick($event)" (previewClick)="onPreviewClick($event)">
+
+    <!-- Announcement-specific details -->
+    <div card-details class="announcement-details">
+        <div class="announcement-quick-info">
+            @if (announcementType) {
+            <span class="type-badge" [attr.data-type]="announcementType">
+                {{ typeKey | translate }}
+            </span>
+            }
+        </div>
+        @if (isResolved) {
+        <span class="status-badge resolved">
+            <mat-icon>check_circle</mat-icon>
+            {{ 'announcement.status.resolved' | translate }}
+        </span>
+        }
+        @if (isExpired) {
+        <span class="status-badge expired">
+            <mat-icon>schedule</mat-icon>
+            {{ 'announcement.status.expired' | translate }}
+        </span>
+        }
+    </div>
+</app-search-card-base>

@@ -23,7 +23,11 @@ import java.util.UUID;
  * @since 1.0
  */
 @Entity
-@Table(name = "reviews")
+@Table(name = "reviews", indexes = {
+        @Index(name = "idx_reviews_person", columnList = "person_id"),
+        @Index(name = "idx_reviews_entity", columnList = "reviewed_entity_type, reviewed_entity_slug"),
+        @Index(name = "idx_reviews_created", columnList = "created_at")
+})
 @Getter
 @Setter
 @AllArgsConstructor

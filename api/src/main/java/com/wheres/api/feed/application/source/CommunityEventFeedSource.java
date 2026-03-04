@@ -11,7 +11,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 
 import java.time.ZoneOffset;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Component
 public class CommunityEventFeedSource implements CommunityFeedSource {
@@ -30,20 +32,25 @@ public class CommunityEventFeedSource implements CommunityFeedSource {
 
     @Override
     public List<FeedItem> getItems(CommunityFeedContext context, int limit) {
-        var entities = eventRepository.findNearbyPublished(
+        List<Event> events = eventRepository.findNearbyPublished(
                 context.latitude().doubleValue(),
                 context.longitude().doubleValue(),
                 context.radiusKm(),
                 context.maxAgeDays(),
-                PageRequest.of(0, limit));
-        return entities.stream()
-                .map(eventMapper::toDomain)
-                .map(this::toFeedItem)
+                PageRequest.of(0, limit)).stream()
+                .map(eventMapper::toDomain).toList();
+
+        Map<String, AliasType> photoKeys = new HashMap<>();
+        events.forEach(e -> photoKeys.put(e.getAliasName(), AliasType.EVENT));
+        Map<String, String> photos = aliasPhotoResolver.resolveAll(photoKeys);
+
+        return events.stream()
+                .map(e -> toFeedItem(e, photos))
                 .toList();
     }
 
-    private FeedItem toFeedItem(Event e) {
-        String ownerPhotoUrl = aliasPhotoResolver.resolve(e.getAliasName(), AliasType.EVENT).orElse(null);
+    private FeedItem toFeedItem(Event e, Map<String, String> photos) {
+        String ownerPhotoUrl = photos.get(e.getAliasName());
         return FeedItem.builder()
                 .slug(e.getAliasName())
                 .type(FeedItemType.EVENT)

@@ -101,6 +101,9 @@ public interface EventRepository {
 
     Optional<String> findPhotoUrlByAliasName(String aliasName);
 
+    /** Batch-resolve photo URLs for multiple alias names in a single query. */
+    java.util.Map<String, String> findPhotoUrlsByAliasNameIn(java.util.Collection<String> aliasNames);
+
     List<Event> findPublishedOrOngoingByAliasNameIn(Set<String> aliasNames, int limit);
 
     /**

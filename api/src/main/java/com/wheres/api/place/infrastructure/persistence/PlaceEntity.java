@@ -59,7 +59,7 @@ public class PlaceEntity implements Serializable {
      */
     @JoinColumn(name = "alias_id", nullable = false)
     @NotNull(message = "The alias cannot be null")
-    @OneToOne(cascade = CascadeType.ALL, optional = false)
+    @OneToOne(cascade = CascadeType.ALL, optional = false, fetch = FetchType.LAZY)
     private AliasEntity aliasEntity;
 
     /**
@@ -82,7 +82,7 @@ public class PlaceEntity implements Serializable {
      * (Optional) The address of the place.
      */
     @JoinColumn(name = "address_id")
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @Valid
     private AddressEntity addressEntity;
 

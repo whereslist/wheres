@@ -29,6 +29,8 @@ import { ProductsSearchComponent } from './search/feature/products-search/produc
 import { ServiceDetailComponent } from './service/feature/service-detail/service-detail.component';
 import { ServicesSearchComponent } from './search/feature/services-search/services-search.component';
 import { ServiceReviewsPageComponent } from './service/feature/service-reviews-page/service-reviews-page.component';
+import { AnnouncementDetailComponent } from './announcement/feature/announcement-detail/announcement-detail.component';
+import { AnnouncementsSearchComponent } from './search/feature/announcements-search/announcements-search.component';
 
 export const APP_ROUTES: Routes = [
   {
@@ -53,6 +55,10 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'services', title: 'Services', component: ServicesSearchComponent, canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: 'announcements', title: 'Announcements', component: AnnouncementsSearchComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
@@ -138,6 +144,10 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 's/:slug/reviews', title: 'Service Reviews', component: ServiceReviewsPageComponent, canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: 'a/:slug', title: 'Announcement', component: AnnouncementDetailComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {

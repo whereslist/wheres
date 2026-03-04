@@ -19,7 +19,12 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name = "products")
+@Table(name = "products", indexes = {
+        @Index(name = "idx_products_slug", columnList = "slug"),
+        @Index(name = "idx_products_owner_account", columnList = "owner_account_id"),
+        @Index(name = "idx_products_owner_alias", columnList = "owner_alias_id"),
+        @Index(name = "idx_products_active_listing", columnList = "listed_on_profile, status, created_at")
+})
 @Getter
 @Setter
 @AllArgsConstructor
@@ -98,7 +103,7 @@ public class ProductEntity {
     @Column(name = "listed_on_profile", nullable = false)
     private boolean listedOnProfile;
 
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @OrderBy("displayOrder ASC")
     private List<ProductPhotoEntity> photos = new ArrayList<>();
 

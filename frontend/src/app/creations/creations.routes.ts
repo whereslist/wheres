@@ -8,6 +8,8 @@ import { MyProductsComponent } from "./feature/my-products/my-products.component
 import { MyServicesComponent } from "./feature/my-services/my-services.component";
 import { ProductEditComponent } from "../product/feature/product-edit/product-edit.component";
 import { ServiceEditComponent } from "../service/feature/service-edit/service-edit.component";
+import { MyAnnouncementsComponent } from "./feature/my-announcements/my-announcements.component";
+import { AnnouncementEditComponent } from "../announcement/feature/announcement-edit/announcement-edit.component";
 
 export const CREATION_ROUTES: Routes = [
   { path: '', title: 'My creations', component: CreationDetailComponent, data: { layout: 'main' } },
@@ -19,4 +21,6 @@ export const CREATION_ROUTES: Routes = [
   { path: 'items/:slug', title: 'Edit item', component: ProductEditComponent, data: { layout: 'main' } },
   { path: 'services', title: 'My Services', component: MyServicesComponent, data: { layout: 'main' } },
   { path: 'services/:slug', title: 'Edit service', component: ServiceEditComponent, data: { layout: 'main' } },
+  { path: 'announcements', title: 'Announcements', component: MyAnnouncementsComponent, data: { layout: 'main' } },
+  { path: 'announcements/:slug', title: 'Edit announcement', component: AnnouncementEditComponent, data: { layout: 'main' } },
 ];

@@ -11,7 +11,9 @@ import com.wheres.api.product.infrastructure.persistence.SpringDataProductReposi
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Component
 public class CommunityProductFeedSource implements CommunityFeedSource {
@@ -30,27 +32,37 @@ public class CommunityProductFeedSource implements CommunityFeedSource {
 
     @Override
     public List<FeedItem> getItems(CommunityFeedContext context, int limit) {
-        var entities = productRepository.findNearbyActive(
+        List<Product> products = productRepository.findNearbyActive(
                 context.latitude().doubleValue(),
                 context.longitude().doubleValue(),
                 context.radiusKm(),
                 context.maxAgeDays(),
-                PageRequest.of(0, limit));
-        return entities.stream()
-                .map(productMapper::toDomain)
-                .map(this::toFeedItem)
+                PageRequest.of(0, limit)).stream()
+                .map(productMapper::toDomain).toList();
+
+        Map<String, AliasType> photoKeys = new HashMap<>();
+        products.forEach(p -> {
+            String ownerAlias = p.getOwnerAliasName();
+            if (ownerAlias != null) {
+                AliasType t = p.getOwnerAlias() != null ? p.getOwnerAlias().getAliasType() : AliasType.PERSON;
+                photoKeys.put(ownerAlias, t);
+            }
+        });
+        Map<String, String> photos = aliasPhotoResolver.resolveAll(photoKeys);
+
+        return products.stream()
+                .map(p -> toFeedItem(p, photos))
                 .toList();
     }
 
-    private FeedItem toFeedItem(Product p) {
+    private FeedItem toFeedItem(Product p, Map<String, String> photos) {
         String thumbnail = (p.getPhotoUrls() != null && !p.getPhotoUrls().isEmpty())
                 ? p.getPhotoUrls().get(0) : null;
         String subtitle = p.getPrice() != null
                 ? p.getPrice().toPlainString() + " " + p.getCurrency()
                 : null;
         String ownerAliasName = p.getOwnerAliasName();
-        AliasType ownerType = p.getOwnerAlias() != null ? p.getOwnerAlias().getAliasType() : AliasType.PERSON;
-        String ownerPhotoUrl = aliasPhotoResolver.resolve(ownerAliasName, ownerType).orElse(null);
+        String ownerPhotoUrl = photos.get(ownerAliasName);
         return FeedItem.builder()
                 .slug(p.getSlug())
                 .type(FeedItemType.PRODUCT)

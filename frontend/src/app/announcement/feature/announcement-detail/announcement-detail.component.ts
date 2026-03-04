@@ -1,0 +1,71 @@
+import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
+import { CommonModule, DatePipe } from '@angular/common';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
+import { TranslateModule } from '@ngx-translate/core';
+import { AnnouncementService } from '../../data-access/announcement.service';
+import { AnnouncementResponse } from '../../data-access/model/announcement.model';
+import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
+import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/profile-mini-map.component';
+
+@Component({
+    selector: 'app-announcement-detail',
+    imports: [
+        CommonModule,
+        RouterModule,
+        MatIconModule,
+        MatButtonModule,
+        MatProgressSpinnerModule,
+        TranslateModule,
+        DatePipe,
+        ButtonComponent,
+        ProfileMiniMapComponent
+    ],
+    templateUrl: './announcement-detail.component.html',
+    styleUrl: './announcement-detail.component.css'
+})
+export class AnnouncementDetailComponent implements OnInit {
+    private announcementService = inject(AnnouncementService);
+    private route = inject(ActivatedRoute);
+    private router = inject(Router);
+    private navigationService = inject(NavigationService);
+
+    @ViewChild('miniMap') miniMap?: ProfileMiniMapComponent;
+
+    announcement = signal<AnnouncementResponse | null>(null);
+    isLoading = signal(true);
+    activePhotoIndex = signal(0);
+
+    ngOnInit(): void {
+        const slug = this.route.snapshot.paramMap.get('slug') ?? '';
+        this.announcementService.getBySlug(slug).subscribe({
+            next: (a) => {
+                this.announcement.set(a);
+                this.isLoading.set(false);
+            },
+            error: () => {
+                this.isLoading.set(false);
+            }
+        });
+        this.announcementService.incrementView(slug).subscribe();
+    }
+
+    goBack(): void {
+        this.navigationService.back();
+    }
+
+    toggleMap(): void {
+        this.miniMap?.toggle();
+    }
+
+    get typeKey(): string {
+        return 'announcement.type.' + (this.announcement()?.announcementType?.toLowerCase() ?? 'community');
+    }
+
+    get statusKey(): string {
+        return 'announcement.status.' + (this.announcement()?.status?.toLowerCase() ?? 'active');
+    }
+}

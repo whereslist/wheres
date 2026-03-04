@@ -6,7 +6,9 @@ import lombok.*;
 import java.util.UUID;
 
 @Entity
-@Table(name = "product_photos")
+@Table(name = "product_photos", indexes = {
+        @Index(name = "idx_product_photos_product", columnList = "product_id")
+})
 @Getter
 @Setter
 @AllArgsConstructor

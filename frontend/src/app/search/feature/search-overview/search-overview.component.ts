@@ -132,6 +132,8 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
       this.navigationService.navigate('/p', result.aliasName);
     } else if (type === 'service' || type === 'services') {
       this.navigationService.navigate('/s', result.aliasName);
+    } else if (type === 'announcement' || type === 'announcements') {
+      this.navigationService.navigate('/a', result.aliasName);
     } else {
       this.navigationService.navigate(result.aliasName);
     }

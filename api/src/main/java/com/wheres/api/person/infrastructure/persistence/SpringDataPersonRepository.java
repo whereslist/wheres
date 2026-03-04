@@ -41,4 +41,7 @@ public interface SpringDataPersonRepository extends JpaRepository<PersonEntity, 
 
     @Query("SELECT p.profile.photoUrl FROM PersonEntity p JOIN p.aliasEntity a WHERE a.aliasName = :aliasName")
     Optional<String> findPhotoUrlByAliasName(@Param("aliasName") String aliasName);
+
+    @Query("SELECT a.aliasName, p.profile.photoUrl FROM PersonEntity p JOIN p.aliasEntity a WHERE a.aliasName IN :aliasNames")
+    List<Object[]> findPhotoUrlsByAliasNameIn(@Param("aliasNames") Collection<String> aliasNames);
 }
