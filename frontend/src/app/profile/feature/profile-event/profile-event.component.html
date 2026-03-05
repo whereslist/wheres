@@ -1,85 +1,83 @@
 <app-profile [fetchData]="fetchData" [config]="profileConfig">
 
   @if (profileState.isLoggedIn() && !profileState.isCurrentUser()) {
-    <app-button extraButton
-      [text]="profileState.confirmButtonText()"
-      (action)="profileState.confirmButtonAction()"
-      [style]="'basic'" [appearance]="'default'"
-      [theme]="{
+  <app-button extraButton [text]="profileState.confirmButtonText()" (action)="profileState.confirmButtonAction()"
+    [style]="'basic'" [appearance]="'default'" [theme]="{
         '--btn-bg-color': profileState.isConfirmed() ? '#1cd14f' : '#f2f2f2',
         '--btn-color': profileState.isConfirmed() ? '#fff' : '#555',
         '--btn-border': 'none'
       }">
-    </app-button>
+  </app-button>
   }
 
   <div panelContent>
 
     @switch (profileState.activePanel()) {
 
-      @case (ProfileTooth.Schedule) {
-        <div class="schedule-preview">
-          @if (!hasLoadedSchedule()) {
-            <div class="schedule-state">
-              <span>{{ 'schedule.loading' | translate }}</span>
-            </div>
-          } @else if (scheduleItems().length === 0) {
-            <div class="schedule-state">
-              <span>{{ 'schedule.empty' | translate }}</span>
-            </div>
-          } @else {
-            @if (isMultiDay()) {
-              <div class="day-filter">
-                <button class="day-chip"
-                        [class.active]="selectedDay() === null"
-                        (click)="selectDay(null)">
-                  {{ 'schedule.allDays' | translate }}
-                </button>
-                @for (day of scheduleDays(); track day.key) {
-                  <button class="day-chip"
-                          [class.active]="selectedDay() === day.key"
-                          (click)="selectDay(day.key)">
-                    {{ day.label }}
-                  </button>
-                }
-              </div>
-            }
-            <div class="schedule-list">
-              @for (item of filteredScheduleItems(); track item.name; let last = $last) {
-                <app-schedule-card [item]="item" [index]="$index" [isLast]="last" [showDate]="shouldShowDate($index)"></app-schedule-card>
-              }
-            </div>
-          }
-        </div>
+    @case (ProfileTooth.Schedule) {
+    <div class="schedule-preview">
+      @if (!hasLoadedSchedule()) {
+      <div class="schedule-state">
+        <span>{{ 'schedule.loading' | translate }}</span>
+      </div>
+      } @else if (scheduleItems().length === 0) {
+      <div class="schedule-state">
+        <span>{{ 'schedule.empty' | translate }}</span>
+      </div>
+      } @else {
+      @if (isMultiDay()) {
+      <div class="day-filter">
+        <button class="day-chip" [class.active]="selectedDay() === null" (click)="selectDay(null)">
+          {{ 'schedule.allDays' | translate }}
+        </button>
+        @for (day of scheduleDays(); track day.key) {
+        <button class="day-chip" [class.active]="selectedDay() === day.key" (click)="selectDay(day.key)">
+          {{ day.label }}
+        </button>
+        }
+      </div>
       }
+      <div class="schedule-list">
+        @for (item of filteredScheduleItems(); track item.name; let last = $last) {
+        <app-schedule-card [item]="item" [index]="$index" [isLast]="last"
+          [showDate]="shouldShowDate($index)"></app-schedule-card>
+        }
+      </div>
+      }
+    </div>
+    }
 
-      @case (ProfileTooth.Activity) {
-        <app-profile-panel-loader [panelType]="ProfileTooth.Activity">
-          <ng-template #item let-activity>
-            <div class="mock-card">Atividade: {{ activity.name }}</div>
-          </ng-template>
-        </app-profile-panel-loader>
-      }
+    @case (ProfileTooth.Activity) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Activity">
+      <ng-template #item let-activity>
+        <div class="mock-card">Atividade: {{ activity.name }}</div>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
 
-      @case (ProfileTooth.Product) {
-        <app-profile-panel-loader
-          [panelType]="ProfileTooth.Product"
-          [fetchDataFn]="fetchProductsFn">
-          <ng-template #item let-product>
-            <app-product-card [product]="product"></app-product-card>
-          </ng-template>
-        </app-profile-panel-loader>
-      }
+    @case (ProfileTooth.Product) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Product" [fetchDataFn]="fetchProductsFn">
+      <ng-template #item let-product>
+        <app-product-card [product]="product"></app-product-card>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
 
-      @case (ProfileTooth.Service) {
-        <app-profile-panel-loader
-          [panelType]="ProfileTooth.Service"
-          [fetchDataFn]="fetchServicesFn">
-          <ng-template #item let-service>
-            <app-service-card [service]="service"></app-service-card>
-          </ng-template>
-        </app-profile-panel-loader>
-      }
+    @case (ProfileTooth.Service) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Service" [fetchDataFn]="fetchServicesFn">
+      <ng-template #item let-service>
+        <app-service-card [service]="service"></app-service-card>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
+
+    @case (ProfileTooth.Announcement) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Announcement" [fetchDataFn]="fetchAnnouncementsFn">
+      <ng-template #item let-announcement>
+        <app-announcement-card [announcement]="announcement"></app-announcement-card>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
 
     }
   </div>

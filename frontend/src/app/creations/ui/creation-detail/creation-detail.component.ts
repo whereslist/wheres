@@ -164,6 +164,7 @@ export class CreationDetailComponent implements OnInit {
     const items: CreationCardData[] = products.map(p => ({
       name: p.title,
       aliasName: p.slug,
+      showAlias: false,
       photoUrl: p.photoUrls[0] ?? undefined,
       description: p.description ?? undefined,
       subtitle: p.addressFormatted ?? undefined,
@@ -188,6 +189,7 @@ export class CreationDetailComponent implements OnInit {
     const items: CreationCardData[] = services.map(s => ({
       name: s.title,
       aliasName: s.slug,
+      showAlias: false,
       photoUrl: s.photoUrls[0] ?? undefined,
       description: s.description ?? undefined,
       subtitle: s.addressFormatted ?? undefined,
@@ -212,6 +214,7 @@ export class CreationDetailComponent implements OnInit {
     const items: CreationCardData[] = announcements.map(a => ({
       name: a.title,
       aliasName: a.slug,
+      showAlias: false,
       photoUrl: a.photoUrls[0] ?? undefined,
       description: a.description ?? undefined,
       subtitle: a.addressFormatted ?? undefined,

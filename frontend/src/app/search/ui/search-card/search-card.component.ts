@@ -7,6 +7,7 @@ import { PersonSearchCardComponent } from '../person-search-card/person-search-c
 import { SearchCardBaseComponent } from '../search-card-base/search-card-base.component';
 import { ProductSearchCardComponent } from '../product-search-card/product-search-card.component';
 import { ServiceSearchCardComponent } from '../service-search-card/service-search-card.component';
+import { AnnouncementSearchCardComponent } from '../announcement-search-card/announcement-search-card.component';
 
 /**
  * Unified search card that automatically selects the appropriate card type
@@ -22,6 +23,7 @@ import { ServiceSearchCardComponent } from '../service-search-card/service-searc
     PersonSearchCardComponent,
     ProductSearchCardComponent,
     ServiceSearchCardComponent,
+    AnnouncementSearchCardComponent,
     SearchCardBaseComponent
   ],
   templateUrl: './search-card.component.html',
@@ -49,7 +51,8 @@ export class SearchCardComponent {
       'events': 'event',
       'persons': 'person',
       'products': 'product',
-      'services': 'service'
+      'services': 'service',
+      'announcements': 'announcement'
     };
 
     return typeMap[type] || type;

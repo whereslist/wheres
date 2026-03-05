@@ -33,7 +33,14 @@ public class ProductDocumentMapper {
                 product.getStatus() != null ? product.getStatus().name() : null,
                 product.getAddressFormatted(),
                 latitude,
-                longitude
+                longitude,
+                product.getCategory() != null ? product.getCategory().name() : null,
+                product.getProductType() != null ? product.getProductType().name() : null,
+                product.getPriceUnit() != null ? product.getPriceUnit().name() : null,
+                product.getBedrooms(),
+                product.getAreaM2(),
+                product.getVehicleYear(),
+                product.getMileageKm()
         );
     }
 }

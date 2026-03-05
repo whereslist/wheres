@@ -1,67 +1,80 @@
-.announcement-details {
+/* Announcement — classified style */
+
+/* Type badge */
+.type-badge {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.type-badge.badge-offering {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.type-badge.badge-looking-for {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.type-badge.badge-lost-and-found {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.type-badge.badge-community {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.classified-details {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-.announcement-quick-info {
+.classified-location {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    color: #777;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.classified-location mat-icon {
+    font-size: 13px;
+    width: 13px;
+    height: 13px;
+    color: #999;
+    flex-shrink: 0;
+}
+
+.classified-meta {
     display: flex;
     align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
 }
 
-.type-badge {
+.classified-date {
     font-size: 10px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    background: #7b1fa2;
-    color: #fff;
+    color: #aaa;
 }
 
-.type-badge[data-type="LOOKING_FOR"] {
-    background: #1565c0;
+.classified-status {
+    font-size: 10px;
+    font-weight: 500;
 }
 
-.type-badge[data-type="OFFERING"] {
-    background: #2e7d32;
-}
-
-.type-badge[data-type="LOST_AND_FOUND"] {
-    background: #e65100;
-}
-
-.type-badge[data-type="COMMUNITY"] {
-    background: #7b1fa2;
-}
-
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.status-badge.resolved {
-    background: rgba(46, 125, 50, 0.1);
+.classified-status.resolved {
     color: #2e7d32;
 }
 
-.status-badge.expired {
-    background: rgba(0, 0, 0, 0.08);
-    color: #555;
-}
-
-.status-badge mat-icon {
-    font-size: 12px;
-    width: 12px;
-    height: 12px;
+.classified-status.expired {
+    color: #999;
 }

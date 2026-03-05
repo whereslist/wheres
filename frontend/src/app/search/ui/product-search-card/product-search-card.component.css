@@ -55,8 +55,47 @@
   color: #555;
 }
 
+.status-badge.paused {
+  background: rgba(255, 152, 0, 0.1);
+  color: #e65100;
+}
+
 .status-badge mat-icon {
   font-size: 12px;
   width: 12px;
   height: 12px;
+}
+
+.type-badge {
+  background: #e65100;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.category-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.detail-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: #555;
+  font-weight: 500;
+}
+
+.detail-chip mat-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  color: #888;
 }

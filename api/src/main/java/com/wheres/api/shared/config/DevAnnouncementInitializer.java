@@ -77,7 +77,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         // Velma — Looking for rare book
         if (velmaAccount != null) {
             created += create(velmaAccount.getId(),
-                    "procuro-livro-raro-velma01",
+                    "looking-for-rare-book-velma01",
                     "Looking for: 'Mysteries of the Ancient World' (1st edition)",
                     "I'm looking for the first edition of 'Mysteries of the Ancient World' by Dr. H. Blackwood. "
                             + "Need it for a research project. Will pay fair price. Please reach out if you have a copy or know someone who does.",
@@ -90,7 +90,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         // Shaggy — Looking for food truck partner
         if (shaggyAccount != null) {
             created += create(shaggyAccount.getId(),
-                    "procuro-parceiro-foodtruck-shag01",
+                    "looking-for-foodtruck-partner-shag01",
                     "Looking for a food truck partner!",
                     "I'm starting a gourmet sandwich food truck and need a partner who knows their way around a kitchen. "
                             + "You bring the cooking chops, I bring the appetite (and taste-testing expertise). "
@@ -104,7 +104,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         // John Doe — Looking for Portuguese tutor in SP
         if (johndoeAccount != null) {
             created += create(johndoeAccount.getId(),
-                    "procuro-tutor-ingles-jd01",
+                    "looking-for-english-tutor-jd01",
                     "Looking for English conversation tutor in São Paulo",
                     "Need a native or fluent English speaker for weekly conversation practice. "
                             + "I'm intermediate level, looking to improve fluency for work. "
@@ -121,7 +121,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         // Bob Dylan — Offering free guitar lessons
         if (dylanAccount != null) {
             created += create(dylanAccount.getId(),
-                    "ofereco-aulas-violao-bd01",
+                    "offering-folk-guitar-lessons-bd01",
                     "Offering: Free folk guitar lessons for beginners",
                     "I've been playing for a while and want to pass it on. Offering free introductory folk guitar lessons "
                             + "for complete beginners. We'll start with basic chords, strumming patterns, and a few classic songs. "
@@ -135,7 +135,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         // Tony — Offering old Stark tech prototypes
         if (tonyAccount != null) {
             created += create(tonyAccount.getId(),
-                    "ofereco-prototipos-stark-ts01",
+                    "offering-stark-prototypes-ts01",
                     "Offering: Retired Stark Industries prototypes (free to good labs)",
                     "Clearing out the workshop. Giving away decommissioned prototypes, circuit boards, and old arc reactor components. "
                             + "Nothing dangerous, probably. Perfect for engineering students, maker spaces, or anyone who likes tinkering. "
@@ -149,7 +149,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         // Fred — Offering free mystery investigation workshops
         if (fredAccount != null) {
             created += create(fredAccount.getId(),
-                    "ofereco-workshop-investigacao-fred01",
+                    "offering-mystery-workshop-fred01",
                     "Offering: Free mystery investigation workshop",
                     "Ever wanted to solve a mystery? I'm hosting a free workshop on basic investigation techniques: "
                             + "evidence gathering, pattern analysis, and trap-building for catching villains in costumes. "
@@ -165,7 +165,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         // Peter — Lost camera at Central Park
         if (peterAccount != null) {
             created += create(peterAccount.getId(),
-                    "perdi-camera-centralpark-pp01",
+                    "lost-camera-centralpark-pp01",
                     "LOST: Canon camera near Central Park Bow Bridge",
                     "Lost my Canon EOS R6 camera with a 50mm lens near the Bow Bridge in Central Park yesterday around 3pm. "
                             + "It has a small Spider-Man sticker on the strap (don't ask). Huge sentimental value — "
@@ -179,7 +179,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         // Steve — Found vintage shield replica
         if (steveAccount != null) {
             created += create(steveAccount.getId(),
-                    "achei-relogio-vintage-sr01",
+                    "found-vintage-watch-sr01",
                     "FOUND: Vintage pocket watch in Brooklyn Heights",
                     "Found a beautiful vintage pocket watch on the Brooklyn Heights Promenade near Montague Street. "
                             + "Gold case, engraved initials on the back. Looks like it could be from the 1940s. "
@@ -210,7 +210,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         // Velma — Community: book club
         if (velmaAccount != null) {
             created += create(velmaAccount.getId(),
-                    "clube-leitura-misterio-velma02",
+                    "mystery-book-club-velma02",
                     "Mystery Book Club — new members welcome!",
                     "Starting a monthly mystery & detective fiction book club in Crystal Cove. "
                             + "March pick: 'And Then There Were None' by Agatha Christie. "
@@ -225,7 +225,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         // John Doe — Community: neighborhood cleanup
         if (johndoeAccount != null) {
             created += create(johndoeAccount.getId(),
-                    "mutirao-limpeza-pinheiros-jd02",
+                    "park-cleanup-villalobos-jd02",
                     "Mutirão de limpeza no Parque Villa-Lobos",
                     "Organizando um mutirão de limpeza voluntário no Parque Villa-Lobos, São Paulo. "
                             + "Sábado, 15 de março, das 8h às 12h. Vamos juntos cuidar do nosso parque! "
@@ -283,7 +283,12 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         );
 
         Announcement saved = announcementRepository.save(announcement);
-        logger.info("Created test announcement: '{}' (@{}) [{}]", title, ownerAliasName, type);
+        java.util.List<String> photoUrls = DevSeedFileHelper.moveAliasFilesToId("announcements", slug, saved.getId(), "photos");
+        if (!photoUrls.isEmpty()) {
+            saved.setPhotoUrls(photoUrls);
+            announcementRepository.save(saved);
+        }
+        logger.info("Created test announcement: '{}' (@{}) [{}] with {} photo(s)", title, ownerAliasName, type, photoUrls.size());
         return 1;
     }
 

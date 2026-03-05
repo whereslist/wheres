@@ -38,6 +38,13 @@ export interface GeneralResponseDto {
   currency?: string;
   condition?: string;
   productStatus?: string;
+  productCategory?: string;
+  productType?: string;
+  productPriceUnit?: string;
+  bedrooms?: number;
+  areaM2?: number;
+  vehicleYear?: number;
+  mileageKm?: number;
 
   // Service-specific fields (optional, returned by backend for services)
   priceUnit?: string;
@@ -47,6 +54,8 @@ export interface GeneralResponseDto {
   // Announcement-specific fields (optional, returned by backend for announcements)
   announcementType?: string;
   announcementStatus?: string;
+  announcementExpiresAt?: string;
+  announcementCreatedAt?: string;
 }
 
 /** Place-specific search result */
@@ -85,6 +94,13 @@ export interface ProductSearchResultDto extends GeneralResponseDto {
   currency?: string;
   condition?: string;
   productStatus?: string;
+  productCategory?: string;
+  productType?: string;
+  productPriceUnit?: string;
+  bedrooms?: number;
+  areaM2?: number;
+  vehicleYear?: number;
+  mileageKm?: number;
 }
 
 /** Service-specific search result */
@@ -103,6 +119,8 @@ export interface AnnouncementSearchResultDto extends GeneralResponseDto {
   type: 'announcement' | 'announcements';
   announcementType?: string;
   announcementStatus?: string;
+  announcementExpiresAt?: string;
+  announcementCreatedAt?: string;
 }
 
 /** Union type for all entity search results */

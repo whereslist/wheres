@@ -18,6 +18,9 @@ import { ProductCardComponent } from '../../../product/ui/product-card/product-c
 import { ServiceApiService } from '../../../service/data-access/service-api.service';
 import { ServiceResponse } from '../../../service/data-access/model/service.model';
 import { ServiceCardComponent } from '../../../service/ui/service-card/service-card.component';
+import { AnnouncementService } from '../../../announcement/data-access/announcement.service';
+import { AnnouncementResponse } from '../../../announcement/data-access/model/announcement.model';
+import { AnnouncementCardComponent } from '../../../announcement/ui/announcement-card/announcement-card.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
 
@@ -29,6 +32,7 @@ import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.comp
     ScheduleCardComponent,
     ProductCardComponent,
     ServiceCardComponent,
+    AnnouncementCardComponent,
     TranslateModule,
     ButtonComponent
   ],
@@ -41,6 +45,7 @@ export class ProfileEventComponent implements OnInit {
   private eventService = inject(EventService);
   private productService = inject(ProductService);
   private serviceApi = inject(ServiceApiService);
+  private announcementService = inject(AnnouncementService);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
   private translate = inject(TranslateService);
@@ -87,7 +92,7 @@ export class ProfileEventComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Schedule, ProfileTooth.Product, ProfileTooth.Service],
+    panels: [ProfileTooth.Schedule, ProfileTooth.Product, ProfileTooth.Service, ProfileTooth.Announcement],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,
@@ -144,6 +149,10 @@ export class ProfileEventComponent implements OnInit {
 
   fetchServicesFn = (page: number, size: number): Observable<PageModel<ServiceResponse>> => {
     return this.serviceApi.getByOwner(this.eventAliasName ?? '', page, size);
+  }
+
+  fetchAnnouncementsFn = (page: number, size: number): Observable<PageModel<AnnouncementResponse>> => {
+    return this.announcementService.getByOwner(this.eventAliasName ?? '', page, size);
   }
 
   private onSchedulePanelActivated(): void {

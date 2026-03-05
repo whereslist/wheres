@@ -31,7 +31,8 @@ public class SearchUseCase {
                                   String eventType, String timeFilter,
                                   String condition, Double minPrice, Double maxPrice, String currency,
                                   String serviceMode,
+                                  String announcementType,
                                   BigDecimal lat, BigDecimal lon, Double radiusKm) throws IOException {
-        return searchGateway.search(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace, eventType, timeFilter, condition, minPrice, maxPrice, currency, serviceMode, lat, lon, radiusKm);
+        return searchGateway.search(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace, eventType, timeFilter, condition, minPrice, maxPrice, currency, serviceMode, announcementType, lat, lon, radiusKm);
     }
 }

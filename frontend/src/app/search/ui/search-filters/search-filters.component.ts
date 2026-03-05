@@ -379,6 +379,7 @@ export class SearchFiltersComponent {
       this.currentFilter.productType ||
       this.currentFilter.condition ||
       this.currentFilter.serviceMode ||
+      this.currentFilter.announcementType ||
       this.currentFilter.minPrice !== undefined ||
       this.currentFilter.maxPrice !== undefined ||
       this.currentFilter.dateFrom !== undefined ||
@@ -441,5 +442,28 @@ export class SearchFiltersComponent {
     if (!this.currentFilter.serviceMode) return this.translate.instant('search.filters.serviceMode');
     const selected = this.serviceModeOptions.find(o => o.value === this.currentFilter.serviceMode);
     return selected?.label || this.translate.instant('search.filters.serviceMode');
+  }
+
+  get announcementTypeOptions(): FilterOption[] {
+    return [
+      { label: this.translate.instant('announcement.type.looking_for'), value: 'LOOKING_FOR', icon: 'search' },
+      { label: this.translate.instant('announcement.type.offering'), value: 'OFFERING', icon: 'volunteer_activism' },
+      { label: this.translate.instant('announcement.type.lost_and_found'), value: 'LOST_AND_FOUND', icon: 'find_in_page' },
+      { label: this.translate.instant('announcement.type.community'), value: 'COMMUNITY', icon: 'groups' }
+    ];
+  }
+
+  onAnnouncementTypeChange(announcementType: string): void {
+    const newFilter: SearchFilter = {
+      ...this.currentFilter,
+      announcementType: announcementType === '' ? undefined : announcementType as 'LOOKING_FOR' | 'OFFERING' | 'LOST_AND_FOUND' | 'COMMUNITY'
+    };
+    this.filterChange.emit(newFilter);
+  }
+
+  getSelectedAnnouncementTypeLabel(): string {
+    if (!this.currentFilter.announcementType) return this.translate.instant('search.filters.announcementType');
+    const selected = this.announcementTypeOptions.find(o => o.value === this.currentFilter.announcementType);
+    return selected?.label || this.translate.instant('search.filters.announcementType');
   }
 }

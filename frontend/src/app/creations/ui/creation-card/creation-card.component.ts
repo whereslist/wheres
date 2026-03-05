@@ -13,6 +13,7 @@ export interface CreationCardData {
     subtitle?: string;
     status?: 'active' | 'inactive' | 'upcoming' | 'past';
     badge?: string;
+    showAlias?: boolean;
 }
 
 @Component({

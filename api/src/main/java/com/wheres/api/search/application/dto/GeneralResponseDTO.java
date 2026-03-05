@@ -45,17 +45,34 @@ public record GeneralResponseDTO(
         String condition,
         String productStatus,
 
+        // Product-category-specific fields (optional)
+        String productCategory,
+        String productType,
+        String productPriceUnit,
+        Integer bedrooms,
+        Integer areaM2,
+        Integer vehicleYear,
+        Integer mileageKm,
+
         // Service-specific fields (optional)
         String priceUnit,
         String serviceStatus,
-        String serviceMode
+        String serviceMode,
+
+        // Announcement-specific fields (optional)
+        String announcementType,
+        String announcementStatus,
+        String announcementExpiresAt,
+        String announcementCreatedAt
 ) {
     public GeneralResponseDTO(String type, String aliasName, String photoUrl, String name, String description) {
         this(type, aliasName, photoUrl, name, description,
                 null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 null, null, null, null,
-                null, null, null);
+                null, null, null, null, null, null, null,
+                null, null, null,
+                null, null, null, null);
     }
 
     public static GeneralResponseDTO forPlace(String type, String aliasName, String photoUrl, String name,
@@ -68,7 +85,9 @@ public record GeneralResponseDTO(
                 isCommercial, isNature, isPublicSpace, isMobile, isResidence,
                 null, null, null, null, followerCount, null,
                 null, null, null, null,
-                null, null, null);
+                null, null, null, null, null, null, null,
+                null, null, null,
+                null, null, null, null);
     }
 
     public static GeneralResponseDTO forEvent(String type, String aliasName, String photoUrl, String name,
@@ -78,7 +97,9 @@ public record GeneralResponseDTO(
                 null, null, null, null, null, null, null, null, null, null,
                 startDate, eventType, placeName, isHappening, followerCount, null,
                 null, null, null, null,
-                null, null, null);
+                null, null, null, null, null, null, null,
+                null, null, null,
+                null, null, null, null);
     }
 
     public static GeneralResponseDTO forPerson(String type, String aliasName, String photoUrl, String name,
@@ -87,17 +108,23 @@ public record GeneralResponseDTO(
                 null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, followerCount, followingCount,
                 null, null, null, null,
-                null, null, null);
+                null, null, null, null, null, null, null,
+                null, null, null,
+                null, null, null, null);
     }
 
     public static GeneralResponseDTO forProduct(String type, String aliasName, String photoUrl, String name,
                                                  String description, String locationLabel, Double price,
-                                                 String currency, String condition, String productStatus) {
+                                                 String currency, String condition, String productStatus,
+                                                 String productCategory, String productType, String productPriceUnit,
+                                                 Integer bedrooms, Integer areaM2, Integer vehicleYear, Integer mileageKm) {
         return new GeneralResponseDTO(type, aliasName, photoUrl, name, description,
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, currency, condition, productStatus,
-                null, null, null);
+                productCategory, productType, productPriceUnit, bedrooms, areaM2, vehicleYear, mileageKm,
+                null, null, null,
+                null, null, null, null);
     }
 
     public static GeneralResponseDTO forService(String type, String aliasName, String photoUrl, String name,
@@ -107,7 +134,9 @@ public record GeneralResponseDTO(
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, currency, null, null,
-                priceUnit, serviceStatus, serviceMode);
+                null, null, null, null, null, null, null,
+                priceUnit, serviceStatus, serviceMode,
+                null, null, null, null);
     }
 
     public static GeneralResponseDTO forService(String type, String aliasName, String photoUrl, String name,
@@ -117,6 +146,21 @@ public record GeneralResponseDTO(
                 null, locationLabel, null, rating, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, currency, null, null,
-                priceUnit, serviceStatus, serviceMode);
+                null, null, null, null, null, null, null,
+                priceUnit, serviceStatus, serviceMode,
+                null, null, null, null);
+    }
+
+    public static GeneralResponseDTO forAnnouncement(String type, String aliasName, String photoUrl, String name,
+                                                      String description, String locationLabel,
+                                                      String announcementType, String announcementStatus,
+                                                      String expiresAt, String createdAt) {
+        return new GeneralResponseDTO(type, aliasName, photoUrl, name, description,
+                null, locationLabel, null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null,
+                null, null, null, null,
+                null, null, null, null, null, null, null,
+                null, null, null,
+                announcementType, announcementStatus, expiresAt, createdAt);
     }
 }

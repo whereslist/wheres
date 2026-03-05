@@ -55,7 +55,7 @@ public class SearchPresenter {
         }
 
         // Check if this is a product result (must come before place — products may have address/locationLabel set)
-        if ("products".equals(result.type()) || result.price() != null || result.condition() != null || result.productStatus() != null) {
+        if ("products".equals(result.type()) || result.condition() != null || result.productStatus() != null) {
             return GeneralResponseDTO.forProduct(
                     result.type(),
                     result.aliasName(),
@@ -66,7 +66,30 @@ public class SearchPresenter {
                     result.price(),
                     result.currency(),
                     result.condition(),
-                    result.productStatus()
+                    result.productStatus(),
+                    result.productCategory(),
+                    result.productType(),
+                    result.productPriceUnit(),
+                    result.bedrooms(),
+                    result.areaM2(),
+                    result.vehicleYear(),
+                    result.mileageKm()
+            );
+        }
+
+        // Check if this is an announcement result (must come before place — announcements have address set)
+        if ("announcements".equals(result.type()) || result.announcementType() != null || result.announcementStatus() != null) {
+            return GeneralResponseDTO.forAnnouncement(
+                    result.type(),
+                    result.aliasName(),
+                    securePhotoUrl,
+                    result.name(),
+                    result.description(),
+                    result.address(),
+                    result.announcementType(),
+                    result.announcementStatus(),
+                    result.announcementExpiresAt(),
+                    result.announcementCreatedAt()
             );
         }
 

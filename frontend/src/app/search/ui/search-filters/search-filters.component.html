@@ -223,6 +223,27 @@
 
     }
 
+    <!-- Announcement-specific filters (only when type=announcement) -->
+    @if (currentFilter.entityType === 'announcement') {
+
+    <!-- Announcement Type Filter -->
+    <button mat-stroked-button [matMenuTriggerFor]="announcementTypeMenu" class="filter-btn"
+      [class.active]="!!currentFilter.announcementType">
+      <mat-icon>campaign</mat-icon>
+      {{ getSelectedAnnouncementTypeLabel() }}
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    <mat-menu #announcementTypeMenu="matMenu">
+      <button mat-menu-item (click)="onAnnouncementTypeChange('')">{{ 'search.filters.any' | translate }}</button>
+      @for (option of announcementTypeOptions; track option.value) {
+      <button mat-menu-item (click)="onAnnouncementTypeChange(option.value)">
+        {{ option.label }}
+      </button>
+      }
+    </mat-menu>
+
+    }
+
     <!-- Price Range Filter (literal value, for product, service, and place) -->
     @if (currentFilter.entityType === 'product' || currentFilter.entityType === 'place' || currentFilter.entityType ===
     'service') {

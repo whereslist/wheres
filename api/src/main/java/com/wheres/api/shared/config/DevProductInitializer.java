@@ -9,6 +9,7 @@ import com.wheres.api.country.infrastructure.persistence.CountryEntity;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.product.domain.model.PriceUnit;
+import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
 import com.wheres.api.product.domain.model.ProductType;
@@ -234,6 +235,86 @@ public class DevProductInitializer implements CommandLineRunner {
                     null, "steve@avengers.org", false);
         }
 
+        // ——— VEHICLES ———
+        if (tonyAccount != null) {
+            created += createWithCategory(tonyAccount.getId(),
+                    "audi-r8-v10-performance-ts02",
+                    "Audi R8 V10 Performance 2024",
+                    "Nardo Gray, 620 hp, ceramic brakes, carbon interior. 5,000 km only. Like driving a missile with AC.",
+                    "Full dealer maintenance history. Bang & Olufsen sound system. Extended warranty until 2027. Garage-kept at Stark Tower underground parking.",
+                    new BigDecimal("185000.00"), ProductCondition.USED,
+                    ProductCategory.VEHICLES, ProductType.SALE, PriceUnit.TOTAL,
+                    USA, US_NY, new BigDecimal("40.7527"), new BigDecimal("-73.9772"), "Midtown Manhattan, New York, NY, USA",
+                    null, "tony@starkindustries.com", true,
+                    null, null, 2024, 5000);
+        }
+
+        if (fredAccount != null) {
+            created += createWithCategory(fredAccount.getId(),
+                    "mystery-machine-van-fred03",
+                    "Mystery Machine Classic Van 1969",
+                    "The original Mystery Machine! 1969 custom van, psychedelic paint job, runs great. Perfect for road trips and mystery-solving.",
+                    "Engine rebuilt in 2018. New tires last year. Interior has original shag carpet and bench seats. Paint restored to original flower-power scheme. Minor rust on rear wheel wells.",
+                    new BigDecimal("32000.00"), ProductCondition.USED,
+                    ProductCategory.VEHICLES, ProductType.SALE, PriceUnit.TOTAL,
+                    USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
+                    "(11) 98765-0001", null, true,
+                    null, null, 1969, 320000);
+        }
+
+        if (johndoeAccount != null) {
+            created += createWithCategory(johndoeAccount.getId(),
+                    "honda-civic-exl-jd02",
+                    "Honda Civic EXL 2020",
+                    "Honda Civic EXL 2.0, automatic, dark gray, single owner. All revisions done at the official dealer.",
+                    "Leather seats, sunroof, multimedia center with Apple CarPlay. IPVA 2026 paid. No scratches or dents. Runs perfectly.",
+                    new BigDecimal("95000.00"), ProductCondition.USED,
+                    ProductCategory.VEHICLES, ProductType.SALE, PriceUnit.TOTAL,
+                    BRA, BR_SP, new BigDecimal("-23.5505"), new BigDecimal("-46.6333"), "São Paulo, SP, Brasil",
+                    "(11) 99000-0001", null, true,
+                    null, null, 2020, 45000);
+        }
+
+        // ——— REAL ESTATE ———
+        if (uriAccount != null) {
+            created += createWithCategory(uriAccount.getId(),
+                    "studio-furnished-manhattan-uri03",
+                    "Luxury Furnished Studio in Manhattan",
+                    "Bright studio apartment in Midtown, fully furnished, doorman building. Available for long-term rent.",
+                    "15th floor with city view. In-unit washer/dryer. Gym and rooftop access included. 1 block from subway. Utilities not included.",
+                    new BigDecimal("3800.00"), ProductCondition.NEW,
+                    ProductCategory.REAL_ESTATE, ProductType.RENT, PriceUnit.MONTHLY,
+                    USA, US_NY, new BigDecimal("40.7549"), new BigDecimal("-73.9840"), "Midtown, New York, NY, USA",
+                    null, "uri@levine.vc", true,
+                    1, 55, null, null);
+        }
+
+        if (tonyAccount != null) {
+            created += createWithCategory(tonyAccount.getId(),
+                    "stark-tower-penthouse-ts03",
+                    "Stark Tower Penthouse — 4 Bedrooms",
+                    "Top-floor penthouse in Stark Tower. 380 m², floor-to-ceiling windows, private elevator, helipad access. One of a kind.",
+                    "Smart home system by JARVIS (sort of). Italian marble floors, chef's kitchen, 3 en-suite bathrooms. HOA includes 24/7 security and concierge. Helipad usage subject to FAA approval.",
+                    new BigDecimal("12500000.00"), ProductCondition.NEW,
+                    ProductCategory.REAL_ESTATE, ProductType.SALE, PriceUnit.TOTAL,
+                    USA, US_NY, new BigDecimal("40.7527"), new BigDecimal("-73.9772"), "Midtown Manhattan, New York, NY, USA",
+                    null, "tony@starkindustries.com", true,
+                    4, 380, null, null);
+        }
+
+        if (johndoeAccount != null) {
+            created += createWithCategory(johndoeAccount.getId(),
+                    "apto-2q-pinheiros-jd03",
+                    "Apartamento 2 Quartos — Pinheiros",
+                    "Apartamento reformado, 72 m², 2 quartos, 1 vaga. Perto do metrô Faria Lima. Aceita pet.",
+                    "Piso vinílico nos quartos, porcelanato na sala e cozinha. Armários planejados em todos os quartos. Condomínio inclui piscina, academia e salão de festas.",
+                    new BigDecimal("3200.00"), ProductCondition.USED,
+                    ProductCategory.REAL_ESTATE, ProductType.RENT, PriceUnit.MONTHLY,
+                    BRA, BR_SP, new BigDecimal("-23.5667"), new BigDecimal("-46.6914"), "Pinheiros, São Paulo, SP, Brasil",
+                    "(11) 99000-0001", null, true,
+                    2, 72, null, null);
+        }
+
         if (created > 0) {
             logger.info("Created {} new test product(s)", created);
         } else {
@@ -292,6 +373,64 @@ public class DevProductInitializer implements CommandLineRunner {
             productRepository.save(saved);
         }
         logger.info("Created test product: '{}' (@{}) with {} photo(s)", title, ownerAliasName, photoUrls.size());
+        return 1;
+    }
+
+    private int createWithCategory(UUID ownerAccountId,
+                                    String slug, String title, String description,
+                                    String additionalInfo,
+                                    BigDecimal price, ProductCondition condition,
+                                    ProductCategory category, ProductType productType, PriceUnit priceUnit,
+                                    String countryCode, String regionCode,
+                                    BigDecimal lat, BigDecimal lng, String formattedAddress,
+                                    String contactPhone, String contactEmail,
+                                    boolean showSeller,
+                                    Integer bedrooms, Integer areaM2,
+                                    Integer vehicleYear, Integer mileageKm) {
+        if (productRepository.findBySlug(slug).isPresent()) return 0;
+
+        var personOpt = personRepository.findByAccountId(ownerAccountId);
+        if (personOpt.isEmpty()) return 0;
+        Alias ownerAlias = personOpt.get().getAlias();
+        String ownerAliasName = personOpt.get().getAliasName();
+
+        String currency = "BRA".equals(countryCode) ? "BRL" : "USD";
+        Address address = createAddress(countryCode, regionCode, lat, lng, formattedAddress);
+
+        Product product = new Product(
+                null,
+                slug,
+                ownerAccountId,
+                ownerAlias,
+                title,
+                description,
+                additionalInfo,
+                price,
+                currency,
+                productType,
+                priceUnit,
+                category,
+                condition,
+                ProductStatus.ACTIVE,
+                null,
+                address,
+                contactPhone,
+                contactEmail,
+                showSeller,
+                true,
+                null,
+                null,
+                null, 0L, false, null,
+                bedrooms, areaM2, vehicleYear, mileageKm
+        );
+
+        Product saved = productRepository.save(product);
+        java.util.List<String> photoUrls = DevSeedFileHelper.moveAliasFilesToId("products", slug, saved.getId(), "photos");
+        if (!photoUrls.isEmpty()) {
+            saved.setPhotoUrls(photoUrls);
+            productRepository.save(saved);
+        }
+        logger.info("Created test product: '{}' (@{}) [{}] with {} photo(s)", title, ownerAliasName, category, photoUrls.size());
         return 1;
     }
 

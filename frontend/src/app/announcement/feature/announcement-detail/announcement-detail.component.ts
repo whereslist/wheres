@@ -68,4 +68,24 @@ export class AnnouncementDetailComponent implements OnInit {
     get statusKey(): string {
         return 'announcement.status.' + (this.announcement()?.status?.toLowerCase() ?? 'active');
     }
+
+    get typeBadgeClass(): string {
+        switch (this.announcement()?.announcementType) {
+            case 'OFFERING': return 'badge-offering';
+            case 'LOOKING_FOR': return 'badge-looking-for';
+            case 'LOST_AND_FOUND': return 'badge-lost-and-found';
+            case 'COMMUNITY': return 'badge-community';
+            default: return 'badge-community';
+        }
+    }
+
+    get accentColor(): string {
+        switch (this.announcement()?.announcementType) {
+            case 'OFFERING': return '#2e7d32';
+            case 'LOOKING_FOR': return '#1565c0';
+            case 'LOST_AND_FOUND': return '#e65100';
+            case 'COMMUNITY': return '#7b1fa2';
+            default: return '#7b1fa2';
+        }
+    }
 }

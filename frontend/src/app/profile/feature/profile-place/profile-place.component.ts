@@ -16,6 +16,9 @@ import { ProductCardComponent } from '../../../product/ui/product-card/product-c
 import { ServiceApiService } from '../../../service/data-access/service-api.service';
 import { ServiceResponse } from '../../../service/data-access/model/service.model';
 import { ServiceCardComponent } from '../../../service/ui/service-card/service-card.component';
+import { AnnouncementService } from '../../../announcement/data-access/announcement.service';
+import { AnnouncementResponse } from '../../../announcement/data-access/model/announcement.model';
+import { AnnouncementCardComponent } from '../../../announcement/ui/announcement-card/announcement-card.component';
 
 import { ProfileComponent } from "../../ui/profile/profile.component";
 import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
@@ -32,6 +35,7 @@ import { TranslateModule } from '@ngx-translate/core';
     RatingSnippetComponent,
     ProductCardComponent,
     ServiceCardComponent,
+    AnnouncementCardComponent,
     TranslateModule
   ],
   templateUrl: './profile-place.component.html',
@@ -43,6 +47,7 @@ export class ProfilePlaceComponent implements OnInit {
   private placeService = inject(PlaceService);
   private productService = inject(ProductService);
   private serviceApi = inject(ServiceApiService);
+  private announcementService = inject(AnnouncementService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
@@ -64,7 +69,7 @@ export class ProfilePlaceComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Review, ProfileTooth.Event, ProfileTooth.Product, ProfileTooth.Service],
+    panels: [ProfileTooth.Review, ProfileTooth.Event, ProfileTooth.Product, ProfileTooth.Service, ProfileTooth.Announcement],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,
@@ -138,5 +143,9 @@ export class ProfilePlaceComponent implements OnInit {
 
   fetchServicesFn = (page: number, size: number): Observable<PageModel<ServiceResponse>> => {
     return this.serviceApi.getByOwner(this.aliasName, page, size);
+  }
+
+  fetchAnnouncementsFn = (page: number, size: number): Observable<PageModel<AnnouncementResponse>> => {
+    return this.announcementService.getByOwner(this.aliasName, page, size);
   }
 }

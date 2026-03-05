@@ -62,6 +62,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                                  String eventType, String timeFilter,
                                  String condition, Double minPrice, Double maxPrice, String currency,
                                  String serviceMode,
+                                 String announcementType,
                                  BigDecimal lat, BigDecimal lon, Double radiusKm) throws IOException {
         // Determine which indices to search
         List<String> indicesToSearch = resolveIndices(type);
@@ -178,6 +179,17 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             totalHits = results.size();
         }
 
+        // Apply announcement-specific filters (announcementType)
+        boolean hasAnnouncementFilters = (announcementType != null && !announcementType.isEmpty());
+        if (hasAnnouncementFilters) {
+            int beforeCount = results.size();
+            results = results.stream()
+                    .filter(result -> filterByAnnouncementCriteria(result, announcementType))
+                    .toList();
+            log.debug("Announcement filtered results: {} -> {} (removed {})", beforeCount, results.size(), beforeCount - results.size());
+            totalHits = results.size();
+        }
+
         // Apply geo pagination after all filters
         if (hasGeoFilter) {
             int startIndex = page * PAGE_SIZE;
@@ -222,6 +234,14 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             if (maxPrice != null && result.price() > maxPrice) return false;
         }
 
+        return true;
+    }
+
+    private boolean filterByAnnouncementCriteria(SearchResult result, String announcementType) {
+        if (!"announcements".equals(result.type())) return false;
+        if (announcementType != null && !announcementType.isEmpty()) {
+            if (result.announcementType() == null || !result.announcementType().equalsIgnoreCase(announcementType)) return false;
+        }
         return true;
     }
 
@@ -366,7 +386,14 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             }
             if ("products".equals(type)) {
                 return SearchResult.forProduct(type, sr.aliasName(), sr.photoUrl(), sr.name(),
-                        sr.description(), sr.address(), sr.price(), sr.currency(), sr.condition(), sr.productStatus());
+                        sr.description(), sr.address(), sr.price(), sr.currency(), sr.condition(), sr.productStatus(),
+                        sr.productCategory(), sr.productType(), sr.productPriceUnit(),
+                        sr.bedrooms(), sr.areaM2(), sr.vehicleYear(), sr.mileageKm());
+            }
+            if ("announcements".equals(type)) {
+                return SearchResult.forAnnouncement(type, sr.aliasName(), sr.photoUrl(), sr.name(),
+                        sr.description(), sr.address(), sr.announcementType(), sr.announcementStatus(),
+                        sr.announcementExpiresAt(), sr.announcementCreatedAt());
             }
             if (sr.startDate() != null || sr.placeName() != null || sr.isHappening() != null) {
                 return SearchResult.forEvent(type, sr.aliasName(), sr.photoUrl(), sr.name(),

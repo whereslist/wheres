@@ -5,6 +5,11 @@ import com.wheres.api.announcement.domain.entity.Announcement;
 import com.wheres.api.announcementDocument.domain.entity.AnnouncementDocument;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+
 @Component
 public class AnnouncementDocumentMapper {
 
@@ -31,7 +36,15 @@ public class AnnouncementDocumentMapper {
                 announcement.getStatus() != null ? announcement.getStatus().name() : null,
                 announcement.getAddressFormatted(),
                 latitude,
-                longitude
+                longitude,
+                formatInstant(announcement.getExpiresAt()),
+                formatInstant(announcement.getCreatedAt())
         );
+    }
+
+    private String formatInstant(Instant instant) {
+        if (instant == null) return null;
+        return LocalDateTime.ofInstant(instant, ZoneOffset.UTC)
+                .format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
     }
 }

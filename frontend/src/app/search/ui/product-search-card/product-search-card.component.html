@@ -7,21 +7,64 @@
     <div class="product-quick-info">
       @if (price != null) {
       <span class="product-price">
-        {{ price | currency:currency:'symbol':'1.0-2' }}
+        {{ price | currency:currency:'symbol':'1.0-2' }}{{ priceUnitSuffix }}
       </span>
       } @else {
       <span class="product-price negotiable">{{ 'product.noPrice' | translate }}</span>
       }
-      @if (condition) {
+      @if (showTypeBadge) {
+      <span class="type-badge">
+        {{ productTypeKey | translate }}
+      </span>
+      }
+      @if (showCondition) {
       <span class="condition-badge" [class.new]="condition === 'NEW'">
         {{ conditionKey | translate }}
       </span>
       }
     </div>
+    @if (isRealEstate && (bedrooms != null || areaM2 != null)) {
+    <div class="category-info">
+      @if (bedrooms != null) {
+      <span class="detail-chip">
+        <mat-icon>bed</mat-icon>
+        {{ bedrooms }}
+      </span>
+      }
+      @if (areaM2 != null) {
+      <span class="detail-chip">
+        <mat-icon>square_foot</mat-icon>
+        {{ areaM2 }}m&sup2;
+      </span>
+      }
+    </div>
+    }
+    @if (isVehicle && (vehicleYear != null || mileageKm != null)) {
+    <div class="category-info">
+      @if (vehicleYear != null) {
+      <span class="detail-chip">
+        <mat-icon>calendar_today</mat-icon>
+        {{ vehicleYear }}
+      </span>
+      }
+      @if (mileageKm != null) {
+      <span class="detail-chip">
+        <mat-icon>speed</mat-icon>
+        {{ mileageKm | number }} km
+      </span>
+      }
+    </div>
+    }
     @if (isSold) {
     <span class="status-badge sold">
       <mat-icon>sell</mat-icon>
       {{ 'product.status.sold' | translate }}
+    </span>
+    }
+    @if (isPaused) {
+    <span class="status-badge paused">
+      <mat-icon>pause_circle</mat-icon>
+      {{ 'product.status.paused' | translate }}
     </span>
     }
   </div>

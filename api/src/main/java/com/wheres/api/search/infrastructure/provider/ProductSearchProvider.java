@@ -26,6 +26,30 @@ public class ProductSearchProvider implements SearchProvider<SearchResult> {
             price = ((Number) priceObj).doubleValue();
         }
 
+        Integer bedrooms = null;
+        Object bedroomsObj = source.get("bedrooms");
+        if (bedroomsObj instanceof Number) {
+            bedrooms = ((Number) bedroomsObj).intValue();
+        }
+
+        Integer areaM2 = null;
+        Object areaObj = source.get("areaM2");
+        if (areaObj instanceof Number) {
+            areaM2 = ((Number) areaObj).intValue();
+        }
+
+        Integer vehicleYear = null;
+        Object yearObj = source.get("vehicleYear");
+        if (yearObj instanceof Number) {
+            vehicleYear = ((Number) yearObj).intValue();
+        }
+
+        Integer mileageKm = null;
+        Object mileageObj = source.get("mileageKm");
+        if (mileageObj instanceof Number) {
+            mileageKm = ((Number) mileageObj).intValue();
+        }
+
         return SearchResult.forProduct(
                 INDEX_NAME,
                 (String) source.get("slug"),
@@ -36,7 +60,14 @@ public class ProductSearchProvider implements SearchProvider<SearchResult> {
                 price,
                 (String) source.get("currency"),
                 (String) source.get("condition"),
-                (String) source.get("status")
+                (String) source.get("status"),
+                (String) source.get("category"),
+                (String) source.get("productType"),
+                (String) source.get("priceUnit"),
+                bedrooms,
+                areaM2,
+                vehicleYear,
+                mileageKm
         );
     }
 }

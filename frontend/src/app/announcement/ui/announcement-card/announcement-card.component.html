@@ -1,0 +1,34 @@
+<a class="announcement-card" [routerLink]="['/a', announcement.slug]">
+    <div class="card-photo">
+        @if (photoUrl) {
+        <img [src]="photoUrl" [alt]="announcement.title" />
+        } @else {
+        <app-avatar [name]="announcement.title" width="100%" height="100%" borderRadius="0"></app-avatar>
+        }
+        @if (isResolved) {
+        <div class="status-overlay resolved">
+            <span>{{ 'announcement.status.resolved' | translate }}</span>
+        </div>
+        }
+        @if (isExpired) {
+        <div class="status-overlay expired">
+            <span>{{ 'announcement.status.expired' | translate }}</span>
+        </div>
+        }
+    </div>
+
+    <div class="card-info">
+        <p class="card-title">{{ announcement.title }}</p>
+
+        <div class="card-meta">
+            <span class="type-badge" [attr.data-type]="announcement.announcementType">
+                <mat-icon>{{ typeIcon }}</mat-icon>
+                {{ typeKey | translate }}
+            </span>
+        </div>
+
+        @if (announcement.addressFormatted) {
+        <p class="card-location">{{ announcement.addressFormatted }}</p>
+        }
+    </div>
+</a>

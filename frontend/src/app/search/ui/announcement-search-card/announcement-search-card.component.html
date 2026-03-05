@@ -1,27 +1,34 @@
-<app-search-card-base [result]="result" [compact]="compact" [showPreviewButton]="showPreview"
+<app-search-card-base [result]="result" [compact]="compact" [showPreviewButton]="false"
     [entityColor]="announcementColor" [showAlias]="false" [showEntityBadge]="showEntityBadge"
-    (cardClick)="onCardClick($event)" (previewClick)="onPreviewClick($event)">
+    (cardClick)="onCardClick($event)">
 
-    <!-- Announcement-specific details -->
-    <div card-details class="announcement-details">
-        <div class="announcement-quick-info">
-            @if (announcementType) {
-            <span class="type-badge" [attr.data-type]="announcementType">
-                {{ typeKey | translate }}
-            </span>
+    <div card-details class="classified-details">
+        <!-- Type Badge -->
+        @if (announcementType) {
+        <span class="type-badge" [ngClass]="typeBadgeClass">
+            {{ typeKey | translate }}
+        </span>
+        }
+
+        <!-- Location -->
+        @if (result.address) {
+        <div class="classified-location">
+            <mat-icon>place</mat-icon>
+            <span>{{ result.address }}</span>
+        </div>
+        }
+
+        <!-- Date + Status row -->
+        <div class="classified-meta">
+            @if (createdAt) {
+            <span class="classified-date">{{ createdAt | date:'shortDate' }}</span>
+            }
+            @if (isResolved) {
+            <span class="classified-status resolved">{{ 'announcement.status.resolved' | translate }}</span>
+            }
+            @if (isExpired) {
+            <span class="classified-status expired">{{ 'announcement.status.expired' | translate }}</span>
             }
         </div>
-        @if (isResolved) {
-        <span class="status-badge resolved">
-            <mat-icon>check_circle</mat-icon>
-            {{ 'announcement.status.resolved' | translate }}
-        </span>
-        }
-        @if (isExpired) {
-        <span class="status-badge expired">
-            <mat-icon>schedule</mat-icon>
-            {{ 'announcement.status.expired' | translate }}
-        </span>
-        }
     </div>
 </app-search-card-base>

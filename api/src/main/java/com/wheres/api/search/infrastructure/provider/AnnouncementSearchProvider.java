@@ -28,7 +28,9 @@ public class AnnouncementSearchProvider implements SearchProvider<SearchResult> 
                 (String) source.get("description"),
                 (String) source.get("locationLabel"),
                 (String) source.get("announcementType"),
-                (String) source.get("status")
+                (String) source.get("status"),
+                (String) source.get("expiresAt"),
+                (String) source.get("createdAt")
         );
     }
 }

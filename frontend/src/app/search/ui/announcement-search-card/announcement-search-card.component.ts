@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
@@ -11,6 +11,7 @@ import { SearchCardBaseComponent } from '../search-card-base/search-card-base.co
         CommonModule,
         TranslateModule,
         MatIconModule,
+        DatePipe,
         SearchCardBaseComponent
     ],
     templateUrl: './announcement-search-card.component.html',
@@ -35,8 +36,26 @@ export class AnnouncementSearchCardComponent {
         return (this.result as any)?.announcementStatus;
     }
 
+    get expiresAt(): string | undefined {
+        return (this.result as any)?.announcementExpiresAt;
+    }
+
+    get createdAt(): string | undefined {
+        return (this.result as any)?.announcementCreatedAt;
+    }
+
     get typeKey(): string {
         return 'announcement.type.' + (this.announcementType?.toLowerCase() ?? 'community');
+    }
+
+    get typeBadgeClass(): string {
+        switch (this.announcementType) {
+            case 'OFFERING': return 'badge-offering';
+            case 'LOOKING_FOR': return 'badge-looking-for';
+            case 'LOST_AND_FOUND': return 'badge-lost-and-found';
+            case 'COMMUNITY': return 'badge-community';
+            default: return 'badge-community';
+        }
     }
 
     get isResolved(): boolean {
@@ -45,6 +64,11 @@ export class AnnouncementSearchCardComponent {
 
     get isExpired(): boolean {
         return this.announcementStatus === 'EXPIRED';
+    }
+
+    get isExpiresAtPast(): boolean {
+        if (!this.expiresAt) return false;
+        return new Date(this.expiresAt) < new Date();
     }
 
     onCardClick(result: GeneralResponseDto): void {

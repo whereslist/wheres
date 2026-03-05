@@ -7,57 +7,61 @@
     <!-- 3. O @switch reage ao Signal do painel ativo, que vem do state -->
     @switch (profileState.activePanel()) {
 
-      @case (ProfileTooth.Product) {
-        <app-profile-panel-loader
-          [panelType]="ProfileTooth.Product"
-          [fetchDataFn]="fetchProductsFn">
-          <ng-template #item let-product>
-            <app-product-card [product]="product"></app-product-card>
-          </ng-template>
-        </app-profile-panel-loader>
-      }
+    @case (ProfileTooth.Product) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Product" [fetchDataFn]="fetchProductsFn">
+      <ng-template #item let-product>
+        <app-product-card [product]="product"></app-product-card>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
 
-      @case (ProfileTooth.Service) {
-        <app-profile-panel-loader
-          [panelType]="ProfileTooth.Service"
-          [fetchDataFn]="fetchServicesFn">
-          <ng-template #item let-service>
-            <app-service-card [service]="service"></app-service-card>
-          </ng-template>
-        </app-profile-panel-loader>
-      }
+    @case (ProfileTooth.Service) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Service" [fetchDataFn]="fetchServicesFn">
+      <ng-template #item let-service>
+        <app-service-card [service]="service"></app-service-card>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
 
-      @case (ProfileTooth.Review) {
-        <div class="reviews-preview">
-          <app-rating-snippet [reviewSummary]="profileState.data()?.reviewSummary"></app-rating-snippet>
-          @if (reviewsLoading() && previewReviews().length === 0) {
-            <div class="reviews-loading">
-              <span>{{ 'review.loading' | translate }}</span>
-            </div>
-          } @else if (previewReviews().length === 0) {
-            <div class="reviews-empty">
-              <span>{{ 'review.empty' | translate }}</span>
-            </div>
-          } @else {
-            @for (review of previewReviews(); track review.id) {
-              <app-review-card [review]="review"></app-review-card>
-            }
-            @if (totalReviews() > REVIEW_PREVIEW_COUNT) {
-              <button class="see-all-reviews" (click)="navigateToAllReviews()">
-                {{ 'review.seeAll' | translate:{ count: totalReviews() } }} &rarr;
-              </button>
-            }
-          }
-        </div>
+    @case (ProfileTooth.Review) {
+    <div class="reviews-preview">
+      <app-rating-snippet [reviewSummary]="profileState.data()?.reviewSummary"></app-rating-snippet>
+      @if (reviewsLoading() && previewReviews().length === 0) {
+      <div class="reviews-loading">
+        <span>{{ 'review.loading' | translate }}</span>
+      </div>
+      } @else if (previewReviews().length === 0) {
+      <div class="reviews-empty">
+        <span>{{ 'review.empty' | translate }}</span>
+      </div>
+      } @else {
+      @for (review of previewReviews(); track review.id) {
+      <app-review-card [review]="review"></app-review-card>
       }
+      @if (totalReviews() > REVIEW_PREVIEW_COUNT) {
+      <button class="see-all-reviews" (click)="navigateToAllReviews()">
+        {{ 'review.seeAll' | translate:{ count: totalReviews() } }} &rarr;
+      </button>
+      }
+      }
+    </div>
+    }
 
-      @case (ProfileTooth.Event) {
-        <app-profile-panel-loader [panelType]="ProfileTooth.Event">
-          <ng-template #item let-event>
-            <div class="mock-card">Evento: {{ event.name }}</div>
-          </ng-template>
-        </app-profile-panel-loader>
-      }
+    @case (ProfileTooth.Event) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Event">
+      <ng-template #item let-event>
+        <div class="mock-card">Evento: {{ event.name }}</div>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
+
+    @case (ProfileTooth.Announcement) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Announcement" [fetchDataFn]="fetchAnnouncementsFn">
+      <ng-template #item let-announcement>
+        <app-announcement-card [announcement]="announcement"></app-announcement-card>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
 
     }
   </div>

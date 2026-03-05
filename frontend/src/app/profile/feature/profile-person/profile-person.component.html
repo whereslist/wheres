@@ -4,23 +4,27 @@
     @switch (profileState.activePanel()) {
 
     @case (ProfileTooth.Product) {
-      <app-profile-panel-loader
-        [panelType]="ProfileTooth.Product"
-        [fetchDataFn]="fetchProductsFn">
-        <ng-template #item let-product>
-          <app-product-card [product]="product"></app-product-card>
-        </ng-template>
-      </app-profile-panel-loader>
+    <app-profile-panel-loader [panelType]="ProfileTooth.Product" [fetchDataFn]="fetchProductsFn">
+      <ng-template #item let-product>
+        <app-product-card [product]="product"></app-product-card>
+      </ng-template>
+    </app-profile-panel-loader>
     }
 
     @case (ProfileTooth.Service) {
-      <app-profile-panel-loader
-        [panelType]="ProfileTooth.Service"
-        [fetchDataFn]="fetchServicesFn">
-        <ng-template #item let-service>
-          <app-service-card [service]="service"></app-service-card>
-        </ng-template>
-      </app-profile-panel-loader>
+    <app-profile-panel-loader [panelType]="ProfileTooth.Service" [fetchDataFn]="fetchServicesFn">
+      <ng-template #item let-service>
+        <app-service-card [service]="service"></app-service-card>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
+
+    @case (ProfileTooth.Announcement) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Announcement" [fetchDataFn]="fetchAnnouncementsFn">
+      <ng-template #item let-announcement>
+        <app-announcement-card [announcement]="announcement"></app-announcement-card>
+      </ng-template>
+    </app-profile-panel-loader>
     }
 
     @case (ProfileTooth.Agenda) {
@@ -41,10 +45,10 @@
 
         <!-- Mode selector -->
         <div class="agenda-mode-selector">
-          <button class="agenda-mode-btn" [class.active]="newItemMode() === 'event'"
-            (click)="onModeChange('event')">{{ 'agenda.mode.event' | translate }}</button>
-          <button class="agenda-mode-btn" [class.active]="newItemMode() === 'place'"
-            (click)="onModeChange('place')">{{ 'agenda.mode.place' | translate }}</button>
+          <button class="agenda-mode-btn" [class.active]="newItemMode() === 'event'" (click)="onModeChange('event')">{{
+            'agenda.mode.event' | translate }}</button>
+          <button class="agenda-mode-btn" [class.active]="newItemMode() === 'place'" (click)="onModeChange('place')">{{
+            'agenda.mode.place' | translate }}</button>
           <button class="agenda-mode-btn" [class.active]="newItemMode() === 'external'"
             (click)="onModeChange('external')">{{ 'agenda.mode.external' | translate }}</button>
         </div>
@@ -60,8 +64,7 @@
           <input class="agenda-form-input" type="text" autocomplete="off"
             [placeholder]="(newItemMode() === 'event' ? 'agenda.form.searchEvent' : 'agenda.form.searchPlace') | translate"
             [ngModel]="searchQuery()" (ngModelChange)="onSearchQueryChange($event)"
-            (focus)="showSearchResults.set(searchResults().length > 0)"
-            (blur)="onSearchBlur()" />
+            (focus)="showSearchResults.set(searchResults().length > 0)" (blur)="onSearchBlur()" />
           }
           @if (isSearching()) {
           <div class="agenda-search-dropdown">
@@ -94,24 +97,22 @@
         }
 
         @if (newItemMode() === 'external') {
-        <input class="agenda-form-input" type="text"
-          [placeholder]="'agenda.form.titlePlaceholder' | translate"
+        <input class="agenda-form-input" type="text" [placeholder]="'agenda.form.titlePlaceholder' | translate"
           [ngModel]="newItemTitle()" (ngModelChange)="newItemTitle.set($event)" />
-        <input class="agenda-form-input" type="text"
-          [placeholder]="'agenda.form.locationPlaceholder' | translate"
+        <input class="agenda-form-input" type="text" [placeholder]="'agenda.form.locationPlaceholder' | translate"
           [ngModel]="newItemLocationName()" (ngModelChange)="newItemLocationName.set($event)" />
         }
 
         <div class="agenda-form-datetime">
-          <input class="agenda-form-input" type="date"
-            [ngModel]="newItemDate()" (ngModelChange)="newItemDate.set($event)" />
-          <input class="agenda-form-input" type="time"
-            [ngModel]="newItemStartTime()" (ngModelChange)="newItemStartTime.set($event)" />
+          <input class="agenda-form-input" type="date" [ngModel]="newItemDate()"
+            (ngModelChange)="newItemDate.set($event)" />
+          <input class="agenda-form-input" type="time" [ngModel]="newItemStartTime()"
+            (ngModelChange)="newItemStartTime.set($event)" />
         </div>
 
         <textarea class="agenda-form-input agenda-form-textarea"
-          [placeholder]="'agenda.form.notesPlaceholder' | translate"
-          [ngModel]="newItemNotes()" (ngModelChange)="newItemNotes.set($event)" rows="2"></textarea>
+          [placeholder]="'agenda.form.notesPlaceholder' | translate" [ngModel]="newItemNotes()"
+          (ngModelChange)="newItemNotes.set($event)" rows="2"></textarea>
 
         <div class="agenda-form-actions">
           <button class="agenda-btn-save" (click)="submitAgendaItem()" [disabled]="isSavingItem() || !canSubmit">

@@ -44,9 +44,20 @@ public record SearchResult(
         String serviceStatus,
         String serviceMode,
 
+        // Product-category-specific fields (optional)
+        String productCategory,
+        String productType,
+        String productPriceUnit,
+        Integer bedrooms,
+        Integer areaM2,
+        Integer vehicleYear,
+        Integer mileageKm,
+
         // Announcement-specific fields (optional)
         String announcementType,
-        String announcementStatus
+        String announcementStatus,
+        String announcementExpiresAt,
+        String announcementCreatedAt
 ) {
     public SearchResult(String type, String aliasName, String photoUrl, String name, String description) {
         this(type, aliasName, photoUrl, name, description,
@@ -54,7 +65,8 @@ public record SearchResult(
                 null, null, null, null, null, null,
                 null, null, null, null,
                 null, null, null,
-                null, null);
+                null, null, null, null, null, null, null,
+                null, null, null, null);
     }
 
     public static SearchResult forPlace(String type, String aliasName, String photoUrl, String name,
@@ -68,7 +80,8 @@ public record SearchResult(
                 null, null, null, null, followerCount, null,
                 null, null, null, null,
                 null, null, null,
-                null, null);
+                null, null, null, null, null, null, null,
+                null, null, null, null);
     }
 
     public static SearchResult forEvent(String type, String aliasName, String photoUrl, String name,
@@ -79,7 +92,8 @@ public record SearchResult(
                 startDate, eventType, placeName, isHappening, followerCount, null,
                 null, null, null, null,
                 null, null, null,
-                null, null);
+                null, null, null, null, null, null, null,
+                null, null, null, null);
     }
 
     public static SearchResult forPerson(String type, String aliasName, String photoUrl, String name,
@@ -89,18 +103,22 @@ public record SearchResult(
                 null, null, null, null, followerCount, followingCount,
                 null, null, null, null,
                 null, null, null,
-                null, null);
+                null, null, null, null, null, null, null,
+                null, null, null, null);
     }
 
     public static SearchResult forProduct(String type, String aliasName, String photoUrl, String name,
                                            String description, String locationLabel, Double price,
-                                           String currency, String condition, String productStatus) {
+                                           String currency, String condition, String productStatus,
+                                           String productCategory, String productType, String productPriceUnit,
+                                           Integer bedrooms, Integer areaM2, Integer vehicleYear, Integer mileageKm) {
         return new SearchResult(type, aliasName, photoUrl, name, description,
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, currency, condition, productStatus,
                 null, null, null,
-                null, null);
+                productCategory, productType, productPriceUnit, bedrooms, areaM2, vehicleYear, mileageKm,
+                null, null, null, null);
     }
 
     public static SearchResult forService(String type, String aliasName, String photoUrl, String name,
@@ -111,7 +129,8 @@ public record SearchResult(
                 null, null, null, null, null, null,
                 price, currency, null, null,
                 priceUnit, serviceStatus, serviceMode,
-                null, null);
+                null, null, null, null, null, null, null,
+                null, null, null, null);
     }
 
     public static SearchResult forService(String type, String aliasName, String photoUrl, String name,
@@ -122,17 +141,20 @@ public record SearchResult(
                 null, null, null, null, null, null,
                 price, currency, null, null,
                 priceUnit, serviceStatus, serviceMode,
-                null, null);
+                null, null, null, null, null, null, null,
+                null, null, null, null);
     }
 
     public static SearchResult forAnnouncement(String type, String aliasName, String photoUrl, String name,
                                                 String description, String locationLabel,
-                                                String announcementType, String announcementStatus) {
+                                                String announcementType, String announcementStatus,
+                                                String expiresAt, String createdAt) {
         return new SearchResult(type, aliasName, photoUrl, name, description,
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 null, null, null, null,
                 null, null, null,
-                announcementType, announcementStatus);
+                null, null, null, null, null, null, null,
+                announcementType, announcementStatus, expiresAt, createdAt);
     }
 }

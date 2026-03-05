@@ -369,6 +369,7 @@
       "productType": "Tipo",
       "condition": "Condição",
       "serviceMode": "Modalidade",
+      "announcementType": "Tipo",
       "priceRange": {
         "label": "Faixa de preço",
         "min": "Mínimo",
@@ -744,7 +745,7 @@
     "postedOn": "Publicado em",
     "expiresAt": "Expira em",
     "description": "Descrição",
-    "contact": "Contato",
+    "contact": "Como entrar em contato",
     "viewAuthor": "Ver autor",
     "notFound": "Anúncio não encontrado",
     "back": "Voltar",

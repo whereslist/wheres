@@ -23,6 +23,7 @@ public interface SearchGateway {
                          String eventType, String timeFilter,
                          String condition, Double minPrice, Double maxPrice, String currency,
                          String serviceMode,
+                         String announcementType,
                          BigDecimal lat, BigDecimal lon, Double radiusKm) throws IOException;
 
     SearchPlacesResults searchPlaces(String query, int page) throws IOException;

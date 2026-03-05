@@ -26,4 +26,6 @@ public class AnnouncementDocument {
     private String locationLabel;
     private Double latitude;
     private Double longitude;
+    private String expiresAt;
+    private String createdAt;
 }

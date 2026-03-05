@@ -369,6 +369,7 @@
       "productType": "Type",
       "condition": "Condition",
       "serviceMode": "Modality",
+      "announcementType": "Type",
       "priceRange": {
         "label": "Price range",
         "min": "Minimum",
@@ -745,7 +746,7 @@
     "postedOn": "Posted on",
     "expiresAt": "Expires at",
     "description": "Description",
-    "contact": "Contact",
+    "contact": "How to get in touch",
     "viewAuthor": "View author",
     "notFound": "Announcement not found",
     "back": "Back",

@@ -71,7 +71,7 @@
 
 .results-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 16px;
 }
 
@@ -114,4 +114,19 @@
     font-size: 13px;
     color: #9aa0a6;
     margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+    .announcements-search-container {
+        padding: 12px 16px;
+    }
+
+    .compact-search {
+        max-width: none;
+    }
+
+    .results-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+    }
 }

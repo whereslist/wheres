@@ -28,4 +28,11 @@ public class ProductDocument {
     private String locationLabel;
     private Double latitude;
     private Double longitude;
+    private String category;     // GENERAL | ELECTRONICS | VEHICLES | REAL_ESTATE | etc.
+    private String productType;  // SALE | RENT | OFFER
+    private String priceUnit;    // TOTAL | MONTHLY | DAILY | HOURLY
+    private Integer bedrooms;
+    private Integer areaM2;
+    private Integer vehicleYear;
+    private Integer mileageKm;
 }
