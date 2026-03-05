@@ -2,6 +2,7 @@ package com.wheres.api.product.application.dto;
 
 import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.product.domain.model.DeliveryType;
+import com.wheres.api.product.domain.model.Furnished;
 import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductCondition;
@@ -35,5 +36,9 @@ public record UpdateProductRequestDTO(
         Integer bedrooms,
         Integer areaM2,
         Integer vehicleYear,
-        Integer mileageKm
+        Integer mileageKm,
+        Integer bathrooms,
+        Boolean petFriendly,
+        Furnished furnished,
+        Integer parkingSpots
 ) {}

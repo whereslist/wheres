@@ -65,8 +65,16 @@ export class ProductSearchCardComponent {
     return (this.result as any)?.bedrooms;
   }
 
+  get bathrooms(): number | undefined {
+    return (this.result as any)?.bathrooms;
+  }
+
   get areaM2(): number | undefined {
     return (this.result as any)?.areaM2;
+  }
+
+  get parkingSpots(): number | undefined {
+    return (this.result as any)?.parkingSpots;
   }
 
   get vehicleYear(): number | undefined {

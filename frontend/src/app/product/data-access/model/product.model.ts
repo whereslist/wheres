@@ -6,6 +6,7 @@ export type ProductType = 'SALE' | 'RENT' | 'OFFER';
 export type PriceUnit = 'TOTAL' | 'MONTHLY' | 'DAILY' | 'HOURLY';
 export type DeliveryType = 'PICKUP' | 'DELIVERY' | 'BOTH';
 export type ProductCategory = 'GENERAL' | 'ELECTRONICS' | 'VEHICLES' | 'REAL_ESTATE' | 'CLOTHING' | 'FURNITURE' | 'SPORTS' | 'BOOKS_MEDIA' | 'TOOLS' | 'FOOD';
+export type Furnished = 'FURNISHED' | 'UNFURNISHED' | 'SEMI_FURNISHED';
 
 export interface PriceDto {
   price: number;
@@ -56,6 +57,10 @@ export interface ProductResponse {
   areaM2?: number;
   vehicleYear?: number;
   mileageKm?: number;
+  bathrooms?: number;
+  petFriendly?: boolean;
+  furnished?: Furnished;
+  parkingSpots?: number;
 }
 
 export interface CreateProductDto {
@@ -81,6 +86,10 @@ export interface CreateProductDto {
   areaM2?: number;
   vehicleYear?: number;
   mileageKm?: number;
+  bathrooms?: number;
+  petFriendly?: boolean;
+  furnished?: Furnished;
+  parkingSpots?: number;
 }
 
 export interface UpdateProductDto {
@@ -108,4 +117,8 @@ export interface UpdateProductDto {
   areaM2?: number;
   vehicleYear?: number;
   mileageKm?: number;
+  bathrooms?: number;
+  petFriendly?: boolean;
+  furnished?: Furnished;
+  parkingSpots?: number;
 }

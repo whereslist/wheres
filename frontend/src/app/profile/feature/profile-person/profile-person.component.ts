@@ -118,7 +118,7 @@ export class ProfilePersonComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Product, ProfileTooth.Service, ProfileTooth.Event, ProfileTooth.Announcement, ProfileTooth.Agenda],
+    panels: [ProfileTooth.Item, ProfileTooth.Service, ProfileTooth.Event, ProfileTooth.Announcement, ProfileTooth.Agenda],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true

@@ -105,7 +105,8 @@ public class CreateProductUseCase {
                 dto.photoUrls(),
                 null,
                 null, 0L, dto.negotiable() != null && dto.negotiable(), dto.deliveryType(),
-                null, null, null, null
+                dto.bedrooms(), dto.areaM2(), dto.vehicleYear(), dto.mileageKm(),
+                dto.bathrooms(), dto.petFriendly(), dto.furnished(), dto.parkingSpots()
         );
 
         Product saved = productRepository.save(product);

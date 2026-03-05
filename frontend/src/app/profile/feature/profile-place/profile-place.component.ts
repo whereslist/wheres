@@ -69,7 +69,7 @@ export class ProfilePlaceComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Review, ProfileTooth.Event, ProfileTooth.Product, ProfileTooth.Service, ProfileTooth.Announcement],
+    panels: [ProfileTooth.Review, ProfileTooth.Event, ProfileTooth.Item, ProfileTooth.Service, ProfileTooth.Announcement],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,

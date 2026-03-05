@@ -92,7 +92,7 @@ export class ProfileEventComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Schedule, ProfileTooth.Product, ProfileTooth.Service, ProfileTooth.Announcement],
+    panels: [ProfileTooth.Schedule, ProfileTooth.Item, ProfileTooth.Service, ProfileTooth.Announcement],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,

@@ -52,6 +52,10 @@ public record SearchResult(
         Integer areaM2,
         Integer vehicleYear,
         Integer mileageKm,
+        Integer bathrooms,
+        Boolean petFriendly,
+        String furnished,
+        Integer parkingSpots,
 
         // Announcement-specific fields (optional)
         String announcementType,
@@ -65,7 +69,7 @@ public record SearchResult(
                 null, null, null, null, null, null,
                 null, null, null, null,
                 null, null, null,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null);
     }
 
@@ -80,7 +84,7 @@ public record SearchResult(
                 null, null, null, null, followerCount, null,
                 null, null, null, null,
                 null, null, null,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null);
     }
 
@@ -92,7 +96,7 @@ public record SearchResult(
                 startDate, eventType, placeName, isHappening, followerCount, null,
                 null, null, null, null,
                 null, null, null,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null);
     }
 
@@ -103,7 +107,7 @@ public record SearchResult(
                 null, null, null, null, followerCount, followingCount,
                 null, null, null, null,
                 null, null, null,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null);
     }
 
@@ -111,13 +115,15 @@ public record SearchResult(
                                            String description, String locationLabel, Double price,
                                            String currency, String condition, String productStatus,
                                            String productCategory, String productType, String productPriceUnit,
-                                           Integer bedrooms, Integer areaM2, Integer vehicleYear, Integer mileageKm) {
+                                           Integer bedrooms, Integer areaM2, Integer vehicleYear, Integer mileageKm,
+                                           Integer bathrooms, Boolean petFriendly, String furnished, Integer parkingSpots) {
         return new SearchResult(type, aliasName, photoUrl, name, description,
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, currency, condition, productStatus,
                 null, null, null,
                 productCategory, productType, productPriceUnit, bedrooms, areaM2, vehicleYear, mileageKm,
+                bathrooms, petFriendly, furnished, parkingSpots,
                 null, null, null, null);
     }
 
@@ -129,7 +135,7 @@ public record SearchResult(
                 null, null, null, null, null, null,
                 price, currency, null, null,
                 priceUnit, serviceStatus, serviceMode,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null);
     }
 
@@ -141,7 +147,7 @@ public record SearchResult(
                 null, null, null, null, null, null,
                 price, currency, null, null,
                 priceUnit, serviceStatus, serviceMode,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null);
     }
 
@@ -154,7 +160,7 @@ public record SearchResult(
                 null, null, null, null, null, null,
                 null, null, null, null,
                 null, null, null,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 announcementType, announcementStatus, expiresAt, createdAt);
     }
 }

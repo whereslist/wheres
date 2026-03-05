@@ -55,23 +55,11 @@
         <!-- Photo — full-width, below header context -->
         @if (announcement()!.photoUrls.length) {
         <div class="photos-section">
-            <div class="main-photo">
-                <img [src]="announcement()!.photoUrls[activePhotoIndex()]" [alt]="announcement()!.title" />
-                <span class="photo-counter">
-                    {{ activePhotoIndex() + 1 }} / {{ announcement()!.photoUrls.length }}
-                </span>
-                @if (announcement()!.status === 'RESOLVED') {
-                <div class="resolved-banner">{{ 'announcement.status.resolved' | translate }}</div>
-                }
-            </div>
-
-            @if (announcement()!.photoUrls.length > 1) {
-            <div class="photo-thumbs">
-                @for (url of announcement()!.photoUrls; track url; let i = $index) {
-                <img [src]="url" [alt]="announcement()!.title" [class.active]="activePhotoIndex() === i"
-                    (click)="activePhotoIndex.set(i)" />
-                }
-            </div>
+            <app-photo-gallery [photos]="announcement()!.photoUrls" [alt]="announcement()!.title"
+                [startIndex]="activePhotoIndex()" (indexChange)="activePhotoIndex.set($event)">
+            </app-photo-gallery>
+            @if (announcement()!.status === 'RESOLVED') {
+            <div class="resolved-banner">{{ 'announcement.status.resolved' | translate }}</div>
             }
         </div>
         }

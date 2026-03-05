@@ -246,7 +246,8 @@ public class DevProductInitializer implements CommandLineRunner {
                     ProductCategory.VEHICLES, ProductType.SALE, PriceUnit.TOTAL,
                     USA, US_NY, new BigDecimal("40.7527"), new BigDecimal("-73.9772"), "Midtown Manhattan, New York, NY, USA",
                     null, "tony@starkindustries.com", true,
-                    null, null, 2024, 5000);
+                    null, null, 2024, 5000,
+                    null, null, null, null);
         }
 
         if (fredAccount != null) {
@@ -259,7 +260,8 @@ public class DevProductInitializer implements CommandLineRunner {
                     ProductCategory.VEHICLES, ProductType.SALE, PriceUnit.TOTAL,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
                     "(11) 98765-0001", null, true,
-                    null, null, 1969, 320000);
+                    null, null, 1969, 320000,
+                    null, null, null, null);
         }
 
         if (johndoeAccount != null) {
@@ -272,7 +274,8 @@ public class DevProductInitializer implements CommandLineRunner {
                     ProductCategory.VEHICLES, ProductType.SALE, PriceUnit.TOTAL,
                     BRA, BR_SP, new BigDecimal("-23.5505"), new BigDecimal("-46.6333"), "São Paulo, SP, Brasil",
                     "(11) 99000-0001", null, true,
-                    null, null, 2020, 45000);
+                    null, null, 2020, 45000,
+                    null, null, null, null);
         }
 
         // ——— REAL ESTATE ———
@@ -286,7 +289,8 @@ public class DevProductInitializer implements CommandLineRunner {
                     ProductCategory.REAL_ESTATE, ProductType.RENT, PriceUnit.MONTHLY,
                     USA, US_NY, new BigDecimal("40.7549"), new BigDecimal("-73.9840"), "Midtown, New York, NY, USA",
                     null, "uri@levine.vc", true,
-                    1, 55, null, null);
+                    1, 55, null, null,
+                    1, false, com.wheres.api.product.domain.model.Furnished.FURNISHED, 0);
         }
 
         if (tonyAccount != null) {
@@ -299,7 +303,8 @@ public class DevProductInitializer implements CommandLineRunner {
                     ProductCategory.REAL_ESTATE, ProductType.SALE, PriceUnit.TOTAL,
                     USA, US_NY, new BigDecimal("40.7527"), new BigDecimal("-73.9772"), "Midtown Manhattan, New York, NY, USA",
                     null, "tony@starkindustries.com", true,
-                    4, 380, null, null);
+                    4, 380, null, null,
+                    3, true, com.wheres.api.product.domain.model.Furnished.FURNISHED, 2);
         }
 
         if (johndoeAccount != null) {
@@ -312,7 +317,8 @@ public class DevProductInitializer implements CommandLineRunner {
                     ProductCategory.REAL_ESTATE, ProductType.RENT, PriceUnit.MONTHLY,
                     BRA, BR_SP, new BigDecimal("-23.5667"), new BigDecimal("-46.6914"), "Pinheiros, São Paulo, SP, Brasil",
                     "(11) 99000-0001", null, true,
-                    2, 72, null, null);
+                    2, 72, null, null,
+                    1, true, com.wheres.api.product.domain.model.Furnished.SEMI_FURNISHED, 1);
         }
 
         if (created > 0) {
@@ -363,6 +369,7 @@ public class DevProductInitializer implements CommandLineRunner {
                 null,
                 null,
                 null, 0L, false, null,
+                null, null, null, null,
                 null, null, null, null
         );
 
@@ -386,7 +393,10 @@ public class DevProductInitializer implements CommandLineRunner {
                                     String contactPhone, String contactEmail,
                                     boolean showSeller,
                                     Integer bedrooms, Integer areaM2,
-                                    Integer vehicleYear, Integer mileageKm) {
+                                    Integer vehicleYear, Integer mileageKm,
+                                    Integer bathrooms, Boolean petFriendly,
+                                    com.wheres.api.product.domain.model.Furnished furnished,
+                                    Integer parkingSpots) {
         if (productRepository.findBySlug(slug).isPresent()) return 0;
 
         var personOpt = personRepository.findByAccountId(ownerAccountId);
@@ -421,7 +431,8 @@ public class DevProductInitializer implements CommandLineRunner {
                 null,
                 null,
                 null, 0L, false, null,
-                bedrooms, areaM2, vehicleYear, mileageKm
+                bedrooms, areaM2, vehicleYear, mileageKm,
+                bathrooms, petFriendly, furnished, parkingSpots
         );
 
         Product saved = productRepository.save(product);

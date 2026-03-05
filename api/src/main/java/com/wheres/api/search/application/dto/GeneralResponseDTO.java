@@ -53,6 +53,10 @@ public record GeneralResponseDTO(
         Integer areaM2,
         Integer vehicleYear,
         Integer mileageKm,
+        Integer bathrooms,
+        Boolean petFriendly,
+        String furnished,
+        Integer parkingSpots,
 
         // Service-specific fields (optional)
         String priceUnit,
@@ -70,7 +74,7 @@ public record GeneralResponseDTO(
                 null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 null, null, null, null,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null,
                 null, null, null, null);
     }
@@ -85,7 +89,7 @@ public record GeneralResponseDTO(
                 isCommercial, isNature, isPublicSpace, isMobile, isResidence,
                 null, null, null, null, followerCount, null,
                 null, null, null, null,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null,
                 null, null, null, null);
     }
@@ -97,7 +101,7 @@ public record GeneralResponseDTO(
                 null, null, null, null, null, null, null, null, null, null,
                 startDate, eventType, placeName, isHappening, followerCount, null,
                 null, null, null, null,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null,
                 null, null, null, null);
     }
@@ -108,7 +112,7 @@ public record GeneralResponseDTO(
                 null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, followerCount, followingCount,
                 null, null, null, null,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null,
                 null, null, null, null);
     }
@@ -117,12 +121,14 @@ public record GeneralResponseDTO(
                                                  String description, String locationLabel, Double price,
                                                  String currency, String condition, String productStatus,
                                                  String productCategory, String productType, String productPriceUnit,
-                                                 Integer bedrooms, Integer areaM2, Integer vehicleYear, Integer mileageKm) {
+                                                 Integer bedrooms, Integer areaM2, Integer vehicleYear, Integer mileageKm,
+                                                 Integer bathrooms, Boolean petFriendly, String furnished, Integer parkingSpots) {
         return new GeneralResponseDTO(type, aliasName, photoUrl, name, description,
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, currency, condition, productStatus,
                 productCategory, productType, productPriceUnit, bedrooms, areaM2, vehicleYear, mileageKm,
+                bathrooms, petFriendly, furnished, parkingSpots,
                 null, null, null,
                 null, null, null, null);
     }
@@ -134,7 +140,7 @@ public record GeneralResponseDTO(
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, currency, null, null,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 priceUnit, serviceStatus, serviceMode,
                 null, null, null, null);
     }
@@ -146,7 +152,7 @@ public record GeneralResponseDTO(
                 null, locationLabel, null, rating, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 price, currency, null, null,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 priceUnit, serviceStatus, serviceMode,
                 null, null, null, null);
     }
@@ -159,7 +165,7 @@ public record GeneralResponseDTO(
                 null, locationLabel, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null,
                 null, null, null, null,
-                null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null,
                 announcementType, announcementStatus, expiresAt, createdAt);
     }

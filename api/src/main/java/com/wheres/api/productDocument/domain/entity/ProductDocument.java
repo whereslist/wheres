@@ -35,4 +35,8 @@ public class ProductDocument {
     private Integer areaM2;
     private Integer vehicleYear;
     private Integer mileageKm;
+    private Integer bathrooms;
+    private Boolean petFriendly;
+    private String furnished;
+    private Integer parkingSpots;
 }

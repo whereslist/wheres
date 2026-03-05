@@ -237,4 +237,9 @@ export interface FormFieldModel {
    */
   hideWhen?: { field: string; value: any };
 
+  /**
+   * When set, this field is only visible when the specified sibling field has the specified value.
+   */
+  showWhen?: { field: string; value: any };
+
 }

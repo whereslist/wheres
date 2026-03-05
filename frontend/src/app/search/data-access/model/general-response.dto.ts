@@ -45,6 +45,10 @@ export interface GeneralResponseDto {
   areaM2?: number;
   vehicleYear?: number;
   mileageKm?: number;
+  bathrooms?: number;
+  petFriendly?: boolean;
+  furnished?: string;
+  parkingSpots?: number;
 
   // Service-specific fields (optional, returned by backend for services)
   priceUnit?: string;
@@ -101,6 +105,10 @@ export interface ProductSearchResultDto extends GeneralResponseDto {
   areaM2?: number;
   vehicleYear?: number;
   mileageKm?: number;
+  bathrooms?: number;
+  petFriendly?: boolean;
+  furnished?: string;
+  parkingSpots?: number;
 }
 
 /** Service-specific search result */

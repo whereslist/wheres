@@ -7,7 +7,7 @@ import { DynamicPageComponent } from '../../../page/ui/dynamic-page/dynamic-page
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ProductService } from '../../data-access/product.service';
-import { CreateProductDto, ProductCategory } from '../../data-access/model/product.model';
+import { CreateProductDto, Furnished, ProductCategory } from '../../data-access/model/product.model';
 import { CountryService } from '../../../country/data-access/country.service';
 import { RegionService } from '../../../region/data-access/region.service';
 import { LocationSearchService } from '../../../address/data-access/location-search.service';
@@ -111,11 +111,91 @@ export class ProductCreateComponent {
           type: 'toggle-group',
           label: this.translate.instant('product.form.deliveryType'),
           defaultValue: 'PICKUP',
+          hideWhen: { field: 'category', value: 'REAL_ESTATE' },
           options: [
             { value: 'PICKUP', label: this.translate.instant('product.deliveryType.pickup') },
             { value: 'DELIVERY', label: this.translate.instant('product.deliveryType.delivery') },
             { value: 'BOTH', label: this.translate.instant('product.deliveryType.both') },
           ],
+        },
+        // ── Real Estate fields ──
+        {
+          name: 'bedrooms',
+          type: 'number',
+          label: this.translate.instant('product.form.bedrooms'),
+          iconPrefix: 'bed',
+          appearance: 'fill',
+          hideLabel: true,
+          row: 'real-estate-row-1',
+          showWhen: { field: 'category', value: 'REAL_ESTATE' },
+        },
+        {
+          name: 'bathrooms',
+          type: 'number',
+          label: this.translate.instant('product.form.bathrooms'),
+          iconPrefix: 'bathtub',
+          appearance: 'fill',
+          hideLabel: true,
+          row: 'real-estate-row-1',
+          showWhen: { field: 'category', value: 'REAL_ESTATE' },
+        },
+        {
+          name: 'areaM2',
+          type: 'number',
+          label: this.translate.instant('product.form.areaM2'),
+          iconPrefix: 'square_foot',
+          appearance: 'fill',
+          hideLabel: true,
+          row: 'real-estate-row-2',
+          showWhen: { field: 'category', value: 'REAL_ESTATE' },
+        },
+        {
+          name: 'parkingSpots',
+          type: 'number',
+          label: this.translate.instant('product.form.parkingSpots'),
+          iconPrefix: 'local_parking',
+          appearance: 'fill',
+          hideLabel: true,
+          row: 'real-estate-row-2',
+          showWhen: { field: 'category', value: 'REAL_ESTATE' },
+        },
+        {
+          name: 'furnished',
+          type: 'toggle-group',
+          label: this.translate.instant('product.form.furnished'),
+          showWhen: { field: 'category', value: 'REAL_ESTATE' },
+          options: [
+            { value: 'FURNISHED', label: this.translate.instant('product.furnished.furnished') },
+            { value: 'UNFURNISHED', label: this.translate.instant('product.furnished.unfurnished') },
+            { value: 'SEMI_FURNISHED', label: this.translate.instant('product.furnished.semiFurnished') },
+          ],
+        },
+        {
+          name: 'petFriendly',
+          type: 'checkbox',
+          label: this.translate.instant('product.form.petFriendly'),
+          showWhen: { field: 'category', value: 'REAL_ESTATE' },
+        },
+        // ── Vehicle fields ──
+        {
+          name: 'vehicleYear',
+          type: 'number',
+          label: this.translate.instant('product.form.vehicleYear'),
+          iconPrefix: 'calendar_today',
+          appearance: 'fill',
+          hideLabel: true,
+          row: 'vehicle-row',
+          showWhen: { field: 'category', value: 'VEHICLES' },
+        },
+        {
+          name: 'mileageKm',
+          type: 'number',
+          label: this.translate.instant('product.form.mileageKm'),
+          iconPrefix: 'speed',
+          appearance: 'fill',
+          hideLabel: true,
+          row: 'vehicle-row',
+          showWhen: { field: 'category', value: 'VEHICLES' },
         },
         {
           name: 'price',
@@ -291,7 +371,17 @@ export class ProductCreateComponent {
       priceUnit: data.type === 'RENT' ? (data.priceUnit || 'MONTHLY') : undefined,
       category: (data.category || 'GENERAL') as ProductCategory,
       condition: data.category === 'REAL_ESTATE' ? undefined : (data.condition || 'USED'),
-      deliveryType: data.deliveryType || 'PICKUP',
+      deliveryType: data.category === 'REAL_ESTATE' ? undefined : (data.deliveryType || 'PICKUP'),
+      // Real Estate fields
+      bedrooms: data.category === 'REAL_ESTATE' && data.bedrooms != null ? Number(data.bedrooms) : undefined,
+      bathrooms: data.category === 'REAL_ESTATE' && data.bathrooms != null ? Number(data.bathrooms) : undefined,
+      areaM2: data.category === 'REAL_ESTATE' && data.areaM2 != null ? Number(data.areaM2) : undefined,
+      parkingSpots: data.category === 'REAL_ESTATE' && data.parkingSpots != null ? Number(data.parkingSpots) : undefined,
+      furnished: data.category === 'REAL_ESTATE' && data.furnished ? data.furnished as Furnished : undefined,
+      petFriendly: data.category === 'REAL_ESTATE' ? (data.petFriendly ?? false) : undefined,
+      // Vehicle fields
+      vehicleYear: data.category === 'VEHICLES' && data.vehicleYear != null ? Number(data.vehicleYear) : undefined,
+      mileageKm: data.category === 'VEHICLES' && data.mileageKm != null ? Number(data.mileageKm) : undefined,
       placeAliasName,
       address: addressDto,
       contactPhone: data.contactPhone || undefined,

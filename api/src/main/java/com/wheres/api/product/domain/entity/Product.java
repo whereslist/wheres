@@ -5,6 +5,7 @@ import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.product.domain.model.DeliveryType;
+import com.wheres.api.product.domain.model.Furnished;
 import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductCondition;
@@ -65,6 +66,11 @@ public class Product {
     private Integer vehicleYear;
     private Integer mileageKm;
 
+    private Integer bathrooms;
+    private Boolean petFriendly;
+    private Furnished furnished;
+    private Integer parkingSpots;
+
     public Product(
             UUID id,
             String slug,
@@ -95,7 +101,11 @@ public class Product {
             Integer bedrooms,
             Integer areaM2,
             Integer vehicleYear,
-            Integer mileageKm) {
+            Integer mileageKm,
+            Integer bathrooms,
+            Boolean petFriendly,
+            Furnished furnished,
+            Integer parkingSpots) {
 
         if (ownerAccountId == null) throw new IllegalArgumentException("ownerAccountId cannot be null");
         if (ownerAlias == null) throw new IllegalArgumentException("ownerAlias cannot be null");
@@ -131,6 +141,10 @@ public class Product {
         this.areaM2 = areaM2;
         this.vehicleYear = vehicleYear;
         this.mileageKm = mileageKm;
+        this.bathrooms = bathrooms;
+        this.petFriendly = petFriendly;
+        this.furnished = furnished;
+        this.parkingSpots = parkingSpots;
     }
 
     public String getOwnerAliasName() {

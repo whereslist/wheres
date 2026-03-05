@@ -101,7 +101,7 @@
     "teeth": {
       "Review": "Avaliações",
       "Event": "Eventos",
-      "Product": "Itens",
+      "Item": "Itens",
       "Service": "Serviços",
       "Schedule": "Cronograma",
       "Announcement": "Anúncios",
@@ -1078,9 +1078,13 @@
       "condition": "Condição",
       "category": "Categoria",
       "bedrooms": "Quartos",
+      "bathrooms": "Banheiros",
       "areaM2": "Área (m²)",
+      "parkingSpots": "Vagas",
       "vehicleYear": "Ano do veículo",
       "mileageKm": "Quilometragem (km)",
+      "furnished": "Mobília",
+      "petFriendly": "Aceita pet",
       "location": "Localização",
       "locationPlaceholder": "Ex: Pinheiros, SP",
       "contactPhone": "Telefone / WhatsApp",
@@ -1128,7 +1132,14 @@
       "booksMedia": "Livros e Mídia",
       "tools": "Ferramentas",
       "food": "Alimentos"
-    }
+    },
+    "furnished": {
+      "furnished": "Mobiliado",
+      "unfurnished": "Sem mobília",
+      "semiFurnished": "Semi-mobiliado"
+    },
+    "yes": "Sim",
+    "no": "Não"
   },
   "createProduct": {
     "title": "Publicar item",
@@ -1257,7 +1268,7 @@
       "emptyHint": "Não há produtos, serviços ou eventos neste raio. Tente aumentar a distância."
     },
     "type": {
-      "PRODUCT": "Produto",
+      "PRODUCT": "Item",
       "ANNOUNCEMENT": "Anúncio",
       "SERVICE": "Serviço",
       "EVENT": "Evento",
@@ -1266,7 +1277,7 @@
       "AGENDA_ITEM": "Agenda"
     },
     "activity": {
-      "PRODUCT": "publicou um produto",
+      "PRODUCT": "publicou um item",
       "ANNOUNCEMENT": "publicou um anúncio",
       "SERVICE": "está oferecendo um serviço",
       "EVENT": "está organizando um evento",
@@ -1275,7 +1286,7 @@
       "AGENDA_ITEM": "adicionou à sua agenda"
     },
     "view": {
-      "PRODUCT": "Ver produto",
+      "PRODUCT": "Ver item",
       "ANNOUNCEMENT": "Ver anúncio",
       "SERVICE": "Ver serviço",
       "EVENT": "Ver evento",
@@ -1287,7 +1298,7 @@
       "EVENT": "Eventos por perto",
       "SERVICE": "Serviços por perto",
       "ANNOUNCEMENT": "Anúncios por perto",
-      "PRODUCT": "Produtos por perto",
+      "PRODUCT": "Itens por perto",
       "PLACE": "Lugares por perto",
       "REVIEW": "Avaliações por perto",
       "AGENDA_ITEM": "Itens na agenda por perto",

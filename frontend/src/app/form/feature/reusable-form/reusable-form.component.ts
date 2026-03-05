@@ -80,6 +80,9 @@ export class ReusableFormComponent implements OnChanges {
     if (field.hideWhen) {
       return this.form?.get(field.hideWhen.field)?.value === field.hideWhen.value;
     }
+    if (field.showWhen) {
+      return this.form?.get(field.showWhen.field)?.value !== field.showWhen.value;
+    }
     return false;
   }
 

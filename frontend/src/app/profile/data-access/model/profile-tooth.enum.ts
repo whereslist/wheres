@@ -3,7 +3,7 @@ export enum ProfileTooth {
   Announcement = 'Announcement',
   Activity = 'Activity',
   Event = 'Event',
-  Product = 'Product',
+  Item = 'Item',
   Service = 'Service',
   Review = 'Review',
   Agenda = 'Agenda'

@@ -101,7 +101,7 @@
     "teeth": {
       "Review": "Reviews",
       "Event": "Events",
-      "Product": "Items",
+      "Item": "Items",
       "Service": "Services",
       "Schedule": "Schedule",
       "Announcement": "Announcements",
@@ -1079,9 +1079,13 @@
       "condition": "Condition",
       "category": "Category",
       "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
       "areaM2": "Area (m²)",
+      "parkingSpots": "Parking spots",
       "vehicleYear": "Vehicle year",
       "mileageKm": "Mileage (km)",
+      "furnished": "Furnished",
+      "petFriendly": "Pet friendly",
       "location": "Location",
       "locationPlaceholder": "E.g. Brooklyn, NY",
       "contactPhone": "Phone / WhatsApp",
@@ -1112,7 +1116,7 @@
       "sectionVehicle": "Vehicle Details",
       "sectionVisibility": "Visibility",
       "sectionProfile": "Public profile",
-      "publishAs": "Choose which profile this product belongs to:",
+      "publishAs": "Choose which profile this item belongs to:",
       "profilePerson": "Personal profile",
       "profilePlace": "Place",
       "profileEvent": "Event",
@@ -1129,7 +1133,14 @@
       "booksMedia": "Books & Media",
       "tools": "Tools",
       "food": "Food"
-    }
+    },
+    "furnished": {
+      "furnished": "Furnished",
+      "unfurnished": "Unfurnished",
+      "semiFurnished": "Semi-furnished"
+    },
+    "yes": "Yes",
+    "no": "No"
   },
   "createProduct": {
     "title": "Publish item",
@@ -1170,7 +1181,7 @@
     "postedOn": "Published on",
     "location": "Location",
     "description": "Description",
-    "additionalInfo": "Additional info",
+    "additionalInfo": "Additional information",
     "back": "Back",
     "services": "Services",
     "noServices": "No services available.",
@@ -1255,10 +1266,10 @@
       "locationDenied": "Location access denied",
       "locationHint": "Enable location access in your browser settings to see what's happening near you.",
       "emptyTitle": "Nothing nearby yet",
-      "emptyHint": "There are no products, services or events within this radius. Try increasing the distance."
+      "emptyHint": "There are no items, services or events within this radius. Try increasing the distance."
     },
     "type": {
-      "PRODUCT": "Product",
+      "PRODUCT": "Item",
       "ANNOUNCEMENT": "Announcement",
       "SERVICE": "Service",
       "EVENT": "Event",
@@ -1267,7 +1278,7 @@
       "AGENDA_ITEM": "Agenda"
     },
     "activity": {
-      "PRODUCT": "published a product",
+      "PRODUCT": "published an item",
       "ANNOUNCEMENT": "published an announcement",
       "SERVICE": "is offering a service",
       "EVENT": "is organizing an event",
@@ -1276,7 +1287,7 @@
       "AGENDA_ITEM": "added to agenda"
     },
     "view": {
-      "PRODUCT": "View product",
+      "PRODUCT": "View item",
       "ANNOUNCEMENT": "View announcement",
       "SERVICE": "View service",
       "EVENT": "View event",
@@ -1288,7 +1299,7 @@
       "EVENT": "Events nearby",
       "SERVICE": "Services nearby",
       "ANNOUNCEMENT": "Announcements nearby",
-      "PRODUCT": "Products nearby",
+      "PRODUCT": "Items nearby",
       "PLACE": "Places nearby",
       "REVIEW": "Reviews nearby",
       "AGENDA_ITEM": "Agenda nearby",

@@ -4,6 +4,7 @@ import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
 import com.wheres.api.product.domain.model.DeliveryType;
+import com.wheres.api.product.domain.model.Furnished;
 import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductCondition;
@@ -134,4 +135,17 @@ public class ProductEntity {
 
     @Column(name = "mileage_km")
     private Integer mileageKm;
+
+    @Column(name = "bathrooms")
+    private Integer bathrooms;
+
+    @Column(name = "pet_friendly")
+    private Boolean petFriendly;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "furnished", length = 20)
+    private Furnished furnished;
+
+    @Column(name = "parking_spots")
+    private Integer parkingSpots;
 }

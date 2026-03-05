@@ -99,6 +99,11 @@ export class CommunityCardComponent {
             case 'AGENDA_ITEM':
             case 'REVIEW':
                 this.router.navigate(['/', this.item.slug]); break;
+            case 'ANNOUNCEMENT':
+                this.router.navigate(['/a', this.item.slug]); break;
+            default:
+                // No route, do nothing or show a message
+                break;
         }
     }
 }

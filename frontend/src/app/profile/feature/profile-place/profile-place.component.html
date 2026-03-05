@@ -7,8 +7,8 @@
     <!-- 3. O @switch reage ao Signal do painel ativo, que vem do state -->
     @switch (profileState.activePanel()) {
 
-    @case (ProfileTooth.Product) {
-    <app-profile-panel-loader [panelType]="ProfileTooth.Product" [fetchDataFn]="fetchProductsFn">
+    @case (ProfileTooth.Item) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Item" [fetchDataFn]="fetchProductsFn">
       <ng-template #item let-product>
         <app-product-card [product]="product"></app-product-card>
       </ng-template>

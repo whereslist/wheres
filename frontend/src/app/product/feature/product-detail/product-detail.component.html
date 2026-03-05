@@ -1,158 +1,202 @@
 <div class="detail-page">
   @if (isLoading()) {
-    <div class="loading-state">
-      <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
-    </div>
+  <div class="loading-state">
+    <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+  </div>
   } @else if (product()) {
-    <div class="detail-content">
-      <h2 class="page-header">
-        <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'">
-        </app-button>
-        {{ product()!.title }}
-      </h2>
+  <div class="detail-content">
+    <h2 class="page-header">
+      <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'">
+      </app-button>
+      {{ product()!.title }}
+    </h2>
 
-      <div class="layout" [class.no-photos]="!product()!.photoUrls.length">
-        @if (product()!.photoUrls.length) {
-          <div class="photos-section">
-            <div class="main-photo">
-              <img [src]="product()!.photoUrls[activePhotoIndex()]"
-                   [alt]="product()!.title" />
-              <span class="photo-counter">
-                {{ activePhotoIndex() + 1 }} / {{ product()!.photoUrls.length }}
-              </span>
-              @if (product()!.status === 'SOLD') {
-                <div class="sold-banner">{{ 'product.status.sold' | translate }}</div>
-              }
-            </div>
+    <div class="layout" [class.no-photos]="!product()!.photoUrls.length">
+      @if (product()!.photoUrls.length) {
+      <div class="photos-section">
+        <app-photo-gallery [photos]="product()!.photoUrls" [alt]="product()!.title" [startIndex]="activePhotoIndex()"
+          (indexChange)="activePhotoIndex.set($event)">
+        </app-photo-gallery>
+        @if (product()!.status === 'SOLD') {
+        <div class="sold-banner">{{ 'product.status.sold' | translate }}</div>
+        }
+      </div>
+      }
 
-            @if (product()!.photoUrls.length > 1) {
-              <div class="photo-thumbs">
-                @for (url of product()!.photoUrls; track url; let i = $index) {
-                  <img [src]="url" [alt]="product()!.title"
-                       [class.active]="activePhotoIndex() === i"
-                       (click)="activePhotoIndex.set(i)" />
-                }
-              </div>
-            }
-          </div>
+      <div class="info-section">
+        <div class="price-row">
+          @if (product()!.price?.price != null) {
+          <span class="price">
+            {{ product()!.price!.price | currency:product()!.price!.currency:'symbol':'1.0-2' }}
+          </span>
+          } @else {
+          <span class="price negotiable">{{ 'product.noPrice' | translate }}</span>
+          }
+          @if(showCondition){
+          <span class="condition-badge" [class.new]="product()!.condition === 'NEW'">
+            {{ conditionKey | translate }}
+          </span>
+          }
+          @if (product()!.status === 'SOLD') {
+          <span class="sold-badge">{{ 'product.status.sold' | translate }}</span>
+          }
+          @if (product()!.type) {
+          <span class="type-badge">{{ typeKey | translate }}</span>
+          }
+          @if (product()!.priceUnit && product()!.priceUnit !== 'TOTAL' && product()!.price?.price != null) {
+          <span class="price-unit-badge">{{ priceUnitKey | translate }}</span>
+          }
+        </div>
+
+        <div class="meta-row">
+          @if (product()!.addressFormatted && product()!.deliveryType !== 'DELIVERY') {
+          <span class="meta-item clickable" (click)="toggleMap()">
+            <mat-icon>place</mat-icon>
+            {{ product()!.addressFormatted }}
+          </span>
+          }
+          @if (product()!.viewCount > 0) {
+          <span class="meta-item">
+            <mat-icon>visibility</mat-icon>
+            {{ product()!.viewCount }} {{ 'product.views' | translate }}
+          </span>
+          }
+          @if (product()!.createdAt) {
+          <span class="meta-item">
+            <mat-icon>schedule</mat-icon>
+            {{ 'product.postedOn' | translate }}
+            {{ product()!.createdAt | date:'dd MMM yyyy' }}
+          </span>
+          }
+        </div>
+
+        @if (product()!.negotiable || (showDelivery && product()!.deliveryType)) {
+        <div class="facts-section">
+          @if (product()!.negotiable) {
+          <span class="fact-chip negotiable-chip">
+            <mat-icon>handshake</mat-icon>
+            {{ 'product.negotiableLabel' | translate }}
+          </span>
+          }
+          @if (showDelivery && product()!.deliveryType) {
+          <span class="fact-chip">
+            <mat-icon>local_shipping</mat-icon>
+            {{ deliveryTypeKey | translate }}
+          </span>
+          }
+        </div>
         }
 
-        <div class="info-section">
-          <div class="price-row">
-            @if (product()!.price?.price != null) {
-              <span class="price">
-                {{ product()!.price!.price | currency:product()!.price!.currency:'symbol':'1.0-2' }}
-              </span>
-            } @else {
-              <span class="price negotiable">{{ 'product.noPrice' | translate }}</span>
-            }
-            <span class="condition-badge" [class.new]="product()!.condition === 'NEW'">
-              {{ conditionKey | translate }}
-            </span>
-            @if (product()!.status === 'SOLD') {
-              <span class="sold-badge">{{ 'product.status.sold' | translate }}</span>
-            }
-            @if (product()!.type && product()!.type !== 'SALE') {
-              <span class="type-badge">{{ typeKey | translate }}</span>
-            }
-            @if (product()!.priceUnit && product()!.priceUnit !== 'TOTAL' && product()!.price?.price != null) {
-              <span class="price-unit-badge">{{ priceUnitKey | translate }}</span>
-            }
-          </div>
-
-          <div class="meta-row">
-            @if (product()!.addressFormatted && product()!.deliveryType !== 'DELIVERY') {
-              <span class="meta-item clickable" (click)="toggleMap()">
-                <mat-icon>place</mat-icon>
-                {{ product()!.addressFormatted }}
-              </span>
-            }
-            @if (product()!.viewCount > 0) {
-              <span class="meta-item">
-                <mat-icon>visibility</mat-icon>
-                {{ product()!.viewCount }} {{ 'product.views' | translate }}
-              </span>
-            }
-            @if (product()!.createdAt) {
-              <span class="meta-item">
-                <mat-icon>schedule</mat-icon>
-                {{ 'product.postedOn' | translate }}
-                {{ product()!.createdAt | date:'dd MMM yyyy' }}
-              </span>
-            }
-          </div>
-
-          @if (product()!.negotiable || product()!.deliveryType) {
-            <div class="facts-section">
-              @if (product()!.negotiable) {
-                <span class="fact-chip negotiable-chip">
-                  <mat-icon>handshake</mat-icon>
-                  {{ 'product.negotiableLabel' | translate }}
-                </span>
-              }
-              @if (product()!.deliveryType) {
-                <span class="fact-chip">
-                  <mat-icon>local_shipping</mat-icon>
-                  {{ deliveryTypeKey | translate }}
-                </span>
-              }
-            </div>
+        @if (isRealEstate) {
+        <div class="category-chips">
+          @if (product()!.bedrooms != null) {
+          <span class="attr-chip">
+            <mat-icon>bed</mat-icon>
+            {{ product()!.bedrooms }} {{ 'product.form.bedrooms' | translate | lowercase }}
+          </span>
           }
-
-          @if (product()!.description) {
-            <div class="description-section">
-              <h3>{{ 'product.description' | translate }}</h3>
-              <p class="description-text">{{ product()!.description }}</p>
-            </div>
+          @if (product()!.bathrooms != null) {
+          <span class="attr-chip">
+            <mat-icon>bathtub</mat-icon>
+            {{ product()!.bathrooms }} {{ 'product.form.bathrooms' | translate | lowercase }}
+          </span>
           }
-
-          <div class="contact-box">
-            <h3>{{ 'product.contact' | translate }}</h3>
-            @if (product()!.contactPhone) {
-              <a class="contact-item" [href]="'https://wa.me/' + product()!.contactPhone?.replace(/\D/g, '')"
-                 target="_blank" rel="noopener">
-                <mat-icon>phone</mat-icon>
-                <span>{{ product()!.contactPhone }}</span>
-              </a>
-            }
-            @if (product()!.contactEmail) {
-              <a class="contact-item" [href]="'mailto:' + product()!.contactEmail">
-                <mat-icon>email</mat-icon>
-                <span>{{ product()!.contactEmail }}</span>
-              </a>
-            }
-            @if (product()!.showSeller) {
-              <a class="seller-link" [routerLink]="['/', product()!.ownerAliasName]">
-                <mat-icon>person</mat-icon>
-                {{ 'product.viewSeller' | translate }}
-              </a>
-            }
-          </div>
-
-          @if (product()!.address?.latitude && product()!.address?.longitude && product()!.deliveryType !== 'DELIVERY') {
-            <app-profile-mini-map #miniMap
-              [latitude]="product()!.address!.latitude!"
-              [longitude]="product()!.address!.longitude!"
-              [label]="product()!.title">
-            </app-profile-mini-map>
+          @if (product()!.areaM2 != null) {
+          <span class="attr-chip">
+            <mat-icon>square_foot</mat-icon>
+            {{ product()!.areaM2 }} m²
+          </span>
+          }
+          @if (product()!.parkingSpots != null) {
+          <span class="attr-chip">
+            <mat-icon>local_parking</mat-icon>
+            {{ product()!.parkingSpots }} {{ 'product.form.parkingSpots' | translate | lowercase }}
+          </span>
+          }
+          @if (product()!.furnished) {
+          <span class="attr-chip">
+            <mat-icon>chair</mat-icon>
+            {{ furnishedKey | translate }}
+          </span>
+          }
+          @if (product()!.petFriendly) {
+          <span class="attr-chip">
+            <mat-icon>pets</mat-icon>
+            {{ 'product.form.petFriendly' | translate }}
+          </span>
           }
         </div>
+        }
+
+        @if (isVehicle) {
+        <div class="category-chips">
+          @if (product()!.vehicleYear != null) {
+          <span class="attr-chip">
+            <mat-icon>calendar_today</mat-icon>
+            {{ product()!.vehicleYear }}
+          </span>
+          }
+          @if (product()!.mileageKm != null) {
+          <span class="attr-chip">
+            <mat-icon>speed</mat-icon>
+            {{ product()!.mileageKm | number }} km
+          </span>
+          }
+        </div>
+        }
+
+        @if (product()!.description) {
+        <div class="description-section">
+          <h3>{{ 'product.description' | translate }}</h3>
+          <p class="description-text">{{ product()!.description }}</p>
+        </div>
+        }
+
+        <div class="contact-box">
+          <h3>{{ 'product.contact' | translate }}</h3>
+          @if (product()!.contactPhone) {
+          <a class="contact-item" [href]="'https://wa.me/' + product()!.contactPhone?.replace(/\D/g, '')"
+            target="_blank" rel="noopener">
+            <mat-icon>phone</mat-icon>
+            <span>{{ product()!.contactPhone }}</span>
+          </a>
+          }
+          @if (product()!.contactEmail) {
+          <a class="contact-item" [href]="'mailto:' + product()!.contactEmail">
+            <mat-icon>email</mat-icon>
+            <span>{{ product()!.contactEmail }}</span>
+          </a>
+          }
+          @if (product()!.showSeller) {
+          <a class="seller-link" [routerLink]="['/', product()!.ownerAliasName]">
+            <mat-icon>person</mat-icon>
+            {{ 'product.viewSeller' | translate }}
+          </a>
+          }
+        </div>
+
+        @if (product()!.address?.latitude && product()!.address?.longitude && product()!.deliveryType !== 'DELIVERY') {
+        <app-profile-mini-map #miniMap [latitude]="product()!.address!.latitude!"
+          [longitude]="product()!.address!.longitude!" [label]="product()!.title">
+        </app-profile-mini-map>
+        }
       </div>
+    </div>
 
-      @if (product()!.additionalInfo) {
-        <div class="additional-info-section">
-          <h3>{{ 'product.additionalInfo' | translate }}</h3>
-          <p class="additional-info-text">{{ product()!.additionalInfo }}</p>
-        </div>
-      }
+    @if (product()!.additionalInfo) {
+    <div class="additional-info-section">
+      <h3>{{ 'product.additionalInfo' | translate }}</h3>
+      <p class="additional-info-text">{{ product()!.additionalInfo }}</p>
     </div>
+    }
+  </div>
   } @else {
-    <div class="not-found">
-      <mat-icon>inventory_2</mat-icon>
-      <p>Produto não encontrado.</p>
-      <button mat-flat-button color="primary" (click)="goBack()">
-        {{ 'product.back' | translate }}
-      </button>
-    </div>
+  <div class="not-found">
+    <mat-icon>inventory_2</mat-icon>
+    <p>Produto não encontrado.</p>
+    <button mat-flat-button color="primary" (click)="goBack()">
+      {{ 'product.back' | translate }}
+    </button>
+  </div>
   }
 </div>

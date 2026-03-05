@@ -10,7 +10,7 @@ import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-
 import { EditSectionComponent } from '../../../shared/ui/edit-section/edit-section.component';
 import { EditAddressSectionComponent } from '../../../address/feature/edit-address-section/edit-address-section.component';
 import { ProductService } from '../../data-access/product.service';
-import { ProductCategory, ProductResponse, UpdateProductDto } from '../../data-access/model/product.model';
+import { Furnished, ProductCategory, ProductResponse, UpdateProductDto } from '../../data-access/model/product.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
 import { PersonService } from '../../../person/data-access/person.service';
 import { PlaceService } from '../../../place/data-access/place.service';
@@ -180,6 +180,7 @@ export class ProductEditComponent implements OnInit {
           name: 'deliveryType',
           type: 'toggle-group',
           label: this.translate.instant('product.form.deliveryType'),
+          hideWhen: { field: 'category', value: 'REAL_ESTATE' },
           options: [
             { value: 'PICKUP', label: this.translate.instant('product.deliveryType.pickup') },
             { value: 'DELIVERY', label: this.translate.instant('product.deliveryType.delivery') },
@@ -208,7 +209,7 @@ export class ProductEditComponent implements OnInit {
       priceUnit: data.type === 'RENT' ? data.priceUnit : undefined,
       category: data.category as ProductCategory,
       condition: data.category === 'REAL_ESTATE' ? undefined : data.condition,
-      deliveryType: data.deliveryType || undefined,
+      deliveryType: data.category === 'REAL_ESTATE' ? undefined : (data.deliveryType || undefined),
     };
     return this.productService.update(this.slug, dto).pipe(
       tap(updated => this.product.set(updated))
@@ -233,12 +234,43 @@ export class ProductEditComponent implements OnInit {
           type: 'number',
           label: this.translate.instant('product.form.bedrooms'),
           appearance: 'fill',
+          row: 'realEstateDims',
+        },
+        {
+          name: 'bathrooms',
+          type: 'number',
+          label: this.translate.instant('product.form.bathrooms'),
+          appearance: 'fill',
+          row: 'realEstateDims',
         },
         {
           name: 'areaM2',
           type: 'number',
           label: this.translate.instant('product.form.areaM2'),
           appearance: 'fill',
+          row: 'realEstateDims2',
+        },
+        {
+          name: 'parkingSpots',
+          type: 'number',
+          label: this.translate.instant('product.form.parkingSpots'),
+          appearance: 'fill',
+          row: 'realEstateDims2',
+        },
+        {
+          name: 'furnished',
+          type: 'toggle-group',
+          label: this.translate.instant('product.form.furnished'),
+          options: [
+            { value: 'FURNISHED', label: this.translate.instant('product.furnished.furnished') },
+            { value: 'UNFURNISHED', label: this.translate.instant('product.furnished.unfurnished') },
+            { value: 'SEMI_FURNISHED', label: this.translate.instant('product.furnished.semiFurnished') },
+          ],
+        },
+        {
+          name: 'petFriendly',
+          type: 'checkbox',
+          label: this.translate.instant('product.form.petFriendly'),
         },
       ]
     };
@@ -247,13 +279,24 @@ export class ProductEditComponent implements OnInit {
   get realEstateData() {
     const p = this.product();
     if (!p) return undefined;
-    return { bedrooms: p.bedrooms ?? null, areaM2: p.areaM2 ?? null };
+    return {
+      bedrooms: p.bedrooms ?? null,
+      bathrooms: p.bathrooms ?? null,
+      areaM2: p.areaM2 ?? null,
+      parkingSpots: p.parkingSpots ?? null,
+      furnished: p.furnished ?? null,
+      petFriendly: p.petFriendly ?? false,
+    };
   }
 
   saveRealEstate = (data: any): Observable<any> => {
     const dto: UpdateProductDto = {
       bedrooms: data.bedrooms != null ? Number(data.bedrooms) : undefined,
+      bathrooms: data.bathrooms != null ? Number(data.bathrooms) : undefined,
       areaM2: data.areaM2 != null ? Number(data.areaM2) : undefined,
+      parkingSpots: data.parkingSpots != null ? Number(data.parkingSpots) : undefined,
+      furnished: data.furnished as Furnished || undefined,
+      petFriendly: data.petFriendly ?? undefined,
     };
     return this.productService.update(this.slug, dto).pipe(
       tap(updated => this.product.set(updated))

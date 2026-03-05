@@ -10,6 +10,7 @@ import { AnnouncementService } from '../../data-access/announcement.service';
 import { AnnouncementResponse } from '../../data-access/model/announcement.model';
 import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
 import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/profile-mini-map.component';
+import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-gallery.component';
 
 @Component({
     selector: 'app-announcement-detail',
@@ -22,7 +23,8 @@ import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/pr
         TranslateModule,
         DatePipe,
         ButtonComponent,
-        ProfileMiniMapComponent
+        ProfileMiniMapComponent,
+        PhotoGalleryComponent
     ],
     templateUrl: './announcement-detail.component.html',
     styleUrl: './announcement-detail.component.css'

@@ -2,6 +2,7 @@ package com.wheres.api.product.application.dto;
 
 import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.product.domain.model.DeliveryType;
+import com.wheres.api.product.domain.model.Furnished;
 import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductCondition;
@@ -32,5 +33,13 @@ public record CreateProductRequestDTO(
         boolean listedOnProfile,
         List<String> photoUrls,
         Boolean negotiable,
-        DeliveryType deliveryType
+        DeliveryType deliveryType,
+        Integer bedrooms,
+        Integer areaM2,
+        Integer vehicleYear,
+        Integer mileageKm,
+        Integer bathrooms,
+        Boolean petFriendly,
+        Furnished furnished,
+        Integer parkingSpots
 ) {}

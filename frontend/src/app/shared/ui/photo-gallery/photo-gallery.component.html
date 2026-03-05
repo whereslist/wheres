@@ -1,0 +1,79 @@
+<div class="gallery-container">
+    <div class="carousel" [class.rounded]="rounded" (touchstart)="onTouchStart($event)"
+        (touchmove)="onTouchMove($event)" (touchend)="onTouchEnd($event)">
+        <div class="carousel-track" [style.transform]="translateX" #track>
+            @for (url of photos; track url; let i = $index) {
+            <div class="carousel-slide" (click)="openZoom()">
+                <img [src]="url" [alt]="alt" draggable="false" />
+            </div>
+            }
+        </div>
+
+        @if (photos.length > 1) {
+        @if (activeIndex() > 0) {
+        <button class="nav-arrow left" (click)="prev(); $event.stopPropagation()">
+            <mat-icon>chevron_left</mat-icon>
+        </button>
+        }
+        @if (activeIndex() < photos.length - 1) { <button class="nav-arrow right"
+            (click)="next(); $event.stopPropagation()">
+            <mat-icon>chevron_right</mat-icon>
+            </button>
+            }
+            @if (showCounter) {
+            <span class="photo-counter">
+                {{ activeIndex() + 1 }} / {{ photos.length }}
+            </span>
+            }
+            @if (showDots) {
+            <div class="dots">
+                @for (url of photos; track url; let i = $index) {
+                <span class="dot" [class.active]="activeIndex() === i"
+                    (click)="goTo(i); $event.stopPropagation()"></span>
+                }
+            </div>
+            }
+            }
+    </div>
+
+    @if (showThumbnails && photos.length > 1) {
+    <div class="thumbs">
+        @for (url of photos; track url; let i = $index) {
+        <img [src]="url" [alt]="alt" [class.active]="activeIndex() === i" (click)="goTo(i)" />
+        }
+    </div>
+    }
+</div>
+
+@if (zoomOpen()) {
+<div class="zoom-overlay" (click)="closeZoom()" (wheel)="onZoomWheel($event)" (touchstart)="onZoomTouchStart($event)"
+    (touchmove)="onZoomTouchMove($event)" (touchend)="onZoomTouchEnd($event)">
+
+    <button class="zoom-close" (click)="closeZoom(); $event.stopPropagation()">
+        <mat-icon>close</mat-icon>
+    </button>
+
+    @if (photos.length > 1 && activeIndex() > 0) {
+    <button class="zoom-nav left" (click)="prev(); $event.stopPropagation()">
+        <mat-icon>chevron_left</mat-icon>
+    </button>
+    }
+    @if (photos.length > 1 && activeIndex() < photos.length - 1) { <button class="zoom-nav right"
+        (click)="next(); $event.stopPropagation()">
+        <mat-icon>chevron_right</mat-icon>
+        </button>
+        }
+
+        <img class="zoom-image" [src]="photos[activeIndex()]" [alt]="alt" [style.transform]="zoomTransform"
+            (click)="onZoomImageClick($event)" (mousedown)="onZoomPanStart($event)" (mousemove)="onZoomPanMove($event)"
+            (mouseup)="onZoomPanEnd()" (mouseleave)="onZoomPanEnd()" draggable="false" />
+
+        @if (photos.length > 1) {
+        <div class="zoom-dots">
+            @for (url of photos; track url; let i = $index) {
+            <span class="dot" [class.active]="activeIndex() === i" (click)="goTo(i); $event.stopPropagation()"></span>
+            }
+        </div>
+        }
+</div>
+}

@@ -50,6 +50,26 @@ public class ProductSearchProvider implements SearchProvider<SearchResult> {
             mileageKm = ((Number) mileageObj).intValue();
         }
 
+        Integer bathrooms = null;
+        Object bathroomsObj = source.get("bathrooms");
+        if (bathroomsObj instanceof Number) {
+            bathrooms = ((Number) bathroomsObj).intValue();
+        }
+
+        Boolean petFriendly = null;
+        Object petFriendlyObj = source.get("petFriendly");
+        if (petFriendlyObj instanceof Boolean) {
+            petFriendly = (Boolean) petFriendlyObj;
+        }
+
+        String furnished = (String) source.get("furnished");
+
+        Integer parkingSpots = null;
+        Object parkingSpotsObj = source.get("parkingSpots");
+        if (parkingSpotsObj instanceof Number) {
+            parkingSpots = ((Number) parkingSpotsObj).intValue();
+        }
+
         return SearchResult.forProduct(
                 INDEX_NAME,
                 (String) source.get("slug"),
@@ -67,7 +87,11 @@ public class ProductSearchProvider implements SearchProvider<SearchResult> {
                 bedrooms,
                 areaM2,
                 vehicleYear,
-                mileageKm
+                mileageKm,
+                bathrooms,
+                petFriendly,
+                furnished,
+                parkingSpots
         );
     }
 }

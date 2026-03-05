@@ -23,7 +23,7 @@
       </span>
       }
     </div>
-    @if (isRealEstate && (bedrooms != null || areaM2 != null)) {
+    @if (isRealEstate && (bedrooms != null || areaM2 != null || bathrooms != null || parkingSpots != null)) {
     <div class="category-info">
       @if (bedrooms != null) {
       <span class="detail-chip">
@@ -31,10 +31,22 @@
         {{ bedrooms }}
       </span>
       }
+      @if (bathrooms != null) {
+      <span class="detail-chip">
+        <mat-icon>bathtub</mat-icon>
+        {{ bathrooms }}
+      </span>
+      }
       @if (areaM2 != null) {
       <span class="detail-chip">
         <mat-icon>square_foot</mat-icon>
         {{ areaM2 }}m&sup2;
+      </span>
+      }
+      @if (parkingSpots != null) {
+      <span class="detail-chip">
+        <mat-icon>local_parking</mat-icon>
+        {{ parkingSpots }}
       </span>
       }
     </div>

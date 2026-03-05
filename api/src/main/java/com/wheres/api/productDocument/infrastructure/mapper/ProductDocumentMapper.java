@@ -40,7 +40,11 @@ public class ProductDocumentMapper {
                 product.getBedrooms(),
                 product.getAreaM2(),
                 product.getVehicleYear(),
-                product.getMileageKm()
+                product.getMileageKm(),
+                product.getBathrooms(),
+                product.getPetFriendly(),
+                product.getFurnished() != null ? product.getFurnished().name() : null,
+                product.getParkingSpots()
         );
     }
 }

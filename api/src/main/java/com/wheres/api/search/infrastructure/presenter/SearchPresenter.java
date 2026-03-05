@@ -73,7 +73,11 @@ public class SearchPresenter {
                     result.bedrooms(),
                     result.areaM2(),
                     result.vehicleYear(),
-                    result.mileageKm()
+                    result.mileageKm(),
+                    result.bathrooms(),
+                    result.petFriendly(),
+                    result.furnished(),
+                    result.parkingSpots()
             );
         }
 

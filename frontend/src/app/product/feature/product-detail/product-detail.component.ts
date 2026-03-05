@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
-import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
+import { CommonModule, CurrencyPipe, DatePipe, DecimalPipe, LowerCasePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -10,6 +10,7 @@ import { ProductService } from '../../data-access/product.service';
 import { ProductResponse } from '../../data-access/model/product.model';
 import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
 import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/profile-mini-map.component';
+import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-gallery.component';
 
 @Component({
   selector: 'app-product-detail',
@@ -22,8 +23,11 @@ import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/pr
     TranslateModule,
     CurrencyPipe,
     DatePipe,
+    DecimalPipe,
+    LowerCasePipe,
     ButtonComponent,
-    ProfileMiniMapComponent
+    ProfileMiniMapComponent,
+    PhotoGalleryComponent
   ],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.css'
@@ -66,6 +70,22 @@ export class ProductDetailComponent implements OnInit {
     return 'product.condition.' + (this.product()?.condition?.toLowerCase() ?? 'used');
   }
 
+  get showCondition(): boolean {
+    return !!this.product()?.condition && this.product()?.category !== 'REAL_ESTATE';
+  }
+
+  get showDelivery(): boolean {
+    return !!this.product()?.deliveryType && this.product()?.category !== 'REAL_ESTATE';
+  }
+
+  get isRealEstate(): boolean {
+    return this.product()?.category === 'REAL_ESTATE';
+  }
+
+  get isVehicle(): boolean {
+    return this.product()?.category === 'VEHICLES';
+  }
+
   get deliveryTypeKey(): string {
     return 'product.deliveryType.' + (this.product()?.deliveryType?.toLowerCase() ?? '');
   }
@@ -76,5 +96,9 @@ export class ProductDetailComponent implements OnInit {
 
   get priceUnitKey(): string {
     return 'product.priceUnit.' + (this.product()?.priceUnit?.toLowerCase() ?? 'total');
+  }
+
+  get furnishedKey(): string {
+    return 'product.furnished.' + (this.product()?.furnished?.toLowerCase() ?? 'unfurnished');
   }
 }

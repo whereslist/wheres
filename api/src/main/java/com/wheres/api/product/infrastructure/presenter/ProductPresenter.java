@@ -71,7 +71,11 @@ public class ProductPresenter {
                 product.getBedrooms(),
                 product.getAreaM2(),
                 product.getVehicleYear(),
-                product.getMileageKm()
+                product.getMileageKm(),
+                product.getBathrooms(),
+                product.getPetFriendly(),
+                product.getFurnished(),
+                product.getParkingSpots()
         );
     }
 
