@@ -50,6 +50,8 @@ public class ReviewEntity {
     @Min(value = 1, message = "The note must be at least 1")
     private Float rating;
 
+    private Boolean recommends;
+
     @Enumerated(EnumType.STRING)
     @Column(length = 20)
     private PriceRange priceRange;

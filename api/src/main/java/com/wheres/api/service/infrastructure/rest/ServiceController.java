@@ -10,6 +10,8 @@ import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.JpaSort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -83,17 +85,17 @@ public class ServiceController {
     }
 
     @GetMapping("/public/services")
-    public ResponseEntity<Page<ServiceResponseDTO>> getServices(
+    public ResponseEntity<Page<ServiceSummaryDTO>> getServices(
             @RequestParam(required = false) String ownerAlias,
             @RequestParam(required = false) String q,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
         if (ownerAlias != null && !ownerAlias.isBlank()) {
             var services = getServicesByOwnerUseCase.execute(ownerAlias, page, size);
-            return ResponseEntity.ok(servicePresenter.toResponsePage(services));
+            return ResponseEntity.ok(servicePresenter.toSummaryPage(services));
         }
         var services = searchServicesUseCase.execute(q, page, size);
-        return ResponseEntity.ok(servicePresenter.toResponsePage(services));
+        return ResponseEntity.ok(servicePresenter.toSummaryPage(services));
     }
 
     @GetMapping("/auth/services/mine")
@@ -161,7 +163,7 @@ public class ServiceController {
     public ResponseEntity<Void> addReview(
             @PathVariable String slug,
             @RequestBody @Valid NewReviewRequestDTO dto) {
-        saveServiceReviewUseCase.execute(slug, dto.rating(), dto.commentary(), dto.averageSpent(), dto.priceRange());
+        saveServiceReviewUseCase.execute(slug, dto.rating(), dto.recommends(), dto.commentary(), dto.averageSpent(), dto.priceRange());
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
@@ -181,9 +183,20 @@ public class ServiceController {
     public ResponseEntity<Page<ReviewDTO>> getServiceReviews(
             @PathVariable String slug,
             @RequestParam(name = "page", defaultValue = "0") int page,
-            @RequestParam(name = "size", defaultValue = "10") int size) {
-        var reviewsPage = getServiceReviewsUseCase.execute(slug, PageRequest.of(page, size));
+            @RequestParam(name = "size", defaultValue = "10") int size,
+            @RequestParam(name = "sort", defaultValue = "newest") String sort,
+            @RequestParam(name = "rating", required = false) Integer rating) {
+        var pageable = buildReviewPageable(page, size, sort);
+        var reviewsPage = getServiceReviewsUseCase.execute(slug, rating, pageable);
         var dtoPage = reviewsPage.map(reviewPresenter::toReviewDTO);
         return ResponseEntity.ok(dtoPage);
+    }
+
+    private PageRequest buildReviewPageable(int page, int size, String sort) {
+        return switch (sort) {
+            case "highest" -> PageRequest.of(page, size, JpaSort.unsafe(Sort.Direction.DESC, "r.rating"));
+            case "lowest" -> PageRequest.of(page, size, JpaSort.unsafe(Sort.Direction.ASC, "r.rating"));
+            default -> PageRequest.of(page, size, JpaSort.unsafe(Sort.Direction.DESC, "r.createdAt"));
+        };
     }
 }

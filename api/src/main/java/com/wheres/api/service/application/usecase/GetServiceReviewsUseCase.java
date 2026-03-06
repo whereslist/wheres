@@ -19,7 +19,7 @@ public class GetServiceReviewsUseCase {
     }
 
     @Transactional(readOnly = true)
-    public Page<Review> execute(String slug, Pageable pageable) {
-        return reviewRepository.findByServiceSlug(slug, pageable);
+    public Page<Review> execute(String slug, Integer rating, Pageable pageable) {
+        return reviewRepository.findByServiceSlug(slug, rating, pageable);
     }
 }

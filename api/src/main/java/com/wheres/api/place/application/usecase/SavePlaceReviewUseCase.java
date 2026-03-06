@@ -34,7 +34,7 @@ public class SavePlaceReviewUseCase {
     }
 
     @Transactional
-    public void execute(String placeAliasName, Float rating, String commentary, PriceDTO averageSpentDTO, PriceRange priceRange) {
+    public void execute(String placeAliasName, Float rating, Boolean recommends, String commentary, PriceDTO averageSpentDTO, PriceRange priceRange) {
         var place = placeRepository.findByAliasName(placeAliasName)
                 .orElseThrow(() -> new RecordNotFoundException(placeAliasName));
 
@@ -54,6 +54,9 @@ public class SavePlaceReviewUseCase {
             if (rating != null) {
                 reviewToUpdate.setRating(rating);
             }
+            if (recommends != null) {
+                reviewToUpdate.setRecommends(recommends);
+            }
             if (commentary != null) {
                 reviewToUpdate.setCommentary(commentary);
             }
@@ -67,6 +70,7 @@ public class SavePlaceReviewUseCase {
         } else {
             var newReview = Review.builder()
                     .rating(rating)
+                    .recommends(recommends)
                     .commentary(commentary)
                     .averageSpent(averageSpentEmbeddable)
                     .priceRange(priceRange)

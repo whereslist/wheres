@@ -29,6 +29,7 @@ public class ReviewSummary {
     private List<Review> reviews = new ArrayList<>();
     private Integer reviewsQuantity;
     private Double score;
+    private Double recommendationPercentage;
     private PriceEmbeddable averageSpent;
     private PriceRange priceRange;
 
@@ -37,16 +38,38 @@ public class ReviewSummary {
      */
     public void updateScore() {
         if (this.reviews == null || this.reviews.isEmpty()) {
-            this.reviewsQuantity = 0; // Set quantity to 0
+            this.reviewsQuantity = 0;
             this.score = null;
+            this.recommendationPercentage = null;
             return;
         }
-        this.reviewsQuantity = this.reviews.size(); // Set reviewsQuantity
-        // Correctly calculate the average of Float ratings as a Double
+        this.reviewsQuantity = this.reviews.size();
         this.score = this.reviews.stream()
                 .mapToDouble(Review::getRating)
                 .average()
                 .orElse(0.0);
+        updateRecommendationPercentage();
+    }
+
+    /**
+     * Updates the recommendation percentage: (recommends=true / total with recommends) * 100.
+     */
+    public void updateRecommendationPercentage() {
+        if (this.reviews == null || this.reviews.isEmpty()) {
+            this.recommendationPercentage = null;
+            return;
+        }
+        long totalWithRecommendation = this.reviews.stream()
+                .filter(r -> r.getRecommends() != null)
+                .count();
+        if (totalWithRecommendation == 0) {
+            this.recommendationPercentage = null;
+            return;
+        }
+        long recommends = this.reviews.stream()
+                .filter(r -> Boolean.TRUE.equals(r.getRecommends()))
+                .count();
+        this.recommendationPercentage = (recommends * 100.0) / totalWithRecommendation;
     }
 
     /**

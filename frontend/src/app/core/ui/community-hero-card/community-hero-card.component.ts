@@ -24,7 +24,7 @@ export class CommunityHeroCardComponent {
     get typeIcon(): string {
         switch (this.item.type) {
             case 'PRODUCT': return 'inventory_2';
-            case 'SERVICE': return 'explore';
+            case 'SERVICE': return 'handshake';
             case 'EVENT': return 'event';
             case 'PLACE': return 'place';
             case 'REVIEW': return 'star';
@@ -36,7 +36,7 @@ export class CommunityHeroCardComponent {
     get typeColor(): string {
         switch (this.item.type) {
             case 'PRODUCT': return '#f57c00';
-            case 'SERVICE': return '#1976d2';
+            case 'SERVICE': return '#4a90e2';
             case 'EVENT': return '#7b1fa2';
             case 'PLACE': return '#2e7d32';
             case 'REVIEW': return '#f9a825';

@@ -4,7 +4,8 @@ import { RatingInputComponent } from '../../../shared/ui/rating-input/rating-inp
 import { DatePipe, CurrencyPipe } from '@angular/common';
 import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
 import { Router } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-review-card',
@@ -13,7 +14,8 @@ import { TranslateModule } from '@ngx-translate/core';
     DatePipe,
     CurrencyPipe,
     AvatarComponent,
-    TranslateModule
+    TranslateModule,
+    MatIconModule
   ],
   templateUrl: './review-card.component.html',
   styleUrls: ['./review-card.component.css']
@@ -22,23 +24,31 @@ export class ReviewCardComponent {
   @Input() review!: ReviewResponseDto;
 
   private router = inject(Router);
+  private translate = inject(TranslateService);
+
+  private readonly priceRangeSymbols: Record<string, string> = {
+    'CHEAP': '$',
+    'ECONOMICAL': '$$',
+    'MODERATE': '$$$',
+    'ELEVATED': '$$$$',
+    'EXPENSIVE': '$$$$$'
+  };
 
   getPriceRangeLabel(priceRange: string): string {
-    switch (priceRange) {
-      case 'CHEAP': return '$';
-      case 'ECONOMICAL': return '$$';
-      case 'MODERATE': return '$$$';
-      case 'ELEVATED': return '$$$$';
-      case 'EXPENSIVE': return '$$$$$';
-      default: return '';
-    }
+    if (!priceRange) return '';
+    const key = 'review.priceRange.' + priceRange.toLowerCase();
+    return this.translate.instant(key);
+  }
+
+  getPriceRangeSymbols(priceRange: string): string {
+    if (!priceRange) return '';
+    return this.priceRangeSymbols[priceRange.toUpperCase()] || '';
   }
 
   navigateToReviewer(): void {
     if (this.review?.reviewer?.aliasName) {
       this.router.navigate(['/', this.review.reviewer.aliasName]);
     } else {
-      // Optionally handle missing aliasName
       console.error('Reviewer aliasName is missing');
     }
   }

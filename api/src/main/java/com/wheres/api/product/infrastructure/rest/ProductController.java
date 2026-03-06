@@ -74,17 +74,17 @@ public class ProductController {
     }
 
     @GetMapping("/public/products")
-    public ResponseEntity<Page<ProductResponseDTO>> getProducts(
+    public ResponseEntity<Page<ProductSummaryDTO>> getProducts(
             @RequestParam(required = false) String ownerAlias,
             @RequestParam(required = false) String q,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
         if (ownerAlias != null && !ownerAlias.isBlank()) {
             var products = getProductsByOwnerUseCase.execute(ownerAlias, page, size);
-            return ResponseEntity.ok(productPresenter.toResponsePage(products));
+            return ResponseEntity.ok(productPresenter.toSummaryPage(products));
         }
         var products = searchProductsUseCase.execute(q, page, size);
-        return ResponseEntity.ok(productPresenter.toResponsePage(products));
+        return ResponseEntity.ok(productPresenter.toSummaryPage(products));
     }
 
     @GetMapping("/auth/products/mine")

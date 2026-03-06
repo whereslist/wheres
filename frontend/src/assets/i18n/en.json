@@ -190,7 +190,19 @@
     "seeAll": "See all {{count}} reviews",
     "add": "Review",
     "edit": "Edit review",
+    "recommend": "recommend",
+    "recommends": "Recommends",
+    "notRecommends": "Does not recommend",
     "averageSpent": "Average spent",
+    "priceBreakdown": "Price range breakdown",
+    "allRatings": "All",
+    "filterByStar": "Filter by stars",
+    "recentReviews": "Recent reviews",
+    "sort": {
+      "newest": "Newest",
+      "highestRating": "Highest rating",
+      "lowestRating": "Lowest rating"
+    },
     "modal": {
       "editTitle": "Edit your Review",
       "createTitle": "Your Review",
@@ -199,6 +211,9 @@
       "save": "Save",
       "submit": "Submit",
       "ratingLabel": "Your rating (1-5)",
+      "recommendsLabel": "Would you recommend?",
+      "recommendsYes": "Yes",
+      "recommendsNo": "No",
       "priceRangeLabel": "Price Range",
       "averageSpentLabel": "Average Spending (Optional)",
       "commentLabel": "Comment (Optional)",
@@ -745,6 +760,8 @@
     "views": "views",
     "postedOn": "Posted on",
     "expiresAt": "Expires at",
+    "neededFrom": "From",
+    "neededUntil": "Until",
     "description": "Description",
     "contact": "How to get in touch",
     "viewAuthor": "View author",
@@ -1176,6 +1193,28 @@
     "experienceYears": "yrs experience",
     "sessionMinutes": "min/session",
     "noPrice": "Price on request",
+    "availabilityNote": "Availability",
+    "availability": {
+      "title": "Availability",
+      "days": {
+        "MON": "Mon",
+        "TUE": "Tue",
+        "WED": "Wed",
+        "THU": "Thu",
+        "FRI": "Fri",
+        "SAT": "Sat",
+        "SUN": "Sun"
+      },
+      "shifts": {
+        "title": "Shifts",
+        "MORNING": "Morning",
+        "AFTERNOON": "Afternoon",
+        "EVENING": "Evening"
+      },
+      "weekdays": "Mon–Fri",
+      "weekend": "Weekend",
+      "notSet": "Check availability"
+    },
     "contact": "How to get in touch",
     "viewProvider": "View provider",
     "postedOn": "Published on",
@@ -1322,5 +1361,26 @@
       "hours": "{{count}}h",
       "days": "{{count}}d"
     }
+  },
+  "availability": {
+    "title": "Availability",
+    "days": {
+      "MON": "Mon",
+      "TUE": "Tue",
+      "WED": "Wed",
+      "THU": "Thu",
+      "FRI": "Fri",
+      "SAT": "Sat",
+      "SUN": "Sun"
+    },
+    "shifts": {
+      "title": "Shifts",
+      "MORNING": "Morning",
+      "AFTERNOON": "Afternoon",
+      "EVENING": "Evening"
+    },
+    "weekdays": "Mon–Fri",
+    "weekend": "Weekend",
+    "notSet": "Check availability"
   }
 }

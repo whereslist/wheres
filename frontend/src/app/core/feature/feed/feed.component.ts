@@ -19,11 +19,11 @@ export type FeedTab = 'following' | 'community';
 /** Section metadata for rendering icons and routes */
 const SECTION_META: Record<string, { icon: string; color: string; route: string | null }> = {
   'happening_now': { icon: 'sensors', color: '#d32f2f', route: null },
-  'new_nearby': { icon: 'new_releases', color: '#1976d2', route: null },
+  'new_nearby': { icon: 'new_releases', color: '#4a90e2', route: null },
   'trending': { icon: 'trending_up', color: '#f57c00', route: null },
   'local_favorites': { icon: 'favorite', color: '#c62828', route: '/places' },
   'EVENT': { icon: 'event', color: '#7b1fa2', route: '/events' },
-  'SERVICE': { icon: 'explore', color: '#1976d2', route: '/services' },
+  'SERVICE': { icon: 'handshake', color: '#4a90e2', route: '/services' },
   'PRODUCT': { icon: 'inventory_2', color: '#f57c00', route: '/market' },
   'ANNOUNCEMENT': { icon: 'campaign', color: '#e67e22', route: '/announcements' }
 };

@@ -118,6 +118,6 @@ export class ServicesSearchComponent implements OnInit, OnDestroy {
   }
 
   onCardClick(result: GeneralResponseDto): void {
-    this.navigationService.navigate('/s', result.aliasName);
+    this.navigationService.navigate('/s', result.slug!);
   }
 }

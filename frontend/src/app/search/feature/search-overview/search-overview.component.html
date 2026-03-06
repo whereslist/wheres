@@ -1,46 +1,41 @@
 <div class="search-container">
   @if (searchResponse.results && searchResponse.results.length > 0) {
-    <!-- Search Header -->
-    <div class="search-header">
-      <p class="result-count">{{ searchResponse.totalHits }} {{ 'search.resultsFor' | translate }} "{{ query }}"</p>
-    </div>
+  <!-- Search Header -->
+  <div class="search-header">
+    <p class="result-count">{{ searchResponse.totalHits }} {{ 'search.resultsFor' | translate }} "{{ query }}"</p>
+  </div>
 
-    <!-- Filters -->
-    <app-search-filters
-      [currentFilter]="currentFilter"
-      (filterChange)="onFilterChange($event)">
-    </app-search-filters>
+  <!-- Filters -->
+  <app-search-filters [currentFilter]="currentFilter" (filterChange)="onFilterChange($event)">
+  </app-search-filters>
 
-    <!-- Results Grid -->
-    <div class="results-section">
-      <div class="results-grid">
-        @for (result of searchResponse.results; track result.aliasName) {
-          <app-search-card
-            [result]="result"
-            [showPreview]="true"
-            (cardClick)="onCardClick($event)"
-            (previewClick)="onPreviewClick($event)">
-          </app-search-card>
-        }
-      </div>
+  <!-- Results Grid -->
+  <div class="results-section">
+    @if (searchResponse.featured && searchResponse.results.length > 0) {
+    <app-search-featured-result-card [result]="searchResponse.results[0]" (cardClick)="onCardClick($event)">
+    </app-search-featured-result-card>
+    }
+    <div class="results-grid">
+      @for (result of searchResponse.featured ? searchResponse.results.slice(1) : searchResponse.results; track
+      result.aliasName || result.slug) {
+      <app-search-card [result]="result" [showPreview]="true" (cardClick)="onCardClick($event)"
+        (previewClick)="onPreviewClick($event)">
+      </app-search-card>
+      }
     </div>
+  </div>
 
-    <!-- Pagination -->
-    <div class="pagination-container">
-      <mat-paginator
-        [length]="searchResponse.totalHits"
-        [pageSize]="pageSize"
-        [pageIndex]="currentPage"
-        [pageSizeOptions]="[15, 30, 50]"
-        [hidePageSize]="true"
-        (page)="onPageChange($event)"
-        aria-label="Selecionar página">
-      </mat-paginator>
-    </div>
+  <!-- Pagination -->
+  <div class="pagination-container">
+    <mat-paginator [length]="searchResponse.totalHits" [pageSize]="pageSize" [pageIndex]="currentPage"
+      [pageSizeOptions]="[15, 30, 50]" [hidePageSize]="true" (page)="onPageChange($event)"
+      aria-label="Selecionar página">
+    </mat-paginator>
+  </div>
   } @else {
-    <!-- Empty State -->
-    <div class="empty-state">
-      <p>{{ 'search.noResultsFor' | translate }} "{{ query }}"</p>
-    </div>
+  <!-- Empty State -->
+  <div class="empty-state">
+    <p>{{ 'search.noResultsFor' | translate }} "{{ query }}"</p>
+  </div>
   }
 </div>

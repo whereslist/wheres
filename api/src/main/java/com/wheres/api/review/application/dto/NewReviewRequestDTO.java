@@ -7,7 +7,8 @@ import java.math.BigDecimal;
 
 public record NewReviewRequestDTO(
         Float rating,
-        PriceRange priceRange, // Added priceRange
+        Boolean recommends,
+        PriceRange priceRange,
         String commentary,
         PriceDTO averageSpent
 ) {

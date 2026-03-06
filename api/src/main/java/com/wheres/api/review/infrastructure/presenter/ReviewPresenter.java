@@ -30,7 +30,7 @@ public class ReviewPresenter {
 
     public ReviewSummaryDTO toReviewSummaryDTO(ReviewSummary summary) {
         if (summary == null) {
-            return new ReviewSummaryDTO(0, null, null, null, null, null);
+            return new ReviewSummaryDTO(0, null, null, null, null, null, null, null);
         }
 
         String priceRangeLabel = Optional.ofNullable(summary.getPriceRange())
@@ -43,6 +43,7 @@ public class ReviewPresenter {
         }
 
         Map<Integer, Long> ratingBreakdown = null;
+        Map<String, Long> priceRangeBreakdown = null;
         List<Review> reviews = summary.getReviews();
         if (reviews != null && !reviews.isEmpty()) {
             ratingBreakdown = reviews.stream()
@@ -51,15 +52,23 @@ public class ReviewPresenter {
                             r -> (int) Math.round(r.getRating()),
                             Collectors.counting()
                     ));
+            priceRangeBreakdown = reviews.stream()
+                    .filter(r -> r.getPriceRange() != null)
+                    .collect(Collectors.groupingBy(
+                            r -> r.getPriceRange().name(),
+                            Collectors.counting()
+                    ));
         }
 
         return new ReviewSummaryDTO(
                 Optional.ofNullable(summary.getReviewsQuantity()).orElse(0),
                 summary.getScore(),
+                summary.getRecommendationPercentage(),
                 averageSpentDTO,
                 summary.getPriceRange(),
                 priceRangeLabel,
-                ratingBreakdown
+                ratingBreakdown,
+                priceRangeBreakdown
         );
     }
 
@@ -93,6 +102,7 @@ public class ReviewPresenter {
         return new ReviewDTO(
                 review.getId(),
                 review.getRating(),
+                review.getRecommends(),
                 review.getPriceRange(),
                 review.getCommentary(),
                 averageSpentDTO,

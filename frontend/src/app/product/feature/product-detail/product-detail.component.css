@@ -98,13 +98,13 @@
   font-weight: 500;
   padding: 4px 12px;
   border-radius: 20px;
-  background: #eee;
-  color: #555;
+  background: #f5f0ea;
+  color: #7a5c3a;
 }
 
 .condition-badge.new {
-  background: #e3f0ff;
-  color: #1a6abf;
+  background: var(--brand-blue-bg);
+  color: var(--brand-blue-dark);
 }
 
 .sold-badge {
@@ -227,7 +227,7 @@
   align-items: center;
   gap: 8px;
   font-size: 15px;
-  color: #1a6abf;
+  color: var(--brand-blue);
   text-decoration: none;
   font-weight: 500;
 }

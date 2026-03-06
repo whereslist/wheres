@@ -1,0 +1,15 @@
+<div class="availability-badges">
+  <div class="day-row">
+    @for (day of allDays; track day) {
+    <div class="day-col">
+      <span class="day-label">{{ 'availability.days.' + day | translate }}</span>
+      <span
+        class="dot"
+        [ngClass]="getDayColorClass(day)"
+        [matTooltip]="getTooltip(day)"
+        matTooltipPosition="above"
+      ></span>
+    </div>
+    }
+  </div>
+</div>

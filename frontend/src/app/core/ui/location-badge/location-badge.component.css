@@ -23,7 +23,7 @@
     font-size: 18px;
     width: 18px;
     height: 18px;
-    color: var(--mat-sys-primary, #1976d2);
+    color: var(--mat-sys-primary, var(--brand-blue, #4a90e2));
     flex-shrink: 0;
 }
 

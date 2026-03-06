@@ -185,13 +185,13 @@
 }
 
 .modality-badge.remote {
-  background: #e3f2fd;
-  color: #1565c0;
+  background: var(--brand-blue-bg);
+  color: var(--brand-blue-dark);
 }
 
 .modality-badge.both {
-  background: #f3e5f5;
-  color: #7b1fa2;
+  background: var(--badge-amber-bg);
+  color: var(--badge-amber);
 }
 
 .modality-badge mat-icon {
@@ -255,6 +255,11 @@
   color: #2e7d32;
 }
 
+.availability-chip {
+  background: var(--brand-blue-bg);
+  color: var(--brand-blue-dark);
+}
+
 .provider-row {
   display: flex;
   align-items: center;
@@ -298,7 +303,7 @@
   align-items: center;
   gap: 8px;
   font-size: 15px;
-  color: #1a6abf;
+  color: var(--brand-blue);
   text-decoration: none;
   font-weight: 500;
   padding: 0;
@@ -316,18 +321,14 @@
   height: 18px;
 }
 
-.bottom-section {
-  display: flex;
-  gap: 32px;
-  align-items: flex-start;
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid #eee;
+.availability-section {
+  padding-top: 14px;
 }
 
 .additional-info-section {
-  flex: 1;
-  min-width: 0;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
 }
 
 .additional-info-section h3 {
@@ -346,15 +347,85 @@
   white-space: pre-wrap;
 }
 
-.review-section {
+/* ── Dedicated reviews section ── */
+.reviews-full-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.reviews-full-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.reviews-full-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.reviews-full-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.reviews-snippet-col {
+  position: sticky;
+  top: 16px;
+}
+
+.reviews-inline-col {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  flex-shrink: 0;
+  gap: 0;
+}
+
+.see-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--brand-blue);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--brand-blue);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.see-all-btn:hover {
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+.see-all-btn mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
 }
 
 .review-btn {
   align-self: flex-start;
+}
+
+@media (max-width: 700px) {
+  .reviews-full-body {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .reviews-snippet-col {
+    position: static;
+  }
 }
 
 @media (max-width: 700px) {

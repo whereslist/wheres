@@ -1,12 +1,7 @@
 <div class="review-card">
   <div class="review-header">
-    <app-avatar
-      [name]="review.reviewer.name || review.reviewer.aliasName"
-      [photoUrl]="review.reviewer.avatarUrl"
-      width="36px"
-      height="36px"
-      borderRadius="50%"
-    />
+    <app-avatar [name]="review.reviewer.name || review.reviewer.aliasName" [photoUrl]="review.reviewer.avatarUrl"
+      width="40px" height="40px" borderRadius="50%" />
     <div class="review-header-info">
       <span class="reviewer-name" (click)="navigateToReviewer()">
         {{ review.reviewer.name || review.reviewer.aliasName }}
@@ -17,18 +12,30 @@
 
   <div class="review-rating-row">
     <app-rating-input [rating]="review.rating" [readonly]="true"></app-rating-input>
-    @if (getPriceRangeLabel(review.priceRange)) {
-      <span class="price-chip">{{ getPriceRangeLabel(review.priceRange) }}</span>
-    }
   </div>
 
   @if (review.commentary) {
-    <p class="review-comment">{{ review.commentary }}</p>
+  <p class="review-comment">{{ review.commentary }}</p>
   }
 
-  @if (review.averageSpent !== null && review.averageSpent.price !== null && review.averageSpent.currency !== null) {
-    <span class="average-spent-badge">
-      {{ 'review.averageSpent' | translate }}: {{ review.averageSpent.price | currency:review.averageSpent.currency:'symbol':'1.2-2' }}
+  <div class="review-meta">
+    @if (review.recommends != null) {
+    <span class="meta-badge">
+      <mat-icon class="meta-badge-icon">{{ review.recommends ? 'thumb_up' : 'thumb_down' }}</mat-icon>
+      {{ review.recommends ? ('review.recommends' | translate) : ('review.notRecommends' | translate) }}
     </span>
-  }
+    }
+    @if (getPriceRangeSymbols(review.priceRange)) {
+    <span class="meta-badge">
+      <span class="price-symbols">{{ getPriceRangeSymbols(review.priceRange) }}</span>
+      {{ getPriceRangeLabel(review.priceRange) }}
+    </span>
+    }
+    @if (review.averageSpent !== null && review.averageSpent.price !== null && review.averageSpent.currency !== null) {
+    <span class="meta-badge">
+      <mat-icon class="meta-badge-icon">local_offer</mat-icon>
+      {{ review.averageSpent.price | currency:review.averageSpent.currency:'symbol':'1.2-2' }}
+    </span>
+    }
+  </div>
 </div>

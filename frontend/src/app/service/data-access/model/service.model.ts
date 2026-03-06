@@ -8,10 +8,12 @@ export type ServiceMode = 'REMOTE' | 'ON_SITE' | 'BOTH';
 export interface ReviewSummaryDto {
   reviewsQuantity: number;
   score: number | null;
+  recommendationPercentage: number | null;
   averageSpent: { price: number; currency: string } | null;
   priceRange: string | null;
   priceRangeLabel: string | null;
   ratingBreakdown?: Record<string, number>;
+  priceRangeBreakdown?: Record<string, number>;
 }
 
 export interface PriceDto {
@@ -57,8 +59,28 @@ export interface ServiceResponse {
   experienceYears?: number;
   sessionDurationMinutes?: number;
   negotiable: boolean;
+  availabilityNote?: string | null;
+  availableSlots?: Record<string, string[]>;
   reviewSummary?: ReviewSummaryDto;
 }
+
+export interface ServiceSummary {
+  slug: string;
+  title: string;
+  photoUrl: string | null;
+  price: PriceDto | null;
+  priceUnit: ServicePriceUnit;
+  mode: string;
+  status: ServiceStatus;
+  addressFormatted: string | null;
+  experienceYears?: number;
+  availabilityNote?: string | null;
+  availableSlots?: Record<string, string[]>;
+  reviewScore?: number | null;
+  reviewCount?: number;
+}
+
+export type ServiceCardData = ServiceResponse | ServiceSummary;
 
 export interface CreateServiceDto {
   title: string;
@@ -80,6 +102,8 @@ export interface CreateServiceDto {
   negotiable?: boolean;
   experienceYears?: number;
   sessionDurationMinutes?: number;
+  availabilityNote?: string;
+  availabilitySlotsBitmask?: number;
 }
 
 export interface UpdateServiceDto {
@@ -103,4 +127,6 @@ export interface UpdateServiceDto {
   experienceYears?: number;
   sessionDurationMinutes?: number;
   negotiable?: boolean;
+  availabilityNote?: string;
+  availabilitySlotsBitmask?: number;
 }

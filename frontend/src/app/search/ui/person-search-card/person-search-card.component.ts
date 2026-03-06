@@ -58,7 +58,7 @@ export class PersonSearchCardComponent implements OnChanges {
   isFollowing = computed(() => {
     // Trigger reactivity by reading the cache signal
     this.followStateService.followStatusCache();
-    return this.followStateService.isFollowing('PERSON', this.result?.aliasName);
+    return this.followStateService.isFollowing('PERSON', this.result?.aliasName!);
   });
 
   // Computed follower count with local adjustment
@@ -95,10 +95,10 @@ export class PersonSearchCardComponent implements OnChanges {
     if (!this.isLoggedIn() || this.isCurrentUser()) return;
 
     if (this.isFollowing()) {
-      this.followStateService.unfollow('PERSON', this.result.aliasName);
+      this.followStateService.unfollow('PERSON', this.result.aliasName!);
       this.followerCountAdjustment.update(v => v - 1);
     } else {
-      this.followStateService.follow('PERSON', this.result.aliasName);
+      this.followStateService.follow('PERSON', this.result.aliasName!);
       this.followerCountAdjustment.update(v => v + 1);
     }
   }

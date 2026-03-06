@@ -1,4 +1,22 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* ── Brand color tokens ── */
+:root {
+  --brand-orange:       #f99c57;
+  --brand-orange-bg:    #fff5ea;
+  --brand-orange-dark:  #c76b0a;
+
+  --brand-blue:         #4a90e2;
+  --brand-blue-bg:      #e8f0fb;
+  --brand-blue-dark:    #2563a8;
+
+  --badge-green:        #2e7d32;
+  --badge-green-bg:     #e6f4ec;
+
+  --badge-amber:        #b8730a;
+  --badge-amber-bg:     #fff8e1;
+}
+
 html,
 body {
   height: 100%;

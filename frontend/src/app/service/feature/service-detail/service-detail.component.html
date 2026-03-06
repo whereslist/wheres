@@ -89,13 +89,6 @@
             {{ service()!.sessionDurationMinutes }} {{ 'service.sessionMinutes' | translate }}
           </span>
           }
-          @if (service()!.createdAt) {
-          <span class="meta-item">
-            <mat-icon>calendar_today</mat-icon>
-            {{ 'service.postedOn' | translate }}
-            {{ service()!.createdAt | date:'dd MMM yyyy' }}
-          </span>
-          }
         </div>
 
         @if (service()!.negotiable) {
@@ -107,12 +100,10 @@
         </div>
         }
 
-        @if (service()!.showProvider) {
-        <div class="provider-row">
-          <a class="provider-link" [routerLink]="['/', service()!.ownerAliasName]">
-            <mat-icon>person</mat-icon>
-            {{ service()!.ownerAliasName }}
-          </a>
+        @if (hasAvailabilitySlots) {
+        <div class="availability-section">
+          <app-availability-badges [slots]="service()!.availableSlots!">
+          </app-availability-badges>
         </div>
         }
 
@@ -154,17 +145,17 @@
       </div>
     </div>
 
-    @if (service()!.additionalInfo || service()!.reviewSummary) {
-    <div class="bottom-section">
-      @if (service()!.additionalInfo) {
-      <div class="additional-info-section">
-        <h3>{{ 'service.additionalInfo' | translate }}</h3>
-        <p class="additional-info-text">{{ service()!.additionalInfo }}</p>
-      </div>
-      }
-      @if (service()!.reviewSummary) {
-      <div class="review-section">
-        <app-rating-snippet [reviewSummary]="service()!.reviewSummary"></app-rating-snippet>
+    @if (service()!.additionalInfo) {
+    <div class="additional-info-section">
+      <h3>{{ 'service.additionalInfo' | translate }}</h3>
+      <p class="additional-info-text">{{ service()!.additionalInfo }}</p>
+    </div>
+    }
+
+    @if (service()!.reviewSummary) {
+    <div class="reviews-full-section">
+      <div class="reviews-full-header">
+        <h3>{{ 'review.title' | translate }}</h3>
         @if (isLoggedIn()) {
         <button mat-stroked-button class="review-btn" (click)="openReviewModal()">
           <mat-icon>rate_review</mat-icon>
@@ -172,7 +163,27 @@
         </button>
         }
       </div>
-      }
+
+      <div class="reviews-full-body">
+        <div class="reviews-snippet-col">
+          <app-rating-snippet [reviewSummary]="service()!.reviewSummary" [onBarClick]="navigateToReviews.bind(this)">
+          </app-rating-snippet>
+        </div>
+
+        @if (inlineReviews().length > 0) {
+        <div class="reviews-inline-col">
+          @for (review of inlineReviews(); track review.id) {
+          <app-review-card [review]="review"></app-review-card>
+          }
+          @if ((service()!.reviewSummary?.reviewsQuantity ?? 0) > 3) {
+          <button class="see-all-btn" (click)="navigateToReviews()">
+            {{ 'review.seeAll' | translate:{ count: service()!.reviewSummary?.reviewsQuantity } }}
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+          }
+        </div>
+        }
+      </div>
     </div>
     }
   </div>

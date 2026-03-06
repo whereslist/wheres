@@ -93,7 +93,9 @@ public class CreateAnnouncementUseCase {
                 null,
                 null,
                 null,
-                0L
+                0L,
+                dto.neededFrom(),
+                dto.neededUntil()
         );
 
         Announcement saved = announcementRepository.save(announcement);

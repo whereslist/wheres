@@ -29,7 +29,7 @@
     <p class="result-count">{{ searchResponse.totalHits }} {{ 'search.services.found' | translate }}</p>
 
     <div class="results-grid">
-      @for (result of searchResponse.results; track result.aliasName) {
+      @for (result of searchResponse.results; track result.slug) {
       <app-service-search-card [result]="result" [compact]="true" [showPreview]="false"
         (cardClick)="onCardClick($event)">
       </app-service-search-card>

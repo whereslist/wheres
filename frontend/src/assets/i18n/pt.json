@@ -190,7 +190,19 @@
     "seeAll": "Ver todas as {{count}} avaliações",
     "add": "Avaliar",
     "edit": "Editar avaliação",
+    "recommend": "recomendam",
+    "recommends": "Recomenda",
+    "notRecommends": "Não recomenda",
     "averageSpent": "Gasto médio",
+    "priceBreakdown": "Distribuição de faixa de preço",
+    "allRatings": "Todas",
+    "filterByStar": "Filtrar por estrelas",
+    "recentReviews": "Avaliações recentes",
+    "sort": {
+      "newest": "Mais recentes",
+      "highestRating": "Maior nota",
+      "lowestRating": "Menor nota"
+    },
     "modal": {
       "editTitle": "Editar sua Avaliação",
       "createTitle": "Sua Avaliação",
@@ -199,6 +211,9 @@
       "save": "Salvar",
       "submit": "Enviar",
       "ratingLabel": "Sua nota (1-5)",
+      "recommendsLabel": "Você recomenda?",
+      "recommendsYes": "Sim",
+      "recommendsNo": "Não",
       "priceRangeLabel": "Faixa de Preço",
       "averageSpentLabel": "Gasto Médio (Opcional)",
       "commentLabel": "Comentário (Opcional)",
@@ -744,6 +759,8 @@
     "views": "visualizações",
     "postedOn": "Publicado em",
     "expiresAt": "Expira em",
+    "neededFrom": "A partir de",
+    "neededUntil": "Até",
     "description": "Descrição",
     "contact": "Como entrar em contato",
     "viewAuthor": "Ver autor",
@@ -1175,6 +1192,28 @@
     "experienceYears": "anos de exp.",
     "sessionMinutes": "min/sessão",
     "noPrice": "A combinar",
+    "availabilityNote": "Disponibilidade",
+    "availability": {
+      "title": "Disponibilidade",
+      "days": {
+        "MON": "Seg",
+        "TUE": "Ter",
+        "WED": "Qua",
+        "THU": "Qui",
+        "FRI": "Sex",
+        "SAT": "Sáb",
+        "SUN": "Dom"
+      },
+      "shifts": {
+        "title": "Turnos",
+        "MORNING": "Manhã",
+        "AFTERNOON": "Tarde",
+        "EVENING": "Noite"
+      },
+      "weekdays": "Seg–Sex",
+      "weekend": "Fim de semana",
+      "notSet": "Consultar disponibilidade"
+    },
     "contact": "Como entrar em contato",
     "viewProvider": "Ver prestador",
     "postedOn": "Publicado em",
@@ -1321,5 +1360,26 @@
       "hours": "{{count}}h",
       "days": "{{count}}d"
     }
+  },
+  "availability": {
+    "title": "Disponibilidade",
+    "days": {
+      "MON": "Seg",
+      "TUE": "Ter",
+      "WED": "Qua",
+      "THU": "Qui",
+      "FRI": "Sex",
+      "SAT": "Sáb",
+      "SUN": "Dom"
+    },
+    "shifts": {
+      "title": "Turnos",
+      "MORNING": "Manhã",
+      "AFTERNOON": "Tarde",
+      "EVENING": "Noite"
+    },
+    "weekdays": "Seg–Sex",
+    "weekend": "Fim de semana",
+    "notSet": "Consultar disponibilidade"
   }
 }

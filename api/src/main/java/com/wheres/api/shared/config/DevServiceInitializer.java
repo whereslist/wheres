@@ -72,7 +72,23 @@ public class DevServiceInitializer implements CommandLineRunner {
 
         int created = 0;
 
-        // Fred — investigation consulting
+        // 21-bit slots bitmask: bit = dayBitPos*3 + shiftBitPos
+        // SUN=bitPos0 MON=1 TUE=2 WED=3 THU=4 FRI=5 SAT=6 | MORNING=0 AFTERNOON=1 EVENING=2
+        // Helper: slots(days...) x shifts computed inline using bit formula
+        // MON(1): M=bit3(8),A=bit4(16),E=bit5(32) → AM_PM=24, PM_EVE=48, ALL=56
+        // TUE(2): M=bit6(64),A=bit7(128),E=bit8(256) → AM_PM=192, PM_EVE=384, ALL=448
+        // WED(3): M=bit9(512),A=bit10(1024),E=bit11(2048) → AM_PM=1536, PM_EVE=3072, ALL=3584
+        // THU(4): M=bit12(4096),A=bit13(8192),E=bit14(16384) → AM_PM=12288, PM_EVE=24576, ALL=28672
+        // FRI(5): M=bit15(32768),A=bit16(65536),E=bit17(131072) → AM_PM=98304, PM_EVE=196608, ALL=229376
+        // SAT(6): M=bit18(262144),A=bit19(524288),E=bit20(1048576) → AM_PM=786432, PM_EVE=1572864, ALL=1835008
+        // SUN(0): M=bit0(1),A=bit1(2),E=bit2(4) → AM_PM=3, PM_EVE=6, ALL=7
+        final int WEEKDAYS_AM_PM   = 24+192+1536+12288+98304;          // MON–FRI, Manhã+Tarde
+        final int WEEKDAYS_PM_EVE  = 48+384+3072+24576+196608;         // MON–FRI, Tarde+Noite
+        final int WEEKDAYS_ALL     = 56+448+3584+28672+229376;         // MON–FRI, todos os turnos
+        final int MON_SAT_AM_PM    = WEEKDAYS_AM_PM+786432;            // MON–SAT, Manhã+Tarde
+        final int FRI_SAT_SUN_PM_EVE = 196608+1572864+6;              // Sex+Sáb+Dom, Tarde+Noite
+
+        // Fred — investigation consulting (weekdays, afternoons+evenings)
         if (fredAccount != null) {
             created += create(fredAccount.getId(),
                     "investigation-consulting-fred01",
@@ -81,10 +97,11 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Specializing in supernatural occurrences, haunted locations, and corporate fraud. 15+ years experience with the Mystery Machine team.",
                     new BigDecimal("150.00"), ServicePriceUnit.HOURLY, ServiceMode.BOTH,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
-                    "(11) 98765-0001", null, true);
+                    "(11) 98765-0001", null, true,
+                    WEEKDAYS_PM_EVE);
         }
 
-        // Velma — research and tutoring
+        // Velma — research and tutoring (weekdays, mornings+afternoons)
         if (velmaAccount != null) {
             created += create(velmaAccount.getId(),
                     "research-tutoring-velma01",
@@ -93,8 +110,10 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "PhD-level knowledge in cryptozoology, ancient history, and forensic science. Customized study plans for all levels.",
                     new BigDecimal("90.00"), ServicePriceUnit.HOURLY, ServiceMode.REMOTE,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
-                    null, "velma@mysterymachine.com", true);
+                    null, "velma@mysterymachine.com", true,
+                    WEEKDAYS_AM_PM);
 
+            // data analysis — any day, mornings+afternoons
             created += create(velmaAccount.getId(),
                     "data-analysis-velma02",
                     "Data Analysis & Reports",
@@ -102,10 +121,11 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Specialized in anomaly detection and pattern recognition. Deliverables include full written reports with citations.",
                     new BigDecimal("800.00"), ServicePriceUnit.TOTAL, ServiceMode.REMOTE,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
-                    null, "velma@mysterymachine.com", true);
+                    null, "velma@mysterymachine.com", true,
+                    WEEKDAYS_AM_PM + MON_SAT_AM_PM); // all days, AM+PM — reuse combination
         }
 
-        // Bob Dylan — music lessons
+        // Bob Dylan — music lessons (Fri/Sat/Sun, afternoons+evenings)
         if (dylanAccount != null) {
             created += create(dylanAccount.getId(),
                     "guitar-lessons-bd01",
@@ -114,8 +134,10 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Lessons tailored for beginners to advanced players. Covers fingerpicking, chord theory, songwriting basics. Flexible scheduling.",
                     new BigDecimal("120.00"), ServicePriceUnit.PER_SESSION, ServiceMode.BOTH,
                     USA, US_NY, new BigDecimal("40.7335"), new BigDecimal("-74.0027"), "Greenwich Village, New York, NY, USA",
-                    "(21) 98800-1111", null, true);
+                    "(21) 98800-1111", null, true,
+                    FRI_SAT_SUN_PM_EVE);
 
+            // songwriting coaching — weekdays, mornings+afternoons
             created += create(dylanAccount.getId(),
                     "songwriting-coaching-bd02",
                     "Songwriting Coaching",
@@ -123,10 +145,11 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Monthly package includes 4 sessions + unlimited feedback via email. Portfolio review available.",
                     new BigDecimal("400.00"), ServicePriceUnit.MONTHLY, ServiceMode.REMOTE,
                     USA, US_NY, new BigDecimal("40.7335"), new BigDecimal("-74.0027"), "Greenwich Village, New York, NY, USA",
-                    "(21) 98800-1111", null, true);
+                    "(21) 98800-1111", null, true,
+                    WEEKDAYS_AM_PM);
         }
 
-        // Uri — startup mentoring
+        // Uri — startup mentoring (weekdays, mornings+afternoons)
         if (uriAccount != null) {
             created += create(uriAccount.getId(),
                     "startup-mentoring-uri01",
@@ -135,10 +158,11 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Author of 'Fall in Love with the Problem'. Founder of Waze. Session includes pre-call questionnaire and follow-up notes.",
                     new BigDecimal("500.00"), ServicePriceUnit.PER_SESSION, ServiceMode.REMOTE,
                     USA, US_NY, new BigDecimal("40.7128"), new BigDecimal("-74.0060"), "New York, NY, USA",
-                    null, "uri@levine.vc", true);
+                    null, "uri@levine.vc", true,
+                    WEEKDAYS_AM_PM);
         }
 
-        // John Doe — home services
+        // John Doe — home services (Mon–Sat, mornings+afternoons)
         if (johndoeAccount != null) {
             created += create(johndoeAccount.getId(),
                     "home-renovation-jd01",
@@ -147,7 +171,8 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "10+ years experience with residential projects. Budget estimate provided before work begins. Available weekdays and Saturdays.",
                     new BigDecimal("250.00"), ServicePriceUnit.DAILY, ServiceMode.ON_SITE,
                     BRA, BR_SP, new BigDecimal("-23.5505"), new BigDecimal("-46.6333"), "São Paulo, SP, Brasil",
-                    "(11) 99000-0001", null, true);
+                    "(11) 99000-0001", null, true,
+                    MON_SAT_AM_PM);
         }
 
         // Spider-Man / Avengers universe
@@ -155,6 +180,7 @@ public class DevServiceInitializer implements CommandLineRunner {
         Account tonyAccount    = accountRepository.findByUsername("tony@starkindustries.com").orElse(null);
         Account natashaAccount = accountRepository.findByUsername("natasha@avengers.org").orElse(null);
 
+        // Peter — photography (Fri/Sat/Sun, afternoons+evenings)
         if (peterAccount != null) {
             created += create(peterAccount.getId(),
                     "freelance-photography-pp01",
@@ -164,9 +190,11 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Available evenings and weekends (school schedule permitting).",
                     new BigDecimal("75.00"), ServicePriceUnit.HOURLY, ServiceMode.ON_SITE,
                     USA, US_NY, new BigDecimal("40.7534"), new BigDecimal("-73.9878"), "New York, NY, USA",
-                    null, "peter@dailybugle.com", true);
+                    null, "peter@dailybugle.com", true,
+                    FRI_SAT_SUN_PM_EVE);
         }
 
+        // Tony Stark — advisory (weekdays, all shifts)
         if (tonyAccount != null) {
             created += create(tonyAccount.getId(),
                     "startup-tech-advisory-ts01",
@@ -176,9 +204,11 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Sessions include hands-on lab time at Stark Tower. NDA required.",
                     new BigDecimal("5000.00"), ServicePriceUnit.PER_SESSION, ServiceMode.BOTH,
                     USA, US_NY, new BigDecimal("40.7527"), new BigDecimal("-73.9772"), "Stark Tower, Midtown, New York, NY, USA",
-                    null, "tony@starkindustries.com", true);
+                    null, "tony@starkindustries.com", true,
+                    WEEKDAYS_ALL);
         }
 
+        // Natasha — self-defense (Mon–Sat, mornings+afternoons)
         if (natashaAccount != null) {
             created += create(natashaAccount.getId(),
                     "self-defense-training-nr01",
@@ -188,7 +218,8 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "De-escalation, situational awareness, and hand-to-hand fundamentals. No prior experience needed.",
                     new BigDecimal("200.00"), ServicePriceUnit.PER_SESSION, ServiceMode.ON_SITE,
                     USA, US_NY, new BigDecimal("40.7623"), new BigDecimal("-73.9950"), "Hell's Kitchen, New York, NY, USA",
-                    null, "natasha@avengers.org", true);
+                    null, "natasha@avengers.org", true,
+                    MON_SAT_AM_PM);
         }
 
         if (created > 0) {
@@ -205,7 +236,8 @@ public class DevServiceInitializer implements CommandLineRunner {
                        String countryCode, String regionCode,
                        BigDecimal lat, BigDecimal lng, String formattedAddress,
                        String contactPhone, String contactEmail,
-                       boolean showProvider) {
+                       boolean showProvider,
+                       int availabilitySlotsBitmask) {
         var existing = serviceRepository.findBySlug(slug);
         if (existing.isPresent()) {
             indexServiceUseCase.execute(existing.get());
@@ -244,6 +276,8 @@ public class DevServiceInitializer implements CommandLineRunner {
                 null,
                 null,
                 false,
+                null,                          // availabilityNote
+                availabilitySlotsBitmask,
                 null,
                 null
         );

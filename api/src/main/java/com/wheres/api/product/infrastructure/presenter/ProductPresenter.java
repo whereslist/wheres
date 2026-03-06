@@ -3,6 +3,7 @@ package com.wheres.api.product.infrastructure.presenter;
 import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.product.application.dto.ProductResponseDTO;
+import com.wheres.api.product.application.dto.ProductSummaryDTO;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
@@ -81,6 +82,42 @@ public class ProductPresenter {
 
     public Page<ProductResponseDTO> toResponsePage(Page<Product> page) {
         return page.map(this::toResponseDTO);
+    }
+
+    public ProductSummaryDTO toSummaryDTO(Product product) {
+        String photoUrl = null;
+        if (product.getPhotoUrls() != null && !product.getPhotoUrls().isEmpty()) {
+            photoUrl = generateSecurePhotoUrl(product.getPhotoUrls().get(0));
+        }
+
+        PriceDTO price = product.getPrice() != null
+                ? new PriceDTO(product.getPrice(), toCurrency(product.getCurrency()))
+                : null;
+
+        return new ProductSummaryDTO(
+                product.getSlug(),
+                product.getTitle(),
+                photoUrl,
+                price,
+                product.getPriceUnit(),
+                product.getProductType(),
+                product.getCondition(),
+                product.getStatus(),
+                product.getCategory(),
+                product.getAddressFormatted(),
+                product.getDeliveryType(),
+                product.isNegotiable(),
+                product.getBedrooms(),
+                product.getBathrooms(),
+                product.getAreaM2(),
+                product.getParkingSpots(),
+                product.getVehicleYear(),
+                product.getMileageKm()
+        );
+    }
+
+    public Page<ProductSummaryDTO> toSummaryPage(Page<Product> page) {
+        return page.map(this::toSummaryDTO);
     }
 
     private AddressResponseDTO buildAddressResponseDTO(Product product) {

@@ -98,8 +98,8 @@ export class PersonsSearchComponent implements OnInit, OnDestroy {
         this.isLoading = false;
 
         // Load follow status for all persons in batch (single API call)
-        const aliases = response.results.map(r => r.aliasName);
-        this.followStateService.loadBatchFollowStatus('PERSON', aliases);
+        const aliases = response.results.map(r => r.aliasName!);
+        this.followStateService.loadBatchFollowStatus('PERSON', aliases as string[]);
       },
       error: () => {
         this.searchResponse = { results: [], totalHits: 0 };
@@ -135,6 +135,6 @@ export class PersonsSearchComponent implements OnInit, OnDestroy {
   }
 
   onCardClick(result: GeneralResponseDto): void {
-    this.navigationService.navigate(result.aliasName);
+    this.navigationService.navigate(result.aliasName!);
   }
 }

@@ -1,14 +1,19 @@
 <a class="product-card" [routerLink]="['/p', product.slug]">
   <div class="card-photo">
     @if (photoUrl) {
-      <img [src]="photoUrl" [alt]="product.title" />
+    <img [src]="photoUrl" [alt]="product.title" />
     } @else {
-      <app-avatar [name]="product.title" width="100%" height="100%" borderRadius="0"></app-avatar>
+    <app-avatar [name]="product.title" width="100%" height="100%" borderRadius="0"></app-avatar>
     }
     @if (isSold) {
-      <div class="sold-overlay">
-        <span>{{ 'product.status.sold' | translate }}</span>
-      </div>
+    <div class="sold-overlay">
+      <span>{{ 'product.status.sold' | translate }}</span>
+    </div>
+    }
+    @if (isPaused) {
+    <div class="paused-overlay">
+      <span>{{ 'product.status.paused' | translate }}</span>
+    </div>
     }
   </div>
 
@@ -17,25 +22,52 @@
 
     <div class="card-meta">
       @if (product.price?.price != null) {
-        <span class="card-price">
-          {{ product.price!.price | currency:product.price!.currency:'symbol':'1.0-2' }}
-        </span>
+      <span class="card-price">
+        {{ product.price!.price | currency:product.price!.currency:'symbol':'1.0-2' }}
+      </span>
       } @else {
-        <span class="card-price no-price">{{ 'product.noPrice' | translate }}</span>
+      <span class="card-price no-price">{{ 'product.noPrice' | translate }}</span>
       }
       <span class="card-condition" [class.new]="product.condition === 'NEW'">
         {{ conditionKey | translate }}
       </span>
       @if (typeKey) {
-        <span class="card-type">{{ typeKey | translate }}</span>
+      <span class="card-type">{{ typeKey | translate }}</span>
       }
     </div>
 
+    @if (isRealEstate && (product.bedrooms || product.areaM2)) {
+    <div class="card-details">
+      @if (product.bedrooms) {
+      <span class="card-detail">{{ product.bedrooms }} {{ 'product.bedrooms' | translate }}</span>
+      }
+      @if (product.bathrooms) {
+      <span class="card-detail">{{ product.bathrooms }} {{ 'product.bathrooms' | translate }}</span>
+      }
+      @if (product.areaM2) {
+      <span class="card-detail">{{ product.areaM2 }} m²</span>
+      }
+      @if (product.parkingSpots) {
+      <span class="card-detail">{{ product.parkingSpots }} {{ 'product.parkingSpots' | translate }}</span>
+      }
+    </div>
+    }
+    @if (isVehicle && (product.vehicleYear || product.mileageKm)) {
+    <div class="card-details">
+      @if (product.vehicleYear) {
+      <span class="card-detail">{{ product.vehicleYear }}</span>
+      }
+      @if (product.mileageKm) {
+      <span class="card-detail">{{ product.mileageKm | number }} km</span>
+      }
+    </div>
+    }
+
     @if (product.addressFormatted) {
-      <p class="card-location">{{ product.addressFormatted }}</p>
+    <p class="card-location">{{ product.addressFormatted }}</p>
     }
     @if (deliveryTypeKey) {
-      <span class="card-delivery">{{ deliveryTypeKey | translate }}</span>
+    <span class="card-delivery">{{ deliveryTypeKey | translate }}</span>
     }
   </div>
 </a>

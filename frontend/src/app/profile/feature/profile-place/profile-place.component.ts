@@ -11,13 +11,13 @@ import { ProfileTooth } from "../../data-access/model/profile-tooth.enum";
 import { ProfileStateService } from "../../data-access/profile-state.service";
 import { PageModel } from '../../../shared/data-access/page.model';
 import { ProductService } from '../../../product/data-access/product.service';
-import { ProductResponse } from '../../../product/data-access/model/product.model';
+import { ProductSummary } from '../../../product/data-access/model/product.model';
 import { ProductCardComponent } from '../../../product/ui/product-card/product-card.component';
 import { ServiceApiService } from '../../../service/data-access/service-api.service';
-import { ServiceResponse } from '../../../service/data-access/model/service.model';
+import { ServiceSummary } from '../../../service/data-access/model/service.model';
 import { ServiceCardComponent } from '../../../service/ui/service-card/service-card.component';
 import { AnnouncementService } from '../../../announcement/data-access/announcement.service';
-import { AnnouncementResponse } from '../../../announcement/data-access/model/announcement.model';
+import { AnnouncementSummary } from '../../../announcement/data-access/model/announcement.model';
 import { AnnouncementCardComponent } from '../../../announcement/ui/announcement-card/announcement-card.component';
 
 import { ProfileComponent } from "../../ui/profile/profile.component";
@@ -130,22 +130,30 @@ export class ProfilePlaceComponent implements OnInit {
   }
 
   navigateToAllReviews(): void {
-    this.router.navigate(['/', this.aliasName, 'reviews']);
+    this.router.navigate(['/', this.aliasName, 'reviews'], {
+      state: { entityName: this.profileState.data()?.displayName ?? this.aliasName }
+    });
+  }
+
+  navigateToReviewsWithFilter(star: number): void {
+    this.router.navigate(['/', this.aliasName, 'reviews'], {
+      state: { ratingFilter: star, entityName: this.profileState.data()?.displayName ?? this.aliasName }
+    });
   }
 
   fetchReviewsFn = (page: number, size: number): Observable<PageModel<ReviewResponseDto>> => {
     return this.placeService.getReviewsByAliasName(this.aliasName);
   }
 
-  fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductResponse>> => {
+  fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductSummary>> => {
     return this.productService.getByOwner(this.aliasName, page, size);
   }
 
-  fetchServicesFn = (page: number, size: number): Observable<PageModel<ServiceResponse>> => {
+  fetchServicesFn = (page: number, size: number): Observable<PageModel<ServiceSummary>> => {
     return this.serviceApi.getByOwner(this.aliasName, page, size);
   }
 
-  fetchAnnouncementsFn = (page: number, size: number): Observable<PageModel<AnnouncementResponse>> => {
+  fetchAnnouncementsFn = (page: number, size: number): Observable<PageModel<AnnouncementSummary>> => {
     return this.announcementService.getByOwner(this.aliasName, page, size);
   }
 }

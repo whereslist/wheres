@@ -118,6 +118,6 @@ export class ProductsSearchComponent implements OnInit, OnDestroy {
   }
 
   onCardClick(result: GeneralResponseDto): void {
-    this.navigationService.navigate('/p', result.aliasName);
+    this.navigationService.navigate('/p', result.slug!);
   }
 }

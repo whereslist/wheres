@@ -6,7 +6,8 @@ export type BackendEntityType = 'places' | 'events' | 'persons' | 'products' | '
 /** Base search result with common fields and optional entity-specific fields */
 export interface GeneralResponseDto {
   type: EntityType | BackendEntityType | string;
-  aliasName: string;
+  aliasName?: string;
+  slug?: string;
   photoUrl: string;
   name: string;
   description: string;

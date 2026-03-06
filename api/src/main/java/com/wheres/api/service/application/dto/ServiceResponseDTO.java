@@ -10,6 +10,7 @@ import com.wheres.api.shared.feature.application.dto.PriceDTO;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public record ServiceResponseDTO(
@@ -38,5 +39,7 @@ public record ServiceResponseDTO(
         Integer experienceYears,
         Integer sessionDurationMinutes,
         boolean negotiable,
+        String availabilityNote,
+        Map<String, List<String>> availableSlots,
         ReviewSummaryDTO reviewSummary
 ) {}

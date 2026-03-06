@@ -3,6 +3,7 @@ package com.wheres.api.announcement.infrastructure.presenter;
 import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.announcement.application.dto.AnnouncementResponseDTO;
+import com.wheres.api.announcement.application.dto.AnnouncementSummaryDTO;
 import com.wheres.api.announcement.domain.entity.Announcement;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -58,12 +59,41 @@ public class AnnouncementPresenter {
                 expiresAt,
                 createdAt,
                 updatedAt,
-                announcement.getViewCount()
+                announcement.getViewCount(),
+                announcement.getNeededFrom(),
+                announcement.getNeededUntil()
         );
     }
 
     public Page<AnnouncementResponseDTO> toResponsePage(Page<Announcement> page) {
         return page.map(this::toResponseDTO);
+    }
+
+    public AnnouncementSummaryDTO toSummaryDTO(Announcement announcement) {
+        LocalDate createdAt = announcement.getCreatedAt() != null
+                ? announcement.getCreatedAt().atZone(ZoneId.of("America/Sao_Paulo")).toLocalDate()
+                : null;
+
+        String photoUrl = null;
+        if (announcement.getPhotoUrls() != null && !announcement.getPhotoUrls().isEmpty()) {
+            photoUrl = generateSecurePhotoUrl(announcement.getPhotoUrls().get(0));
+        }
+
+        return new AnnouncementSummaryDTO(
+                announcement.getSlug(),
+                announcement.getTitle(),
+                photoUrl,
+                announcement.getAnnouncementType(),
+                announcement.getStatus(),
+                announcement.getAddressFormatted(),
+                createdAt,
+                announcement.getNeededFrom(),
+                announcement.getNeededUntil()
+        );
+    }
+
+    public Page<AnnouncementSummaryDTO> toSummaryPage(Page<Announcement> page) {
+        return page.map(this::toSummaryDTO);
     }
 
     private AddressResponseDTO buildAddressResponseDTO(Announcement announcement) {

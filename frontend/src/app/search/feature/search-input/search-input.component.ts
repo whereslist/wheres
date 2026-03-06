@@ -94,7 +94,8 @@ export class SearchInputComponent implements OnInit {
   }
 
   onOptionSelected(event: any): void {
-    this.handleSearch(event.option.value);
+    const selected = event.option.value;
+    this.handleSearch(selected);
   }
 
   handleSearch(result: any): void {

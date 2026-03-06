@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { PageModel } from '../../shared/data-access/page.model';
-import { AnnouncementResponse, AnnouncementStatus, CreateAnnouncementDto, UpdateAnnouncementDto } from './model/announcement.model';
+import { AnnouncementResponse, AnnouncementStatus, AnnouncementSummary, CreateAnnouncementDto, UpdateAnnouncementDto } from './model/announcement.model';
 
 @Injectable({ providedIn: 'root' })
 export class AnnouncementService {
@@ -15,8 +15,8 @@ export class AnnouncementService {
         return this.http.get<AnnouncementResponse>(`${this.url}/public/announcements/${slug}`);
     }
 
-    getByOwner(ownerAlias: string, page: number, size: number): Observable<PageModel<AnnouncementResponse>> {
-        return this.http.get<PageModel<AnnouncementResponse>>(
+    getByOwner(ownerAlias: string, page: number, size: number): Observable<PageModel<AnnouncementSummary>> {
+        return this.http.get<PageModel<AnnouncementSummary>>(
             `${this.url}/public/announcements?ownerAlias=${ownerAlias}&page=${page}&size=${size}`
         );
     }
@@ -27,9 +27,9 @@ export class AnnouncementService {
         );
     }
 
-    search(query: string, page: number, size: number): Observable<PageModel<AnnouncementResponse>> {
+    search(query: string, page: number, size: number): Observable<PageModel<AnnouncementSummary>> {
         const q = query ? `&q=${encodeURIComponent(query)}` : '';
-        return this.http.get<PageModel<AnnouncementResponse>>(
+        return this.http.get<PageModel<AnnouncementSummary>>(
             `${this.url}/public/announcements?page=${page}&size=${size}${q}`
         );
     }

@@ -21,7 +21,7 @@ export class FeedItemCardComponent {
   get typeIcon(): string {
     switch (this.item.type) {
       case 'PRODUCT': return 'inventory_2';
-      case 'SERVICE': return 'explore';
+      case 'SERVICE': return 'handshake';
       case 'EVENT': return 'event';
       case 'REVIEW': return 'star';
       case 'AGENDA_ITEM': return 'calendar_today';
@@ -33,7 +33,7 @@ export class FeedItemCardComponent {
   get typeColor(): string {
     switch (this.item.type) {
       case 'PRODUCT': return '#f57c00';
-      case 'SERVICE': return '#1976d2';
+      case 'SERVICE': return '#4a90e2';
       case 'EVENT': return '#7b1fa2';
       case 'REVIEW': return '#f9a825';
       case 'AGENDA_ITEM': return '#43a047';

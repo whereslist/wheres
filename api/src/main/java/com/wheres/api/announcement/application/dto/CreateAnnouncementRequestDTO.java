@@ -5,6 +5,7 @@ import com.wheres.api.announcement.domain.model.AnnouncementType;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -20,5 +21,7 @@ public record CreateAnnouncementRequestDTO(
         String contactEmail,
         boolean showAuthor,
         boolean listedOnProfile,
-        List<String> photoUrls
+        List<String> photoUrls,
+        LocalDate neededFrom,
+        LocalDate neededUntil
 ) {}

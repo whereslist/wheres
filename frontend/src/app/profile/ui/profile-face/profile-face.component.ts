@@ -95,12 +95,10 @@ export class ProfileFaceComponent implements OnInit {
     if (!isLoggedIn || !this.data) return;
 
     const dialogRef = this.dialog.open(CreateUpdateReviewModalComponent, {
-      width: '500px',
       data: {
         placeAliasName: this.data.aliasName,
         existingReview: currentReview
       },
-      backdropClass: 'mat-dialog-container'
     });
 
     dialogRef.afterClosed().subscribe(result => {

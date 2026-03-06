@@ -13,9 +13,12 @@ import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.comp
 import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/profile-mini-map.component';
 import { SummaryReviewComponent } from '../../../review/ui/summary-review/summary-review.component';
 import { RatingSnippetComponent } from '../../../review/ui/rating-snippet/rating-snippet.component';
+import { ReviewCardComponent } from '../../../review/ui/review-card/review-card.component';
 import { ReviewResponseDto } from '../../../review/data-access/model/review-response.dto';
 import { SharedAccountService } from '../../../account/data-access/shared-account.service';
 import { CreateUpdateReviewModalComponent } from '../../../review/feature/create-update-review-modal/create-update-review-modal.component';
+import { AvailabilityBadgesComponent } from '../../../shared/ui/availability-badges/availability-badges.component';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-service-detail',
@@ -31,7 +34,9 @@ import { CreateUpdateReviewModalComponent } from '../../../review/feature/create
     ButtonComponent,
     ProfileMiniMapComponent,
     SummaryReviewComponent,
-    RatingSnippetComponent
+    RatingSnippetComponent,
+    ReviewCardComponent,
+    AvailabilityBadgesComponent
   ],
   templateUrl: './service-detail.component.html',
   styleUrl: './service-detail.component.css'
@@ -43,6 +48,7 @@ export class ServiceDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private navigationService = inject(NavigationService);
+  private titleService = inject(Title);
 
   @ViewChild('miniMap') miniMap?: ProfileMiniMapComponent;
 
@@ -50,6 +56,7 @@ export class ServiceDetailComponent implements OnInit {
   isLoading = signal(true);
   activePhotoIndex = signal(0);
   myReview = signal<ReviewResponseDto | null>(null);
+  inlineReviews = signal<ReviewResponseDto[]>([]);
   private slug = '';
 
   isLoggedIn = this.sharedAccountService.isLoggedIn;
@@ -59,7 +66,9 @@ export class ServiceDetailComponent implements OnInit {
     this.serviceApiService.getBySlug(this.slug).subscribe({
       next: (s) => {
         this.service.set(s);
+        this.titleService.setTitle(`${s?.title} ~ Wheres`);
         this.isLoading.set(false);
+        this.loadInlineReviews();
         if (this.isLoggedIn()) {
           this.loadMyReview();
         }
@@ -67,6 +76,14 @@ export class ServiceDetailComponent implements OnInit {
       error: () => {
         this.isLoading.set(false);
       }
+    });
+  }
+
+  private loadInlineReviews(): void {
+    if (!this.service()?.reviewSummary?.reviewsQuantity) return;
+    this.serviceApiService.getReviews(this.slug, 0, 3, 'newest').subscribe({
+      next: (page) => this.inlineReviews.set(page.content),
+      error: () => { }
     });
   }
 
@@ -83,7 +100,7 @@ export class ServiceDetailComponent implements OnInit {
         existingReview: this.myReview(),
         saveFn: (payload: any) => this.serviceApiService.saveReview(this.slug, payload),
         deleteFn: () => this.serviceApiService.deleteReview(this.slug),
-      }
+      },
     });
     ref.afterClosed().subscribe(saved => {
       if (saved) {
@@ -93,8 +110,10 @@ export class ServiceDetailComponent implements OnInit {
     });
   }
 
-  navigateToReviews(): void {
-    this.router.navigate(['/s', this.slug, 'reviews']);
+  navigateToReviews(ratingFilter?: number): void {
+    const state: Record<string, any> = { entityName: this.service()?.title ?? '' };
+    if (ratingFilter != null) state['ratingFilter'] = ratingFilter;
+    this.router.navigate(['/s', this.slug, 'reviews'], { state });
   }
 
   goBack(): void {
@@ -120,5 +139,9 @@ export class ServiceDetailComponent implements OnInit {
 
   get isModeInPerson(): boolean {
     return this.service()?.mode === 'ON_SITE';
+  }
+
+  get hasAvailabilitySlots(): boolean {
+    return Object.keys(this.service()?.availableSlots ?? {}).length > 0;
   }
 }

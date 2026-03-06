@@ -68,7 +68,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   padding: 3px 10px;
   border-radius: 20px;
@@ -147,13 +147,13 @@
 .post-subtitle {
   margin: 0;
   font-size: 13px;
-  color: #666;
+  color: #444;
 }
 
 .post-detail {
   margin: 0;
   font-size: 13px;
-  color: #666;
+  color: #444;
   display: flex;
   align-items: center;
   gap: 4px;

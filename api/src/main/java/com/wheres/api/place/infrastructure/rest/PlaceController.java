@@ -16,6 +16,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.JpaSort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -129,6 +131,7 @@ public class PlaceController {
         savePlaceReviewUseCase.execute(
                 aliasName,
                 dto.rating(),
+                dto.recommends(),
                 dto.commentary(),
                 dto.averageSpent(),
                 dto.priceRange()
@@ -176,10 +179,21 @@ public class PlaceController {
     public ResponseEntity<Page<ReviewDTO>> getPlaceReviews(
             @PathVariable(required = false) @NotBlank String aliasName,
             @RequestParam(name = "page", defaultValue = "0") int page,
-            @RequestParam(name = "size", defaultValue = "10") int size) {
-        var reviewsPage = getPlaceReviewsUseCase.execute(aliasName, PageRequest.of(page, size));
+            @RequestParam(name = "size", defaultValue = "10") int size,
+            @RequestParam(name = "sort", defaultValue = "newest") String sort,
+            @RequestParam(name = "rating", required = false) Integer rating) {
+        var pageable = buildReviewPageable(page, size, sort);
+        var reviewsPage = getPlaceReviewsUseCase.execute(aliasName, rating, pageable);
         var dtoPage = reviewsPage.map(reviewPresenter::toReviewDTO);
         return ResponseEntity.ok(dtoPage);
+    }
+
+    private PageRequest buildReviewPageable(int page, int size, String sort) {
+        return switch (sort) {
+            case "highest" -> PageRequest.of(page, size, JpaSort.unsafe(Sort.Direction.DESC, "r.rating"));
+            case "lowest" -> PageRequest.of(page, size, JpaSort.unsafe(Sort.Direction.ASC, "r.rating"));
+            default -> PageRequest.of(page, size, JpaSort.unsafe(Sort.Direction.DESC, "r.createdAt"));
+        };
     }
 
 }

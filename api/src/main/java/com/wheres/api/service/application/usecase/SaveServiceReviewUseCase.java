@@ -34,7 +34,7 @@ public class SaveServiceReviewUseCase {
     }
 
     @Transactional
-    public void execute(String slug, Float rating, String commentary, PriceDTO averageSpentDTO, PriceRange priceRange) {
+    public void execute(String slug, Float rating, Boolean recommends, String commentary, PriceDTO averageSpentDTO, PriceRange priceRange) {
         var service = serviceRepository.findBySlug(slug)
                 .orElseThrow(() -> new RecordNotFoundException(slug));
 
@@ -52,6 +52,7 @@ public class SaveServiceReviewUseCase {
         if (existingReview.isPresent()) {
             Review reviewToUpdate = existingReview.get();
             if (rating != null) reviewToUpdate.setRating(rating);
+            if (recommends != null) reviewToUpdate.setRecommends(recommends);
             if (commentary != null) reviewToUpdate.setCommentary(commentary);
             reviewToUpdate.setAverageSpent(averageSpentEmbeddable);
             if (priceRange != null) reviewToUpdate.setPriceRange(priceRange);
@@ -60,6 +61,7 @@ public class SaveServiceReviewUseCase {
         } else {
             var newReview = Review.builder()
                     .rating(rating)
+                    .recommends(recommends)
                     .commentary(commentary)
                     .averageSpent(averageSpentEmbeddable)
                     .priceRange(priceRange)

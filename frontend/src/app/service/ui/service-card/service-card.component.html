@@ -28,14 +28,14 @@
 
     <div class="card-footer">
       <span class="modality-badge" [class.remote]="service.mode === 'REMOTE'" [class.both]="service.mode === 'BOTH'">
-        <mat-icon>{{ service.mode === 'REMOTE' ? 'wifi' : service.mode === 'BOTH' ? 'sync_alt' : 'place' }}</mat-icon>
+        <mat-icon>{{ service.mode === 'REMOTE' ? 'wifi' : service.mode === 'BOTH' ? 'people' : 'place' }}</mat-icon>
         {{ (service.mode === 'REMOTE' ? 'service.modality.remote' : service.mode === 'BOTH' ? 'service.modality.both' :
         'service.modality.inPerson') | translate }}
       </span>
-      @if (service.reviewSummary?.score != null) {
+      @if (reviewScore != null) {
       <span class="card-review">
         <mat-icon>star</mat-icon>
-        {{ service.reviewSummary!.score | number:'1.1-1' }}
+        {{ reviewScore | number:'1.1-1' }}
       </span>
       }
       @if (service.experienceYears) {
@@ -45,5 +45,11 @@
       <span class="card-location">{{ service.addressFormatted }}</span>
       }
     </div>
+    @if (availabilityBadge) {
+    <div class="card-availability">
+      <mat-icon>schedule</mat-icon>
+      <span>{{ availabilityBadge }}</span>
+    </div>
+    }
   </div>
 </a>

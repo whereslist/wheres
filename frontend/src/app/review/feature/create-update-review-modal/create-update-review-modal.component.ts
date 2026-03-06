@@ -76,6 +76,18 @@ export class CreateUpdateReviewModalComponent implements OnInit {
         validators: [{ type: 'required' }]
       },
       {
+        name: 'recommends',
+        label: this.translate.instant('review.modal.recommendsLabel'),
+        type: 'toggle-group',
+        defaultValue: this.isEditMode && this.data.existingReview?.recommends != null
+          ? this.data.existingReview.recommends
+          : null,
+        options: [
+          { value: true, label: this.translate.instant('review.modal.recommendsYes') },
+          { value: false, label: this.translate.instant('review.modal.recommendsNo') }
+        ]
+      },
+      {
         name: 'priceRange',
         label: this.translate.instant('review.modal.priceRangeLabel'),
         type: 'toggle-group',

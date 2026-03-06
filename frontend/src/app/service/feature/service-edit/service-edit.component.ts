@@ -12,6 +12,7 @@ import { EditAddressSectionComponent } from '../../../address/feature/edit-addre
 import { ServiceApiService } from '../../data-access/service-api.service';
 import { ServiceResponse, UpdateServiceDto } from '../../data-access/model/service.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
+import { WeeklyAvailabilityPickerComponent, slotsToSlotsBitmask } from '../../../shared/ui/weekly-availability-picker/weekly-availability-picker.component';
 import { CategoryService } from '../../../category/data-access/category.service';
 import { PersonService } from '../../../person/data-access/person.service';
 import { PlaceService } from '../../../place/data-access/place.service';
@@ -24,6 +25,7 @@ import { EventProfileResponse } from '../../../event/data-access/model/event-pro
   imports: [
     EditSectionComponent,
     EditAddressSectionComponent,
+    WeeklyAvailabilityPickerComponent,
     MatProgressSpinnerModule,
     MatButtonModule,
     MatIconModule,
@@ -51,6 +53,30 @@ export class ServiceEditComponent implements OnInit {
   isUploadingPhoto = false;
   private slug!: string;
 
+  // ── Section: Disponibilidade ──────────────────────────────────────────────
+  availabilitySlots = signal<Record<string, string[]>>({});
+  isSavingAvailability = signal(false);
+  private _originalSlots: Record<string, string[]> = {};
+
+  isAvailabilityDirty(): boolean {
+    return JSON.stringify(this.availabilitySlots()) !== JSON.stringify(this._originalSlots);
+  }
+
+  saveAvailability(): void {
+    const bitmask = slotsToSlotsBitmask(this.availabilitySlots());
+    this.isSavingAvailability.set(true);
+    this.serviceApiService.update(this.slug, { availabilitySlotsBitmask: bitmask }).subscribe({
+      next: (updated) => {
+        this.service.set(updated);
+        this._originalSlots = { ...(updated.availableSlots ?? {}) };
+        this.availabilitySlots.set(updated.availableSlots ?? {});
+        this.isSavingAvailability.set(false);
+        this.onSectionSuccess();
+      },
+      error: () => this.isSavingAvailability.set(false)
+    });
+  }
+
   // ── Section: Perfil público ───────────────────────────────────────────────
   personAliasName = signal<string | null>(null);
   availablePlaces = signal<PlaceResponse[]>([]);
@@ -64,6 +90,8 @@ export class ServiceEditComponent implements OnInit {
       next: (s) => {
         this.service.set(s);
         this.selectedOwnerAlias.set(s.ownerAliasName);
+        this._originalSlots = { ...(s.availableSlots ?? {}) };
+        this.availabilitySlots.set(s.availableSlots ?? {});
         this.isLoading.set(false);
         this.loadOwnerOptions();
       },

@@ -57,8 +57,10 @@ public class SearchController {
             @RequestParam(name = "announcementType", required = false) String announcementType,
             @RequestParam(name = "lat", required = false) BigDecimal lat,
             @RequestParam(name = "lon", required = false) BigDecimal lon,
-            @RequestParam(name = "radiusKm", required = false) Double radiusKm) throws IOException {
-        var searchResults = searchUseCase.execute(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace, eventType, timeFilter, condition, minPrice, maxPrice, currency, serviceMode, announcementType, lat, lon, radiusKm);
+            @RequestParam(name = "radiusKm", required = false) Double radiusKm,
+            @RequestParam(name = "category", required = false) String category,
+            @RequestParam(name = "sortBy", required = false) String sortBy) throws IOException {
+        var searchResults = searchUseCase.execute(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace, eventType, timeFilter, condition, minPrice, maxPrice, currency, serviceMode, announcementType, lat, lon, radiusKm, category, sortBy);
         return searchPresenter.toGeneralDTO(searchResults);
     }
 

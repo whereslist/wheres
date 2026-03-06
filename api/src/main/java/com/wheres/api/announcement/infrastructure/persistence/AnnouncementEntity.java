@@ -9,6 +9,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -92,4 +93,10 @@ public class AnnouncementEntity {
 
     @Column(name = "view_count", nullable = false)
     private long viewCount = 0;
+
+    @Column(name = "needed_from")
+    private LocalDate neededFrom;
+
+    @Column(name = "needed_until")
+    private LocalDate neededUntil;
 }

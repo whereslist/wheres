@@ -46,8 +46,8 @@
 }
 
 .type-badge.badge-looking-for {
-    background: #e3f2fd;
-    color: #1565c0;
+    background: var(--brand-blue-bg);
+    color: var(--brand-blue-dark);
 }
 
 .type-badge.badge-lost-and-found {
@@ -56,8 +56,8 @@
 }
 
 .type-badge.badge-community {
-    background: #f3e5f5;
-    color: #7b1fa2;
+    background: var(--brand-orange-bg);
+    color: var(--brand-orange-dark);
 }
 
 .status-badge {
@@ -86,7 +86,7 @@
     gap: 16px;
     margin-bottom: 20px;
     font-size: 14px;
-    color: #666;
+    color: #444;
 }
 
 .meta-item {
@@ -177,7 +177,7 @@
     align-items: center;
     gap: 8px;
     font-size: 15px;
-    color: #1a6abf;
+    color: var(--brand-blue);
     text-decoration: none;
     font-weight: 500;
 }

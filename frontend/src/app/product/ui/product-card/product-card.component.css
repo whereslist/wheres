@@ -48,21 +48,27 @@
 }
 
 /* Sold overlay */
-.sold-overlay {
+.sold-overlay,
+.paused-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(50, 30, 10, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.sold-overlay span {
+.sold-overlay span,
+.paused-overlay span {
   color: #fff;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
+}
+
+.paused-overlay {
+  background: rgba(50, 30, 10, 0.35);
 }
 
 /* Info section */
@@ -104,21 +110,21 @@
 }
 
 .card-condition {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   padding: 2px 7px;
   border-radius: 20px;
-  background: #eee;
-  color: #555;
+  background: #f5f0ea;
+  color: #7a5c3a;
 }
 
 .card-condition.new {
-  background: #e3f0ff;
-  color: #1a6abf;
+  background: var(--brand-blue-bg);
+  color: var(--brand-blue-dark);
 }
 
 .card-type {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   padding: 2px 7px;
   border-radius: 20px;
@@ -128,9 +134,26 @@
 
 .card-location {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   color: #888;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.card-detail {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 12px;
+  background: #f0f0f0;
+  color: #555;
+  white-space: nowrap;
 }

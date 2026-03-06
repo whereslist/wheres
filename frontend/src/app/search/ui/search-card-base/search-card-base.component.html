@@ -31,7 +31,7 @@
     <div class="card-content">
       <div class="card-header">
         <h3 class="card-title">{{ result.name }}</h3>
-        @if (showAlias) {
+        @if (showAlias && result.aliasName) {
         <span class="card-alias">&amp;{{ result.aliasName }}</span>
         }
       </div>

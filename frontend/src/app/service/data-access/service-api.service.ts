@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { PageModel } from '../../shared/data-access/page.model';
-import { CreateServiceDto, ServiceResponse, UpdateServiceDto } from './model/service.model';
+import { CreateServiceDto, ServiceResponse, ServiceSummary, UpdateServiceDto } from './model/service.model';
 import { ReviewResponseDto } from '../../review/data-access/model/review-response.dto';
 
 @Injectable({ providedIn: 'root' })
@@ -16,8 +16,8 @@ export class ServiceApiService {
     return this.http.get<ServiceResponse>(`${this.url}/public/services/${slug}`);
   }
 
-  getByOwner(ownerAlias: string, page: number, size: number): Observable<PageModel<ServiceResponse>> {
-    return this.http.get<PageModel<ServiceResponse>>(
+  getByOwner(ownerAlias: string, page: number, size: number): Observable<PageModel<ServiceSummary>> {
+    return this.http.get<PageModel<ServiceSummary>>(
       `${this.url}/public/services?ownerAlias=${ownerAlias}&page=${page}&size=${size}`
     );
   }
@@ -28,9 +28,9 @@ export class ServiceApiService {
     );
   }
 
-  search(query: string, page: number, size: number): Observable<PageModel<ServiceResponse>> {
+  search(query: string, page: number, size: number): Observable<PageModel<ServiceSummary>> {
     const q = query ? `&q=${encodeURIComponent(query)}` : '';
-    return this.http.get<PageModel<ServiceResponse>>(
+    return this.http.get<PageModel<ServiceSummary>>(
       `${this.url}/public/services?page=${page}&size=${size}${q}`
     );
   }
@@ -77,9 +77,9 @@ export class ServiceApiService {
     return this.http.get<ReviewResponseDto | null>(`${this.url}/auth/services/${slug}/my-review`);
   }
 
-  getReviews(slug: string, page: number, size: number): Observable<PageModel<ReviewResponseDto>> {
-    return this.http.get<PageModel<ReviewResponseDto>>(
-      `${this.url}/public/services/${slug}/reviews?page=${page}&size=${size}`
-    );
+  getReviews(slug: string, page: number, size: number, sort: string = 'newest', rating?: number | null): Observable<PageModel<ReviewResponseDto>> {
+    let url = `${this.url}/public/services/${slug}/reviews?page=${page}&size=${size}&sort=${sort}`;
+    if (rating != null) url += `&rating=${rating}`;
+    return this.http.get<PageModel<ReviewResponseDto>>(url);
   }
 }

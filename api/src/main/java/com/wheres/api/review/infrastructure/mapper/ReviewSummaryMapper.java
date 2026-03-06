@@ -16,10 +16,12 @@ public interface ReviewSummaryMapper {
     @Mapping(source = "score", target = "score")
     @Mapping(source = "averageSpent", target = "averageSpent")
     @Mapping(source = "priceRange", target = "priceRange")
+    @Mapping(source = "recommendationPercentage", target = "recommendationPercentage")
     ReviewSummary toDomain(ReviewSummaryEmbeddable reviewSummaryEmbeddable);
 
     @Mapping(source = "reviews", target = "reviewEntities")
     @Mapping(source = "priceRange", target = "priceRange")
+    @Mapping(source = "recommendationPercentage", target = "recommendationPercentage")
     ReviewSummaryEmbeddable toEmbeddable(ReviewSummary reviewSummary);
 
     @AfterMapping
@@ -27,5 +29,6 @@ public interface ReviewSummaryMapper {
         target.updateScore();
         target.updateAverageSpent();
         target.updatePriceRange();
+        target.updateRecommendationPercentage();
     }
 }

@@ -6,6 +6,8 @@ import com.wheres.api.review.infrastructure.mapper.ReviewMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.JpaSort;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -24,14 +26,14 @@ public class JpaReviewRepository implements ReviewRepository {
     }
 
     @Override
-    public Page<Review> findByPlaceAliasName(String aliasName, Pageable pageable) {
-        return springDataReviewRepository.findByPlaceAliasName(aliasName, pageable)
+    public Page<Review> findByPlaceAliasName(String aliasName, Integer rating, Pageable pageable) {
+        return springDataReviewRepository.findByPlaceAliasName(aliasName, rating, pageable)
                 .map(reviewMapper::toDomain);
     }
 
     @Override
-    public Page<Review> findByServiceSlug(String slug, Pageable pageable) {
-        return springDataReviewRepository.findByServiceSlug(slug, pageable)
+    public Page<Review> findByServiceSlug(String slug, Integer rating, Pageable pageable) {
+        return springDataReviewRepository.findByServiceSlug(slug, rating, pageable)
                 .map(reviewMapper::toDomain);
     }
 
@@ -39,7 +41,7 @@ public class JpaReviewRepository implements ReviewRepository {
     public List<Review> findByReviewerAliasNames(Set<String> aliasNames, int limit) {
         if (aliasNames == null || aliasNames.isEmpty()) return List.of();
         return springDataReviewRepository
-                .findByReviewerAliasNames(aliasNames, PageRequest.of(0, limit))
+                .findByReviewerAliasNames(aliasNames, PageRequest.of(0, limit, JpaSort.unsafe(Sort.Direction.DESC, "r.createdAt")))
                 .stream()
                 .map(reviewMapper::toDomain)
                 .toList();

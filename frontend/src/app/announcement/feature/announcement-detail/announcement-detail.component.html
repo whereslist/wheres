@@ -44,6 +44,20 @@
                 {{ announcement()!.expiresAt | date:'dd MMM yyyy' }}
             </span>
             }
+            @if (announcement()!.neededFrom || announcement()!.neededUntil) {
+            <span class="meta-item">
+                <mat-icon>date_range</mat-icon>
+                @if (announcement()!.neededFrom) {
+                {{ 'announcement.neededFrom' | translate }}
+                {{ announcement()!.neededFrom | date:'dd MMM yyyy' }}
+                }
+                @if (announcement()!.neededFrom && announcement()!.neededUntil) { – }
+                @if (announcement()!.neededUntil) {
+                {{ 'announcement.neededUntil' | translate }}
+                {{ announcement()!.neededUntil | date:'dd MMM yyyy' }}
+                }
+            </span>
+            }
             @if (announcement()!.viewCount > 0) {
             <span class="meta-item">
                 <mat-icon>visibility</mat-icon>

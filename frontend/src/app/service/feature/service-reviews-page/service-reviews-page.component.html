@@ -6,34 +6,44 @@
     <div class="header-text">
       <h1>{{ 'review.title' | translate }}</h1>
       @if (totalElements() > 0) {
-        <span class="review-count">{{ 'review.count' | translate:{ count: totalElements() } }}</span>
+      <span class="review-count">{{ 'review.count' | translate:{ count: totalElements() } }}</span>
       }
     </div>
   </header>
 
+  @if (totalElements() > 1) {
+  <div class="sort-bar">
+    <mat-button-toggle-group [value]="currentSort()" (change)="onSortChange($event.value)">
+      <mat-button-toggle value="newest">{{ 'review.sort.newest' | translate }}</mat-button-toggle>
+      <mat-button-toggle value="highest">{{ 'review.sort.highestRating' | translate }}</mat-button-toggle>
+      <mat-button-toggle value="lowest">{{ 'review.sort.lowestRating' | translate }}</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+  }
+
   <div class="reviews-list">
     @if (isLoading() && reviews().length === 0) {
-      <div class="reviews-loading">
-        <span>{{ 'review.loading' | translate }}</span>
-      </div>
+    <div class="reviews-loading">
+      <span>{{ 'review.loading' | translate }}</span>
+    </div>
     } @else if (reviews().length === 0) {
-      <div class="reviews-empty">
-        <span>{{ 'review.empty' | translate }}</span>
-      </div>
+    <div class="reviews-empty">
+      <span>{{ 'review.empty' | translate }}</span>
+    </div>
     } @else {
-      @for (review of reviews(); track review.id) {
-        <app-review-card [review]="review"></app-review-card>
-      }
+    @for (review of reviews(); track review.id) {
+    <app-review-card [review]="review"></app-review-card>
+    }
 
-      @if (hasMore()) {
-        <button class="load-more" (click)="loadReviews()" [disabled]="isLoading()">
-          @if (isLoading()) {
-            {{ 'review.loadingMore' | translate }}
-          } @else {
-            {{ 'review.loadMore' | translate }}
-          }
-        </button>
+    @if (hasMore()) {
+    <button class="load-more" (click)="loadMore()" [disabled]="isLoading()">
+      @if (isLoading()) {
+      {{ 'review.loadingMore' | translate }}
+      } @else {
+      {{ 'review.loadMore' | translate }}
       }
+    </button>
+    }
     }
   </div>
 </div>

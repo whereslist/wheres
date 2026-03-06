@@ -13,13 +13,13 @@ import { ScheduleItemResponse } from "../../../event/data-access/model/event-pro
 import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
 import { ScheduleCardComponent } from "../../../event/ui/schedule-card/schedule-card.component";
 import { ProductService } from '../../../product/data-access/product.service';
-import { ProductResponse } from '../../../product/data-access/model/product.model';
+import { ProductSummary } from '../../../product/data-access/model/product.model';
 import { ProductCardComponent } from '../../../product/ui/product-card/product-card.component';
 import { ServiceApiService } from '../../../service/data-access/service-api.service';
-import { ServiceResponse } from '../../../service/data-access/model/service.model';
+import { ServiceSummary } from '../../../service/data-access/model/service.model';
 import { ServiceCardComponent } from '../../../service/ui/service-card/service-card.component';
 import { AnnouncementService } from '../../../announcement/data-access/announcement.service';
-import { AnnouncementResponse } from '../../../announcement/data-access/model/announcement.model';
+import { AnnouncementSummary } from '../../../announcement/data-access/model/announcement.model';
 import { AnnouncementCardComponent } from '../../../announcement/ui/announcement-card/announcement-card.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
@@ -143,15 +143,15 @@ export class ProfileEventComponent implements OnInit {
     this.selectedDay.set(key);
   }
 
-  fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductResponse>> => {
+  fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductSummary>> => {
     return this.productService.getByOwner(this.eventAliasName ?? '', page, size);
   }
 
-  fetchServicesFn = (page: number, size: number): Observable<PageModel<ServiceResponse>> => {
+  fetchServicesFn = (page: number, size: number): Observable<PageModel<ServiceSummary>> => {
     return this.serviceApi.getByOwner(this.eventAliasName ?? '', page, size);
   }
 
-  fetchAnnouncementsFn = (page: number, size: number): Observable<PageModel<AnnouncementResponse>> => {
+  fetchAnnouncementsFn = (page: number, size: number): Observable<PageModel<AnnouncementSummary>> => {
     return this.announcementService.getByOwner(this.eventAliasName ?? '', page, size);
   }
 

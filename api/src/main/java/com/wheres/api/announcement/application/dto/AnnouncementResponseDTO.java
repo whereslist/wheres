@@ -27,5 +27,7 @@ public record AnnouncementResponseDTO(
         LocalDate expiresAt,
         LocalDate createdAt,
         LocalDate updatedAt,
-        long viewCount
+        long viewCount,
+        LocalDate neededFrom,
+        LocalDate neededUntil
 ) {}

@@ -113,6 +113,8 @@ public class CreateServiceUseCase {
                 dto.experienceYears(),
                 dto.sessionDurationMinutes(),
                 dto.negotiable() != null && dto.negotiable(),
+                dto.availabilityNote(),
+                dto.availabilitySlotsBitmask() != null ? dto.availabilitySlotsBitmask() : 0,
                 category,
                 null
         );

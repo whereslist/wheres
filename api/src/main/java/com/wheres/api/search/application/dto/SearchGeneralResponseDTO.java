@@ -4,6 +4,10 @@ import java.util.List;
 
 public record SearchGeneralResponseDTO(
         List<GeneralResponseDTO> results,
-        Long totalHits
+        Long totalHits,
+        boolean featured
 ) {
+    public SearchGeneralResponseDTO(List<GeneralResponseDTO> results, Long totalHits) {
+        this(results, totalHits, false);
+    }
 }

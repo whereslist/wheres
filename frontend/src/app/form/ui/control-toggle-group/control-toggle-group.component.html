@@ -2,14 +2,19 @@
   <mat-label class="toggle-group-label">{{ field.label }}</mat-label>
   <mat-button-toggle-group [formControlName]="field.name" aria-label="field.label">
     @for (option of field.options; track option.value) {
-      <mat-button-toggle [value]="option.value">{{ option.label }}</mat-button-toggle>
+    <mat-button-toggle [value]="option.value">
+      @if (option.icon) {
+      <mat-icon class="toggle-icon">{{ option.icon }}</mat-icon>
+      }
+      {{ option.label }}
+    </mat-button-toggle>
     }
   </mat-button-toggle-group>
   @if (form.controls[field.name].invalid && (form.controls[field.name].touched || form.controls[field.name].dirty)) {
-    <mat-error>
-      @if (form.controls[field.name].hasError('required')) {
-        A seleção de uma opção é obrigatória.
-      }
-    </mat-error>
+  <mat-error>
+    @if (form.controls[field.name].hasError('required')) {
+    A seleção de uma opção é obrigatória.
+    }
+  </mat-error>
   }
 </div>

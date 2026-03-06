@@ -73,6 +73,25 @@
     [onSuccess]="onSectionSuccess">
   </app-edit-section>
 
+  <!-- Disponibilidade -->
+  <app-edit-section [sectionTitle]="'service.availability.title' | translate" sectionIcon="event_available">
+    <app-weekly-availability-picker
+      [slots]="availabilitySlots()"
+      (slotsChange)="availabilitySlots.set($event)">
+    </app-weekly-availability-picker>
+    <div class="section-save">
+      <button mat-stroked-button color="primary" (click)="saveAvailability()"
+        [disabled]="!isAvailabilityDirty() || isSavingAvailability()">
+        @if (isSavingAvailability()) {
+        <mat-icon class="spin">sync</mat-icon>
+        } @else {
+        <mat-icon>save</mat-icon>
+        }
+        {{ 'form.save' | translate }}
+      </button>
+    </div>
+  </app-edit-section>
+
   <!-- Perfil público -->
   <app-edit-section [sectionTitle]="'service.edit.sectionProfile' | translate" sectionIcon="badge">
     <p class="profile-hint">{{ 'service.edit.publishAs' | translate }}</p>

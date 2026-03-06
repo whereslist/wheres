@@ -1,17 +1,17 @@
-import {Component, inject, Input} from '@angular/core';
-import {GeneralResponseDto} from "../../data-access/model/general-response.dto";
-import {NavigationService} from "../../../shared/data-access/navigation.service";
-import {AvatarComponent} from "../../../core/ui/avatar/avatar.component";
-import {NgOptimizedImage} from "@angular/common";
+import { Component, inject, Input } from '@angular/core';
+import { GeneralResponseDto } from "../../data-access/model/general-response.dto";
+import { NavigationService } from "../../../shared/data-access/navigation.service";
+import { AvatarComponent } from "../../../core/ui/avatar/avatar.component";
+import { NgOptimizedImage } from "@angular/common";
 
 @Component({
-    selector: 'app-search-result-card',
+  selector: 'app-search-result-card',
   imports: [
     AvatarComponent,
     NgOptimizedImage
   ],
-    templateUrl: './search-result-card.component.html',
-    styleUrl: './search-result-card.component.css'
+  templateUrl: './search-result-card.component.html',
+  styleUrl: './search-result-card.component.css'
 })
 export class SearchResultCardComponent {
 
@@ -20,6 +20,15 @@ export class SearchResultCardComponent {
   private navigationService = inject(NavigationService);
 
   onClick(): void {
-    this.navigationService.navigate(this.result?.aliasName as string);
+    const type = this.result?.type?.toLowerCase();
+    if (type === 'product' || type === 'products') {
+      this.navigationService.navigate('/p', this.result!.slug!);
+    } else if (type === 'service' || type === 'services') {
+      this.navigationService.navigate('/s', this.result!.slug!);
+    } else if (type === 'announcement' || type === 'announcements') {
+      this.navigationService.navigate('/a', this.result!.slug!);
+    } else {
+      this.navigationService.navigate(this.result!.aliasName!);
+    }
   }
 }

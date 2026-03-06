@@ -56,7 +56,7 @@ export class SearchPreviewModalComponent {
   }
 
   viewProfile(): void {
-    this.dialogRef.close({ action: 'navigate', aliasName: this.result.aliasName });
+    this.dialogRef.close({ action: 'navigate', result: this.result });
   }
 
   getEntityIcon(): string {

@@ -17,6 +17,7 @@ import { PlaceService } from '../../../place/data-access/place.service';
 import { EventService } from '../../../event/data-access/event.service';
 import { PlaceResponse } from '../../../place/data-access/place-response';
 import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
+import { Title } from '@angular/platform-browser';
 
 @Component({
     selector: 'app-announcement-edit',
@@ -43,6 +44,7 @@ export class AnnouncementEditComponent implements OnInit {
     private route = inject(ActivatedRoute);
     private snackBar = inject(MatSnackBar);
     private translate = inject(TranslateService);
+    private titleService = inject(Title);
 
     announcement = signal<AnnouncementResponse | null>(null);
     isLoading = signal(true);
@@ -61,6 +63,7 @@ export class AnnouncementEditComponent implements OnInit {
         this.announcementService.getBySlug(this.slug).subscribe({
             next: (a) => {
                 this.announcement.set(a);
+                this.titleService.setTitle(`${a?.title} ~ Wheres`);
                 this.selectedOwnerAlias.set(a.ownerAliasName);
                 this.isLoading.set(false);
                 this.loadOwnerOptions();

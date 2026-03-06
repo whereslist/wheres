@@ -63,6 +63,29 @@ export interface ProductResponse {
   parkingSpots?: number;
 }
 
+export interface ProductSummary {
+  slug: string;
+  title: string;
+  photoUrl: string | null;
+  price: PriceDto | null;
+  priceUnit: PriceUnit;
+  type: ProductType;
+  condition: ProductCondition | null;
+  status: ProductStatus;
+  category?: ProductCategory;
+  addressFormatted: string | null;
+  deliveryType?: DeliveryType;
+  negotiable: boolean;
+  bedrooms?: number;
+  bathrooms?: number;
+  areaM2?: number;
+  parkingSpots?: number;
+  vehicleYear?: number;
+  mileageKm?: number;
+}
+
+export type ProductCardData = ProductResponse | ProductSummary;
+
 export interface CreateProductDto {
   title: string;
   description?: string;

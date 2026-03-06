@@ -39,7 +39,7 @@ export interface SearchFilter {
 export type PriceRange = 'CHEAP' | 'ECONOMICAL' | 'MODERATE' | 'ELEVATED' | 'EXPENSIVE';
 
 /** Available sort options for search results */
-export type SearchSortOption = 'relevance' | 'name' | 'rating' | 'date' | 'distance';
+export type SearchSortOption = 'relevance' | 'price_asc' | 'price_desc' | 'rating_desc' | 'newest';
 
 /** Filter chip for UI display */
 export interface FilterChip {

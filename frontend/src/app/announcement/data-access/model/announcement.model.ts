@@ -36,7 +36,23 @@ export interface AnnouncementResponse {
     createdAt: string;
     updatedAt: string | null;
     viewCount: number;
+    neededFrom?: string | null;
+    neededUntil?: string | null;
 }
+
+export interface AnnouncementSummary {
+    slug: string;
+    title: string;
+    photoUrl: string | null;
+    announcementType: AnnouncementType;
+    status: AnnouncementStatus;
+    addressFormatted: string | null;
+    createdAt: string | null;
+    neededFrom?: string | null;
+    neededUntil?: string | null;
+}
+
+export type AnnouncementCardData = AnnouncementResponse | AnnouncementSummary;
 
 export interface CreateAnnouncementDto {
     title: string;
@@ -51,6 +67,8 @@ export interface CreateAnnouncementDto {
     listedOnProfile: boolean;
     expiresAt?: string;
     photoUrls: string[];
+    neededFrom?: string;
+    neededUntil?: string;
 }
 
 export interface UpdateAnnouncementDto {
@@ -67,4 +85,6 @@ export interface UpdateAnnouncementDto {
     listedOnProfile?: boolean;
     expiresAt?: string;
     photoUrls?: string[];
+    neededFrom?: string;
+    neededUntil?: string;
 }

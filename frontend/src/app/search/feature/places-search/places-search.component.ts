@@ -129,6 +129,6 @@ export class PlacesSearchComponent implements OnInit, OnDestroy {
   }
 
   onCardClick(result: GeneralResponseDto): void {
-    this.navigationService.navigate(result.aliasName);
+    this.navigationService.navigate(result.aliasName!);
   }
 }

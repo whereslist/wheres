@@ -1,42 +1,41 @@
 :host {
   display: block;
-  max-width: 320px;
 }
 
+/* ── Main container: score left, bars right ── */
 .rating-snippet {
   display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 16px 14px;
-  background: #fafafa;
-  border-radius: 12px;
+  flex-direction: row;
+  gap: 24px;
+  align-items: flex-start;
+  width: 100%;
 }
 
-/* ── Left: big score ──────────────────────────────── */
-.score-col {
+/* ── Left: score block ── */
+.score-block {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  min-width: 64px;
+  gap: 6px;
+  min-width: 100px;
 }
 
 .score-big {
-  font-size: 36px;
-  font-weight: 700;
+  font-size: 52px;
+  font-weight: 800;
   color: #1a1a1a;
   line-height: 1;
-  letter-spacing: -1px;
+  letter-spacing: -2px;
 }
 
 .score-stars-row {
   display: flex;
-  gap: 1px;
+  gap: 2px;
 }
 
 .star-ch {
-  font-size: 14px;
-  color: #FFC107;
+  font-size: 18px;
+  color: var(--brand-orange, #f99c57);
   line-height: 1;
 }
 
@@ -45,54 +44,105 @@
 }
 
 .score-qty {
-  font-size: 11px;
-  color: #aaa;
+  font-size: 12px;
+  color: #888;
   text-align: center;
   line-height: 1.4;
-  margin-top: 2px;
 }
 
-/* ── Right: distribution bars ─────────────────────── */
+/* ── Recommendation badge ── */
+.rec-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2e7d32;
+  background: #e8f5e9;
+  padding: 3px 10px;
+  border-radius: 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ── Price dominant badge ── */
+.price-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  background: #f5f5f5;
+  padding: 3px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.price-badge-icon {
+  font-size: 13px;
+  width: 13px;
+  height: 13px;
+  color: #888;
+}
+
+.price-badge-count {
+  color: #aaa;
+  font-weight: 400;
+}
+
+/* ── Right: bar distribution ── */
 .bars-col {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  justify-content: center;
+  padding-top: 6px;
 }
 
 .breakdown-row {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+}
+
+.breakdown-row.clickable {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  transition: background 0.12s;
+}
+
+.breakdown-row.clickable:hover {
+  background: #fff3e0;
 }
 
 .star-num {
-  font-size: 12px;
-  color: #999;
-  min-width: 8px;
+  font-size: 13px;
+  color: #888;
+  min-width: 10px;
   text-align: right;
   flex-shrink: 0;
 }
 
 .star-ico {
-  font-size: 11px;
-  color: #FFC107;
+  font-size: 13px;
+  color: var(--brand-orange, #f99c57);
   flex-shrink: 0;
   line-height: 1;
 }
 
 .bar-track {
   flex: 1;
-  height: 6px;
-  background: #e9e9e9;
-  border-radius: 3px;
+  height: 8px;
+  background: #efefef;
+  border-radius: 4px;
   overflow: hidden;
 }
 
 .bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #f99c57, #f9c157);
-  border-radius: 3px;
+  background: linear-gradient(90deg, var(--brand-orange, #f99c57), #ffba7f);
+  border-radius: 4px;
   transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -101,9 +151,22 @@
 }
 
 .breakdown-count {
-  min-width: 18px;
-  font-size: 11px;
+  min-width: 20px;
+  font-size: 12px;
   color: #bbb;
   text-align: right;
   flex-shrink: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .rating-snippet {
+    gap: 16px;
+  }
+  .score-big {
+    font-size: 42px;
+  }
+  .score-block {
+    min-width: 80px;
+  }
 }

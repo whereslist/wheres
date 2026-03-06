@@ -17,8 +17,8 @@
 }
 
 .type-badge.badge-looking-for {
-    background: #e3f2fd;
-    color: #1565c0;
+    background: var(--brand-blue-bg);
+    color: var(--brand-blue-dark);
 }
 
 .type-badge.badge-lost-and-found {
@@ -27,8 +27,8 @@
 }
 
 .type-badge.badge-community {
-    background: #f3e5f5;
-    color: #7b1fa2;
+    background: var(--brand-orange-bg);
+    color: var(--brand-orange-dark);
 }
 
 .classified-details {
@@ -41,7 +41,7 @@
     display: flex;
     align-items: center;
     gap: 2px;
-    font-size: 11px;
+    font-size: 12px;
     color: #777;
     white-space: nowrap;
     overflow: hidden;
@@ -63,12 +63,12 @@
 }
 
 .classified-date {
-    font-size: 10px;
+    font-size: 12px;
     color: #aaa;
 }
 
 .classified-status {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
 }
 

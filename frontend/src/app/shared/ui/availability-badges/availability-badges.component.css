@@ -1,0 +1,57 @@
+.availability-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: max-content;
+}
+
+.day-row {
+  display: flex;
+  gap: 4px;
+}
+
+.day-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.day-label {
+  font-size: 11px;
+  color: #bbb;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: default;
+  transition: transform 0.15s;
+}
+
+.dot:hover {
+  transform: scale(1.15);
+}
+
+.dot.inactive {
+  background: #E0E0E0;
+}
+
+.dot.level-low {
+  background: #EF5350;
+}
+
+.dot.level-partial {
+  background: #F57C00;
+}
+
+.dot.level-full {
+  background: #43A047;
+}

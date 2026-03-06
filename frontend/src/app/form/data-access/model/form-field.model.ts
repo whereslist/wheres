@@ -56,6 +56,7 @@ export type FieldDataSource = StaticDataSource | RemoteDataSource | SearchDataSo
 export interface Option {
   value: any;
   label: string;
+  icon?: string;
 }
 
 /**

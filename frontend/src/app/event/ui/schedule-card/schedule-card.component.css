@@ -223,9 +223,9 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: #f99c57;
+  color: var(--brand-orange);
   margin-bottom: 3px;
 }
 

@@ -52,4 +52,10 @@ public class ReviewSummaryEmbeddable {
     @Column(length = 20)
     private PriceRange priceRange;
 
+    /**
+     * (Optional) The percentage of reviewers who recommend this resource.
+     */
+    @Column(name = "recommendation_percentage")
+    private Double recommendationPercentage;
+
 }

@@ -1,0 +1,92 @@
+:host {
+  display: block;
+}
+
+.availability-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.days-grid {
+  display: flex;
+  gap: 6px;
+}
+
+.day-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.day-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.day-active .day-label {
+  color: #555;
+}
+
+.shift-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.shift-btn {
+  width: 100%;
+  padding: 5px 0;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 6px;
+  background: #fff;
+  color: #bbb;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  line-height: 1.2;
+  user-select: none;
+  text-align: center;
+}
+
+.shift-btn:hover:not(.readonly):not([disabled]) {
+  border-color: #f99c57;
+  color: #f99c57;
+  background: #fff8f2;
+}
+
+.shift-btn.active {
+  background: #f57c00;
+  border-color: #f57c00;
+  color: #fff;
+  font-weight: 700;
+}
+
+.shift-btn.readonly,
+.shift-btn[disabled] {
+  cursor: default;
+  pointer-events: none;
+}
+
+.shift-btn.readonly:not(.active) {
+  opacity: 0.35;
+}
+
+@media (max-width: 480px) {
+  .days-grid {
+    gap: 4px;
+  }
+  .shift-btn {
+    padding: 4px 0;
+    font-size: 11px;
+  }
+}

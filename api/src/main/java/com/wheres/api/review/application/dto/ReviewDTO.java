@@ -11,6 +11,7 @@ import java.util.UUID;
 public record ReviewDTO(
         UUID id,
         Float rating,
+        Boolean recommends,
         PriceRange priceRange,
         String commentary,
         PriceDTO averageSpent,

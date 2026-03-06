@@ -24,7 +24,8 @@ public interface SearchGateway {
                          String condition, Double minPrice, Double maxPrice, String currency,
                          String serviceMode,
                          String announcementType,
-                         BigDecimal lat, BigDecimal lon, Double radiusKm) throws IOException;
+                         BigDecimal lat, BigDecimal lon, Double radiusKm,
+                         String category, String sortBy) throws IOException;
 
     SearchPlacesResults searchPlaces(String query, int page) throws IOException;
 }

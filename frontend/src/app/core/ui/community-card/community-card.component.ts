@@ -20,7 +20,7 @@ export class CommunityCardComponent {
     get typeIcon(): string {
         switch (this.item.type) {
             case 'PRODUCT': return 'inventory_2';
-            case 'SERVICE': return 'explore';
+            case 'SERVICE': return 'handshake';
             case 'EVENT': return 'event';
             case 'PLACE': return 'place';
             case 'REVIEW': return 'star';
@@ -32,7 +32,7 @@ export class CommunityCardComponent {
     get typeColor(): string {
         switch (this.item.type) {
             case 'PRODUCT': return '#f57c00';
-            case 'SERVICE': return '#1976d2';
+            case 'SERVICE': return '#4a90e2';
             case 'EVENT': return '#7b1fa2';
             case 'PLACE': return '#2e7d32';
             case 'REVIEW': return '#f9a825';
@@ -44,7 +44,7 @@ export class CommunityCardComponent {
     get placeholderGradient(): string {
         switch (this.item.type) {
             case 'PRODUCT': return 'linear-gradient(135deg, #fff3e0, #ffe0b2)';
-            case 'SERVICE': return 'linear-gradient(135deg, #e3f2fd, #bbdefb)';
+            case 'SERVICE': return 'linear-gradient(135deg, #e8f0fb, #c8d8f5)';
             case 'EVENT': return 'linear-gradient(135deg, #f3e5f5, #e1bee7)';
             case 'PLACE': return 'linear-gradient(135deg, #e8f5e9, #c8e6c9)';
             case 'REVIEW': return 'linear-gradient(135deg, #fffde7, #fff9c4)';
@@ -80,7 +80,7 @@ export class CommunityCardComponent {
         switch (this.item.evidenceTag) {
             case 'happening_now': return '#d32f2f';
             case 'open_now': return '#2e7d32';
-            case 'new': return '#1976d2';
+            case 'new': return '#4a90e2';
             case 'trending': return '#f57c00';
             case 'local_favorite': return '#c62828';
             default: return '#757575';

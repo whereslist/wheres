@@ -3,9 +3,8 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { GeneralResponseDto, PlaceSearchResultDto, EventSearchResultDto, PersonSearchResultDto } from '../../data-access/model/general-response.dto';
-import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 /**
  * Featured/hero search result card for the primary result.
@@ -26,18 +25,20 @@ import { TranslateModule } from '@ngx-translate/core';
 export class SearchFeaturedResultCardComponent {
 
   @Input() result!: GeneralResponseDto | undefined;
-  @Output() previewClick = new EventEmitter<GeneralResponseDto>();
+  @Output() cardClick = new EventEmitter<GeneralResponseDto>();
 
-  private navigationService = inject(NavigationService);
+  protected translate = inject(TranslateService);
 
   onClick(): void {
-    this.navigationService.navigate(this.result?.aliasName as string);
+    if (this.result) {
+      this.cardClick.emit(this.result);
+    }
   }
 
   onPreview(event: Event): void {
     event.stopPropagation();
     if (this.result) {
-      this.previewClick.emit(this.result);
+      this.cardClick.emit(this.result);
     }
   }
 
@@ -56,6 +57,10 @@ export class SearchFeaturedResultCardComponent {
     return (type === 'person' || type === 'persons') ? this.result as PersonSearchResultDto : null;
   }
 
+  hasAliasName(): boolean {
+    return !!this.result?.aliasName;
+  }
+
   getEntityIcon(): string {
     switch (this.result?.type) {
       case 'place':
@@ -64,20 +69,21 @@ export class SearchFeaturedResultCardComponent {
       case 'events': return 'event';
       case 'person':
       case 'persons': return 'person';
+      case 'service':
+      case 'services': return 'handshake';
+      case 'product':
+      case 'products': return 'shopping_bag';
+      case 'announcement':
+      case 'announcements': return 'campaign';
       default: return 'search';
     }
   }
 
   getEntityLabel(): string {
-    switch (this.result?.type) {
-      case 'place':
-      case 'places': return 'Lugar';
-      case 'event':
-      case 'events': return 'Evento';
-      case 'person':
-      case 'persons': return 'Pessoa';
-      default: return '';
-    }
+    const type = this.result?.type;
+    const normalizedType = type?.endsWith('s') ? type.slice(0, -1) : type;
+    if (!normalizedType) return '';
+    return this.translate.instant('search.card.type.' + normalizedType);
   }
 
   formatEventDate(dateStr: string | undefined): string {
@@ -100,7 +106,10 @@ export class SearchFeaturedResultCardComponent {
       return dateStr; // Return original string if parsing fails
     }
 
-    return date.toLocaleDateString('pt-BR', {
+    const lang = this.translate.currentLang || 'en';
+    const locale = lang === 'pt' ? 'pt-BR' : 'en-US';
+
+    return date.toLocaleDateString(locale, {
       day: 'numeric',
       month: 'short',
       hour: '2-digit',

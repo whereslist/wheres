@@ -1,0 +1,24 @@
+<div class="availability-picker">
+  <div class="days-grid">
+    @for (day of dayOrder; track day) {
+    <div class="day-col" [class.day-active]="isDayActive(day)">
+      <span class="day-label">{{ 'availability.days.' + day | translate }}</span>
+      <div class="shift-buttons">
+        @for (shift of shiftOrder; track shift) {
+        <button
+          class="shift-btn"
+          [class.active]="isSlotActive(day, shift)"
+          [class.readonly]="readonly"
+          [disabled]="readonly"
+          (click)="toggleSlot(day, shift)"
+          type="button"
+          [title]="'availability.shifts.' + shift | translate"
+        >
+          {{ ('availability.shifts.' + shift | translate).charAt(0) }}
+        </button>
+        }
+      </div>
+    </div>
+    }
+  </div>
+</div>

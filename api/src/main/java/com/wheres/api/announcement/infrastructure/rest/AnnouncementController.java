@@ -73,17 +73,17 @@ public class AnnouncementController {
     }
 
     @GetMapping("/public/announcements")
-    public ResponseEntity<Page<AnnouncementResponseDTO>> getAnnouncements(
+    public ResponseEntity<Page<AnnouncementSummaryDTO>> getAnnouncements(
             @RequestParam(required = false) String ownerAlias,
             @RequestParam(required = false) String q,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
         if (ownerAlias != null && !ownerAlias.isBlank()) {
             var announcements = getAnnouncementsByOwnerUseCase.execute(ownerAlias, page, size);
-            return ResponseEntity.ok(announcementPresenter.toResponsePage(announcements));
+            return ResponseEntity.ok(announcementPresenter.toSummaryPage(announcements));
         }
         var announcements = searchAnnouncementsUseCase.execute(q, page, size);
-        return ResponseEntity.ok(announcementPresenter.toResponsePage(announcements));
+        return ResponseEntity.ok(announcementPresenter.toSummaryPage(announcements));
     }
 
     @GetMapping("/auth/announcements/mine")

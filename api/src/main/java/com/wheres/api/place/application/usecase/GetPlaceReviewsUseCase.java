@@ -19,7 +19,7 @@ public class GetPlaceReviewsUseCase {
     }
 
     @Transactional(readOnly = true)
-    public Page<Review> execute(String placeAliasName, Pageable pageable) {
-        return reviewRepository.findByPlaceAliasName(placeAliasName, pageable);
+    public Page<Review> execute(String placeAliasName, Integer rating, Pageable pageable) {
+        return reviewRepository.findByPlaceAliasName(placeAliasName, rating, pageable);
     }
 }

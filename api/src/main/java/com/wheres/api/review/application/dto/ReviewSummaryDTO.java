@@ -8,9 +8,11 @@ import java.util.Map;
 public record ReviewSummaryDTO(
         Integer reviewsQuantity,
         Double score,
+        Double recommendationPercentage,
         PriceDTO averageSpent,
         PriceRange priceRange,
         String priceRangeLabel,
-        Map<Integer, Long> ratingBreakdown
+        Map<Integer, Long> ratingBreakdown,
+        Map<String, Long> priceRangeBreakdown
 ) {
 }

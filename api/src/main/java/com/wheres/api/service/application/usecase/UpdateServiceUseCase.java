@@ -81,6 +81,8 @@ public class UpdateServiceUseCase {
         if (dto.experienceYears() != null) service.setExperienceYears(dto.experienceYears());
         if (dto.sessionDurationMinutes() != null) service.setSessionDurationMinutes(dto.sessionDurationMinutes());
         if (dto.negotiable() != null) service.setNegotiable(dto.negotiable());
+        if (dto.availabilityNote() != null) service.setAvailabilityNote(dto.availabilityNote());
+        if (dto.availabilitySlotsBitmask() != null) service.setAvailabilitySlotsBitmask(dto.availabilitySlotsBitmask());
         service.setUpdatedAt(Instant.now());
 
         if (dto.ownerAliasName() != null) {

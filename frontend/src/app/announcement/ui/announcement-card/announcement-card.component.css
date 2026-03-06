@@ -47,7 +47,7 @@
 }
 
 .status-overlay.expired {
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(50, 30, 10, 0.45);
 }
 
 .status-overlay span {
@@ -88,24 +88,24 @@
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     padding: 2px 7px;
     border-radius: 20px;
     text-transform: uppercase;
     letter-spacing: 0.3px;
-    background: #7b1fa2;
-    color: #fff;
+    background: var(--brand-orange-bg);
+    color: var(--brand-orange-dark);
 }
 
 .type-badge[data-type="LOOKING_FOR"] {
-    background: #e3f2fd;
-    color: #1565c0;
+    background: var(--brand-blue-bg);
+    color: var(--brand-blue-dark);
 }
 
 .type-badge[data-type="OFFERING"] {
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: var(--badge-green-bg);
+    color: var(--badge-green);
 }
 
 .type-badge[data-type="LOST_AND_FOUND"] {
@@ -114,8 +114,8 @@
 }
 
 .type-badge[data-type="COMMUNITY"] {
-    background: #f3e5f5;
-    color: #7b1fa2;
+    background: var(--brand-orange-bg);
+    color: var(--brand-orange-dark);
 }
 
 .type-badge mat-icon {
@@ -126,9 +126,33 @@
 
 .card-location {
     margin: 0;
-    font-size: 11px;
+    font-size: 12px;
     color: #888;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.card-date {
+    margin: 0;
+    font-size: 12px;
+    color: #aaa;
+    white-space: nowrap;
+}
+
+.card-needed {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    color: #777;
+    white-space: nowrap;
+}
+
+.card-needed mat-icon {
+    font-size: 12px;
+    width: 12px;
+    height: 12px;
+    color: #999;
 }

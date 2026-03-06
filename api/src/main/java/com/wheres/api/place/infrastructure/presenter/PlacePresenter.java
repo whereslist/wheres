@@ -60,10 +60,12 @@ public class PlacePresenter {
             reviewSummaryDto = new com.wheres.api.review.application.dto.ReviewSummaryDTO(
                 reviewSummaryDto.reviewsQuantity(),
                 reviewSummaryDto.score(),
+                reviewSummaryDto.recommendationPercentage(),
                 null,
                 reviewSummaryDto.priceRange(),
                 reviewSummaryDto.priceRangeLabel(),
-                reviewSummaryDto.ratingBreakdown()
+                reviewSummaryDto.ratingBreakdown(),
+                reviewSummaryDto.priceRangeBreakdown()
             );
         }
 

@@ -21,6 +21,7 @@ import java.util.UUID;
 public class Review {
     private UUID id;
     private Float rating;
+    private Boolean recommends;
     private PriceRange priceRange;
     @Embedded
     private PriceEmbeddable averageSpent;

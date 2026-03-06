@@ -4,7 +4,13 @@ import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.review.infrastructure.presenter.ReviewPresenter;
 import com.wheres.api.service.application.dto.ServiceResponseDTO;
+import com.wheres.api.service.application.dto.ServiceSummaryDTO;
+import com.wheres.api.service.domain.entity.AvailabilityDay;
+import com.wheres.api.service.domain.entity.AvailabilityShift;
 import com.wheres.api.service.domain.entity.Service;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -72,12 +78,48 @@ public class ServicePresenter {
                 service.getExperienceYears(),
                 service.getSessionDurationMinutes(),
                 service.isNegotiable(),
+                service.getAvailabilityNote(),
+                toAvailableSlotsDTO(service),
                 reviewPresenter.toReviewSummaryDTO(service.getReviewSummary())
         );
     }
 
     public Page<ServiceResponseDTO> toResponsePage(Page<Service> page) {
         return page.map(this::toResponseDTO);
+    }
+
+    public ServiceSummaryDTO toSummaryDTO(Service service) {
+        String photoUrl = null;
+        if (service.getPhotoUrls() != null && !service.getPhotoUrls().isEmpty()) {
+            photoUrl = generateSecurePhotoUrl(service.getPhotoUrls().get(0));
+        }
+
+        PriceDTO price = service.getPrice() != null
+                ? new PriceDTO(service.getPrice(), toCurrency(service.getCurrency()))
+                : null;
+
+        Double reviewScore = service.getReviewSummary() != null ? service.getReviewSummary().getScore() : null;
+        Integer reviewCount = service.getReviewSummary() != null ? service.getReviewSummary().getReviewsQuantity() : null;
+
+        return new ServiceSummaryDTO(
+                service.getSlug(),
+                service.getTitle(),
+                photoUrl,
+                price,
+                service.getPriceUnit(),
+                service.getMode() != null ? service.getMode().name() : null,
+                service.getStatus(),
+                service.getAddressFormatted(),
+                service.getExperienceYears(),
+                service.getAvailabilityNote(),
+                toAvailableSlotsDTO(service),
+                reviewScore,
+                reviewCount
+        );
+    }
+
+    public Page<ServiceSummaryDTO> toSummaryPage(Page<Service> page) {
+        return page.map(this::toSummaryDTO);
     }
 
     private AddressResponseDTO buildAddressResponseDTO(Service service) {
@@ -128,6 +170,16 @@ public class ServicePresenter {
         } catch (IllegalArgumentException e) {
             return Currency.getInstance("USD");
         }
+    }
+
+    private Map<String, List<String>> toAvailableSlotsDTO(Service service) {
+        Map<AvailabilityDay, List<AvailabilityShift>> slots = service.getAvailableSlots();
+        Map<String, List<String>> result = new LinkedHashMap<>();
+        for (Map.Entry<AvailabilityDay, List<AvailabilityShift>> entry : slots.entrySet()) {
+            result.put(entry.getKey().name(),
+                    entry.getValue().stream().map(AvailabilityShift::name).toList());
+        }
+        return result;
     }
 
     private String generateSecurePhotoUrl(String photoPath) {

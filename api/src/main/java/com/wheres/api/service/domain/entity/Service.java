@@ -16,6 +16,7 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -60,6 +61,9 @@ public class Service {
     private Integer sessionDurationMinutes;
     private boolean negotiable;
 
+    private String availabilityNote;
+    private int availabilitySlotsBitmask;
+
     private Category category;
 
     private ReviewSummary reviewSummary = new ReviewSummary();
@@ -89,6 +93,8 @@ public class Service {
             Integer experienceYears,
             Integer sessionDurationMinutes,
             boolean negotiable,
+            String availabilityNote,
+            int availabilitySlotsBitmask,
             Category category,
             ReviewSummary reviewSummary) {
 
@@ -120,8 +126,14 @@ public class Service {
         this.experienceYears = experienceYears;
         this.sessionDurationMinutes = sessionDurationMinutes;
         this.negotiable = negotiable;
+        this.availabilityNote = availabilityNote;
+        this.availabilitySlotsBitmask = availabilitySlotsBitmask;
         this.category = category;
         this.reviewSummary = reviewSummary != null ? reviewSummary : new ReviewSummary();
+    }
+
+    public Map<AvailabilityDay, List<AvailabilityShift>> getAvailableSlots() {
+        return AvailabilityDay.fromSlotsBitmask(this.availabilitySlotsBitmask);
     }
 
     public String getOwnerAliasName() {

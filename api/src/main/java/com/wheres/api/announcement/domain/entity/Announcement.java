@@ -9,6 +9,7 @@ import com.wheres.api.place.domain.entity.Place;
 import lombok.*;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -46,6 +47,9 @@ public class Announcement {
     private Instant updatedAt;
     private long viewCount;
 
+    private LocalDate neededFrom;
+    private LocalDate neededUntil;
+
     public Announcement(
             UUID id,
             String slug,
@@ -65,7 +69,9 @@ public class Announcement {
             Instant expiresAt,
             Instant createdAt,
             Instant updatedAt,
-            long viewCount) {
+            long viewCount,
+            LocalDate neededFrom,
+            LocalDate neededUntil) {
 
         if (ownerAccountId == null) throw new IllegalArgumentException("ownerAccountId cannot be null");
         if (ownerAlias == null) throw new IllegalArgumentException("ownerAlias cannot be null");
@@ -90,6 +96,8 @@ public class Announcement {
         this.createdAt = createdAt != null ? createdAt : Instant.now();
         this.updatedAt = updatedAt != null ? updatedAt : this.createdAt;
         this.viewCount = viewCount;
+        this.neededFrom = neededFrom;
+        this.neededUntil = neededUntil;
     }
 
     public String getOwnerAliasName() {

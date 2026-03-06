@@ -12,11 +12,11 @@ import java.util.UUID;
 
 public interface SpringDataReviewRepository extends JpaRepository<ReviewEntity, UUID> {
 
-    @Query("SELECT r FROM PlaceEntity p JOIN p.reviewSummary.reviewEntities r WHERE p.aliasEntity.aliasName = :aliasName ORDER BY r.createdAt DESC")
-    Page<ReviewEntity> findByPlaceAliasName(String aliasName, Pageable pageable);
+    @Query("SELECT r FROM PlaceEntity p JOIN p.reviewSummary.reviewEntities r WHERE p.aliasEntity.aliasName = :aliasName AND (:rating IS NULL OR r.rating = :rating)")
+    Page<ReviewEntity> findByPlaceAliasName(@Param("aliasName") String aliasName, @Param("rating") Integer rating, Pageable pageable);
 
-    @Query("SELECT r FROM ServiceEntity s JOIN s.reviewSummary.reviewEntities r WHERE s.slug = :slug ORDER BY r.createdAt DESC")
-    Page<ReviewEntity> findByServiceSlug(String slug, Pageable pageable);
+    @Query("SELECT r FROM ServiceEntity s JOIN s.reviewSummary.reviewEntities r WHERE s.slug = :slug AND (:rating IS NULL OR r.rating = :rating)")
+    Page<ReviewEntity> findByServiceSlug(@Param("slug") String slug, @Param("rating") Integer rating, Pageable pageable);
 
     @Query("""
             SELECT r FROM ReviewEntity r
@@ -24,7 +24,6 @@ public interface SpringDataReviewRepository extends JpaRepository<ReviewEntity, 
             JOIN FETCH p.aliasEntity
             WHERE p.aliasEntity.aliasName IN :aliasNames
             AND r.reviewedEntitySlug IS NOT NULL
-            ORDER BY r.createdAt DESC
             """)
     List<ReviewEntity> findByReviewerAliasNames(@Param("aliasNames") Set<String> aliasNames, Pageable pageable);
 }

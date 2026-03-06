@@ -26,7 +26,7 @@ export class AnnouncementSearchCardComponent {
     @Output() cardClick = new EventEmitter<GeneralResponseDto>();
     @Output() previewClick = new EventEmitter<GeneralResponseDto>();
 
-    announcementColor = '#7b1fa2';
+    announcementColor = '#f99c57';
 
     get announcementType(): string | undefined {
         return (this.result as any)?.announcementType;

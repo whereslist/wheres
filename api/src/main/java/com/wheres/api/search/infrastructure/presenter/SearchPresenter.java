@@ -30,17 +30,17 @@ public class SearchPresenter {
                 .map(this::toGeneralDocumentDTO)
                 .toList();
 
-        return new SearchGeneralResponseDTO(presentableResults, searchResults.totalHits());
+        return new SearchGeneralResponseDTO(presentableResults, searchResults.totalHits(), searchResults.featured());
     }
 
     private GeneralResponseDTO toGeneralDocumentDTO(SearchResult result) {
         String securePhotoUrl = generateSecurePhotoUrl(result.photoUrl());
 
         // Check if this is a service result
-        if ("services".equals(result.type()) || result.priceUnit() != null || result.serviceStatus() != null || result.serviceMode() != null) {
+        if ("service".equals(result.type()) || result.priceUnit() != null || result.serviceStatus() != null || result.serviceMode() != null) {
             return GeneralResponseDTO.forService(
                     result.type(),
-                    result.aliasName(),
+                    result.slug(),
                     securePhotoUrl,
                     result.name(),
                     result.description(),
@@ -55,10 +55,10 @@ public class SearchPresenter {
         }
 
         // Check if this is a product result (must come before place — products may have address/locationLabel set)
-        if ("products".equals(result.type()) || result.condition() != null || result.productStatus() != null) {
+        if ("product".equals(result.type()) || result.condition() != null || result.productStatus() != null) {
             return GeneralResponseDTO.forProduct(
                     result.type(),
-                    result.aliasName(),
+                    result.slug(),
                     securePhotoUrl,
                     result.name(),
                     result.description(),
@@ -82,10 +82,10 @@ public class SearchPresenter {
         }
 
         // Check if this is an announcement result (must come before place — announcements have address set)
-        if ("announcements".equals(result.type()) || result.announcementType() != null || result.announcementStatus() != null) {
+        if ("announcement".equals(result.type()) || result.announcementType() != null || result.announcementStatus() != null) {
             return GeneralResponseDTO.forAnnouncement(
                     result.type(),
-                    result.aliasName(),
+                    result.slug(),
                     securePhotoUrl,
                     result.name(),
                     result.description(),
@@ -99,7 +99,7 @@ public class SearchPresenter {
 
         // Check if this is a place result (has category or address)
         if (result.category() != null || result.address() != null || result.isOpen() != null
-            || result.rating() != null || result.priceRange() != null || "places".equals(result.type())) {
+            || result.rating() != null || result.priceRange() != null || "place".equals(result.type())) {
             return GeneralResponseDTO.forPlace(
                     result.type(),
                     result.aliasName(),
@@ -121,7 +121,7 @@ public class SearchPresenter {
         }
 
         // Check if this is an event result (has startDate or placeName)
-        if (result.startDate() != null || result.placeName() != null || "events".equals(result.type())) {
+        if (result.startDate() != null || result.placeName() != null || "event".equals(result.type())) {
             return GeneralResponseDTO.forEvent(
                     result.type(),
                     result.aliasName(),
@@ -137,7 +137,7 @@ public class SearchPresenter {
         }
 
         // Check if this is a person result (has followerCount/followingCount or type is persons)
-        if (result.followerCount() != null || result.followingCount() != null || "persons".equals(result.type())) {
+        if (result.followerCount() != null || result.followingCount() != null || "person".equals(result.type())) {
             return GeneralResponseDTO.forPerson(
                     result.type(),
                     result.aliasName(),
@@ -153,6 +153,7 @@ public class SearchPresenter {
         return new GeneralResponseDTO(
                 result.type(),
                 result.aliasName(),
+                result.slug(),
                 securePhotoUrl,
                 result.name(),
                 result.description()

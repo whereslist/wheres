@@ -11,6 +11,7 @@ import { ProductResponse } from '../../data-access/model/product.model';
 import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
 import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/profile-mini-map.component';
 import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-gallery.component';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-product-detail',
@@ -37,6 +38,7 @@ export class ProductDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private navigationService = inject(NavigationService);
+  private titleService = inject(Title);
 
   @ViewChild('miniMap') miniMap?: ProfileMiniMapComponent;
 
@@ -49,6 +51,7 @@ export class ProductDetailComponent implements OnInit {
     this.productService.getBySlug(slug).subscribe({
       next: (p) => {
         this.product.set(p);
+        this.titleService.setTitle(`${p?.title} ~ Wheres`);
         this.isLoading.set(false);
       },
       error: () => {

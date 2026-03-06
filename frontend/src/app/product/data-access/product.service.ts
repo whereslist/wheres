@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { PageModel } from '../../shared/data-access/page.model';
-import { CreateProductDto, ProductResponse, UpdateProductDto } from './model/product.model';
+import { CreateProductDto, ProductResponse, ProductSummary, UpdateProductDto } from './model/product.model';
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
@@ -15,8 +15,8 @@ export class ProductService {
     return this.http.get<ProductResponse>(`${this.url}/public/products/${slug}`);
   }
 
-  getByOwner(ownerAlias: string, page: number, size: number): Observable<PageModel<ProductResponse>> {
-    return this.http.get<PageModel<ProductResponse>>(
+  getByOwner(ownerAlias: string, page: number, size: number): Observable<PageModel<ProductSummary>> {
+    return this.http.get<PageModel<ProductSummary>>(
       `${this.url}/public/products?ownerAlias=${ownerAlias}&page=${page}&size=${size}`
     );
   }
@@ -27,9 +27,9 @@ export class ProductService {
     );
   }
 
-  search(query: string, page: number, size: number): Observable<PageModel<ProductResponse>> {
+  search(query: string, page: number, size: number): Observable<PageModel<ProductSummary>> {
     const q = query ? `&q=${encodeURIComponent(query)}` : '';
-    return this.http.get<PageModel<ProductResponse>>(
+    return this.http.get<PageModel<ProductSummary>>(
       `${this.url}/public/products?page=${page}&size=${size}${q}`
     );
   }

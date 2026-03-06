@@ -30,5 +30,15 @@
         @if (announcement.addressFormatted) {
         <p class="card-location">{{ announcement.addressFormatted }}</p>
         }
+
+        @if (createdAtLabel) {
+        <p class="card-date">{{ createdAtLabel }}</p>
+        }
+        @if (neededDateLabel) {
+        <p class="card-needed">
+            <mat-icon>date_range</mat-icon>
+            {{ neededDateLabel }}
+        </p>
+        }
     </div>
 </a>

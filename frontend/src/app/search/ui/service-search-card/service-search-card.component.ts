@@ -26,7 +26,7 @@ export class ServiceSearchCardComponent {
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
 
-  serviceColor = '#6a1b9a';
+  serviceColor = '#4a90e2';
 
   get price(): number | undefined {
     return (this.result as GeneralResponseDto)?.price;

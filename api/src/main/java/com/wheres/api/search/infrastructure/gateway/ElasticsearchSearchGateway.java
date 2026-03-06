@@ -1,9 +1,11 @@
 package com.wheres.api.search.infrastructure.gateway;
 
 import co.elastic.clients.elasticsearch.ElasticsearchClient;
+import co.elastic.clients.elasticsearch._types.query_dsl.FunctionScore;
 import co.elastic.clients.elasticsearch._types.query_dsl.Query;
 import co.elastic.clients.elasticsearch.core.SearchResponse;
 import co.elastic.clients.elasticsearch.core.search.Hit;
+import co.elastic.clients.json.JsonData;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.search.domain.entity.SearchPlaceResult;
 import com.wheres.api.search.domain.entity.SearchPlacesResults;
@@ -63,40 +65,103 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                                  String condition, Double minPrice, Double maxPrice, String currency,
                                  String serviceMode,
                                  String announcementType,
-                                 BigDecimal lat, BigDecimal lon, Double radiusKm) throws IOException {
+                                 BigDecimal lat, BigDecimal lon, Double radiusKm,
+                                 String category, String sortBy) throws IOException {
         // Determine which indices to search
         List<String> indicesToSearch = resolveIndices(type);
 
         boolean isEmptyQuery = query == null || query.trim().isEmpty();
         boolean hasGeoFilter = lat != null && lon != null;
+        boolean isGeneralSearch = type == null || type.trim().isEmpty();
+        boolean useGeoBoost = hasGeoFilter && isGeneralSearch;
+        boolean useGeoHardFilter = hasGeoFilter && !isGeneralSearch;
 
-        // When geo filtering, request a larger buffer to compensate for post-filter reduction
-        int fetchSize = hasGeoFilter ? PAGE_SIZE * 5 : PAGE_SIZE;
-        int fetchFrom = hasGeoFilter ? 0 : page * PAGE_SIZE;
+        // When hard-filtering by geo, request a larger buffer to compensate for post-filter reduction
+        int fetchSize = useGeoHardFilter ? PAGE_SIZE * 5 : PAGE_SIZE;
+        int fetchFrom = useGeoHardFilter ? 0 : page * PAGE_SIZE;
+
+        // Build the base query
+        Query baseQuery;
+        if (isEmptyQuery) {
+            baseQuery = Query.of(q -> q.matchAll(m -> m));
+        } else {
+            baseQuery = buildQuerySupplier(query, "name", "description").get();
+        }
 
         SearchResponse<Map> response;
-        if (isEmptyQuery) {
+        if (useGeoBoost) {
+            // General search with geo: use function_score with script_score to BOOST nearby results
+            // Uses existing latitude/longitude double fields (no geo_point mapping needed)
+            double latD = lat.doubleValue();
+            double lonD = lon.doubleValue();
+            double scaleKm = radiusKm != null ? radiusKm : 25.0;
+
+            String decayScript =
+                    "if (!doc.containsKey('latitude') || doc['latitude'].size() == 0 " +
+                    "|| !doc.containsKey('longitude') || doc['longitude'].size() == 0) return 1.0; " +
+                    "double dLat = Math.toRadians(doc['latitude'].value - params.lat); " +
+                    "double dLon = Math.toRadians(doc['longitude'].value - params.lon); " +
+                    "double a = Math.sin(dLat/2)*Math.sin(dLat/2) + " +
+                    "Math.cos(Math.toRadians(params.lat))*Math.cos(Math.toRadians(doc['latitude'].value))*" +
+                    "Math.sin(dLon/2)*Math.sin(dLon/2); " +
+                    "double distKm = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); " +
+                    "return 1.0 / (1.0 + Math.pow(distKm / params.scale, 2));";
+
+            final Query finalBaseQuery = baseQuery;
             response = elasticsearchClient.search(s -> s
                             .index(indicesToSearch)
-                            .query(q -> q.matchAll(m -> m))
+                            .query(q -> q
+                                    .functionScore(fs -> fs
+                                            .query(finalBaseQuery)
+                                            .functions(FunctionScore.of(f -> f
+                                                    .scriptScore(ss -> ss
+                                                            .script(sc -> sc
+                                                                    .source(decayScript)
+                                                                    .params(Map.of(
+                                                                            "lat", JsonData.of(latD),
+                                                                            "lon", JsonData.of(lonD),
+                                                                            "scale", JsonData.of(scaleKm)
+                                                                    ))
+                                                            )
+                                                    )
+                                                    .weight(2.0)
+                                            ))
+                                            .boostMode(co.elastic.clients.elasticsearch._types.query_dsl.FunctionBoostMode.Multiply)
+                                            .scoreMode(co.elastic.clients.elasticsearch._types.query_dsl.FunctionScoreMode.Multiply)
+                                    )
+                            )
                             .from(fetchFrom)
                             .size(fetchSize),
                     Map.class
             );
         } else {
-            Supplier<Query> querySupplier = buildQuerySupplier(query, "name", "description");
+            final Query finalBaseQuery = baseQuery;
             response = elasticsearchClient.search(s -> s
                             .index(indicesToSearch)
-                            .query(querySupplier.get())
+                            .query(finalBaseQuery)
                             .from(fetchFrom)
                             .size(fetchSize),
                     Map.class
             );
         }
 
-        // Apply geo-proximity pre-filter on raw hits before mapping
+        // Apply geo-proximity hard filter on raw hits (type-specific search only)
         var hits = response.hits().hits();
-        if (hasGeoFilter) {
+
+        // Determine if the top result is "featured" (score dominates 2nd result)
+        // Only applies to general search (no type filter), first page, no explicit sort
+        boolean featured = false;
+        if (isGeneralSearch && page == 0 && (sortBy == null || sortBy.isEmpty() || "relevance".equalsIgnoreCase(sortBy))) {
+            if (hits.size() >= 2) {
+                Double score0 = hits.get(0).score();
+                Double score1 = hits.get(1).score();
+                if (score0 != null && score1 != null && score1 > 0 && score0 >= score1 * 2.0) {
+                    featured = true;
+                }
+            }
+        }
+
+        if (useGeoHardFilter) {
             double latD = lat.doubleValue();
             double lonD = lon.doubleValue();
             double radius = radiusKm != null ? radiusKm : 25.0;
@@ -112,7 +177,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                     .toList();
         }
 
-        long totalHits = hasGeoFilter ? hits.size() : (response.hits().total() != null ? response.hits().total().value() : 0);
+        long totalHits = useGeoHardFilter ? hits.size() : (response.hits().total() != null ? response.hits().total().value() : 0);
 
         List<SearchResult> results = hits.stream()
                 .map(hit -> {
@@ -190,19 +255,50 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             totalHits = results.size();
         }
 
-        // Apply geo pagination after all filters
-        if (hasGeoFilter) {
+        // Apply product category filter
+        if (category != null && !category.isEmpty()) {
+            results = results.stream()
+                    .filter(result -> "product".equals(result.type())
+                            && result.productCategory() != null
+                            && result.productCategory().equalsIgnoreCase(category))
+                    .toList();
+            totalHits = results.size();
+        }
+
+        // Apply sort
+        if (sortBy != null && !sortBy.isEmpty()) {
+            final BigDecimal sortLat = lat;
+            final BigDecimal sortLon = lon;
+            results = new java.util.ArrayList<>(results);
+            switch (sortBy.toLowerCase()) {
+                case "price_asc" -> ((java.util.ArrayList<SearchResult>) results).sort(
+                        java.util.Comparator.comparing(SearchResult::price, java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder())));
+                case "price_desc" -> ((java.util.ArrayList<SearchResult>) results).sort(
+                        java.util.Comparator.comparing(SearchResult::price, java.util.Comparator.nullsLast(java.util.Comparator.reverseOrder())));
+                case "rating_desc" -> ((java.util.ArrayList<SearchResult>) results).sort(
+                        java.util.Comparator.comparing(SearchResult::rating, java.util.Comparator.nullsLast(java.util.Comparator.reverseOrder())));
+                case "newest" -> ((java.util.ArrayList<SearchResult>) results).sort(
+                        java.util.Comparator.comparing(
+                                (SearchResult r) -> r.startDate() != null ? r.startDate() : (r.announcementCreatedAt() != null ? r.announcementCreatedAt() : ""),
+                                java.util.Comparator.reverseOrder()));
+                // "relevance" is default — keep ES score order
+                default -> { /* no-op: keep default score order */ }
+            }
+        }
+
+        // Apply geo pagination after all filters (type-specific hard filter only)
+        if (useGeoHardFilter) {
             int startIndex = page * PAGE_SIZE;
             int endIndex = Math.min(startIndex + PAGE_SIZE, results.size());
             totalHits = results.size();
             results = startIndex < results.size() ? results.subList(startIndex, endIndex) : List.of();
         }
 
-        return new SearchResults(results, totalHits);
+        return new SearchResults(results, totalHits, featured);
     }
 
     private boolean filterByProductCriteria(SearchResult result, String condition, Double minPrice, Double maxPrice, String currency) {
-        if (!"products".equals(result.type())) return false;
+        if (!"product".equals(result.type())) return false;
 
         if (condition != null && !condition.isEmpty()) {
             if (result.condition() == null || !result.condition().equalsIgnoreCase(condition)) return false;
@@ -220,7 +316,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
     }
 
     private boolean filterByServiceCriteria(SearchResult result, String serviceMode, Double minPrice, Double maxPrice, String currency) {
-        if (!"services".equals(result.type())) return false;
+        if (!"service".equals(result.type())) return false;
 
         if (serviceMode != null && !serviceMode.isEmpty()) {
             if (result.serviceMode() == null || !result.serviceMode().equalsIgnoreCase(serviceMode)) return false;
@@ -238,7 +334,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
     }
 
     private boolean filterByAnnouncementCriteria(SearchResult result, String announcementType) {
-        if (!"announcements".equals(result.type())) return false;
+        if (!"announcement".equals(result.type())) return false;
         if (announcementType != null && !announcementType.isEmpty()) {
             if (result.announcementType() == null || !result.announcementType().equalsIgnoreCase(announcementType)) return false;
         }
@@ -246,7 +342,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
     }
 
     private boolean filterByEventCriteria(SearchResult result, String eventType, String timeFilter) {
-        boolean isEvent = "events".equals(result.type());
+        boolean isEvent = "event".equals(result.type());
         if (!isEvent) return false;
 
         // Filter by event type (ONLINE, PRESENTIAL, HYBRID)
@@ -273,7 +369,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
 
     private boolean filterByPlaceCriteria(SearchResult result, Boolean isOpen, Integer minRating, String priceRange,
                                            Boolean isCommercial, Boolean isNature, Boolean isPublicSpace) {
-        boolean isPlace = "places".equals(result.type());
+        boolean isPlace = "place".equals(result.type());
 
         if (!isPlace) {
             return false;
@@ -375,24 +471,33 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         return new SearchPlacesResults(results, totalHits);
     }
 
+    private static final Map<String, String> INDEX_TO_TYPE = Map.ofEntries(
+            Map.entry("places", "place"),
+            Map.entry("events", "event"),
+            Map.entry("persons", "person"),
+            Map.entry("products", "product"),
+            Map.entry("services", "service"),
+            Map.entry("announcements", "announcement")
+    );
+
     private SearchResult mapToCommonResult(SearchProvider<?> provider, Hit<Map> hit) {
         Object specificResult = provider.mapToSearchResult(hit.source());
-        String type = hit.index();
+        String type = INDEX_TO_TYPE.getOrDefault(hit.index(), hit.index());
 
         if (specificResult instanceof SearchResult sr) {
-            if ("services".equals(type)) {
-                return SearchResult.forService(type, sr.aliasName(), sr.photoUrl(), sr.name(),
+            if ("service".equals(type)) {
+                return SearchResult.forService(type, sr.slug(), sr.photoUrl(), sr.name(),
                         sr.description(), sr.address(), sr.price(), sr.currency(), sr.priceUnit(), sr.serviceStatus(), sr.serviceMode(), sr.rating());
             }
-            if ("products".equals(type)) {
-                return SearchResult.forProduct(type, sr.aliasName(), sr.photoUrl(), sr.name(),
+            if ("product".equals(type)) {
+                return SearchResult.forProduct(type, sr.slug(), sr.photoUrl(), sr.name(),
                         sr.description(), sr.address(), sr.price(), sr.currency(), sr.condition(), sr.productStatus(),
                         sr.productCategory(), sr.productType(), sr.productPriceUnit(),
                         sr.bedrooms(), sr.areaM2(), sr.vehicleYear(), sr.mileageKm(),
                         sr.bathrooms(), sr.petFriendly(), sr.furnished(), sr.parkingSpots());
             }
-            if ("announcements".equals(type)) {
-                return SearchResult.forAnnouncement(type, sr.aliasName(), sr.photoUrl(), sr.name(),
+            if ("announcement".equals(type)) {
+                return SearchResult.forAnnouncement(type, sr.slug(), sr.photoUrl(), sr.name(),
                         sr.description(), sr.address(), sr.announcementType(), sr.announcementStatus(),
                         sr.announcementExpiresAt(), sr.announcementCreatedAt());
             }
@@ -400,11 +505,11 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                 return SearchResult.forEvent(type, sr.aliasName(), sr.photoUrl(), sr.name(),
                         sr.description(), sr.startDate(), sr.eventType(), sr.placeName(), sr.isHappening(), sr.followerCount());
             }
-            if (sr.followerCount() != null || sr.followingCount() != null || "persons".equals(type)) {
+            if (sr.followerCount() != null || sr.followingCount() != null || "person".equals(type)) {
                 return SearchResult.forPerson(type, sr.aliasName(), sr.photoUrl(), sr.name(),
                         sr.description(), sr.followerCount(), sr.followingCount());
             }
-            return new SearchResult(type, sr.aliasName(), sr.photoUrl(), sr.name(), sr.description());
+            return new SearchResult(type, sr.aliasName(), sr.slug(), sr.photoUrl(), sr.name(), sr.description());
         }
 
         if (specificResult instanceof SearchPlaceResult spr) {

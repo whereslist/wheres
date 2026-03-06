@@ -18,6 +18,7 @@ import { FollowStateService } from '../../../follow/data-access/follow-state.ser
 import { SearchCardComponent } from '../../ui/search-card/search-card.component';
 import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.component';
 import { SearchPreviewModalComponent } from '../../ui/search-preview-modal/search-preview-modal.component';
+import { SearchFeaturedResultCardComponent } from '../../ui/search-featured-result-card/search-featured-result-card.component';
 
 /**
  * Search overview page with Airbnb-style cards and filtering.
@@ -30,7 +31,8 @@ import { SearchPreviewModalComponent } from '../../ui/search-preview-modal/searc
     MatPaginatorModule,
     TranslateModule,
     SearchCardComponent,
-    SearchFiltersComponent
+    SearchFiltersComponent,
+    SearchFeaturedResultCardComponent
   ],
   templateUrl: './search-overview.component.html',
   styleUrl: './search-overview.component.css'
@@ -107,7 +109,7 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
   private loadFollowStatusForResults(results: GeneralResponseDto[]): void {
     const personAliases = results
       .filter(r => r.type === 'person' || r.type === 'persons')
-      .map(r => r.aliasName);
+      .map(r => r.aliasName!);
 
     if (personAliases.length > 0) {
       this.followStateService.loadBatchFollowStatus('PERSON', personAliases);
@@ -129,13 +131,13 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
   onCardClick(result: GeneralResponseDto): void {
     const type = result.type?.toLowerCase();
     if (type === 'product' || type === 'products') {
-      this.navigationService.navigate('/p', result.aliasName);
+      this.navigationService.navigate('/p', result.slug!);
     } else if (type === 'service' || type === 'services') {
-      this.navigationService.navigate('/s', result.aliasName);
+      this.navigationService.navigate('/s', result.slug!);
     } else if (type === 'announcement' || type === 'announcements') {
-      this.navigationService.navigate('/a', result.aliasName);
+      this.navigationService.navigate('/a', result.slug!);
     } else {
-      this.navigationService.navigate(result.aliasName);
+      this.navigationService.navigate(result.aliasName!);
     }
   }
 
@@ -149,7 +151,7 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
 
     dialogRef.afterClosed().subscribe(data => {
       if (data?.action === 'navigate') {
-        this.navigationService.navigate(data.aliasName);
+        this.onCardClick(data.result);
       }
     });
   }

@@ -279,7 +279,9 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
                 expiresAt,                  // expiresAt
                 null,                       // createdAt (defaults to now)
                 null,                       // updatedAt (defaults to createdAt)
-                0L                          // viewCount
+                0L,                         // viewCount
+                null,                       // neededFrom
+                null                        // neededUntil
         );
 
         Announcement saved = announcementRepository.save(announcement);

@@ -51,6 +51,17 @@
   padding: 0;
 }
 
+.sort-bar {
+  padding: 12px 0;
+  display: flex;
+  gap: 8px;
+}
+
+.sort-bar mat-button-toggle-group {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
 .reviews-loading,
 .reviews-empty {
   padding: 40px 0;

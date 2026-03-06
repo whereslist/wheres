@@ -96,6 +96,8 @@ public class UpdateAnnouncementUseCase {
         if (dto.showAuthor() != null) announcement.setShowAuthor(dto.showAuthor());
         if (dto.listedOnProfile() != null) announcement.setListedOnProfile(dto.listedOnProfile());
         if (dto.photoUrls() != null) announcement.setPhotoUrls(dto.photoUrls());
+        if (dto.neededFrom() != null) announcement.setNeededFrom(dto.neededFrom());
+        if (dto.neededUntil() != null) announcement.setNeededUntil(dto.neededUntil());
         announcement.setUpdatedAt(Instant.now());
 
         Announcement saved = announcementRepository.save(announcement);

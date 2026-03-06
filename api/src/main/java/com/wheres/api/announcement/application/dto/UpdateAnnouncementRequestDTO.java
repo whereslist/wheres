@@ -4,6 +4,7 @@ import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.announcement.domain.model.AnnouncementType;
 import jakarta.validation.Valid;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -19,5 +20,7 @@ public record UpdateAnnouncementRequestDTO(
         String contactEmail,
         Boolean showAuthor,
         Boolean listedOnProfile,
-        List<String> photoUrls
+        List<String> photoUrls,
+        LocalDate neededFrom,
+        LocalDate neededUntil
 ) {}

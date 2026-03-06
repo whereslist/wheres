@@ -84,10 +84,10 @@ export class AnnouncementDetailComponent implements OnInit {
     get accentColor(): string {
         switch (this.announcement()?.announcementType) {
             case 'OFFERING': return '#2e7d32';
-            case 'LOOKING_FOR': return '#1565c0';
+            case 'LOOKING_FOR': return '#2563a8';
             case 'LOST_AND_FOUND': return '#e65100';
-            case 'COMMUNITY': return '#7b1fa2';
-            default: return '#7b1fa2';
+            case 'COMMUNITY': return '#c76b0a';
+            default: return '#c76b0a';
         }
     }
 }

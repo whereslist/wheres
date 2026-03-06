@@ -23,7 +23,9 @@
     <!-- Quick info row -->
     <div class="quick-info">
       <span class="entity-type">{{ getEntityLabel() }}</span>
+      @if (result.aliasName) {
       <span class="alias">&amp;{{ result.aliasName }}</span>
+      }
     </div>
 
     <!-- Place info -->

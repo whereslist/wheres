@@ -29,5 +29,7 @@ public record UpdateServiceRequestDTO(
         List<String> photoUrls,
         Integer experienceYears,
         Integer sessionDurationMinutes,
-        Boolean negotiable
+        Boolean negotiable,
+        String availabilityNote,
+        Integer availabilitySlotsBitmask
 ) {}

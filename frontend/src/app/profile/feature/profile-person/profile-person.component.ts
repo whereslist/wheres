@@ -17,13 +17,13 @@ import { PageModel } from '../../../shared/data-access/page.model';
 import { ActivatedRoute } from "@angular/router";
 import { AgendaEntry, CreateAgendaItemDto } from "../../../agenda/data-access/model/agenda-entry.model";
 import { ProductService } from '../../../product/data-access/product.service';
-import { ProductResponse } from '../../../product/data-access/model/product.model';
+import { ProductSummary } from '../../../product/data-access/model/product.model';
 import { ProductCardComponent } from '../../../product/ui/product-card/product-card.component';
 import { ServiceApiService } from '../../../service/data-access/service-api.service';
-import { ServiceResponse } from '../../../service/data-access/model/service.model';
+import { ServiceSummary } from '../../../service/data-access/model/service.model';
 import { ServiceCardComponent } from '../../../service/ui/service-card/service-card.component';
 import { AnnouncementService } from '../../../announcement/data-access/announcement.service';
-import { AnnouncementResponse } from '../../../announcement/data-access/model/announcement.model';
+import { AnnouncementSummary } from '../../../announcement/data-access/model/announcement.model';
 import { AnnouncementCardComponent } from '../../../announcement/ui/announcement-card/announcement-card.component';
 import { TranslateModule } from "@ngx-translate/core";
 
@@ -166,7 +166,7 @@ export class ProfilePersonComponent implements OnInit {
 
   selectSearchResult(result: GeneralResponseDto): void {
     this.selectedItem.set(result);
-    this.newItemPlaceAlias.set(result.aliasName);
+    this.newItemPlaceAlias.set(result.aliasName!);
     this.showSearchResults.set(false);
     this.searchResults.set([]);
   }
@@ -283,15 +283,15 @@ export class ProfilePersonComponent implements OnInit {
     return curr.getFullYear() !== prev.getFullYear() || curr.getMonth() !== prev.getMonth();
   }
 
-  fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductResponse>> => {
+  fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductSummary>> => {
     return this.productService.getByOwner(this.personAliasName ?? '', page, size);
   }
 
-  fetchServicesFn = (page: number, size: number): Observable<PageModel<ServiceResponse>> => {
+  fetchServicesFn = (page: number, size: number): Observable<PageModel<ServiceSummary>> => {
     return this.serviceApi.getByOwner(this.personAliasName ?? '', page, size);
   }
 
-  fetchAnnouncementsFn = (page: number, size: number): Observable<PageModel<AnnouncementResponse>> => {
+  fetchAnnouncementsFn = (page: number, size: number): Observable<PageModel<AnnouncementSummary>> => {
     return this.announcementService.getByOwner(this.personAliasName ?? '', page, size);
   }
 

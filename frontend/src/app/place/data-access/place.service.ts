@@ -1,12 +1,12 @@
-import {HttpClient} from '@angular/common/http';
-import {Injectable} from '@angular/core';
-import {environment} from 'src/environments/environment';
-import {NewPlaceDto} from './new-place.dto';
-import {map, Observable} from 'rxjs';
-import {ReviewResponseDto} from "../../review/data-access/model/review-response.dto";
-import {PlaceResponse} from './place-response';
-import {NewAddressDto} from "../../address/data-access/model/new-address.dto";
-import {PageModel} from "../../shared/data-access/page.model"; // Import PageModel
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
+import { NewPlaceDto } from './new-place.dto';
+import { map, Observable } from 'rxjs';
+import { ReviewResponseDto } from "../../review/data-access/model/review-response.dto";
+import { PlaceResponse } from './place-response';
+import { NewAddressDto } from "../../address/data-access/model/new-address.dto";
+import { PageModel } from "../../shared/data-access/page.model"; // Import PageModel
 
 
 /**
@@ -16,7 +16,7 @@ export interface PhotoUploadResponse {
   photoUrl: string;
 }
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class PlaceService {
 
   private url = environment.BASE_URL;
@@ -54,7 +54,7 @@ export class PlaceService {
     return this.httpClient.patch<string>(
       `${this.url}/protected/places/${aliasName}/upload-photo`,
       file,
-      {responseType: 'text' as 'json'}
+      { responseType: 'text' as 'json' }
     );
   }
 
@@ -86,8 +86,10 @@ export class PlaceService {
     return this.httpClient.get<ReviewResponseDto | null>(`${this.url}/auth/places/${aliasName}/my-review`);
   }
 
-  getReviewsByAliasName(aliasName: string): Observable<PageModel<ReviewResponseDto>> {
-    return this.httpClient.get<PageModel<ReviewResponseDto>>(`${this.url}/public/places/${aliasName}/reviews`);
+  getReviewsByAliasName(aliasName: string, page: number = 0, size: number = 10, sort: string = 'newest', rating?: number | null): Observable<PageModel<ReviewResponseDto>> {
+    let url = `${this.url}/public/places/${aliasName}/reviews?page=${page}&size=${size}&sort=${sort}`;
+    if (rating != null) url += `&rating=${rating}`;
+    return this.httpClient.get<PageModel<ReviewResponseDto>>(url);
   }
 
   /**

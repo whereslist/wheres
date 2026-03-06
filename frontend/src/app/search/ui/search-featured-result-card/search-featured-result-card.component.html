@@ -1,6 +1,6 @@
 <div class="featured-card" (click)="onClick()">
   <!-- Image Section -->
-  <div class="featured-image">
+  <div class=" featured-image">
     @if (result?.photoUrl) {
     <img [src]="result!.photoUrl" [alt]="result?.name" class="hero-image">
     } @else {
@@ -25,7 +25,9 @@
   <div class="featured-content">
     <div class="featured-header">
       <h2 class="featured-name">{{ result?.name }}</h2>
+      @if (hasAliasName()) {
       <span class="featured-alias">&amp;{{ result?.aliasName }}</span>
+      }
     </div>
 
     @if (result?.description) {

@@ -4,6 +4,10 @@ import java.util.List;
 
 public record SearchResults(
         List<SearchResult> results,
-        long totalHits
+        long totalHits,
+        boolean featured
 ) {
+    public SearchResults(List<SearchResult> results, long totalHits) {
+        this(results, totalHits, false);
+    }
 }
