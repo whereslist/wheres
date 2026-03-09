@@ -7,6 +7,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { EntityType } from '../../data-access/model/general-response.dto';
 import { SearchFilter, SearchSortOption, PriceRange } from '../../data-access/model/search-filter.model';
 import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { LocationService } from '../../../shared/data-access/location.service';
 
 interface FilterOption {
   label: string;
@@ -40,6 +41,54 @@ export class SearchFiltersComponent {
   @Output() filterChange = new EventEmitter<SearchFilter>();
 
   private translate = inject(TranslateService);
+  private locationService = inject(LocationService);
+
+  readonly radiusOptions = [5, 10, 25, 50, 100];
+
+  get nearMeActive(): boolean {
+    return this.currentFilter.lat !== undefined;
+  }
+
+  onNearMeToggle(): void {
+    if (this.nearMeActive) {
+      const { lat, lon, radiusKm, ...rest } = this.currentFilter;
+      this.filterChange.emit(rest);
+      return;
+    }
+    const coordinates = this.getAvailableCoordinates();
+    if (coordinates) {
+      this.filterChange.emit({
+        ...this.currentFilter,
+        lat: coordinates.lat,
+        lon: coordinates.lon,
+        radiusKm: this.currentFilter.radiusKm ?? this.locationService.radiusKm()
+      });
+    } else {
+      // No location yet — request browser permission and activate when resolved
+      this.locationService.requestBrowserLocation().then(() => {
+        const freshCoordinates = this.getAvailableCoordinates();
+        if (freshCoordinates) {
+          this.filterChange.emit({
+            ...this.currentFilter,
+            lat: freshCoordinates.lat,
+            lon: freshCoordinates.lon,
+            radiusKm: this.currentFilter.radiusKm ?? this.locationService.radiusKm()
+          });
+        }
+      });
+    }
+  }
+
+  onRadiusChange(km: number): void {
+    const coordinates = this.getAvailableCoordinates();
+    if (!coordinates) return;
+    this.filterChange.emit({
+      ...this.currentFilter,
+      lat: coordinates.lat,
+      lon: coordinates.lon,
+      radiusKm: km
+    });
+  }
 
   get entityTypes(): FilterOption[] {
     return [
@@ -49,7 +98,8 @@ export class SearchFiltersComponent {
       { label: this.translate.instant('search.filters.people'), value: 'person', icon: 'person' },
       { label: this.translate.instant('search.filters.products'), value: 'product', icon: 'storefront' },
       { label: this.translate.instant('search.filters.services'), value: 'service', icon: 'star' },
-      { label: this.translate.instant('search.filters.announcements'), value: 'announcement', icon: 'campaign' }
+      { label: this.translate.instant('search.filters.announcements'), value: 'announcement', icon: 'campaign' },
+      { label: this.translate.instant('search.filters.providers'), value: 'service_provider', icon: 'handshake' }
     ];
   }
 
@@ -105,6 +155,12 @@ export class SearchFiltersComponent {
       ...this.currentFilter,
       entityType: type === '' ? undefined : type as EntityType
     };
+    // Auto-activate near me when filtering by type, if coordinates are available
+    if (type !== '' && !this.nearMeActive && this.locationService.hasLocation()) {
+      newFilter.lat = this.locationService.latitude()!;
+      newFilter.lon = this.locationService.longitude()!;
+      newFilter.radiusKm = newFilter.radiusKm ?? this.locationService.radiusKm();
+    }
     this.filterChange.emit(newFilter);
   }
 
@@ -361,6 +417,14 @@ export class SearchFiltersComponent {
   }
 
   clearFilters(): void {
+    if (this.currentFilter.lat !== undefined && this.currentFilter.lon !== undefined) {
+      this.filterChange.emit({
+        lat: this.currentFilter.lat,
+        lon: this.currentFilter.lon,
+        radiusKm: this.currentFilter.radiusKm
+      });
+      return;
+    }
     this.filterChange.emit({});
   }
 
@@ -465,5 +529,20 @@ export class SearchFiltersComponent {
     if (!this.currentFilter.announcementType) return this.translate.instant('search.filters.announcementType');
     const selected = this.announcementTypeOptions.find(o => o.value === this.currentFilter.announcementType);
     return selected?.label || this.translate.instant('search.filters.announcementType');
+  }
+
+  private getAvailableCoordinates(): { lat: number; lon: number } | null {
+    if (this.currentFilter.lat !== undefined && this.currentFilter.lon !== undefined) {
+      return { lat: this.currentFilter.lat, lon: this.currentFilter.lon };
+    }
+
+    if (this.locationService.hasLocation()) {
+      return {
+        lat: this.locationService.latitude()!,
+        lon: this.locationService.longitude()!
+      };
+    }
+
+    return null;
   }
 }

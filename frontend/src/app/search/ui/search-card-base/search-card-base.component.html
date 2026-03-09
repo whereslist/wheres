@@ -5,7 +5,7 @@
   <!-- Main Card View -->
   <div class="card-main">
     <!-- Image Section -->
-    <div class="card-image-section">
+    <div class="card-image-section" [style.background]="getPlaceholderGradient()">
       @if (result.photoUrl) {
       <img [src]="result.photoUrl" [alt]="result.name" class="card-image">
       } @else {
@@ -18,10 +18,10 @@
       <!-- Slot for entity-specific image overlay (e.g. event date poster) -->
       <ng-content select="[card-image-overlay]"></ng-content>
 
-      <!-- Entity Type Badge -->
+      <!-- Entity Type Badge — bolinha colorida + label -->
       @if (!compact && showEntityBadge) {
       <div class="entity-badge">
-        <mat-icon>{{ getEntityIcon() }}</mat-icon>
+        <span class="entity-dot" [style.background]="entityColor"></span>
         <span>{{ getEntityLabel() | translate }}</span>
       </div>
       }

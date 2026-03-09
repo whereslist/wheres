@@ -19,6 +19,7 @@ import { aliasTypeResolver } from "./core/data-access/alias-type.resolver";
 import { ProfileQrPageComponent } from "./profile/ui/profile-qr-page/profile-qr-page.component";
 import { FollowingListComponent } from "./follow/feature/following-list/following-list.component";
 import { FavoritesListComponent } from './favorite/feature/favorites-list/favorites-list.component';
+import { locationRequiredGuard } from './core/data-access/location-required.guard';
 import { PlacesSearchComponent } from './search/feature/places-search/places-search.component';
 import { EventsSearchComponent } from './search/feature/events-search/events-search.component';
 import { PersonsSearchComponent } from './search/feature/persons-search/persons-search.component';
@@ -31,6 +32,7 @@ import { ServicesSearchComponent } from './search/feature/services-search/servic
 import { ServiceReviewsPageComponent } from './service/feature/service-reviews-page/service-reviews-page.component';
 import { AnnouncementDetailComponent } from './announcement/feature/announcement-detail/announcement-detail.component';
 import { AnnouncementsSearchComponent } from './search/feature/announcements-search/announcements-search.component';
+import { ProvidersSearchComponent } from './search/feature/providers-search/providers-search.component';
 
 export const APP_ROUTES: Routes = [
   {
@@ -38,27 +40,31 @@ export const APP_ROUTES: Routes = [
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 'places', title: 'Places', component: PlacesSearchComponent, canActivate: [authGuard],
+    path: 'places', title: 'Places', component: PlacesSearchComponent, canActivate: [authGuard, locationRequiredGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 'events', title: 'Events', component: EventsSearchComponent, canActivate: [authGuard],
+    path: 'events', title: 'Events', component: EventsSearchComponent, canActivate: [authGuard, locationRequiredGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 'persons', title: 'Persons', component: PersonsSearchComponent, canActivate: [authGuard],
+    path: 'persons', title: 'Persons', component: PersonsSearchComponent, canActivate: [authGuard, locationRequiredGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 'market', title: 'Items', component: ProductsSearchComponent, canActivate: [authGuard],
+    path: 'market', title: 'Items', component: ProductsSearchComponent, canActivate: [authGuard, locationRequiredGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 'services', title: 'Services', component: ServicesSearchComponent, canActivate: [authGuard],
+    path: 'services', title: 'Services', component: ServicesSearchComponent, canActivate: [authGuard, locationRequiredGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 'announcements', title: 'Announcements', component: AnnouncementsSearchComponent, canActivate: [authGuard],
+    path: 'announcements', title: 'Announcements', component: AnnouncementsSearchComponent, canActivate: [authGuard, locationRequiredGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: 'providers', title: 'Providers', component: ProvidersSearchComponent, canActivate: [authGuard, locationRequiredGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {

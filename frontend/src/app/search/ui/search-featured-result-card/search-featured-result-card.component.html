@@ -1,89 +1,45 @@
 <div class="featured-card" (click)="onClick()">
-  <!-- Image Section -->
-  <div class=" featured-image">
-    @if (result?.photoUrl) {
-    <img [src]="result!.photoUrl" [alt]="result?.name" class="hero-image">
-    } @else {
-    <app-avatar [name]="result?.name!" [photoUrl]="result?.photoUrl" [width]="'100%'" [height]="'100%'"
-      [borderRadius]="'16px'">
-    </app-avatar>
-    }
 
-    <!-- Entity Badge -->
-    <div class="entity-badge">
-      <mat-icon>{{ getEntityIcon() }}</mat-icon>
-      <span>{{ getEntityLabel() }}</span>
-    </div>
-
-    <!-- Preview Button -->
-    <button mat-mini-fab class="preview-btn" (click)="onPreview($event)">
-      <mat-icon>visibility</mat-icon>
-    </button>
-  </div>
-
-  <!-- Content Section -->
+  <!-- Conteúdo — esquerda -->
   <div class="featured-content">
-    <div class="featured-header">
-      <h2 class="featured-name">{{ result?.name }}</h2>
-      @if (hasAliasName()) {
-      <span class="featured-alias">&amp;{{ result?.aliasName }}</span>
-      }
+
+    <!-- Tipo de entidade -->
+    <div class="entity-indicator">
+      <span class="entity-dot" [style.background]="getEntityColor()"></span>
+      <span class="entity-label">{{ getEntityLabel() }}</span>
     </div>
 
-    @if (result?.description) {
-    <p class="featured-description">{{ result!.description }}</p>
+    <!-- Nome + alias -->
+    <h2 class="featured-name">{{ result?.name }}</h2>
+    @if (hasAliasName()) {
+      <span class="featured-alias">&amp;{{ result?.aliasName }}</span>
     }
 
-    <!-- Entity-specific details -->
-    <div class="featured-details">
-      @if (placeResult) {
-      @if (placeResult.category) {
-      <div class="detail-chip">
-        <mat-icon>category</mat-icon>
-        {{ placeResult.category }}
-      </div>
-      }
-      @if (placeResult.isOpen !== undefined) {
-      <div class="detail-chip" [class.open]="placeResult.isOpen" [class.closed]="!placeResult.isOpen">
-        <mat-icon>access_time</mat-icon>
-        {{ placeResult.isOpen ? ('search.card.open' | translate) : ('search.card.closed' | translate) }}
-      </div>
-      }
-      @if (placeResult.rating) {
-      <div class="detail-chip rating">
-        <mat-icon>star</mat-icon>
-        {{ placeResult.rating | number:'1.1-1' }}
-      </div>
-      }
-      }
+    <!-- Sinal contextual (aberto agora, data do evento, seguidores...) -->
+    @if (getContextLine()) {
+      <p class="context-line">{{ getContextLine() }}</p>
+    }
 
-      @if (eventResult) {
-      @if (eventResult.startDate) {
-      <div class="detail-chip">
-        <mat-icon>schedule</mat-icon>
-        {{ formatEventDate(eventResult.startDate) }}
-      </div>
-      }
-      @if (eventResult.isHappening) {
-      <div class="detail-chip happening">
-        <mat-icon>fiber_manual_record</mat-icon>
-        {{ 'profile.header.happeningNow' | translate }}
-      </div>
-      }
-      }
+    <!-- Descrição resumida -->
+    @if (result?.description) {
+      <p class="featured-description">{{ result!.description }}</p>
+    }
 
-      @if (personResult?.followerCount) {
-      <div class="detail-chip">
-        <mat-icon>people</mat-icon>
-        {{ personResult!.followerCount }} {{ 'search.card.followers' | translate }}
-      </div>
-      }
-    </div>
-
-    <!-- Call to Action -->
-    <button mat-flat-button color="primary" class="cta-btn">
-      {{ 'search.card.viewProfile' | translate }}
-      <mat-icon>arrow_forward</mat-icon>
-    </button>
   </div>
+
+  <!-- Foto / Avatar — direita -->
+  <div class="featured-image" [style.background]="getPlaceholderGradient()">
+    @if (result?.photoUrl) {
+      <img [src]="result!.photoUrl" [alt]="result?.name" class="hero-image">
+    } @else {
+      <app-avatar
+        [name]="result?.name!"
+        [photoUrl]="result?.photoUrl"
+        [width]="'100%'"
+        [height]="'100%'"
+        [borderRadius]="'0'">
+      </app-avatar>
+    }
+  </div>
+
 </div>

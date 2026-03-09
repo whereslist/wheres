@@ -1,14 +1,18 @@
 <app-search-card-base [result]="result" [compact]="compact" [showPreviewButton]="showPreview"
-  [entityColor]="personColor" [showEntityBadge]="showEntityBadge" (cardClick)="onCardClick($event)" (previewClick)="onPreviewClick($event)">
+  [entityColor]="personColor" [showEntityBadge]="showEntityBadge" (cardClick)="onCardClick($event)"
+  (previewClick)="onPreviewClick($event)">
 
   <!-- Person-specific details (always visible) -->
   <div card-details class="person-details">
     <!-- Social stats -->
     <div class="person-stats">
       <div class="stat-item followers">
-        <mat-icon>group</mat-icon>
         <span class="stat-value">{{ formatFollowerCount(displayFollowerCount()) }}</span>
         <span class="stat-label">{{ 'search.card.followers' | translate }}</span>
+      </div>
+      <div class="stat-item following">
+        <span class="stat-value">{{ formatFollowerCount(followingCount) }}</span>
+        <span class="stat-label">{{ 'profile.followButton.following' | translate }}</span>
       </div>
     </div>
 
@@ -26,13 +30,4 @@
     }
   </div>
 
-  <!-- Extended details (visible when expanded) -->
-  <!-- description is rendered by base; here only show followingCount if available -->
-  <div card-expanded-details class="person-expanded">
-    @if (followingCount > 0) {
-    <span class="following-info">
-      {{ 'profile.followButton.following' | translate }} {{ formatFollowerCount(followingCount) }} {{ 'search.card.people' | translate }}
-    </span>
-    }
-  </div>
 </app-search-card-base>

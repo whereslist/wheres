@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
 import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
 import { TranslateModule } from '@ngx-translate/core';
+import { getEntityGradient } from '../../../shared/util/entity-style.util';
 
 /**
  * Base card component combining Google/Airbnb aesthetics.
@@ -76,19 +77,33 @@ export class SearchCardBaseComponent {
       case 'products': return 'inventory_2';
       case 'services': return ' explore_outlined ';
       case 'announcements': return 'campaign';
+      case 'service_provider':
+      case 'service_providers': return 'handshake';
       default: return 'search';
     }
   }
 
   getEntityLabel(): string {
     switch (this.result?.type) {
+      case 'place':
       case 'places': return 'search.card.type.place';
+      case 'event':
       case 'events': return 'search.card.type.event';
+      case 'person':
       case 'persons': return 'search.card.type.person';
+      case 'product':
       case 'products': return 'search.card.type.product';
+      case 'service':
       case 'services': return 'search.card.type.service';
+      case 'announcement':
       case 'announcements': return 'search.card.type.announcement';
+      case 'service_provider':
+      case 'service_providers': return 'search.card.type.service_provider';
       default: return '';
     }
+  }
+
+  getPlaceholderGradient(): string {
+    return getEntityGradient(this.result?.type);
   }
 }

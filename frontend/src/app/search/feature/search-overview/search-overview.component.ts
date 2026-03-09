@@ -72,7 +72,8 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
         this.currentFilter = { ...this.currentFilter, entityType };
       }
 
-      if (this.sharedResultService.hasResults()) {
+      const cachedQuery = this.sharedResultService.getCachedQuery();
+      if (this.sharedResultService.hasResults() && cachedQuery === this.query) {
         this.sharedResultService.results$.pipe(take(1)).subscribe((data) => {
           if (data) {
             this.searchResponse = data;
@@ -82,6 +83,7 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
           this.sharedResultService.clearResults();
         });
       } else {
+        this.sharedResultService.clearResults();
         this.executeSearch();
       }
     });

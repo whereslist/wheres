@@ -5,6 +5,7 @@ import { environment } from "../../../environments/environment";
 import { SearchGeneralResponseDto } from "./model/search-general-response.dto";
 import { EntityType } from "./model/general-response.dto";
 import { SearchFilter } from "./model/search-filter.model";
+import { SuggestionResponseDto } from "./model/suggestion-result.dto";
 
 @Injectable({
   providedIn: 'root'
@@ -13,6 +14,17 @@ export class SearchService {
   private url = environment.BASE_URL;
 
   constructor(private httpClient: HttpClient) {
+  }
+
+  /**
+   * Fast suggestion search for autocomplete dropdowns.
+   * Calls the dedicated /suggest endpoint returning minimal fields + contextHint.
+   */
+  suggestSearch(query: string, lat?: number, lon?: number): Observable<SuggestionResponseDto> {
+    let params = new HttpParams().set('q', query);
+    if (lat !== undefined) params = params.set('lat', lat.toString());
+    if (lon !== undefined) params = params.set('lon', lon.toString());
+    return this.httpClient.get<SuggestionResponseDto>(`${this.url}/public/search/suggest`, { params });
   }
 
   /**

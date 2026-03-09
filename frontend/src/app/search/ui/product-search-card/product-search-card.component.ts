@@ -94,7 +94,7 @@ export class ProductSearchCardComponent {
   }
 
   get showCondition(): boolean {
-    return !!this.condition && !this.isRealEstate && !this.isVehicle;
+    return !!this.condition && !this.isRealEstate;
   }
 
   get conditionKey(): string {
@@ -128,6 +128,10 @@ export class ProductSearchCardComponent {
       case 'HOURLY': return '/hr';
       default: return '';
     }
+  }
+
+  get address(): string | undefined {
+    return (this.result as GeneralResponseDto)?.address;
   }
 
   get showTypeBadge(): boolean {

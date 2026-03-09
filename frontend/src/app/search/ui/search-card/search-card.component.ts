@@ -52,7 +52,8 @@ export class SearchCardComponent {
       'persons': 'person',
       'products': 'product',
       'services': 'service',
-      'announcements': 'announcement'
+      'announcements': 'announcement',
+      'service_providers': 'service_provider'
     };
 
     return typeMap[type] || type;

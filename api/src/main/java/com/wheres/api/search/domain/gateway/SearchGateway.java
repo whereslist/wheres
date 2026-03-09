@@ -28,4 +28,11 @@ public interface SearchGateway {
                          String category, String sortBy) throws IOException;
 
     SearchPlacesResults searchPlaces(String query, int page) throws IOException;
+
+    /**
+     * Fast suggestion search for autocomplete dropdowns.
+     * Searches on the name field only, returns up to 16 raw results for diversity picking.
+     * Applies geo-boost if lat/lon are provided.
+     */
+    SearchResults suggest(String query, BigDecimal lat, BigDecimal lon) throws IOException;
 }

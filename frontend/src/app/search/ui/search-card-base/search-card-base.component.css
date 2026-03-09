@@ -85,29 +85,31 @@
   object-position: center 20%;
 }
 
-/* Entity Type Badge */
+/* Entity Type Badge — bolinha colorida + label */
 .entity-badge {
   position: absolute;
   top: 8px;
   left: 8px;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  background: rgba(255, 255, 255, 0.95);
+  gap: 5px;
+  padding: 4px 9px;
+  background: rgba(255, 255, 255, 0.92);
   border-radius: 20px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  color: var(--entity-color);
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+  color: #555;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(4px);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
-.entity-badge mat-icon {
-  font-size: 16px;
-  width: 14px;
-  height: 14px;
-  color: var(--entity-color);
+.entity-badge .entity-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 /* Content Section */

@@ -26,6 +26,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Supplier;
 
 @Component
@@ -34,6 +35,9 @@ public class ElasticsearchSearchGateway implements SearchGateway {
     private static final Logger log = LoggerFactory.getLogger(ElasticsearchSearchGateway.class);
     private static final int PAGE_SIZE = 15;
     private static final List<String> DEFAULT_INDICES = List.of("persons", "places", "events", "products", "services", "announcements", "service_providers");
+    private static final Set<String> LOCATION_REQUIRED_TYPES = Set.of(
+            "place", "event", "person", "product", "service", "announcement", "service_provider"
+    );
 
     // Maps entity type (singular form) to Elasticsearch index name
     private static final Map<String, String> TYPE_TO_INDEX = Map.ofEntries(
@@ -70,10 +74,18 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                                  String category, String sortBy) throws IOException {
         // Determine which indices to search
         List<String> indicesToSearch = resolveIndices(type);
+        String normalizedRequestedType = normalizeRequestedType(type);
+
+        if (normalizedRequestedType != null
+                && LOCATION_REQUIRED_TYPES.contains(normalizedRequestedType)
+                && (lat == null || lon == null)) {
+            log.debug("Search aborted for type '{}' because lat/lon is missing.", normalizedRequestedType);
+            return new SearchResults(List.of(), 0, false);
+        }
 
         boolean isEmptyQuery = query == null || query.trim().isEmpty();
         boolean hasGeoFilter = lat != null && lon != null;
-        boolean isGeneralSearch = type == null || type.trim().isEmpty();
+        boolean isGeneralSearch = normalizedRequestedType == null;
         boolean useGeoBoost = hasGeoFilter && isGeneralSearch;
         boolean useGeoHardFilter = hasGeoFilter && !isGeneralSearch;
 
@@ -218,9 +230,8 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         }
 
         // Apply product-specific filters (condition is product-only; price applies when type=product)
-        String normalizedType = (type != null && !type.trim().isEmpty()) ? normalizeType(type.toLowerCase().trim()) : null;
-        boolean isProductOnly = "product".equals(normalizedType);
-        boolean isServiceOnly = "service".equals(normalizedType);
+        boolean isProductOnly = "product".equals(normalizedRequestedType);
+        boolean isServiceOnly = "service".equals(normalizedRequestedType);
 
         boolean hasProductFilters = (condition != null && !condition.isEmpty())
                 || (isProductOnly && (minPrice != null || maxPrice != null));
@@ -412,7 +423,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             return DEFAULT_INDICES;
         }
 
-        String normalizedType = normalizeType(type.toLowerCase().trim());
+        String normalizedType = normalizeRequestedType(type);
         String indexName = TYPE_TO_INDEX.get(normalizedType);
         if (indexName != null) {
             return List.of(indexName);
@@ -433,6 +444,13 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             case "service_providers" -> "service_provider";
             default -> type;
         };
+    }
+
+    private String normalizeRequestedType(String type) {
+        if (type == null || type.trim().isEmpty()) {
+            return null;
+        }
+        return normalizeType(type.toLowerCase().trim());
     }
 
     @Override
@@ -581,5 +599,78 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                  + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
                  * Math.sin(dLon / 2) * Math.sin(dLon / 2);
         return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    /**
+     * Fast name-only search for autocomplete suggestions.
+     * Returns up to 16 hits (for 2-per-type diversity picking by the use case).
+     * Applies geo-boost if lat/lon provided.
+     */
+    @Override
+    public SearchResults suggest(String query, BigDecimal lat, BigDecimal lon) throws IOException {
+        if (isInvalidQuery(query)) {
+            return new SearchResults(List.of(), 0, false);
+        }
+
+        boolean hasGeo = lat != null && lon != null;
+        Supplier<Query> nameQuery = buildQuerySupplier(query, "name");
+
+        SearchResponse<Map> response;
+        if (hasGeo) {
+            double latD = lat.doubleValue();
+            double lonD = lon.doubleValue();
+            double scaleKm = 25.0;
+
+            String decayScript =
+                    "if (!doc.containsKey('latitude') || doc['latitude'].size() == 0 " +
+                    "|| !doc.containsKey('longitude') || doc['longitude'].size() == 0) return 1.0; " +
+                    "double dLat = Math.toRadians(doc['latitude'].value - params.lat); " +
+                    "double dLon = Math.toRadians(doc['longitude'].value - params.lon); " +
+                    "double a = Math.sin(dLat/2)*Math.sin(dLat/2) + " +
+                    "Math.cos(Math.toRadians(params.lat))*Math.cos(Math.toRadians(doc['latitude'].value))*" +
+                    "Math.sin(dLon/2)*Math.sin(dLon/2); " +
+                    "double distKm = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); " +
+                    "return 1.0 / (1.0 + Math.pow(distKm / params.scale, 2));";
+
+            final Query finalQuery = nameQuery.get();
+            response = elasticsearchClient.search(s -> s
+                    .index(DEFAULT_INDICES)
+                    .query(q -> q
+                            .functionScore(fs -> fs
+                                    .query(finalQuery)
+                                    .functions(FunctionScore.of(f -> f
+                                            .scriptScore(ss -> ss
+                                                    .script(sc -> sc
+                                                            .source(decayScript)
+                                                            .params(Map.of(
+                                                                    "lat", JsonData.of(latD),
+                                                                    "lon", JsonData.of(lonD),
+                                                                    "scale", JsonData.of(scaleKm)
+                                                            ))))))
+                                    .boostMode(co.elastic.clients.elasticsearch._types.query_dsl.FunctionBoostMode.Multiply)
+                                    .scoreMode(co.elastic.clients.elasticsearch._types.query_dsl.FunctionScoreMode.Multiply)
+                            )
+                    )
+                    .size(16),
+                    Map.class);
+        } else {
+            final Query finalQuery = nameQuery.get();
+            response = elasticsearchClient.search(s -> s
+                    .index(DEFAULT_INDICES)
+                    .query(finalQuery)
+                    .size(16),
+                    Map.class);
+        }
+
+        var results = response.hits().hits().stream()
+                .map(hit -> {
+                    SearchProvider<?> provider = providerRegistry.getProviderForIndex(hit.index()).orElse(null);
+                    if (provider == null) return null;
+                    return mapToCommonResult(provider, hit);
+                })
+                .filter(Objects::nonNull)
+                .toList();
+
+        return new SearchResults(results, results.size(), false);
     }
 }

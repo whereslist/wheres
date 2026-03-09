@@ -15,6 +15,28 @@
   }
 
   <div class="filter-actions">
+    <!-- Near Me Toggle -->
+    <button mat-stroked-button class="filter-btn near-me-btn" [class.active]="nearMeActive"
+      (click)="onNearMeToggle()">
+      <mat-icon>near_me</mat-icon>
+      {{ 'search.filters.nearMe' | translate }}
+      @if (nearMeActive && currentFilter.radiusKm) {
+        <span class="radius-label">{{ currentFilter.radiusKm }}km</span>
+      }
+    </button>
+    <!-- Radius selector (only when near me is active) -->
+    @if (nearMeActive) {
+    <button mat-stroked-button [matMenuTriggerFor]="radiusMenu" class="filter-btn">
+      <mat-icon>radio_button_unchecked</mat-icon>
+      {{ currentFilter.radiusKm ?? 25 }}km
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    <mat-menu #radiusMenu="matMenu">
+      @for (km of radiusOptions; track km) {
+      <button mat-menu-item (click)="onRadiusChange(km)">{{ km }} km</button>
+      }
+    </mat-menu>
+    }
     <!-- Sort Menu -->
     <button mat-stroked-button [matMenuTriggerFor]="sortMenu" class="filter-btn">
       <mat-icon>sort</mat-icon>

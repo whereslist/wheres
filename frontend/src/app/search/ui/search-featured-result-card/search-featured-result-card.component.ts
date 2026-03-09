@@ -1,22 +1,18 @@
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { GeneralResponseDto, PlaceSearchResultDto, EventSearchResultDto, PersonSearchResultDto } from '../../data-access/model/general-response.dto';
+import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
 import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
+import { getEntityColor, getEntityGradient } from '../../../shared/util/entity-style.util';
 
 /**
  * Featured/hero search result card for the primary result.
- * Larger display with prominent call-to-action.
+ * Community-forward design: no CTA buttons, social signals, warm palette.
  */
 @Component({
   selector: 'app-search-featured-result-card',
   imports: [
     CommonModule,
-    TranslateModule,
-    MatIconModule,
-    MatButtonModule,
     AvatarComponent
   ],
   templateUrl: './search-featured-result-card.component.html',
@@ -35,85 +31,88 @@ export class SearchFeaturedResultCardComponent {
     }
   }
 
-  onPreview(event: Event): void {
-    event.stopPropagation();
-    if (this.result) {
-      this.cardClick.emit(this.result);
-    }
-  }
-
-  get placeResult(): PlaceSearchResultDto | null {
-    const type = this.result?.type;
-    return (type === 'place' || type === 'places') ? this.result as PlaceSearchResultDto : null;
-  }
-
-  get eventResult(): EventSearchResultDto | null {
-    const type = this.result?.type;
-    return (type === 'event' || type === 'events') ? this.result as EventSearchResultDto : null;
-  }
-
-  get personResult(): PersonSearchResultDto | null {
-    const type = this.result?.type;
-    return (type === 'person' || type === 'persons') ? this.result as PersonSearchResultDto : null;
-  }
-
   hasAliasName(): boolean {
     return !!this.result?.aliasName;
   }
 
-  getEntityIcon(): string {
-    switch (this.result?.type) {
-      case 'place':
-      case 'places': return 'location_on';
-      case 'event':
-      case 'events': return 'event';
-      case 'person':
-      case 'persons': return 'person';
-      case 'service':
-      case 'services': return ' explore_outlined ';
-      case 'product':
-      case 'products': return 'shopping_bag';
-      case 'announcement':
-      case 'announcements': return 'campaign';
-      default: return 'search';
-    }
+  getEntityColor(): string {
+    return getEntityColor(this.result?.type);
+  }
+
+  getPlaceholderGradient(): string {
+    return getEntityGradient(this.result?.type);
   }
 
   getEntityLabel(): string {
     const type = this.result?.type;
-    const normalizedType = type?.endsWith('s') ? type.slice(0, -1) : type;
-    if (!normalizedType) return '';
-    return this.translate.instant('search.card.type.' + normalizedType);
+    const normalized = type?.endsWith('s') && type !== 'persons'
+      ? type.slice(0, -1)
+      : type;
+    if (!normalized) return '';
+    return this.translate.instant('search.card.type.' + normalized);
   }
 
-  formatEventDate(dateStr: string | undefined): string {
-    if (!dateStr) return '';
+  getContextLine(): string {
+    const r = this.result;
+    if (!r) return '';
+    const type = r.type?.toLowerCase();
 
-    // Handle ISO date format from backend (e.g., "2026-02-15T19:00:00")
+    if (type === 'place' || type === 'places') {
+      const parts: string[] = [];
+      if (r.isOpen !== undefined) {
+        parts.push(r.isOpen
+          ? this.translate.instant('search.card.open')
+          : this.translate.instant('search.card.closed'));
+      }
+      if (r.rating) {
+        parts.push(`★ ${r.rating.toFixed(1)}`);
+      }
+      return parts.join(' · ');
+    }
+
+    if (type === 'event' || type === 'events') {
+      if (r.isHappening) {
+        return this.translate.instant('profile.header.happeningNow');
+      }
+      if (r.startDate) {
+        return this.formatDate(r.startDate);
+      }
+    }
+
+    if (type === 'person' || type === 'persons') {
+      if (r.followerCount) {
+        return `${r.followerCount} ${this.translate.instant('search.card.followers')}`;
+      }
+    }
+
+    if (type === 'service' || type === 'services') {
+      if (r.price && r.currency) {
+        const unit = r.priceUnit ? ` / ${r.priceUnit.toLowerCase()}` : '';
+        return `${r.currency} ${r.price}${unit}`;
+      }
+      if (r.rating) return `★ ${r.rating.toFixed(1)}`;
+    }
+
+    if (type === 'product' || type === 'products') {
+      if (r.price && r.currency) {
+        const cond = r.condition ? ` · ${r.condition}` : '';
+        return `${r.currency} ${r.price}${cond}`;
+      }
+    }
+
+    if (type === 'service_provider') {
+      if (r.rating) return `★ ${r.rating.toFixed(1)}`;
+    }
+
+    return '';
+  }
+
+  private formatDate(dateStr: string): string {
     let date: Date;
-
-    // Try parsing as ISO string first
-    if (dateStr.includes('T')) {
-      date = new Date(dateStr);
-    } else {
-      // Try parsing other formats
-      date = new Date(dateStr.replace(' ', 'T'));
-    }
-
-    // Check if date is valid
-    if (isNaN(date.getTime())) {
-      console.warn('Invalid date format:', dateStr);
-      return dateStr; // Return original string if parsing fails
-    }
-
+    date = new Date(dateStr.includes('T') ? dateStr : dateStr.replace(' ', 'T'));
+    if (isNaN(date.getTime())) return dateStr;
     const lang = this.translate.currentLang || 'en';
     const locale = lang === 'pt' ? 'pt-BR' : 'en-US';
-
-    return date.toLocaleDateString(locale, {
-      day: 'numeric',
-      month: 'short',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
+    return date.toLocaleDateString(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   }
 }

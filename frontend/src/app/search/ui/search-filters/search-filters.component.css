@@ -113,6 +113,25 @@
   color: #fff;
 }
 
+/* Near Me toggle — verde comunitário quando ativo */
+.near-me-btn.active {
+  background: #2e7d32;
+  color: #fff;
+  border-color: #2e7d32;
+}
+
+.near-me-btn.active mat-icon {
+  color: #fff;
+}
+
+.radius-label {
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: 1px 5px;
+}
+
 .clear-btn {
   color: #999;
   font-size: 13px;

@@ -1,13 +1,19 @@
-<div class="custom-option-card">
-  @if (result?.photoUrl) {
-  <img [ngSrc]="result!.photoUrl" class="result-photo" alt="image" width="40" height="40">
+<div class="suggestion-card">
+  @if (result.photoUrl) {
+    <img [ngSrc]="result.photoUrl" class="suggestion-photo" alt="image" width="36" height="36">
   } @else {
-  <mat-icon class="type-icon">{{ getTypeIcon() }}</mat-icon>
+    <span class="suggestion-avatar-placeholder">
+      <span class="suggestion-dot" [style.background]="getDotColor()"></span>
+    </span>
   }
-  <div class="option-text">
-    <div class="option-name">{{ result?.name }}</div>
-    @if (hasAliasName()) {
-    <div class="option-alias">&amp;{{ result?.aliasName }}</div>
+  <div class="suggestion-text">
+    <span class="suggestion-name">{{ result.name }}</span>
+    @if (hasAliasName() || result.contextHint) {
+      <span class="suggestion-hint">
+        @if (hasAliasName()) {<span class="hint-alias">&amp;{{ result.aliasName }}</span>}
+        @if (hasAliasName() && result.contextHint) {<span class="hint-sep"> · </span>}
+        @if (result.contextHint) {<span>{{ result.contextHint }}</span>}
+      </span>
     }
   </div>
 </div>

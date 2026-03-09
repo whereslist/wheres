@@ -357,6 +357,14 @@
       "explore": "Explore os anúncios da comunidade",
       "useSearch": "Use a busca acima para encontrar anúncios"
     },
+    "providers": {
+      "placeholder": "Buscar prestadores...",
+      "searching": "Buscando prestadores...",
+      "found": "prestadores encontrados",
+      "noResults": "Nenhum prestador encontrado para",
+      "explore": "Explore os prestadores da comunidade",
+      "useSearch": "Use a busca acima para encontrar prestadores"
+    },
     "filters": {
       "all": "Todos",
       "places": "Lugares",
@@ -365,6 +373,8 @@
       "products": "Mercado",
       "services": "Serviços",
       "announcements": "Anúncios",
+      "providers": "Prestadores",
+      "nearMe": "Perto de mim",
       "relevance": "Relevância",
       "name": "Nome",
       "rating": "Avaliação",
@@ -425,6 +435,7 @@
         "person": "Pessoa",
         "product": "Item",
         "service": "Serviço",
+        "service_provider": "Prestador",
         "announcement": "Anúncio"
       }
     }

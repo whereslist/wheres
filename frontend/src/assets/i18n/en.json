@@ -357,6 +357,14 @@
         "explore": "Explore announcements in the community",
         "useSearch": "Use the search above to find announcements"
       },
+      "providers": {
+        "placeholder": "Search providers...",
+        "searching": "Searching providers...",
+        "found": "providers found",
+        "noResults": "No providers found for",
+        "explore": "Explore providers in the community",
+        "useSearch": "Use the search above to find providers"
+      },
       "filters": {
         "all": "All",
         "places": "Places",
@@ -365,6 +373,8 @@
         "products": "Market",
         "services": "Services",
         "announcements": "Announcements",
+        "providers": "Providers",
+        "nearMe": "Near me",
         "relevance": "Relevance",
         "name": "Name",
         "rating": "Rating",
@@ -426,6 +436,7 @@
           "person": "Person",
           "product": "Item",
           "service": "Service",
+          "service_provider": "Provider",
           "announcement": "Announcement"
         }
       }

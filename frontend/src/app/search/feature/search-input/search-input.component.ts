@@ -2,7 +2,6 @@ import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular
 import { FormGroup, FormsModule, NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { SearchService } from '../../data-access/search.service';
-import { GeneralResponseDto } from '../../data-access/model/general-response.dto';
 import { distinctUntilChanged, of, switchMap } from 'rxjs';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -11,12 +10,19 @@ import { MatButtonModule } from '@angular/material/button';
 import { SearchSuggestionCardComponent } from '../../ui/search-suggestion-card/search-suggestion-card.component';
 import { SharedResultService } from '../../data-access/shared-result.service';
 import { Router } from '@angular/router';
-import { SearchGeneralResponseDto } from '../../data-access/model/search-general-response.dto';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { SuggestionResponseDto, SuggestionResultDto } from '../../data-access/model/suggestion-result.dto';
+import { GeoLocationService } from '../../../shared/data-access/geo-location.service';
+
+interface SuggestionGroup {
+  type: string;
+  label: string;
+  results: SuggestionResultDto[];
+}
 
 /**
- * Search input component with autocomplete suggestions.
- * Can emit search events for parent components or navigate directly.
+ * Search input component with grouped autocomplete suggestions.
+ * Uses the dedicated /suggest endpoint for fast, minimal results.
  */
 @Component({
   selector: 'app-search-input',
@@ -43,8 +49,10 @@ export class SearchInputComponent implements OnInit {
 
   private sharedResultService = inject(SharedResultService);
   private searchService = inject(SearchService);
+  private geoLocationService = inject(GeoLocationService);
+  private translate = inject(TranslateService);
 
-  searchResponse: SearchGeneralResponseDto = { results: [], totalHits: 0 };
+  suggestionResponse: SuggestionResponseDto = { results: [] };
   form!: FormGroup;
 
   constructor(
@@ -64,29 +72,38 @@ export class SearchInputComponent implements OnInit {
     this.form.controls['partialString'].valueChanges.pipe(
       distinctUntilChanged(),
       switchMap(value => {
-        if (value.length > 0 && !value.startsWith(' ')) {
-          return this.searchService.autoSuggestionSearch(value, 0);
+        if (value && value.length > 0 && !value.startsWith(' ')) {
+          const coords = this.geoLocationService.coords();
+          return this.searchService.suggestSearch(value, coords?.lat, coords?.lon);
         } else {
           this.sharedResultService.clearResults();
           return of(null);
         }
       })
-    ).subscribe(results => {
-      if (results) {
-        this.searchResponse = results;
+    ).subscribe(response => {
+      if (response) {
+        this.suggestionResponse = response;
       }
     });
   }
 
-  displaySearch(data: GeneralResponseDto | string): string {
-    if (typeof data === 'string') {
-      return data;
+  get groupedSuggestions(): SuggestionGroup[] {
+    const groups = new Map<string, SuggestionResultDto[]>();
+    for (const r of this.suggestionResponse.results) {
+      const t = r.type ?? 'other';
+      if (!groups.has(t)) groups.set(t, []);
+      groups.get(t)!.push(r);
     }
-    return data && data.name ? data.name : '';
+    return Array.from(groups.entries()).map(([type, results]) => ({
+      type,
+      label: this.translate.instant('search.card.type.' + type),
+      results
+    }));
   }
 
-  private updateSharedResults(): void {
-    this.sharedResultService.setResults(this.searchResponse);
+  displaySearch(data: SuggestionResultDto | string): string {
+    if (typeof data === 'string') return data;
+    return data?.name ?? '';
   }
 
   onSearch(): void {
@@ -102,9 +119,7 @@ export class SearchInputComponent implements OnInit {
     const query = this.correctQuery(result);
     if (query && !query.startsWith(' ')) {
       this.search.emit(query);
-
       if (this.navigateOnSearch) {
-        this.updateSharedResults();
         this.router.navigate(['/search'], { queryParams: { q: query } });
       }
     }

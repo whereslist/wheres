@@ -79,5 +79,8 @@
       {{ 'product.status.paused' | translate }}
     </span>
     }
+    @if (address) {
+    <span class="product-address">{{ address }}</span>
+    }
   </div>
 </app-search-card-base>

@@ -13,16 +13,16 @@
   <button mat-icon-button type="submit">
     <mat-icon>search</mat-icon>
   </button>
-  <!-- Autocomplete -->
+  <!-- Autocomplete com grouping por tipo -->
   <mat-autocomplete #auto="matAutocomplete" [displayWith]="displaySearch" (optionSelected)="onOptionSelected($event)">
-    <!-- Search options -->
-    @for (result of searchResponse.results; track result) {
-      <mat-option [value]="result">
-        <app-search-suggestion-card
-          [result]="result"
-        >
-        </app-search-suggestion-card>
-      </mat-option>
+    @for (group of groupedSuggestions; track group.type) {
+      <mat-optgroup [label]="group.label">
+        @for (result of group.results; track result.name) {
+          <mat-option [value]="result">
+            <app-search-suggestion-card [result]="result"></app-search-suggestion-card>
+          </mat-option>
+        }
+      </mat-optgroup>
     }
   </mat-autocomplete>
 </form>

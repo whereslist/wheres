@@ -2,8 +2,10 @@ package com.wheres.api.search.infrastructure.rest;
 
 import com.wheres.api.search.application.dto.SearchGeneralResponseDTO;
 import com.wheres.api.search.application.dto.SearchPlacesResponseDTO;
+import com.wheres.api.search.application.dto.SuggestionResponseDTO;
 import com.wheres.api.search.application.usecase.SearchPlacesUseCase;
 import com.wheres.api.search.application.usecase.SearchUseCase;
+import com.wheres.api.search.application.usecase.SuggestUseCase;
 import com.wheres.api.search.infrastructure.presenter.SearchPresenter;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,11 +21,14 @@ public class SearchController {
 
     private final SearchUseCase searchUseCase;
     private final SearchPlacesUseCase searchPlacesUseCase;
+    private final SuggestUseCase suggestUseCase;
     private final SearchPresenter searchPresenter;
 
-    public SearchController(SearchUseCase searchUseCase, SearchPlacesUseCase searchPlacesUseCase, SearchPresenter searchPresenter) {
+    public SearchController(SearchUseCase searchUseCase, SearchPlacesUseCase searchPlacesUseCase,
+                            SuggestUseCase suggestUseCase, SearchPresenter searchPresenter) {
         this.searchUseCase = searchUseCase;
         this.searchPlacesUseCase = searchPlacesUseCase;
+        this.suggestUseCase = suggestUseCase;
         this.searchPresenter = searchPresenter;
     }
 
@@ -62,6 +67,18 @@ public class SearchController {
             @RequestParam(name = "sortBy", required = false) String sortBy) throws IOException {
         var searchResults = searchUseCase.execute(query, page, type, isOpen, minRating, priceRange, isCommercial, isNature, isPublicSpace, eventType, timeFilter, condition, minPrice, maxPrice, currency, serviceMode, announcementType, lat, lon, radiusKm, category, sortBy);
         return searchPresenter.toGeneralDTO(searchResults);
+    }
+
+    /**
+     * Fast suggestion endpoint for autocomplete dropdowns.
+     * Returns max 8 results (max 2 per type) with minimal fields + contextHint.
+     */
+    @GetMapping("/public/search/suggest")
+    public SuggestionResponseDTO suggest(
+            @RequestParam(name = "q", defaultValue = "") String query,
+            @RequestParam(name = "lat", required = false) BigDecimal lat,
+            @RequestParam(name = "lon", required = false) BigDecimal lon) throws IOException {
+        return suggestUseCase.execute(query, lat, lon);
     }
 
     @GetMapping("/public/places")
