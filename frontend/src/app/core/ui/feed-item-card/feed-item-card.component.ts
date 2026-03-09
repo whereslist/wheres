@@ -21,7 +21,7 @@ export class FeedItemCardComponent {
   get typeIcon(): string {
     switch (this.item.type) {
       case 'PRODUCT': return 'inventory_2';
-      case 'SERVICE': return 'handshake';
+      case 'SERVICE': return ' explore_outlined ';
       case 'EVENT': return 'event';
       case 'REVIEW': return 'star';
       case 'AGENDA_ITEM': return 'calendar_today';

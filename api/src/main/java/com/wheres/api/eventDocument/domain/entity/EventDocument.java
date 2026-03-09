@@ -5,6 +5,8 @@ import lombok.*;
 import org.springframework.data.elasticsearch.annotations.Document;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Document(indexName = "events")
@@ -28,6 +30,7 @@ public class EventDocument {
     private String placeName;
     private String address;
     private Long followerCount;    // Number of users interested in this event
+    private List<String> tags = new ArrayList<>();
     private Double latitude;
     private Double longitude;
 }

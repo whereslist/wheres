@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.neck-body {
+  border-radius: 16px;
+  padding: 0 16px;
+  overflow: hidden;
+}
+
+.neck-title {
+  display: block;
+  font-size: 1.0rem;
+  font-weight: 600;
+  color: #333;
+  padding: 14px 16px 4px;
+}
+
+.neck-content {
+  /* conteúdo projetado — estilos definidos pelo componente pai */
+}

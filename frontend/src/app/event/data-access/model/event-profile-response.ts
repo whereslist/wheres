@@ -101,4 +101,5 @@ export interface EventProfileResponse {
   // ── Featured participants ─────────────────────────────────────────────────
   /** Up to 5 unique participants drawn from schedule items, for avatar circles. */
   featuredParticipants?: ScheduleParticipant[];
+  tags?: string[];
 }

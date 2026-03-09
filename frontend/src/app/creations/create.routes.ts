@@ -5,6 +5,7 @@ import { CreateEventComponent } from "../event/feature/create-event/create-event
 import { ProductCreateComponent } from "../product/feature/product-create/product-create.component";
 import { ServiceCreateComponent } from "../service/feature/service-create/service-create.component";
 import { AnnouncementCreateComponent } from "../announcement/feature/announcement-create/announcement-create.component";
+import { CreateServiceProviderComponent } from "../service-provider/feature/create-service-provider/create-service-provider.component";
 
 export const CREATE_ROUTES: Routes = [
   {
@@ -29,6 +30,10 @@ export const CREATE_ROUTES: Routes = [
   },
   {
     path: 'announcement', title: 'New announcement', component: AnnouncementCreateComponent,
+    data: { layout: 'main' }
+  },
+  {
+    path: 'service-provider', title: 'New service provider profile', component: CreateServiceProviderComponent,
     data: { layout: 'main' }
   }
 ]

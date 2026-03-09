@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
-import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
+import { CommonModule, CurrencyPipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -30,7 +30,6 @@ import { Title } from '@angular/platform-browser';
     MatProgressSpinnerModule,
     TranslateModule,
     CurrencyPipe,
-    DatePipe,
     ButtonComponent,
     ProfileMiniMapComponent,
     SummaryReviewComponent,

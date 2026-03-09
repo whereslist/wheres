@@ -56,13 +56,15 @@
 
 .c-star {
   color: #FFC107;
-  font-size: 15px;
+  font-size: 20px;
   line-height: 1;
 }
 
 .c-score {
   font-weight: 600;
   color: #98ae42;
+  font-size: 1.0rem;
+  line-height: 1;
 }
 
 .c-sep {

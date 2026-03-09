@@ -1,6 +1,5 @@
 import { Component, inject, Input, OnInit, signal, ViewChild } from '@angular/core';
 import { AvatarComponent } from '../../../core/ui/avatar/avatar.component';
-import { ProfileImageModalComponent } from '../../feature/profile-image-modal/profile-image-modal.component';
 import { ProfileConfigModel } from "../../data-access/model/profile-config.model";
 import { SummaryReviewComponent } from "../../../review/ui/summary-review/summary-review.component";
 import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
@@ -18,6 +17,7 @@ import { ProfileMiniMapComponent } from '../profile-mini-map/profile-mini-map.co
 import { TranslateModule } from "@ngx-translate/core";
 import { LocaleDatePipe } from '../../../shared/pipes/locale-date.pipe';
 import { RouterLink } from '@angular/router';
+import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-gallery.component';
 
 @Component({
   selector: 'app-profile-face',
@@ -29,7 +29,8 @@ import { RouterLink } from '@angular/router';
     LocaleDatePipe,
     ProfileMiniMapComponent,
     TranslateModule,
-    RouterLink
+    RouterLink,
+    PhotoGalleryComponent,
   ],
   templateUrl: './profile-face.component.html',
   styleUrl: './profile-face.component.css'
@@ -40,6 +41,7 @@ export class ProfileFaceComponent implements OnInit {
   @Input() data: any;
 
   @ViewChild('miniMap') miniMap?: ProfileMiniMapComponent;
+  @ViewChild('photoGallery') photoGallery?: PhotoGalleryComponent;
 
   public readonly mapExpanded = signal(false);
 
@@ -51,6 +53,13 @@ export class ProfileFaceComponent implements OnInit {
   private readonly _currentUserReview = signal<ReviewResponseDto | null>(null);
   public readonly currentUserReview = this._currentUserReview.asReadonly();
 
+  public readonly availabilityExpanded = signal(false);
+  public readonly contactExpanded = signal(false);
+
+  get whatsappUrl(): string {
+    return `https://wa.me/${(this.data?.contactPhone ?? '').replace(/\D/g, '')}`;
+  }
+
   ngOnInit(): void {
     if (this.config.showReviews && this.sharedAccountService.isLoggedIn()) {
       this.loadCurrentUserReview();
@@ -58,21 +67,8 @@ export class ProfileFaceComponent implements OnInit {
   }
 
   public openImageViewer(): void {
-    const url = this.data?.profile?.photoUrl;
-    if (!url) return;
-    const ref = this.dialog.open(ProfileImageModalComponent, {
-      data: { photoUrl: url },
-      maxWidth: '95vw',
-      maxHeight: '95vh',
-      panelClass: 'profile-image-dialog',
-      backdropClass: 'profile-image-backdrop'
-    });
-
-    // block body scroll while modal is open
-    document.body.classList.add('profile-image-open');
-    ref.afterClosed().subscribe(() => {
-      document.body.classList.remove('profile-image-open');
-    });
+    if (!this.data?.profile?.photoUrl) return;
+    this.photoGallery?.openAt(0);
   }
 
   private loadCurrentUserReview(): void {

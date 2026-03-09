@@ -1,5 +1,6 @@
 import {
     Component,
+    HostBinding,
     Input,
     Output,
     EventEmitter,
@@ -28,6 +29,9 @@ export class PhotoGalleryComponent implements OnChanges {
     @Input() showCounter = true;
     @Input() showDots = false;
     @Input() rounded = true;
+    @Input() viewerOnly = false;
+
+    @HostBinding('class.viewer-only') get isViewerOnly() { return this.viewerOnly; }
 
     @Output() indexChange = new EventEmitter<number>();
 
@@ -107,6 +111,11 @@ export class PhotoGalleryComponent implements OnChanges {
     }
 
     // ── Zoom overlay ──
+
+    openAt(index: number): void {
+        this.goTo(index);
+        this.openZoom();
+    }
 
     openZoom(): void {
         this.zoomScale.set(1);

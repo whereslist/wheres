@@ -28,6 +28,7 @@ public interface EventDocumentMapper {
     @Mapping(source = "event", target = "placeName", qualifiedByName = "mapPlaceName")
     @Mapping(source = "event", target = "address", qualifiedByName = "mapAddress")
     @Mapping(source = "followerCount", target = "followerCount")
+    @Mapping(source = "event.tags", target = "tags")
     @Mapping(source = "event", target = "latitude", qualifiedByName = "mapLatitude")
     @Mapping(source = "event", target = "longitude", qualifiedByName = "mapLongitude")
     EventDocument toDocument(Event event, Long followerCount);

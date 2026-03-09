@@ -19,6 +19,7 @@ import com.wheres.api.timeZone.domain.entity.TimeZone;
 import lombok.*;
 
 import java.util.*;
+import java.util.ArrayList;
 
 @Getter
 @Setter
@@ -31,6 +32,7 @@ public class Place {
     private UUID id;
     private Profile profile;
     private Alias alias;
+    private List<String> tags = new ArrayList<>();
     private PlaceOwner placeOwner;
     private Address address = new Address();
     private PhoneNumber phoneNumber = new PhoneNumber();

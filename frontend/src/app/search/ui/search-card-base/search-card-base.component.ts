@@ -74,7 +74,7 @@ export class SearchCardBaseComponent {
       case 'events': return 'event';
       case 'persons': return 'person';
       case 'products': return 'inventory_2';
-      case 'services': return 'handshake';
+      case 'services': return ' explore_outlined ';
       case 'announcements': return 'campaign';
       default: return 'search';
     }

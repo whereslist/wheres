@@ -36,7 +36,6 @@ public record ServiceResponseDTO(
         List<String> photoUrls,
         LocalDate createdAt,
         Instant updatedAt,
-        Integer experienceYears,
         Integer sessionDurationMinutes,
         boolean negotiable,
         String availabilityNote,

@@ -75,9 +75,7 @@
 
   <!-- Disponibilidade -->
   <app-edit-section [sectionTitle]="'service.availability.title' | translate" sectionIcon="event_available">
-    <app-weekly-availability-picker
-      [slots]="availabilitySlots()"
-      (slotsChange)="availabilitySlots.set($event)">
+    <app-weekly-availability-picker [slots]="availabilitySlots()" (slotsChange)="availabilitySlots.set($event)">
     </app-weekly-availability-picker>
     <div class="section-save">
       <button mat-stroked-button color="primary" (click)="saveAvailability()"
@@ -115,12 +113,12 @@
       </button>
       }
 
-      @for (event of availableEvents(); track event.aliasName) {
-      <button class="profile-option" [class.selected]="selectedOwnerAlias() === event.aliasName"
-        (click)="selectOwnerAlias(event.aliasName)">
-        <mat-icon>event</mat-icon>
-        <span class="option-name">{{ event.profile.name }}</span>
-        <span class="option-type">{{ 'service.edit.profileEvent' | translate }}</span>
+      @for (pro of availableServiceProviderProfiles(); track pro.aliasName) {
+      <button class="profile-option" [class.selected]="selectedOwnerAlias() === pro.aliasName"
+        (click)="selectOwnerAlias(pro.aliasName)">
+        <mat-icon>work</mat-icon>
+        <span class="option-name">{{ pro.name }}</span>
+        <span class="option-type">{{ 'service.edit.profileProfessional' | translate }}</span>
       </button>
       }
 

@@ -75,7 +75,8 @@ export class RatingSnippetComponent {
 
   get starIcons(): string[] {
     const score = this.reviewSummary?.score ?? 0;
-    return [1, 2, 3, 4, 5].map(i => (i <= Math.round(score) ? '★' : '☆'));
+    // use floor instead of round so a 4.5 score doesn't show 5 full stars
+    return [1, 2, 3, 4, 5].map(i => (i <= Math.floor(score) ? '★' : '☆'));
   }
 
   get hasData(): boolean {

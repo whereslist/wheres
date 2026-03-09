@@ -5,11 +5,11 @@ import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.repository.AliasRepository;
-import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.category.domain.repository.CategoryRepository;
 import com.wheres.api.service.application.dto.UpdateServiceRequestDTO;
@@ -32,7 +32,7 @@ public class UpdateServiceUseCase {
     private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
     private final PersonRepository personRepository;
     private final AliasRepository aliasRepository;
-    private final EventRepository eventRepository;
+    private final ServiceProviderRepository serviceProviderRepository;
     private final CategoryRepository categoryRepository;
 
     public UpdateServiceUseCase(
@@ -43,7 +43,7 @@ public class UpdateServiceUseCase {
             FindOrCreateAddressUseCase findOrCreateAddressUseCase,
             PersonRepository personRepository,
             AliasRepository aliasRepository,
-            EventRepository eventRepository,
+            ServiceProviderRepository serviceProviderRepository,
             CategoryRepository categoryRepository) {
         this.serviceRepository = serviceRepository;
         this.accountGateway = accountGateway;
@@ -52,7 +52,7 @@ public class UpdateServiceUseCase {
         this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
         this.personRepository = personRepository;
         this.aliasRepository = aliasRepository;
-        this.eventRepository = eventRepository;
+        this.serviceProviderRepository = serviceProviderRepository;
         this.categoryRepository = categoryRepository;
     }
 
@@ -78,7 +78,6 @@ public class UpdateServiceUseCase {
         if (dto.priceUnit() != null) service.setPriceUnit(dto.priceUnit());
         if (dto.mode() != null) service.setMode(dto.mode());
         if (dto.status() != null) service.setStatus(dto.status());
-        if (dto.experienceYears() != null) service.setExperienceYears(dto.experienceYears());
         if (dto.sessionDurationMinutes() != null) service.setSessionDurationMinutes(dto.sessionDurationMinutes());
         if (dto.negotiable() != null) service.setNegotiable(dto.negotiable());
         if (dto.availabilityNote() != null) service.setAvailabilityNote(dto.availabilityNote());
@@ -142,11 +141,12 @@ public class UpdateServiceUseCase {
                     throw new IllegalArgumentException("Not authorized to publish as this place");
                 }
             }
-            case EVENT -> {
-                var event = eventRepository.findByAliasName(aliasName)
-                        .orElseThrow(() -> new RecordNotFoundException("event " + aliasName));
-                if (!event.getOwnerAccountId().equals(accountId)) {
-                    throw new IllegalArgumentException("Not authorized to publish as this event");
+            case EVENT -> throw new IllegalArgumentException("Services cannot be published under an event alias");
+            case SERVICE_PROVIDER -> {
+                var profProfile = serviceProviderRepository.findByAliasName(aliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("service provider profile " + aliasName));
+                if (!profProfile.getOwnerAccountId().equals(accountId)) {
+                    throw new IllegalArgumentException("Not authorized to publish as this professional profile");
                 }
             }
         }

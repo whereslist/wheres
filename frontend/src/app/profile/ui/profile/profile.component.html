@@ -35,6 +35,8 @@
     </app-profile-face>
   </div>
 
+  <ng-content select="[extraBody]"></ng-content>
+
 </section>
 
 @if (config.panels?.length) {
@@ -44,6 +46,8 @@
 <section class="panel-content-container">
   <ng-content select="[panelContent]"></ng-content>
 </section>
+
+<ng-content select="[galleryContent]"></ng-content>
 }
 }
 }

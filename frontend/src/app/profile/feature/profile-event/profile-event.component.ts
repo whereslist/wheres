@@ -23,6 +23,7 @@ import { AnnouncementSummary } from '../../../announcement/data-access/model/ann
 import { AnnouncementCardComponent } from '../../../announcement/ui/announcement-card/announcement-card.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
+import { TagListComponent } from '../../../shared/ui/tag-list/tag-list.component';
 
 @Component({
   selector: 'app-profile-event',
@@ -34,7 +35,8 @@ import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.comp
     ServiceCardComponent,
     AnnouncementCardComponent,
     TranslateModule,
-    ButtonComponent
+    ButtonComponent,
+    TagListComponent
   ],
   templateUrl: './profile-event.component.html',
   styleUrl: './profile-event.component.css'
@@ -92,7 +94,7 @@ export class ProfileEventComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Schedule, ProfileTooth.Item, ProfileTooth.Service, ProfileTooth.Announcement],
+    panels: [ProfileTooth.Schedule, ProfileTooth.Item, ProfileTooth.Announcement, ProfileTooth.Info],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,

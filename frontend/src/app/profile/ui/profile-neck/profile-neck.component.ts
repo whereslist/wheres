@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-profile-neck',
@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './profile-neck.component.css'
 })
 export class ProfileNeckComponent {
-
+  @Input() title: string = '';
 }

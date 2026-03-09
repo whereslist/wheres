@@ -1,6 +1,8 @@
 <!-- 1. O 'app-profile' continua sendo o frame principal -->
 <app-profile [fetchData]="fetchData" [config]="profileConfig">
 
+  <app-tag-list extraBody [tags]="profileState.data()?.tags ?? []"></app-tag-list>
+
   <!-- 2. Este 'div' é PROJETADO para dentro do 'ng-content[panelContent]' do profile.component.html -->
   <div panelContent>
 

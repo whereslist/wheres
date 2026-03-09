@@ -44,6 +44,9 @@ public interface SpringDataServiceRepository extends JpaRepository<ServiceEntity
      * Community feed: finds active services within a geographic radius using the Haversine formula.
      * Falls back to the service's place address when the service has no direct address.
      */
+    @Query("SELECT s FROM ServiceEntity s WHERE s.ownerAlias.aliasName = :aliasName")
+    List<ServiceEntity> findAllByOwnerAliasName(@Param("aliasName") String aliasName);
+
     @Query(nativeQuery = true, value = """
             SELECT s.* FROM services s
             LEFT JOIN addresses a  ON a.id = s.address_id

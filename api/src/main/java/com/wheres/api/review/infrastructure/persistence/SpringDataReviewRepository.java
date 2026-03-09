@@ -12,11 +12,14 @@ import java.util.UUID;
 
 public interface SpringDataReviewRepository extends JpaRepository<ReviewEntity, UUID> {
 
-    @Query("SELECT r FROM PlaceEntity p JOIN p.reviewSummary.reviewEntities r WHERE p.aliasEntity.aliasName = :aliasName AND (:rating IS NULL OR r.rating = :rating)")
+    @Query("SELECT r FROM PlaceEntity p JOIN p.reviewSummary.reviewEntities r WHERE p.aliasEntity.aliasName = :aliasName AND (:rating IS NULL OR FUNCTION('round', r.rating) = :rating)")
     Page<ReviewEntity> findByPlaceAliasName(@Param("aliasName") String aliasName, @Param("rating") Integer rating, Pageable pageable);
 
-    @Query("SELECT r FROM ServiceEntity s JOIN s.reviewSummary.reviewEntities r WHERE s.slug = :slug AND (:rating IS NULL OR r.rating = :rating)")
+    @Query("SELECT r FROM ServiceEntity s JOIN s.reviewSummary.reviewEntities r WHERE s.slug = :slug AND (:rating IS NULL OR FUNCTION('round', r.rating) = :rating)")
     Page<ReviewEntity> findByServiceSlug(@Param("slug") String slug, @Param("rating") Integer rating, Pageable pageable);
+
+    @Query("SELECT r FROM ServiceProviderEntity p JOIN p.reviewSummary.reviewEntities r WHERE p.aliasEntity.aliasName = :aliasName AND (:rating IS NULL OR FUNCTION('round', r.rating) = :rating)")
+    Page<ReviewEntity> findByServiceProviderAliasName(@Param("aliasName") String aliasName, @Param("rating") Integer rating, Pageable pageable);
 
     @Query("""
             SELECT r FROM ReviewEntity r

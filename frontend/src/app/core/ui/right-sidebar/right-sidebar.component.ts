@@ -44,7 +44,6 @@ export class RightSidebarComponent {
       link: '/favorites',
       mustBeAuthenticated: true
     },
-    { type: 'link', appearance: 'pill', icon: 'campaign', text: 'nav.announcements', style: "basic", link: '/announcements' },
   ];
 
   get filteredSidebarItems(): ButtonConfigModel[] {

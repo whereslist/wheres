@@ -60,20 +60,6 @@
       }
     </mat-menu>
 
-    <!-- Price Range Filter -->
-    <button mat-stroked-button [matMenuTriggerFor]="priceMenu" class="filter-btn">
-      <mat-icon>attach_money</mat-icon>
-      {{ getSelectedPriceLabel() }}
-      <mat-icon>expand_more</mat-icon>
-    </button>
-    <mat-menu #priceMenu="matMenu">
-      @for (option of priceRangeOptions; track option.value) {
-      <button mat-menu-item (click)="onPriceRangeChange(option.value)">
-        {{ option.label }}
-      </button>
-      }
-    </mat-menu>
-
     <!-- Place Type Filter (grouped dropdown) -->
     <button mat-stroked-button [matMenuTriggerFor]="placeTypeMenu" class="filter-btn"
       [class.active]="hasPlaceTypeFilters()">
@@ -96,6 +82,19 @@
       </button>
     </mat-menu>
 
+    <!-- Price Range Filter -->
+    <button mat-stroked-button [matMenuTriggerFor]="priceMenu" class="filter-btn">
+      <mat-icon>attach_money</mat-icon>
+      {{ getSelectedPriceLabel() }}
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    <mat-menu #priceMenu="matMenu">
+      @for (option of priceRangeOptions; track option.value) {
+      <button mat-menu-item (click)="onPriceRangeChange(option.value)">
+        {{ option.label }}
+      </button>
+      }
+    </mat-menu>
     }
 
     <!-- Event-specific filters (only when type=event) -->

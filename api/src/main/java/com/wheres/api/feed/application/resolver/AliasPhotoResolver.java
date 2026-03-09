@@ -4,6 +4,7 @@ import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
@@ -20,21 +21,25 @@ public class AliasPhotoResolver {
     private final PersonRepository personRepository;
     private final PlaceRepository placeRepository;
     private final EventRepository eventRepository;
+    private final ServiceProviderRepository serviceProviderRepository;
 
     public AliasPhotoResolver(PersonRepository personRepository,
                                PlaceRepository placeRepository,
-                               EventRepository eventRepository) {
+                               EventRepository eventRepository,
+                               ServiceProviderRepository serviceProviderRepository) {
         this.personRepository = personRepository;
         this.placeRepository  = placeRepository;
         this.eventRepository  = eventRepository;
+        this.serviceProviderRepository = serviceProviderRepository;
     }
 
     public Optional<String> resolve(String aliasName, AliasType type) {
         if (aliasName == null || type == null) return Optional.empty();
         return switch (type) {
-            case PERSON -> personRepository.findPhotoUrlByAliasName(aliasName);
-            case PLACE  -> placeRepository.findPhotoUrlByAliasName(aliasName);
-            case EVENT  -> eventRepository.findPhotoUrlByAliasName(aliasName);
+            case PERSON       -> personRepository.findPhotoUrlByAliasName(aliasName);
+            case PLACE        -> placeRepository.findPhotoUrlByAliasName(aliasName);
+            case EVENT        -> eventRepository.findPhotoUrlByAliasName(aliasName);
+            case SERVICE_PROVIDER -> serviceProviderRepository.findPhotoUrlByAliasName(aliasName);
         };
     }
 
@@ -68,6 +73,12 @@ public class AliasPhotoResolver {
         Set<String> eventAliases = byType.getOrDefault(AliasType.EVENT, Set.of());
         if (!eventAliases.isEmpty()) {
             result.putAll(eventRepository.findPhotoUrlsByAliasNameIn(eventAliases));
+        }
+
+        Set<String> professionalAliases = byType.getOrDefault(AliasType.SERVICE_PROVIDER, Set.of());
+        for (String aliasName : professionalAliases) {
+            serviceProviderRepository.findPhotoUrlByAliasName(aliasName)
+                    .ifPresent(url -> result.put(aliasName, url));
         }
 
         return result;

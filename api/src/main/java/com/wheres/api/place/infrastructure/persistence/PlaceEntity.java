@@ -15,6 +15,8 @@ import lombok.*;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -118,6 +120,14 @@ public class PlaceEntity implements Serializable {
     @Embedded
     @Valid
     private ReviewSummaryEmbeddable reviewSummary = new ReviewSummaryEmbeddable();
+
+    /**
+     * (Optional) Free-text highlights written by the place owner (max 5 tags).
+     */
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(name = "place_tags", joinColumns = @JoinColumn(name = "place_id"))
+    @Column(name = "tag", length = 100)
+    private List<String> tags = new ArrayList<>();
 
     /**
      * (Optional) The parent place of this place.

@@ -18,6 +18,7 @@ import { EventService } from '../../../event/data-access/event.service';
 import { PlaceResponse } from '../../../place/data-access/place-response';
 import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
 import { Title } from '@angular/platform-browser';
+import { NavigationService } from '../../../shared/data-access/navigation.service';
 
 @Component({
     selector: 'app-announcement-edit',
@@ -44,6 +45,7 @@ export class AnnouncementEditComponent implements OnInit {
     private route = inject(ActivatedRoute);
     private snackBar = inject(MatSnackBar);
     private translate = inject(TranslateService);
+    private navigationService = inject(NavigationService);
     private titleService = inject(Title);
 
     announcement = signal<AnnouncementResponse | null>(null);
@@ -118,7 +120,7 @@ export class AnnouncementEditComponent implements OnInit {
     }
 
     onBack(): void {
-        this.router.navigate(['/a', this.slug]);
+        this.navigationService.back();
     }
 
     // ── Section: Type ─────────────────────────────────────────────────────────

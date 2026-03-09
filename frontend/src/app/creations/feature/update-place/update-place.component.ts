@@ -192,7 +192,7 @@ export class UpdatePlaceComponent implements OnInit {
     if (this.place) {
       this.isLoading = false;
     } else {
-      const aliasName = this.route.snapshot.paramMap.get('id');
+      const aliasName = this.route.snapshot.paramMap.get('aliasName');
       if (aliasName) {
         this.loadPlace(aliasName);
       } else {

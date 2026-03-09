@@ -78,8 +78,6 @@ public class ServiceEntity {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    @Column(name = "experience_years")
-    private Integer experienceYears;
 
     @Column(name = "session_duration_minutes")
     private Integer sessionDurationMinutes;

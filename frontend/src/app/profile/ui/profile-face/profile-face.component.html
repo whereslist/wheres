@@ -1,7 +1,18 @@
 <div class="profile-left-column">
 
-  <!-- Profile Name -->
-  <span class="profile-alias">&amp;{{ data.aliasName }}</span>
+  <!-- Alias + contato inline (texto simples, sem link) -->
+  <div class="name-row">
+    <span class="profile-alias">&amp;{{ data.aliasName }}</span>
+    @if (data.contactPhone) {
+    <span class="contact-inline">{{ data.contactPhone }}</span>
+    }
+    @if (data.contactPhone && data.contactEmail) {
+    <span class="contact-sep">·</span>
+    }
+    @if (data.contactEmail) {
+    <span class="contact-inline">{{ data.contactEmail }}</span>
+    }
+  </div>
   <div class="metrics-row">
     @if (data.startDate) {
     <!-- Events: confirmed + remaining spots -->
@@ -58,6 +69,11 @@
   <!-- Profile Full Name -->
   @if (data.profile.description) {
   <p class="profile-description">{{ data.profile.description }}</p>
+  }
+
+  <!-- Inline Tags -->
+  @if (data.tags?.length) {
+  <p class="profile-tags-inline">{{ data.tags.join(' · ') }}</p>
   }
 
   <!-- Parent Place (for places inside other places) -->
@@ -125,10 +141,23 @@
 
 <div class="profile-right-column">
 
-  <!-- Profile Reviews Summary -->
+  <!-- Profile Reviews Summary (full — Place, Event) -->
   @if (config.showReviews) {
   <app-summary-review [data]="data" (clicked)="openReviewModal()">
   </app-summary-review>
+  }
+
+  <!-- Review Summary compact (ServiceProvider) -->
+  @if (config.showRatingSnippet) {
+  <app-summary-review [data]="data" [compact]="true" (clicked)="openReviewModal()">
+  </app-summary-review>
+  }
+
+  <!-- Hidden photo gallery — viewer-only mode, zoom overlay triggered by avatar click -->
+  @if (data.profile.photoUrl) {
+  <app-photo-gallery #photoGallery [photos]="[data.profile.photoUrl]" [viewerOnly]="true" [showThumbnails]="false"
+    [alt]="data.profile.name">
+  </app-photo-gallery>
   }
 
   <!-- Profile Avatar with Date Badge overlay for Events -->
@@ -148,5 +177,11 @@
     <app-avatar class="profile-avatar-clickable" (click)="openImageViewer()" [name]="data.profile.name"
       [width]="'260px'" [height]="'260px'" [photoUrl]="data.profile.photoUrl">
     </app-avatar>
+    @if (!data.startDate && (data.availabilityNote || data.responseTimeNote)) {
+    <div class="availability-badge" [class.expanded]="availabilityExpanded()"
+      (click)="availabilityExpanded.set(!availabilityExpanded())">
+      <span class="avail-text">{{ data.availabilityNote || data.responseTimeNote }}</span>
+    </div>
+    }
   </div>
 </div>

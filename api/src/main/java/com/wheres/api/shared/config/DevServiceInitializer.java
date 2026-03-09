@@ -251,36 +251,35 @@ public class DevServiceInitializer implements CommandLineRunner {
 
         Address address = createAddress(countryCode, regionCode, lat, lng, formattedAddress);
 
-        Service service = new Service(
-                null,
-                slug,
-                ownerAccountId,
-                ownerAlias,
-                title,
-                description,
-                additionalInfo,
-                price,
-                "USD",
-                priceUnit,
-                ServiceStatus.ACTIVE,
-                mode,
-                null,
-                address,
-                contactPhone,
-                contactEmail,
-                showProvider,
-                true,
-                null,
-                null,
-                null,
-                null,
-                null,
-                false,
-                null,                          // availabilityNote
-                availabilitySlotsBitmask,
-                null,
-                null
-        );
+        Service service = Service.builder()
+            .id(null)
+            .slug(slug)
+            .ownerAccountId(ownerAccountId)
+            .ownerAlias(ownerAlias)
+            .title(title)
+            .description(description)
+            .additionalInfo(additionalInfo)
+            .price(price)
+            .currency("USD")
+            .priceUnit(priceUnit)
+            .status(ServiceStatus.ACTIVE)
+            .mode(mode)
+            .place(null)
+            .address(address)
+            .contactPhone(contactPhone)
+            .contactEmail(contactEmail)
+            .showProvider(showProvider)
+            .listedOnProfile(true)
+            .photoUrls(null)
+            .createdAt(null)
+            .updatedAt(null)
+            .sessionDurationMinutes(null)
+            .negotiable(false)
+            .availabilityNote(null)
+            .availabilitySlotsBitmask(availabilitySlotsBitmask)
+            .category(null)
+            .reviewSummary(null)
+            .build();
 
         Service saved = serviceRepository.save(service);
         java.util.List<String> photoUrls = DevSeedFileHelper.moveAliasFilesToId("services", slug, saved.getId(), "photos");

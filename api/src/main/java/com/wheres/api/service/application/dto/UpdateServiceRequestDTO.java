@@ -27,7 +27,6 @@ public record UpdateServiceRequestDTO(
         Boolean showProvider,
         Boolean listedOnProfile,
         List<String> photoUrls,
-        Integer experienceYears,
         Integer sessionDurationMinutes,
         Boolean negotiable,
         String availabilityNote,

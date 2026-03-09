@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -10,6 +10,8 @@ import { catchError } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { ServiceProviderApiService } from '../../../service-provider/data-access/service-provider-api.service';
+import { ServiceProviderProfileResponse } from '../../../service-provider/data-access/model/service-provider.model';
 import { PlaceService } from '../../../place/data-access/place.service';
 import { EventService } from '../../../event/data-access/event.service';
 import { ProductService } from '../../../product/data-access/product.service';
@@ -26,7 +28,7 @@ import { SelectionPlaceService } from '../../../place/data-access/selection-plac
 interface CreationSection {
   title: string;
   icon: string;
-  type: 'places' | 'events' | 'products' | 'services' | 'announcements';
+  type: 'places' | 'events' | 'products' | 'services' | 'announcements' | 'serviceProvider';
   items: CreationCardData[];
   originalItems: any[];
   routerLink: string[];
@@ -36,7 +38,7 @@ interface CreationSection {
 }
 
 @Component({
-  selector: 'creation-detail',
+  selector: 'app-creation-detail',
   imports: [
     CommonModule,
     MatButtonModule,
@@ -57,8 +59,10 @@ export class CreationDetailComponent implements OnInit {
   private serviceApiService = inject(ServiceApiService);
   private announcementService = inject(AnnouncementService);
   private selectionPlaceService = inject(SelectionPlaceService);
+  private serviceProviderApi = inject(ServiceProviderApiService);
 
   isLoading = true;
+  myServiceProvider = signal<ServiceProviderProfileResponse | null>(null);
 
   sections: CreationSection[] = [];
 
@@ -69,6 +73,11 @@ export class CreationDetailComponent implements OnInit {
   }
 
   private loadCreations(): void {
+    this.serviceProviderApi.getMe().subscribe({
+      next: (profile: ServiceProviderProfileResponse | null) => this.myServiceProvider.set(profile),
+      error: () => { }
+    });
+
     forkJoin({
       places: this.placeService.getPlacesByPlaceOwner().pipe(
         catchError(() => of([] as PlaceResponse[]))
@@ -84,9 +93,14 @@ export class CreationDetailComponent implements OnInit {
       ),
       announcements: this.announcementService.getMyAnnouncements(0, 100).pipe(
         catchError(() => of({ content: [] as AnnouncementResponse[], totalElements: 0, totalPages: 0, number: 0, size: 100, first: true, last: true, empty: true }))
-      )
-    }).subscribe(({ places, events, products, services, announcements }) => {
+      ),
+      serviceProviderProfile: this.serviceProviderApi.getMe().pipe(catchError(() => of(null as ServiceProviderProfileResponse | null)))
+    }).subscribe(({ places, events, products, services, announcements, serviceProviderProfile }) => {
       this.sections = [];
+      if (serviceProviderProfile) {
+        // add service provider profile as its own small section so it renders with creation cards
+        this.sections.push(this.createServiceProviderSection(serviceProviderProfile));
+      }
 
       if (places.length > 0) {
         this.sections.push(this.createPlacesSection(places));
@@ -235,6 +249,30 @@ export class CreationDetailComponent implements OnInit {
     };
   }
 
+  private createServiceProviderSection(profile: ServiceProviderProfileResponse): CreationSection {
+    const items: CreationCardData[] = [{
+      name: profile.name,
+      aliasName: profile.aliasName,
+      photoUrl: profile.photoUrl ?? undefined,
+      description: profile.description ?? undefined,
+      subtitle: undefined,
+      status: undefined,
+      badge: undefined
+    }];
+
+    return {
+      title: 'creation.detail.myServiceProvider',
+      icon: 'handshake',
+      type: 'serviceProvider',
+      items: items,
+      originalItems: [profile],
+      routerLink: ['/', profile.aliasName],
+      maxVisible: 1,
+      hasMore: false,
+      totalCount: 1
+    };
+  }
+
   private getEventStatus(event: EventProfileResponse): 'active' | 'inactive' | 'upcoming' | 'past' {
     if (event.isPast) return 'past';
     if (event.isHappening) return 'active';
@@ -279,6 +317,8 @@ export class CreationDetailComponent implements OnInit {
         this.selectionPlaceService.setItem(originalPlace);
       }
       this.navigationService.navigate('/my-creations/places', item.aliasName);
+    } else if (section.type === 'serviceProvider') {
+      this.navigationService.navigate('/my-creations', 'service-providers', item.aliasName);
     } else {
       this.navigationService.navigate('/my-creations/events', item.aliasName);
     }
@@ -286,6 +326,14 @@ export class CreationDetailComponent implements OnInit {
 
   navigateToCreate(): void {
     this.navigationService.navigate('/create');
+  }
+
+  onServiceProviderCardClick(item: CreationCardData): void {
+    this.navigationService.navigate(item.aliasName);
+  }
+
+  onServiceProviderEditClick(item: CreationCardData): void {
+    this.navigationService.navigate('/my-creations', 'service-providers', item.aliasName);
   }
 
   get hasNoCreations(): boolean {

@@ -35,16 +35,18 @@ export class ProfileStateService {
   private readonly _currentAliasType = signal<string | null>(null);
   private readonly _currentFetchData = signal<ProfileData | null>(null);
   private readonly _viewedProfileAliasName = signal<string | null>(null);
+  private readonly _isOwnerOverride = signal<boolean | null>(null);
 
   public readonly isLoggedIn = this.sharedAccountService.isLoggedIn;
   public readonly data = this._data.asReadonly();
   public readonly isCurrentUser = computed<boolean>(() => {
+    const override = this._isOwnerOverride();
+    if (override !== null) return override;
     if (!this.isLoggedIn() || !this._currentUserAliasName() || !this._viewedProfileAliasName()) {
       return false;
     }
     return this._currentUserAliasName() === this._viewedProfileAliasName();
-  }
-  );
+  });
 
   public readonly followButtonText = computed<string>(() => {
     if (this.isCurrentUser()) return this.translate.instant('profile.followButton.edit');
@@ -78,7 +80,12 @@ export class ProfileStateService {
     this._currentAliasType.set(type);
   }
 
+  public setOwnerOverride(isOwner: boolean | null): void {
+    this._isOwnerOverride.set(isOwner);
+  }
+
   public loadProfile(aliasName: string, fetchData: ProfileData): void {
+    this._isOwnerOverride.set(null);
     this._viewedProfileAliasName.set(aliasName);
     this._currentFetchData.set(fetchData);
 
@@ -99,6 +106,13 @@ export class ProfileStateService {
 
   public followButtonAction(): void {
     if (this.isCurrentUser()) {
+      // If the current viewed profile is a service provider, navigate to the creations edit route
+      const alias = this._viewedProfileAliasName();
+      const type = this._currentAliasType();
+      if (type === 'SERVICE_PROVIDER' && alias) {
+        this.navigationService.navigate('/my-creations', 'service-providers', alias);
+        return;
+      }
       this.navigationService.navigate('/settings/my-profile');
     } else {
       this.performFollowAction();

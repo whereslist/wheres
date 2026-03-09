@@ -63,11 +63,6 @@ export class ProfilePanelLoaderComponent<T> implements OnInit {
     this.loadData();
   }
 
-  public getTitle(): string {
-    // Você pode expandir isso para dar títulos melhores
-    return this.panelType.toString();
-  }
-
   /**
    * Carrega os dados para a página atual.
    */

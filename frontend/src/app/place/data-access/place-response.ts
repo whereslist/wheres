@@ -74,4 +74,5 @@ export interface PlaceResponse {
   isResidence?: boolean;
   isPublicSpace?: boolean;
   openingHoursByDay?: Record<number, OpeningHourResponse[]>;
+  tags?: string[];
 }

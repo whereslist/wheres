@@ -98,6 +98,14 @@ public class JpaServiceRepository implements ServiceRepository {
     }
 
     @Override
+    public List<Service> findAllByOwnerAliasName(String ownerAliasName) {
+        return springDataServiceRepository.findAllByOwnerAliasName(ownerAliasName)
+                .stream()
+                .map(serviceMapper::toDomain)
+                .toList();
+    }
+
+    @Override
     public void delete(Service service) {
         springDataServiceRepository.findBySlug(service.getSlug())
                 .ifPresent(springDataServiceRepository::delete);

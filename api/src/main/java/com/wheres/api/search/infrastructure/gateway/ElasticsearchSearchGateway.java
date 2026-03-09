@@ -33,7 +33,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
 
     private static final Logger log = LoggerFactory.getLogger(ElasticsearchSearchGateway.class);
     private static final int PAGE_SIZE = 15;
-    private static final List<String> DEFAULT_INDICES = List.of("persons", "places", "events", "products", "services", "announcements");
+    private static final List<String> DEFAULT_INDICES = List.of("persons", "places", "events", "products", "services", "announcements", "service_providers");
 
     // Maps entity type (singular form) to Elasticsearch index name
     private static final Map<String, String> TYPE_TO_INDEX = Map.ofEntries(
@@ -42,7 +42,8 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             Map.entry("person", "persons"),
             Map.entry("product", "products"),
             Map.entry("service", "services"),
-            Map.entry("announcement", "announcements")
+            Map.entry("announcement", "announcements"),
+            Map.entry("service_provider", "service_providers")
     );
 
     private final ElasticsearchClient elasticsearchClient;
@@ -429,6 +430,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             case "products" -> "product";
             case "services" -> "service";
             case "announcements" -> "announcement";
+            case "service_providers" -> "service_provider";
             default -> type;
         };
     }
@@ -477,7 +479,8 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             Map.entry("persons", "person"),
             Map.entry("products", "product"),
             Map.entry("services", "service"),
-            Map.entry("announcements", "announcement")
+            Map.entry("announcements", "announcement"),
+            Map.entry("service_providers", "service_provider")
     );
 
     private SearchResult mapToCommonResult(SearchProvider<?> provider, Hit<Map> hit) {
@@ -504,6 +507,9 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             if (sr.startDate() != null || sr.placeName() != null || sr.isHappening() != null) {
                 return SearchResult.forEvent(type, sr.aliasName(), sr.photoUrl(), sr.name(),
                         sr.description(), sr.startDate(), sr.eventType(), sr.placeName(), sr.isHappening(), sr.followerCount());
+            }
+            if ("service_provider".equals(type)) {
+                return sr;
             }
             if (sr.followerCount() != null || sr.followingCount() != null || "person".equals(type)) {
                 return SearchResult.forPerson(type, sr.aliasName(), sr.photoUrl(), sr.name(),

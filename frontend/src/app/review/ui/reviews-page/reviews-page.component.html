@@ -14,7 +14,6 @@
     </div>
   </header>
 
-  @if (totalElements() > 1 || currentRatingFilter() !== null || isLoading()) {
   <div class="sort-bar">
     <mat-button-toggle-group [value]="currentSort()" (change)="onSortChange($event.value)">
       <mat-button-toggle value="newest">{{ 'review.sort.newest' | translate }}</mat-button-toggle>
@@ -32,7 +31,6 @@
     </button>
     }
   </div>
-  }
 
   <div class="reviews-list">
     @if (isLoading() && reviews().length === 0) {

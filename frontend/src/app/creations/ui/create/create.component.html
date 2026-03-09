@@ -15,4 +15,17 @@
     }
   </div>
 
+  @if (!hasServiceProviderProfile()) {
+  <div class="pro-profile-cta">
+    <mat-icon>work</mat-icon>
+    <div class="pro-profile-cta-text">
+      <strong>{{ 'create.serviceProvider' | translate }}</strong>
+      <span>{{ 'create.serviceProviderDesc' | translate }}</span>
+    </div>
+    <a class="pro-profile-cta-btn" routerLink="/create/service-provider">
+      {{ 'create.serviceProviderCreate' | translate }}
+    </a>
+  </div>
+  }
+
 </div>

@@ -23,7 +23,7 @@ const SECTION_META: Record<string, { icon: string; color: string; route: string 
   'trending': { icon: 'trending_up', color: '#f57c00', route: null },
   'local_favorites': { icon: 'favorite', color: '#c62828', route: '/places' },
   'EVENT': { icon: 'event', color: '#7b1fa2', route: '/events' },
-  'SERVICE': { icon: 'handshake', color: '#4a90e2', route: '/services' },
+  'SERVICE': { icon: ' explore_outlined ', color: '#4a90e2', route: '/services' },
   'PRODUCT': { icon: 'inventory_2', color: '#f57c00', route: '/market' },
   'ANNOUNCEMENT': { icon: 'campaign', color: '#e67e22', route: '/announcements' }
 };

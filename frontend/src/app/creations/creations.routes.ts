@@ -10,13 +10,17 @@ import { ProductEditComponent } from "../product/feature/product-edit/product-ed
 import { ServiceEditComponent } from "../service/feature/service-edit/service-edit.component";
 import { MyAnnouncementsComponent } from "./feature/my-announcements/my-announcements.component";
 import { AnnouncementEditComponent } from "../announcement/feature/announcement-edit/announcement-edit.component";
+import { EditServiceProviderComponent } from "../service-provider/feature/edit-service-provider/edit-service-provider.component";
 
 export const CREATION_ROUTES: Routes = [
   { path: '', title: 'My creations', component: CreationDetailComponent, data: { layout: 'main' } },
   { path: 'places', title: 'Places', component: MyPlacesComponent, data: { layout: 'main' } },
-  { path: 'places/:id', title: 'Edit place', component: UpdatePlaceComponent, data: { layout: 'main' } },
+  { path: 'places/:aliasName', title: 'Edit place', component: UpdatePlaceComponent, data: { layout: 'main' } },
   { path: 'events', title: 'Events', component: MyEventsComponent, data: { layout: 'main' } },
-  { path: 'events/:id', title: 'Edit event', component: UpdateEventComponent, data: { layout: 'main' } },
+  { path: 'events/:aliasName', title: 'Edit event', component: UpdateEventComponent, data: { layout: 'main' } },
+  {
+    path: 'service-providers/:aliasName', title: 'Edit service provider', component: EditServiceProviderComponent, data: { layout: 'main' }
+  },
   { path: 'items', title: 'Market', component: MyProductsComponent, data: { layout: 'main' } },
   { path: 'items/:slug', title: 'Edit item', component: ProductEditComponent, data: { layout: 'main' } },
   { path: 'services', title: 'My Services', component: MyServicesComponent, data: { layout: 'main' } },

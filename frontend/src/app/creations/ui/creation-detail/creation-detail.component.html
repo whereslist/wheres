@@ -6,11 +6,12 @@
         <h1>{{ 'creation.detail.title' | translate }}</h1>
         <p class="header-subtitle">
           @if (isLoading) {
-            {{ 'creation.detail.loading' | translate }}
+          {{ 'creation.detail.loading' | translate }}
           } @else if (hasNoCreations) {
-            {{ 'creation.detail.emptySubtitle' | translate }}
+          {{ 'creation.detail.emptySubtitle' | translate }}
           } @else {
-            {{ totalCreations }} {{ totalCreations === 1 ? ('creation.detail.creation' | translate) : ('creation.detail.creations' | translate) }} {{ 'creation.detail.total' | translate }}
+          {{ totalCreations }} {{ totalCreations === 1 ? ('creation.detail.creation' | translate) :
+          ('creation.detail.creations' | translate) }} {{ 'creation.detail.total' | translate }}
           }
         </p>
       </div>
@@ -42,6 +43,8 @@
     </button>
   </div>
   }
+
+  <!-- Professional Profile is rendered as a normal section in the sections loop -->
 
   <!-- Sections -->
   @for (section of sections; track section.type) {

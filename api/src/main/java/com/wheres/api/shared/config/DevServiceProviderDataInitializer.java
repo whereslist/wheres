@@ -1,0 +1,175 @@
+package com.wheres.api.shared.config;
+
+import com.wheres.api.account.domain.repository.AccountRepository;
+import com.wheres.api.alias.domain.model.AliasType;
+import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
+import com.wheres.api.serviceProviderDocument.application.usecase.IndexServiceProviderUseCase;
+import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
+import com.wheres.api.serviceProvider.infrastructure.persistence.ServiceProviderEntity;
+import com.wheres.api.serviceProvider.infrastructure.persistence.ServiceProviderPhotoEntity;
+import com.wheres.api.serviceProvider.infrastructure.persistence.SpringDataServiceProviderRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.UUID;
+
+@Component
+@Profile("dev")
+@Order(6)
+public class DevServiceProviderDataInitializer implements CommandLineRunner {
+
+    private static final Logger logger = LoggerFactory.getLogger(DevServiceProviderDataInitializer.class);
+
+    private final AccountRepository accountRepository;
+    private final SpringDataServiceProviderRepository springDataServiceProviderRepository;
+    private final ServiceProviderRepository serviceProviderRepository;
+    private final IndexServiceProviderUseCase indexServiceProviderUseCase;
+
+    public DevServiceProviderDataInitializer(
+            AccountRepository accountRepository,
+            SpringDataServiceProviderRepository springDataServiceProviderRepository,
+            ServiceProviderRepository serviceProviderRepository,
+            IndexServiceProviderUseCase indexServiceProviderUseCase) {
+        this.accountRepository = accountRepository;
+        this.springDataServiceProviderRepository = springDataServiceProviderRepository;
+        this.serviceProviderRepository = serviceProviderRepository;
+        this.indexServiceProviderUseCase = indexServiceProviderUseCase;
+    }
+
+    @Override
+    @Transactional
+    public void run(String... args) {
+        logger.info("Seeding service provider profiles...");
+
+        int created = 0;
+
+        created += createIfNotExists(
+            "johndoe@email.com",
+            "johndoe-pro",
+            "John Doe — Handyman",
+            "General repairs, plumbing, and residential electrical work. Over 10 years of experience.",
+            List.of("10 years of experience", "Own equipment", "Free estimates", "Available on weekends"),
+            List.of("Portuguese", "English"),
+            "Available Monday to Saturday, flexible hours.",
+            "I respond within 24 hours.",
+            "+55 11 99999-0001",
+            "johndoe@email.com",
+            null, // No portfolio images for this profile
+            null,
+            "More details about services and certifications."
+        );
+
+        created += createIfNotExists(
+            "shaggy@mysterymachine.com",
+            "shaggy-groomer",
+            "Shaggy Pet Care",
+            "Bathing, grooming, and complete care for your best friend. Specialists in large dogs.",
+            List.of("Specialist in large dogs", "Home visits", "Pet-friendly", "15 years with animals"),
+            List.of("English"),
+            "Home visits available, morning hours.", "I respond within 12 hours.",
+            "+1 555-0100",
+            "shaggy@mysterymachine.com",
+            null, // No portfolio images for this profile
+            null,
+            "Team specializing in large breed dogs."
+        );
+
+        created += createIfNotExists(
+            "velma@mysterymachine.com",
+            "velma-tech",
+            "Velma Tech Consulting",
+            "Technical support, formatting, networks, and information security. Consulting for small businesses.",
+            List.of("Certified in cybersecurity", "Remote or on-site support", "Speak English", "Formatting included"),
+            List.of("Portuguese", "English"),
+            "Remote and on-site service.",
+            "I respond within 6 hours.",
+            "+1 415-555-0123",
+            "velma@mysterymachine.com",
+            null, // No portfolio images for this profile
+            null,
+            "Consulting focused on micro and small businesses."
+        );
+
+        logger.info("ServiceProvider profiles seeded: {} created.", created);
+    }
+
+    private int createIfNotExists(String email, String aliasName, String name, String description,
+                                   List<String> tags,
+                                   List<String> languages,
+                                   String availabilityNote,
+                                   String responseTimeNote,
+                                   String contactPhone,
+                                   String contactEmail,
+                                   List<String> galleryUrls,
+                                   String photoUrl,
+                                   String about) {
+        if (springDataServiceProviderRepository.existsByAliasName(aliasName)) {
+            return 0;
+        }
+
+        UUID accountId = accountRepository.findByUsername(email)
+                .map(a -> a.getId())
+                .orElse(null);
+
+        if (accountId == null) {
+            logger.warn("Account not found for email: {}. Skipping service provider profile '{}'.", email, aliasName);
+            return 0;
+        }
+
+        if (springDataServiceProviderRepository.existsByOwnerAccountId(accountId)) {
+            logger.info("ServiceProvider profile already exists for account {}. Skipping.", email);
+            return 0;
+        }
+
+
+        AliasEntity alias = new AliasEntity();
+        alias.setAliasName(aliasName);
+        alias.setAliasType(AliasType.SERVICE_PROVIDER);
+
+        // Seed gallery images
+        java.util.List<String> seededPortfolio = DevSeedFileHelper.moveAliasFilesToId("service_providers", aliasName, accountId, "gallery");
+        java.util.List<String> finalPortfolio = (seededPortfolio != null && !seededPortfolio.isEmpty()) ? seededPortfolio : (galleryUrls != null ? galleryUrls : java.util.List.of());
+
+        // Seed profile photo
+        java.util.List<String> seededProfilePhotos = DevSeedFileHelper.moveAliasFilesToId("service_providers", aliasName, accountId, "profile-photos");
+        String finalPhotoUrl = (seededProfilePhotos != null && !seededProfilePhotos.isEmpty()) ? seededProfilePhotos.get(0) : photoUrl;
+
+        ServiceProviderEntity entity = new ServiceProviderEntity();
+        entity.setOwnerAccountId(accountId);
+        entity.setAliasEntity(alias);
+        entity.setName(name);
+        entity.setDescription(description);
+        entity.setTags(tags);
+        entity.setLanguages(languages);
+        entity.setAvailabilityNote(availabilityNote);
+        entity.setResponseTimeNote(responseTimeNote);
+        entity.setContactPhone(contactPhone);
+        entity.setContactEmail(contactEmail);
+        java.util.List<ServiceProviderPhotoEntity> galleryEntities = new java.util.ArrayList<>();
+        for (int i = 0; i < finalPortfolio.size(); i++) {
+            ServiceProviderPhotoEntity photo = new ServiceProviderPhotoEntity();
+            photo.setServiceProvider(entity);
+            photo.setUrl(finalPortfolio.get(i));
+            photo.setDisplayOrder(i);
+            galleryEntities.add(photo);
+        }
+        entity.setGallery(galleryEntities);
+        entity.setPhotoUrl(finalPhotoUrl);
+        entity.setAbout(about);
+
+        springDataServiceProviderRepository.save(entity);
+        logger.info("Created service provider profile '{}'.", aliasName);
+
+        // Index immediately so ES is up-to-date without waiting for bulk sync
+        serviceProviderRepository.findByAliasName(aliasName)
+                .ifPresent(indexServiceProviderUseCase::execute);
+
+        return 1;
+    }
+}

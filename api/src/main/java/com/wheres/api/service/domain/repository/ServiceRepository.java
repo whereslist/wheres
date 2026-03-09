@@ -27,5 +27,8 @@ public interface ServiceRepository {
     /** Lightweight projection: title + first photo URL for multiple slugs (for feed). */
     Map<String, String[]> findTitleAndPhotoBySlugIn(Collection<String> slugs);
 
+    /** Returns all services linked to a given ownerAlias (for review aggregation). */
+    List<Service> findAllByOwnerAliasName(String ownerAliasName);
+
     void delete(Service service);
 }

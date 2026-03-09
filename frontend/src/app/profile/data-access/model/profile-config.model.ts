@@ -14,4 +14,5 @@ export interface ProfileConfigModel {
   showStatus?: boolean;
   showOpeningHours?: boolean;
   showCategory?: boolean;
+  showRatingSnippet?: boolean;
 }

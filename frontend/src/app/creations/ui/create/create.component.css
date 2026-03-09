@@ -55,6 +55,50 @@
   box-shadow: none;
 }
 
+/* Professional profile CTA */
+.pro-profile-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--border, #e0e0e0);
+  border-radius: 10px;
+  background: var(--surface-variant, #f9f9f9);
+  text-align: left;
+}
+
+.pro-profile-cta mat-icon {
+  color: #16a085;
+  flex-shrink: 0;
+}
+
+.pro-profile-cta-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pro-profile-cta-text strong {
+  font-size: 0.9rem;
+}
+
+.pro-profile-cta-text span {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #777);
+}
+
+.pro-profile-cta-btn {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #16a085;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
 /* "Em breve..." badge */
 .coming-soon {
   margin-top: 12px;

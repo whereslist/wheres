@@ -4,6 +4,8 @@ import org.springframework.data.annotation.Id;
 import lombok.*;
 import org.springframework.data.elasticsearch.annotations.Document;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Document(indexName = "places")
@@ -30,6 +32,7 @@ public class PlaceDocument {
     private boolean nature;
     private boolean residence;
     private boolean publicSpace;
+    private List<String> tags = new ArrayList<>();
     private Double latitude;
     private Double longitude;
 }

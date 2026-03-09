@@ -17,6 +17,7 @@ import { PlaceService } from '../../../place/data-access/place.service';
 import { EventService } from '../../../event/data-access/event.service';
 import { PlaceResponse } from '../../../place/data-access/place-response';
 import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
+import { NavigationService } from '../../../shared/data-access/navigation.service';
 
 @Component({
   selector: 'app-product-edit',
@@ -39,6 +40,7 @@ export class ProductEditComponent implements OnInit {
   private personService = inject(PersonService);
   private placeService = inject(PlaceService);
   private eventService = inject(EventService);
+  private navigationService = inject(NavigationService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private snackBar = inject(MatSnackBar);
@@ -115,7 +117,7 @@ export class ProductEditComponent implements OnInit {
   }
 
   onBack(): void {
-    this.router.navigate(['/p', this.slug]);
+    this.navigationService.back();
   }
 
   // ── Section: Tipo e condição ──────────────────────────────────────────────

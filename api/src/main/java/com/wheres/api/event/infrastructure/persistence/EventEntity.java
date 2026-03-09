@@ -15,7 +15,9 @@ import lombok.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -95,8 +97,13 @@ public class EventEntity implements Serializable {
     @Column(name = "account_id")
     private Set<UUID> confirmedParticipantsIds = new HashSet<>();
 
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(name = "event_tags", joinColumns = @JoinColumn(name = "event_id"))
+    @Column(name = "tag", length = 100)
+    private List<String> tags = new ArrayList<>();
+
     @OneToMany(mappedBy = "eventEntity", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-    private java.util.List<ScheduleItemEntity> scheduleItems = new java.util.ArrayList<>();
+    private List<ScheduleItemEntity> scheduleItems = new ArrayList<>();
 
     // ── Hierarchy columns ─────────────────────────────────────────────────────
 

@@ -1,18 +1,16 @@
 package com.wheres.api.follow.application.usecase;
 
 import com.wheres.api.event.domain.repository.EventRepository;
-import com.wheres.api.follow.application.dto.FollowingDTO;
 import com.wheres.api.follow.application.dto.FollowingOutput;
 import com.wheres.api.follow.domain.entity.Follow;
 import com.wheres.api.follow.domain.entity.TargetType;
 import com.wheres.api.follow.domain.repository.FollowRepository;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.repository.PlaceRepository;
-import org.springframework.context.i18n.LocaleContextHolder;
+import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -22,15 +20,18 @@ public class ListFollowingUseCase {
     private final PersonRepository personRepository;
     private final PlaceRepository placeRepository;
     private final EventRepository eventRepository;
+    private final ServiceProviderRepository serviceProviderRepository;
 
     public ListFollowingUseCase(FollowRepository followRepository,
                                 PersonRepository personRepository,
                                 PlaceRepository placeRepository,
-                                EventRepository eventRepository) {
+                                EventRepository eventRepository,
+                                ServiceProviderRepository serviceProviderRepository) {
         this.followRepository = followRepository;
         this.personRepository = personRepository;
         this.placeRepository = placeRepository;
         this.eventRepository = eventRepository;
+        this.serviceProviderRepository = serviceProviderRepository;
     }
 
     public List<FollowingOutput> execute(UUID followerId, int page, int size) {
@@ -45,6 +46,9 @@ public class ListFollowingUseCase {
                     .orElse(null);
             case EVENT -> eventRepository.findById(follow.getTargetId())
                     .map(e -> new FollowingOutput(e.getAliasName(), e.getName(), e.getPhotoUrl(), TargetType.EVENT, e))
+                    .orElse(null);
+            case SERVICE_PROVIDER -> serviceProviderRepository.findById(follow.getTargetId())
+                    .map(p -> new FollowingOutput(p.getAliasName(), p.getName(), p.getPhotoUrl(), TargetType.SERVICE_PROVIDER, p))
                     .orElse(null);
         }).filter(Objects::nonNull).toList();
     }

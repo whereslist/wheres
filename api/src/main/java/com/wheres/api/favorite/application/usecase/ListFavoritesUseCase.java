@@ -7,6 +7,7 @@ import com.wheres.api.follow.domain.entity.TargetType;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.event.domain.repository.EventRepository;
+import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -24,15 +25,18 @@ public class ListFavoritesUseCase {
     private final PersonRepository personRepository;
     private final PlaceRepository placeRepository;
     private final EventRepository eventRepository;
+    private final ServiceProviderRepository serviceProviderRepository;
 
     public ListFavoritesUseCase(FavoriteRepository favoriteRepository,
                                 PersonRepository personRepository,
                                 PlaceRepository placeRepository,
-                                EventRepository eventRepository) {
+                                EventRepository eventRepository,
+                                ServiceProviderRepository serviceProviderRepository) {
         this.favoriteRepository = favoriteRepository;
         this.personRepository = personRepository;
         this.placeRepository = placeRepository;
         this.eventRepository = eventRepository;
+        this.serviceProviderRepository = serviceProviderRepository;
     }
 
     public Page<FavoriteOutput> execute(UUID followerId, int page, int size) {
@@ -51,6 +55,9 @@ public class ListFavoritesUseCase {
                         .orElse(null);
                 case EVENT -> eventRepository.findById(fav.getTargetId())
                         .map(e -> new FavoriteOutput(fav.getId(), fav.getFollowerId(), TargetType.EVENT, fav.getTargetId(), e.getAliasName(), e.getName(), e.getPhotoUrl(), fav.getCreatedAt()))
+                        .orElse(null);
+                case SERVICE_PROVIDER -> serviceProviderRepository.findById(fav.getTargetId())
+                        .map(p -> new FavoriteOutput(fav.getId(), fav.getFollowerId(), TargetType.SERVICE_PROVIDER, fav.getTargetId(), p.getAliasName(), p.getName(), p.getPhotoUrl(), fav.getCreatedAt()))
                         .orElse(null);
             };
         }).filter(Objects::nonNull).toList();

@@ -257,3 +257,8 @@
         display: none;
     }
 }
+
+/* ── Viewer-only mode: hide carousel, keep zoom overlay ───── */
+:host.viewer-only .gallery-container {
+    display: none;
+}

@@ -10,6 +10,8 @@
   </app-button>
   }
 
+  <app-tag-list extraBody [tags]="profileState.data()?.tags ?? []"></app-tag-list>
+
   <div panelContent>
 
     @switch (profileState.activePanel()) {

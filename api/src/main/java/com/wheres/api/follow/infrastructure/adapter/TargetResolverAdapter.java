@@ -5,6 +5,7 @@ import com.wheres.api.follow.domain.entity.TargetType;
 import com.wheres.api.follow.domain.port.TargetResolverPort;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
 import com.wheres.api.shared.exception.RecordNotFoundException;
 import org.springframework.stereotype.Component;
 
@@ -16,13 +17,16 @@ public class TargetResolverAdapter implements TargetResolverPort {
     private final PersonRepository personRepository;
     private final PlaceRepository placeRepository;
     private final EventRepository eventRepository;
+    private final ServiceProviderRepository serviceProviderRepository;
 
     public TargetResolverAdapter(PersonRepository personRepository,
                                  PlaceRepository placeRepository,
-                                 EventRepository eventRepository) {
+                                 EventRepository eventRepository,
+                                 ServiceProviderRepository serviceProviderRepository) {
         this.personRepository = personRepository;
         this.placeRepository = placeRepository;
         this.eventRepository = eventRepository;
+        this.serviceProviderRepository = serviceProviderRepository;
     }
 
     @Override
@@ -34,6 +38,9 @@ public class TargetResolverAdapter implements TargetResolverPort {
                     .orElseThrow(() -> new RecordNotFoundException("Place not found"));
             case EVENT -> eventRepository.findIdByAliasName(aliasName)
                     .orElseThrow(() -> new RecordNotFoundException("Event not found"));
+            case SERVICE_PROVIDER -> serviceProviderRepository.findByAliasName(aliasName)
+                    .map(p -> p.getId())
+                    .orElseThrow(() -> new RecordNotFoundException("ServiceProvider not found"));
         };
     }
 }

@@ -2,31 +2,33 @@
 
   @if (compact) {
 
+  <span class="compact-display">
     @if (data.reviewSummary.score !== null) {
-    <span class="compact-display">
-      <span class="c-star">★</span>
-      <span class="c-score">{{ data.reviewSummary.score | number:'1.1-1' }}</span>
-      <span class="c-sep">·</span>
-      <span class="c-count">{{ data.reviewSummary.reviewsQuantity }}&nbsp;{{ 'review.title' | translate }}</span>
-    </span>
+    <span class="c-star">★</span>
+    <span class="c-score">{{ data.reviewSummary.score | number:'1.1-1' }}</span>
+    } @else {
+    <span class="c-star">☆</span>
     }
+    <span class="c-sep">·</span>
+    <span class="c-count">{{ data.reviewSummary.reviewsQuantity || 0 }}&nbsp;{{ 'review.title' | translate }}</span>
+  </span>
 
   } @else {
 
-    <span class="review-count">
-      {{ data.reviewSummary.reviewsQuantity || 0 }} {{ 'review.title' | translate }}
-    </span>
+  <span class="review-count">
+    {{ data.reviewSummary.reviewsQuantity || 0 }} {{ 'review.title' | translate }}
+  </span>
 
-    @if (data.reviewSummary.score !== null) {
-    <div class="review-score">
-      <span class="score-stars">
-        @for (starIcon of getStars(data.reviewSummary.score); track $index) {
-        <mat-icon>{{ starIcon }}</mat-icon>
-        }
-      </span>
-      <span class="score-number">{{ data.reviewSummary.score | number:'1.1-1' }}</span>
-    </div>
-    }
+  @if (data.reviewSummary.score !== null) {
+  <div class="review-score">
+    <span class="score-stars">
+      @for (starIcon of getStars(data.reviewSummary.score); track $index) {
+      <mat-icon>{{ starIcon }}</mat-icon>
+      }
+    </span>
+    <span class="score-number">{{ data.reviewSummary.score | number:'1.1-1' }}</span>
+  </div>
+  }
 
   }
 

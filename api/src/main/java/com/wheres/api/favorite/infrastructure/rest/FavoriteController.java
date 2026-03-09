@@ -10,6 +10,7 @@ import com.wheres.api.follow.domain.entity.TargetType;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.event.domain.repository.EventRepository;
+import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -30,6 +31,7 @@ public class FavoriteController {
     private final PersonRepository personRepository;
     private final PlaceRepository placeRepository;
     private final EventRepository eventRepository;
+    private final ServiceProviderRepository serviceProviderRepository;
 
     public FavoriteController(FavoriteUseCase favoriteUseCase,
                               UnfavoriteUseCase unfavoriteUseCase,
@@ -37,7 +39,8 @@ public class FavoriteController {
                               FavoritePresenter favoritePresenter,
                               PersonRepository personRepository,
                               PlaceRepository placeRepository,
-                              EventRepository eventRepository) {
+                              EventRepository eventRepository,
+                              ServiceProviderRepository serviceProviderRepository) {
         this.favoriteUseCase = favoriteUseCase;
         this.unfavoriteUseCase = unfavoriteUseCase;
         this.listFavoritesUseCase = listFavoritesUseCase;
@@ -45,6 +48,7 @@ public class FavoriteController {
         this.personRepository = personRepository;
         this.placeRepository = placeRepository;
         this.eventRepository = eventRepository;
+        this.serviceProviderRepository = serviceProviderRepository;
     }
 
     @PostMapping("/{targetType}/{aliasName}")
@@ -84,6 +88,7 @@ public class FavoriteController {
             case PERSON -> personRepository.findIdByAliasName(aliasName).orElse(null);
             case PLACE -> placeRepository.findIdByAliasName(aliasName).orElse(null);
             case EVENT -> eventRepository.findIdByAliasName(aliasName).orElse(null);
+            case SERVICE_PROVIDER -> serviceProviderRepository.findByAliasName(aliasName).map(p -> p.getId()).orElse(null);
         };
     }
 }

@@ -16,7 +16,8 @@
     "favorites": "Favoritos",
     "categories": "Categorias",
     "products": "Mercado",
-    "announcements": "Anúncios"
+    "announcements": "Anúncios",
+    "serviceProviders": "Prestadores"
   },
   "auth": {
     "login": {
@@ -98,6 +99,10 @@
     }
   },
   "profile": {
+    "services": "Serviços",
+    "gallery": {
+      "title": "Galeria"
+    },
     "teeth": {
       "Review": "Avaliações",
       "Event": "Eventos",
@@ -106,7 +111,8 @@
       "Schedule": "Cronograma",
       "Announcement": "Anúncios",
       "Activity": "Atividades",
-      "Agenda": "Agenda"
+      "Agenda": "Agenda",
+      "Info": "Informações"
     },
     "header": {
       "open": "Aberto",
@@ -191,6 +197,7 @@
     "add": "Avaliar",
     "edit": "Editar avaliação",
     "recommend": "recomendam",
+    "reviews": "avaliações",
     "recommends": "Recomenda",
     "notRecommends": "Não recomenda",
     "averageSpent": "Gasto médio",
@@ -489,7 +496,8 @@
       "myEvents": "Meus Eventos",
       "myProducts": "Meus Itens",
       "myServices": "Meus Serviços",
-      "myAnnouncements": "Meus Anúncios"
+      "myAnnouncements": "Meus Anúncios",
+      "myServiceProvider": "Meu Perfil de Prestador de Serviços"
     },
     "status": {
       "active": "Ativo",
@@ -724,6 +732,9 @@
     "activitiesDesc": "Esportes, hobbies, lazer",
     "announcement": "Anúncio",
     "announcementDesc": "Ex: contrata-se, procura-se",
+    "serviceProvider": "Prestador de serviços",
+    "serviceProviderDesc": "Crie sua identidade como prestador de serviços.",
+    "serviceProviderCreate": "Criar agora",
     "comingSoon": "Em breve..."
   },
   "createAnnouncement": {
@@ -1036,7 +1047,10 @@
     "linkCopied": "Link copiado",
     "linkCopyError": "Erro ao copiar link.",
     "yes": "Sim",
-    "no": "Não"
+    "no": "Não",
+    "edit": "Editar",
+    "error": "Ocorreu um erro. Tente novamente.",
+    "noPhotos": "Nenhuma foto disponível."
   },
   "product": {
     "condition": {
@@ -1264,6 +1278,7 @@
       "profilePerson": "Perfil pessoal",
       "profilePlace": "Lugar",
       "profileEvent": "Evento",
+      "profileProfessional": "Perfil profissional",
       "profileSaveSuccess": "Perfil atualizado."
     }
   },
@@ -1381,5 +1396,50 @@
     "weekdays": "Seg–Sex",
     "weekend": "Fim de semana",
     "notSet": "Consultar disponibilidade"
+  },
+  "alias": {
+    "type": {
+      "SERVICE_PROVIDER": "Prestador de serviços"
+    }
+  },
+  "serviceProvider": {
+    "createCta": "Criar identidade profissional",
+    "noServices": "Nenhum serviço disponível.",
+    "create": {
+      "title": "Identidade profissional",
+      "subtitle": "Seu cartão de visita público como prestador de serviços.",
+      "success": "Perfil profissional criado!",
+      "alreadyExists": "Você já possui um perfil profissional."
+    },
+    "edit": {
+      "title": "Editar perfil profissional",
+      "saved": "Salvo com sucesso.",
+      "sectionBasicInfo": "Informações básicas",
+      "sectionTags": "Especialidades",
+      "sectionContact": "Contato",
+      "sectionLocation": "Localização",
+      "sectionGallery": "Galeria",
+      "sectionCategory": "Categoria",
+      "sectionExperience": "Experiência e Idiomas",
+      "sectionAvailability": "Disponibilidade",
+      "addPhoto": "Adicionar foto",
+      "photoSuccess": "Foto adicionada.",
+      "photoRemoved": "Foto removida.",
+      "photoError": "Erro ao atualizar foto."
+    },
+    "form": {
+      "aliasName": "Nome de usuário profissional",
+      "displayName": "Nome de exibição",
+      "description": "Descrição curta",
+      "about": "Sobre você",
+      "tags": "Especialidades",
+      "contactPhone": "Telefone / WhatsApp",
+      "contactEmail": "E-mail de contato",
+      "category": "Categoria",
+      "experienceYears": "Anos de experiência",
+      "languages": "Idiomas",
+      "availabilityNote": "Disponibilidade",
+      "responseTimeNote": "Tempo de resposta"
+    }
   }
 }

@@ -2,19 +2,19 @@
 
 /* ── Brand color tokens ── */
 :root {
-  --brand-orange:       #f99c57;
-  --brand-orange-bg:    #fff5ea;
-  --brand-orange-dark:  #c76b0a;
+  --brand-orange: #f99c57;
+  --brand-orange-bg: #fff5ea;
+  --brand-orange-dark: #c76b0a;
 
-  --brand-blue:         #4a90e2;
-  --brand-blue-bg:      #e8f0fb;
-  --brand-blue-dark:    #2563a8;
+  --brand-blue: #4a90e2;
+  --brand-blue-bg: #e8f0fb;
+  --brand-blue-dark: #2563a8;
 
-  --badge-green:        #2e7d32;
-  --badge-green-bg:     #e6f4ec;
+  --badge-green: #2e7d32;
+  --badge-green-bg: #e6f4ec;
 
-  --badge-amber:        #b8730a;
-  --badge-amber-bg:     #fff8e1;
+  --badge-amber: #b8730a;
+  --badge-amber-bg: #fff8e1;
 }
 
 html,
@@ -227,5 +227,30 @@ mat-expansion-panel {
 
 /* Block body scroll when image viewer is open. We toggle this class from the opener. */
 body.profile-image-open {
+  overflow: hidden !important;
+}
+
+/* ── Photo viewer dialog (photo-viewer.service.ts) ─────────── */
+.photo-viewer-panel {
+  padding: 0 !important;
+}
+
+.photo-viewer-panel .mat-mdc-dialog-surface {
+  background: #000 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.cdk-overlay-pane.photo-viewer-panel {
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+}
+
+body.photo-viewer-open {
   overflow: hidden !important;
 }

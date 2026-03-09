@@ -20,7 +20,6 @@ public record ServiceSummaryDTO(
         String mode,
         ServiceStatus status,
         String addressFormatted,
-        Integer experienceYears,
         String availabilityNote,
         Map<String, List<String>> availableSlots,
         Double reviewScore,

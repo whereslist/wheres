@@ -1,1 +1,8 @@
-<p>profile-neck works!</p>
+<div class="neck-body">
+  @if (title) {
+  <span class="neck-title">{{ title }}</span>
+  }
+  <div class="neck-content">
+    <ng-content></ng-content>
+  </div>
+</div>

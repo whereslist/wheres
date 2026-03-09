@@ -25,6 +25,7 @@ import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profi
 import { ReviewCardComponent } from '../../../review/ui/review-card/review-card.component';
 import { RatingSnippetComponent } from '../../../review/ui/rating-snippet/rating-snippet.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { TagListComponent } from '../../../shared/ui/tag-list/tag-list.component';
 
 @Component({
   selector: 'app-profile-place',
@@ -36,7 +37,8 @@ import { TranslateModule } from '@ngx-translate/core';
     ProductCardComponent,
     ServiceCardComponent,
     AnnouncementCardComponent,
-    TranslateModule
+    TranslateModule,
+    TagListComponent
   ],
   templateUrl: './profile-place.component.html',
   styleUrl: './profile-place.component.css'
@@ -69,7 +71,7 @@ export class ProfilePlaceComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Review, ProfileTooth.Event, ProfileTooth.Item, ProfileTooth.Service, ProfileTooth.Announcement],
+    panels: [ProfileTooth.Review, ProfileTooth.Service, ProfileTooth.Item, ProfileTooth.Event, ProfileTooth.Announcement, ProfileTooth.Info],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,

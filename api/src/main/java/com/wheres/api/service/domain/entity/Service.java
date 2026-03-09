@@ -57,7 +57,6 @@ public class Service {
 
     private Instant createdAt;
     private Instant updatedAt;
-    private Integer experienceYears;
     private Integer sessionDurationMinutes;
     private boolean negotiable;
 
@@ -90,7 +89,6 @@ public class Service {
             List<String> photoUrls,
             Instant createdAt,
             Instant updatedAt,
-            Integer experienceYears,
             Integer sessionDurationMinutes,
             boolean negotiable,
             String availabilityNote,
@@ -123,7 +121,6 @@ public class Service {
         this.photoUrls = photoUrls != null ? photoUrls : List.of();
         this.createdAt = createdAt != null ? createdAt : Instant.now();
         this.updatedAt = updatedAt != null ? updatedAt : this.createdAt;
-        this.experienceYears = experienceYears;
         this.sessionDurationMinutes = sessionDurationMinutes;
         this.negotiable = negotiable;
         this.availabilityNote = availabilityNote;

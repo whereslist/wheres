@@ -16,9 +16,10 @@ import { WeeklyAvailabilityPickerComponent, slotsToSlotsBitmask } from '../../..
 import { CategoryService } from '../../../category/data-access/category.service';
 import { PersonService } from '../../../person/data-access/person.service';
 import { PlaceService } from '../../../place/data-access/place.service';
-import { EventService } from '../../../event/data-access/event.service';
 import { PlaceResponse } from '../../../place/data-access/place-response';
-import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
+import { ServiceProviderApiService } from '../../../service-provider/data-access/service-provider-api.service';
+import { ServiceProviderProfileResponse } from '../../../service-provider/data-access/model/service-provider.model';
+import { NavigationService } from '../../../shared/data-access/navigation.service';
 
 @Component({
   selector: 'app-service-edit',
@@ -42,7 +43,8 @@ export class ServiceEditComponent implements OnInit {
   private categoryService = inject(CategoryService);
   private personService = inject(PersonService);
   private placeService = inject(PlaceService);
-  private eventService = inject(EventService);
+  private serviceProviderApi = inject(ServiceProviderApiService);
+  private navigationService = inject(NavigationService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private snackBar = inject(MatSnackBar);
@@ -80,7 +82,7 @@ export class ServiceEditComponent implements OnInit {
   // ── Section: Perfil público ───────────────────────────────────────────────
   personAliasName = signal<string | null>(null);
   availablePlaces = signal<PlaceResponse[]>([]);
-  availableEvents = signal<EventProfileResponse[]>([]);
+  availableServiceProviderProfiles = signal<ServiceProviderProfileResponse[]>([]);
   selectedOwnerAlias = signal<string | null>(null);
   isSavingOwnerAlias = signal(false);
 
@@ -110,8 +112,10 @@ export class ServiceEditComponent implements OnInit {
     this.placeService.getPlacesByPlaceOwner().subscribe({
       next: (places) => this.availablePlaces.set(places)
     });
-    this.eventService.getEventsByOwner().subscribe({
-      next: (events) => this.availableEvents.set(events)
+    this.serviceProviderApi.getMe().subscribe({
+      next: (profile) => {
+        if (profile) this.availableServiceProviderProfiles.set([profile]);
+      }
     });
   }
 
@@ -145,7 +149,7 @@ export class ServiceEditComponent implements OnInit {
   }
 
   onBack(): void {
-    this.router.navigate(['/s', this.slug]);
+    this.navigationService.back();
   }
 
   // ── Section: Categoria ────────────────────────────────────────────────────
@@ -217,14 +221,6 @@ export class ServiceEditComponent implements OnInit {
           validators: [{ type: 'required' }],
         },
         {
-          name: 'experienceYears',
-          type: 'number',
-          label: this.translate.instant('service.form.experienceYears'),
-          appearance: 'fill',
-          iconPrefix: 'workspace_premium',
-          validators: [{ type: 'min', value: 0 }, { type: 'max', value: 100 }],
-        },
-        {
           name: 'sessionDurationMinutes',
           type: 'number',
           label: this.translate.instant('service.form.sessionDurationMinutes'),
@@ -242,7 +238,6 @@ export class ServiceEditComponent implements OnInit {
     return {
       priceUnit: s.priceUnit ?? 'HOURLY',
       mode: s.mode ?? 'ON_SITE',
-      experienceYears: s.experienceYears ?? null,
       sessionDurationMinutes: s.sessionDurationMinutes ?? null,
     };
   }
@@ -251,7 +246,6 @@ export class ServiceEditComponent implements OnInit {
     const dto: UpdateServiceDto = {
       priceUnit: data.priceUnit,
       mode: data.mode || 'ON_SITE',
-      experienceYears: data.experienceYears != null && data.experienceYears !== '' ? Number(data.experienceYears) : undefined,
       sessionDurationMinutes: data.sessionDurationMinutes != null && data.sessionDurationMinutes !== '' ? Number(data.sessionDurationMinutes) : undefined,
     };
     return this.serviceApiService.update(this.slug, dto).pipe(

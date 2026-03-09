@@ -26,15 +26,16 @@
   font-weight: var(--btn-font-weight, 500);
 }
 
+
 :host .button-text-wrapper {
   margin-left: 6px;
-}
-:host:has(.button-text-wrapper) mat-icon {
-  margin-right: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
 }
 
-:host .mat-mdc-button-persistent-ripple::before {
-  background-color: var(--btn-bg-hover-color, transparent) !important;
+:host:has(.button-text-wrapper) mat-icon {
+  margin-right: 0;
 }
 
 :host a.active-link {

@@ -20,7 +20,11 @@ public enum AliasType {
     /**
      * Represents the alias of an event.
      */
-    EVENT("EV");
+    EVENT("EV"),
+    /**
+     * Represents the alias of a service provider profile.
+     */
+    SERVICE_PROVIDER("SP");
 
     private final String value;
 

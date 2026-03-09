@@ -1,0 +1,90 @@
+<app-profile [fetchData]="fetchData" [config]="profileConfig">
+
+  @if (isOwner()) {
+  <a extraButton class="pro-edit-btn" [routerLink]="['/', profileState.data()?.aliasName, 'edit']">
+    {{ 'common.edit' | translate }}
+  </a>
+  }
+
+  @if (profileState.data()?.galleryUrls?.length) {
+  <div galleryContent>
+    <!-- Hidden gallery — viewer-only mode, zoom triggered by grid thumbnail clicks -->
+    <app-photo-gallery #portfolioGallery [photos]="profileState.data()!.galleryUrls" [viewerOnly]="true"
+      [showThumbnails]="false" [alt]="profileState.data()?.profile?.name ?? ''">
+    </app-photo-gallery>
+
+    <app-profile-neck [title]="'profile.gallery.title' | translate">
+      <div class="neck-gallery">
+        @for (photo of profileState.data()!.galleryUrls; track photo; let i = $index) {
+        <button class="neck-gallery-item" (click)="openGallery(i)" type="button">
+          <img class="neck-gallery-photo" [src]="photo" alt="Portfolio" loading="lazy">
+        </button>
+        }
+      </div>
+    </app-profile-neck>
+  </div>
+  }
+
+  <div panelContent>
+    @switch (profileState.activePanel()) {
+
+    @case (ProfileTooth.Service) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Service" [fetchDataFn]="fetchServicesFn">
+      <ng-template #item let-service>
+        <app-service-card [service]="service"></app-service-card>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
+
+    @case (ProfileTooth.Review) {
+    <div class="reviews-preview">
+      <div class="reviews-header">
+        @if (profileState.isLoggedIn()) {
+        <button mat-stroked-button class="review-btn" (click)="openReviewModal()">
+          <mat-icon>rate_review</mat-icon>
+          {{ (currentUserReview() ? 'review.edit' : 'review.add') | translate }}
+        </button>
+        }
+      </div>
+      <app-rating-snippet [reviewSummary]="profileState.data()?.reviewSummary"
+        [onBarClick]="navigateToReviewsWithFilter.bind(this)"></app-rating-snippet>
+      @if (reviewsLoading() && previewReviews().length === 0) {
+      <div class="reviews-loading">
+        <span>{{ 'review.loading' | translate }}</span>
+      </div>
+      } @else if (previewReviews().length === 0) {
+      <div class="reviews-empty">
+        <span>{{ 'review.empty' | translate }}</span>
+      </div>
+      }
+      @for (review of previewReviews(); track review.id) {
+      <app-review-card [review]="review"></app-review-card>
+      }
+      @if (totalReviews() > REVIEW_PREVIEW_COUNT) {
+      <button class="see-all-reviews" (click)="navigateToAllReviews()">
+        {{ 'review.seeAll' | translate:{ count: totalReviews() } }} &rarr;
+      </button>
+      }
+    </div>
+    }
+
+    @case (ProfileTooth.Info) {
+    <div class="pro-info">
+      @if (profileState.data()?.about) {
+      <p class="pro-info-about">{{ profileState.data()!.about }}</p>
+      } @else if (profileState.data()?.profile?.description) {
+      <p class="pro-info-about">{{ profileState.data()!.profile.description }}</p>
+      }
+      @if (profileState.data()?.addressFormatted) {
+      <div class="pro-info-row">
+        <mat-icon>location_on</mat-icon>
+        <span>{{ profileState.data()!.addressFormatted }}</span>
+      </div>
+      }
+    </div>
+    }
+
+    }
+  </div>
+
+</app-profile>

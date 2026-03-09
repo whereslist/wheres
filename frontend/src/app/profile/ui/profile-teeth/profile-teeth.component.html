@@ -1,11 +1,8 @@
 <section class="panel-container">
   @for (panel of panels; track panel) {
-    <button
-      class="button-panel"
-      (click)="onPanelSelected(panel)"
-      [ngClass]="{'button-panel active': activePanel === panel}"
-      mat-flat-button>
-      {{ 'profile.teeth.' + panel | translate }}
-    </button>
+  <button class="button-panel" (click)="onPanelSelected(panel)"
+    [ngClass]="{'button-panel active': activePanel === panel}" mat-flat-button>
+    {{ 'profile.teeth.' + panel | translate }}
+  </button>
   }
 </section>

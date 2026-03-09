@@ -155,7 +155,7 @@ export class UpdateEventComponent implements OnInit {
   // === Lifecycle ===
 
   ngOnInit(): void {
-    const aliasName = this.route.snapshot.paramMap.get('id');
+    const aliasName = this.route.snapshot.paramMap.get('aliasName');
     if (aliasName) {
       this.loadEvent(aliasName);
     } else {

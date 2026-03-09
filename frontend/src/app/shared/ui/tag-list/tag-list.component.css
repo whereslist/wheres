@@ -1,0 +1,16 @@
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.tag-item {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  background: var(--color-surface, #f4f4f5);
+  border-radius: 6px;
+  line-height: 1;
+  color: inherit;
+}

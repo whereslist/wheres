@@ -2,7 +2,7 @@ import { NewAddressDto } from '../../../address/data-access/model/new-address.dt
 
 export type ServiceStatus = 'ACTIVE' | 'PAUSED';
 export type ServicePriceUnit = 'TOTAL' | 'HOURLY' | 'DAILY' | 'MONTHLY' | 'PER_SESSION';
-export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT';
+export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT' | 'SERVICE_PROVIDER';
 export type ServiceMode = 'REMOTE' | 'ON_SITE' | 'BOTH';
 
 export interface ReviewSummaryDto {

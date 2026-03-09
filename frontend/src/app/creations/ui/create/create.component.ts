@@ -1,7 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { NavigationService } from "../../../shared/data-access/navigation.service";
 import { MatIconModule } from "@angular/material/icon";
 import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { ServiceProviderApiService } from "../../../service-provider/data-access/service-provider-api.service";
 
 type Option = {
   value: string;
@@ -15,14 +17,23 @@ type Option = {
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
-  imports: [MatIconModule, TranslateModule],
+  imports: [MatIconModule, TranslateModule, RouterLink],
   styleUrls: ['./create.component.css']
 })
-export class CreateComponent {
+export class CreateComponent implements OnInit {
   private navigationService = inject(NavigationService);
   private translate = inject(TranslateService);
+  private serviceProviderApi = inject(ServiceProviderApiService);
 
   selected: string | null = null;
+  hasServiceProviderProfile = signal<boolean>(false);
+
+  ngOnInit(): void {
+    this.serviceProviderApi.getMe().subscribe({
+      next: (profile) => this.hasServiceProviderProfile.set(!!profile),
+      error: () => this.hasServiceProviderProfile.set(false),
+    });
+  }
 
   get options(): Option[] {
     return [

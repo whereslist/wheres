@@ -38,6 +38,12 @@ public class JpaReviewRepository implements ReviewRepository {
     }
 
     @Override
+    public Page<Review> findByServiceProviderAliasName(String aliasName, Integer rating, Pageable pageable) {
+        return springDataReviewRepository.findByServiceProviderAliasName(aliasName, rating, pageable)
+                .map(reviewMapper::toDomain);
+    }
+
+    @Override
     public List<Review> findByReviewerAliasNames(Set<String> aliasNames, int limit) {
         if (aliasNames == null || aliasNames.isEmpty()) return List.of();
         return springDataReviewRepository

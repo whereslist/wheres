@@ -164,4 +164,15 @@ public record SearchResult(
                 null, null, null, null, null, null, null, null, null, null, null,
                 announcementType, announcementStatus, expiresAt, createdAt);
     }
+
+    public static SearchResult forServiceProviderProfile(String aliasName, String photoUrl, String name,
+                                                       String description, Float rating) {
+        return new SearchResult("service_provider", aliasName, null, photoUrl, name, description,
+                null, null, null, rating, null, null, null, null, null, null,
+                null, null, null, null, null, null,
+                null, null, null, null,
+                null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
+                null, null, null, null);
+    }
 }

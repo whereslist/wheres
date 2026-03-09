@@ -11,10 +11,22 @@ import { TranslateModule } from '@ngx-translate/core';
     DecimalPipe
   ],
   templateUrl: './summary-review.component.html',
-  styleUrl: './summary-review.component.css'
+  styleUrls: ['./summary-review.component.css']
 })
 export class SummaryReviewComponent {
-  @Input() data: any;
+  private _data: any;
+
+  @Input()
+  public set data(value: any) {
+    this._data = value || {};
+    if (!this._data.reviewSummary) {
+      this._data.reviewSummary = { reviewsQuantity: 0, score: null };
+    }
+  }
+
+  public get data(): any {
+    return this._data;
+  }
   @Input() compact = false;
   @Output() clicked = new EventEmitter<void>();
 

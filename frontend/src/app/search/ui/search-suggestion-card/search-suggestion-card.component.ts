@@ -24,7 +24,7 @@ export class SearchSuggestionCardComponent {
       case 'person':
       case 'persons': return 'person';
       case 'service':
-      case 'services': return 'handshake';
+      case 'services': return ' explore_outlined ';
       case 'product':
       case 'products': return 'shopping_bag';
       case 'announcement':

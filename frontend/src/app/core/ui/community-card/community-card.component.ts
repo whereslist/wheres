@@ -20,11 +20,12 @@ export class CommunityCardComponent {
     get typeIcon(): string {
         switch (this.item.type) {
             case 'PRODUCT': return 'inventory_2';
-            case 'SERVICE': return 'handshake';
+            case 'SERVICE': return ' explore_outlined ';
             case 'EVENT': return 'event';
             case 'PLACE': return 'place';
             case 'REVIEW': return 'star';
             case 'AGENDA_ITEM': return 'calendar_today';
+            case 'ANNOUNCEMENT': return 'campaign';
             default: return 'circle';
         }
     }
@@ -37,6 +38,7 @@ export class CommunityCardComponent {
             case 'PLACE': return '#2e7d32';
             case 'REVIEW': return '#f9a825';
             case 'AGENDA_ITEM': return '#43a047';
+            case 'ANNOUNCEMENT': return '#c62828';
             default: return '#757575';
         }
     }
@@ -49,6 +51,7 @@ export class CommunityCardComponent {
             case 'PLACE': return 'linear-gradient(135deg, #e8f5e9, #c8e6c9)';
             case 'REVIEW': return 'linear-gradient(135deg, #fffde7, #fff9c4)';
             case 'AGENDA_ITEM': return 'linear-gradient(135deg, #e8f5e9, #c8e6c9)';
+            case 'ANNOUNCEMENT': return 'linear-gradient(135deg, #ffebee, #ffcdd2)';
             default: return 'linear-gradient(135deg, #f5f5f5, #eeeeee)';
         }
     }

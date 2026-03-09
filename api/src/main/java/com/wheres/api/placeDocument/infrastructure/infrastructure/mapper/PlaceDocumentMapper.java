@@ -34,6 +34,7 @@ public interface PlaceDocumentMapper {
     @Mapping(source = "place.placeFilter.nature", target = "nature")
     @Mapping(source = "place.placeFilter.residence", target = "residence")
     @Mapping(source = "place.placeFilter.publicSpace", target = "publicSpace")
+    @Mapping(source = "place.tags", target = "tags")
     @Mapping(source = "place", target = "latitude", qualifiedByName = "mapLatitude")
     @Mapping(source = "place", target = "longitude", qualifiedByName = "mapLongitude")
     PlaceDocument toDocument(Place place, Long followerCount);
