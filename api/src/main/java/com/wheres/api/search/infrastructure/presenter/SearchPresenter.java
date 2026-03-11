@@ -4,10 +4,14 @@ import com.wheres.api.search.application.dto.GeneralResponseDTO;
 import com.wheres.api.search.application.dto.PlaceDocumentResponseDTO;
 import com.wheres.api.search.application.dto.SearchGeneralResponseDTO;
 import com.wheres.api.search.application.dto.SearchPlacesResponseDTO;
+import com.wheres.api.search.application.dto.SearchEventsResponseDTO;
+import com.wheres.api.search.application.dto.EventDocumentResponseDTO;
+import com.wheres.api.search.domain.entity.SearchEventResult;
 import com.wheres.api.search.domain.entity.SearchPlaceResult;
 import com.wheres.api.search.domain.entity.SearchPlacesResults;
 import com.wheres.api.search.domain.entity.SearchResult;
 import com.wheres.api.search.domain.entity.SearchResults;
+import com.wheres.api.search.domain.entity.SearchEventsResults;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.stereotype.Component;
 
@@ -170,6 +174,23 @@ public class SearchPresenter {
 
     private PlaceDocumentResponseDTO toPlaceDocumentDTO(SearchPlaceResult result) {
         return new PlaceDocumentResponseDTO(
+                result.aliasName(),
+                result.name(),
+                result.address(),
+                generateSecurePhotoUrl(result.photoUrl())
+        );
+    }
+
+    public SearchEventsResponseDTO toEventsDTO(SearchEventsResults results) {
+        List<EventDocumentResponseDTO> presentableResults = results.results()
+                .stream()
+                .map(this::toEventDocumentDTO)
+                .toList();
+        return new SearchEventsResponseDTO(presentableResults, results.totalHits());
+    }
+
+    private EventDocumentResponseDTO toEventDocumentDTO(SearchEventResult result) {
+        return new EventDocumentResponseDTO(
                 result.aliasName(),
                 result.name(),
                 result.address(),

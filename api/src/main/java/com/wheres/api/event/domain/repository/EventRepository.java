@@ -62,6 +62,16 @@ public interface EventRepository {
      * Lists events by owner account ID.
      */
     List<Event> findByOwnerAccountId(UUID ownerAccountId);
+    
+    /**
+     * Page-enabled variant to list events by owner account id.
+     */
+    org.springframework.data.domain.Page<Event> findByOwnerAccountId(java.util.UUID ownerAccountId, org.springframework.data.domain.Pageable pageable);
+
+    /**
+     * List events that are listed/public for a given owner alias (place or person alias fallback).
+     */
+    org.springframework.data.domain.Page<Event> findListedByOwnerAliasName(String ownerAliasName, org.springframework.data.domain.Pageable pageable);
 
     /**
      * Finds multiple events by their alias names in a single batch query.

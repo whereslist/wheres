@@ -4,6 +4,7 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.announcement.domain.entity.Announcement;
 import com.wheres.api.announcementDocument.domain.entity.AnnouncementDocument;
 import org.springframework.stereotype.Component;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -19,10 +20,14 @@ public class AnnouncementDocumentMapper {
 
         Double latitude = null;
         Double longitude = null;
+        GeoPoint location = null;
         Address eff = announcement.getEffectiveAddress();
         if (eff != null) {
             if (eff.getLatitude() != null) latitude = eff.getLatitude().doubleValue();
             if (eff.getLongitude() != null) longitude = eff.getLongitude().doubleValue();
+            if (eff.getLatitude() != null && eff.getLongitude() != null) {
+                location = new GeoPoint(eff.getLatitude().doubleValue(), eff.getLongitude().doubleValue());
+            }
         }
 
         return new AnnouncementDocument(
@@ -38,7 +43,8 @@ public class AnnouncementDocumentMapper {
                 latitude,
                 longitude,
                 formatInstant(announcement.getExpiresAt()),
-                formatInstant(announcement.getCreatedAt())
+                formatInstant(announcement.getCreatedAt()),
+                location
         );
     }
 

@@ -36,28 +36,29 @@ public class ServiceProviderPresenter {
                 : profile.getGalleryUrls().stream().map(this::resolvePhotoUrl).toList();
 
         return new ServiceProviderResponseDTO(
-                profile.getAliasName(),
-                profile.getName(),
-                profile.getDescription(),
-                profile.getAbout(),
-                categoryName,
-                profile.getTags(),
-                galleryUrls,
-                photoUrl,
-                profile.getContactPhone(),
-                profile.getContactEmail(),
-                addressDto,
-                profile.getExperienceYears(),
-                profile.getLanguages(),
-                profile.getSocialLinks(),
-                profile.getAvailabilityNote(),
-                profile.getResponseTimeNote(),
-                profile.getVerified(),
-                reviewSummary,
-                isFollowing,
-                isFavorite,
-                followersCount,
-                profile.getCreatedAt()
+            profile.getAliasName(),
+            profile.getName(),
+            profile.getDescription(),
+            profile.getAbout(),
+            categoryName,
+            profile.getTags(),
+            galleryUrls,
+            photoUrl,
+            profile.getContactPhone(),
+            profile.getContactEmail(),
+            addressDto,
+            profile.getExperienceYears(),
+            profile.getStartingPrice(),
+            profile.getLanguages(),
+            profile.getSocialLinks(),
+            profile.getAvailabilityNote(),
+            profile.getResponseTimeNote(),
+            profile.getVerified(),
+            reviewSummary,
+            isFollowing,
+            isFavorite,
+            followersCount,
+            profile.getCreatedAt()
         );
     }
 
@@ -89,7 +90,7 @@ public class ServiceProviderPresenter {
 
         return new AddressResponseDTO(
                 address.getId(),
-                address.getFormattedAddress(),
+                address.getDisplayAddressOrFallback(),
                 address.getLatitude(),
                 address.getLongitude(),
                 address.getNumber(),

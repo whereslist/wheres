@@ -11,7 +11,7 @@ import { CreateProductDto, Furnished, ProductCategory } from '../../data-access/
 import { CountryService } from '../../../country/data-access/country.service';
 import { RegionService } from '../../../region/data-access/region.service';
 import { LocationSearchService } from '../../../address/data-access/location-search.service';
-import type { LocationResult } from '../../../address/data-access/model/location-result';
+import { GeocodingService } from '../../../geocoding/data-access/geocoding.service';
 
 @Component({
   selector: 'app-product-create',
@@ -23,6 +23,7 @@ export class ProductCreateComponent {
 
   private countryService = inject(CountryService);
   private regionService = inject(RegionService);
+  private geocodingService = inject(GeocodingService);
   private locationSearchService = inject(LocationSearchService);
   private translate = inject(TranslateService);
   private productService = inject(ProductService);
@@ -46,7 +47,6 @@ export class ProductCreateComponent {
           label: this.translate.instant('product.form.title'),
           iconPrefix: 'label',
           appearance: 'fill',
-          hideLabel: true,
           validators: [{ type: 'required' }, { type: 'maxLength', value: 100 }],
           hintNumber: 100,
         },
@@ -221,7 +221,6 @@ export class ProductCreateComponent {
           label: this.translate.instant('product.form.description'),
           iconPrefix: 'notes',
           appearance: 'fill',
-          hideLabel: true,
           rows: 2,
           validators: [{ type: 'maxLength', value: 150 }],
           hintNumber: 150,
@@ -232,8 +231,32 @@ export class ProductCreateComponent {
           label: this.translate.instant('product.form.additionalInfo'),
           iconPrefix: 'info_outline',
           appearance: 'fill',
-          hideLabel: true,
           rows: 4,
+        },
+        {
+          name: 'locationMode',
+          type: 'toggle-group',
+          label: this.translate.instant('locationSelector.modeLabel'),
+          defaultValue: 'address',
+          options: [
+            { value: 'address', label: this.translate.instant('locationSelector.modeAddress') },
+            { value: 'place', label: this.translate.instant('locationSelector.modePlace') },
+          ],
+        },
+        {
+          name: 'place',
+          type: 'autocomplete',
+          label: this.translate.instant('locationSelector.placeFieldLabel'),
+          iconPrefix: 'store',
+          appearance: 'fill',
+          placeholder: this.translate.instant('locationSelector.placeFieldPlaceholder'),
+          dataSource: {
+            type: 'remote-search',
+            search: (query: string) => this.locationSearchService.searchRegisteredPlaces(query),
+          },
+          trackBy: 'placeAliasName',
+          displayBy: 'fullAddress',
+          showWhen: { field: 'locationMode', value: 'place' }
         },
         {
           name: 'country',
@@ -242,7 +265,8 @@ export class ProductCreateComponent {
           iconPrefix: 'flag',
           appearance: 'fill',
           row: 'location-row',
-          dataSource: { type: 'remote', load: () => this.countryService.list() },
+          showWhen: { field: 'locationMode', value: 'address' },
+          dataSource: { type: 'remote', load: () => this.countryService.listSupportedForLocation() },
           trackBy: 'countryCode',
           displayBy: 'name',
           hintText: this.translate.instant('createPlace.locationHint'),
@@ -254,7 +278,7 @@ export class ProductCreateComponent {
           iconPrefix: 'map',
           appearance: 'fill',
           row: 'location-row',
-          disabled: true,
+          showWhen: { field: 'locationMode', value: 'address' },
           dependsOn: 'country',
           dataSource: {
             type: 'remote',
@@ -269,43 +293,39 @@ export class ProductCreateComponent {
         },
         {
           name: 'location',
-          type: 'autocomplete',
+          type: 'text',
           label: this.translate.instant('product.form.location'),
           iconPrefix: 'place',
           appearance: 'fill',
-          disabled: true,
-          dependsOn: ['country', 'region'],
+          showWhen: { field: 'locationMode', value: 'address' },
           placeholder: this.translate.instant('product.form.locationPlaceholder'),
+          validators: [{ type: 'maxLength', value: 150 }],
+          hintNumber: 150,
+        },
+        {
+          name: 'locationData',
+          type: 'text',
+          label: 'locationData',
+          hide: true
+        },
+        {
+          name: 'locationPicker',
+          type: 'map',
+          label: this.translate.instant('createPlace.findOnMap'),
+          showWhen: { field: 'locationMode', value: 'address' },
           dataSource: {
-            type: 'remote-search',
-            search: (query: string, deps?: { [key: string]: any }) => {
-              const countryCodeAlpha2 = deps?.['country']?.countryCodeAlpha2;
-              const regionShortCode = deps?.['region']?.regionShortCode;
-              return this.locationSearchService.searchUnified(query, countryCodeAlpha2, regionShortCode);
-            },
+            type: 'reverse-geocode',
+            search: (lng: number, lat: number) =>
+              this.geocodingService.reverseGeocoding(
+                lng, lat,
+                undefined,
+                'country,region,postcode,district,place,locality,neighborhood,street,address',
+                this.locationSearchService.getLanguage()
+              )
           },
-          trackBy: 'fullAddress',
-          displayBy: 'fullAddress',
-        },
-        {
-          name: 'contactPhone',
-          type: 'text',
-          label: this.translate.instant('product.form.contactPhone'),
-          iconPrefix: 'phone',
-          appearance: 'fill',
-          hideLabel: true,
-          validators: [{ type: 'maxLength', value: 50 }],
-          hintNumber: 50,
-        },
-        {
-          name: 'contactEmail',
-          type: 'text',
-          label: this.translate.instant('product.form.contactEmail'),
-          iconPrefix: 'email',
-          appearance: 'fill',
-          hideLabel: true,
-          validators: [{ type: 'maxLength', value: 255 }, { type: 'email' }],
-          hintNumber: 255,
+          mapUpdateFields: {
+            fullAddress: 'locationData',
+          }
         },
         {
           name: 'showSeller',
@@ -338,22 +358,67 @@ export class ProductCreateComponent {
   };
 
   private transformFormData(data: any): CreateProductDto {
-    const location: LocationResult | null = data?.location ?? null;
-    let placeAliasName: string | undefined;
+    const locationMode = data?.locationMode === 'place' ? 'place' : 'address';
+    if (locationMode === 'place') {
+      const selectedPlace = data?.place;
+      if (!selectedPlace || typeof selectedPlace !== 'object' || !selectedPlace.isPlace || !selectedPlace.placeAliasName) {
+        throw new Error(this.translate.instant('locationSelector.selectValidPlace'));
+      }
+
+      const priceAmount = data.priceAmount != null && String(data.priceAmount).trim() !== ''
+        ? Number(data.priceAmount)
+        : null;
+
+      return {
+        title: data.title,
+        description: data.description || undefined,
+        additionalInfo: data.additionalInfo || undefined,
+        price: !data.negotiable && priceAmount != null
+          ? { price: priceAmount, currency: data.priceCurrency || 'USD' }
+          : undefined,
+        type: data.type || 'SALE',
+        priceUnit: data.type === 'RENT' ? (data.priceUnit || 'MONTHLY') : undefined,
+        category: (data.category || 'GENERAL') as ProductCategory,
+        condition: data.category === 'REAL_ESTATE' ? undefined : (data.condition || 'USED'),
+        deliveryType: data.category === 'REAL_ESTATE' ? undefined : (data.deliveryType || 'PICKUP'),
+        bedrooms: data.category === 'REAL_ESTATE' && data.bedrooms != null ? Number(data.bedrooms) : undefined,
+        bathrooms: data.category === 'REAL_ESTATE' && data.bathrooms != null ? Number(data.bathrooms) : undefined,
+        areaM2: data.category === 'REAL_ESTATE' && data.areaM2 != null ? Number(data.areaM2) : undefined,
+        parkingSpots: data.category === 'REAL_ESTATE' && data.parkingSpots != null ? Number(data.parkingSpots) : undefined,
+        furnished: data.category === 'REAL_ESTATE' && data.furnished ? data.furnished as Furnished : undefined,
+        petFriendly: data.category === 'REAL_ESTATE' ? (data.petFriendly ?? false) : undefined,
+        vehicleYear: data.category === 'VEHICLES' && data.vehicleYear != null ? Number(data.vehicleYear) : undefined,
+        mileageKm: data.category === 'VEHICLES' && data.mileageKm != null ? Number(data.mileageKm) : undefined,
+        placeAliasName: selectedPlace.placeAliasName,
+        contactPhone: data.contactPhone || undefined,
+        contactEmail: data.contactEmail || undefined,
+        showSeller: data.showSeller ?? true,
+        listedOnProfile: data.listedOnProfile ?? true,
+        photoUrls: [],
+      };
+    }
+
+    const countryCode = data?.country?.countryCode;
+    const regionCode = data?.region?.regionCode;
+    const displayAddress = typeof data?.location === 'string' ? data.location.trim() : '';
+    const locationData = data?.locationData;
     let addressDto: any | undefined;
 
-    if (location && typeof location === 'object') {
-      if (location.isPlace && location.placeAliasName) {
-        placeAliasName = location.placeAliasName;
-      } else if (location.geocodingData) {
-        addressDto = this.locationSearchService.buildAddressDto(
-          location.geocodingData, data?.country?.countryCode, data?.region?.regionShortCode
-        );
-      } else if ((location as any).featureType) {
-        addressDto = this.locationSearchService.buildAddressDto(
-          location as any, data?.country?.countryCode, data?.region?.regionShortCode
-        );
-      }
+    if (!countryCode || !regionCode || !displayAddress) {
+      throw new Error(this.translate.instant('product.form.selectValidLocation'));
+    }
+
+    if (locationData && typeof locationData === 'object' && (locationData as any).featureType) {
+      addressDto = this.locationSearchService.buildAddressDto(
+        locationData,
+        countryCode,
+        regionCode,
+        displayAddress
+      );
+    }
+
+    if (!addressDto) {
+      throw new Error(this.translate.instant('product.form.selectValidLocation'));
     }
 
     const priceAmount = data.priceAmount != null && String(data.priceAmount).trim() !== ''
@@ -382,7 +447,6 @@ export class ProductCreateComponent {
       // Vehicle fields
       vehicleYear: data.category === 'VEHICLES' && data.vehicleYear != null ? Number(data.vehicleYear) : undefined,
       mileageKm: data.category === 'VEHICLES' && data.mileageKm != null ? Number(data.mileageKm) : undefined,
-      placeAliasName,
       address: addressDto,
       contactPhone: data.contactPhone || undefined,
       contactEmail: data.contactEmail || undefined,

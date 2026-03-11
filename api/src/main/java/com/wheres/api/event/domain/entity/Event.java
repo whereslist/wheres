@@ -2,6 +2,7 @@ package com.wheres.api.event.domain.entity;
 
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.domain.entity.Alias;
+import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.event.domain.model.EventStatus;
 import com.wheres.api.event.domain.model.EventType;
 import com.wheres.api.event.domain.model.VinculationMode;
@@ -38,6 +39,7 @@ public class Event implements Serializable {
     private UUID id;
     private Profile profile;
     private Alias alias;
+    private Alias ownerAlias;
     private UUID ownerAccountId;
     private LocalDateTime startDate;
     private LocalDateTime endDate;
@@ -48,6 +50,10 @@ public class Event implements Serializable {
     private Place place;
     /** Address for events not linked to a registered Place */
     private Address address;
+
+    /** Whether the event should be listed on the public profile of its owner alias. */
+    @Builder.Default
+    private boolean listedOnProfile = true;
 
     private java.util.List<String> tags = new java.util.ArrayList<>();
 
@@ -250,15 +256,27 @@ public class Event implements Serializable {
         return place != null ? place.getAliasName() : null;
     }
 
+    public String getOwnerAliasName() {
+        return ownerAlias != null ? ownerAlias.getAliasName() : null;
+    }
+
+    public AliasType getOwnerAliasType() {
+        return ownerAlias != null ? ownerAlias.getAliasType() : null;
+    }
+
+    public void setOwnerAlias(Alias ownerAlias) {
+        this.ownerAlias = ownerAlias;
+    }
+
     /**
      * Gets the formatted address from the associated place or the event's own address.
      */
     public String getAddressFormatted() {
         if (place != null && place.getAddress() != null) {
-            return place.getAddress().getFormattedAddress();
+            return place.getAddress().getDisplayAddressOrFallback();
         }
         if (address != null) {
-            return address.getFormattedAddress();
+            return address.getDisplayAddressOrFallback();
         }
         return null;
     }

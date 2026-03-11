@@ -81,10 +81,16 @@ public class UpdateAnnouncementUseCase {
             Place place = dto.placeId() != null
                     ? placeRepository.findById(dto.placeId()).orElse(null)
                     : placeRepository.findByAliasName(dto.placeAliasName()).orElse(null);
-            if (place != null) {
-                announcement.setPlace(place);
-                announcement.setAddress(null);
+            if (place == null) {
+                throw new IllegalArgumentException("Selected place was not found");
             }
+            if (place.getEffectiveAddress() == null
+                    || place.getEffectiveAddress().getLatitude() == null
+                    || place.getEffectiveAddress().getLongitude() == null) {
+                throw new IllegalArgumentException("Selected place does not have valid coordinates");
+            }
+            announcement.setPlace(place);
+            announcement.setAddress(null);
         } else if (dto.address() != null) {
             Address addr = findOrCreateAddressUseCase.execute(dto.address());
             announcement.setAddress(addr);

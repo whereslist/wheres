@@ -3,6 +3,8 @@ package com.wheres.api.announcementDocument.domain.entity;
 import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.Document;
+import org.springframework.data.elasticsearch.annotations.GeoPointField;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 import java.util.UUID;
 
@@ -28,4 +30,6 @@ public class AnnouncementDocument {
     private Double longitude;
     private String expiresAt;
     private String createdAt;
+    @GeoPointField
+    private GeoPoint location;
 }

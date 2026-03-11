@@ -43,15 +43,15 @@ public class AddressEntity {
     private CountryEntity countryEntity;
 
     /**
-     * The latitude of the address (optional for manual addresses without geocoding).
+     * The latitude of the address.
      */
-    @Column(precision = 9, scale = 6)
+    @Column(precision = 9, scale = 6, nullable = false)
     private BigDecimal latitude;
 
     /**
-     * The longitude of the address (optional for manual addresses without geocoding).
+     * The longitude of the address.
      */
-    @Column(precision = 9, scale = 6)
+    @Column(precision = 9, scale = 6, nullable = false)
     private BigDecimal longitude;
 
     /**
@@ -70,7 +70,12 @@ public class AddressEntity {
     private RegionEntity regionEntity;
 
     /**
-     * (Optional) The full formatted address, e.g., "123 Main St, Springfield, IL 62701, USA".
+     * Human-friendly address shown to users.
+     */
+    private String displayAddress;
+
+    /**
+     * Canonical geocoded address from Mapbox, e.g. "123 Main St, Springfield, IL 62701, USA".
      */
     private String formattedAddress;
 

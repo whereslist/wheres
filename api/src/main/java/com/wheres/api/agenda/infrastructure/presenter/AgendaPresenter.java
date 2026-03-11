@@ -4,6 +4,7 @@ import com.wheres.api.agenda.application.dto.AgendaEntryResponseDTO;
 import com.wheres.api.agenda.domain.entity.AgendaItem;
 import com.wheres.api.agenda.domain.model.AgendaItemType;
 import com.wheres.api.event.domain.entity.Event;
+import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
@@ -20,10 +21,12 @@ import java.util.List;
 public class AgendaPresenter {
 
     private final PlaceRepository placeRepository;
+    private final EventRepository eventRepository;
     private final StorageGateway storageGateway;
 
-    public AgendaPresenter(PlaceRepository placeRepository, StorageGateway storageGateway) {
+    public AgendaPresenter(PlaceRepository placeRepository, EventRepository eventRepository, StorageGateway storageGateway) {
         this.placeRepository = placeRepository;
+        this.eventRepository = eventRepository;
         this.storageGateway = storageGateway;
     }
 
@@ -48,18 +51,24 @@ public class AgendaPresenter {
     }
 
     private AgendaEntryResponseDTO fromEvent(Event event) {
-        String photoUrl = event.getPhotoUrl() != null
-                ? storageGateway.generateTemporaryAccessUrl(event.getPhotoUrl(), Duration.ofMinutes(5))
-                : null;
+        String photoUrl = null;
+        if (event.getPhotoUrl() != null) {
+            photoUrl = storageGateway.generateTemporaryAccessUrl(event.getPhotoUrl(), Duration.ofMinutes(5));
+        }
+
+        String locationLabel = null;
+        if (event.getPlace() != null && event.getPlace().getAddress() != null) {
+            locationLabel = event.getPlace().getAddress().getDisplayAddressOrFallback();
+        } else if (event.getAddress() != null) {
+            locationLabel = event.getAddress().getDisplayAddressOrFallback();
+        }
 
         LocalDate scheduledDate = event.getStartDate() != null ? event.getStartDate().toLocalDate() : null;
         LocalTime scheduledStartTime = event.getStartDate() != null ? event.getStartDate().toLocalTime() : null;
 
-        String locationLabel = event.getPlaceName() != null ? event.getPlaceName() : event.getAddressFormatted();
-
         return new AgendaEntryResponseDTO(
-                null,
-                "CONFIRMED_EVENT",
+                event.getId(),
+                "EVENT",
                 event.getName(),
                 event.getAliasName(),
                 photoUrl,
@@ -71,17 +80,53 @@ public class AgendaPresenter {
     }
 
     private AgendaEntryResponseDTO fromCustomItem(AgendaItem item) {
-        if (item.getType() == AgendaItemType.PLATFORM_PLACE) {
-            return fromPlatformPlace(item);
+        if (item.getType() == AgendaItemType.PLACE) {
+            return fromPlace(item);
+        }
+        if (item.getType() == AgendaItemType.EVENT) {
+            return fromEventItem(item);
         }
         return fromExternal(item);
     }
 
-    private AgendaEntryResponseDTO fromPlatformPlace(AgendaItem item) {
-        Place place = placeRepository.findByAliasName(item.getLinkedPlaceAliasName()).orElse(null);
+    private AgendaEntryResponseDTO fromEventItem(AgendaItem item) {
+        Event event = item.getAliasName() != null
+                ? eventRepository.findByAliasName(item.getAliasName()).orElse(null)
+                : null;
 
-        String title = place != null ? place.getName() : item.getLinkedPlaceAliasName();
-        String aliasName = item.getLinkedPlaceAliasName();
+        String title = event != null ? event.getName() : item.getAliasName();
+        String photoUrl = null;
+        String locationLabel = null;
+
+        if (event != null) {
+            if (event.getPhotoUrl() != null) {
+                photoUrl = storageGateway.generateTemporaryAccessUrl(event.getPhotoUrl(), Duration.ofMinutes(5));
+            }
+            if (event.getPlace() != null && event.getPlace().getAddress() != null) {
+                locationLabel = event.getPlace().getAddress().getDisplayAddressOrFallback();
+            } else if (event.getAddress() != null) {
+                locationLabel = event.getAddress().getDisplayAddressOrFallback();
+            }
+        }
+
+        return new AgendaEntryResponseDTO(
+                item.getId(),
+                "EVENT",
+                title,
+                item.getAliasName(),
+                photoUrl,
+                item.getScheduledDate(),
+                item.getScheduledStartTime(),
+                locationLabel,
+                item.getNotes()
+        );
+    }
+
+    private AgendaEntryResponseDTO fromPlace(AgendaItem item) {
+        Place place = placeRepository.findByAliasName(item.getAliasName()).orElse(null);
+
+        String title = place != null ? place.getName() : item.getAliasName();
+        String aliasName = item.getAliasName();
         String photoUrl = null;
         String locationLabel = null;
 
@@ -89,14 +134,14 @@ public class AgendaPresenter {
             if (place.getPhotoUrl() != null) {
                 photoUrl = storageGateway.generateTemporaryAccessUrl(place.getPhotoUrl(), Duration.ofMinutes(5));
             }
-            if (place.getAddress() != null && place.getAddress().getFormattedAddress() != null) {
-                locationLabel = place.getAddress().getFormattedAddress();
+            if (place.getAddress() != null && place.getAddress().getDisplayAddressOrFallback() != null) {
+                locationLabel = place.getAddress().getDisplayAddressOrFallback();
             }
         }
 
         return new AgendaEntryResponseDTO(
                 item.getId(),
-                "PLATFORM_PLACE",
+                "PLACE",
                 title,
                 aliasName,
                 photoUrl,
@@ -110,7 +155,7 @@ public class AgendaPresenter {
     private AgendaEntryResponseDTO fromExternal(AgendaItem item) {
         return new AgendaEntryResponseDTO(
                 item.getId(),
-                "EXTERNAL",
+                "FREE",
                 item.getTitle(),
                 null,
                 null,

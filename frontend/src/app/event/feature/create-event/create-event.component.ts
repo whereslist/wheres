@@ -11,8 +11,8 @@ import { EventType } from "../../data-access/model/event-type.enum";
 import { CountryService } from "../../../country/data-access/country.service";
 import { RegionService } from "../../../region/data-access/region.service";
 import { LocationSearchService } from "../../../address/data-access/location-search.service";
-import { LocationResult } from "../../../address/data-access/model/location-result";
 import { TranslateService } from "@ngx-translate/core";
+import { GeocodingService } from "../../../geocoding/data-access/geocoding.service";
 
 export interface EventTypeOption {
   value: EventType;
@@ -31,6 +31,7 @@ export class CreateEventComponent {
 
   private countryService = inject(CountryService);
   private regionService = inject(RegionService);
+  private geocodingService = inject(GeocodingService);
   private locationSearchService = inject(LocationSearchService);
   private translate = inject(TranslateService);
 
@@ -57,7 +58,6 @@ export class CreateEventComponent {
           name: 'title',
           type: 'text',
           label: this.translate.instant('createEvent.eventTitle'),
-          hideLabel: true,
           appearance: 'fill',
           iconPrefix: 'event',
           validators: [
@@ -70,7 +70,6 @@ export class CreateEventComponent {
           name: 'description',
           type: 'textarea',
           label: this.translate.instant('createEvent.description'),
-          hideLabel: true,
           iconPrefix: 'description',
           appearance: 'fill',
           rows: 2,
@@ -96,6 +95,31 @@ export class CreateEventComponent {
           ]
         },
         {
+          name: 'locationMode',
+          type: 'toggle-group',
+          label: this.translate.instant('locationSelector.modeLabel'),
+          defaultValue: 'address',
+          options: [
+            { value: 'address', label: this.translate.instant('locationSelector.modeAddress') },
+            { value: 'place', label: this.translate.instant('locationSelector.modePlace') }
+          ]
+        },
+        {
+          name: 'place',
+          type: 'autocomplete',
+          label: this.translate.instant('locationSelector.placeFieldLabel'),
+          iconPrefix: 'store',
+          appearance: 'fill',
+          placeholder: this.translate.instant('locationSelector.placeFieldPlaceholder'),
+          dataSource: {
+            type: 'remote-search',
+            search: (query: string) => this.locationSearchService.searchRegisteredPlaces(query)
+          },
+          trackBy: 'placeAliasName',
+          displayBy: 'fullAddress',
+          showWhen: { field: 'locationMode', value: 'place' }
+        },
+        {
           name: 'country',
           type: 'autocomplete',
           label: this.translate.instant('createEvent.country'),
@@ -103,9 +127,10 @@ export class CreateEventComponent {
           appearance: 'fill',
           row: 'location-row',
           containerClass: 'field-container',
+          showWhen: { field: 'locationMode', value: 'address' },
           dataSource: {
             type: 'remote',
-            load: () => this.countryService.list()
+            load: () => this.countryService.listSupportedForLocation()
           },
           trackBy: 'countryCode',
           displayBy: 'name',
@@ -118,7 +143,7 @@ export class CreateEventComponent {
           iconPrefix: 'map',
           appearance: 'fill',
           row: 'location-row',
-          disabled: true,
+          showWhen: { field: 'locationMode', value: 'address' },
           dependsOn: 'country',
           dataSource: {
             type: 'remote',
@@ -135,21 +160,40 @@ export class CreateEventComponent {
         },
         {
           name: 'location',
-          type: 'autocomplete',
+          type: 'text',
           label: this.translate.instant('createEvent.eventLocation'),
           iconPrefix: 'place',
           appearance: 'fill',
-          dependsOn: ['country', 'region'],
-          disabled: true,
+          showWhen: { field: 'locationMode', value: 'address' },
           placeholder: this.translate.instant('createEvent.locationPlaceholder'),
-          dataSource: {
-            type: 'remote-search',
-            search: (query: string, dependencies?: { [key: string]: any }) =>
-              this.searchUnifiedLocations(query, dependencies)
-          },
-          trackBy: 'fullAddress',
-          displayBy: 'fullAddress',
+          validators: [{ type: 'maxLength', value: 150 }],
+          hintNumber: 150,
           hintText: this.translate.instant('createEvent.locationPlaceholder')
+        },
+        {
+          name: 'locationData',
+          type: 'text',
+          label: 'locationData',
+          hide: true
+        },
+        {
+          name: 'locationPicker',
+          type: 'map',
+          label: this.translate.instant('createPlace.findOnMap'),
+          showWhen: { field: 'locationMode', value: 'address' },
+          dataSource: {
+            type: 'reverse-geocode',
+            search: (lng: number, lat: number) =>
+              this.geocodingService.reverseGeocoding(
+                lng, lat,
+                undefined,
+                'country,region,postcode,district,place,locality,neighborhood,street,address',
+                this.locationSearchService.getLanguage()
+              )
+          },
+          mapUpdateFields: {
+            fullAddress: 'locationData',
+          }
         },
         {
           name: 'startDate',
@@ -175,12 +219,6 @@ export class CreateEventComponent {
   private eventService = inject(EventService);
   private navigationService = inject(NavigationService);
   private _snackBar = inject(MatSnackBar);
-
-  private searchUnifiedLocations(query: string, dependencies?: { [key: string]: any }): Observable<LocationResult[]> {
-    const countryCodeAlpha2 = dependencies?.['country']?.countryCodeAlpha2;
-    const regionShortCode = dependencies?.['region']?.regionShortCode;
-    return this.locationSearchService.searchUnified(query, countryCodeAlpha2, regionShortCode);
-  }
 
   public saveData = (data: any): Observable<any> => {
     try {
@@ -215,30 +253,45 @@ export class CreateEventComponent {
       throw new Error('Tipo de evento inválido ou ausente');
     }
 
-    const location = data?.location;
-
-    let placeAliasName: string | undefined;
-    let address: any | undefined;
-
-    if (location && typeof location === 'object') {
-      if (location.isPlace) {
-        placeAliasName = location.placeAliasName;
-      } else if (location.geocodingData) {
-        address = this.locationSearchService.buildAddressDto(
-          location.geocodingData, data?.country?.countryCode, data?.region?.regionCode
-        );
-      } else if (location.featureType) {
-        address = this.locationSearchService.buildAddressDto(
-          location, data?.country?.countryCode, data?.region?.regionCode
-        );
+    const locationMode = data?.locationMode === 'place' ? 'place' : 'address';
+    if (locationMode === 'place') {
+      const selectedPlace = data?.place;
+      if (!selectedPlace || typeof selectedPlace !== 'object' || !selectedPlace.isPlace || !selectedPlace.placeAliasName) {
+        throw new Error(this.translate.instant('locationSelector.selectValidPlace'));
       }
-    } else if (location && typeof location === 'string' && location.trim()) {
-      // Free text - manual address without coordinates
-      address = {
-        countryCode: data?.country?.countryCode,
-        regionCode: data?.region?.regionCode,
-        formattedAddress: location.trim()
+
+      return {
+        title: data.title,
+        description: data.description,
+        startDate: start,
+        endDate: this.formatToIsoDateTime(data.endDate),
+        eventType: eventTypeValue,
+        capacity: data.capacity ? parseInt(data.capacity, 10) : undefined,
+        externalUrl: data.externalUrl,
+        placeAliasName: selectedPlace.placeAliasName
       };
+    }
+
+    const countryCode = data?.country?.countryCode;
+    const regionCode = data?.region?.regionCode;
+    const displayAddress = typeof data?.location === 'string' ? data.location.trim() : '';
+    const locationData = data?.locationData;
+    if (!countryCode || !regionCode || !displayAddress) {
+      throw new Error(this.translate.instant('createEvent.selectValidLocation'));
+    }
+
+    let address: any | undefined;
+    if (locationData && typeof locationData === 'object' && (locationData as any).featureType) {
+      address = this.locationSearchService.buildAddressDto(
+        locationData,
+        countryCode,
+        regionCode,
+        displayAddress
+      );
+    }
+
+    if (!address) {
+      throw new Error(this.translate.instant('createEvent.selectValidLocation'));
     }
 
     return {
@@ -249,7 +302,6 @@ export class CreateEventComponent {
       eventType: eventTypeValue,
       capacity: data.capacity ? parseInt(data.capacity, 10) : undefined,
       externalUrl: data.externalUrl,
-      placeAliasName: placeAliasName,
       address: address
     };
   }

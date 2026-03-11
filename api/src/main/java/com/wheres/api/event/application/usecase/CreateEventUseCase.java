@@ -61,6 +61,10 @@ public class CreateEventUseCase {
 
     @Transactional
     public Event execute(NewEventDTO dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Event payload is required");
+        }
+
         Account account = accountGateway.getSessionAccount()
                 .orElseThrow(() -> new IllegalStateException("User must be authenticated to create an event"));
         UUID ownerAccountId = account.getId();
@@ -84,6 +88,9 @@ public class CreateEventUseCase {
                 .description(dto.description())
                 .build();
 
+        boolean placeReferenceProvided = dto.placeId() != null
+                || (dto.placeAliasName() != null && !dto.placeAliasName().isBlank());
+
         // Resolve place by ID or by alias name
         Place place = null;
         if (dto.placeId() != null) {
@@ -91,11 +98,22 @@ public class CreateEventUseCase {
         } else if (dto.placeAliasName() != null && !dto.placeAliasName().isBlank()) {
             place = placeRepository.findByAliasName(dto.placeAliasName()).orElse(null);
         }
+        if (placeReferenceProvided && place == null) {
+            throw new IllegalArgumentException("Selected place was not found");
+        }
 
-        // Create address from geocoding data if no place was selected
+        // Create address from geocoding data if no place was selected.
         Address address = null;
         if (place == null && dto.address() != null) {
             address = findOrCreateAddressUseCase.execute(dto.address());
+        }
+        if (place == null && address == null) {
+            throw new IllegalArgumentException("Location is required: select a place or provide an address with coordinates");
+        }
+        if (place != null && (place.getEffectiveAddress() == null
+                || place.getEffectiveAddress().getLatitude() == null
+                || place.getEffectiveAddress().getLongitude() == null)) {
+            throw new IllegalArgumentException("Selected place does not have valid coordinates");
         }
 
         var newEvent = Event.builder()

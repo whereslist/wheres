@@ -7,6 +7,7 @@ import com.wheres.api.event.infrastructure.mapper.EventMapper;
 import org.springframework.stereotype.Repository;
 
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
@@ -99,6 +100,18 @@ public class JpaEventRepository implements EventRepository {
                 .stream()
                 .map(eventMapper::toDomain)
                 .toList();
+    }
+
+    @Override
+    public Page<Event> findByOwnerAccountId(java.util.UUID ownerAccountId, Pageable pageable) {
+        return springDataEventRepository.findByOwnerAccountIdOrderByStartDateDesc(ownerAccountId, pageable)
+                .map(eventMapper::toDomain);
+    }
+
+    @Override
+    public Page<Event> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable) {
+        return springDataEventRepository.findByOwnerAlias_AliasNameAndListedOnProfileTrueOrderByStartDateDesc(ownerAliasName, pageable)
+                .map(eventMapper::toDomain);
     }
 
     @Override

@@ -97,6 +97,10 @@ public class UpdateServiceProviderUseCase {
             profile.setGalleryUrls(new ArrayList<>(dto.galleryUrls()));
         }
 
+        if (dto.startingPrice() != null) {
+            profile.setStartingPrice(dto.startingPrice());
+        }
+
         ServiceProvider saved = professionalProfileRepository.save(profile);
         eventPublisher.publishEvent(new ServiceProviderSavedEvent(saved));
         return saved;

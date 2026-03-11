@@ -3,6 +3,8 @@ package com.wheres.api.placeDocument.domain.entity;
 import org.springframework.data.annotation.Id;
 import lombok.*;
 import org.springframework.data.elasticsearch.annotations.Document;
+import org.springframework.data.elasticsearch.annotations.GeoPointField;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,4 +37,6 @@ public class PlaceDocument {
     private List<String> tags = new ArrayList<>();
     private Double latitude;
     private Double longitude;
+    @GeoPointField
+    private GeoPoint location;
 }

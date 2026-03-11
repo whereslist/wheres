@@ -19,6 +19,9 @@ import { ServiceCardComponent } from '../../../service/ui/service-card/service-c
 import { AnnouncementService } from '../../../announcement/data-access/announcement.service';
 import { AnnouncementSummary } from '../../../announcement/data-access/model/announcement.model';
 import { AnnouncementCardComponent } from '../../../announcement/ui/announcement-card/announcement-card.component';
+import { EventService } from '../../../event/data-access/event.service';
+import { EventSummary } from '../../../event/data-access/model/event.model';
+import { EventCardComponent } from '../../../event/ui/event-card/event-card.component';
 
 import { ProfileComponent } from "../../ui/profile/profile.component";
 import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
@@ -32,6 +35,7 @@ import { TagListComponent } from '../../../shared/ui/tag-list/tag-list.component
   imports: [
     ProfileComponent,
     ProfilePanelLoaderComponent,
+    EventCardComponent,
     ReviewCardComponent,
     RatingSnippetComponent,
     ProductCardComponent,
@@ -50,6 +54,7 @@ export class ProfilePlaceComponent implements OnInit {
   private productService = inject(ProductService);
   private serviceApi = inject(ServiceApiService);
   private announcementService = inject(AnnouncementService);
+  private eventService = inject(EventService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
@@ -149,6 +154,10 @@ export class ProfilePlaceComponent implements OnInit {
 
   fetchProductsFn = (page: number, size: number): Observable<PageModel<ProductSummary>> => {
     return this.productService.getByOwner(this.aliasName, page, size);
+  }
+
+  fetchEventsFn = (page: number, size: number): Observable<PageModel<EventSummary>> => {
+    return this.eventService.getByOwner(this.aliasName, page, size);
   }
 
   fetchServicesFn = (page: number, size: number): Observable<PageModel<ServiceSummary>> => {

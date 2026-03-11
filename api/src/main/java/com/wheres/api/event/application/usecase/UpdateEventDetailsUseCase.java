@@ -2,12 +2,20 @@ package com.wheres.api.event.application.usecase;
 
 import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.alias.application.usecase.ValidateAliasUniquenessUseCase;
+import com.wheres.api.alias.domain.entity.Alias;
+import com.wheres.api.alias.domain.repository.AliasRepository;
 import com.wheres.api.event.application.dto.UpdateEventDetailsRequestDTO;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.domain.event.EventSavedEvent;
 import com.wheres.api.event.domain.repository.EventRepository;
+import com.wheres.api.person.domain.entity.Person;
+import com.wheres.api.person.domain.repository.PersonRepository;
+import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
 import com.wheres.api.shared.exception.AccessForbiddenException;
 import com.wheres.api.shared.exception.RecordNotFoundException;
+import java.util.UUID;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,16 +34,28 @@ public class UpdateEventDetailsUseCase {
     private final GetCurrentAccountUseCase getCurrentAccountUseCase;
     private final ValidateAliasUniquenessUseCase validateAliasUniquenessUseCase;
     private final ApplicationEventPublisher eventPublisher;
+    private final PersonRepository personRepository;
+    private final PlaceRepository placeRepository;
+    private final AliasRepository aliasRepository;
+    private final ServiceProviderRepository serviceProviderRepository;
 
     public UpdateEventDetailsUseCase(
             EventRepository eventRepository,
             GetCurrentAccountUseCase getCurrentAccountUseCase,
             ValidateAliasUniquenessUseCase validateAliasUniquenessUseCase,
-            ApplicationEventPublisher eventPublisher) {
+            ApplicationEventPublisher eventPublisher,
+            PersonRepository personRepository,
+            PlaceRepository placeRepository,
+            AliasRepository aliasRepository,
+            ServiceProviderRepository serviceProviderRepository) {
         this.eventRepository = eventRepository;
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
         this.validateAliasUniquenessUseCase = validateAliasUniquenessUseCase;
         this.eventPublisher = eventPublisher;
+        this.personRepository = personRepository;
+        this.placeRepository = placeRepository;
+        this.aliasRepository = aliasRepository;
+        this.serviceProviderRepository = serviceProviderRepository;
     }
 
     @Transactional
@@ -77,6 +97,19 @@ public class UpdateEventDetailsUseCase {
             event.setExternalUrl(dto.externalUrl());
         }
 
+        if (dto.listedOnProfile() != null) {
+            event.setListedOnProfile(dto.listedOnProfile());
+        }
+
+        if (dto.ownerAliasName() != null) {
+            Alias newAlias = dto.ownerAliasName().isBlank()
+                ? personRepository.findByAccountId(currentUser.getId())
+                    .map(Person::getAlias)
+                    .orElseThrow(() -> new RecordNotFoundException("person for account " + currentUser.getId()))
+                : resolveAndValidateAlias(dto.ownerAliasName(), currentUser.getId());
+            event.setOwnerAlias(newAlias);
+        }
+
         // Replace schedule if provided
         if (dto.schedule() != null) {
             var schedule = dto.schedule().stream().map(s -> {
@@ -103,5 +136,36 @@ public class UpdateEventDetailsUseCase {
 
         Event saved = eventRepository.save(event);
         eventPublisher.publishEvent(new EventSavedEvent(saved));
+    }
+
+    private Alias resolveAndValidateAlias(String aliasName, UUID accountId) {
+        Alias alias = aliasRepository.findByAliasName(aliasName)
+                .orElseThrow(() -> new RecordNotFoundException("alias " + aliasName));
+
+        switch (alias.getAliasType()) {
+            case PERSON -> {
+                Person person = personRepository.findByAccountId(accountId)
+                        .orElseThrow(() -> new RecordNotFoundException("person for account " + accountId));
+                if (!person.getAliasName().equals(aliasName)) {
+                    throw new IllegalArgumentException("Cannot publish as another person's profile");
+                }
+            }
+            case PLACE -> {
+                Place place = placeRepository.findByAliasName(aliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("place " + aliasName));
+                if (!place.getPlaceOwnerAccountId().equals(accountId)) {
+                    throw new IllegalArgumentException("Not authorized to publish as this place");
+                }
+            }
+            case EVENT -> throw new IllegalArgumentException("Events cannot be published under an event alias");
+            case SERVICE_PROVIDER -> {
+                var profProfile = serviceProviderRepository.findByAliasName(aliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("service provider profile " + aliasName));
+                if (!profProfile.getOwnerAccountId().equals(accountId)) {
+                    throw new IllegalArgumentException("Not authorized to publish as this professional profile");
+                }
+            }
+        }
+        return alias;
     }
 }

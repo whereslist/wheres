@@ -6,6 +6,7 @@ import com.wheres.api.review.application.dto.ReviewSummaryDTO;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 
 public record ServiceProviderResponseDTO(
         String aliasName,
@@ -20,6 +21,7 @@ public record ServiceProviderResponseDTO(
         String contactEmail,
         AddressResponseDTO address,
         Integer experienceYears,
+        PriceEmbeddable startingPrice,
         List<String> languages,
         Map<String, String> socialLinks,
         String availabilityNote,

@@ -19,8 +19,8 @@ public class AgendaItem {
     private UUID accountId;
     private AgendaItemType type;
 
-    /** Alias of the Wheres place. Populated only when type = PLATFORM_PLACE. */
-    private String linkedPlaceAliasName;
+    /** Alias of the Wheres place ou evento. Populado para type = PLACE ou EVENT. */
+    private String aliasName;
 
     /** Free-form title for the item. Populated only when type = EXTERNAL. */
     private String title;
@@ -39,7 +39,7 @@ public class AgendaItem {
             UUID id,
             UUID accountId,
             AgendaItemType type,
-            String linkedPlaceAliasName,
+            String aliasName,
             String title,
             LocalDate scheduledDate,
             LocalTime scheduledStartTime,
@@ -55,7 +55,7 @@ public class AgendaItem {
         this.id = id;
         this.accountId = accountId;
         this.type = type;
-        this.linkedPlaceAliasName = linkedPlaceAliasName;
+        this.aliasName = aliasName;
         this.title = title;
         this.scheduledDate = scheduledDate;
         this.scheduledStartTime = scheduledStartTime;

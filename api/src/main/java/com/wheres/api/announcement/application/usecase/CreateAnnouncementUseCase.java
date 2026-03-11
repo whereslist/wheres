@@ -53,6 +53,10 @@ public class CreateAnnouncementUseCase {
     }
 
     public Announcement execute(CreateAnnouncementRequestDTO dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Announcement payload is required");
+        }
+
         UUID accountId = accountGateway.getSessionAccount()
                 .orElseThrow(() -> new IllegalStateException("User must be authenticated"))
                 .getId();
@@ -62,16 +66,30 @@ public class CreateAnnouncementUseCase {
         UUID announcementId = UUID.randomUUID();
         String slug = generateSlug(dto.title(), announcementId.toString().substring(0, 6));
 
+        boolean placeReferenceProvided = dto.placeId() != null
+                || (dto.placeAliasName() != null && !dto.placeAliasName().isBlank());
+
         Place place = null;
         if (dto.placeId() != null) {
             place = placeRepository.findById(dto.placeId()).orElse(null);
         } else if (dto.placeAliasName() != null && !dto.placeAliasName().isBlank()) {
             place = placeRepository.findByAliasName(dto.placeAliasName()).orElse(null);
         }
+        if (placeReferenceProvided && place == null) {
+            throw new IllegalArgumentException("Selected place was not found");
+        }
 
         Address address = null;
         if (place == null && dto.address() != null) {
             address = findOrCreateAddressUseCase.execute(dto.address());
+        }
+        if (place == null && address == null) {
+            throw new IllegalArgumentException("Location is required: select a place or provide an address with coordinates");
+        }
+        if (place != null && (place.getEffectiveAddress() == null
+                || place.getEffectiveAddress().getLatitude() == null
+                || place.getEffectiveAddress().getLongitude() == null)) {
+            throw new IllegalArgumentException("Selected place does not have valid coordinates");
         }
 
         Announcement announcement = new Announcement(

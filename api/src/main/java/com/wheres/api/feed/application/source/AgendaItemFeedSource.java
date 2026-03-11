@@ -45,7 +45,7 @@ public class AgendaItemFeedSource implements FeedSource {
 
         // Batch fetch place data (name + photo) instead of N individual findByAliasName calls
         Set<String> placeSlugs = items.stream()
-                .map(AgendaItem::getLinkedPlaceAliasName)
+                .map(AgendaItem::getAliasName)
                 .filter(Objects::nonNull)
                 .collect(Collectors.toSet());
         Map<String, String[]> placeData = placeRepository.findNameAndPhotoByAliasNameIn(placeSlugs);
@@ -58,14 +58,14 @@ public class AgendaItemFeedSource implements FeedSource {
 
     private FeedItem toFeedItem(AgendaItem item, Map<UUID, Person> actorMap, Map<String, String[]> placeData) {
         Person actor = actorMap.get(item.getAccountId());
-        if (actor == null || item.getLinkedPlaceAliasName() == null) return null;
+        if (actor == null || item.getAliasName() == null) return null;
 
-        String[] data = placeData.get(item.getLinkedPlaceAliasName());
-        String title = data != null ? data[0] : item.getLinkedPlaceAliasName();
+        String[] data = placeData.get(item.getAliasName());
+        String title = data != null ? data[0] : item.getAliasName();
         String thumbnailUrl = data != null ? data[1] : null;
 
         return FeedItem.builder()
-                .slug(item.getLinkedPlaceAliasName())
+                .slug(item.getAliasName())
                 .type(FeedItemType.AGENDA_ITEM)
                 .title(title)
                 .subtitle(null)

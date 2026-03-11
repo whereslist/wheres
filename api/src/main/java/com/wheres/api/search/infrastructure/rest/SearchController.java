@@ -3,8 +3,10 @@ package com.wheres.api.search.infrastructure.rest;
 import com.wheres.api.search.application.dto.SearchGeneralResponseDTO;
 import com.wheres.api.search.application.dto.SearchPlacesResponseDTO;
 import com.wheres.api.search.application.dto.SuggestionResponseDTO;
-import com.wheres.api.search.application.usecase.SearchPlacesUseCase;
 import com.wheres.api.search.application.usecase.SearchUseCase;
+import com.wheres.api.search.application.usecase.SearchPlacesUseCase;
+import com.wheres.api.search.application.usecase.SearchEventsUseCase;
+import com.wheres.api.search.application.dto.SearchEventsResponseDTO;
 import com.wheres.api.search.application.usecase.SuggestUseCase;
 import com.wheres.api.search.infrastructure.presenter.SearchPresenter;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,13 +23,15 @@ public class SearchController {
 
     private final SearchUseCase searchUseCase;
     private final SearchPlacesUseCase searchPlacesUseCase;
+    private final SearchEventsUseCase searchEventsUseCase;
     private final SuggestUseCase suggestUseCase;
     private final SearchPresenter searchPresenter;
 
-    public SearchController(SearchUseCase searchUseCase, SearchPlacesUseCase searchPlacesUseCase,
-                            SuggestUseCase suggestUseCase, SearchPresenter searchPresenter) {
+
+    public SearchController(SearchUseCase searchUseCase, SearchPlacesUseCase searchPlacesUseCase, SearchEventsUseCase searchEventsUseCase, SuggestUseCase suggestUseCase, SearchPresenter searchPresenter) {
         this.searchUseCase = searchUseCase;
         this.searchPlacesUseCase = searchPlacesUseCase;
+        this.searchEventsUseCase = searchEventsUseCase;
         this.suggestUseCase = suggestUseCase;
         this.searchPresenter = searchPresenter;
     }
@@ -81,12 +85,20 @@ public class SearchController {
         return suggestUseCase.execute(query, lat, lon);
     }
 
-    @GetMapping("/public/places")
+    @GetMapping("/public/search/places")
     public SearchPlacesResponseDTO searchPlaces(
             @RequestParam(name = "q") String query,
             @RequestParam(name = "p", defaultValue = "0") int page) throws IOException {
         var searchResults = searchPlacesUseCase.execute(query, page);
         return searchPresenter.toPlacesDTO(searchResults);
+    }
+
+    @GetMapping("/public/search/events")
+    public SearchEventsResponseDTO searchEvents(
+            @RequestParam(name = "q") String query,
+            @RequestParam(name = "p", defaultValue = "0") int page) throws IOException {
+        var searchResults = searchEventsUseCase.execute(query, page);
+        return searchPresenter.toEventsDTO(searchResults);
     }
 
 }

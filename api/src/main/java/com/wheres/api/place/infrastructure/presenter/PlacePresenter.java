@@ -82,7 +82,7 @@ public class PlacePresenter {
             profileDto,
             place.getAliasName(),
             place.getCategoryName(currentUserLocale),
-            effectiveAddress != null ? effectiveAddress.getFormattedAddress() : null,
+            effectiveAddress != null ? effectiveAddress.getDisplayAddressOrFallback() : null,
             addressDto,
             place.isOpen(),
             filterDto,
@@ -104,7 +104,7 @@ public class PlacePresenter {
         return new ParentPlaceDTO(
                 parentPlace.getAliasName(),
                 parentPlace.getName(),
-                parentAddress != null ? parentAddress.getFormattedAddress() : null
+                parentAddress != null ? parentAddress.getDisplayAddressOrFallback() : null
         );
     }
 
@@ -138,7 +138,7 @@ public class PlacePresenter {
 
         return new AddressResponseDTO(
                 address.getId(),
-                address.getFormattedAddress(),
+                address.getDisplayAddressOrFallback(),
                 address.getLatitude(),
                 address.getLongitude(),
                 address.getNumber(),

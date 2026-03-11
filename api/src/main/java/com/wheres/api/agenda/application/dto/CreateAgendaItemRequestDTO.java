@@ -8,7 +8,7 @@ import java.time.LocalTime;
 
 public record CreateAgendaItemRequestDTO(
         @NotNull AgendaItemType type,
-        String placeAliasName,
+        String aliasName,
         String title,
         @NotNull LocalDate scheduledDate,
         LocalTime scheduledStartTime,

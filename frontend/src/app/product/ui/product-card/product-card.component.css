@@ -13,8 +13,9 @@
 }
 
 .product-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 16px rgba(74, 144, 226, 0.12);
   transform: translateY(-2px);
+  border-color: rgba(74, 144, 226, 0.12);
 }
 
 /* Square photo */
@@ -81,7 +82,7 @@
 
 .card-title {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: #1a1a1a;
   white-space: nowrap;
@@ -98,7 +99,7 @@
 }
 
 .card-price {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: #1a1a1a;
 }

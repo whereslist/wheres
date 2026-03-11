@@ -27,6 +27,8 @@ import org.mapstruct.Mapping;
 public interface EventMapper {
 
     @Mapping(source = "aliasEntity", target = "alias")
+    @Mapping(source = "ownerAlias", target = "ownerAlias")
+    @Mapping(source = "listedOnProfile", target = "listedOnProfile")
     @Mapping(source = "placeEntity", target = "place")
     @Mapping(source = "addressEntity", target = "address")
         @Mapping(source = "scheduleItems", target = "scheduleItems")

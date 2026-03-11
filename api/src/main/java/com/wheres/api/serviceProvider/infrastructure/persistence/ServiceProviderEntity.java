@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import java.util.UUID;
 
 @Entity
@@ -84,6 +85,13 @@ public class ServiceProviderEntity implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     private CategoryEntity categoryEntity;
 
+    @Embedded
+    @AttributeOverrides({
+        @AttributeOverride(name = "price", column = @Column(name = "starting_price", precision = 12, scale = 2)),
+        @AttributeOverride(name = "currency", column = @Column(name = "starting_price_currency", length = 3))
+    })
+    private PriceEmbeddable startingPrice;
+    
     @Column(name = "experience_years")
     private Integer experienceYears;
 

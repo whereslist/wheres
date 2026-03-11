@@ -15,6 +15,7 @@ import java.util.List;
 public record EventProfileResponseDTO(
         ProfileDTO profile,
         String aliasName,
+        String ownerAliasName,
         LocalDateTime startDate,
         LocalDateTime endDate,
         EventType eventType,
@@ -33,6 +34,7 @@ public record EventProfileResponseDTO(
         boolean isFollowing,
         boolean isConfirmed,
         boolean isFavorite,
+        boolean isListedOnProfile,
 
         // ── Hierarchy fields ──────────────────────────────────────────────────
 

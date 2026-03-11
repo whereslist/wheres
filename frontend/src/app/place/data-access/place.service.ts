@@ -32,16 +32,6 @@ export class PlaceService {
     return this.httpClient.get<PlaceResponse>(`${this.url}/public/places/by-alias/${aliasName}`);
   }
 
-  /**
-   * Search places by query (for parent place selection)
-   */
-  search(query: string): Observable<PlaceSearchResult[]> {
-    return this.httpClient.get<{ results: PlaceSearchResult[], totalHits: number }>(`${this.url}/public/places`, {
-      params: { q: query }
-    }).pipe(
-      map(response => response.results)
-    );
-  }
 
   create(record: NewPlaceDto): Observable<NewPlaceDto> {
     return this.httpClient.post<NewPlaceDto>(`${this.url}/auth/places`, record);

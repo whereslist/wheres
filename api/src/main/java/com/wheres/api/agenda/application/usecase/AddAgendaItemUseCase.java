@@ -28,28 +28,28 @@ public class AddAgendaItemUseCase {
         validateTypeFields(dto);
 
         AgendaItem item = new AgendaItem(
-                null,
-                accountId,
-                dto.type(),
-                dto.placeAliasName(),
-                dto.title(),
-                dto.scheduledDate(),
-                dto.scheduledStartTime(),
-                dto.scheduledEndTime(),
-                dto.locationName(),
-                dto.notes(),
-                null
+            null,
+            accountId,
+            dto.type(),
+            dto.aliasName(),
+            dto.title(),
+            dto.scheduledDate(),
+            dto.scheduledStartTime(),
+            dto.scheduledEndTime(),
+            dto.locationName(),
+            dto.notes(),
+            null
         );
 
         return agendaItemRepository.save(item);
     }
 
     private void validateTypeFields(CreateAgendaItemRequestDTO dto) {
-        if (dto.type() == AgendaItemType.PLATFORM_PLACE && (dto.placeAliasName() == null || dto.placeAliasName().isBlank())) {
-            throw new IllegalArgumentException("placeAliasName is required for PLATFORM_PLACE items");
+        if ((dto.type() == AgendaItemType.PLACE || dto.type() == AgendaItemType.EVENT) && (dto.aliasName() == null || dto.aliasName().isBlank())) {
+            throw new IllegalArgumentException("aliasName is required for PLACE or EVENT items");
         }
-        if (dto.type() == AgendaItemType.EXTERNAL && (dto.title() == null || dto.title().isBlank())) {
-            throw new IllegalArgumentException("title is required for EXTERNAL items");
+        if (dto.type() == AgendaItemType.FREE && (dto.title() == null || dto.title().isBlank())) {
+            throw new IllegalArgumentException("title is required for FREE items");
         }
     }
 }

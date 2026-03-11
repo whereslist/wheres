@@ -25,6 +25,10 @@ public class UpdatePlaceAddressUseCase {
 
     @Transactional
     public Place execute(String aliasName, NewAddressDTO addressDTO, UUID accountId) {
+        if (addressDTO == null) {
+            throw new IllegalArgumentException("Address payload is required");
+        }
+
         Place place = placeRepository.findByAliasName(aliasName)
                 .orElseThrow(() -> new EntityNotFoundException("Place not found: " + aliasName));
 

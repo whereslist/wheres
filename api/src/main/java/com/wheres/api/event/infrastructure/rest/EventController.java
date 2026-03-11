@@ -31,6 +31,10 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import com.wheres.api.event.application.dto.EventSummaryDTO;
 
 /**
  * REST Controller for Event operations.
@@ -101,6 +105,17 @@ public class EventController {
             .map(event -> eventPresenter.toEventProfileResponseDTO(event, false, false, false))
                 .toList();
         return ResponseEntity.ok(dto);
+    }
+
+    @GetMapping("/public/events")
+    public ResponseEntity<Page<EventSummaryDTO>> listPublicEventsByOwner(
+            @RequestParam(name = "ownerAlias", required = true) String ownerAlias,
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            @RequestParam(name = "size", defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(Math.max(0, page), Math.max(1, size));
+        var events = eventRepository.findListedByOwnerAliasName(ownerAlias, pageable);
+        Page<EventSummaryDTO> dtoPage = events.map(eventPresenter::toEventSummaryDTO);
+        return ResponseEntity.ok(dtoPage);
     }
 
     @PostMapping("/auth/events")

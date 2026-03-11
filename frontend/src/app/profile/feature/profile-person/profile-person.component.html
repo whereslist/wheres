@@ -19,6 +19,14 @@
     </app-profile-panel-loader>
     }
 
+    @case (ProfileTooth.Event) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Event" [fetchDataFn]="fetchEventsFn">
+      <ng-template #item let-event>
+        <app-event-card [event]="event"></app-event-card>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
+
     @case (ProfileTooth.Announcement) {
     <app-profile-panel-loader [panelType]="ProfileTooth.Announcement" [fetchDataFn]="fetchAnnouncementsFn">
       <ng-template #item let-announcement>
@@ -49,11 +57,11 @@
             'agenda.mode.event' | translate }}</button>
           <button class="agenda-mode-btn" [class.active]="newItemMode() === 'place'" (click)="onModeChange('place')">{{
             'agenda.mode.place' | translate }}</button>
-          <button class="agenda-mode-btn" [class.active]="newItemMode() === 'external'"
-            (click)="onModeChange('external')">{{ 'agenda.mode.external' | translate }}</button>
+          <button class="agenda-mode-btn" [class.active]="newItemMode() === 'free'" (click)="onModeChange('free')">{{
+            'agenda.mode.external' | translate }}</button>
         </div>
 
-        @if (newItemMode() !== 'external') {
+        @if (newItemMode() !== 'free') {
         <div class="agenda-search-wrapper">
           @if (selectedItem()) {
           <div class="agenda-selected-item">
@@ -87,7 +95,7 @@
           <div class="agenda-search-dropdown">
             <div class="agenda-search-noresult">
               <span>{{ 'agenda.form.notFound' | translate }}</span>
-              <button class="agenda-search-noresult-btn" type="button" (mousedown)="switchToExternal(searchQuery())">
+              <button class="agenda-search-noresult-btn" type="button" (mousedown)="switchToFree(searchQuery())">
                 {{ 'agenda.form.addAsExternal' | translate }} →
               </button>
             </div>
@@ -96,7 +104,7 @@
         </div>
         }
 
-        @if (newItemMode() === 'external') {
+        @if (newItemMode() === 'free') {
         <input class="agenda-form-input" type="text" [placeholder]="'agenda.form.titlePlaceholder' | translate"
           [ngModel]="newItemTitle()" (ngModelChange)="newItemTitle.set($event)" />
         <input class="agenda-form-input" type="text" [placeholder]="'agenda.form.locationPlaceholder' | translate"

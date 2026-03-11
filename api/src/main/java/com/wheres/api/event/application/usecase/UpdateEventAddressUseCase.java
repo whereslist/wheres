@@ -30,6 +30,10 @@ public class UpdateEventAddressUseCase {
 
     @Transactional
     public Event execute(String aliasName, UpdateEventAddressDTO dto, UUID accountId) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Address payload is required");
+        }
+
         Event event = eventRepository.findByAliasName(aliasName)
                 .orElseThrow(() -> new EntityNotFoundException("Event not found: " + aliasName));
 
@@ -38,6 +42,9 @@ public class UpdateEventAddressUseCase {
             throw new AccessDeniedException("You are not the organizer of this event");
         }
 
+        boolean placeReferenceProvided = dto.placeId() != null
+                || (dto.placeAliasName() != null && !dto.placeAliasName().isEmpty());
+
         // Try to find place by ID or aliasName
         Optional<Place> placeOpt = Optional.empty();
         if (dto.placeId() != null) {
@@ -45,10 +52,18 @@ public class UpdateEventAddressUseCase {
         } else if (dto.placeAliasName() != null && !dto.placeAliasName().isEmpty()) {
             placeOpt = placeRepository.findByAliasName(dto.placeAliasName());
         }
+        if (placeReferenceProvided && placeOpt.isEmpty()) {
+            throw new IllegalArgumentException("Selected place was not found");
+        }
 
         if (placeOpt.isPresent()) {
             // Event happens at an existing place
             Place place = placeOpt.get();
+            if (place.getEffectiveAddress() == null
+                    || place.getEffectiveAddress().getLatitude() == null
+                    || place.getEffectiveAddress().getLongitude() == null) {
+                throw new IllegalArgumentException("Selected place does not have valid coordinates");
+            }
             event.setPlace(place);
             event.setAddress(place.getAddress());
         } else if (dto.address() != null) {
@@ -57,6 +72,8 @@ public class UpdateEventAddressUseCase {
         Address savedAddress = findOrCreateAddressUseCase.execute(addressDTO);
         event.setPlace(null);
         event.setAddress(savedAddress);
+        } else {
+            throw new IllegalArgumentException("Location is required: select a place or provide an address with coordinates");
         }
 
         Event savedEvent = eventRepository.save(event);

@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -24,7 +25,6 @@ import java.util.UUID;
 @EqualsAndHashCode(of = {"id"})
 @ToString(of = {"id"})
 public class ServiceProvider {
-
     private UUID id;
     private UUID ownerAccountId;
     private Alias alias;
@@ -44,6 +44,7 @@ public class ServiceProvider {
     private String contactEmail;
     private Address address;
     private Category category;
+    private PriceEmbeddable startingPrice;
     private Integer experienceYears;
 
     @Builder.Default

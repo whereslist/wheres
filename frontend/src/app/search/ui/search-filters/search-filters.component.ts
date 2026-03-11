@@ -74,7 +74,11 @@ export class SearchFiltersComponent {
             lon: freshCoordinates.lon,
             radiusKm: this.currentFilter.radiusKm ?? this.locationService.radiusKm()
           });
+          return;
         }
+
+        // If permission was denied or unavailable, still trigger refresh so parent executes search flow.
+        this.filterChange.emit({ ...this.currentFilter });
       });
     }
   }
@@ -82,6 +86,7 @@ export class SearchFiltersComponent {
   onRadiusChange(km: number): void {
     const coordinates = this.getAvailableCoordinates();
     if (!coordinates) return;
+    this.locationService.setRadius(km);
     this.filterChange.emit({
       ...this.currentFilter,
       lat: coordinates.lat,

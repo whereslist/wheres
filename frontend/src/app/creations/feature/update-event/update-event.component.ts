@@ -5,6 +5,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute } from '@angular/router';
 import { Observable, forkJoin, of, catchError } from 'rxjs';
 import { EventService } from '../../../event/data-access/event.service';
+import { PersonService } from '../../../person/data-access/person.service';
+import { PlaceService } from '../../../place/data-access/place.service';
 import { EventProfileResponse, ScheduleItemResponse } from '../../../event/data-access/model/event-profile-response';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
@@ -34,10 +36,19 @@ export class UpdateEventComponent implements OnInit {
   private snackBar = inject(MatSnackBar);
   private route = inject(ActivatedRoute);
   private translate = inject(TranslateService);
+  private personService = inject(PersonService);
+  private placeService = inject(PlaceService);
 
   event: EventProfileResponse | null = null;
   scheduleData: ScheduleItemResponse[] = [];
   isLoading = true;
+
+  // ── Section: Public profile ───────────────────────────────────────────────
+  personAliasName = '';
+  availablePlaces: any[] = [];
+  availableEvents: any[] = [];
+  selectedOwnerAlias: string | null = null;
+  isSavingOwnerAlias = false;
 
   // === Section configs (declarative) ===
 
@@ -171,14 +182,53 @@ export class UpdateEventComponent implements OnInit {
     }).subscribe({
       next: ({ event, schedule }) => {
         this.event = event;
+        this.selectedOwnerAlias = event.ownerAliasName ?? null;
         this.scheduleData = schedule;
         this.isLoading = false;
+        // load available owner options (person, places, events) once event is present
+        this.loadOwnerOptions();
       },
       error: () => {
         this.isLoading = false;
         this.snackBar.open(this.translate.instant('editEvent.loadError'), this.translate.instant('form.close'), { duration: 3000 });
       }
     });
+  }
+
+  private loadOwnerOptions(): void {
+    // current person
+    this.personService.getCurrentPerson().subscribe({ next: p => this.personAliasName = p.aliasName });
+    this.placeService.getPlacesByPlaceOwner().subscribe({ next: pl => this.availablePlaces = pl });
+    this.eventService.getEventsByOwner().subscribe({ next: ev => this.availableEvents = ev });
+  }
+
+  selectOwnerAlias(aliasName: string): void {
+    this.selectedOwnerAlias = aliasName;
+  }
+
+  saveOwnerAlias(): void {
+    const selected = this.selectedOwnerAlias;
+    const current = this.event?.ownerAliasName ?? null;
+    if (!selected || selected === current) return;
+    const ownerAliasName = selected === this.personAliasName ? '' : selected;
+    this.isSavingOwnerAlias = true;
+    this.eventService.updateDetails(this.event!.aliasName, { ownerAliasName }).subscribe({
+      next: () => {
+        // refresh event
+        this.eventService.findByAliasName(this.event!.aliasName).subscribe({
+          next: e => {
+            this.event = e;
+            this.selectedOwnerAlias = e.ownerAliasName ?? null;
+            this.isSavingOwnerAlias = false;
+          }, error: () => this.isSavingOwnerAlias = false
+        });
+      },
+      error: () => { this.isSavingOwnerAlias = false; }
+    });
+  }
+
+  isOwnerAliasDirty(): boolean {
+    return this.selectedOwnerAlias !== (this.event?.ownerAliasName ?? null);
   }
 
   uploadPhoto(file: File): void {

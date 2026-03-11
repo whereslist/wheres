@@ -2,10 +2,17 @@ import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { of } from 'rxjs';
 import { PageConfigModel } from '../../../page/data-access/model/page-config.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
 import { DynamicPageComponent } from '../../../page/ui/dynamic-page/dynamic-page.component';
 import { ServiceProviderApiService } from '../../data-access/service-provider-api.service';
+import { CategoryService } from '../../../category/data-access/category.service';
+import { CountryService } from '../../../country/data-access/country.service';
+import { RegionService } from '../../../region/data-access/region.service';
+import { LocationSearchService } from '../../../address/data-access/location-search.service';
+import { CreateServiceProviderDto } from '../../data-access/model/service-provider.model';
+import { GeocodingService } from '../../../geocoding/data-access/geocoding.service';
 
 @Component({
   selector: 'app-create-service-provider',
@@ -19,6 +26,11 @@ export class CreateServiceProviderComponent {
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
   private translate = inject(TranslateService);
+  private categoryService = inject(CategoryService);
+  private countryService = inject(CountryService);
+  private regionService = inject(RegionService);
+  private geocodingService = inject(GeocodingService);
+  private locationSearchService = inject(LocationSearchService);
 
   public get pageConfig(): PageConfigModel {
     return {
@@ -47,6 +59,85 @@ export class CreateServiceProviderComponent {
           validators: [{ type: 'maxLength', value: 300 }]
         },
         {
+          name: 'category',
+          type: 'autocomplete',
+          label: this.translate.instant('createPlace.category'),
+          iconPrefix: 'folder',
+          appearance: 'fill',
+          dataSource: {
+            type: 'remote-search',
+            search: (q: string) => this.categoryService.search(q)
+          },
+          trackBy: 'id',
+          displayBy: 'name',
+          validators: [{ type: 'required' }]
+        },
+        {
+          name: 'country',
+          type: 'autocomplete',
+          label: this.translate.instant('createPlace.country'),
+          iconPrefix: 'flag',
+          appearance: 'fill',
+          row: 'location-row',
+          dataSource: { type: 'remote', load: () => this.countryService.listSupportedForLocation() },
+          trackBy: 'countryCode',
+          displayBy: 'name',
+          validators: [{ type: 'required' }]
+        },
+        {
+          name: 'region',
+          type: 'autocomplete',
+          label: this.translate.instant('createPlace.state'),
+          iconPrefix: 'map',
+          appearance: 'fill',
+          row: 'location-row',
+          dependsOn: 'country',
+          dataSource: {
+            type: 'remote',
+            load: (deps?: { [key: string]: any }) => {
+              const c = deps?.['country'];
+              if (!c?.countryCode) return of([]);
+              return this.regionService.listByCountry(c.countryCode);
+            },
+          },
+          trackBy: 'regionShortCode',
+          displayBy: 'name',
+          validators: [{ type: 'required' }]
+        },
+        {
+          name: 'location',
+          type: 'text',
+          label: this.translate.instant('serviceProvider.form.location'),
+          iconPrefix: 'place',
+          appearance: 'fill',
+          placeholder: this.translate.instant('serviceProvider.form.locationPlaceholder'),
+          validators: [{ type: 'required' }, { type: 'maxLength', value: 150 }]
+        },
+        {
+          name: 'locationData',
+          type: 'text',
+          label: 'locationData',
+          hide: true
+        },
+        {
+          name: 'locationPicker',
+          type: 'map',
+          label: this.translate.instant('createPlace.findOnMap'),
+          dataSource: {
+            type: 'reverse-geocode',
+            search: (lng: number, lat: number) =>
+              this.geocodingService.reverseGeocoding(
+                lng, lat,
+                undefined,
+                'country,region,postcode,district,place,locality,neighborhood,street,address',
+                this.locationSearchService.getLanguage()
+              )
+          },
+          mapUpdateFields: {
+            fullAddress: 'locationData',
+          }
+        },
+        {
           name: 'contactPhone',
           type: 'text',
           label: this.translate.instant('serviceProvider.form.contactPhone'),
@@ -65,13 +156,55 @@ export class CreateServiceProviderComponent {
     };
   }
 
-  handleSubmit(formValue: Record<string, any>): void {
-    this.api.create({
+  private transformFormValue(formValue: Record<string, any>): CreateServiceProviderDto {
+    const displayAddress = typeof formValue['location'] === 'string'
+      ? formValue['location'].trim()
+      : '';
+    const locationData = formValue['locationData'];
+
+    if (!displayAddress) {
+      throw new Error(this.translate.instant('serviceProvider.form.selectValidLocation'));
+    }
+
+    let address: any | undefined;
+    if (locationData && typeof locationData === 'object' && (locationData as any).featureType) {
+      address = this.locationSearchService.buildAddressDto(
+        locationData,
+        formValue['country']?.countryCode,
+        formValue['region']?.regionCode,
+        displayAddress
+      );
+    }
+
+    if (!address) {
+      throw new Error(this.translate.instant('serviceProvider.form.selectValidLocation'));
+    }
+
+    const categoryId = formValue['category']?.id;
+    if (!categoryId) {
+      throw new Error(this.translate.instant('serviceProvider.form.selectCategory'));
+    }
+
+    return {
       name: formValue['displayName'],
       description: formValue['bio'] || undefined,
+      categoryId,
       contactPhone: formValue['contactPhone'] || undefined,
       contactEmail: formValue['contactEmail'] || undefined,
-    }).subscribe({
+      address
+    };
+  }
+
+  handleSubmit(formValue: Record<string, any>): void {
+    let dto: CreateServiceProviderDto;
+    try {
+      dto = this.transformFormValue(formValue);
+    } catch (e: any) {
+      this.snackBar.open(e?.message || this.translate.instant('common.error'), 'Ok', { duration: 4000 });
+      return;
+    }
+
+    this.api.create(dto).subscribe({
       next: (profile) => {
         this.snackBar.open(
           this.translate.instant('serviceProvider.create.success'), 'Ok', { duration: 3000 }

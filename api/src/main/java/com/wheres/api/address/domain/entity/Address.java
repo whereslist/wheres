@@ -20,8 +20,22 @@ public class Address {
     private Country country;
     private BigDecimal latitude;
     private BigDecimal longitude;
+    /**
+     * Human-friendly label shown in UI (can be edited by user).
+     */
+    private String displayAddress;
+    /**
+     * Canonical geocoded address returned by Mapbox.
+     */
     private String formattedAddress;
     private Region region;
     private String number;
     private String unitNumber;
+
+    public String getDisplayAddressOrFallback() {
+        if (displayAddress != null && !displayAddress.isBlank()) {
+            return displayAddress;
+        }
+        return formattedAddress;
+    }
 }

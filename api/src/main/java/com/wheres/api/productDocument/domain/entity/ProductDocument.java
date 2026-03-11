@@ -3,6 +3,8 @@ package com.wheres.api.productDocument.domain.entity;
 import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.Document;
+import org.springframework.data.elasticsearch.annotations.GeoPointField;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 import java.util.UUID;
 
@@ -39,4 +41,6 @@ public class ProductDocument {
     private Boolean petFriendly;
     private String furnished;
     private Integer parkingSpots;
+    @GeoPointField
+    private GeoPoint location;
 }

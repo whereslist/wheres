@@ -152,7 +152,7 @@ public class ServicePresenter {
 
         return new AddressResponseDTO(
                 address.getId(),
-                address.getFormattedAddress(),
+                address.getDisplayAddressOrFallback(),
                 address.getLatitude(),
                 address.getLongitude(),
                 address.getNumber(),

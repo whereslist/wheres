@@ -8,6 +8,7 @@ import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.alias.domain.repository.AliasRepository;
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.category.domain.repository.CategoryRepository;
+import com.wheres.api.shared.exception.RecordNotFoundException;
 import com.wheres.api.serviceProvider.application.dto.CreateServiceProviderRequestDTO;
 import com.wheres.api.serviceProvider.domain.entity.ServiceProvider;
 import com.wheres.api.serviceProvider.domain.event.ServiceProviderSavedEvent;
@@ -47,6 +48,9 @@ public class CreateServiceProviderUseCase {
 
     @Transactional
     public ServiceProvider execute(CreateServiceProviderRequestDTO dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Service provider payload is required");
+        }
         UUID accountId = accountGateway.getSessionAccount()
                 .orElseThrow(() -> new IllegalStateException("User must be authenticated"))
                 .getId();
@@ -55,14 +59,13 @@ public class CreateServiceProviderUseCase {
             throw new IllegalStateException("A professional profile already exists for this account");
         }
 
-        Address address = null;
-        if (dto.address() != null) {
-            address = findOrCreateAddressUseCase.execute(dto.address());
+        if (dto.address() == null) {
+            throw new IllegalArgumentException("Location is required for service provider profiles");
         }
+        Address address = findOrCreateAddressUseCase.execute(dto.address());
 
-        Category category = dto.categoryId() != null
-                ? categoryRepository.findById(dto.categoryId()).orElse(null)
-                : null;
+        Category category = categoryRepository.findById(dto.categoryId())
+                .orElseThrow(() -> new RecordNotFoundException(dto.categoryId().toString()));
 
         String aliasName = generateUniqueAliasName(dto.name());
         Alias alias = new Alias(UUID.randomUUID(), aliasName, AliasType.SERVICE_PROVIDER);
@@ -86,6 +89,7 @@ public class CreateServiceProviderUseCase {
                 .availabilityNote(dto.availabilityNote())
                 .responseTimeNote(dto.responseTimeNote())
                 .verified(false)
+                .startingPrice(dto.startingPrice())
                 .build();
 
         ServiceProvider saved = professionalProfileRepository.save(profile);

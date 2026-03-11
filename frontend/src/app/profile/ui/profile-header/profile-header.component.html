@@ -2,6 +2,7 @@
   <header class="profile-header">
     <div class="header-left-content">
       <h2>
+
         <!-- Back Button -->
         @if (config.showBackButton) {
         <app-button (action)="onBack.emit()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'">
@@ -10,6 +11,12 @@
 
         <!-- Profile Name -->
         {{ data.profile.name }}
+
+        <!-- Starting Price (if available) -->
+        @if (data.startingPrice && data.startingPrice.price) {
+        <span class="profile-starting-price">· {{ 'profile.header.startingFrom' | translate }} {{
+          data.startingPrice.price | currency:(data.startingPrice.currency || 'USD'):'symbol':'1.2-2' }}</span>
+        }
 
         <!-- Category + Place Type -->
         @if (config.showCategory) {
@@ -20,7 +27,8 @@
 
         <!-- Price Range (only for commercial places) -->
         @if (config.showPriceRange && data.reviewSummary?.priceRange && data.filter?.isCommercial) {
-        <app-chip [label]="data.reviewSummary?.priceRangeLabel" [color]="'transparent'" [tooltip]="'profile.header.priceRange' | translate"
+        <app-chip [label]="data.reviewSummary?.priceRangeLabel" [color]="'transparent'"
+          [tooltip]="'profile.header.priceRange' | translate"
           [textColor]="getPriceColor(data.reviewSummary?.priceRange)">
         </app-chip>
         }
@@ -32,9 +40,9 @@
 
         <!-- Is Open Indicator (hidden for pure nature places without commercial activity) -->
         @if (config.showIsOpen && !(data.filter?.isNature && !data.filter?.isCommercial)) {
-        <app-chip [label]="data.isOpen ? ('profile.header.open' | translate) : ('profile.header.closed' | translate)" [color]="data.isOpen ? '#e8f5e9' : '#ffebee'"
-          [textColor]="data.isOpen ? '#2e7d32' : '#c62828'" [clickable]="true" [tooltip]="'profile.header.viewHours' | translate"
-          (clicked)="openOpeningHoursDialog()">
+        <app-chip [label]="data.isOpen ? ('profile.header.open' | translate) : ('profile.header.closed' | translate)"
+          [color]="data.isOpen ? '#e8f5e9' : '#ffebee'" [textColor]="data.isOpen ? '#2e7d32' : '#c62828'"
+          [clickable]="true" [tooltip]="'profile.header.viewHours' | translate" (clicked)="openOpeningHoursDialog()">
         </app-chip>
         }
 

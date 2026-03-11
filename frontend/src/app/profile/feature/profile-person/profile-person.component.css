@@ -361,15 +361,15 @@
   line-height: 1;
 }
 
-.agenda-date-block--confirmed_event .agenda-date-day {
+.agenda-date-block--event .agenda-date-day {
   color: #f99c57;
 }
 
-.agenda-date-block--platform_place .agenda-date-day {
+.agenda-date-block--place .agenda-date-day {
   color: #4a90e2;
 }
 
-.agenda-date-block--external .agenda-date-day {
+.agenda-date-block--free .agenda-date-day {
   color: #555;
 }
 
@@ -381,15 +381,15 @@
   line-height: 1;
 }
 
-.agenda-date-block--confirmed_event .agenda-date-mon {
+.agenda-date-block--event .agenda-date-mon {
   color: #c97b2b;
 }
 
-.agenda-date-block--platform_place .agenda-date-mon {
+.agenda-date-block--place .agenda-date-mon {
   color: #5a88d4;
 }
 
-.agenda-date-block--external .agenda-date-mon {
+.agenda-date-block--free .agenda-date-mon {
   color: #999;
 }
 
@@ -484,39 +484,39 @@
   color: #555;
 }
 
-.agenda-row--past .agenda-date-block--confirmed_event {
+.agenda-row--past .agenda-date-block--event {
   background: #fdf8f3;
 }
 
-.agenda-row--past .agenda-date-block--platform_place {
+.agenda-row--past .agenda-date-block--place {
   background: #f0f5fc;
 }
 
-.agenda-row--past .agenda-date-block--external {
+.agenda-row--past .agenda-date-block--free {
   background: #f5f3f0;
 }
 
-.agenda-row--past .agenda-date-block--confirmed_event .agenda-date-day {
+.agenda-row--past .agenda-date-block--event .agenda-date-day {
   color: #e0b07e;
 }
 
-.agenda-row--past .agenda-date-block--platform_place .agenda-date-day {
+.agenda-row--past .agenda-date-block--place .agenda-date-day {
   color: #8ab4e8;
 }
 
-.agenda-row--past .agenda-date-block--external .agenda-date-day {
+.agenda-row--past .agenda-date-block--free .agenda-date-day {
   color: #aaa;
 }
 
-.agenda-row--past .agenda-date-block--confirmed_event .agenda-date-mon {
+.agenda-row--past .agenda-date-block--event .agenda-date-mon {
   color: #e0c09e;
 }
 
-.agenda-row--past .agenda-date-block--platform_place .agenda-date-mon {
+.agenda-row--past .agenda-date-block--place .agenda-date-mon {
   color: #a8c4e8;
 }
 
-.agenda-row--past .agenda-date-block--external .agenda-date-mon {
+.agenda-row--past .agenda-date-block--free .agenda-date-mon {
   color: #ccc;
 }
 

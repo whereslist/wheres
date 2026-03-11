@@ -1,4 +1,4 @@
-export type AgendaEntryType = 'CONFIRMED_EVENT' | 'PLATFORM_PLACE' | 'EXTERNAL';
+export type AgendaEntryType = 'PLACE' | 'EVENT' | 'FREE';
 
 export interface AgendaEntry {
   id: string | null;
@@ -13,11 +13,12 @@ export interface AgendaEntry {
 }
 
 export interface CreateAgendaItemDto {
-  type: 'PLATFORM_PLACE' | 'EXTERNAL';
-  placeAliasName?: string;
-  title?: string;
+  type: AgendaEntryType;
+  aliasName?: string; // Para PLACE e EVENT
+  title?: string; // Para FREE
   scheduledDate: string;
   scheduledStartTime?: string;
+  scheduledEndTime?: string;
   locationName?: string;
   notes?: string;
 }

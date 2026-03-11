@@ -6,6 +6,7 @@ import com.wheres.api.account.domain.gateway.AccountGateway;
 import com.wheres.api.account.domain.model.Role;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
+import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.application.usecase.CheckAliasAvailabilityUseCase;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
@@ -59,6 +60,10 @@ public class CreatePlaceUseCase {
 
     @Transactional
     public Place execute(NewPlaceDTO dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Place payload is required");
+        }
+
         // Get the current authenticated user
         Account account = accountGateway.getSessionAccount()
                 .orElseThrow(() -> new IllegalStateException("User must be authenticated to create a place"));
@@ -80,9 +85,6 @@ public class CreatePlaceUseCase {
                 .description(dto.description())
                 .build();
 
-        // Only create address if provided (places with parent will inherit address)
-        var address = dto.address() != null ? findOrCreateAddressUseCase.execute(dto.address()) : null;
-
         // Find or create PlaceOwner for this account
         PlaceOwner placeOwner = placeOwnerRepository.findByAccountId(account.getId())
                 .orElseGet(() -> {
@@ -97,6 +99,15 @@ public class CreatePlaceUseCase {
         if (dto.parentPlaceAliasName() != null && !dto.parentPlaceAliasName().isBlank()) {
             parentPlace = placeRepository.findByAliasName(dto.parentPlaceAliasName())
                     .orElseThrow(() -> new IllegalArgumentException("Parent place not found: " + dto.parentPlaceAliasName()));
+        }
+
+        // Create address if provided. Otherwise, use parent's effective address (if available).
+        Address address = dto.address() != null ? findOrCreateAddressUseCase.execute(dto.address()) : null;
+        Address effectiveAddress = address != null
+                ? address
+                : (parentPlace != null ? parentPlace.getEffectiveAddress() : null);
+        if (!hasValidCoordinates(effectiveAddress)) {
+            throw new IllegalArgumentException("Location is required: provide an address with coordinates or choose a parent place with a valid location");
         }
 
         var newPlace = Place.builder()
@@ -130,5 +141,9 @@ public class CreatePlaceUseCase {
         Place savedPlace = placeRepository.save(newPlace);
         eventPublisher.publishEvent(new PlaceSavedEvent(savedPlace));
         return savedPlace;
+    }
+
+    private boolean hasValidCoordinates(Address address) {
+        return address != null && address.getLatitude() != null && address.getLongitude() != null;
     }
 }

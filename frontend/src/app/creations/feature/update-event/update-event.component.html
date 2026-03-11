@@ -1,76 +1,99 @@
 <div class="edit-page">
   @if (isLoading) {
-    <div class="loading-container">
-      <p>{{ 'editEvent.loading' | translate }}</p>
-    </div>
+  <div class="loading-container">
+    <p>{{ 'editEvent.loading' | translate }}</p>
+  </div>
   } @else if (event) {
-    <!-- Header -->
-    <header class="edit-header">
-      <div class="header-left">
-        <button mat-icon-button (click)="goBack()" [attr.aria-label]="'editEvent.back' | translate">
-          <mat-icon>arrow_back</mat-icon>
-        </button>
-        <h1>{{ 'editEvent.title' | translate }}</h1>
-      </div>
-    </header>
-
-    <!-- Photo Card -->
-    <app-edit-photo-card
-      [photoUrl]="event.profile.photoUrl"
-      [name]="event.profile.name"
-      [aliasName]="event.aliasName"
-      [subtitle]="event.placeName"
-      [secondaryText]="event.addressFormatted"
-      (photoSelected)="uploadPhoto($event)">
-    </app-edit-photo-card>
-
-    <!-- Basic Info -->
-    <app-edit-section
-      [sectionTitle]="'editEvent.basicInfo' | translate"
-      sectionIcon="info"
-      [formConfig]="basicInfoConfig"
-      [initialData]="basicInfoData"
-      [saveData]="saveBasicInfo">
-    </app-edit-section>
-
-    <!-- Location -->
-    <app-edit-address-section
-      searchMode="unified"
-      [existingAddress]="event.address"
-      [existingPlaceName]="event.placeName"
-      [existingAddressFormatted]="event.addressFormatted"
-      [saveAddress]="saveAddress">
-    </app-edit-address-section>
-
-    <!-- Date & Time -->
-    <app-edit-section
-      [sectionTitle]="'editEvent.dateTime' | translate"
-      sectionIcon="schedule"
-      [formConfig]="dateTimeConfig"
-      [initialData]="dateTimeData"
-      [saveData]="saveDateTime">
-    </app-edit-section>
-
-    <!-- Additional Details -->
-    <app-edit-section
-      [sectionTitle]="'editEvent.additionalDetails' | translate"
-      sectionIcon="settings"
-      [formConfig]="additionalDetailsConfig"
-      [initialData]="additionalDetailsData"
-      [saveData]="saveAdditionalDetails">
-    </app-edit-section>
-
-    <!-- Schedule -->
-    <app-edit-schedule-section
-      [initialSchedule]="scheduleData"
-      [saveSchedule]="saveSchedule"
-      [eventStartDate]="event.startDate">
-    </app-edit-schedule-section>
-  } @else {
-    <div class="error-container">
-      <mat-icon>error_outline</mat-icon>
-      <p>{{ 'editEvent.notFound' | translate }}</p>
-      <button mat-button (click)="goBack()">{{ 'editEvent.back' | translate }}</button>
+  <!-- Header -->
+  <header class="edit-header">
+    <div class="header-left">
+      <button mat-icon-button (click)="goBack()" [attr.aria-label]="'editEvent.back' | translate">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>{{ 'editEvent.title' | translate }}</h1>
     </div>
+  </header>
+
+  <!-- Photo Card -->
+  <app-edit-photo-card [photoUrl]="event.profile.photoUrl" [name]="event.profile.name" [aliasName]="event.aliasName"
+    [subtitle]="event.placeName" [secondaryText]="event.addressFormatted" (photoSelected)="uploadPhoto($event)">
+  </app-edit-photo-card>
+
+  <!-- Basic Info -->
+  <app-edit-section [sectionTitle]="'editEvent.basicInfo' | translate" sectionIcon="info" [formConfig]="basicInfoConfig"
+    [initialData]="basicInfoData" [saveData]="saveBasicInfo">
+  </app-edit-section>
+
+  <!-- Location -->
+  <app-edit-address-section searchMode="unified" [existingAddress]="event.address" [existingPlaceName]="event.placeName"
+    [existingAddressFormatted]="event.addressFormatted" [saveAddress]="saveAddress">
+  </app-edit-address-section>
+
+  <!-- Date & Time -->
+  <app-edit-section [sectionTitle]="'editEvent.dateTime' | translate" sectionIcon="schedule"
+    [formConfig]="dateTimeConfig" [initialData]="dateTimeData" [saveData]="saveDateTime">
+  </app-edit-section>
+
+  <!-- Additional Details -->
+  <app-edit-section [sectionTitle]="'editEvent.additionalDetails' | translate" sectionIcon="settings"
+    [formConfig]="additionalDetailsConfig" [initialData]="additionalDetailsData" [saveData]="saveAdditionalDetails">
+  </app-edit-section>
+
+  <!-- Public profile -->
+  <app-edit-section [sectionTitle]="'announcement.edit.sectionProfile' | translate" sectionIcon="badge">
+    <p class="profile-hint">{{ 'editEvent.publishAs' | translate }}</p>
+    <div class="profile-options">
+
+      @if (personAliasName) {
+      <button class="profile-option" [class.selected]="selectedOwnerAlias === personAliasName"
+        (click)="selectOwnerAlias(personAliasName)">
+        <mat-icon>person</mat-icon>
+        <span class="option-name">{{ personAliasName }}</span>
+        <span class="option-type">{{ 'product.edit.profilePerson' | translate }}</span>
+      </button>
+      }
+
+      @for (place of availablePlaces; track place.aliasName) {
+      <button class="profile-option" [class.selected]="selectedOwnerAlias === place.aliasName"
+        (click)="selectOwnerAlias(place.aliasName)">
+        <mat-icon>store</mat-icon>
+        <span class="option-name">{{ place.profile.name }}</span>
+        <span class="option-type">{{ 'product.edit.profilePlace' | translate }}</span>
+      </button>
+      }
+
+      @for (eventItem of availableEvents; track eventItem.aliasName) {
+      <button class="profile-option" [class.selected]="selectedOwnerAlias === eventItem.aliasName"
+        (click)="selectOwnerAlias(eventItem.aliasName)">
+        <mat-icon>event</mat-icon>
+        <span class="option-name">{{ eventItem.profile.name }}</span>
+        <span class="option-type">{{ 'product.edit.profileEvent' | translate }}</span>
+      </button>
+      }
+
+    </div>
+    <div class="section-save">
+      <button mat-stroked-button color="primary" (click)="saveOwnerAlias()"
+        [disabled]="!isOwnerAliasDirty() || isSavingOwnerAlias">
+        @if (isSavingOwnerAlias) {
+        <mat-icon class="spin">sync</mat-icon>
+        } @else {
+        <mat-icon>save</mat-icon>
+        }
+        {{ 'form.save' | translate }}
+      </button>
+    </div>
+  </app-edit-section>
+
+  <!-- Schedule -->
+  <app-edit-schedule-section [initialSchedule]="scheduleData" [saveSchedule]="saveSchedule"
+    [eventStartDate]="event.startDate">
+  </app-edit-schedule-section>
+  } @else {
+  <div class="error-container">
+    <mat-icon>error_outline</mat-icon>
+    <p>{{ 'editEvent.notFound' | translate }}</p>
+    <button mat-button (click)="goBack()">{{ 'editEvent.back' | translate }}</button>
+  </div>
   }
 </div>

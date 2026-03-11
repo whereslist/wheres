@@ -31,6 +31,14 @@
   color: #6b6b6b;
 }
 
+.profile-starting-price {
+  font-weight: 800;
+  margin-left: 8px;
+  font-size: 1.4rem;
+  color: #333;
+  vertical-align: middle;
+}
+
 .place-type-hint {
   color: #999;
 }

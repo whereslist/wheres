@@ -14,6 +14,7 @@ import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
+import com.wheres.api.event.application.dto.EventSummaryDTO;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
@@ -76,33 +77,35 @@ public class EventPresenter {
         List<ScheduleParticipantDTO> featuredParticipants = buildFeaturedParticipants(event);
 
         return new EventProfileResponseDTO(
-                profileDto,
-                event.getAliasName(),
-                event.getStartDate(),
-                event.getEndDate(),
-                event.getEventType(),
-                event.getStatus(),
-                event.getCapacity(),
-                event.getConfirmedCount(),
-                event.getExternalUrl(),
-                event.getPlaceAliasName(),
-                event.getPlaceName(),
-                event.getAddressFormatted(),
-                addressDto,
-                timezone,
-                computeIsPast(event, now),
-                event.isFull(),
-                computeIsHappening(event, now),
-                isFollowing,
-                isConfirmed,
-                isFavorite,
-                // Hierarchy fields
-                event.getParentAliasName(),
-                parentName,
-                event.getVinculationMode() != null ? event.getVinculationMode() : VinculationMode.OPEN,
-                event.isParentApproved(),
-                // Featured participants
-                featuredParticipants
+            profileDto,
+            event.getAliasName(),
+            event.getOwnerAliasName(),
+            event.getStartDate(),
+            event.getEndDate(),
+            event.getEventType(),
+            event.getStatus(),
+            event.getCapacity(),
+            event.getConfirmedCount(),
+            event.getExternalUrl(),
+            event.getPlaceAliasName(),
+            event.getPlaceName(),
+            event.getAddressFormatted(),
+            addressDto,
+            timezone,
+            computeIsPast(event, now),
+            event.isFull(),
+            computeIsHappening(event, now),
+            isFollowing,
+            isConfirmed,
+            isFavorite,
+            event.isListedOnProfile(),
+            // Hierarchy fields
+            event.getParentAliasName(),
+            parentName,
+            event.getVinculationMode() != null ? event.getVinculationMode() : VinculationMode.OPEN,
+            event.isParentApproved(),
+            // Featured participants
+            featuredParticipants
         );
     }
 
@@ -272,7 +275,7 @@ public class EventPresenter {
 
         return new AddressResponseDTO(
                 address.getId(),
-                address.getFormattedAddress(),
+                address.getDisplayAddressOrFallback(),
                 address.getLatitude(),
                 address.getLongitude(),
                 address.getNumber(),
@@ -360,5 +363,35 @@ public class EventPresenter {
 
     private String generateSecurePhotoUrl(String photoPath) {
         return storageGateway.generateTemporaryAccessUrl(photoPath, Duration.ofMinutes(5));
+    }
+
+    /**
+     * Lightweight mapping used for list endpoints (summaries).
+     */
+    public EventSummaryDTO toEventSummaryDTO(Event event) {
+        if (event == null) return null;
+
+        String photoUrl = event.getPhotoUrl() != null ? generateSecurePhotoUrl(event.getPhotoUrl()) : null;
+
+        var timezone = resolveTimezone(event);
+        LocalDateTime now = timezone != null ? LocalDateTime.now(ZoneId.of(timezone)) : LocalDateTime.now();
+
+        boolean isPast = computeIsPast(event, now);
+
+        return new EventSummaryDTO(
+                event.getAliasName(),
+                event.getName(),
+                photoUrl,
+                event.getStartDate(),
+                event.getEndDate(),
+                event.getEventType(),
+                event.getStatus(),
+                event.getPlaceAliasName(),
+                event.getPlaceName(),
+                event.getAddressFormatted(),
+                isPast,
+                event.isFull(),
+                event.getConfirmedCount()
+        );
     }
 }

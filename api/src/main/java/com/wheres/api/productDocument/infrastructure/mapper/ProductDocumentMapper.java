@@ -4,6 +4,7 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.productDocument.domain.entity.ProductDocument;
 import org.springframework.stereotype.Component;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 @Component
 public class ProductDocumentMapper {
@@ -14,10 +15,14 @@ public class ProductDocumentMapper {
 
         Double latitude = null;
         Double longitude = null;
+        GeoPoint location = null;
         Address eff = product.getEffectiveAddress();
         if (eff != null) {
             if (eff.getLatitude() != null) latitude = eff.getLatitude().doubleValue();
             if (eff.getLongitude() != null) longitude = eff.getLongitude().doubleValue();
+            if (eff.getLatitude() != null && eff.getLongitude() != null) {
+                location = new GeoPoint(eff.getLatitude().doubleValue(), eff.getLongitude().doubleValue());
+            }
         }
 
         return new ProductDocument(
@@ -44,7 +49,8 @@ public class ProductDocumentMapper {
                 product.getBathrooms(),
                 product.getPetFriendly(),
                 product.getFurnished() != null ? product.getFurnished().name() : null,
-                product.getParkingSpots()
+                product.getParkingSpots(),
+                location
         );
     }
 }

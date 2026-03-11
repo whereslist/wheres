@@ -55,6 +55,8 @@ public class FindOrCreateAddressUseCase {
 
     @Transactional
     public Address execute(NewAddressDTO dto) {
+        validateRequiredGeoFields(dto);
+
         var country = countryRepository.findByCountryCode(dto.countryCode())
                 .orElseThrow(() -> new RecordNotFoundException(dto.countryCode()));
 
@@ -87,17 +89,55 @@ public class FindOrCreateAddressUseCase {
             street = findOrCreateStreetUseCase.execute(dto.streetName(), city);
         }
 
+        String geocodedAddress = normalizeAddress(dto.formattedAddress());
+        String displayAddress = normalizeAddress(dto.displayAddress());
+        if (displayAddress == null) {
+            displayAddress = geocodedAddress;
+        }
+
         var address = Address.builder()
                 .country(country)
                 .street(street)
                 .region(region)
                 .latitude(dto.latitude())
                 .longitude(dto.longitude())
-                .formattedAddress(dto.formattedAddress())
+                .displayAddress(displayAddress)
+                .formattedAddress(geocodedAddress)
                 .number(dto.number())
                 .unitNumber(dto.unitNumber())
                 .build();
 
         return this.addressRepository.save(address);
+    }
+
+    private void validateRequiredGeoFields(NewAddressDTO dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("address payload is required");
+        }
+        if (dto.countryCode() == null || dto.countryCode().isBlank()) {
+            throw new IllegalArgumentException("countryCode is required");
+        }
+        if (dto.latitude() == null || dto.longitude() == null) {
+            throw new IllegalArgumentException("latitude and longitude are required");
+        }
+        double lat = dto.latitude().doubleValue();
+        double lon = dto.longitude().doubleValue();
+        if (lat < -90 || lat > 90) {
+            throw new IllegalArgumentException("latitude must be between -90 and 90");
+        }
+        if (lon < -180 || lon > 180) {
+            throw new IllegalArgumentException("longitude must be between -180 and 180");
+        }
+        if (dto.formattedAddress() == null || dto.formattedAddress().isBlank()) {
+            throw new IllegalArgumentException("formattedAddress is required");
+        }
+    }
+
+    private String normalizeAddress(String address) {
+        if (address == null) {
+            return null;
+        }
+        String normalized = address.trim();
+        return normalized.isEmpty() ? null : normalized;
     }
 }

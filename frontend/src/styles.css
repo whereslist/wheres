@@ -10,11 +10,32 @@
   --brand-blue-bg: #e8f0fb;
   --brand-blue-dark: #2563a8;
 
-  --badge-green: #2e7d32;
-  --badge-green-bg: #e6f4ec;
+  --brand-green: #21b573;
+  --brand-green-bg: #e6f8f0;
+  --brand-green-dark: #178a54;
+
+  --brand-red: #f75c4c;
+  --brand-red-bg: #fff0ee;
+  --brand-red-dark: #b13d2e;
+
+  --brand-yellow: #ffd24a;
+  --brand-yellow-bg: #fffbe6;
+  --brand-yellow-dark: #bfa12e;
+
+  --brand-indigo: #4f6fd6;
+  --brand-indigo-bg: #e8edfa;
+  --brand-indigo-dark: #2c3e7a;
+
+  --brand-violet: #a259e6;
+  --brand-violet-bg: #f3eafd;
+  --brand-violet-dark: #6c2ca6;
 
   --badge-amber: #b8730a;
   --badge-amber-bg: #fff8e1;
+
+  /* Black & White (UI standard) */
+  --black: #181818;
+  --white: #fff;
 }
 
 html,
@@ -22,6 +43,7 @@ body {
   height: 100%;
   margin: 0;
   overflow-x: hidden;
+  background-color: #F8F9FA;
 }
 
 img {

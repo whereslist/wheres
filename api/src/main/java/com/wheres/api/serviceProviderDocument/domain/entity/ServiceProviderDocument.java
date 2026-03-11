@@ -3,10 +3,10 @@ package com.wheres.api.serviceProviderDocument.domain.entity;
 import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.Document;
+import org.springframework.data.elasticsearch.annotations.GeoPointField;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 @Document(indexName = "service_providers")
@@ -22,20 +22,14 @@ public class ServiceProviderDocument {
     private String aliasName;
     private String name;
     private String description;
-    private List<String> tags = new ArrayList<>();
     private String photoUrl;
+    private Double startingPrice;
+    private String currency;
     private Double rating;
     private Integer reviewsCount;
-    private String address;
-    private Double latitude;
-    private Double longitude;
-    private List<String> languages = new ArrayList<>();
+    private String categoryName;
+    private List<String> tags;
     private String availabilityNote;
-    private String responseTimeNote;
-    private String contactPhone;
-    private String contactEmail;
-    private String about;
-    private List<String> galleryUrls = new ArrayList<>();
-    private Map<String, String> socialLinks;
-    private Integer experienceYears;
+    @GeoPointField
+    private GeoPoint location;
 }

@@ -76,7 +76,7 @@ public class PlaceController {
         this.placePresenter = placePresenter;
         this.reviewPresenter = reviewPresenter;
     }
-
+    
     @GetMapping("/public/places/by-alias/{aliasName}")
     public ResponseEntity<PlaceProfileResponseDTO> findByAliasName(
             @PathVariable(required = false) @NotBlank String aliasName) {

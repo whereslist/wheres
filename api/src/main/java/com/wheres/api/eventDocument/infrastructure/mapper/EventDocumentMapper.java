@@ -6,6 +6,7 @@ import com.wheres.api.eventDocument.domain.entity.EventDocument;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 @Mapper(componentModel = "spring")
 public interface EventDocumentMapper {
@@ -31,6 +32,7 @@ public interface EventDocumentMapper {
     @Mapping(source = "event.tags", target = "tags")
     @Mapping(source = "event", target = "latitude", qualifiedByName = "mapLatitude")
     @Mapping(source = "event", target = "longitude", qualifiedByName = "mapLongitude")
+    @Mapping(source = "event", target = "location", qualifiedByName = "mapLocation")
     EventDocument toDocument(Event event, Long followerCount);
     
     @Named("mapPlaceName")
@@ -45,11 +47,11 @@ public interface EventDocumentMapper {
     default String mapAddress(Event event) {
         // First try to get address from the event's linked place
         if (event.getPlace() != null && event.getPlace().getAddress() != null) {
-            return event.getPlace().getAddress().getFormattedAddress();
+            return event.getPlace().getAddress().getDisplayAddressOrFallback();
         }
         // Then try the event's direct address (for events not linked to a place)
         if (event.getAddress() != null) {
-            return event.getAddress().getFormattedAddress();
+            return event.getAddress().getDisplayAddressOrFallback();
         }
         return null;
     }
@@ -74,5 +76,19 @@ public interface EventDocumentMapper {
             addr = event.getAddress();
         }
         return (addr != null && addr.getLongitude() != null) ? addr.getLongitude().doubleValue() : null;
+    }
+
+    @Named("mapLocation")
+    default GeoPoint mapLocation(Event event) {
+        Address addr = null;
+        if (event.getPlace() != null && event.getPlace().getAddress() != null) {
+            addr = event.getPlace().getAddress();
+        } else if (event.getAddress() != null) {
+            addr = event.getAddress();
+        }
+        if (addr == null || addr.getLatitude() == null || addr.getLongitude() == null) {
+            return null;
+        }
+        return new GeoPoint(addr.getLatitude().doubleValue(), addr.getLongitude().doubleValue());
     }
 }

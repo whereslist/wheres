@@ -4,14 +4,21 @@
   <div class="name-row">
     <span class="profile-alias">&amp;{{ data.aliasName }}</span>
     @if (data.contactPhone) {
-    <span class="contact-inline">{{ data.contactPhone }}</span>
+    <span class="contact-inline">
+      <mat-icon style="font-size:14px;vertical-align:middle;color:#6b6b6b;margin-right:4px;">phone</mat-icon>
+      {{ data.contactPhone }}
+    </span>
     }
     @if (data.contactPhone && data.contactEmail) {
     <span class="contact-sep">·</span>
     }
     @if (data.contactEmail) {
-    <span class="contact-inline">{{ data.contactEmail }}</span>
+    <span class="contact-inline">
+      <mat-icon style="font-size:14px;vertical-align:middle;color:#6b6b6b;margin-right:4px;">mail</mat-icon>
+      {{ data.contactEmail }}
+    </span>
     }
+
   </div>
   <div class="metrics-row">
     @if (data.startDate) {
@@ -73,7 +80,15 @@
 
   <!-- Inline Tags -->
   @if (data.tags?.length) {
-  <p class="profile-tags-inline">{{ data.tags.join(' · ') }}</p>
+  <span class="profile-tags-inline">
+    @for (tag of data.tags; track tag) {
+    <span style="display:inline-flex;align-items:center;margin-right:6px;">
+      <mat-icon
+        style="font-size:16px;vertical-align:middle;color:var(--brand-green-dark);margin-right:2px;">check</mat-icon>
+      <span>{{ tag }}</span>
+    </span>
+    }
+  </span>
   }
 
   <!-- Parent Place (for places inside other places) -->

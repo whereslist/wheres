@@ -65,6 +65,7 @@ export class ControlAutocompleteComponent implements OnInit {
   ngOnInit() {
     this.subscribeToLanguageChanges();
     const dataSource = this.field.dataSource;
+    const isRemoteSearchDataSource = dataSource?.type === 'remote-search';
     this.myControl = this.formGroup.controls[this.field.name];
 
     this.dependencyNames = this.field.dependsOn
@@ -104,7 +105,9 @@ export class ControlAutocompleteComponent implements OnInit {
         }),
         distinctUntilChanged((prev, curr) => JSON.stringify(prev.map) === JSON.stringify(curr.map)),
         tap(depState => {
-          if (depState.allMet) {
+          // For remote-search fields, dependencies are optional filters:
+          // keep control enabled and pass partial dependency map to the search callback.
+          if (depState.allMet || isRemoteSearchDataSource) {
             this.myControl.enable({emitEvent: false});
           } else {
             this.myControl.disable({emitEvent: false});
@@ -180,14 +183,6 @@ export class ControlAutocompleteComponent implements OnInit {
           : currentQueryValue || '';
 
         if (dataSource?.type === 'remote-search') {
-
-          const allDepsMet = this.dependencyNames.length === 0 ||
-            (!!dependencyValueMap && this.dependencyNames.every(name => !!dependencyValueMap[name]));
-
-          if (!allDepsMet) {
-            return of([]);
-          }
-
           const searchResult$ = (dataSource as SearchDataSource).search(queryString, dependencyValueMap ?? undefined);
 
           return searchResult$.pipe(

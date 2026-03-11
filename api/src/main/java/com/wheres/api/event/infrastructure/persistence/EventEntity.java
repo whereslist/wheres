@@ -57,6 +57,10 @@ public class EventEntity implements Serializable {
     @OneToOne(cascade = CascadeType.ALL, optional = false, fetch = FetchType.LAZY)
     private AliasEntity aliasEntity;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_alias_id")
+    private AliasEntity ownerAlias;
+
     @Column(name = "owner_account_id", nullable = false)
     @NotNull(message = "The owner account ID cannot be null")
     private UUID ownerAccountId;
@@ -83,6 +87,13 @@ public class EventEntity implements Serializable {
 
     @Column(name = "external_url")
     private String externalUrl;
+
+    /**
+     * Whether the event should be listed on the public profile of its owner alias.
+     * Defaults to true for newly created events so they appear on owner profile lists.
+     */
+    @Column(name = "listed_on_profile", nullable = false)
+    private boolean listedOnProfile = true;
 
     @JoinColumn(name = "place_id")
     @ManyToOne(fetch = FetchType.LAZY)

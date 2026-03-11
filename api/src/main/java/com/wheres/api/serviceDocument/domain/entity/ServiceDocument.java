@@ -3,6 +3,8 @@ package com.wheres.api.serviceDocument.domain.entity;
 import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.Document;
+import org.springframework.data.elasticsearch.annotations.GeoPointField;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 import java.util.UUID;
 
@@ -30,4 +32,6 @@ public class ServiceDocument {
     private Double rating;      // Score 1-5 from reviews
     private Double latitude;
     private Double longitude;
+    @GeoPointField
+    private GeoPoint location;
 }

@@ -20,7 +20,7 @@ public interface SpringDataAgendaItemRepository extends JpaRepository<AgendaItem
     List<AgendaItemEntity> findByAccountIdAndScheduledDateBeforeOrderByScheduledDateDesc(
             UUID accountId, LocalDate before);
 
-    /** Feed: PLATFORM_PLACE agenda items added by persons whose alias names are in the given set. */
+    /** Feed: PLACE agenda items added by persons whose alias names are in the given set. */
     @Query("""
             SELECT a FROM AgendaItemEntity a
             WHERE a.accountId IN (
@@ -28,7 +28,7 @@ public interface SpringDataAgendaItemRepository extends JpaRepository<AgendaItem
                 JOIN p.aliasEntity al
                 WHERE al.aliasName IN :aliasNames
             )
-            AND a.type = 'PLATFORM_PLACE'
+            AND a.type = com.wheres.api.agenda.domain.model.AgendaItemType.PLACE
             ORDER BY a.createdAt DESC
             """)
     List<AgendaItemEntity> findByPersonAliasNames(@Param("aliasNames") Set<String> aliasNames, Pageable pageable);

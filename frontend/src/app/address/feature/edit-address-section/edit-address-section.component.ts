@@ -74,8 +74,8 @@ export class EditAddressSectionComponent implements OnInit {
   ngOnInit(): void {
     this.addressForm = this.fb.group({
       country: [''],
-      region: [{ value: '', disabled: true }],
-      location: [{ value: '', disabled: true }]
+      region: [''],
+      location: ['']
     });
 
     this.addressForm.get('country')!.valueChanges.subscribe(value => {
@@ -95,7 +95,7 @@ export class EditAddressSectionComponent implements OnInit {
   }
 
   private loadCountriesAndPrefill(): void {
-    this.countries$ = this.countryService.list();
+    this.countries$ = this.countryService.listSupportedForLocation();
     this.filteredCountries$ = this.addressForm.get('country')!.valueChanges.pipe(
       startWith(''),
       switchMap(value => {
@@ -109,14 +109,13 @@ export class EditAddressSectionComponent implements OnInit {
     );
 
     if (this.existingAddress?.country) {
-      this.countryService.list().subscribe(countries => {
+      this.countryService.listSupportedForLocation().subscribe(countries => {
         const existingCountryCode = this.existingAddress?.country?.countryCode;
         const matchingCountry = countries.find(c => c.countryCode === existingCountryCode);
         if (matchingCountry) {
           this.selectedCountry = matchingCountry;
           this.addressForm.get('country')!.setValue(matchingCountry);
 
-          this.addressForm.get('region')!.enable();
           this.regions$ = this.regionService.listByCountry(matchingCountry.countryCode);
           this.filteredRegions$ = this.addressForm.get('region')!.valueChanges.pipe(
             startWith(''),
@@ -137,7 +136,6 @@ export class EditAddressSectionComponent implements OnInit {
               if (matchingRegion) {
                 this.selectedRegion = matchingRegion;
                 this.addressForm.get('region')!.setValue(matchingRegion);
-                this.addressForm.get('location')!.enable();
 
                 if (this.existingPlaceName) {
                   this.addressForm.get('location')!.setValue(this.existingPlaceName);
@@ -171,10 +169,7 @@ export class EditAddressSectionComponent implements OnInit {
     this.selectedCountry = country;
     this.selectedRegion = null;
     this.selectedResult = null;
-
-    this.addressForm.get('region')!.enable();
     this.addressForm.get('region')!.setValue('');
-    this.addressForm.get('location')!.disable();
     this.addressForm.get('location')!.setValue('');
 
     this.regions$ = this.regionService.listByCountry(country.countryCode);
@@ -194,7 +189,6 @@ export class EditAddressSectionComponent implements OnInit {
   onRegionSelected(region: RegionResponseDto): void {
     this.selectedRegion = region;
     this.selectedResult = null;
-    this.addressForm.get('location')!.enable();
     this.addressForm.get('location')!.setValue('');
   }
 
@@ -245,14 +239,14 @@ export class EditAddressSectionComponent implements OnInit {
         ? this.selectedResult.geocodingData
         : this.selectedResult;
 
-      if (!geo || !this.selectedCountry) {
+      if (!geo) {
         this.isSaving = false;
         return;
       }
 
       const addressPayload = this.locationSearchService.buildAddressDto(
         geo,
-        this.selectedCountry.countryCode,
+        this.selectedCountry?.countryCode,
         this.selectedRegion?.regionCode
       );
 

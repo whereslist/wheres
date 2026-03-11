@@ -5,7 +5,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { Observable, tap } from 'rxjs';
+import { Observable, tap, map } from 'rxjs';
 import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ServiceProviderApiService } from '../../data-access/service-provider-api.service';
 import { ServiceProviderProfileResponse } from '../../data-access/model/service-provider.model';
@@ -15,6 +15,7 @@ import { EditPhotoCardComponent } from '../../../shared/ui/edit-photo-card/edit-
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { CategoryService } from '../../../category/data-access/category.service';
+import { CurrencyService } from '../../../shared/data-access/currency.service';
 
 @Component({
   selector: 'app-edit-service-provider',
@@ -41,11 +42,14 @@ export class EditServiceProviderComponent implements OnInit {
   private snackBar = inject(MatSnackBar);
   private translate = inject(TranslateService);
   private categoryService = inject(CategoryService);
+  private currencyService = inject(CurrencyService);
 
   profile = signal<ServiceProviderProfileResponse | null>(null);
   isLoading = signal(true);
   isUploadingPhoto = signal(false);
   isUploadingGallery = signal(false);
+  currencies: { value: string; label: string }[] = [];
+
   private aliasName!: string;
 
   ngOnInit(): void {
@@ -64,6 +68,9 @@ export class EditServiceProviderComponent implements OnInit {
         }
       });
     }
+    this.currencyService.getCurrencies().pipe(
+      map(currencies => currencies.map(c => ({ value: c.code, label: `${c.symbol} (${c.code})` })))
+    ).subscribe(arr => this.currencies = arr);
   }
 
   onBack(): void {
@@ -169,14 +176,34 @@ export class EditServiceProviderComponent implements OnInit {
           validators: [{ type: 'maxLength', value: 2000 }],
           hintNumber: 2000,
         },
+        {
+          name: 'startingPrice',
+          type: 'money',
+          label: this.translate.instant('serviceProvider.form.startingPrice'),
+          iconPrefix: 'attach_money',
+          appearance: 'fill',
+          validators: [{ type: 'min', value: 0 }],
+          hintNumber: 2,
+          priceControlName: 'startingPrice',
+          currencyControlName: 'startingPriceCurrency',
+          currencies: this.currencies,
+        },
       ]
     };
   }
 
+  currencies$ = this.currencyService.getCurrencies();
+
   get basicInfoData() {
     const p = this.profile();
     if (!p) return undefined;
-    return { name: p.name, description: p.description ?? '', about: p.about ?? '' };
+    return {
+      name: p.name,
+      description: p.description ?? '',
+      about: p.about ?? '',
+      startingPrice: p.startingPrice?.price ?? null,
+      startingPriceCurrency: p.startingPrice?.currency ?? 'BRL',
+    };
   }
 
   saveBasicInfo = (data: any): Observable<any> =>
@@ -184,6 +211,9 @@ export class EditServiceProviderComponent implements OnInit {
       name: data.name,
       description: data.description || undefined,
       about: data.about || undefined,
+      startingPrice: (data.startingPrice != null && data.startingPrice !== '' && data.startingPriceCurrency)
+        ? { price: Number(data.startingPrice), currency: data.startingPriceCurrency }
+        : undefined,
     }).pipe(tap(updated => this.profile.set(updated)));
 
   // ── Tags ──────────────────────────────────────────────────────────────────

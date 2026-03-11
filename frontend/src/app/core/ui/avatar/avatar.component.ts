@@ -8,8 +8,8 @@ import { NgOptimizedImage, NgStyle } from '@angular/common';
   styleUrl: './avatar.component.css'
 })
 export class AvatarComponent implements OnInit {
-  @Input() name: string | null = '';
-  @Input() photoUrl?: string | null = '';
+  @Input() name: string | null | undefined = '';
+  @Input() photoUrl?: string | null | undefined = '';
   @Input() mode?: string = 'view';
   @Input() width: string = '250px';
   @Input() height: string = '250px';
@@ -49,7 +49,7 @@ export class AvatarComponent implements OnInit {
     this.computedColor = this.getColorForChar(this.firstLetter);
   }
 
-  public getFirstLetter(name: string | null): string {
+  public getFirstLetter(name: string | null | undefined): string {
     if (!name) return '';
     // trim and return the first unicode codepoint (handles non-latin)
     const s = name.trim();

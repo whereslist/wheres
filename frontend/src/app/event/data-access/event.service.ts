@@ -1,10 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import { EventParticipant, EventProfileResponse, ScheduleItemResponse } from './model/event-profile-response';
+import { EventSummary } from './model/event.model';
 import { NewEventDto } from './model/new-event.dto';
 import { NewAddressDto } from "../../address/data-access/model/new-address.dto";
+import { PageModel } from '../../shared/data-access/page.model';
 
 /**
  * DTO for updating event details
@@ -13,6 +16,7 @@ export interface UpdateEventDetailsDto {
   name?: string;
   description?: string;
   aliasName?: string;
+  ownerAliasName?: string;
   addressFormatted?: string;
   startDate?: string;
   endDate?: string;
@@ -46,6 +50,15 @@ export class EventService {
   private url = environment.BASE_URL;
 
   constructor(private httpClient: HttpClient) {
+  }
+
+  /**
+   * Public listing of events owned by a particular alias (person/place/service provider)
+   */
+  getByOwner(ownerAlias: string, page: number, size: number): Observable<PageModel<EventSummary>> {
+    return this.httpClient.get<PageModel<EventSummary>>(
+      `${this.url}/public/events?ownerAlias=${ownerAlias}&page=${page}&size=${size}`
+    );
   }
 
   /**

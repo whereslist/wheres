@@ -18,6 +18,8 @@ import com.wheres.api.event.domain.model.VinculationMode;
 import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.person.domain.entity.Person;
+import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.region.domain.entity.Region;
 import com.wheres.api.region.domain.repository.RegionRepository;
 import com.wheres.api.shared.feature.domain.entity.Profile;
@@ -50,20 +52,23 @@ public class DevEventDataInitializer implements CommandLineRunner {
     private final AddressRepository addressRepository;
     private final CountryRepository countryRepository;
     private final RegionRepository regionRepository;
+        private final PersonRepository personRepository;
 
-    public DevEventDataInitializer(EventRepository eventRepository,
-                                    AccountRepository accountRepository,
-                                    PlaceRepository placeRepository,
-                                    AddressRepository addressRepository,
-                                    CountryRepository countryRepository,
-                                    RegionRepository regionRepository) {
-        this.eventRepository = eventRepository;
-        this.accountRepository = accountRepository;
-        this.placeRepository = placeRepository;
-        this.addressRepository = addressRepository;
-        this.countryRepository = countryRepository;
-        this.regionRepository = regionRepository;
-    }
+        public DevEventDataInitializer(EventRepository eventRepository,
+                                                                        AccountRepository accountRepository,
+                                                                        PlaceRepository placeRepository,
+                                                                        AddressRepository addressRepository,
+                                                                        CountryRepository countryRepository,
+                                                                        RegionRepository regionRepository,
+                                                                        PersonRepository personRepository) {
+                this.eventRepository = eventRepository;
+                this.accountRepository = accountRepository;
+                this.placeRepository = placeRepository;
+                this.addressRepository = addressRepository;
+                this.countryRepository = countryRepository;
+                this.regionRepository = regionRepository;
+                this.personRepository = personRepository;
+        }
 
     @Override
     @Transactional
@@ -769,9 +774,11 @@ public class DevEventDataInitializer implements CommandLineRunner {
         Profile profile = new Profile();
         profile.setName(name);
         profile.setDescription(description);
+        Alias ownerAliasObj = determineOwnerAlias(owner, place);
         Event event = Event.builder()
                 .alias(alias).profile(profile)
                 .ownerAccountId(owner.getId())
+                .ownerAlias(ownerAliasObj)
                 .place(place)
                 .eventType(eventType).status(status)
                 .startDate(startDate).endDate(endDate)
@@ -820,10 +827,13 @@ public class DevEventDataInitializer implements CommandLineRunner {
         profile.setName(name);
         profile.setDescription(description);
 
+        Alias ownerAliasObj = determineOwnerAlias(owner, place);
+
         Event event = Event.builder()
                 .alias(alias)
                 .profile(profile)
                 .ownerAccountId(owner.getId())
+                .ownerAlias(ownerAliasObj)
                 .place(place)
                 .eventType(eventType)
                 .status(status)
@@ -873,10 +883,13 @@ public class DevEventDataInitializer implements CommandLineRunner {
         profile.setName(name);
         profile.setDescription(description);
 
+        Alias ownerAliasObj = determineOwnerAlias(owner, null);
+
         Event event = Event.builder()
                 .alias(alias)
                 .profile(profile)
                 .ownerAccountId(owner.getId())
+                .ownerAlias(ownerAliasObj)
                 .eventType(eventType)
                 .status(status)
                 .startDate(startDate)
@@ -926,6 +939,8 @@ public class DevEventDataInitializer implements CommandLineRunner {
         profile.setName(name);
         profile.setDescription(description);
 
+        Alias ownerAliasObj = determineOwnerAlias(owner, null);
+
         Address address = Address.builder()
                 .country(country)
                 .region(region)
@@ -939,6 +954,7 @@ public class DevEventDataInitializer implements CommandLineRunner {
                 .alias(alias)
                 .profile(profile)
                 .ownerAccountId(owner.getId())
+                .ownerAlias(ownerAliasObj)
                 .address(savedAddress)
                 .eventType(eventType)
                 .status(status)
@@ -984,6 +1000,22 @@ public class DevEventDataInitializer implements CommandLineRunner {
     private ScheduleParticipant participant(String aliasName, String personName) {
         return new ScheduleParticipant(aliasName, personName);
     }
+
+        /**
+         * Resolves a reasonable owner alias for seeded events.
+         * Preference order:
+         *  - If a Place is provided and is owned by the account, use the Place alias
+         *  - Otherwise, use the Person alias for the account (if present)
+         */
+        private Alias determineOwnerAlias(Account owner, Place place) {
+                // Follow the same approach as DevProductInitializer: prefer the Person alias
+                try {
+                        return personRepository.findByAccountId(owner.getId()).map(Person::getAlias).orElse(null);
+                } catch (Exception e) {
+                        logger.warn("Failed to determine ownerAlias for account {}: {}", owner.getId(), e.getMessage());
+                        return null;
+                }
+        }
 
     // =========================================================================
     // LA 2028 Olympics – hierarchy showcase
@@ -1301,6 +1333,8 @@ public class DevEventDataInitializer implements CommandLineRunner {
         profile.setName(name);
         profile.setDescription(description);
 
+        Alias ownerAliasObj = determineOwnerAlias(owner, null);
+
         Address address = Address.builder()
                 .country(country).region(region)
                 .formattedAddress(formattedAddress)
@@ -1311,6 +1345,7 @@ public class DevEventDataInitializer implements CommandLineRunner {
         Event event = Event.builder()
                 .alias(alias).profile(profile)
                 .ownerAccountId(owner.getId())
+                .ownerAlias(ownerAliasObj)
                 .address(savedAddress)
                 .eventType(eventType).status(status)
                 .startDate(startDate).endDate(endDate)
@@ -1361,6 +1396,8 @@ public class DevEventDataInitializer implements CommandLineRunner {
         profile.setName(name);
         profile.setDescription(description);
 
+        Alias ownerAliasObj = determineOwnerAlias(owner, null);
+
         Address address = Address.builder()
                 .country(country).region(region)
                 .formattedAddress(formattedAddress)
@@ -1371,6 +1408,7 @@ public class DevEventDataInitializer implements CommandLineRunner {
         Event event = Event.builder()
                 .alias(alias).profile(profile)
                 .ownerAccountId(owner.getId())
+                .ownerAlias(ownerAliasObj)
                 .address(savedAddress)
                 .eventType(eventType).status(status)
                 .startDate(startDate).endDate(endDate)

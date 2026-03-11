@@ -504,7 +504,7 @@ export class ServiceEditComponent implements OnInit {
   saveAddress = (dto: any): Observable<any> => {
     const updateDto: UpdateServiceDto = dto.placeAliasName
       ? { placeAliasName: dto.placeAliasName }
-      : { address: dto };
+      : { address: dto.address ?? dto };
     return this.serviceApiService.update(this.slug, updateDto).pipe(
       tap((updated) => this.service.set(updated))
     );

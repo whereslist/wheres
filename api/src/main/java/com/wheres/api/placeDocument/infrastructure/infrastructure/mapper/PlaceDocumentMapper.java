@@ -7,6 +7,7 @@ import com.wheres.api.review.domain.entity.ReviewSummary;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 import java.util.Locale;
 
@@ -37,6 +38,7 @@ public interface PlaceDocumentMapper {
     @Mapping(source = "place.tags", target = "tags")
     @Mapping(source = "place", target = "latitude", qualifiedByName = "mapLatitude")
     @Mapping(source = "place", target = "longitude", qualifiedByName = "mapLongitude")
+    @Mapping(source = "place", target = "location", qualifiedByName = "mapLocation")
     PlaceDocument toDocument(Place place, Long followerCount);
     
     @Named("mapCategory")
@@ -54,7 +56,7 @@ public interface PlaceDocumentMapper {
         if (address == null) {
             return null;
         }
-        return address.getFormattedAddress();
+        return address.getDisplayAddressOrFallback();
     }
 
     @Named("mapRating")
@@ -88,6 +90,15 @@ public interface PlaceDocumentMapper {
         Address address = place.getEffectiveAddress();
         if (address != null && address.getLongitude() != null) {
             return address.getLongitude().doubleValue();
+        }
+        return null;
+    }
+
+    @Named("mapLocation")
+    default GeoPoint mapLocation(Place place) {
+        Address address = place.getEffectiveAddress();
+        if (address != null && address.getLatitude() != null && address.getLongitude() != null) {
+            return new GeoPoint(address.getLatitude().doubleValue(), address.getLongitude().doubleValue());
         }
         return null;
     }

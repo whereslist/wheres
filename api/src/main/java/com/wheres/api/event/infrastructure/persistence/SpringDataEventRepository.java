@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
@@ -77,6 +78,10 @@ public interface SpringDataEventRepository extends JpaRepository<EventEntity, UU
                     + "ORDER BY e.startDate DESC"
     )
     List<EventEntity> findByOwnerAccountId(@Param("ownerAccountId") UUID ownerAccountId);
+
+    Page<EventEntity> findByOwnerAccountIdOrderByStartDateDesc(@Param("ownerAccountId") UUID ownerAccountId, Pageable pageable);
+
+    Page<EventEntity> findByOwnerAlias_AliasNameAndListedOnProfileTrueOrderByStartDateDesc(@Param("ownerAliasName") String ownerAliasName, Pageable pageable);
 
     /**
      * Batch-fetches events by alias name, loading full address/place chains

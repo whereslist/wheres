@@ -120,11 +120,16 @@
 
  .profile-tags-inline {
    font-size: 1rem;
-   font-weight: 500;
-   color: #444;
+   font-weight: 700;
+   color: var(--brand-green);
    margin: 0 4px 4px 0;
    line-height: 1.5;
    letter-spacing: 0.01em;
+   border-radius: 6px;
+   padding: 2px 10px;
+   display: inline-block;
+   transition: background 0.2s, color 0.2s;
+   border: none;
  }
 
  .profile-parent-place {
@@ -370,7 +375,7 @@
    top: -8px;
    left: -8px;
    z-index: 5;
-   background: white;
+   background: var(--brand-orange-bg);
    border: 1px solid #ddd;
    border-radius: 14px;
    padding: 6px 10px;
@@ -415,18 +420,28 @@
 
  .contact-inline {
    font-size: 1rem;
-   color: #444;
+   color: var(--brand-blue);
    text-decoration: none;
-   transition: color 0.15s;
+   border-radius: 6px;
+   padding: 2px 12px;
+   margin: 0 4px 4px 0;
+   font-weight: 600;
+   display: inline-block;
+   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+   transition: background 0.2s, color 0.2s;
+   border: none;
  }
 
  .contact-inline:hover {
    cursor: pointer;
-   color: #222;
+   background: var(--brand-blue-bg);
+   color: var(--brand-blue);
  }
 
  .contact-inline--wa {
-   color: #15803d;
+   color: var(--white);
+   background: var(--brand-green);
+   font-weight: 600;
  }
 
  .contact-sep {

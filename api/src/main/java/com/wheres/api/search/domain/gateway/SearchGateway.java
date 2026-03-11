@@ -2,6 +2,7 @@ package com.wheres.api.search.domain.gateway;
 
 import com.wheres.api.search.domain.entity.SearchPlacesResults;
 import com.wheres.api.search.domain.entity.SearchResults;
+import com.wheres.api.search.domain.entity.SearchEventsResults;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -28,6 +29,8 @@ public interface SearchGateway {
                          String category, String sortBy) throws IOException;
 
     SearchPlacesResults searchPlaces(String query, int page) throws IOException;
+
+    SearchEventsResults searchEvents(String query, int page) throws IOException;
 
     /**
      * Fast suggestion search for autocomplete dropdowns.

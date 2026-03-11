@@ -166,9 +166,9 @@ public class Product {
     public String getAddressFormatted() {
         if (place != null) {
             Address eff = place.getEffectiveAddress();
-            if (eff != null) return eff.getFormattedAddress();
+            if (eff != null) return eff.getDisplayAddressOrFallback();
         }
-        return address != null ? address.getFormattedAddress() : null;
+        return address != null ? address.getDisplayAddressOrFallback() : null;
     }
 
     /**

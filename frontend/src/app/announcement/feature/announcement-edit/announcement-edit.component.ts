@@ -354,7 +354,7 @@ export class AnnouncementEditComponent implements OnInit {
     saveAddress = (dto: any): Observable<any> => {
         const updateDto: UpdateAnnouncementDto = dto.placeAliasName
             ? { placeAliasName: dto.placeAliasName }
-            : { address: dto };
+            : { address: dto.address ?? dto };
         return this.announcementService.update(this.slug, updateDto).pipe(
             tap((updated) => this.announcement.set(updated))
         );

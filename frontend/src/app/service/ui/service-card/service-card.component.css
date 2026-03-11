@@ -4,7 +4,6 @@
   width: 100%;
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid #e8e8e8;
   background: #fff;
   text-decoration: none;
   color: inherit;
@@ -14,8 +13,9 @@
 }
 
 .service-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 16px rgba(74, 144, 226, 0.12);
   transform: translateY(-2px);
+  border-color: rgba(74, 144, 226, 0.12);
 }
 
 /* Thumbnail */
@@ -64,9 +64,7 @@
 
 .card-title {
   margin: 0;
-  font-size: 13px;
   font-weight: 600;
-  color: #1a1a1a;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

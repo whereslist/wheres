@@ -3,6 +3,8 @@ package com.wheres.api.eventDocument.domain.entity;
 import org.springframework.data.annotation.Id;
 import lombok.*;
 import org.springframework.data.elasticsearch.annotations.Document;
+import org.springframework.data.elasticsearch.annotations.GeoPointField;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -33,4 +35,6 @@ public class EventDocument {
     private List<String> tags = new ArrayList<>();
     private Double latitude;
     private Double longitude;
+    @GeoPointField
+    private GeoPoint location;
 }

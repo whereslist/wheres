@@ -49,8 +49,8 @@
     </app-edit-section>
 
     <!-- Location -->
-    <app-edit-address-section searchMode="geocoding-only" [existingAddressFormatted]="currentLocationLabel"
-        [saveAddress]="saveAddress">
+    <app-edit-address-section searchMode="unified" [existingAddress]="announcement()?.address"
+        [existingPlaceName]="announcement()?.placeName" [existingAddressFormatted]="currentLocationLabel" [saveAddress]="saveAddress">
     </app-edit-address-section>
 
     <!-- Type & expiration -->

@@ -162,6 +162,22 @@ export class SearchService {
   }
 
   /**
+   * Busca apenas places usando a rota dedicada /public/search/places
+   */
+  searchPlacesDirect(query: string, page: number = 0): Observable<any> {
+    let params = new HttpParams().set('q', query).set('p', page);
+    return this.httpClient.get<any>(`${this.url}/public/search/places`, { params });
+  }
+
+  /**
+   * Busca apenas events usando a rota dedicada /public/search/events
+   */
+  searchEventsDirect(query: string, page: number = 0): Observable<any> {
+    let params = new HttpParams().set('q', query).set('p', page);
+    return this.httpClient.get<any>(`${this.url}/public/search/events`, { params });
+  }
+
+  /**
    * Search for events only with optional event-specific filters
    */
   searchEvents(query: string, page: number, filter?: SearchFilter): Observable<SearchGeneralResponseDto> {

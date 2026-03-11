@@ -95,6 +95,7 @@ export class ProfileServiceProviderComponent implements OnInit {
           addressFormatted: p.address?.formattedAddress ?? null,
           address: (p.address?.latitude && p.address?.longitude) ? { latitude: Number(p.address.latitude), longitude: Number(p.address.longitude) } : null,
           galleryUrls: p.galleryUrls ?? [],
+          startingPrice: p.startingPrice ?? null,
           about: p.about ?? null,
           availabilityNote: p.availabilityNote ?? null,
           responseTimeNote: p.responseTimeNote ?? null,

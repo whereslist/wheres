@@ -592,7 +592,7 @@ export class ProductEditComponent implements OnInit {
   saveAddress = (dto: any): Observable<any> => {
     const updateDto: UpdateProductDto = dto.placeAliasName
       ? { placeAliasName: dto.placeAliasName }
-      : { address: dto };
+      : { address: dto.address ?? dto };
     return this.productService.update(this.slug, updateDto).pipe(
       tap((updated) => this.product.set(updated))
     );

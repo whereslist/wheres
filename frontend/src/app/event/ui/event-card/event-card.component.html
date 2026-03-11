@@ -1,0 +1,45 @@
+<a class="event-card" [routerLink]="['/', event.aliasName]" role="link">
+
+    <div class="card-photo" [class.compact]="compact">
+        @if (posterUrl) {
+        <img [src]="posterUrl" [alt]="event.name" loading="lazy" />
+        } @else {
+        <app-avatar [name]="event.name" width="100%" height="100%" borderRadius="0"></app-avatar>
+        }
+        @if(startDate) {
+        <div class="date-badge">
+            <div class="day">{{ day }}</div>
+            <div class="month">{{ month }}</div>
+        </div>
+        }
+
+    </div>
+
+    <div class="card-info">
+        <p class="card-title">{{ event.name }}</p>
+
+        <div class="card-meta">
+            <span class="card-date">{{ formattedRange }}</span>
+            @if (event.eventType) {
+            <span class="card-type">{{ ('profile.face.eventType.' + event.eventType.toLowerCase()) | translate }}</span>
+            }
+        </div>
+
+        @if (event.placeName) {
+        <p class="card-location">{{ event.placeName }}@if (event.addressFormatted) { — {{ event.addressFormatted }} }
+        </p>
+        }
+
+        @if (event.featuredParticipants?.length) {
+        <div class="participants">
+            @for (p of event.featuredParticipants; track p.name) {
+            <div class="participant">
+                <app-avatar [name]="p.name" [photoUrl]="p.photoUrl" width="28px" height="28px"
+                    borderRadius="50%"></app-avatar>
+            </div>
+            }
+        </div>
+        }
+    </div>
+
+</a>

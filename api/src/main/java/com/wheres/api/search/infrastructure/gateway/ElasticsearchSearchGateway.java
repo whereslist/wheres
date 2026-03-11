@@ -7,6 +7,8 @@ import co.elastic.clients.elasticsearch.core.SearchResponse;
 import co.elastic.clients.elasticsearch.core.search.Hit;
 import co.elastic.clients.json.JsonData;
 import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.search.domain.entity.SearchEventResult;
+import com.wheres.api.search.domain.entity.SearchEventsResults;
 import com.wheres.api.search.domain.entity.SearchPlaceResult;
 import com.wheres.api.search.domain.entity.SearchPlacesResults;
 import com.wheres.api.search.domain.entity.SearchResult;
@@ -103,19 +105,17 @@ public class ElasticsearchSearchGateway implements SearchGateway {
 
         SearchResponse<Map> response;
         if (useGeoBoost) {
-            // General search with geo: use function_score with script_score to BOOST nearby results
-            // Uses existing latitude/longitude double fields (no geo_point mapping needed)
+            // General search with geo: use function_score with script_score to boost nearby results.
             double latD = lat.doubleValue();
             double lonD = lon.doubleValue();
             double scaleKm = radiusKm != null ? radiusKm : 25.0;
 
             String decayScript =
-                    "if (!doc.containsKey('latitude') || doc['latitude'].size() == 0 " +
-                    "|| !doc.containsKey('longitude') || doc['longitude'].size() == 0) return 1.0; " +
-                    "double dLat = Math.toRadians(doc['latitude'].value - params.lat); " +
-                    "double dLon = Math.toRadians(doc['longitude'].value - params.lon); " +
+                    "if (!doc.containsKey('location') || doc['location'].size() == 0) return 1.0; " +
+                    "double dLat = Math.toRadians(doc['location'].lat - params.lat); " +
+                    "double dLon = Math.toRadians(doc['location'].lon - params.lon); " +
                     "double a = Math.sin(dLat/2)*Math.sin(dLat/2) + " +
-                    "Math.cos(Math.toRadians(params.lat))*Math.cos(Math.toRadians(doc['latitude'].value))*" +
+                    "Math.cos(Math.toRadians(params.lat))*Math.cos(Math.toRadians(doc['location'].lat))*" +
                     "Math.sin(dLon/2)*Math.sin(dLon/2); " +
                     "double distKm = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); " +
                     "return 1.0 / (1.0 + Math.pow(distKm / params.scale, 2));";
@@ -182,8 +182,8 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                     .filter(hit -> {
                         Map<String, Object> source = hit.source();
                         if (source == null) return false;
-                        Double hitLat = source.get("latitude") instanceof Number n ? n.doubleValue() : null;
-                        Double hitLon = source.get("longitude") instanceof Number n ? n.doubleValue() : null;
+                        Double hitLat = extractLat(source);
+                        Double hitLon = extractLon(source);
                         if (hitLat == null || hitLon == null) return false;
                         return haversineKm(latD, lonD, hitLat, hitLon) <= radius;
                     })
@@ -491,6 +491,40 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         return new SearchPlacesResults(results, totalHits);
     }
 
+    @Override
+    public SearchEventsResults searchEvents(String query, int page) throws IOException {
+        if (isInvalidQuery(query)) {
+            return new SearchEventsResults(List.of(), 0);
+        }
+
+        Supplier<Query> querySupplier = buildQuerySupplier(query, "name", "description");
+        String eventsIndex = "events";
+
+        SearchResponse<Map> response = elasticsearchClient.search(s -> s
+                        .index(eventsIndex)
+                        .query(querySupplier.get())
+                        .from(page * PAGE_SIZE)
+                        .size(PAGE_SIZE),
+                Map.class
+        );
+        long totalHits = response.hits().total() != null ? response.hits().total().value() : 0;
+
+        var results = response.hits().hits().stream()
+                .map(hit -> {
+                    return providerRegistry.getProviderForIndex(eventsIndex)
+                            .map(provider -> {
+                                SearchResult sr = mapToCommonResult(provider, hit);
+                                if (sr == null) return null;
+                                return new SearchEventResult("event", sr.aliasName(), sr.photoUrl(), sr.name(), sr.description(), sr.address());
+                            })
+                            .orElse(null);
+                })
+                .filter(Objects::nonNull)
+                .toList();
+
+        return new SearchEventsResults(results, totalHits);
+    }
+
     private static final Map<String, String> INDEX_TO_TYPE = Map.ofEntries(
             Map.entry("places", "place"),
             Map.entry("events", "event"),
@@ -601,6 +635,56 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
+    private Double extractLat(Map<String, Object> source) {
+        if (source == null) return null;
+        Object location = source.get("location");
+        if (location instanceof Map<?, ?> map) {
+            Object latObj = map.get("lat");
+            if (latObj instanceof Number n) return n.doubleValue();
+            if (latObj instanceof String s) {
+                try {
+                    return Double.parseDouble(s);
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        } else if (location instanceof String s) {
+            String[] parts = s.split(",");
+            if (parts.length == 2) {
+                try {
+                    return Double.parseDouble(parts[0].trim());
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        Object fallback = source.get("latitude");
+        return fallback instanceof Number n ? n.doubleValue() : null;
+    }
+
+    private Double extractLon(Map<String, Object> source) {
+        if (source == null) return null;
+        Object location = source.get("location");
+        if (location instanceof Map<?, ?> map) {
+            Object lonObj = map.get("lon");
+            if (lonObj instanceof Number n) return n.doubleValue();
+            if (lonObj instanceof String s) {
+                try {
+                    return Double.parseDouble(s);
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        } else if (location instanceof String s) {
+            String[] parts = s.split(",");
+            if (parts.length == 2) {
+                try {
+                    return Double.parseDouble(parts[1].trim());
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        Object fallback = source.get("longitude");
+        return fallback instanceof Number n ? n.doubleValue() : null;
+    }
+
     /**
      * Fast name-only search for autocomplete suggestions.
      * Returns up to 16 hits (for 2-per-type diversity picking by the use case).
@@ -622,12 +706,11 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             double scaleKm = 25.0;
 
             String decayScript =
-                    "if (!doc.containsKey('latitude') || doc['latitude'].size() == 0 " +
-                    "|| !doc.containsKey('longitude') || doc['longitude'].size() == 0) return 1.0; " +
-                    "double dLat = Math.toRadians(doc['latitude'].value - params.lat); " +
-                    "double dLon = Math.toRadians(doc['longitude'].value - params.lon); " +
+                    "if (!doc.containsKey('location') || doc['location'].size() == 0) return 1.0; " +
+                    "double dLat = Math.toRadians(doc['location'].lat - params.lat); " +
+                    "double dLon = Math.toRadians(doc['location'].lon - params.lon); " +
                     "double a = Math.sin(dLat/2)*Math.sin(dLat/2) + " +
-                    "Math.cos(Math.toRadians(params.lat))*Math.cos(Math.toRadians(doc['latitude'].value))*" +
+                    "Math.cos(Math.toRadians(params.lat))*Math.cos(Math.toRadians(doc['location'].lat))*" +
                     "Math.sin(dLon/2)*Math.sin(dLon/2); " +
                     "double distKm = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); " +
                     "return 1.0 / (1.0 + Math.pow(distKm / params.scale, 2));";

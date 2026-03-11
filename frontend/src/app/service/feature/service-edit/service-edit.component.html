@@ -46,8 +46,8 @@
   </app-edit-section>
 
   <!-- Localização -->
-  <app-edit-address-section searchMode="geocoding-only" [existingAddressFormatted]="currentLocationLabel"
-    [saveAddress]="saveAddress">
+  <app-edit-address-section searchMode="unified" [existingAddress]="service()?.address"
+    [existingPlaceName]="service()?.placeName" [existingAddressFormatted]="currentLocationLabel" [saveAddress]="saveAddress">
   </app-edit-address-section>
 
   <!-- Categoria -->

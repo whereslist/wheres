@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from "@angular/router";
 import { DatePipe, LowerCasePipe, SlicePipe } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { Observable, Subject, debounceTime, distinctUntilChanged, switchMap, EMPTY } from 'rxjs';
+import { Observable, Subject, debounceTime, distinctUntilChanged, switchMap, EMPTY, map, of } from 'rxjs';
 import { PersonService } from '../../../person/data-access/person.service';
 import { SearchService } from '../../../search/data-access/search.service';
 import { GeneralResponseDto } from '../../../search/data-access/model/general-response.dto';
@@ -23,9 +23,13 @@ import { ServiceApiService } from '../../../service/data-access/service-api.serv
 import { ServiceSummary } from '../../../service/data-access/model/service.model';
 import { ServiceCardComponent } from '../../../service/ui/service-card/service-card.component';
 import { AnnouncementService } from '../../../announcement/data-access/announcement.service';
+import { EventService } from '../../../event/data-access/event.service';
+import { EventSummary } from '../../../event/data-access/model/event.model';
 import { AnnouncementSummary } from '../../../announcement/data-access/model/announcement.model';
 import { AnnouncementCardComponent } from '../../../announcement/ui/announcement-card/announcement-card.component';
+import { EventCardComponent } from '../../../event/ui/event-card/event-card.component';
 import { TranslateModule } from "@ngx-translate/core";
+import { PlaceSearchResult } from '../../../place/data-access/place.service';
 
 @Component({
   selector: 'app-profile-person',
@@ -33,6 +37,7 @@ import { TranslateModule } from "@ngx-translate/core";
     ProfileComponent,
     ProfilePanelLoaderComponent,
     ProductCardComponent,
+    EventCardComponent,
     ServiceCardComponent,
     AnnouncementCardComponent,
     TranslateModule,
@@ -52,6 +57,7 @@ export class ProfilePersonComponent implements OnInit {
   private productService = inject(ProductService);
   private serviceApi = inject(ServiceApiService);
   private announcementService = inject(AnnouncementService);
+  private eventService = inject(EventService);
   private searchService = inject(SearchService);
   private destroyRef = inject(DestroyRef);
   private route = inject(ActivatedRoute);
@@ -68,7 +74,7 @@ export class ProfilePersonComponent implements OnInit {
   historyItems = signal<AgendaEntry[]>([]);
 
   isAddingItem = signal<boolean>(false);
-  newItemMode = signal<'event' | 'place' | 'external'>('external');
+  newItemMode = signal<'event' | 'place' | 'free'>('free');
   newItemPlaceAlias = signal<string>('');
   newItemTitle = signal<string>('');
   newItemDate = signal<string>('');
@@ -103,17 +109,19 @@ export class ProfilePersonComponent implements OnInit {
           return EMPTY;
         }
         this.isSearching.set(true);
-        const entityType = this.newItemMode() === 'event' ? 'event' : 'place';
-        return this.searchService.searchWithFilters({ query, entityType }, 0);
+        return this.searchAgendaEntities(query);
       }),
       takeUntilDestroyed(this.destroyRef)
     ).subscribe({
-      next: (response) => {
-        this.searchResults.set(response.results.slice(0, 6));
+      next: (results) => {
+        this.searchResults.set(results.slice(0, 6));
         this.isSearching.set(false);
         this.showSearchResults.set(true);
       },
-      error: () => this.isSearching.set(false)
+      error: () => {
+        this.searchResults.set([]);
+        this.isSearching.set(false);
+      }
     });
   }
 
@@ -148,7 +156,7 @@ export class ProfilePersonComponent implements OnInit {
     if (!this.isAddingItem()) this.resetForm();
   }
 
-  onModeChange(mode: 'event' | 'place' | 'external'): void {
+  onModeChange(mode: 'event' | 'place' | 'free'): void {
     this.newItemMode.set(mode);
     this.searchQuery.set('');
     this.searchResults.set([]);
@@ -175,8 +183,8 @@ export class ProfilePersonComponent implements OnInit {
     setTimeout(() => this.showSearchResults.set(false), 200);
   }
 
-  switchToExternal(title: string): void {
-    this.newItemMode.set('external');
+  switchToFree(title: string): void {
+    this.newItemMode.set('free');
     this.newItemTitle.set(title);
     this.searchQuery.set('');
     this.searchResults.set([]);
@@ -187,7 +195,8 @@ export class ProfilePersonComponent implements OnInit {
 
   get canSubmit(): boolean {
     if (!this.newItemDate()) return false;
-    if (this.newItemMode() !== 'external' && !this.selectedItem()) return false;
+    if (this.newItemMode() !== 'free' && !this.selectedItem()) return false;
+    if (this.newItemMode() === 'free' && !this.newItemTitle()) return false;
     return true;
   }
 
@@ -195,16 +204,37 @@ export class ProfilePersonComponent implements OnInit {
     const date = this.newItemDate();
     if (!date) return;
 
-    const type: 'PLATFORM_PLACE' | 'EXTERNAL' = this.newItemMode() === 'external' ? 'EXTERNAL' : 'PLATFORM_PLACE';
-    const dto: CreateAgendaItemDto = {
-      type,
-      scheduledDate: date,
-      ...(type === 'PLATFORM_PLACE' && { placeAliasName: this.newItemPlaceAlias() }),
-      ...(type === 'EXTERNAL' && { title: this.newItemTitle() }),
-      ...(this.newItemStartTime() && { scheduledStartTime: this.newItemStartTime() }),
-      ...(this.newItemLocationName() && { locationName: this.newItemLocationName() }),
-      ...(this.newItemNotes() && { notes: this.newItemNotes() }),
-    };
+    let type: 'PLACE' | 'EVENT' | 'FREE';
+    let dto: CreateAgendaItemDto;
+    if (this.newItemMode() === 'place') {
+      type = 'PLACE';
+      dto = {
+        type,
+        scheduledDate: date,
+        aliasName: this.newItemPlaceAlias(),
+        ...(this.newItemStartTime() && { scheduledStartTime: this.newItemStartTime() }),
+        ...(this.newItemNotes() && { notes: this.newItemNotes() }),
+      };
+    } else if (this.newItemMode() === 'event') {
+      type = 'EVENT';
+      dto = {
+        type,
+        scheduledDate: date,
+        aliasName: this.newItemPlaceAlias(),
+        ...(this.newItemStartTime() && { scheduledStartTime: this.newItemStartTime() }),
+        ...(this.newItemNotes() && { notes: this.newItemNotes() }),
+      };
+    } else {
+      type = 'FREE';
+      dto = {
+        type,
+        scheduledDate: date,
+        title: this.newItemTitle(),
+        ...(this.newItemStartTime() && { scheduledStartTime: this.newItemStartTime() }),
+        ...(this.newItemLocationName() && { locationName: this.newItemLocationName() }),
+        ...(this.newItemNotes() && { notes: this.newItemNotes() }),
+      };
+    }
 
     this.isSavingItem.set(true);
     this.personService.addAgendaItem(dto).subscribe({
@@ -295,8 +325,69 @@ export class ProfilePersonComponent implements OnInit {
     return this.announcementService.getByOwner(this.personAliasName ?? '', page, size);
   }
 
+  fetchEventsFn = (page: number, size: number): Observable<PageModel<EventSummary>> => {
+    return this.eventService.getByOwner(this.personAliasName ?? '', page, size);
+  }
+
+
+  private searchAgendaEntities(query: string): Observable<GeneralResponseDto[]> {
+    if (this.newItemMode() === 'place') {
+      return this.searchService.searchPlacesDirect(query, 0).pipe(
+        map(response => (response.results || []).map((place: any) => ({
+          type: 'place',
+          aliasName: place.aliasName,
+          photoUrl: place.photoUrl ?? '',
+          name: place.name,
+          description: place.description ?? place.address ?? '',
+          address: place.address
+        })))
+      );
+    }
+    if (this.newItemMode() === 'event') {
+      return this.searchService.searchEventsDirect(query, 0).pipe(
+        map(response => (response.results || []).map((event: any) => ({
+          type: 'event',
+          aliasName: event.aliasName,
+          photoUrl: event.photoUrl ?? '',
+          name: event.name,
+          description: event.description ?? '',
+          startDate: event.startDate,
+          placeName: event.placeName
+        })))
+      );
+    }
+    return of([]);
+  }
+
+  private toGeneralEventResult(event: any): GeneralResponseDto {
+    return {
+      type: 'event',
+      aliasName: event.aliasName,
+      photoUrl: event.photoUrl ?? '',
+      name: event.name,
+      description: event.description ?? '',
+      startDate: event.startDate,
+      placeName: event.placeName
+    };
+  }
+
+  private isEventResult(type?: string): boolean {
+    return type === 'event' || type === 'events';
+  }
+
+  private toGeneralPlaceResult(place: PlaceSearchResult): GeneralResponseDto {
+    return {
+      type: 'place',
+      aliasName: place.aliasName,
+      photoUrl: place.photoUrl ?? '',
+      name: place.name,
+      description: place.description ?? place.address ?? '',
+      address: place.address
+    };
+  }
+
   private resetForm(): void {
-    this.newItemMode.set('external');
+    this.newItemMode.set('free');
     this.searchQuery.set('');
     this.searchResults.set([]);
     this.selectedItem.set(null);

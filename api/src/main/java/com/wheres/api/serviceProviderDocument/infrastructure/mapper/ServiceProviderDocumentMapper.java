@@ -5,8 +5,10 @@ import com.wheres.api.serviceProvider.domain.entity.ServiceProvider;
 import com.wheres.api.review.domain.entity.ReviewSummary;
 import com.wheres.api.service.domain.entity.Service;
 import org.springframework.stereotype.Component;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 import java.util.List;
+import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 
 @Component
 public class ServiceProviderDocumentMapper {
@@ -19,23 +21,23 @@ public class ServiceProviderDocumentMapper {
         doc.setDescription(profile.getDescription());
         doc.setTags(profile.getTags());
         doc.setPhotoUrl(profile.getPhotoUrl());
-        doc.setLanguages(profile.getLanguages());
         doc.setAvailabilityNote(profile.getAvailabilityNote());
-        doc.setResponseTimeNote(profile.getResponseTimeNote());
-        doc.setContactPhone(profile.getContactPhone());
-        doc.setContactEmail(profile.getContactEmail());
-        doc.setAbout(profile.getAbout());
-        doc.setGalleryUrls(profile.getGalleryUrls());
-        doc.setSocialLinks(profile.getSocialLinks());
-        doc.setExperienceYears(profile.getExperienceYears());
+        if (profile.getStartingPrice() != null) {
+            if (profile.getStartingPrice().getPrice() != null) {
+                doc.setStartingPrice(profile.getStartingPrice().getPrice().doubleValue());
+            }
+            if (profile.getStartingPrice().getCurrency() != null) {
+                doc.setCurrency(profile.getStartingPrice().getCurrency().getCurrencyCode());
+            }
+        }
 
         if (profile.getAddress() != null) {
-            doc.setAddress(profile.getAddress().getFormattedAddress());
-            if (profile.getAddress().getLatitude() != null) {
-                doc.setLatitude(profile.getAddress().getLatitude().doubleValue());
-            }
-            if (profile.getAddress().getLongitude() != null) {
-                doc.setLongitude(profile.getAddress().getLongitude().doubleValue());
+            // Address, latitude, longitude omitted: not present in ServiceProviderDocument
+            if (profile.getAddress().getLatitude() != null && profile.getAddress().getLongitude() != null) {
+                doc.setLocation(new GeoPoint(
+                        profile.getAddress().getLatitude().doubleValue(),
+                        profile.getAddress().getLongitude().doubleValue()
+                ));
             }
         }
 

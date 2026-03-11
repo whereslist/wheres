@@ -34,8 +34,8 @@ public class AgendaItemEntity {
     @Column(nullable = false, length = 20)
     private AgendaItemType type;
 
-    @Column(name = "linked_place_alias_name", length = 30)
-    private String linkedPlaceAliasName;
+    @Column(name = "alias_name", length = 30)
+    private String aliasName;
 
     @Column(length = 150)
     private String title;
