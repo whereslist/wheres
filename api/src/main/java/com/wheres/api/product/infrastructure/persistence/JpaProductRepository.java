@@ -3,6 +3,9 @@ package com.wheres.api.product.infrastructure.persistence;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.product.domain.repository.ProductRepository;
 import com.wheres.api.product.infrastructure.mapper.ProductMapper;
+import com.wheres.api.product.application.dto.ProductListingFilter;
+
+import com.wheres.api.product.infrastructure.persistence.ProductSpecifications;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
@@ -46,6 +49,13 @@ public class JpaProductRepository implements ProductRepository {
     public Page<Product> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable) {
         return springDataProductRepository
                 .findByOwnerAlias_AliasNameAndListedOnProfileTrueOrderByCreatedAtDesc(ownerAliasName, pageable)
+                .map(productMapper::toDomain);
+    }
+
+    @Override
+    public Page<Product> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable, ProductListingFilter filter) {
+        var spec = ProductSpecifications.listedByOwnerAliasWithFilter(ownerAliasName, filter);
+        return springDataProductRepository.findAll(spec, pageable)
                 .map(productMapper::toDomain);
     }
 

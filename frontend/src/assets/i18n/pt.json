@@ -169,7 +169,8 @@
     "panel": {
       "noItems": "Nenhum item encontrado.",
       "tryAgain": "Tentar Novamente",
-      "loadMore": "Carregar Mais"
+      "loadMore": "Carregar Mais",
+      "seeAll": "Ver todos"
     },
     "qr": {
       "scanToView": "Escaneie para ver o perfil completo",
@@ -439,7 +440,8 @@
         "service_provider": "Prestador",
         "announcement": "Anúncio"
       }
-    }
+    },
+    "label": "Pesquisa"
   },
   "favorites": {
     "title": "Favoritos",
@@ -1065,7 +1067,9 @@
     "no": "Não",
     "edit": "Editar",
     "error": "Ocorreu um erro. Tente novamente.",
-    "noPhotos": "Nenhuma foto disponível."
+    "noPhotos": "Nenhuma foto disponível.",
+    "back": "Voltar",
+    "results": "resultados"
   },
   "product": {
     "condition": {
@@ -1186,7 +1190,8 @@
       "semiFurnished": "Semi-mobiliado"
     },
     "yes": "Sim",
-    "no": "Não"
+    "no": "Não",
+    "title": "Itens"
   },
   "createProduct": {
     "title": "Publicar item",
@@ -1297,7 +1302,8 @@
       "profileEvent": "Evento",
       "profileProfessional": "Perfil profissional",
       "profileSaveSuccess": "Perfil atualizado."
-    }
+    },
+    "title": "Serviços"
   },
   "createService": {
     "title": "Publicar serviço",
@@ -1470,5 +1476,43 @@
       "availabilityNote": "Disponibilidade",
       "responseTimeNote": "Tempo de resposta"
     }
+  },
+  "loading": "Carregando...",
+  "loadingMore": "Carregando mais...",
+  "loadMore": "Carregar mais",
+  "empty": "Nenhum item encontrado.",
+  "sort": {
+    "newest": "Mais recentes",
+    "oldest": "Mais antigos",
+    "priceAsc": "Menor preço",
+    "priceDesc": "Maior preço"
+  },
+  "filter": {
+    "any": "Qualquer",
+    "clear": "Limpar",
+    "apply": "Aplicar",
+    "status": "Status"
+  },
+  "status": {
+    "active": "Ativo",
+    "paused": "Pausado",
+    "sold": "Vendido",
+    "published": "Publicado",
+    "draft": "Rascunho",
+    "ongoing": "Em andamento",
+    "finished": "Finalizado"
+  },
+  "price": {
+    "range": "Faixa de preço",
+    "min": "Mín",
+    "max": "Máx"
+  },
+  "date": {
+    "from": "De",
+    "to": "Até"
+  },
+  "event": {
+    "title": "Eventos",
+    "status": "Status"
   }
 }

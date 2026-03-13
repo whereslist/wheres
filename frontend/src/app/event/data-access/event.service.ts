@@ -1,7 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import { EventParticipant, EventProfileResponse, ScheduleItemResponse } from './model/event-profile-response';
 import { EventSummary } from './model/event.model';
@@ -55,10 +54,20 @@ export class EventService {
   /**
    * Public listing of events owned by a particular alias (person/place/service provider)
    */
-  getByOwner(ownerAlias: string, page: number, size: number): Observable<PageModel<EventSummary>> {
-    return this.httpClient.get<PageModel<EventSummary>>(
-      `${this.url}/public/events?ownerAlias=${ownerAlias}&page=${page}&size=${size}`
-    );
+  getByOwner(ownerAlias: string, page: number, size: number, filters?: any): Observable<PageModel<EventSummary>> {
+    let params = new HttpParams()
+      .set('ownerAlias', ownerAlias)
+      .set('page', String(page))
+      .set('size', String(size));
+    if (filters) {
+      Object.keys(filters).forEach(key => {
+        const val = filters[key];
+        if (val !== undefined && val !== null && val !== '') {
+          params = params.set(key, String(val));
+        }
+      });
+    }
+    return this.httpClient.get<PageModel<EventSummary>>(`${this.url}/public/events`, { params });
   }
 
   /**

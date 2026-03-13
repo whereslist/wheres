@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { PageModel } from '../../shared/data-access/page.model';
+import { HttpParams } from '@angular/common/http';
 import { CreateProductDto, ProductResponse, ProductSummary, UpdateProductDto } from './model/product.model';
 
 @Injectable({ providedIn: 'root' })
@@ -15,10 +16,20 @@ export class ProductService {
     return this.http.get<ProductResponse>(`${this.url}/public/products/${slug}`);
   }
 
-  getByOwner(ownerAlias: string, page: number, size: number): Observable<PageModel<ProductSummary>> {
-    return this.http.get<PageModel<ProductSummary>>(
-      `${this.url}/public/products?ownerAlias=${ownerAlias}&page=${page}&size=${size}`
-    );
+  getByOwner(ownerAlias: string, page: number, size: number, filters?: any): Observable<PageModel<ProductSummary>> {
+    let params = new HttpParams()
+      .set('ownerAlias', ownerAlias)
+      .set('page', String(page))
+      .set('size', String(size));
+    if (filters) {
+      Object.keys(filters).forEach(key => {
+        const val = filters[key];
+        if (val !== undefined && val !== null && val !== '') {
+          params = params.set(key, String(val));
+        }
+      });
+    }
+    return this.http.get<PageModel<ProductSummary>>(`${this.url}/public/products`, { params });
   }
 
   getMyProducts(page: number, size: number): Observable<PageModel<ProductResponse>> {

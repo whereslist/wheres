@@ -1,0 +1,90 @@
+<div class="listing-page">
+
+  <header class="listing-header">
+    <button class="back-btn" (click)="goBack()" type="button" [title]="'common.back' | translate">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="listing-header-text">
+      <h1>{{ 'event.title' | translate }}</h1>
+      @if (entityName()) {
+        <span class="listing-entity-name">{{ entityName() }}</span>
+      }
+      @if (totalElements() > 0) {
+        <span class="listing-count">{{ totalElements() }} {{ 'common.results' | translate }}</span>
+      }
+    </div>
+  </header>
+
+  <div class="sort-bar">
+    <mat-button-toggle-group [value]="currentSort()" (change)="onSortChange($event.value)">
+      <mat-button-toggle value="newest">{{ 'sort.newest' | translate }}</mat-button-toggle>
+      <mat-button-toggle value="oldest">{{ 'sort.oldest' | translate }}</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <div class="filter-panel">
+    <div class="filter-row">
+      <div class="filter-group" style="flex: 2 1 240px">
+        <label for="ev-search">{{ 'search.label' | translate }}</label>
+        <input id="ev-search" class="filter-input" type="search"
+          [value]="searchQuery()"
+          (input)="searchQuery.set($any($event.target).value)"
+          [placeholder]="'search.placeholder' | translate">
+      </div>
+
+      <div class="filter-group">
+        <label for="ev-status">{{ 'event.status' | translate }}</label>
+        <select id="ev-status" class="filter-select"
+          [value]="statusFilter()"
+          (change)="statusFilter.set($any($event.target).value)">
+          <option value="">{{ 'filter.any' | translate }}</option>
+          <option value="PUBLISHED">{{ 'status.published' | translate }}</option>
+          <option value="DRAFT">{{ 'status.draft' | translate }}</option>
+          <option value="ONGOING">{{ 'status.ongoing' | translate }}</option>
+          <option value="FINISHED">{{ 'status.finished' | translate }}</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="ev-from">{{ 'date.from' | translate }}</label>
+        <input id="ev-from" class="filter-input" type="date"
+          [value]="dateFrom()"
+          (change)="dateFrom.set($any($event.target).value)">
+      </div>
+
+      <div class="filter-group">
+        <label for="ev-to">{{ 'date.to' | translate }}</label>
+        <input id="ev-to" class="filter-input" type="date"
+          [value]="dateTo()"
+          (change)="dateTo.set($any($event.target).value)">
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <button class="filter-btn-clear" type="button" (click)="clearFilters()">
+        {{ 'filter.clear' | translate }}
+      </button>
+      <button class="filter-btn-apply" type="button" (click)="applyFilters()">
+        {{ 'filter.apply' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div class="listing-items">
+    @if (isLoading() && items().length === 0) {
+      <div class="listing-loading">{{ 'loading' | translate }}</div>
+    } @else if (items().length === 0) {
+      <div class="listing-empty">{{ 'empty' | translate }}</div>
+    } @else {
+      @for (item of items(); track item.name) {
+        <app-event-card [event]="item"></app-event-card>
+      }
+      @if (hasMore()) {
+        <button class="load-more-btn" (click)="loadMore()" [disabled]="isLoading()">
+          {{ isLoading() ? ('loadingMore' | translate) : ('loadMore' | translate) }}
+        </button>
+      }
+    }
+  </div>
+
+</div>

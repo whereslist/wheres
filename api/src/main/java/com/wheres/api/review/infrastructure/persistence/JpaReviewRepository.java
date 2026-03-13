@@ -3,6 +3,9 @@ package com.wheres.api.review.infrastructure.persistence;
 import com.wheres.api.review.domain.entity.Review;
 import com.wheres.api.review.domain.repository.ReviewRepository;
 import com.wheres.api.review.infrastructure.mapper.ReviewMapper;
+import com.wheres.api.review.application.dto.ReviewListingFilter;
+import com.wheres.api.review.infrastructure.persistence.ReviewSpecifications;
+import com.wheres.api.review.domain.model.ReviewedEntityType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -32,15 +35,34 @@ public class JpaReviewRepository implements ReviewRepository {
     }
 
     @Override
+    public Page<Review> findByPlaceAliasName(String aliasName, Integer rating, Pageable pageable, ReviewListingFilter filter) {
+        var spec = ReviewSpecifications.forReviewedEntity(ReviewedEntityType.PLACE, aliasName, filter);
+        return springDataReviewRepository.findAll(spec, pageable).map(reviewMapper::toDomain);
+    }
+
+    @Override
     public Page<Review> findByServiceSlug(String slug, Integer rating, Pageable pageable) {
         return springDataReviewRepository.findByServiceSlug(slug, rating, pageable)
                 .map(reviewMapper::toDomain);
     }
 
     @Override
+    public Page<Review> findByServiceSlug(String slug, Integer rating, Pageable pageable, ReviewListingFilter filter) {
+        var spec = ReviewSpecifications.forReviewedEntity(ReviewedEntityType.SERVICE, slug, filter);
+        return springDataReviewRepository.findAll(spec, pageable).map(reviewMapper::toDomain);
+    }
+
+    @Override
     public Page<Review> findByServiceProviderAliasName(String aliasName, Integer rating, Pageable pageable) {
         return springDataReviewRepository.findByServiceProviderAliasName(aliasName, rating, pageable)
                 .map(reviewMapper::toDomain);
+    }
+
+    @Override
+    public Page<Review> findByServiceProviderAliasName(String aliasName, Integer rating, Pageable pageable, ReviewListingFilter filter) {
+        var spec = ReviewSpecifications.forReviewedEntity(
+                ReviewedEntityType.SERVICE_PROVIDER, aliasName, filter);
+        return springDataReviewRepository.findAll(spec, pageable).map(reviewMapper::toDomain);
     }
 
     @Override

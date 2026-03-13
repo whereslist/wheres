@@ -18,7 +18,9 @@ import java.util.UUID;
 /**
  * Spring Data JPA repository for EventEntity.
  */
-public interface SpringDataEventRepository extends JpaRepository<EventEntity, UUID> {
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+
+public interface SpringDataEventRepository extends JpaRepository<EventEntity, UUID>, JpaSpecificationExecutor<EventEntity> {
 
     @Query(
             "SELECT e FROM EventEntity e "

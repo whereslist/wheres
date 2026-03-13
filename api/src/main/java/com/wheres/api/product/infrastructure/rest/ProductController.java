@@ -1,6 +1,7 @@
 package com.wheres.api.product.infrastructure.rest;
 
 import com.wheres.api.product.application.dto.*;
+import com.wheres.api.product.application.dto.ProductListingFilter;
 import com.wheres.api.product.application.usecase.*;
 import com.wheres.api.product.application.usecase.IncrementProductViewUseCase;
 import com.wheres.api.product.infrastructure.presenter.ProductPresenter;
@@ -77,10 +78,23 @@ public class ProductController {
     public ResponseEntity<Page<ProductSummaryDTO>> getProducts(
             @RequestParam(required = false) String ownerAlias,
             @RequestParam(required = false) String q,
+            @RequestParam(name = "categoryId", required = false) String categoryId,
+            @RequestParam(name = "priceMin", required = false) java.math.BigDecimal priceMin,
+            @RequestParam(name = "priceMax", required = false) java.math.BigDecimal priceMax,
+            @RequestParam(name = "status", required = false) String status,
+            @RequestParam(name = "sort", defaultValue = "newest") String sort,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
         if (ownerAlias != null && !ownerAlias.isBlank()) {
-            var products = getProductsByOwnerUseCase.execute(ownerAlias, page, size);
+            var filter = new ProductListingFilter();
+            filter.setQ(q);
+            filter.setCategoryId(categoryId);
+            filter.setPriceMin(priceMin);
+            filter.setPriceMax(priceMax);
+            filter.setStatus(status);
+            filter.setSort(sort);
+
+            var products = getProductsByOwnerUseCase.execute(ownerAlias, page, size, filter);
             return ResponseEntity.ok(productPresenter.toSummaryPage(products));
         }
         var products = searchProductsUseCase.execute(q, page, size);

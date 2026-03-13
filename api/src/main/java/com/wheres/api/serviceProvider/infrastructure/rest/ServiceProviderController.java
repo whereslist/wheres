@@ -7,9 +7,12 @@ import com.wheres.api.serviceProvider.application.dto.UpdateServiceProviderReque
 import com.wheres.api.serviceProvider.application.usecase.*;
 import com.wheres.api.review.application.dto.NewReviewRequestDTO;
 import com.wheres.api.review.application.dto.ReviewDTO;
+import com.wheres.api.review.application.dto.ReviewListingFilter;
 import com.wheres.api.review.infrastructure.presenter.ReviewPresenter;
 import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -140,8 +143,16 @@ public class ServiceProviderController {
     public ResponseEntity<Page<ReviewDTO>> getReviews(
             @PathVariable String aliasName,
             @RequestParam(required = false) Integer rating,
+            @RequestParam(name = "q", required = false) String q,
+            @RequestParam(name = "dateFrom", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFrom,
+            @RequestParam(name = "dateTo", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateTo,
             Pageable pageable) {
-        var reviews = getReviewsUseCase.execute(aliasName, rating, pageable);
+        var filter = new ReviewListingFilter();
+        filter.setQ(q);
+        filter.setRating(rating);
+        filter.setDateFrom(dateFrom);
+        filter.setDateTo(dateTo);
+        var reviews = getReviewsUseCase.execute(aliasName, rating, pageable, filter);
         return ResponseEntity.ok(reviews.map(reviewPresenter::toReviewDTO));
     }
 

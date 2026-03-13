@@ -9,15 +9,18 @@ import com.wheres.api.place.application.usecase.*;
 import com.wheres.api.place.infrastructure.presenter.PlacePresenter;
 import com.wheres.api.review.application.dto.NewReviewRequestDTO;
 import com.wheres.api.review.application.dto.ReviewDTO;
+import com.wheres.api.review.application.dto.ReviewListingFilter;
 import com.wheres.api.review.infrastructure.presenter.ReviewPresenter;
 import com.wheres.api.shared.validation.annotation.ValidImageFile;
 import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.jpa.domain.JpaSort;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -181,18 +184,26 @@ public class PlaceController {
             @RequestParam(name = "page", defaultValue = "0") int page,
             @RequestParam(name = "size", defaultValue = "10") int size,
             @RequestParam(name = "sort", defaultValue = "newest") String sort,
-            @RequestParam(name = "rating", required = false) Integer rating) {
+            @RequestParam(name = "rating", required = false) Integer rating,
+            @RequestParam(name = "q", required = false) String q,
+            @RequestParam(name = "dateFrom", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFrom,
+            @RequestParam(name = "dateTo", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateTo) {
         var pageable = buildReviewPageable(page, size, sort);
-        var reviewsPage = getPlaceReviewsUseCase.execute(aliasName, rating, pageable);
+        var filter = new ReviewListingFilter();
+        filter.setQ(q);
+        filter.setRating(rating);
+        filter.setDateFrom(dateFrom);
+        filter.setDateTo(dateTo);
+        var reviewsPage = getPlaceReviewsUseCase.execute(aliasName, rating, pageable, filter);
         var dtoPage = reviewsPage.map(reviewPresenter::toReviewDTO);
         return ResponseEntity.ok(dtoPage);
     }
 
     private PageRequest buildReviewPageable(int page, int size, String sort) {
         return switch (sort) {
-            case "highest" -> PageRequest.of(page, size, JpaSort.unsafe(Sort.Direction.DESC, "r.rating"));
-            case "lowest" -> PageRequest.of(page, size, JpaSort.unsafe(Sort.Direction.ASC, "r.rating"));
-            default -> PageRequest.of(page, size, JpaSort.unsafe(Sort.Direction.DESC, "r.createdAt"));
+            case "highest" -> PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "rating"));
+            case "lowest" -> PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "rating"));
+            default -> PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
         };
     }
 

@@ -1,0 +1,91 @@
+<div class="listing-page">
+
+  <header class="listing-header">
+    <button class="back-btn" (click)="goBack()" type="button" [title]="'common.back' | translate">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="listing-header-text">
+      <h1>{{ 'product.title' | translate }}</h1>
+      @if (entityName()) {
+        <span class="listing-entity-name">{{ entityName() }}</span>
+      }
+      @if (totalElements() > 0) {
+        <span class="listing-count">{{ totalElements() }} {{ 'common.results' | translate }}</span>
+      }
+    </div>
+  </header>
+
+  <div class="sort-bar">
+    <mat-button-toggle-group [value]="currentSort()" (change)="onSortChange($event.value)">
+      <mat-button-toggle value="newest">{{ 'sort.newest' | translate }}</mat-button-toggle>
+      <mat-button-toggle value="priceAsc">{{ 'sort.priceAsc' | translate }}</mat-button-toggle>
+      <mat-button-toggle value="priceDesc">{{ 'sort.priceDesc' | translate }}</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <div class="filter-panel">
+    <div class="filter-row">
+      <div class="filter-group" style="flex: 2 1 240px">
+        <label for="it-search">{{ 'search.label' | translate }}</label>
+        <input id="it-search" class="filter-input" type="search"
+          [value]="searchQuery()"
+          (input)="searchQuery.set($any($event.target).value)"
+          [placeholder]="'search.placeholder' | translate">
+      </div>
+
+      <div class="filter-group">
+        <label for="it-status">{{ 'filter.status' | translate }}</label>
+        <select id="it-status" class="filter-select"
+          [value]="statusFilter()"
+          (change)="statusFilter.set($any($event.target).value)">
+          <option value="">{{ 'filter.any' | translate }}</option>
+          <option value="ACTIVE">{{ 'status.active' | translate }}</option>
+          <option value="PAUSED">{{ 'status.paused' | translate }}</option>
+          <option value="SOLD">{{ 'status.sold' | translate }}</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>{{ 'price.range' | translate }}</label>
+        <div class="filter-price-range">
+          <input class="filter-input" type="number" min="0"
+            [value]="priceMin()"
+            (input)="priceMin.set($any($event.target).value)"
+            [placeholder]="'price.min' | translate">
+          <span class="filter-price-sep">–</span>
+          <input class="filter-input" type="number" min="0"
+            [value]="priceMax()"
+            (input)="priceMax.set($any($event.target).value)"
+            [placeholder]="'price.max' | translate">
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <button class="filter-btn-clear" type="button" (click)="clearFilters()">
+        {{ 'filter.clear' | translate }}
+      </button>
+      <button class="filter-btn-apply" type="button" (click)="applyFilters()">
+        {{ 'filter.apply' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div class="listing-items">
+    @if (isLoading() && items().length === 0) {
+      <div class="listing-loading">{{ 'loading' | translate }}</div>
+    } @else if (items().length === 0) {
+      <div class="listing-empty">{{ 'empty' | translate }}</div>
+    } @else {
+      @for (item of items(); track item.slug) {
+        <app-product-card [product]="item"></app-product-card>
+      }
+      @if (hasMore()) {
+        <button class="load-more-btn" (click)="loadMore()" [disabled]="isLoading()">
+          {{ isLoading() ? ('loadingMore' | translate) : ('loadMore' | translate) }}
+        </button>
+      }
+    }
+  </div>
+
+</div>

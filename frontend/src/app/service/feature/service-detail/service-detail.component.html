@@ -14,23 +14,11 @@
     <div class="layout" [class.no-photos]="!service()!.photoUrls.length">
       @if (service()!.photoUrls.length) {
       <div class="photos-section">
-        <div class="main-photo">
-          <img [src]="service()!.photoUrls[activePhotoIndex()]" [alt]="service()!.title" />
-          <span class="photo-counter">
-            {{ activePhotoIndex() + 1 }} / {{ service()!.photoUrls.length }}
-          </span>
-          @if (service()!.status === 'PAUSED') {
-          <div class="paused-banner">{{ 'service.status.paused' | translate }}</div>
-          }
-        </div>
-
-        @if (service()!.photoUrls.length > 1) {
-        <div class="photo-thumbs">
-          @for (url of service()!.photoUrls; track url; let i = $index) {
-          <img [src]="url" [alt]="service()!.title" [class.active]="activePhotoIndex() === i"
-            (click)="activePhotoIndex.set(i)" />
-          }
-        </div>
+        <app-photo-gallery [photos]="service()!.photoUrls" [alt]="service()!.title" [startIndex]="activePhotoIndex()"
+          (indexChange)="activePhotoIndex.set($event)">
+        </app-photo-gallery>
+        @if (service()!.status === 'PAUSED') {
+        <div class="paused-banner">{{ 'service.status.paused' | translate }}</div>
         }
       </div>
       }

@@ -1,5 +1,9 @@
 package com.wheres.api.event.domain.repository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import com.wheres.api.event.application.dto.EventListingFilter;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.domain.model.EventStatus;
 
@@ -66,12 +70,13 @@ public interface EventRepository {
     /**
      * Page-enabled variant to list events by owner account id.
      */
-    org.springframework.data.domain.Page<Event> findByOwnerAccountId(java.util.UUID ownerAccountId, org.springframework.data.domain.Pageable pageable);
+    Page<Event> findByOwnerAccountId(java.util.UUID ownerAccountId, Pageable pageable);
 
     /**
      * List events that are listed/public for a given owner alias (place or person alias fallback).
      */
-    org.springframework.data.domain.Page<Event> findListedByOwnerAliasName(String ownerAliasName, org.springframework.data.domain.Pageable pageable);
+    Page<Event> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable);
+    Page<Event> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable, EventListingFilter filter);
 
     /**
      * Finds multiple events by their alias names in a single batch query.

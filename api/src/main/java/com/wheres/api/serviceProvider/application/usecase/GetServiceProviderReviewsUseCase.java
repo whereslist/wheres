@@ -22,4 +22,9 @@ public class GetServiceProviderReviewsUseCase {
     public Page<Review> execute(String aliasName, Integer rating, Pageable pageable) {
         return reviewRepository.findByServiceProviderAliasName(aliasName, rating, pageable);
     }
+
+    @Transactional(readOnly = true)
+    public Page<Review> execute(String aliasName, Integer rating, Pageable pageable, com.wheres.api.review.application.dto.ReviewListingFilter filter) {
+        return reviewRepository.findByServiceProviderAliasName(aliasName, rating, pageable, filter);
+    }
 }

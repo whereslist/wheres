@@ -4,8 +4,9 @@ import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.domain.model.EventStatus;
 import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.event.infrastructure.mapper.EventMapper;
-import org.springframework.stereotype.Repository;
+import com.wheres.api.event.application.dto.EventListingFilter;
 
+import org.springframework.stereotype.Repository;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Page;
 
@@ -112,6 +113,13 @@ public class JpaEventRepository implements EventRepository {
     public Page<Event> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable) {
         return springDataEventRepository.findByOwnerAlias_AliasNameAndListedOnProfileTrueOrderByStartDateDesc(ownerAliasName, pageable)
                 .map(eventMapper::toDomain);
+    }
+
+    @Override
+    public Page<Event> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable, EventListingFilter filter) {
+        var spec = EventSpecifications.listedByOwnerAliasWithFilter(ownerAliasName, filter);
+        var page = springDataEventRepository.findAll(spec, pageable);
+        return page.map(eventMapper::toDomain);
     }
 
     @Override

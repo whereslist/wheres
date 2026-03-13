@@ -1,8 +1,10 @@
 package com.wheres.api.service.infrastructure.persistence;
 
+import com.wheres.api.service.application.dto.ServiceListingFilter;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.repository.ServiceRepository;
 import com.wheres.api.service.infrastructure.mapper.ServiceMapper;
+import com.wheres.api.service.infrastructure.persistence.ServiceSpecifications;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
@@ -45,6 +47,13 @@ public class JpaServiceRepository implements ServiceRepository {
     public Page<Service> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable) {
         return springDataServiceRepository
                 .findByOwnerAlias_AliasNameAndListedOnProfileTrueOrderByCreatedAtDesc(ownerAliasName, pageable)
+                .map(serviceMapper::toDomain);
+    }
+
+    @Override
+    public Page<Service> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable, ServiceListingFilter filter) {
+        var spec = ServiceSpecifications.listedByOwnerAliasWithFilter(ownerAliasName, filter);
+        return springDataServiceRepository.findAll(spec, pageable)
                 .map(serviceMapper::toDomain);
     }
 

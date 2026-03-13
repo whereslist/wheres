@@ -1,0 +1,323 @@
+/* ── Listing page shared styles ─────────────────────────────────────────── */
+
+.listing-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+.listing-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #1a1a1a;
+  transition: background 0.15s;
+}
+
+.back-btn:hover {
+  background: #f0f0f0;
+}
+
+.listing-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.listing-header-text h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.2;
+}
+
+.listing-entity-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listing-count {
+  font-size: 13px;
+  color: #999;
+}
+
+/* ── Sort bar ─────────────────────────────────────────────────────────────── */
+
+.sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 8px;
+}
+
+.sort-bar mat-button-toggle-group {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid #e8e8e8;
+}
+
+/* ── Filter panel ─────────────────────────────────────────────────────────── */
+
+.filter-panel {
+  background: #f8f9fb;
+  border: 1px solid #ebebeb;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 4px 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 160px;
+  min-width: 130px;
+}
+
+.filter-group label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.filter-input {
+  height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid #e2e2e2;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.filter-input:focus {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.12);
+}
+
+.filter-input::placeholder {
+  color: #bbb;
+}
+
+/* Native select */
+.filter-select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1.5px solid #e2e2e2;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E") no-repeat right 10px center;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+  padding-right: 28px;
+}
+
+.filter-select:focus {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.12);
+}
+
+/* Price range group */
+.filter-price-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-price-range .filter-input {
+  width: 80px;
+  flex: 1 1 80px;
+}
+
+.filter-price-sep {
+  font-size: 13px;
+  color: #bbb;
+  flex-shrink: 0;
+}
+
+/* Actions row */
+.filter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 2px;
+  border-top: 1px solid #ebebeb;
+}
+
+.filter-btn-clear {
+  height: 34px;
+  padding: 0 16px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.filter-btn-clear:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.filter-btn-apply {
+  height: 34px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--brand-blue);
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.filter-btn-apply:hover {
+  background: var(--brand-blue-dark);
+}
+
+/* ── Active filter chips ──────────────────────────────────────────────────── */
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.active-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 12px;
+  background: var(--brand-blue-bg);
+  border: 1px solid var(--brand-blue);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--brand-blue-dark);
+}
+
+.active-filter-chip button {
+  display: flex;
+  align-items: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--brand-blue);
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ── Items list ───────────────────────────────────────────────────────────── */
+
+.listing-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.listing-loading,
+.listing-empty {
+  padding: 48px 0;
+  text-align: center;
+  color: #999;
+  font-size: 15px;
+}
+
+.load-more-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 0;
+  margin: 16px 0 8px;
+  background: none;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 10px;
+  color: #444;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.load-more-btn:hover:not(:disabled) {
+  background: #f8f9fb;
+  border-color: #d0d0d0;
+}
+
+.load-more-btn:disabled {
+  color: #bbb;
+  cursor: default;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .filter-group {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .filter-price-range .filter-input {
+    width: 100%;
+  }
+
+  .filter-actions {
+    justify-content: stretch;
+  }
+
+  .filter-btn-clear,
+  .filter-btn-apply {
+    flex: 1;
+    text-align: center;
+  }
+}

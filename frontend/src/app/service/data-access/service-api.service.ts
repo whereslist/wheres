@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { PageModel } from '../../shared/data-access/page.model';
+import { HttpParams } from '@angular/common/http';
 import { CreateServiceDto, ServiceResponse, ServiceSummary, UpdateServiceDto } from './model/service.model';
 import { ReviewResponseDto } from '../../review/data-access/model/review-response.dto';
 
@@ -16,10 +17,20 @@ export class ServiceApiService {
     return this.http.get<ServiceResponse>(`${this.url}/public/services/${slug}`);
   }
 
-  getByOwner(ownerAlias: string, page: number, size: number): Observable<PageModel<ServiceSummary>> {
-    return this.http.get<PageModel<ServiceSummary>>(
-      `${this.url}/public/services?ownerAlias=${ownerAlias}&page=${page}&size=${size}`
-    );
+  getByOwner(ownerAlias: string, page: number, size: number, filters?: any): Observable<PageModel<ServiceSummary>> {
+    let params = new HttpParams()
+      .set('ownerAlias', ownerAlias)
+      .set('page', String(page))
+      .set('size', String(size));
+    if (filters) {
+      Object.keys(filters).forEach(key => {
+        const val = filters[key];
+        if (val !== undefined && val !== null && val !== '') {
+          params = params.set(key, String(val));
+        }
+      });
+    }
+    return this.http.get<PageModel<ServiceSummary>>(`${this.url}/public/services`, { params });
   }
 
   getMyServices(page: number, size: number): Observable<PageModel<ServiceResponse>> {

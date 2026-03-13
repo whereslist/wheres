@@ -14,6 +14,7 @@ import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/pr
 import { SummaryReviewComponent } from '../../../review/ui/summary-review/summary-review.component';
 import { RatingSnippetComponent } from '../../../review/ui/rating-snippet/rating-snippet.component';
 import { ReviewCardComponent } from '../../../review/ui/review-card/review-card.component';
+import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-gallery.component';
 import { ReviewResponseDto } from '../../../review/data-access/model/review-response.dto';
 import { SharedAccountService } from '../../../account/data-access/shared-account.service';
 import { CreateUpdateReviewModalComponent } from '../../../review/feature/create-update-review-modal/create-update-review-modal.component';
@@ -32,6 +33,7 @@ import { Title } from '@angular/platform-browser';
     CurrencyPipe,
     ButtonComponent,
     ProfileMiniMapComponent,
+    PhotoGalleryComponent,
     SummaryReviewComponent,
     RatingSnippetComponent,
     ReviewCardComponent,

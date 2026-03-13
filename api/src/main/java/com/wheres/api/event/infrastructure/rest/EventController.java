@@ -15,6 +15,7 @@ import com.wheres.api.event.application.usecase.GetEventParticipantsUseCase;
 import com.wheres.api.event.application.usecase.UpdateEventAddressUseCase;
 import com.wheres.api.event.application.usecase.UpdateEventDetailsUseCase;
 import com.wheres.api.event.application.usecase.UploadEventPhotoUseCase;
+import com.wheres.api.event.application.dto.EventListingFilter;
 import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.event.infrastructure.presenter.EventPresenter;
 import com.wheres.api.shared.exception.RecordNotFoundException;
@@ -31,6 +32,10 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -111,9 +116,27 @@ public class EventController {
     public ResponseEntity<Page<EventSummaryDTO>> listPublicEventsByOwner(
             @RequestParam(name = "ownerAlias", required = true) String ownerAlias,
             @RequestParam(name = "page", defaultValue = "0") int page,
-            @RequestParam(name = "size", defaultValue = "10") int size) {
+            @RequestParam(name = "size", defaultValue = "10") int size,
+            @RequestParam(name = "q", required = false) String q,
+            @RequestParam(name = "status", required = false) String status,
+            @RequestParam(name = "dateFrom", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFrom,
+            @RequestParam(name = "dateTo", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateTo,
+            @RequestParam(name = "priceMin", required = false) BigDecimal priceMin,
+            @RequestParam(name = "priceMax", required = false) BigDecimal priceMax,
+            @RequestParam(name = "sort", defaultValue = "newest") String sort) {
+
         Pageable pageable = PageRequest.of(Math.max(0, page), Math.max(1, size));
-        var events = eventRepository.findListedByOwnerAliasName(ownerAlias, pageable);
+
+        var filter = new EventListingFilter();
+        filter.setQ(q);
+        filter.setStatus(status);
+        filter.setDateFrom(dateFrom);
+        filter.setDateTo(dateTo);
+        filter.setPriceMin(priceMin);
+        filter.setPriceMax(priceMax);
+        filter.setSort(sort);
+
+        var events = eventRepository.findListedByOwnerAliasName(ownerAlias, pageable, filter);
         Page<EventSummaryDTO> dtoPage = events.map(eventPresenter::toEventSummaryDTO);
         return ResponseEntity.ok(dtoPage);
     }

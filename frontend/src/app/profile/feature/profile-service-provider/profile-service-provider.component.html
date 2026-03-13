@@ -33,6 +33,11 @@
       <ng-template #item let-service>
         <app-service-card [service]="service"></app-service-card>
       </ng-template>
+      <div panelActions class="panel-see-all">
+        <a class="see-all-link" [routerLink]="['/', profileState.data()?.aliasName, 'services']">
+          {{ 'profile.panel.seeAll' | translate }} &rarr;
+        </a>
+      </div>
     </app-profile-panel-loader>
     }
 
@@ -60,11 +65,9 @@
       @for (review of previewReviews(); track review.id) {
       <app-review-card [review]="review"></app-review-card>
       }
-      @if (totalReviews() > REVIEW_PREVIEW_COUNT) {
-      <button class="see-all-reviews" (click)="navigateToAllReviews()">
+      <a class="see-all-reviews" (click)="navigateToAllReviews()">
         {{ 'review.seeAll' | translate:{ count: totalReviews() } }} &rarr;
-      </button>
-      }
+      </a>
     </div>
     }
 

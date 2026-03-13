@@ -172,6 +172,18 @@ export const APP_ROUTES: Routes = [
     data: { isPublic: true, layout: 'main' }
   },
   {
+    path: ':aliasName/events', title: 'Events', loadComponent: () => import('./profile/feature/profile-events-page/profile-events-page.component').then(m => m.ProfileEventsPageComponent), canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: ':aliasName/items', title: 'Items', loadComponent: () => import('./profile/feature/profile-items-page/profile-items-page.component').then(m => m.ProfileItemsPageComponent), canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: ':aliasName/services', title: 'Services', loadComponent: () => import('./profile/feature/profile-services-page/profile-services-page.component').then(m => m.ProfileServicesPageComponent), canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
     path: ':aliasName/qr', title: 'Profile', component: ProfileQrPageComponent, canActivate: [authGuard],
     resolve: {
       aliasType: aliasTypeResolver
