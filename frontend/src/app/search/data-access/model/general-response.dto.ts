@@ -61,6 +61,11 @@ export interface GeneralResponseDto {
   announcementStatus?: string;
   announcementExpiresAt?: string;
   announcementCreatedAt?: string;
+
+  // ServiceProvider-specific fields (optional, returned by backend for service_providers)
+  reviewsCount?: number;
+  tags?: string[];
+  availabilityNote?: string;
 }
 
 /** Place-specific search result */

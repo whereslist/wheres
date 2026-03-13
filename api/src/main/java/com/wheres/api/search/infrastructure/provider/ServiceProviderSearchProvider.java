@@ -4,6 +4,7 @@ import com.wheres.api.search.domain.entity.SearchResult;
 import com.wheres.api.search.domain.provider.SearchProvider;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -26,12 +27,35 @@ public class ServiceProviderSearchProvider implements SearchProvider<SearchResul
             rating = ((Number) ratingObj).floatValue();
         }
 
+        Double startingPrice = null;
+        Object priceObj = source.get("startingPrice");
+        if (priceObj instanceof Number) {
+            startingPrice = ((Number) priceObj).doubleValue();
+        }
+
+        Integer reviewsCount = null;
+        Object reviewsObj = source.get("reviewsCount");
+        if (reviewsObj instanceof Number) {
+            reviewsCount = ((Number) reviewsObj).intValue();
+        }
+
+        @SuppressWarnings("unchecked")
+        List<String> tags = source.get("tags") instanceof List<?> rawList
+                ? (List<String>) rawList
+                : null;
+
         return SearchResult.forServiceProviderProfile(
                 (String) source.get("aliasName"),
                 (String) source.get("photoUrl"),
                 (String) source.get("name"),
                 (String) source.get("description"),
-                rating
+                rating,
+                (String) source.get("categoryName"),
+                startingPrice,
+                (String) source.get("currency"),
+                reviewsCount,
+                tags,
+                (String) source.get("availabilityNote")
         );
     }
 }

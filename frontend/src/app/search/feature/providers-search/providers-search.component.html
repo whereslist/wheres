@@ -27,8 +27,8 @@
 
     <div class="results-grid">
       @for (result of searchResponse.results; track result.aliasName) {
-      <app-search-card [result]="result" [compact]="true" [showPreview]="false" (cardClick)="onCardClick($event)">
-      </app-search-card>
+      <app-service-provider-search-card [result]="result" (cardClick)="onCardClick($event)">
+      </app-service-provider-search-card>
       }
     </div>
 

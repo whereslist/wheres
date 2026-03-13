@@ -365,7 +365,8 @@
       "found": "prestadores encontrados",
       "noResults": "Nenhum prestador encontrado para",
       "explore": "Explore os prestadores da comunidade",
-      "useSearch": "Use a busca acima para encontrar prestadores"
+      "useSearch": "Use a busca acima para encontrar prestadores",
+      "reviews": "avaliações"
     },
     "filters": {
       "all": "Todos",
@@ -1475,6 +1476,9 @@
       "languages": "Idiomas",
       "availabilityNote": "Disponibilidade",
       "responseTimeNote": "Tempo de resposta"
+    },
+    "card": {
+      "from": "A partir de"
     }
   },
   "loading": "Carregando...",

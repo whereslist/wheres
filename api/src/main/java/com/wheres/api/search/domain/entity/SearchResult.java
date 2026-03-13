@@ -1,5 +1,7 @@
 package com.wheres.api.search.domain.entity;
 
+import java.util.List;
+
 /**
  * Domain entity for search results that includes both common fields and optional entity-specific fields.
  */
@@ -62,7 +64,12 @@ public record SearchResult(
         String announcementType,
         String announcementStatus,
         String announcementExpiresAt,
-        String announcementCreatedAt
+        String announcementCreatedAt,
+
+        // ServiceProvider-specific fields (optional)
+        Integer reviewsCount,
+        List<String> tags,
+        String availabilityNote
 ) {
     public SearchResult(String type, String aliasName, String slug, String photoUrl, String name, String description) {
         this(type, aliasName, slug, photoUrl, name, description,
@@ -71,7 +78,8 @@ public record SearchResult(
                 null, null, null, null,
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static SearchResult forPlace(String type, String aliasName, String photoUrl, String name,
@@ -86,7 +94,8 @@ public record SearchResult(
                 null, null, null, null,
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static SearchResult forEvent(String type, String aliasName, String photoUrl, String name,
@@ -98,7 +107,8 @@ public record SearchResult(
                 null, null, null, null,
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static SearchResult forPerson(String type, String aliasName, String photoUrl, String name,
@@ -109,7 +119,8 @@ public record SearchResult(
                 null, null, null, null,
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static SearchResult forProduct(String type, String slug, String photoUrl, String name,
@@ -125,7 +136,8 @@ public record SearchResult(
                 null, null, null,
                 productCategory, productType, productPriceUnit, bedrooms, areaM2, vehicleYear, mileageKm,
                 bathrooms, petFriendly, furnished, parkingSpots,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static SearchResult forService(String type, String slug, String photoUrl, String name,
@@ -137,7 +149,8 @@ public record SearchResult(
                 price, currency, null, null,
                 priceUnit, serviceStatus, serviceMode,
                 null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static SearchResult forService(String type, String slug, String photoUrl, String name,
@@ -149,7 +162,8 @@ public record SearchResult(
                 price, currency, null, null,
                 priceUnit, serviceStatus, serviceMode,
                 null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static SearchResult forAnnouncement(String type, String slug, String photoUrl, String name,
@@ -162,17 +176,22 @@ public record SearchResult(
                 null, null, null, null,
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
-                announcementType, announcementStatus, expiresAt, createdAt);
+                announcementType, announcementStatus, expiresAt, createdAt,
+                null, null, null);
     }
 
     public static SearchResult forServiceProviderProfile(String aliasName, String photoUrl, String name,
-                                                       String description, Float rating) {
+                                                       String description, Float rating, String categoryName,
+                                                       Double startingPrice, String currency,
+                                                       Integer reviewsCount, List<String> tags,
+                                                       String availabilityNote) {
         return new SearchResult("service_provider", aliasName, null, photoUrl, name, description,
-                null, null, null, rating, null, null, null, null, null, null,
+                categoryName, null, null, rating, null, null, null, null, null, null,
                 null, null, null, null, null, null,
-                null, null, null, null,
+                startingPrice, currency, null, null,
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null);
+                null, null, null, null,
+                reviewsCount, tags, availabilityNote);
     }
 }

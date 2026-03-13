@@ -1,13 +1,12 @@
 .settings-container {
   height: 100%;
-  background-color: #ffffff;
 }
 
 .sidenav {
   width: 25%;
   min-width: 220px;
   max-width: 280px;
-
+  background-color: none !important;
   border-right: 1px solid #eff3f4;
   box-shadow: none !important;
 }

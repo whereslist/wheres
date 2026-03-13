@@ -40,6 +40,23 @@ public class SearchPresenter {
     private GeneralResponseDTO toGeneralDocumentDTO(SearchResult result) {
         String securePhotoUrl = generateSecurePhotoUrl(result.photoUrl());
 
+        // Check if this is a service provider result (must come first — has rating like place)
+        if ("service_provider".equals(result.type())) {
+            return GeneralResponseDTO.forServiceProvider(
+                    result.aliasName(),
+                    securePhotoUrl,
+                    result.name(),
+                    result.description(),
+                    result.rating(),
+                    result.category(),
+                    result.price(),
+                    result.currency(),
+                    result.reviewsCount(),
+                    result.tags(),
+                    result.availabilityNote()
+            );
+        }
+
         // Check if this is a service result
         if ("service".equals(result.type()) || result.priceUnit() != null || result.serviceStatus() != null || result.serviceMode() != null) {
             return GeneralResponseDTO.forService(

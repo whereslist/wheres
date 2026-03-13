@@ -16,7 +16,7 @@ import { GeneralResponseDto } from '../../data-access/model/general-response.dto
 import { SearchFilter } from '../../data-access/model/search-filter.model';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { LocationService } from '../../../shared/data-access/location.service';
-import { SearchCardComponent } from '../../ui/search-card/search-card.component';
+import { ServiceProviderSearchCardComponent } from '../../ui/service-provider-search-card/service-provider-search-card.component';
 import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.component';
 
 @Component({
@@ -29,7 +29,7 @@ import { SearchFiltersComponent } from '../../ui/search-filters/search-filters.c
     MatButtonModule,
     FormsModule,
     TranslateModule,
-    SearchCardComponent,
+    ServiceProviderSearchCardComponent,
     SearchFiltersComponent
   ],
   templateUrl: './providers-search.component.html',

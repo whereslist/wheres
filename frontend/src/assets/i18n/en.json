@@ -365,7 +365,8 @@
       "found": "providers found",
       "noResults": "No providers found for",
       "explore": "Explore providers in the community",
-      "useSearch": "Use the search above to find providers"
+      "useSearch": "Use the search above to find providers",
+      "reviews": "reviews"
     },
     "filters": {
       "all": "All",
@@ -1476,6 +1477,9 @@
       "languages": "Languages",
       "availabilityNote": "Availability",
       "responseTimeNote": "Response time"
+    },
+    "card": {
+      "from": "From"
     }
   },
   "loading": "Loading...",

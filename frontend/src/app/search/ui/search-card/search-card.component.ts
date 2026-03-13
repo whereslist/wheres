@@ -8,6 +8,7 @@ import { SearchCardBaseComponent } from '../search-card-base/search-card-base.co
 import { ProductSearchCardComponent } from '../product-search-card/product-search-card.component';
 import { ServiceSearchCardComponent } from '../service-search-card/service-search-card.component';
 import { AnnouncementSearchCardComponent } from '../announcement-search-card/announcement-search-card.component';
+import { ServiceProviderSearchCardComponent } from '../service-provider-search-card/service-provider-search-card.component';
 
 /**
  * Unified search card that automatically selects the appropriate card type
@@ -24,6 +25,7 @@ import { AnnouncementSearchCardComponent } from '../announcement-search-card/ann
     ProductSearchCardComponent,
     ServiceSearchCardComponent,
     AnnouncementSearchCardComponent,
+    ServiceProviderSearchCardComponent,
     SearchCardBaseComponent
   ],
   templateUrl: './search-card.component.html',

@@ -26,6 +26,10 @@
 <app-announcement-search-card [result]="result" [showEntityBadge]="true" (cardClick)="onCardClick($event)">
 </app-announcement-search-card>
 }
+@case ('service_provider') {
+<app-service-provider-search-card [result]="result" [compact]="compact" [showEntityBadge]="true" (cardClick)="onCardClick($event)">
+</app-service-provider-search-card>
+}
 @default {
 <!-- Generic card for unknown types -->
 <app-search-card-base [result]="result" [compact]="compact" [showPreviewButton]="showPreview"

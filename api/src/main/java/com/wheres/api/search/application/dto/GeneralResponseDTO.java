@@ -2,6 +2,7 @@ package com.wheres.api.search.application.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import java.util.List;
 
 /**
  * Extended search result DTO that includes base fields plus optional entity-specific fields.
@@ -68,7 +69,12 @@ public record GeneralResponseDTO(
         String announcementType,
         String announcementStatus,
         String announcementExpiresAt,
-        String announcementCreatedAt
+        String announcementCreatedAt,
+
+        // ServiceProvider-specific fields (optional)
+        Integer reviewsCount,
+        List<String> tags,
+        String availabilityNote
 ) {
     public GeneralResponseDTO(String type, String aliasName, String slug, String photoUrl, String name, String description) {
         this(type, aliasName, slug, photoUrl, name, description,
@@ -77,7 +83,8 @@ public record GeneralResponseDTO(
                 null, null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static GeneralResponseDTO forPlace(String type, String aliasName, String photoUrl, String name,
@@ -92,7 +99,8 @@ public record GeneralResponseDTO(
                 null, null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static GeneralResponseDTO forEvent(String type, String aliasName, String photoUrl, String name,
@@ -104,7 +112,8 @@ public record GeneralResponseDTO(
                 null, null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static GeneralResponseDTO forPerson(String type, String aliasName, String photoUrl, String name,
@@ -115,7 +124,8 @@ public record GeneralResponseDTO(
                 null, null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static GeneralResponseDTO forProduct(String type, String slug, String photoUrl, String name,
@@ -131,7 +141,8 @@ public record GeneralResponseDTO(
                 productCategory, productType, productPriceUnit, bedrooms, areaM2, vehicleYear, mileageKm,
                 bathrooms, petFriendly, furnished, parkingSpots,
                 null, null, null,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static GeneralResponseDTO forService(String type, String slug, String photoUrl, String name,
@@ -143,7 +154,8 @@ public record GeneralResponseDTO(
                 price, currency, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 priceUnit, serviceStatus, serviceMode,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
     }
 
     public static GeneralResponseDTO forService(String type, String slug, String photoUrl, String name,
@@ -155,7 +167,23 @@ public record GeneralResponseDTO(
                 price, currency, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 priceUnit, serviceStatus, serviceMode,
-                null, null, null, null);
+                null, null, null, null,
+                null, null, null);
+    }
+
+    public static GeneralResponseDTO forServiceProvider(String aliasName, String photoUrl, String name,
+                                                        String description, Float rating, String categoryName,
+                                                        Double startingPrice, String currency,
+                                                        Integer reviewsCount, List<String> tags,
+                                                        String availabilityNote) {
+        return new GeneralResponseDTO("service_provider", aliasName, null, photoUrl, name, description,
+                categoryName, null, null, rating, null, null, null, null, null, null,
+                null, null, null, null, null, null,
+                startingPrice, currency, null, null,
+                null, null, null, null, null, null, null, null, null, null, null,
+                null, null, null,
+                null, null, null, null,
+                reviewsCount, tags, availabilityNote);
     }
 
     public static GeneralResponseDTO forAnnouncement(String type, String slug, String photoUrl, String name,
@@ -168,6 +196,7 @@ public record GeneralResponseDTO(
                 null, null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null,
-                announcementType, announcementStatus, expiresAt, createdAt);
+                announcementType, announcementStatus, expiresAt, createdAt,
+                null, null, null);
     }
 }

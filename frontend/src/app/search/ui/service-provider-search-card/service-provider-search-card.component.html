@@ -1,0 +1,62 @@
+<app-search-card-base
+  [result]="result"
+  [compact]="compact"
+  [showPreviewButton]="false"
+  [entityColor]="providerColor"
+  [showAlias]="true"
+  [showEntityBadge]="showEntityBadge"
+  (cardClick)="onCardClick($event)">
+
+  <div card-details class="provider-details">
+
+    <!-- Categoria -->
+    @if (category) {
+      <span class="provider-category">
+        <mat-icon>work_outline</mat-icon>
+        {{ category }}
+      </span>
+    }
+
+    <!-- Rating + nº de avaliações -->
+    @if (rating != null) {
+      <div class="provider-rating-row">
+        <mat-icon class="star-icon">star</mat-icon>
+        <span class="rating-value">{{ rating | number:'1.1-1' }}</span>
+        @if (reviewsCount) {
+          <span class="reviews-count">· {{ reviewsCount }} {{ 'search.providers.reviews' | translate }}</span>
+        }
+      </div>
+    }
+
+    <!-- Tags com ícone check (igual ao perfil) -->
+    @if (tags?.length) {
+      <div class="provider-tags">
+        @for (tag of tags!; track tag) {
+          <span class="tag-item">
+            <mat-icon>check</mat-icon>
+            {{ tag }}
+          </span>
+        }
+      </div>
+    }
+
+    <!-- Preço inicial -->
+    @if (startingPrice != null) {
+      <span class="provider-price">
+        <mat-icon>payments</mat-icon>
+        {{ 'serviceProvider.card.from' | translate }}
+        {{ startingPrice | currency:currency:'symbol':'1.0-2' }}
+      </span>
+    }
+
+    <!-- Nota de disponibilidade -->
+    @if (availabilityNote) {
+      <span class="provider-availability">
+        <mat-icon>schedule</mat-icon>
+        {{ availabilityNote }}
+      </span>
+    }
+
+  </div>
+
+</app-search-card-base>
