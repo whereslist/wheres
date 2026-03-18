@@ -9,8 +9,8 @@
         <app-product-card [product]="product"></app-product-card>
       </ng-template>
       <div panelActions class="panel-see-all">
-        <a class="see-all-link" [routerLink]="['/', profileState.data()?.aliasName, 'items']">
-          {{ 'profile.panel.seeAll' | translate }} &rarr;
+        <a class="see-all-btn" [routerLink]="['/', profileState.data()?.aliasName, 'items']">
+          {{ 'profile.panel.seeAll' | translate }} <mat-icon>arrow_forward</mat-icon>
         </a>
       </div>
     </app-profile-panel-loader>
@@ -22,8 +22,8 @@
         <app-service-card [service]="service"></app-service-card>
       </ng-template>
       <div panelActions class="panel-see-all">
-        <a class="see-all-link" [routerLink]="['/', profileState.data()?.aliasName, 'services']">
-          {{ 'profile.panel.seeAll' | translate }} &rarr;
+        <a class="see-all-btn" [routerLink]="['/', profileState.data()?.aliasName, 'services']">
+          {{ 'profile.panel.seeAll' | translate }} <mat-icon>arrow_forward</mat-icon>
         </a>
       </div>
     </app-profile-panel-loader>
@@ -35,8 +35,8 @@
         <app-event-card [event]="event"></app-event-card>
       </ng-template>
       <div panelActions class="panel-see-all">
-        <a class="see-all-link" [routerLink]="['/', profileState.data()?.aliasName, 'events']">
-          {{ 'profile.panel.seeAll' | translate }} &rarr;
+        <a class="see-all-btn" [routerLink]="['/', profileState.data()?.aliasName, 'events']">
+          {{ 'profile.panel.seeAll' | translate }} <mat-icon>arrow_forward</mat-icon>
         </a>
       </div>
     </app-profile-panel-loader>
@@ -278,8 +278,8 @@
 
       @if (personAliasName) {
       <div class="agenda-view-full">
-        <a class="agenda-view-full-link" [routerLink]="['/', personAliasName, 'agenda']">
-          {{ 'agenda.viewFull' | translate }}
+        <a class="see-all-btn" [routerLink]="['/', personAliasName, 'agenda']">
+          {{ 'agenda.viewFull' | translate }} <mat-icon>arrow_forward</mat-icon>
         </a>
       </div>
       }

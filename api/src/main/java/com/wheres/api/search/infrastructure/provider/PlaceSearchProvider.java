@@ -4,6 +4,7 @@ import com.wheres.api.search.domain.entity.SearchPlaceResult;
 import com.wheres.api.search.domain.provider.SearchProvider;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -41,6 +42,11 @@ public class PlaceSearchProvider implements SearchProvider<SearchPlaceResult> {
             followerCount = ((Number) followerCountObj).longValue();
         }
 
+        @SuppressWarnings("unchecked")
+        List<String> tags = source.get("tags") instanceof List<?> rawList
+                ? (List<String>) rawList
+                : null;
+
         return new SearchPlaceResult(
                 (String) source.get("type"),
                 (String) source.get("aliasName"),
@@ -56,7 +62,8 @@ public class PlaceSearchProvider implements SearchProvider<SearchPlaceResult> {
                 (Boolean) source.get("nature"),
                 (Boolean) source.get("publicSpace"),
                 (Boolean) source.get("mobile"),
-                (Boolean) source.get("residence")
+                (Boolean) source.get("residence"),
+                tags
         );
     }
 }

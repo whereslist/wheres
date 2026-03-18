@@ -136,6 +136,28 @@ export class UpdatePlaceComponent implements OnInit {
     };
   }
 
+  get tagsConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'tags',
+          type: 'chip-list',
+          label: this.translate.instant('editPlace.tags'),
+          appearance: 'fill',
+          placeholder: this.translate.instant('form.chipPlaceholder'),
+        },
+      ]
+    };
+  }
+
+  get tagsData(): any {
+    return { tags: this.place?.tags ?? [] };
+  }
+
+  saveTags = (data: any): Observable<any> => {
+    return this.placeService.updateDetails(this.place!.aliasName, { tags: data.tags ?? [] });
+  };
+
   // === Helper getters ===
 
   get placeName(): string {

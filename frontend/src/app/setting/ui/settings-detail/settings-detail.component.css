@@ -6,8 +6,15 @@
   width: 25%;
   min-width: 220px;
   max-width: 280px;
-  background-color: none !important;
+  background-color: #F8F9FA;
   border-right: 1px solid #eff3f4;
+  box-shadow: none !important;
+}
+
+/* Ensure Angular Material drawer background is transparent */
+.mat-drawer.sidenav,
+.sidenav.mat-drawer {
+  background-color: #F8F9FA;
   box-shadow: none !important;
 }
 

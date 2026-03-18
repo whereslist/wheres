@@ -33,8 +33,6 @@ public class EventDocument {
     private String address;
     private Long followerCount;    // Number of users interested in this event
     private List<String> tags = new ArrayList<>();
-    private Double latitude;
-    private Double longitude;
     @GeoPointField
     private GeoPoint location;
 }

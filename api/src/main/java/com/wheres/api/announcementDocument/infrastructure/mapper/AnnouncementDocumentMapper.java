@@ -18,16 +18,10 @@ public class AnnouncementDocumentMapper {
         String photoUrl = announcement.getPhotoUrls() != null && !announcement.getPhotoUrls().isEmpty()
                 ? announcement.getPhotoUrls().get(0) : null;
 
-        Double latitude = null;
-        Double longitude = null;
         GeoPoint location = null;
         Address eff = announcement.getEffectiveAddress();
-        if (eff != null) {
-            if (eff.getLatitude() != null) latitude = eff.getLatitude().doubleValue();
-            if (eff.getLongitude() != null) longitude = eff.getLongitude().doubleValue();
-            if (eff.getLatitude() != null && eff.getLongitude() != null) {
-                location = new GeoPoint(eff.getLatitude().doubleValue(), eff.getLongitude().doubleValue());
-            }
+        if (eff != null && eff.getLatitude() != null && eff.getLongitude() != null) {
+            location = new GeoPoint(eff.getLatitude().doubleValue(), eff.getLongitude().doubleValue());
         }
 
         return new AnnouncementDocument(
@@ -40,8 +34,6 @@ public class AnnouncementDocumentMapper {
                 announcement.getAnnouncementType() != null ? announcement.getAnnouncementType().name() : null,
                 announcement.getStatus() != null ? announcement.getStatus().name() : null,
                 announcement.getAddressFormatted(),
-                latitude,
-                longitude,
                 formatInstant(announcement.getExpiresAt()),
                 formatInstant(announcement.getCreatedAt()),
                 location

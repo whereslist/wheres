@@ -88,6 +88,9 @@ public class EventEntity implements Serializable {
     @Column(name = "external_url")
     private String externalUrl;
 
+    @Column(columnDefinition = "TEXT")
+    private String about;
+
     /**
      * Whether the event should be listed on the public profile of its owner alias.
      * Defaults to true for newly created events so they appear on owner profile lists.

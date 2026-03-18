@@ -73,6 +73,30 @@ h3 mat-icon {
   color: var(--mat-app-on-surface-variant, rgba(0, 0, 0, 0.6));
 }
 
+.map-toggle-row {
+  margin-bottom: 8px;
+}
+
+.map-toggle-row button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-wrap {
+  width: 100%;
+  height: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.map-wrap app-control-map-picker {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .section-save {
   display: flex;
   justify-content: flex-end;

@@ -1,0 +1,237 @@
+.detail-container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+/* ── Card ── */
+.alert-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--mat-sys-surface, #fff);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+}
+
+/* ── Header ── */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: color-mix(in srgb, var(--ac, #666) 10%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--ac, #666) 18%, transparent);
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ac, #555);
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.back-btn:hover {
+  background: color-mix(in srgb, var(--ac, #666) 15%, transparent);
+}
+
+.header-icon-wrap {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--ac, #666);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.header-icon-wrap mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.header-type {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mat-sys-on-surface, #1a1a1a);
+  line-height: 1.2;
+}
+
+.header-cat {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ac, #666);
+}
+
+.status-badge {
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.status-active   { background: #e8f5e9; color: #2e7d32; }
+.status-expired  { background: #f5f5f5; color: #757575; }
+.status-dismissed { background: #fbe9e7; color: #c62828; }
+
+/* ── Body ── */
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.alert-photo {
+  width: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+  max-height: 240px;
+}
+
+.description {
+  margin: 0;
+  font-size: 16px;
+  color: var(--mat-sys-on-surface, #1a1a1a);
+  line-height: 1.6;
+}
+
+.location-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mat-sys-on-surface-variant, #555);
+}
+
+.location-row mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--ac, #666);
+}
+
+.timestamps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--mat-sys-on-surface-variant, #888);
+}
+
+.ts-sep { color: #ccc; }
+
+/* ── Vote ── */
+.vote-section {
+  background: color-mix(in srgb, var(--ac, #666) 7%, transparent);
+  border-radius: 18px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vote-question {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mat-sys-on-surface, #1a1a1a);
+  text-align: center;
+}
+
+.vote-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.vote-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.vote-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.vote-btn mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 1px 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.vote-btn.confirm { background: #2e7d32; color: #fff; }
+.vote-btn.confirm:hover:not(.voted):not(:disabled) { opacity: 0.88; }
+
+.vote-btn.dismiss { background: #c62828; color: #fff; }
+.vote-btn.dismiss:hover:not(.voted):not(:disabled) { opacity: 0.88; }
+
+.vote-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Edit button */
+.edit-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mat-sys-on-surface-variant, #666);
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.edit-btn:hover {
+  background: color-mix(in srgb, var(--ac, #666) 12%, transparent);
+}
+
+.edit-btn mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}

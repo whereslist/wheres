@@ -14,9 +14,12 @@ import { RegionService } from '../../../region/data-access/region.service';
 import { CountryResponseDto } from '../../../country/data-access/model/country-response.dto';
 import { RegionResponseDto } from '../../../region/data-access/model/region-response.dto';
 import { GeocodingSuggestionDto } from '../../../geocoding/data-access/model/geocoding-suggestion.dto';
+import { GeocodingService } from '../../../geocoding/data-access/geocoding.service';
 import { LocationResult } from '../../data-access/model/location-result';
 import { LocationSearchService } from '../../data-access/location-search.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ControlMapPickerComponent } from '../../../form/ui/control-map-picker/control-map-picker.component';
+import { FormFieldModel } from '../../../form/data-access/model/form-field.model';
 
 @Component({
   selector: 'app-edit-address-section',
@@ -28,7 +31,8 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
     MatInputModule,
     MatAutocompleteModule,
     AsyncPipe,
-    TranslateModule
+    TranslateModule,
+    ControlMapPickerComponent,
   ],
   templateUrl: './edit-address-section.component.html',
   styleUrl: './edit-address-section.component.css'
@@ -44,11 +48,14 @@ export class EditAddressSectionComponent implements OnInit {
   private countryService = inject(CountryService);
   private regionService = inject(RegionService);
   private locationSearchService = inject(LocationSearchService);
+  private geocodingService = inject(GeocodingService);
   private snackBar = inject(MatSnackBar);
   private translate = inject(TranslateService);
 
   addressForm!: FormGroup;
   isSaving = false;
+  showMap = false;
+  mapField!: FormFieldModel;
 
   countries$: Observable<CountryResponseDto[]> = of([]);
   filteredCountries$: Observable<CountryResponseDto[]> = of([]);
@@ -70,12 +77,45 @@ export class EditAddressSectionComponent implements OnInit {
   get locationControl(): FormControl {
     return this.addressForm.get('location') as FormControl;
   }
+  get formattedAddressControl(): FormControl {
+    return this.addressForm.get('formattedAddressOverride') as FormControl;
+  }
 
   ngOnInit(): void {
     this.addressForm = this.fb.group({
       country: [''],
       region: [''],
-      location: ['']
+      location: [''],
+      mapPicker: [null],
+      formattedAddressOverride: ['']
+    });
+
+    // Build the map field model (used by ControlMapPickerComponent)
+    this.mapField = {
+      name: 'mapPicker',
+      type: 'map',
+      label: 'editAddress.map',
+      dataSource: {
+        type: 'reverse-geocode',
+        search: (lng: number, lat: number) =>
+          this.geocodingService.reverseGeocoding(
+            lng, lat, undefined,
+            'country,region,postcode,district,place,locality,neighborhood,street,address',
+            this.locationSearchService.getLanguage()
+          )
+      },
+      mapUpdateFields: { fullAddress: 'location' }
+    };
+
+    // When ControlMapPickerComponent patches 'location', sync selectedResult
+    this.addressForm.get('location')!.valueChanges.subscribe(value => {
+      if (value && typeof value === 'object') {
+        this.selectedResult = value;
+        const label = (value as any).fullAddress || (value as any).full_address || '';
+        if (label) {
+          this.formattedAddressControl.setValue(label, { emitEvent: false });
+        }
+      }
     });
 
     this.addressForm.get('country')!.valueChanges.subscribe(value => {
@@ -171,6 +211,7 @@ export class EditAddressSectionComponent implements OnInit {
     this.selectedResult = null;
     this.addressForm.get('region')!.setValue('');
     this.addressForm.get('location')!.setValue('');
+    this.addressForm.get('formattedAddressOverride')!.setValue('');
 
     this.regions$ = this.regionService.listByCountry(country.countryCode);
     this.filteredRegions$ = this.addressForm.get('region')!.valueChanges.pipe(
@@ -190,6 +231,7 @@ export class EditAddressSectionComponent implements OnInit {
     this.selectedRegion = region;
     this.selectedResult = null;
     this.addressForm.get('location')!.setValue('');
+    this.addressForm.get('formattedAddressOverride')!.setValue('');
   }
 
   onLocationInput(event: Event): void {
@@ -199,6 +241,14 @@ export class EditAddressSectionComponent implements OnInit {
 
   onLocationSelected(result: any): void {
     this.selectedResult = result;
+    const label = result.fullAddress || result.displayAddress || result.full_address || '';
+    if (label) {
+      this.addressForm.get('formattedAddressOverride')!.setValue(label, { emitEvent: false });
+    }
+  }
+
+  toggleMap(): void {
+    this.showMap = !this.showMap;
   }
 
   displayCountry(country: CountryResponseDto): string {
@@ -249,6 +299,13 @@ export class EditAddressSectionComponent implements OnInit {
         this.selectedCountry?.countryCode,
         this.selectedRegion?.regionCode
       );
+
+      // Apply manual formatted address override if provided
+      const override = this.formattedAddressControl.value?.trim();
+      if (override) {
+        addressPayload.formattedAddress = override;
+        addressPayload.displayAddress = override;
+      }
 
       dto = this.searchMode === 'unified'
         ? { address: addressPayload }

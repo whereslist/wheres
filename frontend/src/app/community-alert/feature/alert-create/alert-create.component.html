@@ -1,0 +1,87 @@
+<div class="create-sheet">
+
+  <!-- Header -->
+  <div class="sheet-header">
+    <button class="back-btn" (click)="back()">
+      <mat-icon>{{ step() === 'category' ? 'close' : 'arrow_back' }}</mat-icon>
+    </button>
+    <h3 class="sheet-title">{{ 'alert.create.title' | translate }}</h3>
+    <div class="header-spacer"></div>
+  </div>
+
+  <!-- Step 1: Category -->
+  @if (step() === 'category') {
+  <div class="step-content">
+    <p class="step-hint">{{ 'alert.create.selectCategory' | translate }}</p>
+    <div class="category-grid">
+      @for (entry of categories; track entry[0]) {
+      <button class="category-card" [style.--cat-color]="entry[1].color" (click)="selectCategory(entry[0])">
+        <mat-icon class="cat-icon">{{ entry[1].icon }}</mat-icon>
+        <span class="cat-label">{{ 'alert.category.' + entry[0] | translate }}</span>
+      </button>
+      }
+    </div>
+  </div>
+  }
+
+  <!-- Step 2: Type -->
+  @if (step() === 'type') {
+  <div class="step-content">
+    <p class="step-hint">{{ 'alert.create.selectType' | translate }}</p>
+    <div class="type-list">
+      @for (opt of typeOptions(); track opt.type) {
+      <button class="type-chip" (click)="selectType(opt.type)">
+        <mat-icon>{{ opt.icon }}</mat-icon>
+        {{ 'alert.type.' + opt.type | translate }}
+      </button>
+      }
+    </div>
+  </div>
+  }
+
+  <!-- Step 3: Details -->
+  @if (step() === 'details') {
+  <div class="step-content">
+    <div class="selected-type-pill">
+      <mat-icon>info</mat-icon>
+      {{ 'alert.type.' + selectedType()! | translate }}
+    </div>
+
+    <textarea class="description-input" rows="3" maxlength="280"
+      [placeholder]="'alert.create.descriptionPlaceholder' | translate"
+      [ngModel]="description()" (ngModelChange)="description.set($event)"></textarea>
+    <p class="char-count">{{ description().length }}/280</p>
+
+    <!-- Photo picker -->
+    <input #fileInput type="file" accept="image/*" class="hidden-file-input" (change)="onFileChange($event)" />
+
+    @if (photoPreview()) {
+    <div class="photo-preview-wrap">
+      <img class="photo-preview" [src]="photoPreview()!" alt="preview" />
+      <button class="remove-photo-btn" type="button" (click)="removePhoto()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    } @else {
+    <button class="photo-pick-btn" type="button" (click)="pickPhoto()">
+      <mat-icon>add_a_photo</mat-icon>
+      {{ 'alert.create.addPhoto' | translate }}
+    </button>
+    }
+
+    @if (error()) {
+    <p class="create-error">{{ error()! | translate }}</p>
+    }
+
+    <button class="submit-btn" [disabled]="submitting()" (click)="submit()">
+      @if (submitting()) {
+      <mat-spinner diameter="18" />
+      } @else {
+      <mat-icon>send</mat-icon>
+      }
+      {{ 'alert.create.submit' | translate }}
+    </button>
+  </div>
+  }
+
+</div>

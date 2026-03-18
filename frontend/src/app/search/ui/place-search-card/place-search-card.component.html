@@ -43,6 +43,15 @@
         {{ isOpen ? ('search.card.openNow' | translate) : ('search.card.closed' | translate) }}
       </span>
     }
+
+    <!-- Tags: chips âmbar, max 3 -->
+    @if (tags?.length) {
+      <div class="place-tags">
+        @for (tag of tags!.slice(0, 3); track tag) {
+          <span class="place-tag-chip">{{ tag }}</span>
+        }
+      </div>
+    }
   </div>
 
   <!-- Extended details (visible when expanded) -->

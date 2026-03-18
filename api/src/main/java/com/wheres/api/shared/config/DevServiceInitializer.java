@@ -97,7 +97,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Specializing in supernatural occurrences, haunted locations, and corporate fraud. 15+ years experience with the Mystery Machine team.",
                     new BigDecimal("150.00"), ServicePriceUnit.HOURLY, ServiceMode.BOTH,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
-                    "(11) 98765-0001", null, true,
+                    "(949) 555-0101", null, true,
                     WEEKDAYS_PM_EVE);
         }
 
@@ -134,7 +134,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Lessons tailored for beginners to advanced players. Covers fingerpicking, chord theory, songwriting basics. Flexible scheduling.",
                     new BigDecimal("120.00"), ServicePriceUnit.PER_SESSION, ServiceMode.BOTH,
                     USA, US_NY, new BigDecimal("40.7335"), new BigDecimal("-74.0027"), "Greenwich Village, New York, NY, USA",
-                    "(21) 98800-1111", null, true,
+                    "(212) 555-0111", null, true,
                     FRI_SAT_SUN_PM_EVE);
 
             // songwriting coaching — weekdays, mornings+afternoons
@@ -145,7 +145,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                     "Monthly package includes 4 sessions + unlimited feedback via email. Portfolio review available.",
                     new BigDecimal("400.00"), ServicePriceUnit.MONTHLY, ServiceMode.REMOTE,
                     USA, US_NY, new BigDecimal("40.7335"), new BigDecimal("-74.0027"), "Greenwich Village, New York, NY, USA",
-                    "(21) 98800-1111", null, true,
+                    "(212) 555-0111", null, true,
                     WEEKDAYS_AM_PM);
         }
 
@@ -167,11 +167,11 @@ public class DevServiceInitializer implements CommandLineRunner {
             created += create(johndoeAccount.getId(),
                     "home-renovation-jd01",
                     "Home Renovation & Carpentry",
-                    "General carpentry, furniture assembly, and small home renovations in São Paulo.",
+                    "General carpentry, furniture assembly, and small home renovations in Queens, New York.",
                     "10+ years experience with residential projects. Budget estimate provided before work begins. Available weekdays and Saturdays.",
                     new BigDecimal("250.00"), ServicePriceUnit.DAILY, ServiceMode.ON_SITE,
-                    BRA, BR_SP, new BigDecimal("-23.5505"), new BigDecimal("-46.6333"), "São Paulo, SP, Brasil",
-                    "(11) 99000-0001", null, true,
+                    USA, US_NY, new BigDecimal("40.7282"), new BigDecimal("-73.7949"), "Queens, New York, NY, USA",
+                    "(718) 555-0001", null, true,
                     MON_SAT_AM_PM);
         }
 

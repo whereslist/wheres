@@ -26,6 +26,7 @@ export class CommunityCardComponent {
             case 'REVIEW': return 'star';
             case 'AGENDA_ITEM': return 'calendar_today';
             case 'ANNOUNCEMENT': return 'campaign';
+            case 'COMMUNITY_ALERT': return 'warning';
             default: return 'circle';
         }
     }
@@ -39,6 +40,7 @@ export class CommunityCardComponent {
             case 'REVIEW': return '#f9a825';
             case 'AGENDA_ITEM': return '#43a047';
             case 'ANNOUNCEMENT': return '#c62828';
+            case 'COMMUNITY_ALERT': return '#E53935';
             default: return '#757575';
         }
     }
@@ -52,8 +54,16 @@ export class CommunityCardComponent {
             case 'REVIEW': return 'linear-gradient(135deg, #fffde7, #fff9c4)';
             case 'AGENDA_ITEM': return 'linear-gradient(135deg, #e8f5e9, #c8e6c9)';
             case 'ANNOUNCEMENT': return 'linear-gradient(135deg, #ffebee, #ffcdd2)';
+            case 'COMMUNITY_ALERT': return 'linear-gradient(135deg, #ffebee, #ffcdd2)';
             default: return 'linear-gradient(135deg, #f5f5f5, #eeeeee)';
         }
+    }
+
+    get cardTitle(): string {
+        if (this.item.type === 'COMMUNITY_ALERT') {
+            return this.translate.instant(this.item.title);
+        }
+        return this.item.title;
     }
 
     get timeAgo(): string {
@@ -104,6 +114,8 @@ export class CommunityCardComponent {
                 this.router.navigate(['/', this.item.slug]); break;
             case 'ANNOUNCEMENT':
                 this.router.navigate(['/a', this.item.slug]); break;
+            case 'COMMUNITY_ALERT':
+                this.router.navigate(['/alert', this.item.slug]); break;
             default:
                 // No route, do nothing or show a message
                 break;

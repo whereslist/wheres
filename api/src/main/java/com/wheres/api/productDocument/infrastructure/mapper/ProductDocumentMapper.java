@@ -13,16 +13,10 @@ public class ProductDocumentMapper {
         String photoUrl = product.getPhotoUrls() != null && !product.getPhotoUrls().isEmpty()
                 ? product.getPhotoUrls().get(0) : null;
 
-        Double latitude = null;
-        Double longitude = null;
         GeoPoint location = null;
         Address eff = product.getEffectiveAddress();
-        if (eff != null) {
-            if (eff.getLatitude() != null) latitude = eff.getLatitude().doubleValue();
-            if (eff.getLongitude() != null) longitude = eff.getLongitude().doubleValue();
-            if (eff.getLatitude() != null && eff.getLongitude() != null) {
-                location = new GeoPoint(eff.getLatitude().doubleValue(), eff.getLongitude().doubleValue());
-            }
+        if (eff != null && eff.getLatitude() != null && eff.getLongitude() != null) {
+            location = new GeoPoint(eff.getLatitude().doubleValue(), eff.getLongitude().doubleValue());
         }
 
         return new ProductDocument(
@@ -37,8 +31,6 @@ public class ProductDocumentMapper {
                 product.getCondition() != null ? product.getCondition().name() : null,
                 product.getStatus() != null ? product.getStatus().name() : null,
                 product.getAddressFormatted(),
-                latitude,
-                longitude,
                 product.getCategory() != null ? product.getCategory().name() : null,
                 product.getProductType() != null ? product.getProductType().name() : null,
                 product.getPriceUnit() != null ? product.getPriceUnit().name() : null,

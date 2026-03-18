@@ -100,6 +100,10 @@
   line-height: 1.2;
 }
 
+.panel-content-container {
+  padding-bottom: 20px;
+}
+
 .sticky-alias {
   font-size: 12px;
   font-weight: 400;

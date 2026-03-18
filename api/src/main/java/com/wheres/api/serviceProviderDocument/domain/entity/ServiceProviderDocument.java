@@ -30,6 +30,7 @@ public class ServiceProviderDocument {
     private String categoryName;
     private List<String> tags;
     private String availabilityNote;
+    private String locationLabel;
     @GeoPointField
     private GeoPoint location;
 }

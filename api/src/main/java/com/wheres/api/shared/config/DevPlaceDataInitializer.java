@@ -42,6 +42,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 
 @Component
@@ -437,6 +438,115 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 populateOpeningHoursIfMissing("villagevanguard");
                 populateOpeningHoursIfMissing("garagevcnyc");
                 populateOpeningHoursIfMissing("techstarthubnyc");
+
+                // Seed tags
+                seedTagsIfEmpty("themaltshop",         List.of("Milkshakes", "Comfort Food", "Pet Friendly", "Cash Only", "Retro Vibes"));
+                seedTagsIfEmpty("mysteryinc",          List.of("Historic", "Guided Tours", "Mystery Themed", "Group Friendly"));
+                seedTagsIfEmpty("crystalcovebeach",    List.of("Outdoor", "Dog Friendly", "Free Entry", "Scenic Views", "Swimming"));
+                seedTagsIfEmpty("crystalcovesquare",   List.of("Open Air", "Events", "Free Entry", "Family Friendly"));
+                seedTagsIfEmpty("spookyforest",        List.of("Nature", "Hiking", "Photography", "Off the Beaten Path"));
+                seedTagsIfEmpty("mysterymachine",      List.of("Mobile", "Tours", "Unique Experience", "Photo Spot"));
+                seedTagsIfEmpty("cafewha",             List.of("Live Music", "Historic Venue", "Standing Room", "Bar", "Iconic"));
+                seedTagsIfEmpty("bitterend",           List.of("Live Music", "Rock Club", "Bar", "NYC Landmark", "Intimate"));
+                seedTagsIfEmpty("villagevanguard",     List.of("Jazz", "Legendary", "Intimate", "Bar", "No Talking"));
+                seedTagsIfEmpty("washingtonsquarepark",List.of("Free Entry", "Open Air", "Dog Friendly", "Street Performers", "Iconic"));
+                seedTagsIfEmpty("creepymansion",       List.of("Historic", "Guided Tours", "Haunted", "Photography", "Spooky"));
+                seedTagsIfEmpty("crystalcovemuseum",   List.of("Museum", "History", "Artifacts", "Family Friendly", "Educational"));
+                seedTagsIfEmpty("garagevcnyc",         List.of("Startup", "Coworking", "Networking", "Investment", "NYC"));
+                seedTagsIfEmpty("techstarthubnyc",     List.of("Event Space", "Tech", "Startup", "Pitch Events", "Innovation"));
+                seedTagsIfEmpty("starktower",          List.of("Iconic", "Tech", "Midtown", "Landmark", "Tours"));
+                seedTagsIfEmpty("dailybugle",          List.of("Press", "NYC", "Historic", "Newsroom", "Midtown"));
+
+                // Seed about texts
+                seedAboutIfMissing("themaltshop",
+                    "The Malt Shop is Crystal Cove's iconic diner and the undisputed social hub for locals since 1957. " +
+                    "Famous for its handcrafted milkshakes in over 30 flavors, burgers cooked to order, and retro décor straight out of a 1950s film set. " +
+                    "Cash only — but the shake is worth every cent.");
+                seedAboutIfMissing("mysteryinc",
+                    "Mystery Incorporated is Crystal Cove's official detective agency, founded by Fred, Daphne, Velma, Shaggy, and Scooby-Doo. " +
+                    "The agency has cracked over 200 mysteries — from haunted mansions to corporate fraud — while keeping the town's mythology of cursed treasure firmly in the spotlight. " +
+                    "Guided tours of the headquarters run every Saturday morning.");
+                seedAboutIfMissing("creepymansion",
+                    "The Creepy Mansion has watched over Crystal Cove from its clifftop perch for more than a century. " +
+                    "Part Gothic estate, part local legend, it has been the backdrop for dozens of Mystery Inc. investigations and countless ghost stories. " +
+                    "Despite its eerie reputation, daytime tours reveal a remarkable Victorian interior: original furniture, hidden passages, and a gallery of vintage portraits whose eyes seem to follow you. Night tours available for the brave.");
+                seedAboutIfMissing("crystalcovebeach",
+                    "Crystal Cove Beach stretches for miles along the California coastline, offering crystal-clear waters and golden sand. " +
+                    "A favorite spot for surfing, swimming, tide pool exploration, and evening bonfires. " +
+                    "Dogs are welcome in the designated northern section, and the beach hosts seasonal events including the annual Clue Hunt.");
+                seedAboutIfMissing("crystalcovemuseum",
+                    "Founded in 1923, the Crystal Cove Natural and Historical Museum houses the region's most significant collection of Pre-Columbian artifacts, local fossils, and documents from the town's original Spanish settlement. " +
+                    "Several of its galleries gained national attention after a series of 'supernatural' thefts — all later solved by Mystery Inc. " +
+                    "The museum now features enhanced security and a brand-new interactive archaeology wing.");
+                seedAboutIfMissing("cafewha",
+                    "Café Wha? opened on MacDougal Street in 1959 and quickly became the nerve center of the Greenwich Village folk revival. " +
+                    "Bob Dylan played here on his first night in New York City. Jimi Hendrix formed his first band on this very stage. " +
+                    "The room hasn't changed much — low ceiling, dim lights, mismatched chairs — and the spirit is the same: young artists, hungry audiences, and music that can change the world.");
+                seedAboutIfMissing("bitterend",
+                    "The Bitter End has been nurturing New York City's songwriting talent since 1961, making it one of the longest-running live music clubs in the country. " +
+                    "The room has seen Billy Joel playing residencies before anyone knew his name, Joni Mitchell testing new material, and a thousand more acts that went on to define American music. " +
+                    "Stop in any night of the week for something worth remembering.");
+                seedAboutIfMissing("villagevanguard",
+                    "No jazz room on earth carries more weight than the Village Vanguard. Since 1935, the basement wedge on West 7th has hosted Miles Davis, John Coltrane, Sonny Rollins, and virtually every figure who shaped modern jazz. " +
+                    "The Monday night Vanguard Jazz Orchestra has played every single Monday without interruption since 1966. " +
+                    "Arrive early, silence your phone, and just listen.");
+                seedAboutIfMissing("whitehorsetavern",
+                    "The White Horse Tavern has been pouring drinks on Hudson Street since 1880. Dylan Thomas ran up a considerable tab here in his final years, and the bar remains a pilgrimage site for literary types who want to drink where the poets drank. " +
+                    "The interior — dark wood, pressed-tin ceiling, old photos — has barely changed in a hundred years. Order a pint and stay a while.");
+                seedAboutIfMissing("garagevcnyc",
+                    "Garage VC is a venture capital firm and innovation hub based in Manhattan, focused on early-stage startups solving real-world urban problems. " +
+                    "The space doubles as a coworking environment and hosts regular pitch nights, demo days, and networking events open to the broader startup community.");
+                seedAboutIfMissing("starktower",
+                    "Stark Tower is the New York City headquarters of Stark Industries, the global leader in clean energy and advanced technology. " +
+                    "The iconic building, recognizable by the glowing 'A' atop its facade, houses research labs, executive offices, and the Iron Man suit vault. " +
+                    "Public observation deck tours are available on weekdays.");
+
+                // Seed phone numbers for commercial places
+                seedPhoneIfMissing("themaltshop",        "1",  "555-0201");
+                seedPhoneIfMissing("crystalcovemuseum",  "1",  "555-0202");
+                seedPhoneIfMissing("mysteryinc",         "1",  "555-0203");
+                seedPhoneIfMissing("mysterymachine",     "1",  "555-0204");
+                seedPhoneIfMissing("cafewha",            "1",  "212-254-3706");
+                seedPhoneIfMissing("bitterend",          "1",  "212-673-7030");
+                seedPhoneIfMissing("whitehorsetavern",   "1",  "212-989-3956");
+                seedPhoneIfMissing("villagevanguard",    "1",  "212-255-4037");
+                seedPhoneIfMissing("garagevcnyc",        "1",  "212-555-0301");
+                seedPhoneIfMissing("techstarthubnyc",    "1",  "212-555-0302");
+                seedPhoneIfMissing("starktower",         "1",  "212-970-4700");
+                seedPhoneIfMissing("dailybugle",         "1",  "212-555-2468");
+    }
+
+    private void seedAboutIfMissing(String aliasName, String about) {
+        placeRepository.findByAliasName(aliasName).ifPresent(place -> {
+            if (place.getAbout() == null || place.getAbout().isBlank()) {
+                place.setAbout(about);
+                placeRepository.save(place);
+                logger.info("Seeded about for place @{}", aliasName);
+            }
+        });
+    }
+
+    private void seedPhoneIfMissing(String aliasName, String countryCode, String number) {
+        placeRepository.findByAliasName(aliasName).ifPresent(place -> {
+            if (place.getPhoneNumber() == null || place.getPhoneNumber().getNumber() == null
+                    || place.getPhoneNumber().getNumber().isBlank()) {
+                place.setPhoneNumber(
+                    com.wheres.api.shared.feature.domain.entity.PhoneNumber.builder()
+                        .countryCode(countryCode).number(number).build());
+                placeRepository.save(place);
+                logger.info("Seeded phone for place @{}", aliasName);
+            }
+        });
+    }
+
+    private void seedTagsIfEmpty(String aliasName, List<String> tags) {
+        placeRepository.findByAliasName(aliasName).ifPresent(place -> {
+            if (place.getTags() == null || place.getTags().isEmpty()) {
+                place.setTags(tags);
+                placeRepository.save(place);
+                logger.info("Seeded tags for place @{}", aliasName);
+            }
+        });
     }
 
         private void populateOpeningHoursIfMissing(String aliasName) {

@@ -10,6 +10,8 @@ import { catchError } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { CommunityAlertService } from '../../../community-alert/data-access/community-alert.service';
+import { CommunityAlertDto } from '../../../community-alert/data-access/model/community-alert.model';
 import { ServiceProviderApiService } from '../../../service-provider/data-access/service-provider-api.service';
 import { ServiceProviderProfileResponse } from '../../../service-provider/data-access/model/service-provider.model';
 import { PlaceService } from '../../../place/data-access/place.service';
@@ -28,7 +30,7 @@ import { SelectionPlaceService } from '../../../place/data-access/selection-plac
 interface CreationSection {
   title: string;
   icon: string;
-  type: 'places' | 'events' | 'products' | 'services' | 'announcements' | 'serviceProvider';
+  type: 'places' | 'events' | 'products' | 'services' | 'announcements' | 'serviceProvider' | 'alerts';
   items: CreationCardData[];
   originalItems: any[];
   routerLink: string[];
@@ -53,6 +55,7 @@ interface CreationSection {
 })
 export class CreationDetailComponent implements OnInit {
   private navigationService = inject(NavigationService);
+  private alertService = inject(CommunityAlertService);
   private placeService = inject(PlaceService);
   private eventService = inject(EventService);
   private productService = inject(ProductService);
@@ -94,8 +97,9 @@ export class CreationDetailComponent implements OnInit {
       announcements: this.announcementService.getMyAnnouncements(0, 100).pipe(
         catchError(() => of({ content: [] as AnnouncementResponse[], totalElements: 0, totalPages: 0, number: 0, size: 100, first: true, last: true, empty: true }))
       ),
-      serviceProviderProfile: this.serviceProviderApi.getMe().pipe(catchError(() => of(null as ServiceProviderProfileResponse | null)))
-    }).subscribe(({ places, events, products, services, announcements, serviceProviderProfile }) => {
+      serviceProviderProfile: this.serviceProviderApi.getMe().pipe(catchError(() => of(null as ServiceProviderProfileResponse | null))),
+      alerts: this.alertService.getMine().pipe(catchError(() => of([] as CommunityAlertDto[])))
+    }).subscribe(({ places, events, products, services, announcements, serviceProviderProfile, alerts }) => {
       this.sections = [];
       if (serviceProviderProfile) {
         // add service provider profile as its own small section so it renders with creation cards
@@ -120,6 +124,10 @@ export class CreationDetailComponent implements OnInit {
 
       if (announcements.content.length > 0) {
         this.sections.push(this.createAnnouncementsSection(announcements.content));
+      }
+
+      if (alerts.length > 0) {
+        this.sections.push(this.createAlertsSection(alerts));
       }
 
       this.isLoading = false;
@@ -249,6 +257,31 @@ export class CreationDetailComponent implements OnInit {
     };
   }
 
+  private createAlertsSection(alerts: CommunityAlertDto[]): CreationSection {
+    const items: CreationCardData[] = alerts.map(a => ({
+      name: 'alert.type.' + a.type,
+      aliasName: a.slug,
+      showAlias: false,
+      photoUrl: a.photoUrl ?? undefined,
+      description: a.description ?? undefined,
+      subtitle: a.locationLabel ?? undefined,
+      status: a.status === 'ACTIVE' ? 'active' : a.status === 'DISMISSED' ? 'inactive' : 'past',
+      badge: 'alert.category.' + a.category
+    }));
+
+    return {
+      title: 'creation.detail.myAlerts',
+      icon: 'add_alert',
+      type: 'alerts',
+      items: items.slice(0, this.MAX_VISIBLE_ITEMS),
+      originalItems: alerts,
+      routerLink: ['/my-creations', 'alerts'],
+      maxVisible: this.MAX_VISIBLE_ITEMS,
+      hasMore: alerts.length > this.MAX_VISIBLE_ITEMS,
+      totalCount: alerts.length
+    };
+  }
+
   private createServiceProviderSection(profile: ServiceProviderProfileResponse): CreationSection {
     const items: CreationCardData[] = [{
       name: profile.name,
@@ -297,6 +330,8 @@ export class CreationDetailComponent implements OnInit {
       this.navigationService.navigate('/s', item.aliasName);
     } else if (section.type === 'announcements') {
       this.navigationService.navigate('/a', item.aliasName);
+    } else if (section.type === 'alerts') {
+      this.navigationService.navigate('/alert', item.aliasName);
     } else {
       this.navigationService.navigate(item.aliasName);
     }
@@ -309,6 +344,8 @@ export class CreationDetailComponent implements OnInit {
       this.navigationService.navigate('/my-creations/services', item.aliasName);
     } else if (section.type === 'announcements') {
       this.navigationService.navigate('/my-creations', 'announcements', item.aliasName);
+    } else if (section.type === 'alerts') {
+      this.navigationService.navigate('/my-creations', 'alerts', item.aliasName);
     } else if (section.type === 'places') {
       const originalPlace = section.originalItems.find(
         (p: PlaceResponse) => p.aliasName === item.aliasName

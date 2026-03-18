@@ -15,4 +15,6 @@ export interface ProfileConfigModel {
   showOpeningHours?: boolean;
   showCategory?: boolean;
   showRatingSnippet?: boolean;
+  /** Controls how tags are displayed. 'check' = green checks (SP), 'chip' = amber pills (Place), 'hashtag' = purple # (Event) */
+  tagStyle?: 'check' | 'chip' | 'hashtag';
 }

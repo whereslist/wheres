@@ -34,6 +34,11 @@
     [formConfig]="dateTimeConfig" [initialData]="dateTimeData" [saveData]="saveDateTime">
   </app-edit-section>
 
+  <!-- Tags -->
+  <app-edit-section [sectionTitle]="'editEvent.tags' | translate" sectionIcon="label"
+    [formConfig]="tagsConfig" [initialData]="tagsData" [saveData]="saveTags">
+  </app-edit-section>
+
   <!-- Additional Details -->
   <app-edit-section [sectionTitle]="'editEvent.additionalDetails' | translate" sectionIcon="settings"
     [formConfig]="additionalDetailsConfig" [initialData]="additionalDetailsData" [saveData]="saveAdditionalDetails">

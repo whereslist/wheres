@@ -1,5 +1,7 @@
 package com.wheres.api.search.domain.entity;
 
+import java.util.List;
+
 public record SearchPlaceResult(
         String type,
         String aliasName,
@@ -15,5 +17,6 @@ public record SearchPlaceResult(
         Boolean isNature,
         Boolean isPublicSpace,
         Boolean isMobile,
-        Boolean isResidence
+        Boolean isResidence,
+        List<String> tags
 ) {}

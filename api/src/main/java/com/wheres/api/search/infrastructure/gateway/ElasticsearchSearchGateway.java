@@ -91,10 +91,6 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         boolean useGeoBoost = hasGeoFilter && isGeneralSearch;
         boolean useGeoHardFilter = hasGeoFilter && !isGeneralSearch;
 
-        // When hard-filtering by geo, request a larger buffer to compensate for post-filter reduction
-        int fetchSize = useGeoHardFilter ? PAGE_SIZE * 5 : PAGE_SIZE;
-        int fetchFrom = useGeoHardFilter ? 0 : page * PAGE_SIZE;
-
         // Build the base query
         Query baseQuery;
         if (isEmptyQuery) {
@@ -105,21 +101,10 @@ public class ElasticsearchSearchGateway implements SearchGateway {
 
         SearchResponse<Map> response;
         if (useGeoBoost) {
-            // General search with geo: use function_score with script_score to boost nearby results.
+            // General search with geo: use function_score with gauss decay to boost nearby results.
             double latD = lat.doubleValue();
             double lonD = lon.doubleValue();
             double scaleKm = radiusKm != null ? radiusKm : 25.0;
-
-            String decayScript =
-                    "if (!doc.containsKey('location') || doc['location'].size() == 0) return 1.0; " +
-                    "double dLat = Math.toRadians(doc['location'].lat - params.lat); " +
-                    "double dLon = Math.toRadians(doc['location'].lon - params.lon); " +
-                    "double a = Math.sin(dLat/2)*Math.sin(dLat/2) + " +
-                    "Math.cos(Math.toRadians(params.lat))*Math.cos(Math.toRadians(doc['location'].lat))*" +
-                    "Math.sin(dLon/2)*Math.sin(dLon/2); " +
-                    "double distKm = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); " +
-                    "return 1.0 / (1.0 + Math.pow(distKm / params.scale, 2));";
-
             final Query finalBaseQuery = baseQuery;
             response = elasticsearchClient.search(s -> s
                             .index(indicesToSearch)
@@ -127,14 +112,15 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                                     .functionScore(fs -> fs
                                             .query(finalBaseQuery)
                                             .functions(FunctionScore.of(f -> f
-                                                    .scriptScore(ss -> ss
-                                                            .script(sc -> sc
-                                                                    .source(decayScript)
-                                                                    .params(Map.of(
-                                                                            "lat", JsonData.of(latD),
-                                                                            "lon", JsonData.of(lonD),
-                                                                            "scale", JsonData.of(scaleKm)
-                                                                    ))
+                                                    .gauss(gf -> gf
+                                                            .untyped(u -> u
+                                                                    .field("location")
+                                                                    .placement(p -> p
+                                                                            .origin(JsonData.of(latD + "," + lonD))
+                                                                            .scale(JsonData.of(scaleKm + "km"))
+                                                                            .offset(JsonData.of("2km"))
+                                                                            .decay(0.5)
+                                                                    )
                                                             )
                                                     )
                                                     .weight(2.0)
@@ -143,8 +129,33 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                                             .scoreMode(co.elastic.clients.elasticsearch._types.query_dsl.FunctionScoreMode.Multiply)
                                     )
                             )
-                            .from(fetchFrom)
-                            .size(fetchSize),
+                            .from(page * PAGE_SIZE)
+                            .size(PAGE_SIZE),
+                    Map.class
+            );
+        } else if (useGeoHardFilter) {
+            // Type-specific search with geo: use native geo_distance filter — precise, no post-processing.
+            double latD = lat.doubleValue();
+            double lonD = lon.doubleValue();
+            double radius = radiusKm != null ? radiusKm : 25.0;
+            final Query finalBaseQuery = baseQuery;
+            response = elasticsearchClient.search(s -> s
+                            .index(indicesToSearch)
+                            .query(q -> q
+                                    .bool(b -> b
+                                            .must(finalBaseQuery)
+                                            .filter(f -> f
+                                                    .geoDistance(gd -> gd
+                                                            .field("location")
+                                                            .location(l -> l.latlon(ll -> ll.lat(latD).lon(lonD)))
+                                                            .distance(radius + "km")
+                                                            .ignoreUnmapped(true)
+                                                    )
+                                            )
+                                    )
+                            )
+                            .from(page * PAGE_SIZE)
+                            .size(PAGE_SIZE),
                     Map.class
             );
         } else {
@@ -152,13 +163,12 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             response = elasticsearchClient.search(s -> s
                             .index(indicesToSearch)
                             .query(finalBaseQuery)
-                            .from(fetchFrom)
-                            .size(fetchSize),
+                            .from(page * PAGE_SIZE)
+                            .size(PAGE_SIZE),
                     Map.class
             );
         }
 
-        // Apply geo-proximity hard filter on raw hits (type-specific search only)
         var hits = response.hits().hits();
 
         // Determine if the top result is "featured" (score dominates 2nd result)
@@ -174,23 +184,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             }
         }
 
-        if (useGeoHardFilter) {
-            double latD = lat.doubleValue();
-            double lonD = lon.doubleValue();
-            double radius = radiusKm != null ? radiusKm : 25.0;
-            hits = hits.stream()
-                    .filter(hit -> {
-                        Map<String, Object> source = hit.source();
-                        if (source == null) return false;
-                        Double hitLat = extractLat(source);
-                        Double hitLon = extractLon(source);
-                        if (hitLat == null || hitLon == null) return false;
-                        return haversineKm(latD, lonD, hitLat, hitLon) <= radius;
-                    })
-                    .toList();
-        }
-
-        long totalHits = useGeoHardFilter ? hits.size() : (response.hits().total() != null ? response.hits().total().value() : 0);
+        long totalHits = response.hits().total() != null ? response.hits().total().value() : 0;
 
         List<SearchResult> results = hits.stream()
                 .map(hit -> {
@@ -296,14 +290,6 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                 // "relevance" is default — keep ES score order
                 default -> { /* no-op: keep default score order */ }
             }
-        }
-
-        // Apply geo pagination after all filters (type-specific hard filter only)
-        if (useGeoHardFilter) {
-            int startIndex = page * PAGE_SIZE;
-            int endIndex = Math.min(startIndex + PAGE_SIZE, results.size());
-            totalHits = results.size();
-            results = startIndex < results.size() ? results.subList(startIndex, endIndex) : List.of();
         }
 
         return new SearchResults(results, totalHits, featured);
@@ -558,7 +544,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
             }
             if (sr.startDate() != null || sr.placeName() != null || sr.isHappening() != null) {
                 return SearchResult.forEvent(type, sr.aliasName(), sr.photoUrl(), sr.name(),
-                        sr.description(), sr.startDate(), sr.eventType(), sr.placeName(), sr.isHappening(), sr.followerCount());
+                        sr.description(), sr.startDate(), sr.eventType(), sr.placeName(), sr.isHappening(), sr.followerCount(), sr.tags());
             }
             if ("service_provider".equals(type)) {
                 return sr;
@@ -577,7 +563,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                                          spr.description(), spr.category(), spr.address(), isOpen,
                                          spr.rating(), spr.priceRange(), spr.followerCount(),
                                          spr.isCommercial(), spr.isNature(), spr.isPublicSpace(),
-                                         spr.isMobile(), spr.isResidence());
+                                         spr.isMobile(), spr.isResidence(), spr.tags());
         }
 
         log.warn("Could not convert type {} to SearchResult.", specificResult.getClass().getName());
@@ -624,68 +610,6 @@ public class ElasticsearchSearchGateway implements SearchGateway {
     }
 
     /**
-     * Haversine formula — returns distance in km between two lat/lon pairs.
-     */
-    private static double haversineKm(double lat1, double lon1, double lat2, double lon2) {
-        double dLat = Math.toRadians(lat2 - lat1);
-        double dLon = Math.toRadians(lon2 - lon1);
-        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
-                 + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
-                 * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-        return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
-    private Double extractLat(Map<String, Object> source) {
-        if (source == null) return null;
-        Object location = source.get("location");
-        if (location instanceof Map<?, ?> map) {
-            Object latObj = map.get("lat");
-            if (latObj instanceof Number n) return n.doubleValue();
-            if (latObj instanceof String s) {
-                try {
-                    return Double.parseDouble(s);
-                } catch (NumberFormatException ignored) {
-                }
-            }
-        } else if (location instanceof String s) {
-            String[] parts = s.split(",");
-            if (parts.length == 2) {
-                try {
-                    return Double.parseDouble(parts[0].trim());
-                } catch (NumberFormatException ignored) {
-                }
-            }
-        }
-        Object fallback = source.get("latitude");
-        return fallback instanceof Number n ? n.doubleValue() : null;
-    }
-
-    private Double extractLon(Map<String, Object> source) {
-        if (source == null) return null;
-        Object location = source.get("location");
-        if (location instanceof Map<?, ?> map) {
-            Object lonObj = map.get("lon");
-            if (lonObj instanceof Number n) return n.doubleValue();
-            if (lonObj instanceof String s) {
-                try {
-                    return Double.parseDouble(s);
-                } catch (NumberFormatException ignored) {
-                }
-            }
-        } else if (location instanceof String s) {
-            String[] parts = s.split(",");
-            if (parts.length == 2) {
-                try {
-                    return Double.parseDouble(parts[1].trim());
-                } catch (NumberFormatException ignored) {
-                }
-            }
-        }
-        Object fallback = source.get("longitude");
-        return fallback instanceof Number n ? n.doubleValue() : null;
-    }
-
-    /**
      * Fast name-only search for autocomplete suggestions.
      * Returns up to 16 hits (for 2-per-type diversity picking by the use case).
      * Applies geo-boost if lat/lon provided.
@@ -703,18 +627,6 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         if (hasGeo) {
             double latD = lat.doubleValue();
             double lonD = lon.doubleValue();
-            double scaleKm = 25.0;
-
-            String decayScript =
-                    "if (!doc.containsKey('location') || doc['location'].size() == 0) return 1.0; " +
-                    "double dLat = Math.toRadians(doc['location'].lat - params.lat); " +
-                    "double dLon = Math.toRadians(doc['location'].lon - params.lon); " +
-                    "double a = Math.sin(dLat/2)*Math.sin(dLat/2) + " +
-                    "Math.cos(Math.toRadians(params.lat))*Math.cos(Math.toRadians(doc['location'].lat))*" +
-                    "Math.sin(dLon/2)*Math.sin(dLon/2); " +
-                    "double distKm = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); " +
-                    "return 1.0 / (1.0 + Math.pow(distKm / params.scale, 2));";
-
             final Query finalQuery = nameQuery.get();
             response = elasticsearchClient.search(s -> s
                     .index(DEFAULT_INDICES)
@@ -722,14 +634,19 @@ public class ElasticsearchSearchGateway implements SearchGateway {
                             .functionScore(fs -> fs
                                     .query(finalQuery)
                                     .functions(FunctionScore.of(f -> f
-                                            .scriptScore(ss -> ss
-                                                    .script(sc -> sc
-                                                            .source(decayScript)
-                                                            .params(Map.of(
-                                                                    "lat", JsonData.of(latD),
-                                                                    "lon", JsonData.of(lonD),
-                                                                    "scale", JsonData.of(scaleKm)
-                                                            ))))))
+                                            .gauss(gf -> gf
+                                                    .untyped(u -> u
+                                                            .field("location")
+                                                            .placement(p -> p
+                                                                    .origin(JsonData.of(latD + "," + lonD))
+                                                                    .scale(JsonData.of("25km"))
+                                                                    .offset(JsonData.of("2km"))
+                                                                    .decay(0.5)
+                                                            )
+                                                    )
+                                            )
+                                            .weight(2.0)
+                                    ))
                                     .boostMode(co.elastic.clients.elasticsearch._types.query_dsl.FunctionBoostMode.Multiply)
                                     .scoreMode(co.elastic.clients.elasticsearch._types.query_dsl.FunctionScoreMode.Multiply)
                             )

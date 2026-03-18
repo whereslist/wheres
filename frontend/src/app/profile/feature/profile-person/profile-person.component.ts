@@ -29,6 +29,7 @@ import { AnnouncementSummary } from '../../../announcement/data-access/model/ann
 import { AnnouncementCardComponent } from '../../../announcement/ui/announcement-card/announcement-card.component';
 import { EventCardComponent } from '../../../event/ui/event-card/event-card.component';
 import { TranslateModule } from "@ngx-translate/core";
+import { MatIconModule } from '@angular/material/icon';
 import { PlaceSearchResult } from '../../../place/data-access/place.service';
 
 @Component({
@@ -41,6 +42,7 @@ import { PlaceSearchResult } from '../../../place/data-access/place.service';
     ServiceCardComponent,
     AnnouncementCardComponent,
     TranslateModule,
+    MatIconModule,
     RouterLink,
     DatePipe,
     LowerCasePipe,

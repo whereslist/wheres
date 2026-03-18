@@ -1,0 +1,15 @@
+.chip-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chip-label {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 4px;
+}
+
+.chip-input-field {
+  width: 100%;
+}

@@ -1,0 +1,56 @@
+<div class="edit-page">
+
+  @if (loading()) {
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+  } @else if (alert(); as a) {
+
+  <!-- Header -->
+  <header class="edit-header">
+    <div class="header-left">
+      <button mat-icon-button (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>{{ 'alert.edit.title' | translate }}</h1>
+    </div>
+    <div class="header-type-chip" [style.background]="alertColor">
+      <mat-icon>{{ alertTypeIcon }}</mat-icon>
+      <span>{{ alertTitle }}</span>
+    </div>
+  </header>
+
+  <!-- Photo Card -->
+  <app-edit-photo-card
+    [photoUrl]="a.photoUrl"
+    [name]="alertTitle"
+    [aliasName]="a.slug"
+    [subtitle]="alertSubtitle"
+    (photoSelected)="uploadPhoto($event)">
+  </app-edit-photo-card>
+
+  <!-- Description -->
+  <app-edit-section
+    [sectionTitle]="'alert.edit.descriptionSection' | translate"
+    sectionIcon="notes"
+    [formConfig]="descriptionConfig"
+    [initialData]="descriptionData"
+    [saveData]="saveDescription">
+  </app-edit-section>
+
+  <!-- Location -->
+  <app-edit-address-section
+    searchMode="geocoding-only"
+    [existingAddressFormatted]="a.locationLabel"
+    [saveAddress]="saveLocation">
+  </app-edit-address-section>
+
+  } @else {
+  <div class="error-container">
+    <mat-icon>error_outline</mat-icon>
+    <p>{{ 'alert.edit.notFound' | translate }}</p>
+    <button mat-button (click)="goBack()">{{ 'editPlace.back' | translate }}</button>
+  </div>
+  }
+
+</div>

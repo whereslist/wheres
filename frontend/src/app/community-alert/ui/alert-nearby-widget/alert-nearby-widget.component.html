@@ -1,0 +1,27 @@
+@if (alerts().length > 0) {
+<div class="widget">
+  <span class="widget-label">{{ 'alert.nearby.title' | translate }}</span>
+
+  @for (alert of alerts(); track alert.slug) {
+  <div class="alert-pill" (click)="openAlert(alert.slug)"
+    [style.--pill-color]="alertColor(alert.category)">
+    <div class="pill-icon">
+      <mat-icon>{{ alertIcon(alert.type) }}</mat-icon>
+    </div>
+    <div class="pill-body">
+      <div class="pill-top-row">
+        <span class="pill-type">{{ 'alert.type.' + alert.type | translate }}</span>
+        <span class="pill-dist">{{ alertDistanceKm(alert) }}</span>
+      </div>
+      <span class="pill-time">{{ alertTimeAgo(alert.createdAt) }}</span>
+    </div>
+  </div>
+  }
+
+  <button class="see-more-btn" (click)="seeMore()">
+    <mat-icon>arrow_forward</mat-icon>
+    {{ 'alert.nearby.seeMore' | translate }}
+  </button>
+</div>
+<div class="widget-divider"></div>
+}

@@ -85,6 +85,10 @@ export class PlaceSearchCardComponent {
     return hints.length > 0 ? hints.join(' · ') : null;
   }
 
+  get tags(): string[] | undefined {
+    return (this.result as GeneralResponseDto)?.tags;
+  }
+
   private isPlaceResult(result: GeneralResponseDto): result is PlaceSearchResultDto {
     // Backend returns 'places' (index name), frontend uses 'place'
     return result && (result.type === 'place' || result.type === 'places');

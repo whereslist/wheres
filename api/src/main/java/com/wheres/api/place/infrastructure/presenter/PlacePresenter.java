@@ -81,6 +81,7 @@ public class PlacePresenter {
         return new PlaceProfileResponseDTO(
             profileDto,
             place.getAliasName(),
+            place.getAbout(),
             place.getCategoryName(currentUserLocale),
             effectiveAddress != null ? effectiveAddress.getDisplayAddressOrFallback() : null,
             addressDto,

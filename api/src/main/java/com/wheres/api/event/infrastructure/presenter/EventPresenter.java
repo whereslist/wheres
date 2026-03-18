@@ -79,6 +79,7 @@ public class EventPresenter {
         return new EventProfileResponseDTO(
             profileDto,
             event.getAliasName(),
+            event.getAbout(),
             event.getOwnerAliasName(),
             event.getStartDate(),
             event.getEndDate(),

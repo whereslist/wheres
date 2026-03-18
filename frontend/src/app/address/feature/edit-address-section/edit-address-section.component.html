@@ -79,6 +79,32 @@
     <mat-hint>{{ 'editAddress.searchHint' | translate }}</mat-hint>
   </mat-form-field>
 
+  <!-- Map toggle -->
+  <div class="map-toggle-row">
+    <button mat-stroked-button type="button" (click)="toggleMap()">
+      <mat-icon>{{ showMap ? 'map' : 'add_location' }}</mat-icon>
+      {{ (showMap ? 'editAddress.hideMap' : 'editAddress.showMap') | translate }}
+    </button>
+  </div>
+
+  <!-- Mapbox map picker -->
+  @if (showMap) {
+  <div class="map-wrap">
+    <app-control-map-picker [formGroup]="addressForm" [field]="mapField" />
+  </div>
+  }
+
+  <!-- Formatted address override -->
+  @if (selectedResult) {
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'editAddress.formattedAddress' | translate }}</mat-label>
+    <input matInput [formControl]="formattedAddressControl"
+      [placeholder]="'editAddress.formattedAddressPlaceholder' | translate" />
+    <mat-icon matPrefix>edit_location</mat-icon>
+    <mat-hint>{{ 'editAddress.formattedAddressHint' | translate }}</mat-hint>
+  </mat-form-field>
+  }
+
   <!-- Save Button -->
   <div class="section-save">
     <button mat-stroked-button color="primary" type="button"

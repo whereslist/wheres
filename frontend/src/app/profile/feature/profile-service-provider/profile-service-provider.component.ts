@@ -73,6 +73,7 @@ export class ProfileServiceProviderComponent implements OnInit {
     showReviews: false,
     showRatingSnippet: true,
     showAddress: true,
+    tagStyle: 'check',
   };
 
   fetchData: ProfileData = {

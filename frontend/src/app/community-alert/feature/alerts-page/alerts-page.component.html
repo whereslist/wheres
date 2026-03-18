@@ -1,0 +1,25 @@
+<div class="alerts-page">
+  <div class="page-header">
+    <button mat-icon-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h2>{{ 'alert.nearby.title' | translate }}</h2>
+  </div>
+
+  @if (loading()) {
+  <div class="loading-state">
+    <mat-spinner diameter="36" />
+  </div>
+  } @else if (alerts().length === 0) {
+  <div class="empty-state">
+    <mat-icon>notifications_none</mat-icon>
+    <p>{{ 'alert.nearby.empty' | translate }}</p>
+  </div>
+  } @else {
+  <div class="alerts-list">
+    @for (alert of alerts(); track alert.slug) {
+    <app-alert-card [alert]="alert" />
+    }
+  </div>
+  }
+</div>

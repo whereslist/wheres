@@ -1,0 +1,42 @@
+<div class="alert-card" [class.emergency]="isEmergency()" [style.--alert-color]="config().color" (click)="openDetail()">
+
+  <div class="alert-avatar">
+    <mat-icon>{{ typeIcon() }}</mat-icon>
+  </div>
+
+  <div class="alert-body">
+    <div class="alert-top-row">
+      <span class="alert-type-label">{{ 'alert.type.' + alert.type | translate }}</span>
+      @if (isEmergency()) {
+      <span class="alert-emergency-badge">{{ 'alert.badge.emergency' | translate }}</span>
+      }
+      <span class="alert-time">{{ timeAgo() }}</span>
+    </div>
+
+    @if (alert.description) {
+    <p class="alert-description">{{ alert.description }}</p>
+    }
+
+    @if (alert.locationLabel) {
+    <div class="alert-location">
+      <mat-icon>location_on</mat-icon>
+      <span>{{ alert.locationLabel }}</span>
+    </div>
+    }
+
+    <div class="alert-footer">
+      <button class="vote-btn confirm" [class.voted]="voted()" (click)="vote('CONFIRM', $event)">
+        <mat-icon>check_circle_outline</mat-icon>
+        @if (confirmCount() > 0) { <span>{{ confirmCount() }}</span> }
+      </button>
+      <button class="vote-btn dismiss" [class.voted]="voted()" (click)="vote('DISMISS', $event)">
+        <mat-icon>do_not_disturb_on</mat-icon>
+        @if (dismissCount() > 0) { <span>{{ dismissCount() }}</span> }
+      </button>
+      <div class="ttl-bar">
+        <div class="ttl-fill" [style.width.%]="ttlPercent()"></div>
+      </div>
+    </div>
+  </div>
+
+</div>

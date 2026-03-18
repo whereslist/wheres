@@ -26,8 +26,6 @@ public class AnnouncementDocument {
     private String announcementType; // LOOKING_FOR | OFFERING | LOST_AND_FOUND | COMMUNITY
     private String status;           // ACTIVE | RESOLVED | EXPIRED
     private String locationLabel;
-    private Double latitude;
-    private Double longitude;
     private String expiresAt;
     private String createdAt;
     @GeoPointField

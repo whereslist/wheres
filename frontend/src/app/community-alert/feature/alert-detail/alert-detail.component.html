@@ -1,0 +1,86 @@
+<div class="detail-container">
+
+  @if (loading()) {
+  <div class="loading-state">
+    <mat-spinner diameter="40" />
+  </div>
+  }
+
+  @if (!loading() && alert(); as a) {
+  <div class="alert-card" [style.--ac]="color()">
+
+    <!-- Header: back + icon + type + status -->
+    <div class="card-header">
+      <button class="back-btn" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-icon-wrap">
+        <mat-icon>{{ typeIcon() }}</mat-icon>
+      </div>
+      <div class="header-text">
+        <h2 class="header-type">{{ 'alert.type.' + a.type | translate }}</h2>
+        <span class="header-cat">{{ 'alert.category.' + a.category | translate }}</span>
+      </div>
+      <span class="status-badge" [class]="'status-' + a.status.toLowerCase()">
+        {{ 'alert.status.' + a.status | translate }}
+      </span>
+      @if (a.isOwner) {
+      <button class="edit-btn" (click)="goEdit()" [attr.aria-label]="'alert.edit.title' | translate">
+        <mat-icon>edit</mat-icon>
+      </button>
+      }
+    </div>
+
+    <!-- Body -->
+    <div class="card-body">
+
+      @if (a.photoUrl) {
+      <img class="alert-photo" [src]="a.photoUrl" [alt]="'alert.type.' + a.type | translate" />
+      }
+
+      @if (a.description) {
+      <p class="description">{{ a.description }}</p>
+      }
+
+      @if (a.locationLabel) {
+      <div class="location-row">
+        <mat-icon>location_on</mat-icon>
+        <span>{{ a.locationLabel }}</span>
+      </div>
+      }
+
+      <div class="timestamps">
+        <span>{{ a.createdAt | date:'short' }}</span>
+        <span class="ts-sep">·</span>
+        <span>{{ 'alert.detail.expires' | translate }} {{ a.expiresAt | date:'short' }}</span>
+      </div>
+
+      @if (isActive() && !a.isOwner) {
+      <div class="vote-section">
+        <p class="vote-question">{{ 'alert.vote.question' | translate }}</p>
+        <div class="vote-buttons">
+          <button class="vote-btn confirm" [class.voted]="voted()" [disabled]="voted()"
+            (click)="vote('CONFIRM')">
+            <mat-icon>thumb_up</mat-icon>
+            {{ 'alert.vote.confirm' | translate }}
+            @if (confirmCount() > 0) {
+            <span class="badge">{{ confirmCount() }}</span>
+            }
+          </button>
+          <button class="vote-btn dismiss" [class.voted]="voted()" [disabled]="voted()"
+            (click)="vote('DISMISS')">
+            <mat-icon>thumb_down</mat-icon>
+            {{ 'alert.vote.dismiss' | translate }}
+            @if (dismissCount() > 0) {
+            <span class="badge">{{ dismissCount() }}</span>
+            }
+          </button>
+        </div>
+      </div>
+      }
+
+    </div>
+  </div>
+  }
+
+</div>

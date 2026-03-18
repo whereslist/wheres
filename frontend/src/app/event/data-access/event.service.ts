@@ -32,6 +32,7 @@ export interface UpdateEventDetailsDto {
       personName?: string | null;
     }>;
   }>;
+  tags?: string[];
 }
 
 /**

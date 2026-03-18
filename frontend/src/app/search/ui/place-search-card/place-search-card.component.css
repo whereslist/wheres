@@ -108,6 +108,24 @@
   color: #c0392b;
 }
 
+/* Tags âmbar */
+.place-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.place-tag-chip {
+  font-size: 11px;
+  font-weight: 500;
+  color: #a0522d;
+  background: #fff8f0;
+  border: 1px solid #f5c89a;
+  border-radius: 20px;
+  padding: 2px 8px;
+}
+
 /* Expanded section */
 .place-expanded {
   display: flex;

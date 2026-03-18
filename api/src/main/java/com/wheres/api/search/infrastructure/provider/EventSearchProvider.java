@@ -8,6 +8,7 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -36,6 +37,11 @@ public class EventSearchProvider implements SearchProvider<SearchResult> {
             followerCount = ((Number) followerCountObj).longValue();
         }
 
+        @SuppressWarnings("unchecked")
+        List<String> tags = source.get("tags") instanceof List<?> rawList
+                ? (List<String>) rawList
+                : null;
+
         return SearchResult.forEvent(
                 "events",
                 (String) source.get("aliasName"),
@@ -46,7 +52,8 @@ public class EventSearchProvider implements SearchProvider<SearchResult> {
                 eventType,
                 placeName,
                 isHappening,
-                followerCount
+                followerCount,
+                tags
         );
     }
     

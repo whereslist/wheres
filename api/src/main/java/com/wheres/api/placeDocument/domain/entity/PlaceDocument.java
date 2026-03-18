@@ -35,8 +35,6 @@ public class PlaceDocument {
     private boolean residence;
     private boolean publicSpace;
     private List<String> tags = new ArrayList<>();
-    private Double latitude;
-    private Double longitude;
     @GeoPointField
     private GeoPoint location;
 }

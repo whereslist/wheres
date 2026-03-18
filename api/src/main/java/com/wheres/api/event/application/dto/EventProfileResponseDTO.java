@@ -15,6 +15,7 @@ import java.util.List;
 public record EventProfileResponseDTO(
         ProfileDTO profile,
         String aliasName,
+        String about,
         String ownerAliasName,
         LocalDateTime startDate,
         LocalDateTime endDate,

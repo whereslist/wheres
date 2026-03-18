@@ -68,6 +68,12 @@ export const APP_ROUTES: Routes = [
     data: { isPublic: true, layout: 'main' }
   },
   {
+    path: 'alerts', title: 'Alerts',
+    loadComponent: () => import('./community-alert/feature/alerts-page/alerts-page.component').then(m => m.AlertsPageComponent),
+    canActivate: [authGuard, locationRequiredGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
     path: 'categories', title: 'Categories', component: CategoryComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'public' }
   },
@@ -154,6 +160,12 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'a/:slug', title: 'Announcement', component: AnnouncementDetailComponent, canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: 'alert/:slug', title: 'Alert',
+    loadComponent: () => import('./community-alert/feature/alert-detail/alert-detail.component').then(m => m.AlertDetailComponent),
+    canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {

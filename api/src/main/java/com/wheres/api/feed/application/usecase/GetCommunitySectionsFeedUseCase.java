@@ -6,6 +6,7 @@ import com.wheres.api.feed.application.dto.FeedItemResponseDTO;
 import com.wheres.api.feed.application.source.SectionedCommunityFeedSource;
 import com.wheres.api.feed.domain.entity.FeedItem;
 import com.wheres.api.feed.domain.model.CommunityFeedContext;
+import com.wheres.api.feed.domain.model.FeedItemType;
 import com.wheres.api.feed.infrastructure.presenter.FeedPresenter;
 import org.springframework.stereotype.Service;
 
@@ -52,8 +53,9 @@ public class GetCommunitySectionsFeedUseCase {
                 .flatMap(source -> source.getItems(context, ITEMS_PER_SECTION).stream())
                 .toList();
 
-        // Elect hero: best composite score
+        // Elect hero: best composite score — alerts are never heroes
         FeedItem heroItem = allItems.stream()
+                .filter(item -> item.getType() != FeedItemType.COMMUNITY_ALERT)
                 .max(Comparator.comparingDouble(this::heroScore))
                 .orElse(null);
 

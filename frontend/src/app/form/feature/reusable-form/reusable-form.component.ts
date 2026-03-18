@@ -15,6 +15,7 @@ import { ControlTextAreaComponent } from "../../ui/control-text-area/control-tex
 import { ControlSliderComponent } from "../../ui/control-slider/control-slider.component";
 
 import { ControlToggleGroupComponent } from "../../ui/control-toggle-group/control-toggle-group.component";
+import { ControlChipListComponent } from "../../ui/control-chip-list/control-chip-list.component";
 
 @Component({
   selector: 'app-reusable-form',
@@ -31,7 +32,8 @@ import { ControlToggleGroupComponent } from "../../ui/control-toggle-group/contr
     ControlTextAreaComponent,
     ControlSliderComponent,
     ControlMoneyComponent,
-    ControlToggleGroupComponent
+    ControlToggleGroupComponent,
+    ControlChipListComponent,
   ],
   templateUrl: './reusable-form.component.html',
   styleUrls: ['./reusable-form.component.css']

@@ -36,8 +36,6 @@ public interface PlaceDocumentMapper {
     @Mapping(source = "place.placeFilter.residence", target = "residence")
     @Mapping(source = "place.placeFilter.publicSpace", target = "publicSpace")
     @Mapping(source = "place.tags", target = "tags")
-    @Mapping(source = "place", target = "latitude", qualifiedByName = "mapLatitude")
-    @Mapping(source = "place", target = "longitude", qualifiedByName = "mapLongitude")
     @Mapping(source = "place", target = "location", qualifiedByName = "mapLocation")
     PlaceDocument toDocument(Place place, Long followerCount);
     
@@ -74,24 +72,6 @@ public interface PlaceDocumentMapper {
             return null;
         }
         return reviewSummary.getPriceRange().name();
-    }
-
-    @Named("mapLatitude")
-    default Double mapLatitude(Place place) {
-        Address address = place.getEffectiveAddress();
-        if (address != null && address.getLatitude() != null) {
-            return address.getLatitude().doubleValue();
-        }
-        return null;
-    }
-
-    @Named("mapLongitude")
-    default Double mapLongitude(Place place) {
-        Address address = place.getEffectiveAddress();
-        if (address != null && address.getLongitude() != null) {
-            return address.getLongitude().doubleValue();
-        }
-        return null;
     }
 
     @Named("mapLocation")

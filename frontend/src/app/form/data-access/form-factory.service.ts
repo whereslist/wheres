@@ -53,6 +53,12 @@ export class FormFactoryService {
             this.mapValidators(subField.validators || [])
           ];
         });
+      } else if (field.type === 'chip-list') {
+        acc[field.name] = [
+          { value: field.defaultValue ?? [], disabled: field.disabled || false },
+          this.mapValidators(field.validators || []),
+          this.mapAsyncValidators(field.asyncValidators || [])
+        ];
       } else {
         acc[field.name] = [
           { value: field.defaultValue || '', disabled: field.disabled || false },

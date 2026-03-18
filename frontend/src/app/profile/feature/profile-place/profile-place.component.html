@@ -15,8 +15,8 @@
         <app-product-card [product]="product"></app-product-card>
       </ng-template>
       <div panelActions class="panel-see-all">
-        <a class="see-all-link" [routerLink]="['/', profileState.data()?.aliasName, 'items']">
-          {{ 'profile.panel.seeAll' | translate }} &rarr;
+        <a class="see-all-btn" [routerLink]="['/', profileState.data()?.aliasName, 'items']">
+          {{ 'profile.panel.seeAll' | translate }} <mat-icon>arrow_forward</mat-icon>
         </a>
       </div>
     </app-profile-panel-loader>
@@ -28,8 +28,8 @@
         <app-service-card [service]="service"></app-service-card>
       </ng-template>
       <div panelActions class="panel-see-all">
-        <a class="see-all-link" [routerLink]="['/', profileState.data()?.aliasName, 'services']">
-          {{ 'profile.panel.seeAll' | translate }} &rarr;
+        <a class="see-all-btn" [routerLink]="['/', profileState.data()?.aliasName, 'services']">
+          {{ 'profile.panel.seeAll' | translate }} <mat-icon>arrow_forward</mat-icon>
         </a>
       </div>
     </app-profile-panel-loader>
@@ -38,7 +38,7 @@
     @case (ProfileTooth.Review) {
     <div class="reviews-preview">
       <app-rating-snippet [reviewSummary]="profileState.data()?.reviewSummary"
-        [onBarClick]="navigateToReviewsWithFilter.bind(this)"></app-rating-snippet>
+        [onBarClick]="navigateToReviewsWithFilter.bind(this)" layout="row"></app-rating-snippet>
       @if (reviewsLoading() && previewReviews().length === 0) {
       <div class="reviews-loading">
         <span>{{ 'review.loading' | translate }}</span>
@@ -51,9 +51,9 @@
       @for (review of previewReviews(); track review.id) {
       <app-review-card [review]="review"></app-review-card>
       }
-      <a class="see-all-reviews" (click)="navigateToAllReviews()">
-        {{ 'review.seeAll' | translate:{ count: totalReviews() } }} &rarr;
-      </a>
+      <button class="see-all-btn" (click)="navigateToAllReviews()">
+        {{ 'review.seeAll' | translate:{ count: totalReviews() } }} <mat-icon>arrow_forward</mat-icon>
+      </button>
       }
     </div>
     }
@@ -64,8 +64,8 @@
         <app-event-card [event]="event"></app-event-card>
       </ng-template>
       <div panelActions class="panel-see-all">
-        <a class="see-all-link" [routerLink]="['/', profileState.data()?.aliasName, 'events']">
-          {{ 'profile.panel.seeAll' | translate }} &rarr;
+        <a class="see-all-btn" [routerLink]="['/', profileState.data()?.aliasName, 'events']">
+          {{ 'profile.panel.seeAll' | translate }} <mat-icon>arrow_forward</mat-icon>
         </a>
       </div>
     </app-profile-panel-loader>
@@ -77,6 +77,22 @@
         <app-announcement-card [announcement]="announcement"></app-announcement-card>
       </ng-template>
     </app-profile-panel-loader>
+    }
+
+    @case (ProfileTooth.Info) {
+    <div class="place-info">
+      @if (profileState.data()?.about) {
+      <p class="info-about">{{ profileState.data()!.about }}</p>
+      } @else if (profileState.data()?.profile?.description) {
+      <p class="info-about">{{ profileState.data()!.profile.description }}</p>
+      }
+      @if (profileState.data()?.addressFormatted) {
+      <div class="info-row">
+        <span class="info-icon"><mat-icon>pin_drop</mat-icon></span>
+        <span>{{ profileState.data()!.addressFormatted }}</span>
+      </div>
+      }
+    </div>
     }
 
     }

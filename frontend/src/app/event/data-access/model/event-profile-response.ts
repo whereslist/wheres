@@ -69,6 +69,7 @@ export interface EventProfileResponse {
     photoUrl: string | null;
   };
   aliasName: string;
+  about?: string | null;
   ownerAliasName?: string | null;
   startDate: string;
   endDate: string | null;

@@ -78,17 +78,33 @@
   <p class="profile-description">{{ data.profile.description }}</p>
   }
 
-  <!-- Inline Tags -->
+  <!-- Tags — estilo por entidade -->
   @if (data.tags?.length) {
-  <span class="profile-tags-inline">
-    @for (tag of data.tags; track tag) {
-    <span style="display:inline-flex;align-items:center;margin-right:6px;">
-      <mat-icon
-        style="font-size:16px;vertical-align:middle;color:var(--brand-green-dark);margin-right:2px;">check</mat-icon>
-      <span>{{ tag }}</span>
-    </span>
+    @if (!config.tagStyle || config.tagStyle === 'check') {
+      <!-- Service Provider: checks verdes (persuasivo) -->
+      <span class="profile-tags-inline">
+        @for (tag of data.tags; track tag) {
+          <span class="tag-check">
+            <mat-icon>check</mat-icon>
+            <span>{{ tag }}</span>
+          </span>
+        }
+      </span>
+    } @else if (config.tagStyle === 'chip') {
+      <!-- Place: chips âmbar (amenidades/características) -->
+      <div class="profile-tags-chips">
+        @for (tag of data.tags; track tag) {
+          <span class="tag-chip">{{ tag }}</span>
+        }
+      </div>
+    } @else if (config.tagStyle === 'hashtag') {
+      <!-- Event: hashtags roxos (gênero/tema) -->
+      <div class="profile-tags-hashtags">
+        @for (tag of data.tags; track tag) {
+          <span class="tag-hashtag">#{{ tag }}</span>
+        }
+      </div>
     }
-  </span>
   }
 
   <!-- Parent Place (for places inside other places) -->

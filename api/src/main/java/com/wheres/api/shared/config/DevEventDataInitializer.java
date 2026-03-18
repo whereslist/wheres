@@ -303,6 +303,77 @@ public class DevEventDataInitializer implements CommandLineRunner {
         } else {
             logger.info("All test events already exist");
         }
+
+        // Seed tags
+        seedTagsIfEmpty("mysterynightatmuseum", List.of("Mystery", "Interactive", "Night Out", "Family Friendly", "Cosplay Welcome"));
+        seedTagsIfEmpty("scoobyfanmeetup",      List.of("Fan Event", "Meetup", "Casual", "All Ages", "Autographs"));
+        seedTagsIfEmpty("crystalcovefoodfest",  List.of("Food", "Street Food", "Outdoor", "Family Friendly", "Local Vendors"));
+        seedTagsIfEmpty("folknightcafewha",     List.of("Live Music", "Acoustic", "Folk", "Intimate", "Limited Seats"));
+        seedTagsIfEmpty("pitchnighturi",        List.of("Startup", "Pitch", "Networking", "Tech", "Investors"));
+        seedTagsIfEmpty("urilevineqa",          List.of("Online", "Q&A", "Entrepreneurship", "Free", "Interactive"));
+        seedTagsIfEmpty("avengerstrainingday",  List.of("Action", "Superhero", "Team Building", "Exclusive", "Outdoor"));
+        seedTagsIfEmpty("mansioninvestigation", List.of("Mystery", "Night Tour", "Small Group", "Investigation", "18+"));
+        seedTagsIfEmpty("beachbonfirecluehunt", List.of("Outdoor", "Beach", "Bonfire", "Family Friendly", "Games"));
+        seedTagsIfEmpty("virtualmysteryworkshop", List.of("Online", "Workshop", "Educational", "Interactive", "Deduction"));
+        seedTagsIfEmpty("scoobyfanmeetup",      List.of("Fan Event", "Meetup", "Casual", "All Ages", "Dogs Welcome"));
+        seedTagsIfEmpty("fallinlovekeynote",    List.of("Keynote", "Entrepreneurship", "Startup", "Waze", "Inspiration"));
+        seedTagsIfEmpty("wazelessonslive",      List.of("Startup", "Deep Dive", "Waze", "Product", "Growth"));
+        seedTagsIfEmpty("uristartupweek",       List.of("Multi-day", "Startup", "Networking", "Investors", "NYC"));
+        seedTagsIfEmpty("folkrevival",          List.of("Music", "Folk", "Historic", "Greenwich Village", "Multi-show"));
+        seedTagsIfEmpty("beatpoetrynight",      List.of("Poetry", "Beat Generation", "Live", "Intimate", "Literary"));
+
+        // Seed about texts
+        seedAboutIfMissing("mansioninvestigation",
+            "A fully immersive after-dark investigation night inside the legendary Creepy Mansion. " +
+            "Small groups of 8-12 participants are led through sealed-off wings by an experienced guide, armed with basic detection tools and a list of clues left by Mystery Inc. " +
+            "Suitable for adults only. Wear comfortable shoes and bring a flashlight.");
+        seedAboutIfMissing("beachbonfirecluehunt",
+            "An outdoor adventure that combines a clue hunt across Crystal Cove Beach with an evening bonfire and s'mores. " +
+            "Teams race to solve a series of Mystery Inc.-style puzzles hidden among the tide pools and dunes. " +
+            "Family-friendly and free to enter — just bring your competitive spirit.");
+        seedAboutIfMissing("folkrevival",
+            "The Greenwich Village Folk Revival is a multi-day celebration of the music, poetry, and spirit that defined early 1960s New York. " +
+            "Shows are spread across Café Wha?, the Bitter End, and Washington Square Park, featuring both tribute acts and original folk artists. " +
+            "Each venue brings a distinct atmosphere: intimate club sets, open-air jams, and late-night workshops on songwriting and acoustic guitar.");
+        seedAboutIfMissing("beatpoetrynight",
+            "An evening dedicated to the Beat Generation — the writers, poets, and artists who turned Greenwich Village into the capital of American counterculture. " +
+            "Performers recite original and classic Beat poetry accompanied by live bass and bongos in the low-lit back room of Café Wha?. " +
+            "Open mic slots available on a first-come, first-served basis. Dress for the era if you dare.");
+        seedAboutIfMissing("uristartupweek",
+            "Startup Week with Uri Levine is a 5-day deep-dive into the craft of building startups that solve real problems. " +
+            "Uri Levine, co-founder of Waze and serial entrepreneur, leads workshops, roundtables, and Q&A sessions across three Manhattan venues. " +
+            "Attendees also get access to a curated investor speed-dating session and the closing demo day, open to the public.");
+        seedAboutIfMissing("crystalcovefoodfest",
+            "Crystal Cove Food Fest is the town's annual celebration of local food vendors, home cooks, and regional cuisine. " +
+            "Over 40 stalls line the Crystal Cove Square offering everything from Shaggy's famous sandwiches to seaside seafood and artisanal desserts. " +
+            "Live music, cooking demos, and a best-in-show competition round out the day.");
+        seedAboutIfMissing("folknightcafewha",
+            "A weekly acoustic folk night curated by the Café Wha? house team, showcasing emerging singer-songwriters and established folk artists. " +
+            "The intimate room holds just 80 people, so reserve early. Doors open at 7 PM, music starts at 8 PM sharp.");
+        seedAboutIfMissing("mysterynightatmuseum",
+            "The Crystal Cove Museum opens its doors after dark for an interactive mystery night inspired by real cases from the Mystery Inc. archives. " +
+            "Visitors explore the galleries, find hidden clues among the exhibits, and compete to unmask the culprit before the clock runs out. " +
+            "Costumes encouraged. Prizes awarded to the winning team.");
+    }
+
+    private void seedAboutIfMissing(String aliasName, String about) {
+        eventRepository.findByAliasName(aliasName).ifPresent(event -> {
+            if (event.getAbout() == null || event.getAbout().isBlank()) {
+                event.setAbout(about);
+                eventRepository.save(event);
+                logger.info("Seeded about for event @{}", aliasName);
+            }
+        });
+    }
+
+    private void seedTagsIfEmpty(String aliasName, List<String> tags) {
+        eventRepository.findByAliasName(aliasName).ifPresent(event -> {
+            if (event.getTags() == null || event.getTags().isEmpty()) {
+                event.setTags(tags);
+                eventRepository.save(event);
+                logger.info("Seeded tags for event @{}", aliasName);
+            }
+        });
     }
 
     // =========================================================================

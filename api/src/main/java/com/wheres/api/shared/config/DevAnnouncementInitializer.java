@@ -97,7 +97,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
                             + "Split 50/50. Crystal Cove area. Must love Scooby Snacks.",
                     AnnouncementType.LOOKING_FOR,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
-                    "(11) 98765-0002", null,
+                    "(949) 555-0102", null,
                     true, daysFromNow(30));
         }
 
@@ -105,14 +105,14 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         if (johndoeAccount != null) {
             created += create(johndoeAccount.getId(),
                     "looking-for-english-tutor-jd01",
-                    "Looking for English conversation tutor in São Paulo",
-                    "Need a native or fluent English speaker for weekly conversation practice. "
+                    "Looking for English conversation tutor in New York",
+                    "Need a fluent English speaker for weekly conversation practice. "
                             + "I'm intermediate level, looking to improve fluency for work. "
-                            + "Flexible schedule, prefer in-person at a café in Pinheiros or Vila Madalena. "
+                            + "Flexible schedule, prefer in-person at a café in Long Island City or Astoria. "
                             + "Willing to exchange Portuguese lessons if interested!",
                     AnnouncementType.LOOKING_FOR,
-                    BRA, BR_SP, new BigDecimal("-23.5630"), new BigDecimal("-46.6810"), "Pinheiros, São Paulo, SP, Brasil",
-                    "(11) 99000-0001", null,
+                    USA, US_NY, new BigDecimal("40.7282"), new BigDecimal("-73.7949"), "Queens, New York, NY, USA",
+                    "(718) 555-0001", null,
                     true, daysFromNow(60));
         }
 
@@ -128,7 +128,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
                             + "Sessions at Café Wha? in Greenwich Village, Saturday mornings. Bring your own guitar.",
                     AnnouncementType.OFFERING,
                     USA, US_NY, new BigDecimal("40.7302"), new BigDecimal("-74.0003"), "Café Wha?, Greenwich Village, NY, USA",
-                    "(21) 98800-1111", null,
+                    "(212) 555-0111", null,
                     true, daysFromNow(30));
         }
 
@@ -156,7 +156,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
                             + "Open to all ages. Bring a flashlight and a curious mind. Next session: Saturday at Crystal Cove Beach.",
                     AnnouncementType.OFFERING,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove Beach, CA, USA",
-                    "(11) 98765-0001", null,
+                    "(949) 555-0101", null,
                     true, daysFromNow(21));
         }
 
@@ -226,14 +226,14 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         if (johndoeAccount != null) {
             created += create(johndoeAccount.getId(),
                     "park-cleanup-villalobos-jd02",
-                    "Mutirão de limpeza no Parque Villa-Lobos",
-                    "Organizando um mutirão de limpeza voluntário no Parque Villa-Lobos, São Paulo. "
-                            + "Sábado, 15 de março, das 8h às 12h. Vamos juntos cuidar do nosso parque! "
-                            + "Luvas e sacos de lixo serão fornecidos. Traga água e protetor solar. "
-                            + "Ponto de encontro: entrada principal (portão da Av. Prof. Fonseca Rodrigues).",
+                    "Community cleanup at Flushing Meadows–Corona Park",
+                    "Organizing a volunteer cleanup at Flushing Meadows–Corona Park, Queens. "
+                            + "Saturday, March 15, from 8am to 12pm. Let's take care of our park together! "
+                            + "Gloves and trash bags will be provided. Bring water and sunscreen. "
+                            + "Meeting point: main entrance near the Unisphere.",
                     AnnouncementType.COMMUNITY,
-                    BRA, BR_SP, new BigDecimal("-23.5470"), new BigDecimal("-46.7170"), "Parque Villa-Lobos, São Paulo, SP, Brasil",
-                    "(11) 99000-0001", null,
+                    USA, US_NY, new BigDecimal("40.7498"), new BigDecimal("-73.8448"), "Flushing Meadows–Corona Park, Queens, NY, USA",
+                    "(718) 555-0001", null,
                     true, daysFromNow(10));
         }
 

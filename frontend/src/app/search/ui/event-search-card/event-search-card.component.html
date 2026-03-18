@@ -39,6 +39,15 @@
         <span>{{ placeName || address }}</span>
       </div>
     }
+
+    <!-- Tags: hashtags roxos, max 2 -->
+    @if (tags?.length) {
+      <div class="event-tags">
+        @for (tag of tags!.slice(0, 2); track tag) {
+          <span class="event-tag-hashtag">#{{ tag }}</span>
+        }
+      </div>
+    }
   </div>
 
   <!-- Extended details (visible when expanded) -->

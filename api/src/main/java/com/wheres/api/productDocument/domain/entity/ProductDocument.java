@@ -28,8 +28,6 @@ public class ProductDocument {
     private String condition;    // NEW | USED
     private String status;       // ACTIVE | SOLD | PAUSED
     private String locationLabel;
-    private Double latitude;
-    private Double longitude;
     private String category;     // GENERAL | ELECTRONICS | VEHICLES | REAL_ESTATE | etc.
     private String productType;  // SALE | RENT | OFFER
     private String priceUnit;    // TOTAL | MONTHLY | DAILY | HOURLY

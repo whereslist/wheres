@@ -85,6 +85,7 @@ export interface FormFieldModel {
   'rating' |
   'slider' |
   'toggle-group' |
+  'chip-list' |
   'money';
   /** The text that appears as the label for the form field. */
   label: string;

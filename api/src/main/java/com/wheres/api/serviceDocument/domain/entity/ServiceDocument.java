@@ -30,8 +30,6 @@ public class ServiceDocument {
     private String mode;        // REMOTE | ON_SITE | BOTH
     private String locationLabel;
     private Double rating;      // Score 1-5 from reviews
-    private Double latitude;
-    private Double longitude;
     @GeoPointField
     private GeoPoint location;
 }

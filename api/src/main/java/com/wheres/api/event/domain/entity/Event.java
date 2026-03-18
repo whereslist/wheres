@@ -55,6 +55,9 @@ public class Event implements Serializable {
     @Builder.Default
     private boolean listedOnProfile = true;
 
+    /** Optional long-form description written by the event organizer (shown in the Info tab). */
+    private String about;
+
     private java.util.List<String> tags = new java.util.ArrayList<>();
 
     private java.util.List<ScheduleItem> scheduleItems = new java.util.ArrayList<>();

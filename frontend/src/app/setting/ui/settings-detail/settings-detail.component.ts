@@ -1,15 +1,15 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
-import {MatDrawer, MatSidenavModule} from '@angular/material/sidenav';
-import {MatButtonModule} from '@angular/material/button';
-import {MatButtonToggleModule} from '@angular/material/button-toggle';
-import {MatListModule} from '@angular/material/list';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
+import { MatButtonModule } from '@angular/material/button';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatListModule } from '@angular/material/list';
 
 
-import {RouterModule} from '@angular/router';
-import {MatIconModule} from '@angular/material/icon';
-import {MatDividerModule} from '@angular/material/divider';
-import {BreakpointObserver, Breakpoints} from "@angular/cdk/layout";
-import {TranslateModule} from "@ngx-translate/core";
+import { RouterModule } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDividerModule } from '@angular/material/divider';
+import { BreakpointObserver, Breakpoints } from "@angular/cdk/layout";
+import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-setting-detail',
@@ -22,9 +22,9 @@ import {TranslateModule} from "@ngx-translate/core";
     RouterModule,
     MatDividerModule,
     TranslateModule
-],
+  ],
   templateUrl: './settings-detail.component.html',
-  styleUrl: './settings-detail.component.css'
+  styleUrls: ['./settings-detail.component.css']
 })
 export class SettingsDetailComponent implements OnInit {
   @ViewChild('drawer') drawer!: MatDrawer;

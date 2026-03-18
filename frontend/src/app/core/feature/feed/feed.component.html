@@ -10,6 +10,20 @@
     </button>
   </div>
 
+  <!-- ── Community: view toggle (Mural / Feed) ── -->
+  @if (activeTab() === 'community' && !locationService.loading() && !locationService.error()) {
+  <div class="community-view-toggle">
+    <button class="view-toggle-btn" [class.active]="communityView() === 'mural'" (click)="switchCommunityView('mural')">
+      <mat-icon>grid_view</mat-icon>
+      {{ 'feed.community.viewToggle.mural' | translate }}
+    </button>
+    <button class="view-toggle-btn" [class.active]="communityView() === 'feed'" (click)="switchCommunityView('feed')">
+      <mat-icon>view_stream</mat-icon>
+      {{ 'feed.community.viewToggle.feed' | translate }}
+    </button>
+  </div>
+  }
+
   <!-- ── Community: location loading ── -->
   @if (activeTab() === 'community' && locationService.loading()) {
   <div class="feed-empty">
@@ -47,10 +61,9 @@
   </div>
   }
 
-  <!-- ── Empty state (Community) ── -->
+  <!-- ── Empty state (Community mural) ── -->
   @if (!loading() && !locationService.loading() && !locationService.error() && heroItem() === null && sections().length
-  === 0 && activeTab() ===
-  'community' &&
+  === 0 && activeTab() === 'community' && communityView() === 'mural' &&
   locationService.hasLocation()) {
   <div class="feed-empty">
     <mat-icon class="empty-icon">explore_off</mat-icon>
@@ -71,8 +84,36 @@
     (page)="onPageChange($event)" />
   }
 
-  <!-- ── Community Discover ── -->
-  @if (!loading() && activeTab() === 'community' && (heroItem() || sections().length > 0)) {
+  <!-- ── Community Feed (flat) ── -->
+  @if (!loading() && activeTab() === 'community' && communityView() === 'feed' && communityFeedItems().length > 0) {
+  <div class="feed-list">
+    @for (item of communityFeedItems(); track item.slug) {
+    <app-community-card [item]="item" />
+    }
+  </div>
+  <mat-paginator [length]="communityFeedTotal()" [pageSize]="pageSize" [pageIndex]="communityFeedPage()"
+    [hidePageSize]="true" (page)="onCommunityFeedPageChange($event)" />
+  }
+
+  <!-- ── Community empty (feed view) ── -->
+  @if (!loading() && !locationService.loading() && !locationService.error() && activeTab() === 'community' &&
+  communityView() === 'feed' && communityFeedItems().length === 0 && locationService.hasLocation()) {
+  <div class="feed-empty">
+    <mat-icon class="empty-icon">explore_off</mat-icon>
+    <p class="empty-title">{{ 'feed.community.emptyTitle' | translate }}</p>
+    <p class="empty-hint">{{ 'feed.community.emptyHint' | translate }}</p>
+  </div>
+  }
+
+  <!-- ── FAB: create alert (community tab) ── -->
+  @if (activeTab() === 'community' && locationService.hasLocation()) {
+  <button class="alert-fab" (click)="openCreateAlert()" [attr.aria-label]="'alert.create.fab' | translate">
+    <mat-icon>add_alert</mat-icon>
+  </button>
+  }
+
+  <!-- ── Community Discover (mural) ── -->
+  @if (!loading() && activeTab() === 'community' && communityView() === 'mural' && (heroItem() || sections().length > 0)) {
   <div class="community-discover">
 
     <!-- Featured hero card -->

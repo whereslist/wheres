@@ -163,6 +163,28 @@ export class UpdateEventComponent implements OnInit {
     return this.eventService.updateDetails(this.event!.aliasName, { schedule: scheduleItems });
   };
 
+  get tagsConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'tags',
+          type: 'chip-list',
+          label: this.translate.instant('editEvent.tags'),
+          appearance: 'fill',
+          placeholder: this.translate.instant('form.chipPlaceholder'),
+        },
+      ]
+    };
+  }
+
+  get tagsData(): any {
+    return { tags: this.event?.tags ?? [] };
+  }
+
+  saveTags = (data: any): Observable<any> => {
+    return this.eventService.updateDetails(this.event!.aliasName, { tags: data.tags ?? [] });
+  };
+
   // === Lifecycle ===
 
   ngOnInit(): void {

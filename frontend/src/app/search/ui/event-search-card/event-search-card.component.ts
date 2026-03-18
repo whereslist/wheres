@@ -93,6 +93,10 @@ export class EventSearchCardComponent {
     return (this.result as GeneralResponseDto)?.eventType;
   }
 
+  get tags(): string[] | undefined {
+    return (this.result as GeneralResponseDto)?.tags;
+  }
+
   private isEventResult(result: GeneralResponseDto): result is EventSearchResultDto {
     // Backend returns 'events' (index name), frontend uses 'event'
     return result && (result.type === 'event' || result.type === 'events');

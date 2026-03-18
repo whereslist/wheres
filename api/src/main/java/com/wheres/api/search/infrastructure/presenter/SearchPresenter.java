@@ -137,7 +137,8 @@ public class SearchPresenter {
                     result.isNature(),
                     result.isPublicSpace(),
                     result.isMobile(),
-                    result.isResidence()
+                    result.isResidence(),
+                    result.tags()
             );
         }
 
@@ -153,7 +154,8 @@ public class SearchPresenter {
                     result.eventType(),
                     result.placeName(),
                     result.isHappening(),
-                    result.followerCount()
+                    result.followerCount(),
+                    result.tags()
             );
         }
 

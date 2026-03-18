@@ -95,6 +95,12 @@ public class PlaceEntity implements Serializable {
     private PhoneNumberEmbeddable phoneNumber = new PhoneNumberEmbeddable();
 
     /**
+     * (Optional) Long-form description written by the place owner (shown in the Info tab).
+     */
+    @Column(columnDefinition = "TEXT")
+    private String about;
+
+    /**
      * (Optional) The information of the place.
      */
     @AttributeOverrides({

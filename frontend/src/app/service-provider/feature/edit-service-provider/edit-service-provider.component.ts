@@ -223,10 +223,10 @@ export class EditServiceProviderComponent implements OnInit {
       fields: [
         {
           name: 'tags',
-          type: 'toggle-group',
+          type: 'chip-list',
           label: this.translate.instant('serviceProvider.form.tags'),
           appearance: 'fill',
-          validators: [{ type: 'maxLength', value: 20 }],
+          placeholder: this.translate.instant('form.chipPlaceholder'),
         },
       ]
     };

@@ -21,6 +21,13 @@ export class CommunityHeroCardComponent {
         return this.translate.instant('feed.type.' + this.item.type);
     }
 
+    get heroTitle(): string {
+        if (this.item.type === 'COMMUNITY_ALERT') {
+            return this.translate.instant(this.item.title);
+        }
+        return this.item.title;
+    }
+
     get typeIcon(): string {
         switch (this.item.type) {
             case 'PRODUCT': return 'inventory_2';
@@ -29,6 +36,7 @@ export class CommunityHeroCardComponent {
             case 'PLACE': return 'place';
             case 'REVIEW': return 'star';
             case 'AGENDA_ITEM': return 'calendar_today';
+            case 'COMMUNITY_ALERT': return 'warning';
             default: return 'circle';
         }
     }
@@ -41,6 +49,7 @@ export class CommunityHeroCardComponent {
             case 'PLACE': return '#2e7d32';
             case 'REVIEW': return '#f9a825';
             case 'AGENDA_ITEM': return '#43a047';
+            case 'COMMUNITY_ALERT': return '#E53935';
             default: return '#757575';
         }
     }
@@ -53,6 +62,7 @@ export class CommunityHeroCardComponent {
             case 'PLACE': return 'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%)';
             case 'REVIEW': return 'linear-gradient(135deg, #fffde7 0%, #fff9c4 50%, #fff59d 100%)';
             case 'AGENDA_ITEM': return 'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%)';
+            case 'COMMUNITY_ALERT': return 'linear-gradient(135deg, #ffebee 0%, #ffcdd2 50%, #ef9a9a 100%)';
             default: return 'linear-gradient(135deg, #f5f5f5 0%, #eeeeee 50%, #e0e0e0 100%)';
         }
     }
@@ -76,6 +86,7 @@ export class CommunityHeroCardComponent {
             case 'new': return 'new_releases';
             case 'trending': return 'trending_up';
             case 'local_favorite': return 'favorite';
+            case 'urgent': return 'warning';
             default: return null;
         }
     }
@@ -87,6 +98,7 @@ export class CommunityHeroCardComponent {
             case 'new': return '#1976d2';
             case 'trending': return '#f57c00';
             case 'local_favorite': return '#c62828';
+            case 'urgent': return '#E53935';
             default: return '#757575';
         }
     }
@@ -103,6 +115,8 @@ export class CommunityHeroCardComponent {
             case 'AGENDA_ITEM':
             case 'REVIEW':
                 this.router.navigate(['/', this.item.slug]); break;
+            case 'COMMUNITY_ALERT':
+                this.router.navigate(['/alert', this.item.slug]); break;
         }
     }
 }

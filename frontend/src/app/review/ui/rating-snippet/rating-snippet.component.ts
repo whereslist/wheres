@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
@@ -12,6 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 export class RatingSnippetComponent {
 
   @Input() onBarClick?: (star: number) => void;
+  @Input() layout: 'column' | 'row' = 'column';
 
   @Input() reviewSummary: {
     score: number | null;
@@ -60,12 +61,8 @@ export class RatingSnippetComponent {
     return this.reviewSummary?.priceRangeLabel ?? null;
   }
 
-  get dominantPriceRangeBadge(): { symbol: string; label: string; count: number; total: number } | null {
-    const rows = this.priceBreakdownRows.filter(r => r.count > 0);
-    if (!rows.length) return null;
-    const dominant = rows.reduce((a, b) => b.count > a.count ? b : a);
-    const total = rows.reduce((sum, r) => sum + r.count, 0);
-    return { symbol: dominant.icon, label: dominant.label, count: dominant.count, total };
+  get totalPriceReporters(): number {
+    return this.priceBreakdownRows.reduce((sum, r) => sum + r.count, 0);
   }
 
   get scoreLabel(): string | null {

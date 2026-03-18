@@ -24,6 +24,7 @@ import { AnnouncementCardComponent } from '../../../announcement/ui/announcement
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
 import { TagListComponent } from '../../../shared/ui/tag-list/tag-list.component';
+import { MatIconModule } from "@angular/material/icon";
 
 @Component({
   selector: 'app-profile-event',
@@ -36,7 +37,8 @@ import { TagListComponent } from '../../../shared/ui/tag-list/tag-list.component
     AnnouncementCardComponent,
     TranslateModule,
     ButtonComponent,
-    TagListComponent
+    TagListComponent,
+    MatIconModule
   ],
   templateUrl: './profile-event.component.html',
   styleUrl: './profile-event.component.css'
@@ -104,7 +106,8 @@ export class ProfileEventComponent implements OnInit {
     showAddress: true,
     showIsOpen: false,
     showStatus: true,
-    showCategory: false
+    showCategory: false,
+    tagStyle: 'hashtag'
   };
 
   fetchData: ProfileData = {

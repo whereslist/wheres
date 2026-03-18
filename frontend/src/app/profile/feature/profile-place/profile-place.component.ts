@@ -30,6 +30,7 @@ import { RatingSnippetComponent } from '../../../review/ui/rating-snippet/rating
 import { TranslateModule } from '@ngx-translate/core';
 import { RouterLink } from '@angular/router';
 import { TagListComponent } from '../../../shared/ui/tag-list/tag-list.component';
+import { MatIcon, MatIconModule } from "@angular/material/icon";
 
 @Component({
   selector: 'app-profile-place',
@@ -44,7 +45,8 @@ import { TagListComponent } from '../../../shared/ui/tag-list/tag-list.component
     AnnouncementCardComponent,
     TranslateModule,
     TagListComponent,
-    RouterLink
+    RouterLink,
+    MatIconModule
   ],
   templateUrl: './profile-place.component.html',
   styleUrl: './profile-place.component.css'
@@ -88,7 +90,8 @@ export class ProfilePlaceComponent implements OnInit {
     showAddress: true,
     showIsOpen: true,
     showStatus: false,
-    showCategory: true
+    showCategory: true,
+    tagStyle: 'chip'
   };
 
   fetchData: ProfileData = {

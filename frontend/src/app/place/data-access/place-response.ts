@@ -49,6 +49,7 @@ export interface ParentPlaceDTO {
 export interface PlaceResponse {
   profile: PlaceProfileDTO;
   aliasName: string;
+  about?: string | null;
   category: string;
   addressFormatted: string;
   address?: AddressResponseDTO;

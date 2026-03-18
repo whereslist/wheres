@@ -7,5 +7,6 @@ public enum FeedItemType {
     PLACE,
     REVIEW,
     AGENDA_ITEM,
-    ANNOUNCEMENT
+    ANNOUNCEMENT,
+    COMMUNITY_ALERT
 }

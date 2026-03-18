@@ -204,6 +204,8 @@
     "notRecommends": "Does not recommend",
     "averageSpent": "Average spent",
     "priceBreakdown": "Price range breakdown",
+    "pricePerPerson": "Price per person",
+    "priceReporters": "people reported",
     "allRatings": "All",
     "filterByStar": "Filter by stars",
     "recentReviews": "Recent reviews",
@@ -513,7 +515,8 @@
       "myProducts": "My Items",
       "myServices": "My Services",
       "myAnnouncements": "My Announcements",
-      "myServiceProvider": "My Service Provider Profile"
+      "myServiceProvider": "My Service Provider Profile",
+      "myAlerts": "My Alerts"
     },
     "status": {
       "active": "Active",
@@ -600,6 +603,17 @@
       "clearFilters": "Clear filters",
       "empty": "No announcements yet",
       "emptyHint": "Publish your first announcement"
+    },
+    "myAlerts": {
+      "title": "My Alerts",
+      "loading": "Loading...",
+      "alert": "alert",
+      "alerts": "alerts",
+      "all": "All",
+      "noResults": "No alerts found",
+      "clearFilters": "Clear filters",
+      "empty": "No alerts yet",
+      "emptyHint": "Create alerts from the Community tab in the feed"
     }
   },
   "editPlace": {
@@ -652,7 +666,8 @@
     "saveSuccess": "Changes saved successfully!",
     "saveError": "Error saving changes",
     "name": "Place name",
-    "isPublicSpace": "Is public"
+    "isPublicSpace": "Is public",
+    "tags": "Tags"
   },
   "editAddress": {
     "title": "Location",
@@ -668,7 +683,12 @@
     "save": "Save location",
     "selectLocation": "Select a valid location",
     "success": "Location updated successfully!",
-    "error": "Error updating location"
+    "error": "Error updating location",
+    "showMap": "Pick on map",
+    "hideMap": "Hide map",
+    "formattedAddress": "Address label",
+    "formattedAddressPlaceholder": "How the location should be shown",
+    "formattedAddressHint": "You can adjust the address label before saving"
   },
   "editEvent": {
     "loading": "Loading...",
@@ -731,7 +751,8 @@
     "addDescription": "description",
     "addScheduleItem": "Add item",
     "scheduleDescPlaceholder": "Details about this item",
-    "scheduleDate": "Date"
+    "scheduleDate": "Date",
+    "tags": "Tags"
   },
   "create": {
     "title": "Start Creating on Wheres",
@@ -1023,6 +1044,7 @@
     "select": "Select",
     "selectNationality": "Select your nationality",
     "selectGender": "Select a gender",
+    "chipPlaceholder": "Type and press Enter...",
     "requiredFields": "Please fill in all required fields.",
     "toggleRequired": "Selecting an option is required.",
     "savedSuccess": "Saved successfully.",
@@ -1158,6 +1180,12 @@
       "photoRemoved": "Photo removed.",
       "photoError": "Error processing photo."
     },
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "areaM2": "Area (m²)",
+    "parkingSpots": "Parking spots",
+    "vehicleYear": "Vehicle year",
+    "mileageKm": "Mileage (km)",
     "edit": {
       "title": "Edit item",
       "sectionListing": "Type & Condition",
@@ -1344,7 +1372,11 @@
       "locationDenied": "Location access denied",
       "locationHint": "Enable location access in your browser settings to see what's happening near you.",
       "emptyTitle": "Nothing nearby yet",
-      "emptyHint": "There are no items, services or events within this radius. Try increasing the distance."
+      "emptyHint": "There are no items, services or events within this radius. Try increasing the distance.",
+      "viewToggle": {
+        "mural": "Mural",
+        "feed": "Feed"
+      }
     },
     "type": {
       "PRODUCT": "Item",
@@ -1353,7 +1385,8 @@
       "EVENT": "Event",
       "PLACE": "Place",
       "REVIEW": "Review",
-      "AGENDA_ITEM": "Agenda"
+      "AGENDA_ITEM": "Agenda",
+      "COMMUNITY_ALERT": "Alert"
     },
     "activity": {
       "PRODUCT": "published an item",
@@ -1362,7 +1395,8 @@
       "EVENT": "is organizing an event",
       "PLACE": "is a nearby place",
       "REVIEW": "left a review",
-      "AGENDA_ITEM": "added to agenda"
+      "AGENDA_ITEM": "added to agenda",
+      "COMMUNITY_ALERT": "issued an alert"
     },
     "view": {
       "PRODUCT": "View item",
@@ -1371,7 +1405,8 @@
       "EVENT": "View event",
       "PLACE": "View place",
       "REVIEW": "View review",
-      "AGENDA_ITEM": "View place"
+      "AGENDA_ITEM": "View details",
+      "COMMUNITY_ALERT": "View alert"
     },
     "section": {
       "EVENT": "Events nearby",
@@ -1384,14 +1419,16 @@
       "happening_now": "Happening now",
       "new_nearby": "What's new",
       "trending": "Trending",
-      "local_favorites": "Favorite places"
+      "local_favorites": "Favorite places",
+      "alerts_nearby": "Nearby alerts"
     },
     "evidence": {
       "happening_now": "Happening now",
       "open_now": "Open now",
       "new": "New",
       "trending": "Trending",
-      "local_favorite": "Favorite"
+      "local_favorite": "Favorite",
+      "urgent": "Urgent"
     },
     "seeMore": "See all",
     "time": {
@@ -1399,6 +1436,87 @@
       "minutes": "{{count}}m",
       "hours": "{{count}}h",
       "days": "{{count}}d"
+    }
+  },
+  "alert": {
+    "type": {
+      "LOST_PET": "Lost pet",
+      "FOUND_PET": "Found pet",
+      "LOST_ITEM": "Lost item",
+      "FOUND_ITEM": "Found item",
+      "STRAY_ANIMAL": "Stray animal",
+      "SECURITY_ALERT": "Security alert",
+      "SUSPICIOUS_ACTIVITY": "Suspicious activity",
+      "THEFT_REPORT": "Theft report",
+      "ROAD_BLOCKED": "Road blocked",
+      "POWER_OUTAGE": "Power outage",
+      "WATER_OUTAGE": "Water outage",
+      "HAZARD": "Hazard",
+      "NOISE_COMPLAINT": "Noise complaint",
+      "POTHOLE": "Pothole",
+      "FIRE": "Fire",
+      "FLOOD": "Flood",
+      "ACCIDENT": "Accident"
+    },
+    "category": {
+      "LOST_AND_FOUND": "Lost & Found",
+      "SECURITY": "Security",
+      "URBAN": "Urban issue",
+      "EMERGENCY": "Emergency"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "EXPIRED": "Expired",
+      "DISMISSED": "Dismissed"
+    },
+    "badge": {
+      "emergency": "Emergency"
+    },
+    "vote": {
+      "question": "Is this alert still valid?",
+      "confirm": "Confirm",
+      "dismiss": "Dismiss",
+      "error": "Could not register your vote. Please try again."
+    },
+    "create": {
+      "fab": "Create alert",
+      "title": "New alert",
+      "step1Title": "What type of alert is this?",
+      "selectCategory": "What's the situation?",
+      "selectType": "What type?",
+      "step2Title": "More details",
+      "step3Title": "Location and description",
+      "descriptionLabel": "Description (optional)",
+      "descriptionPlaceholder": "Describe what happened (optional)",
+      "descriptionHint": "Describe what happened in up to 280 characters",
+      "locationLabel": "Your current location",
+      "addPhoto": "Add photo",
+      "submit": "Send alert",
+      "successMessage": "Alert created. Thank you!",
+      "error": "Failed to create alert. Please try again.",
+      "errorMessage": "Failed to create alert. Please try again.",
+      "locationRequired": "Location is required to create alerts."
+    },
+    "edit": {
+      "title": "Edit alert",
+      "descriptionSection": "Description",
+      "descriptionLabel": "Description",
+      "locationLabel": "Location",
+      "save": "Save",
+      "success": "Alert updated.",
+      "error": "Failed to update. Please try again.",
+      "photoSuccess": "Photo updated.",
+      "photoError": "Failed to upload photo.",
+      "notFound": "Alert not found."
+    },
+    "nearby": {
+      "title": "Nearby alerts",
+      "seeMore": "See all alerts",
+      "empty": "No nearby alerts at the moment."
+    },
+    "detail": {
+      "created": "Created at",
+      "expires": "Expires at"
     }
   },
   "availability": {

@@ -1,6 +1,7 @@
 .event-card {
     display: flex;
     gap: 12px;
+    background-color: #fff;
     text-decoration: none;
     color: inherit;
     border-radius: 8px;

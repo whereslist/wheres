@@ -18,16 +18,10 @@ public class ServiceDocumentMapper {
             rating = service.getReviewSummary().getScore().doubleValue();
         }
 
-        Double latitude = null;
-        Double longitude = null;
         GeoPoint location = null;
         Address eff = service.getEffectiveAddress();
-        if (eff != null) {
-            if (eff.getLatitude() != null) latitude = eff.getLatitude().doubleValue();
-            if (eff.getLongitude() != null) longitude = eff.getLongitude().doubleValue();
-            if (eff.getLatitude() != null && eff.getLongitude() != null) {
-                location = new GeoPoint(eff.getLatitude().doubleValue(), eff.getLongitude().doubleValue());
-            }
+        if (eff != null && eff.getLatitude() != null && eff.getLongitude() != null) {
+            location = new GeoPoint(eff.getLatitude().doubleValue(), eff.getLongitude().doubleValue());
         }
 
         return new ServiceDocument(
@@ -44,8 +38,6 @@ public class ServiceDocumentMapper {
                 service.getMode() != null ? service.getMode().name() : null,
                 service.getAddressFormatted(),
                 rating,
-                latitude,
-                longitude,
                 location
         );
     }

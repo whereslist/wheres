@@ -81,6 +81,30 @@
     </app-profile-panel-loader>
     }
 
+    @case (ProfileTooth.Info) {
+    <div class="event-info">
+      @if (profileState.data()?.about) {
+      <p class="info-about">{{ profileState.data()!.about }}</p>
+      } @else if (profileState.data()?.profile?.description) {
+      <p class="info-about">{{ profileState.data()!.profile.description }}</p>
+      }
+      @if (profileState.data()?.externalUrl) {
+      <div class="info-row">
+        <span class="info-icon">🔗</span>
+        <a class="info-link" [href]="profileState.data()!.externalUrl" target="_blank" rel="noopener">
+          {{ profileState.data()!.externalUrl }}
+        </a>
+      </div>
+      }
+      @if (profileState.data()?.addressFormatted) {
+      <div class="info-row">
+        <mat-icon>pin_drop</mat-icon>
+        <span>{{ profileState.data()!.addressFormatted }}</span>
+      </div>
+      }
+    </div>
+    }
+
     }
   </div>
 </app-profile>

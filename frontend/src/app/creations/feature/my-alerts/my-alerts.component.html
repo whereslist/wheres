@@ -1,0 +1,109 @@
+<div class="list-page">
+  <header class="page-header">
+    <div class="header-top">
+      <button mat-icon-button class="back-button" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>{{ 'creation.myAlerts.title' | translate }}</h1>
+    </div>
+    <p class="header-subtitle">
+      @if (isLoading) {
+      {{ 'creation.myAlerts.loading' | translate }}
+      } @else {
+      {{ alerts.length }} {{ alerts.length === 1 ? ('creation.myAlerts.alert' | translate) : ('creation.myAlerts.alerts' | translate) }}
+      }
+    </p>
+  </header>
+
+  @if (!isLoading && alerts.length > 0) {
+  <div class="filters-bar">
+    <div class="filter-group">
+      <button mat-stroked-button [matMenuTriggerFor]="filterMenu" class="filter-button">
+        <mat-icon>filter_list</mat-icon>
+        {{ getFilterLabel() }}
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #filterMenu="matMenu">
+        <button mat-menu-item (click)="onFilterChange('all')">
+          <mat-icon>{{ filterStatus === 'all' ? 'check' : '' }}</mat-icon>
+          {{ 'creation.myAlerts.all' | translate }}
+        </button>
+        <button mat-menu-item (click)="onFilterChange('active')">
+          <mat-icon>{{ filterStatus === 'active' ? 'check' : '' }}</mat-icon>
+          {{ 'alert.status.ACTIVE' | translate }}
+        </button>
+        <button mat-menu-item (click)="onFilterChange('expired')">
+          <mat-icon>{{ filterStatus === 'expired' ? 'check' : '' }}</mat-icon>
+          {{ 'alert.status.EXPIRED' | translate }}
+        </button>
+        <button mat-menu-item (click)="onFilterChange('dismissed')">
+          <mat-icon>{{ filterStatus === 'dismissed' ? 'check' : '' }}</mat-icon>
+          {{ 'alert.status.DISMISSED' | translate }}
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+  }
+
+  @if (isLoading) {
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+  }
+
+  @if (!isLoading && filtered.length === 0) {
+  <div class="empty-state">
+    <div class="empty-icon"><mat-icon>add_alert</mat-icon></div>
+    @if (filterStatus !== 'all') {
+    <h2>{{ 'creation.myAlerts.noResults' | translate }}</h2>
+    <button mat-stroked-button (click)="onFilterChange('all')">
+      {{ 'creation.myAlerts.clearFilters' | translate }}
+    </button>
+    } @else {
+    <h2>{{ 'creation.myAlerts.empty' | translate }}</h2>
+    <p>{{ 'creation.myAlerts.emptyHint' | translate }}</p>
+    }
+  </div>
+  }
+
+  @if (!isLoading && filtered.length > 0) {
+  <div class="cards-grid">
+    @for (alert of filtered; track alert.slug) {
+    <div class="alert-card" (click)="onCardClick(alert)" [style.--ac]="alertColor(alert.category)">
+      <button mat-icon-button class="edit-btn" (click)="$event.stopPropagation(); onEditClick(alert)">
+        <mat-icon>edit</mat-icon>
+      </button>
+
+      <div class="card-header">
+        <div class="type-icon-wrap">
+          <mat-icon>{{ alertIcon(alert.type) }}</mat-icon>
+        </div>
+        <div class="card-header-text">
+          <span class="type-label">{{ 'alert.type.' + alert.type | translate }}</span>
+          <span class="cat-label">{{ 'alert.category.' + alert.category | translate }}</span>
+        </div>
+        <span class="status-badge" [class]="'status-' + alert.status.toLowerCase()">
+          {{ 'alert.status.' + alert.status | translate }}
+        </span>
+      </div>
+
+      @if (alert.photoUrl) {
+      <img class="card-thumb" [src]="alert.photoUrl" [alt]="'alert.type.' + alert.type | translate" />
+      }
+
+      <div class="card-body">
+        @if (alert.description) {
+        <p class="card-desc">{{ alert.description }}</p>
+        }
+        @if (alert.locationLabel) {
+        <span class="card-location">
+          <mat-icon>place</mat-icon>
+          {{ alert.locationLabel }}
+        </span>
+        }
+      </div>
+    </div>
+    }
+  </div>
+  }
+</div>

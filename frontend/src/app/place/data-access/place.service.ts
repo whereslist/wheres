@@ -120,6 +120,7 @@ export interface UpdatePlaceDetailsDto {
   isResidence?: boolean;
   isPublicSpace?: boolean;
   categoryId?: number;
+  tags?: string[];
 }
 
 /**

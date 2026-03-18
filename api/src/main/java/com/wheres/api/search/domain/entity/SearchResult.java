@@ -86,7 +86,7 @@ public record SearchResult(
                                          String description, String category, String address, Boolean isOpen,
                                          Float rating, String priceRange, Long followerCount,
                                          Boolean isCommercial, Boolean isNature, Boolean isPublicSpace,
-                                         Boolean isMobile, Boolean isResidence) {
+                                         Boolean isMobile, Boolean isResidence, List<String> tags) {
         return new SearchResult(type, aliasName, null, photoUrl, name, description,
                 category, address, isOpen, rating, priceRange,
                 isCommercial, isNature, isPublicSpace, isMobile, isResidence,
@@ -95,12 +95,13 @@ public record SearchResult(
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null,
-                null, null, null);
+                null, tags, null);
     }
 
     public static SearchResult forEvent(String type, String aliasName, String photoUrl, String name,
                                          String description, String startDate, String eventType,
-                                         String placeName, Boolean isHappening, Long followerCount) {
+                                         String placeName, Boolean isHappening, Long followerCount,
+                                         List<String> tags) {
         return new SearchResult(type, aliasName, null, photoUrl, name, description,
                 null, null, null, null, null, null, null, null, null, null,
                 startDate, eventType, placeName, isHappening, followerCount, null,
@@ -108,7 +109,7 @@ public record SearchResult(
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null,
-                null, null, null);
+                null, tags, null);
     }
 
     public static SearchResult forPerson(String type, String aliasName, String photoUrl, String name,

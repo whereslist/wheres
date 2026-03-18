@@ -25,6 +25,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.LinkedHashMap;
 import java.util.UUID;
 import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import java.util.Currency;
@@ -72,66 +74,83 @@ public class DevServiceProviderDataInitializer implements CommandLineRunner {
 
         int created = 0;
 
+        Map<String, String> johndoeLinks = new LinkedHashMap<>();
+        johndoeLinks.put("LinkedIn", "https://linkedin.com/in/johndoe-pro");
+        johndoeLinks.put("WhatsApp", "https://wa.me/12125550001");
         created += createIfNotExists(
             "johndoe@email.com",
             "johndoe-pro",
             "John Doe — Handyman",
-            "General repairs, plumbing, and residential electrical work. Over 10 years of experience.",
+            "General repairs, plumbing, and residential electrical work. Over 10 years of experience serving homes and small businesses in New York.",
             List.of("10 years of experience", "Own equipment", "Free estimates", "Available on weekends"),
-            List.of("Portuguese", "English"),
+            List.of("English"),
             "Available Monday to Saturday, flexible hours.",
             "I respond within 24 hours.",
-            "+55 11 99999-0001",
+            "+1 212-555-0001",
             "johndoe@email.com",
-            null, // No portfolio images for this profile
             null,
-            "More details about services and certifications.",
-            "BRA", // countryCode
-            "BR-SP", // regionCode
-            new java.math.BigDecimal("-23.5505"), // latitude (São Paulo)
-            new java.math.BigDecimal("-46.6333"), // longitude (São Paulo)
-            "São Paulo, SP, Brasil" // formattedAddress
+            null,
+            "Certified plumber and licensed electrician. Specialties include bathroom renovations, kitchen fittings, and full electrical rewiring. All work guaranteed for 12 months.",
+            "USA",
+            "US-NY",
+            new java.math.BigDecimal("40.7282"),
+            new java.math.BigDecimal("-73.7949"),
+            "Queens, New York, NY, USA",
+            10,
+            johndoeLinks
         );
 
+        Map<String, String> shaggyLinks = new LinkedHashMap<>();
+        shaggyLinks.put("Instagram", "https://instagram.com/shaggy_petcare");
+        shaggyLinks.put("WhatsApp", "https://wa.me/15550100");
         created += createIfNotExists(
             "shaggy@mysterymachine.com",
             "shaggy-groomer",
             "Shaggy Pet Care",
-            "Bathing, grooming, and complete care for your best friend. Specialists in large dogs.",
+            "Bathing, grooming, and complete care for your best friend. Specialists in large dogs and anxious animals.",
             List.of("Specialist in large dogs", "Home visits", "Pet-friendly", "15 years with animals"),
             List.of("English"),
-            "Home visits available, morning hours.", "I respond within 12 hours.",
+            "Home visits available, morning hours.",
+            "I respond within 12 hours.",
             "+1 555-0100",
             "shaggy@mysterymachine.com",
-            null, // No portfolio images for this profile
             null,
-            "Team specializing in large breed dogs.",
+            null,
+            "Former animal shelter volunteer with 15 years of hands-on experience. Trained in anxiety-free grooming techniques. Every session ends with a Scooby Snack — for the dog, not the owner.",
             "USA",
             "US-CA",
             new java.math.BigDecimal("33.5669"),
             new java.math.BigDecimal("-117.8340"),
-            "Crystal Cove, CA, USA"
+            "Crystal Cove, CA, USA",
+            15,
+            shaggyLinks
         );
 
+        Map<String, String> velmaLinks = new LinkedHashMap<>();
+        velmaLinks.put("LinkedIn", "https://linkedin.com/in/velma-tech");
+        velmaLinks.put("GitHub", "https://github.com/velmatech");
+        velmaLinks.put("Website", "https://velmatech.consulting");
         created += createIfNotExists(
             "velma@mysterymachine.com",
             "velma-tech",
             "Velma Tech Consulting",
-            "Technical support, formatting, networks, and information security. Consulting for small businesses.",
+            "Technical support, networking, and information security consulting for small businesses and individuals.",
             List.of("Certified in cybersecurity", "Remote or on-site support", "Speak English", "Formatting included"),
             List.of("Portuguese", "English"),
             "Remote and on-site service.",
             "I respond within 6 hours.",
             "+1 415-555-0123",
             "velma@mysterymachine.com",
-            null, // No portfolio images for this profile
             null,
-            "Consulting focused on micro and small businesses.",
+            null,
+            "CompTIA Security+ and CEH certified. Specialties include network setup, malware removal, data recovery, and cybersecurity audits. Serving micro and small businesses since 2016.",
             "USA",
             "US-CA",
             new java.math.BigDecimal("33.5670"),
             new java.math.BigDecimal("-117.8341"),
-            "Crystal Cove, CA, USA"
+            "Crystal Cove, CA, USA",
+            8,
+            velmaLinks
         );
 
         logger.info("ServiceProvider profiles seeded: {} created.", created);
@@ -151,7 +170,9 @@ public class DevServiceProviderDataInitializer implements CommandLineRunner {
                                    String regionCode,
                                    java.math.BigDecimal latitude,
                                    java.math.BigDecimal longitude,
-                                   String formattedAddress) {
+                                   String formattedAddress,
+                                   Integer experienceYears,
+                                   Map<String, String> socialLinks) {
         if (springDataServiceProviderRepository.existsByAliasName(aliasName)) {
             return 0;
         }
@@ -220,11 +241,13 @@ public class DevServiceProviderDataInitializer implements CommandLineRunner {
         entity.setGallery(galleryEntities);
         entity.setPhotoUrl(finalPhotoUrl);
         entity.setAbout(about);
+        entity.setExperienceYears(experienceYears);
+        if (socialLinks != null) entity.setSocialLinks(new LinkedHashMap<>(socialLinks));
         entity.setAddressEntity(addressMapper.toEntity(savedAddress));
 
         // Set realistic starting prices for each profile
         if (aliasName.equals("johndoe-pro")) {
-            entity.setStartingPrice(new PriceEmbeddable(new java.math.BigDecimal("120.00"), new java.util.Locale("pt", "BR")));
+            entity.setStartingPrice(new PriceEmbeddable(new java.math.BigDecimal("120.00"), java.util.Locale.US));
         } else if (aliasName.equals("shaggy-groomer")) {
             entity.setStartingPrice(new PriceEmbeddable(new java.math.BigDecimal("80.00"), java.util.Locale.US));
         } else if (aliasName.equals("velma-tech")) {

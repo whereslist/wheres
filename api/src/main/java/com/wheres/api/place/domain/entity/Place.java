@@ -41,6 +41,9 @@ public class Place {
     private PlaceFilter placeFilter = new PlaceFilter();
     private ReviewSummary reviewSummary = new ReviewSummary();
 
+    /** Optional long-form description written by the place owner (shown in the Info tab). */
+    private String about;
+
     /**
      * Optional parent place (e.g., a food truck inside a mall, a store in a shopping center)
      */

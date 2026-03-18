@@ -32,7 +32,7 @@ public class ServiceProviderDocumentMapper {
         }
 
         if (profile.getAddress() != null) {
-            // Address, latitude, longitude omitted: not present in ServiceProviderDocument
+            doc.setLocationLabel(profile.getAddress().getDisplayAddressOrFallback());
             if (profile.getAddress().getLatitude() != null && profile.getAddress().getLongitude() != null) {
                 doc.setLocation(new GeoPoint(
                         profile.getAddress().getLatitude().doubleValue(),

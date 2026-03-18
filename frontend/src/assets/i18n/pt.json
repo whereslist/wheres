@@ -204,6 +204,8 @@
     "notRecommends": "Não recomenda",
     "averageSpent": "Gasto médio",
     "priceBreakdown": "Distribuição de faixa de preço",
+    "pricePerPerson": "Preço por pessoa",
+    "priceReporters": "pessoas relataram",
     "allRatings": "Todas",
     "filterByStar": "Filtrar por estrelas",
     "recentReviews": "Avaliações recentes",
@@ -479,11 +481,14 @@
   "creation": {
     "title": "Comece a Criar no Wheres",
     "subtitle": "Escolha o que você deseja criar e compartilhe com o mundo.",
-    "comingSoon": "Em breve...",
+    "step1Title": "Que tipo de alerta é esse?",
+    "selectCategory": "Selecione uma categoria",
+    "selectType": "Selecione um tipo",
     "types": {
       "place": "Lugar",
-      "placeDesc": "Comercial ou não comercial",
-      "event": "Evento",
+      "descriptionLabel": "Descrição (opcional)",
+      "descriptionPlaceholder": "Descreva o que aconteceu...",
+      "descriptionHint": "Descreva o que aconteceu em até 280 caracteres",
       "eventDesc": "Compartilhe sua agenda",
       "service": "Serviço",
       "serviceDesc": "Ofereça suas habilidades",
@@ -512,7 +517,8 @@
       "myProducts": "Meus Itens",
       "myServices": "Meus Serviços",
       "myAnnouncements": "Meus Anúncios",
-      "myServiceProvider": "Meu Perfil de Prestador de Serviços"
+      "myServiceProvider": "Meu Perfil de Prestador de Serviços",
+      "myAlerts": "Meus Alertas"
     },
     "status": {
       "active": "Ativo",
@@ -599,6 +605,17 @@
       "clearFilters": "Limpar filtros",
       "empty": "Nenhum anúncio ainda",
       "emptyHint": "Publique seu primeiro anúncio"
+    },
+    "myAlerts": {
+      "title": "Meus Alertas",
+      "loading": "Carregando...",
+      "alert": "alerta",
+      "alerts": "alertas",
+      "all": "Todos",
+      "noResults": "Nenhum alerta encontrado",
+      "clearFilters": "Limpar filtros",
+      "empty": "Nenhum alerta ainda",
+      "emptyHint": "Crie alertas pela aba Community do feed"
     }
   },
   "editPlace": {
@@ -651,7 +668,8 @@
     "saveSuccess": "Alterações salvas com sucesso!",
     "saveError": "Erro ao salvar alterações",
     "name": "Nome do lugar",
-    "isPublicSpace": "É público"
+    "isPublicSpace": "É público",
+    "tags": "Tags"
   },
   "editAddress": {
     "title": "Localização",
@@ -667,7 +685,12 @@
     "save": "Salvar localização",
     "selectLocation": "Selecione um local válido",
     "success": "Localização atualizada com sucesso!",
-    "error": "Erro ao atualizar localização"
+    "error": "Erro ao atualizar localização",
+    "showMap": "Marcar no mapa",
+    "hideMap": "Ocultar mapa",
+    "formattedAddress": "Rótulo do endereço",
+    "formattedAddressPlaceholder": "Como a localização deve aparecer",
+    "formattedAddressHint": "Você pode ajustar o rótulo antes de salvar"
   },
   "editEvent": {
     "loading": "Carregando...",
@@ -730,7 +753,8 @@
     "addDescription": "descrição",
     "addScheduleItem": "Adicionar item",
     "scheduleDescPlaceholder": "Detalhes sobre este item",
-    "scheduleDate": "Data"
+    "scheduleDate": "Data",
+    "tags": "Tags"
   },
   "create": {
     "title": "Comece a Criar no Wheres",
@@ -1022,6 +1046,7 @@
     "select": "Selecione",
     "selectNationality": "Selecione sua nacionalidade",
     "selectGender": "Selecione um gênero",
+    "chipPlaceholder": "Digite e pressione Enter...",
     "requiredFields": "Por favor, preencha todos os campos obrigatórios.",
     "toggleRequired": "A seleção de uma opção é obrigatória.",
     "savedSuccess": "Salvo com sucesso.",
@@ -1157,6 +1182,12 @@
       "photoRemoved": "Foto removida.",
       "photoError": "Erro ao processar foto."
     },
+    "bedrooms": "Quartos",
+    "bathrooms": "Banheiros",
+    "areaM2": "Área (m²)",
+    "parkingSpots": "Vagas",
+    "vehicleYear": "Ano do veículo",
+    "mileageKm": "Quilometragem (km)",
     "edit": {
       "title": "Editar item",
       "sectionListing": "Tipo e condição",
@@ -1343,7 +1374,11 @@
       "locationDenied": "Acesso à localização negado",
       "locationHint": "Ative o acesso à localização nas configurações do seu navegador para ver o que está acontecendo perto de você.",
       "emptyTitle": "Nada por perto ainda",
-      "emptyHint": "Não há produtos, serviços ou eventos neste raio. Tente aumentar a distância."
+      "emptyHint": "Não há produtos, serviços ou eventos neste raio. Tente aumentar a distância.",
+      "viewToggle": {
+        "mural": "Mural",
+        "feed": "Feed"
+      }
     },
     "type": {
       "PRODUCT": "Item",
@@ -1352,7 +1387,8 @@
       "EVENT": "Evento",
       "PLACE": "Lugar",
       "REVIEW": "Avaliação",
-      "AGENDA_ITEM": "Agenda"
+      "AGENDA_ITEM": "Agenda",
+      "COMMUNITY_ALERT": "Alerta"
     },
     "activity": {
       "PRODUCT": "publicou um item",
@@ -1361,7 +1397,8 @@
       "EVENT": "está organizando um evento",
       "PLACE": "é um lugar por perto",
       "REVIEW": "deixou uma avaliação",
-      "AGENDA_ITEM": "adicionou à sua agenda"
+      "AGENDA_ITEM": "adicionou à sua agenda",
+      "COMMUNITY_ALERT": "emitiu um alerta"
     },
     "view": {
       "PRODUCT": "Ver item",
@@ -1370,7 +1407,8 @@
       "EVENT": "Ver evento",
       "PLACE": "Ver lugar",
       "REVIEW": "Ver avaliação",
-      "AGENDA_ITEM": "Ver detalhes"
+      "AGENDA_ITEM": "Ver detalhes",
+      "COMMUNITY_ALERT": "Ver alerta"
     },
     "section": {
       "EVENT": "Eventos por perto",
@@ -1383,14 +1421,16 @@
       "happening_now": "Acontecendo agora",
       "new_nearby": "Novidades",
       "trending": "Em alta",
-      "local_favorites": "Locais favoritos"
+      "local_favorites": "Locais favoritos",
+      "alerts_nearby": "Alertas próximos"
     },
     "evidence": {
       "happening_now": "Acontecendo agora",
       "open_now": "Aberto agora",
       "new": "Novo",
       "trending": "Em alta",
-      "local_favorite": "Local favorito"
+      "local_favorite": "Local favorito",
+      "urgent": "Urgente"
     },
     "seeMore": "Ver tudo",
     "time": {
@@ -1398,6 +1438,87 @@
       "minutes": "{{count}}m",
       "hours": "{{count}}h",
       "days": "{{count}}d"
+    }
+  },
+  "alert": {
+    "type": {
+      "LOST_PET": "Animal perdido",
+      "FOUND_PET": "Animal encontrado",
+      "LOST_ITEM": "Objeto perdido",
+      "FOUND_ITEM": "Objeto encontrado",
+      "STRAY_ANIMAL": "Animal solto",
+      "SECURITY_ALERT": "Alerta de segurança",
+      "SUSPICIOUS_ACTIVITY": "Atividade suspeita",
+      "THEFT_REPORT": "Relato de furto",
+      "ROAD_BLOCKED": "Via bloqueada",
+      "POWER_OUTAGE": "Queda de energia",
+      "WATER_OUTAGE": "Falta d'água",
+      "HAZARD": "Risco",
+      "NOISE_COMPLAINT": "Perturbação do sossego",
+      "POTHOLE": "Buraco na via",
+      "FIRE": "Incêndio",
+      "FLOOD": "Enchente",
+      "ACCIDENT": "Acidente"
+    },
+    "category": {
+      "LOST_AND_FOUND": "Achados e perdidos",
+      "SECURITY": "Segurança",
+      "URBAN": "Problema urbano",
+      "EMERGENCY": "Emergência"
+    },
+    "status": {
+      "ACTIVE": "Ativo",
+      "EXPIRED": "Expirado",
+      "DISMISSED": "Dispensado"
+    },
+    "badge": {
+      "emergency": "Emergência"
+    },
+    "vote": {
+      "question": "Este alerta ainda é válido?",
+      "confirm": "Confirmar",
+      "dismiss": "Dispensar",
+      "error": "Não foi possível registrar o voto. Tente novamente."
+    },
+    "create": {
+      "fab": "Criar alerta",
+      "title": "Novo alerta",
+      "selectCategory": "Qual é a situação?",
+      "selectType": "Qual é o tipo?",
+      "step1Title": "Qual é o tipo de alerta?",
+      "step2Title": "Mais detalhes",
+      "step3Title": "Localização e descrição",
+      "descriptionLabel": "Descrição (opcional)",
+      "descriptionPlaceholder": "Descreva o ocorrido (opcional)",
+      "descriptionHint": "Descreva o ocorrido em até 280 caracteres",
+      "locationLabel": "Sua localização atual",
+      "addPhoto": "Adicionar foto",
+      "submit": "Enviar alerta",
+      "successMessage": "Alerta criado. Obrigado!",
+      "error": "Falha ao criar o alerta. Tente novamente.",
+      "errorMessage": "Falha ao criar o alerta. Tente novamente.",
+      "locationRequired": "Localização necessária para criar alertas."
+    },
+    "edit": {
+      "title": "Editar alerta",
+      "descriptionSection": "Descrição",
+      "descriptionLabel": "Descrição",
+      "locationLabel": "Localização",
+      "save": "Salvar",
+      "success": "Alerta atualizado.",
+      "error": "Falha ao atualizar. Tente novamente.",
+      "photoSuccess": "Foto atualizada.",
+      "photoError": "Falha ao enviar a foto.",
+      "notFound": "Alerta não encontrado."
+    },
+    "nearby": {
+      "title": "Alertas próximos",
+      "seeMore": "Ver todos os alertas",
+      "empty": "Nenhum alerta por perto no momento."
+    },
+    "detail": {
+      "created": "Criado em",
+      "expires": "Expira em"
     }
   },
   "availability": {

@@ -56,6 +56,15 @@
       </button>
     </app-edit-section>
 
+    <!-- Tags -->
+    <app-edit-section
+      [sectionTitle]="'editPlace.tags' | translate"
+      sectionIcon="label"
+      [formConfig]="tagsConfig"
+      [initialData]="tagsData"
+      [saveData]="saveTags">
+    </app-edit-section>
+
     <!-- Characteristics -->
     <app-edit-section
       [sectionTitle]="'editPlace.characteristics' | translate"

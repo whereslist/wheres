@@ -11,6 +11,8 @@ import { ServiceEditComponent } from "../service/feature/service-edit/service-ed
 import { MyAnnouncementsComponent } from "./feature/my-announcements/my-announcements.component";
 import { AnnouncementEditComponent } from "../announcement/feature/announcement-edit/announcement-edit.component";
 import { EditServiceProviderComponent } from "../service-provider/feature/edit-service-provider/edit-service-provider.component";
+import { MyAlertsComponent } from "./feature/my-alerts/my-alerts.component";
+import { AlertEditComponent } from "../community-alert/feature/alert-edit/alert-edit.component";
 
 export const CREATION_ROUTES: Routes = [
   { path: '', title: 'My creations', component: CreationDetailComponent, data: { layout: 'main' } },
@@ -27,4 +29,6 @@ export const CREATION_ROUTES: Routes = [
   { path: 'services/:slug', title: 'Edit service', component: ServiceEditComponent, data: { layout: 'main' } },
   { path: 'announcements', title: 'Announcements', component: MyAnnouncementsComponent, data: { layout: 'main' } },
   { path: 'announcements/:slug', title: 'Edit announcement', component: AnnouncementEditComponent, data: { layout: 'main' } },
+  { path: 'alerts', title: 'My alerts', component: MyAlertsComponent, data: { layout: 'main' } },
+  { path: 'alerts/:slug', title: 'Edit alert', component: AlertEditComponent, data: { layout: 'main' } },
 ];

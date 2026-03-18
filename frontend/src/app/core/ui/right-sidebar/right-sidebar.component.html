@@ -1,4 +1,10 @@
 <div class="right-sidebar-container" [class.collapsed]="(isSidebarCollapsed$ | async) ?? false">
+
+  <!-- Nearby alerts widget — only on /feed -->
+  @if (!(isSidebarCollapsed$ | async) && isOnFeed) {
+  <app-alert-nearby-widget />
+  }
+
   @for (item of filteredSidebarItems; track item.text) {
   <app-button [text]="item.text  | translate" [icon]="item.icon" [appearance]="item.appearance ?? 'default'"
     [theme]="item.theme" [link]="item.type === 'link' ? item.link : undefined"

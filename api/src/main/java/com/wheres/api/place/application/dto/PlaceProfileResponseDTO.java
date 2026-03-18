@@ -11,6 +11,7 @@ import java.util.Map;
 public record PlaceProfileResponseDTO(
         ProfileDTO profile,
         String aliasName,
+        String about,
         String category,
         String addressFormatted,
         AddressResponseDTO address,

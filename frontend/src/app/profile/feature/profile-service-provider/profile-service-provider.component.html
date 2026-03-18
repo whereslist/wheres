@@ -34,8 +34,8 @@
         <app-service-card [service]="service"></app-service-card>
       </ng-template>
       <div panelActions class="panel-see-all">
-        <a class="see-all-link" [routerLink]="['/', profileState.data()?.aliasName, 'services']">
-          {{ 'profile.panel.seeAll' | translate }} &rarr;
+        <a class="see-all-btn" [routerLink]="['/', profileState.data()?.aliasName, 'services']">
+          {{ 'profile.panel.seeAll' | translate }} <mat-icon>arrow_forward</mat-icon>
         </a>
       </div>
     </app-profile-panel-loader>
@@ -52,7 +52,7 @@
         }
       </div>
       <app-rating-snippet [reviewSummary]="profileState.data()?.reviewSummary"
-        [onBarClick]="navigateToReviewsWithFilter.bind(this)"></app-rating-snippet>
+        [onBarClick]="navigateToReviewsWithFilter.bind(this)" layout="row"></app-rating-snippet>
       @if (reviewsLoading() && previewReviews().length === 0) {
       <div class="reviews-loading">
         <span>{{ 'review.loading' | translate }}</span>
@@ -65,9 +65,9 @@
       @for (review of previewReviews(); track review.id) {
       <app-review-card [review]="review"></app-review-card>
       }
-      <a class="see-all-reviews" (click)="navigateToAllReviews()">
-        {{ 'review.seeAll' | translate:{ count: totalReviews() } }} &rarr;
-      </a>
+      <button class="see-all-btn" (click)="navigateToAllReviews()">
+        {{ 'review.seeAll' | translate:{ count: totalReviews() } }} <mat-icon>arrow_forward</mat-icon>
+      </button>
     </div>
     }
 

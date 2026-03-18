@@ -30,8 +30,6 @@ public interface EventDocumentMapper {
     @Mapping(source = "event", target = "address", qualifiedByName = "mapAddress")
     @Mapping(source = "followerCount", target = "followerCount")
     @Mapping(source = "event.tags", target = "tags")
-    @Mapping(source = "event", target = "latitude", qualifiedByName = "mapLatitude")
-    @Mapping(source = "event", target = "longitude", qualifiedByName = "mapLongitude")
     @Mapping(source = "event", target = "location", qualifiedByName = "mapLocation")
     EventDocument toDocument(Event event, Long followerCount);
     
@@ -54,28 +52,6 @@ public interface EventDocumentMapper {
             return event.getAddress().getDisplayAddressOrFallback();
         }
         return null;
-    }
-
-    @Named("mapLatitude")
-    default Double mapLatitude(Event event) {
-        Address addr = null;
-        if (event.getPlace() != null && event.getPlace().getAddress() != null) {
-            addr = event.getPlace().getAddress();
-        } else if (event.getAddress() != null) {
-            addr = event.getAddress();
-        }
-        return (addr != null && addr.getLatitude() != null) ? addr.getLatitude().doubleValue() : null;
-    }
-
-    @Named("mapLongitude")
-    default Double mapLongitude(Event event) {
-        Address addr = null;
-        if (event.getPlace() != null && event.getPlace().getAddress() != null) {
-            addr = event.getPlace().getAddress();
-        } else if (event.getAddress() != null) {
-            addr = event.getAddress();
-        }
-        return (addr != null && addr.getLongitude() != null) ? addr.getLongitude().doubleValue() : null;
     }
 
     @Named("mapLocation")

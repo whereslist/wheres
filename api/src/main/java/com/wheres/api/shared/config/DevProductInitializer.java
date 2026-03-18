@@ -80,7 +80,7 @@ public class DevProductInitializer implements CommandLineRunner {
                     "Includes original hard case and spare strings. Serial number available on request. Pickup only — no shipping.",
                     new BigDecimal("1200.00"), ProductCondition.USED,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
-                    "(11) 98765-0001", null, true);
+                    "(949) 555-0101", null, true);
 
             created += create(fredAccount.getId(),
                     "kit-investigacao-misterio-fred02",
@@ -89,7 +89,7 @@ public class DevProductInitializer implements CommandLineRunner {
                     "Batteries included. Originally purchased for a field expedition that never happened. Selling below cost.",
                     new BigDecimal("350.00"), ProductCondition.NEW,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
-                    "(11) 98765-0001", null, true);
+                    "(949) 555-0101", null, true);
         }
 
         // Shaggy — food and kitchen items
@@ -101,7 +101,7 @@ public class DevProductInitializer implements CommandLineRunner {
                     "Comes with original instruction manual and 2 replacement non-stick plates. Can deliver within Crystal Cove.",
                     new BigDecimal("280.00"), ProductCondition.USED,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
-                    "(11) 98765-0002", null, true);
+                    "(949) 555-0102", null, true);
 
             created += create(shaggyAccount.getId(),
                     "colecao-snacks-gourmet-shag02",
@@ -110,7 +110,7 @@ public class DevProductInitializer implements CommandLineRunner {
                     null,
                     null, ProductCondition.NEW,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
-                    "(11) 98765-0002", null, true);
+                    "(949) 555-0102", null, true);
         }
 
         // Velma — books and research equipment
@@ -143,7 +143,7 @@ public class DevProductInitializer implements CommandLineRunner {
                     "Played maybe 10 hours total. Reed response is still crisp. Comes with original box and belt clip case.",
                     new BigDecimal("180.00"), ProductCondition.USED,
                     USA, US_NY, new BigDecimal("40.7335"), new BigDecimal("-74.0027"), "Greenwich Village, New York, NY, USA",
-                    "(21) 98800-1111", null, true);
+                    "(212) 555-0111", null, true);
 
             created += create(dylanAccount.getId(),
                     "coletanea-vinil-folk-bd02",
@@ -152,7 +152,7 @@ public class DevProductInitializer implements CommandLineRunner {
                     "All records are VG+ to NM condition, stored in poly-lined sleeves. No separating the lot — collection price only. Can meet in Greenwich Village for handoff.",
                     new BigDecimal("420.00"), ProductCondition.USED,
                     USA, US_NY, new BigDecimal("40.7335"), new BigDecimal("-74.0027"), "Greenwich Village, New York, NY, USA",
-                    "(21) 98800-1111", null, false);
+                    "(212) 555-0111", null, false);
         }
 
         // Uri Levine — tech and books
@@ -181,11 +181,11 @@ public class DevProductInitializer implements CommandLineRunner {
             created += create(johndoeAccount.getId(),
                     "mesa-madeira-macica-jd01",
                     "Solid Wood Dining Table",
-                    "Solid wood dining table, seats 6, rustic style. Pickup in south São Paulo.",
-                    "Table dimensions: 200cm x 90cm x 78cm. Chairs not included. Minor scuff on one leg — invisible once placed. Buyer must arrange transport.",
-                    new BigDecimal("900.00"), ProductCondition.USED,
-                    BRA, BR_SP, new BigDecimal("-23.5505"), new BigDecimal("-46.6333"), "São Paulo, SP, Brasil",
-                    "(11) 99000-0001", null, true);
+                    "Solid wood dining table, seats 6, rustic style. Pickup in Queens.",
+                    "Table dimensions: 79in x 35in x 31in. Chairs not included. Minor scuff on one leg — invisible once placed. Buyer must arrange transport.",
+                    new BigDecimal("800.00"), ProductCondition.USED,
+                    USA, US_NY, new BigDecimal("40.7282"), new BigDecimal("-73.7949"), "Queens, New York, NY, USA",
+                    "(718) 555-0001", null, true);
         }
 
         // Spider-Man / Avengers universe
@@ -259,7 +259,7 @@ public class DevProductInitializer implements CommandLineRunner {
                     new BigDecimal("32000.00"), ProductCondition.USED,
                     ProductCategory.VEHICLES, ProductType.SALE, PriceUnit.TOTAL,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
-                    "(11) 98765-0001", null, true,
+                    "(949) 555-0101", null, true,
                     null, null, 1969, 320000,
                     null, null, null, null);
         }
@@ -268,13 +268,13 @@ public class DevProductInitializer implements CommandLineRunner {
             created += createWithCategory(johndoeAccount.getId(),
                     "honda-civic-exl-jd02",
                     "Honda Civic EXL 2020",
-                    "Honda Civic EXL 2.0, automatic, dark gray, single owner. All revisions done at the official dealer.",
-                    "Leather seats, sunroof, multimedia center with Apple CarPlay. IPVA 2026 paid. No scratches or dents. Runs perfectly.",
-                    new BigDecimal("95000.00"), ProductCondition.USED,
+                    "Honda Civic EXL 2.0, automatic, dark gray, single owner. All service done at the official dealer.",
+                    "Leather seats, sunroof, multimedia center with Apple CarPlay. Registration current through 2027. No scratches or dents. Runs perfectly.",
+                    new BigDecimal("22000.00"), ProductCondition.USED,
                     ProductCategory.VEHICLES, ProductType.SALE, PriceUnit.TOTAL,
-                    BRA, BR_SP, new BigDecimal("-23.5505"), new BigDecimal("-46.6333"), "São Paulo, SP, Brasil",
-                    "(11) 99000-0001", null, true,
-                    null, null, 2020, 45000,
+                    USA, US_NY, new BigDecimal("40.7282"), new BigDecimal("-73.7949"), "Queens, New York, NY, USA",
+                    "(718) 555-0001", null, true,
+                    null, null, 2020, 28000,
                     null, null, null, null);
         }
 
@@ -310,13 +310,13 @@ public class DevProductInitializer implements CommandLineRunner {
         if (johndoeAccount != null) {
             created += createWithCategory(johndoeAccount.getId(),
                     "apto-2q-pinheiros-jd03",
-                    "Apartamento 2 Quartos — Pinheiros",
-                    "Apartamento reformado, 72 m², 2 quartos, 1 vaga. Perto do metrô Faria Lima. Aceita pet.",
-                    "Piso vinílico nos quartos, porcelanato na sala e cozinha. Armários planejados em todos os quartos. Condomínio inclui piscina, academia e salão de festas.",
-                    new BigDecimal("3200.00"), ProductCondition.USED,
+                    "2-Bedroom Apartment — Jackson Heights",
+                    "Updated 2-bedroom apartment, 775 sq ft, 1 parking spot. Steps from the 7 train in Jackson Heights. Pet-friendly.",
+                    "Vinyl flooring in bedrooms, tile in living room and kitchen. Built-in closets in all bedrooms. Building amenities include pool, gym, and community room.",
+                    new BigDecimal("2400.00"), ProductCondition.USED,
                     ProductCategory.REAL_ESTATE, ProductType.RENT, PriceUnit.MONTHLY,
-                    BRA, BR_SP, new BigDecimal("-23.5667"), new BigDecimal("-46.6914"), "Pinheiros, São Paulo, SP, Brasil",
-                    "(11) 99000-0001", null, true,
+                    USA, US_NY, new BigDecimal("40.7488"), new BigDecimal("-73.8913"), "Jackson Heights, Queens, NY, USA",
+                    "(718) 555-0001", null, true,
                     2, 72, null, null,
                     1, true, com.wheres.api.product.domain.model.Furnished.SEMI_FURNISHED, 1);
         }
