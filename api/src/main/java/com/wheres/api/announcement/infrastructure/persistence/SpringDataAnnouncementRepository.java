@@ -34,7 +34,7 @@ public interface SpringDataAnnouncementRepository extends JpaRepository<Announce
             @Param("aliasNames") Set<String> aliasNames, Pageable pageable);
 
     /**
-     * Community feed: finds active announcements within a geographic radius using the Haversine formula.
+     * Neighborhood feed: finds active announcements within a geographic radius using the Haversine formula.
      * Falls back to the announcement's place address when the announcement has no direct address.
      */
     @Query(nativeQuery = true, value = """

@@ -57,7 +57,7 @@ public class FeedItem {
     /** Scheduled date for the agenda entry. Populated for AGENDA_ITEM items. */
     private final LocalDate scheduledDate;
 
-    // ── Community evidence fields ──────────────────────────────────────────────
+    // ── Neighborhood evidence fields ──────────────────────────────────────────────
     /** Follower count (all-time). Used for "local favorites" ranking. */
     private final Long followerCount;
     /** Recent engagement score (follows + favorites in last 7 days). */

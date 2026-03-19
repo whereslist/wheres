@@ -4,5 +4,5 @@ public enum AnnouncementType {
     LOOKING_FOR,
     OFFERING,
     LOST_AND_FOUND,
-    COMMUNITY
+    NEIGHBORHOOD
 }

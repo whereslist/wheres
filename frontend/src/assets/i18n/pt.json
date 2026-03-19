@@ -322,7 +322,7 @@
       "searching": "Buscando lugares...",
       "found": "lugares encontrados",
       "noResults": "Nenhum lugar encontrado para",
-      "explore": "Explore lugares na comunidade",
+      "explore": "Explore lugares na vizinhança",
       "useSearch": "Use a busca acima para encontrar lugares"
     },
     "events": {
@@ -330,7 +330,7 @@
       "searching": "Buscando eventos...",
       "found": "eventos encontrados",
       "noResults": "Nenhum evento encontrado para",
-      "explore": "Descubra eventos na comunidade",
+      "explore": "Descubra eventos na vizinhança",
       "useSearch": "Use a busca acima para encontrar eventos"
     },
     "persons": {
@@ -354,7 +354,7 @@
       "searching": "Buscando serviços...",
       "found": "serviços encontrados",
       "noResults": "Nenhum serviço encontrado para",
-      "explore": "Explore os serviços da comunidade",
+      "explore": "Explore os serviços da vizinhança",
       "useSearch": "Use a busca acima para encontrar serviços"
     },
     "announcements": {
@@ -362,7 +362,7 @@
       "searching": "Buscando anúncios...",
       "found": "anúncios encontrados",
       "noResults": "Nenhum anúncio encontrado para",
-      "explore": "Explore os anúncios da comunidade",
+      "explore": "Explore os anúncios da vizinhança",
       "useSearch": "Use a busca acima para encontrar anúncios"
     },
     "providers": {
@@ -370,7 +370,7 @@
       "searching": "Buscando prestadores...",
       "found": "prestadores encontrados",
       "noResults": "Nenhum prestador encontrado para",
-      "explore": "Explore os prestadores da comunidade",
+      "explore": "Explore os prestadores da vizinhança",
       "useSearch": "Use a busca acima para encontrar prestadores",
       "reviews": "avaliações"
     },
@@ -429,7 +429,7 @@
       "following": "Seguindo",
       "follow": "Seguir",
       "followThisProfile": "pessoas seguem este perfil",
-      "communityMember": "Membro da comunidade Wheres",
+      "neighborhoodMember": "Membro da vizinhança Wheres",
       "openNow": "Aberto agora",
       "closed": "Fechado",
       "open": "Aberto",
@@ -620,7 +620,7 @@
       "noResults": "Nenhum alerta encontrado",
       "clearFilters": "Limpar filtros",
       "empty": "Nenhum alerta ainda",
-      "emptyHint": "Crie alertas pela aba Community do feed"
+      "emptyHint": "Crie alertas pela aba Vizinhança do feed"
     },
     "myPosts": {
       "title": "Meus Posts",
@@ -792,7 +792,7 @@
   },
   "createAnnouncement": {
     "title": "Criar anúncio",
-    "subtitle": "Compartilhe seu anúncio com a comunidade.",
+    "subtitle": "Compartilhe seu anúncio com a vizinhança.",
     "successMessage": "Anúncio criado com sucesso.",
     "errorMessage": "Falha ao criar o anúncio."
   },
@@ -803,7 +803,7 @@
       "description": "Descrição (opcional)",
       "expiresAt": "Expira em",
       "location": "Local",
-      "locationPlaceholder": "Digite como este local deve aparecer para a comunidade",
+      "locationPlaceholder": "Digite como este local deve aparecer para a vizinhança",
       "selectValidLocation": "Selecione um lugar cadastrado ou preencha país, estado e um ponto no mapa.",
       "contactPhone": "Telefone para contato",
       "contactEmail": "E-mail para contato",
@@ -814,7 +814,7 @@
       "looking_for": "Procurando",
       "offering": "Oferta",
       "lost_and_found": "Achados e perdidos",
-      "community": "Comunidade"
+      "neighborhood": "Vizinhança"
     },
     "status": {
       "active": "Ativo",
@@ -861,7 +861,7 @@
     "country": "País",
     "state": "Estado",
     "location": "Localização",
-    "locationPlaceholder": "Digite como este local deve aparecer para a comunidade",
+    "locationPlaceholder": "Digite como este local deve aparecer para a vizinhança",
     "locationHint": "Selecione país e estado, clique no mapa e digite como o local deve aparecer",
     "findOnMap": "Encontre no mapa",
     "selectValidLocation": "Selecione um lugar cadastrado ou preencha país, estado e um ponto no mapa.",
@@ -885,7 +885,7 @@
     "country": "País",
     "state": "Estado",
     "eventLocation": "Local do evento",
-    "locationPlaceholder": "Digite como este local deve aparecer para a comunidade",
+    "locationPlaceholder": "Digite como este local deve aparecer para a vizinhança",
     "selectValidLocation": "Selecione um lugar cadastrado ou preencha país, estado e um ponto no mapa.",
     "startDate": "Data de início",
     "endDate": "Data de término (Opcional)",
@@ -1377,12 +1377,12 @@
     "title": "Feed",
     "tabs": {
       "following": "Seguindo",
-      "community": "Comunidade"
+      "neighborhood": "Vizinhança"
     },
     "emptyTitle": "Nada por aqui ainda",
     "emptyHint": "Siga ou favorite pessoas, lugares e eventos para ver as atividades deles.",
     "exploreCta": "Explorar",
-    "community": {
+    "neighborhood": {
       "locating": "Encontrando sua localização...",
       "noGeolocation": "Seu navegador não suporta geolocalização.",
       "locationDenied": "Acesso à localização negado",
@@ -1402,7 +1402,7 @@
       "PLACE": "Lugar",
       "REVIEW": "Avaliação",
       "AGENDA_ITEM": "Agenda",
-      "COMMUNITY_ALERT": "Alerta",
+      "NEIGHBORHOOD_ALERT": "Alerta",
       "POST": "Post"
     },
     "activity": {
@@ -1413,7 +1413,7 @@
       "PLACE": "é um lugar por perto",
       "REVIEW": "deixou uma avaliação",
       "AGENDA_ITEM": "adicionou à sua agenda",
-      "COMMUNITY_ALERT": "emitiu um alerta",
+      "NEIGHBORHOOD_ALERT": "emitiu um alerta",
       "POST": "publicou"
     },
     "view": {
@@ -1424,7 +1424,7 @@
       "PLACE": "Ver lugar",
       "REVIEW": "Ver avaliação",
       "AGENDA_ITEM": "Ver detalhes",
-      "COMMUNITY_ALERT": "Ver alerta",
+      "NEIGHBORHOOD_ALERT": "Ver alerta",
       "POST": "Ver post"
     },
     "section": {
@@ -1632,7 +1632,7 @@
       "about": "Sobre você",
       "tags": "Especialidades",
       "location": "Localização",
-      "locationPlaceholder": "Digite como este local deve aparecer para a comunidade",
+      "locationPlaceholder": "Digite como este local deve aparecer para a vizinhança",
       "selectValidLocation": "Digite como a localização deve aparecer e selecione um ponto no mapa.",
       "selectCategory": "Selecione uma categoria válida.",
       "contactPhone": "Telefone / WhatsApp",

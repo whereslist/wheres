@@ -1,21 +1,21 @@
 package com.wheres.api.feed.application.source;
 
 import com.wheres.api.feed.domain.entity.FeedItem;
-import com.wheres.api.feed.domain.model.CommunityFeedContext;
+import com.wheres.api.feed.domain.model.NeighborhoodFeedContext;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 /**
  * "Anúncios por perto" — category section showing nearby announcements.
- * Wraps the existing {@link CommunityAnnouncementFeedSource} as a sectioned source.
+ * Wraps the existing {@link NeighborhoodAnnouncementFeedSource} as a sectioned source.
  */
 @Component
-public class CategoryAnnouncementFeedSource implements SectionedCommunityFeedSource {
+public class CategoryAnnouncementFeedSource implements SectionedNeighborhoodFeedSource {
 
-    private final CommunityAnnouncementFeedSource delegate;
+    private final NeighborhoodAnnouncementFeedSource delegate;
 
-    public CategoryAnnouncementFeedSource(CommunityAnnouncementFeedSource delegate) {
+    public CategoryAnnouncementFeedSource(NeighborhoodAnnouncementFeedSource delegate) {
         this.delegate = delegate;
     }
 
@@ -30,7 +30,7 @@ public class CategoryAnnouncementFeedSource implements SectionedCommunityFeedSou
     }
 
     @Override
-    public List<FeedItem> getItems(CommunityFeedContext context, int limit) {
+    public List<FeedItem> getItems(NeighborhoodFeedContext context, int limit) {
         return delegate.getItems(context, limit);
     }
 }

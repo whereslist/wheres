@@ -190,9 +190,9 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
                     true, daysFromNow(30));
         }
 
-        // ── COMMUNITY ───────────────────────────────────────────────────────
+        // ── NEIGHBORHOOD ───────────────────────────────────────────────────────
 
-        // Uri — Community: startup meetup
+        // Uri — Neighborhood: startup meetup
         if (uriAccount != null) {
             created += create(uriAccount.getId(),
                     "meetup-startups-nyc-uri01",
@@ -201,13 +201,13 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
                             + "and discuss how to fall in love with the problem, not the solution. "
                             + "Open to all stages: pre-seed to Series C. Light food and coffee provided. "
                             + "RSVP by replying here or dropping an email.",
-                    AnnouncementType.COMMUNITY,
+                    AnnouncementType.NEIGHBORHOOD,
                     USA, US_NY, new BigDecimal("40.7128"), new BigDecimal("-74.0060"), "WeWork, Downtown Manhattan, NY, USA",
                     null, "uri@levine.vc",
                     true, daysFromNow(20));
         }
 
-        // Velma — Community: book club
+        // Velma — Neighborhood: book club
         if (velmaAccount != null) {
             created += create(velmaAccount.getId(),
                     "mystery-book-club-velma02",
@@ -216,22 +216,22 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
                             + "March pick: 'And Then There Were None' by Agatha Christie. "
                             + "We meet the last Sunday of each month at the Crystal Cove Library, 2pm. "
                             + "All ages welcome. Bring your magnifying glass and your theories!",
-                    AnnouncementType.COMMUNITY,
+                    AnnouncementType.NEIGHBORHOOD,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove Library, CA, USA",
                     null, "velma@mysterymachine.com",
                     true, daysFromNow(90));
         }
 
-        // John Doe — Community: neighborhood cleanup
+        // John Doe — Neighborhood: neighborhood cleanup
         if (johndoeAccount != null) {
             created += create(johndoeAccount.getId(),
                     "park-cleanup-villalobos-jd02",
-                    "Community cleanup at Flushing Meadows–Corona Park",
+                    "Neighborhood cleanup at Flushing Meadows–Corona Park",
                     "Organizing a volunteer cleanup at Flushing Meadows–Corona Park, Queens. "
                             + "Saturday, March 15, from 8am to 12pm. Let's take care of our park together! "
                             + "Gloves and trash bags will be provided. Bring water and sunscreen. "
                             + "Meeting point: main entrance near the Unisphere.",
-                    AnnouncementType.COMMUNITY,
+                    AnnouncementType.NEIGHBORHOOD,
                     USA, US_NY, new BigDecimal("40.7498"), new BigDecimal("-73.8448"), "Flushing Meadows–Corona Park, Queens, NY, USA",
                     "(718) 555-0001", null,
                     true, daysFromNow(10));

@@ -10,8 +10,8 @@ import { catchError } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { NavigationService } from '../../../shared/data-access/navigation.service';
-import { CommunityAlertService } from '../../../community-alert/data-access/community-alert.service';
-import { CommunityAlertDto } from '../../../community-alert/data-access/model/community-alert.model';
+import { NeighborhoodAlertService } from '../../../neighborhood-alert/data-access/neighborhood-alert.service';
+import { NeighborhoodAlertDto } from '../../../neighborhood-alert/data-access/model/neighborhood-alert.model';
 import { ServiceProviderApiService } from '../../../service-provider/data-access/service-provider-api.service';
 import { ServiceProviderProfileResponse } from '../../../service-provider/data-access/model/service-provider.model';
 import { PlaceService } from '../../../place/data-access/place.service';
@@ -55,7 +55,7 @@ interface CreationSection {
 })
 export class CreationDetailComponent implements OnInit {
   private navigationService = inject(NavigationService);
-  private alertService = inject(CommunityAlertService);
+  private alertService = inject(NeighborhoodAlertService);
   private placeService = inject(PlaceService);
   private eventService = inject(EventService);
   private productService = inject(ProductService);
@@ -98,7 +98,7 @@ export class CreationDetailComponent implements OnInit {
         catchError(() => of({ content: [] as AnnouncementResponse[], totalElements: 0, totalPages: 0, number: 0, size: 100, first: true, last: true, empty: true }))
       ),
       serviceProviderProfile: this.serviceProviderApi.getMe().pipe(catchError(() => of(null as ServiceProviderProfileResponse | null))),
-      alerts: this.alertService.getMine().pipe(catchError(() => of([] as CommunityAlertDto[])))
+      alerts: this.alertService.getMine().pipe(catchError(() => of([] as NeighborhoodAlertDto[])))
     }).subscribe(({ places, events, products, services, announcements, serviceProviderProfile, alerts }) => {
       this.sections = [];
       if (serviceProviderProfile) {
@@ -257,7 +257,7 @@ export class CreationDetailComponent implements OnInit {
     };
   }
 
-  private createAlertsSection(alerts: CommunityAlertDto[]): CreationSection {
+  private createAlertsSection(alerts: NeighborhoodAlertDto[]): CreationSection {
     const items: CreationCardData[] = alerts.map(a => ({
       name: 'alert.type.' + a.type,
       aliasName: a.slug,

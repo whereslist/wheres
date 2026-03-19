@@ -55,7 +55,7 @@
     color: #e65100;
 }
 
-.type-badge.badge-community {
+.type-badge.badge-neighborhood {
     background: var(--brand-orange-bg);
     color: var(--brand-orange-dark);
 }

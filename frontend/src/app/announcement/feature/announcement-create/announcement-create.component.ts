@@ -60,7 +60,7 @@ export class AnnouncementCreateComponent {
                         { value: 'LOOKING_FOR', label: this.translate.instant('announcement.type.looking_for') },
                         { value: 'OFFERING', label: this.translate.instant('announcement.type.offering') },
                         { value: 'LOST_AND_FOUND', label: this.translate.instant('announcement.type.lost_and_found') },
-                        { value: 'COMMUNITY', label: this.translate.instant('announcement.type.community') },
+                        { value: 'NEIGHBORHOOD', label: this.translate.instant('announcement.type.neighborhood') },
                     ],
                     validators: [{ type: 'required' }],
                 },

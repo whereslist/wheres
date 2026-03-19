@@ -1,43 +1,43 @@
 <div class="feed-container">
 
-  <!-- ── Tab toggle: Following / Community ── -->
+  <!-- ── Tab toggle: Following / Neighborhood ── -->
   <div class="feed-tabs">
     <button class="feed-tab" [class.active]="activeTab() === 'following'" (click)="switchTab('following')">
       {{ 'feed.tabs.following' | translate }}
     </button>
-    <button class="feed-tab" [class.active]="activeTab() === 'community'" (click)="switchTab('community')">
-      {{ 'feed.tabs.community' | translate }}
+    <button class="feed-tab" [class.active]="activeTab() === 'neighborhood'" (click)="switchTab('neighborhood')">
+      {{ 'feed.tabs.neighborhood' | translate }}
     </button>
   </div>
 
-  <!-- ── Community: view toggle (Mural / Feed) ── -->
-  @if (activeTab() === 'community' && !locationService.loading() && !locationService.error()) {
-  <div class="community-view-toggle">
-    <button class="view-toggle-btn" [class.active]="communityView() === 'mural'" (click)="switchCommunityView('mural')">
+  <!-- ── Neighborhood: view toggle (Mural / Feed) ── -->
+  @if (activeTab() === 'neighborhood' && !locationService.loading() && !locationService.error()) {
+  <div class="neighborhood-view-toggle">
+    <button class="view-toggle-btn" [class.active]="neighborhoodView() === 'mural'" (click)="switchNeighborhoodView('mural')">
       <mat-icon>grid_view</mat-icon>
-      {{ 'feed.community.viewToggle.mural' | translate }}
+      {{ 'feed.neighborhood.viewToggle.mural' | translate }}
     </button>
-    <button class="view-toggle-btn" [class.active]="communityView() === 'feed'" (click)="switchCommunityView('feed')">
+    <button class="view-toggle-btn" [class.active]="neighborhoodView() === 'feed'" (click)="switchNeighborhoodView('feed')">
       <mat-icon>view_stream</mat-icon>
-      {{ 'feed.community.viewToggle.feed' | translate }}
+      {{ 'feed.neighborhood.viewToggle.feed' | translate }}
     </button>
   </div>
   }
 
-  <!-- ── Community: location loading ── -->
-  @if (activeTab() === 'community' && locationService.loading()) {
+  <!-- ── Neighborhood: location loading ── -->
+  @if (activeTab() === 'neighborhood' && locationService.loading()) {
   <div class="feed-empty">
     <mat-spinner diameter="36" />
-    <p class="empty-hint">{{ 'feed.community.locating' | translate }}</p>
+    <p class="empty-hint">{{ 'feed.neighborhood.locating' | translate }}</p>
   </div>
   }
 
-  <!-- ── Community: location error ── -->
-  @if (activeTab() === 'community' && locationService.error()) {
+  <!-- ── Neighborhood: location error ── -->
+  @if (activeTab() === 'neighborhood' && locationService.error()) {
   <div class="feed-empty">
     <mat-icon class="empty-icon">location_off</mat-icon>
     <p class="empty-title">{{ locationService.error()! | translate }}</p>
-    <p class="empty-hint">{{ 'feed.community.locationHint' | translate }}</p>
+    <p class="empty-hint">{{ 'feed.neighborhood.locationHint' | translate }}</p>
   </div>
   }
 
@@ -61,14 +61,14 @@
   </div>
   }
 
-  <!-- ── Empty state (Community mural) ── -->
+  <!-- ── Empty state (Neighborhood mural) ── -->
   @if (!loading() && !locationService.loading() && !locationService.error() && heroItem() === null && sections().length
-  === 0 && activeTab() === 'community' && communityView() === 'mural' &&
+  === 0 && activeTab() === 'neighborhood' && neighborhoodView() === 'mural' &&
   locationService.hasLocation()) {
   <div class="feed-empty">
     <mat-icon class="empty-icon">explore_off</mat-icon>
-    <p class="empty-title">{{ 'feed.community.emptyTitle' | translate }}</p>
-    <p class="empty-hint">{{ 'feed.community.emptyHint' | translate }}</p>
+    <p class="empty-title">{{ 'feed.neighborhood.emptyTitle' | translate }}</p>
+    <p class="empty-hint">{{ 'feed.neighborhood.emptyHint' | translate }}</p>
   </div>
   }
 
@@ -84,24 +84,24 @@
     (page)="onPageChange($event)" />
   }
 
-  <!-- ── Community Feed (flat) ── -->
-  @if (!loading() && activeTab() === 'community' && communityView() === 'feed' && communityFeedItems().length > 0) {
+  <!-- ── Neighborhood Feed (flat) ── -->
+  @if (!loading() && activeTab() === 'neighborhood' && neighborhoodView() === 'feed' && neighborhoodFeedItems().length > 0) {
   <div class="feed-list">
-    @for (item of communityFeedItems(); track item.slug) {
-    <app-community-card [item]="item" />
+    @for (item of neighborhoodFeedItems(); track item.slug) {
+    <app-neighborhood-card [item]="item" />
     }
   </div>
-  <mat-paginator [length]="communityFeedTotal()" [pageSize]="pageSize" [pageIndex]="communityFeedPage()"
-    [hidePageSize]="true" (page)="onCommunityFeedPageChange($event)" />
+  <mat-paginator [length]="neighborhoodFeedTotal()" [pageSize]="pageSize" [pageIndex]="neighborhoodFeedPage()"
+    [hidePageSize]="true" (page)="onNeighborhoodFeedPageChange($event)" />
   }
 
-  <!-- ── Community empty (feed view) ── -->
-  @if (!loading() && !locationService.loading() && !locationService.error() && activeTab() === 'community' &&
-  communityView() === 'feed' && communityFeedItems().length === 0 && locationService.hasLocation()) {
+  <!-- ── Neighborhood empty (feed view) ── -->
+  @if (!loading() && !locationService.loading() && !locationService.error() && activeTab() === 'neighborhood' &&
+  neighborhoodView() === 'feed' && neighborhoodFeedItems().length === 0 && locationService.hasLocation()) {
   <div class="feed-empty">
     <mat-icon class="empty-icon">explore_off</mat-icon>
-    <p class="empty-title">{{ 'feed.community.emptyTitle' | translate }}</p>
-    <p class="empty-hint">{{ 'feed.community.emptyHint' | translate }}</p>
+    <p class="empty-title">{{ 'feed.neighborhood.emptyTitle' | translate }}</p>
+    <p class="empty-hint">{{ 'feed.neighborhood.emptyHint' | translate }}</p>
   </div>
   }
 
@@ -110,21 +110,21 @@
     <mat-icon>edit</mat-icon>
   </button>
 
-  <!-- ── FAB: create alert (community tab) ── -->
-  @if (activeTab() === 'community' && locationService.hasLocation()) {
+  <!-- ── FAB: create alert (neighborhood tab) ── -->
+  @if (activeTab() === 'neighborhood' && locationService.hasLocation()) {
   <button class="alert-fab" (click)="openCreateAlert()" [attr.aria-label]="'alert.create.fab' | translate">
     <mat-icon>add_alert</mat-icon>
   </button>
   }
 
-  <!-- ── Community Discover (mural) ── -->
-  @if (!loading() && activeTab() === 'community' && communityView() === 'mural' && (heroItem() || sections().length > 0)) {
-  <div class="community-discover">
+  <!-- ── Neighborhood Discover (mural) ── -->
+  @if (!loading() && activeTab() === 'neighborhood' && neighborhoodView() === 'mural' && (heroItem() || sections().length > 0)) {
+  <div class="neighborhood-discover">
 
     <!-- Featured hero card -->
     @if (heroItem(); as hero) {
     <section class="discover-featured">
-      <app-community-hero-card [item]="hero" />
+      <app-neighborhood-hero-card [item]="hero" />
     </section>
     }
 
@@ -147,7 +147,7 @@
       </div>
       <div class="category-carousel">
         @for (item of section.items; track item.slug) {
-        <app-community-card [item]="item" />
+        <app-neighborhood-card [item]="item" />
         }
       </div>
     </section>

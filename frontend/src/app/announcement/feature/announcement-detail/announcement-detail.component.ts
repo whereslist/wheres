@@ -64,7 +64,7 @@ export class AnnouncementDetailComponent implements OnInit {
     }
 
     get typeKey(): string {
-        return 'announcement.type.' + (this.announcement()?.announcementType?.toLowerCase() ?? 'community');
+        return 'announcement.type.' + (this.announcement()?.announcementType?.toLowerCase() ?? 'neighborhood');
     }
 
     get statusKey(): string {
@@ -76,8 +76,8 @@ export class AnnouncementDetailComponent implements OnInit {
             case 'OFFERING': return 'badge-offering';
             case 'LOOKING_FOR': return 'badge-looking-for';
             case 'LOST_AND_FOUND': return 'badge-lost-and-found';
-            case 'COMMUNITY': return 'badge-community';
-            default: return 'badge-community';
+            case 'NEIGHBORHOOD': return 'badge-neighborhood';
+            default: return 'badge-neighborhood';
         }
     }
 
@@ -86,7 +86,7 @@ export class AnnouncementDetailComponent implements OnInit {
             case 'OFFERING': return '#2e7d32';
             case 'LOOKING_FOR': return '#2563a8';
             case 'LOST_AND_FOUND': return '#e65100';
-            case 'COMMUNITY': return '#c76b0a';
+            case 'NEIGHBORHOOD': return '#c76b0a';
             default: return '#c76b0a';
         }
     }

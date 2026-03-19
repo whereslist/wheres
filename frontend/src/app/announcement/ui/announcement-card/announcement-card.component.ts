@@ -43,7 +43,7 @@ export class AnnouncementCardComponent {
     }
 
     get typeKey(): string {
-        return 'announcement.type.' + (this.announcement?.announcementType?.toLowerCase() ?? 'community');
+        return 'announcement.type.' + (this.announcement?.announcementType?.toLowerCase() ?? 'neighborhood');
     }
 
     get typeIcon(): string {
@@ -51,7 +51,7 @@ export class AnnouncementCardComponent {
             case 'LOOKING_FOR': return 'search';
             case 'OFFERING': return 'volunteer_activism';
             case 'LOST_AND_FOUND': return 'find_in_page';
-            case 'COMMUNITY': return 'groups';
+            case 'NEIGHBORHOOD': return 'groups';
             default: return 'campaign';
         }
     }

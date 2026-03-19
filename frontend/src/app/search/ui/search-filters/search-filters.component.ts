@@ -518,14 +518,14 @@ export class SearchFiltersComponent {
       { label: this.translate.instant('announcement.type.looking_for'), value: 'LOOKING_FOR', icon: 'search' },
       { label: this.translate.instant('announcement.type.offering'), value: 'OFFERING', icon: 'volunteer_activism' },
       { label: this.translate.instant('announcement.type.lost_and_found'), value: 'LOST_AND_FOUND', icon: 'find_in_page' },
-      { label: this.translate.instant('announcement.type.community'), value: 'COMMUNITY', icon: 'groups' }
+      { label: this.translate.instant('announcement.type.neighborhood'), value: 'NEIGHBORHOOD', icon: 'groups' }
     ];
   }
 
   onAnnouncementTypeChange(announcementType: string): void {
     const newFilter: SearchFilter = {
       ...this.currentFilter,
-      announcementType: announcementType === '' ? undefined : announcementType as 'LOOKING_FOR' | 'OFFERING' | 'LOST_AND_FOUND' | 'COMMUNITY'
+      announcementType: announcementType === '' ? undefined : announcementType as 'LOOKING_FOR' | 'OFFERING' | 'LOST_AND_FOUND' | 'NEIGHBORHOOD'
     };
     this.filterChange.emit(newFilter);
   }

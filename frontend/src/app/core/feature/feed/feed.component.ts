@@ -9,15 +9,15 @@ import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { TranslateModule } from '@ngx-translate/core';
 import { FeedService } from '../../data-access/feed.service';
 import { FeedItemCardComponent } from '../../ui/feed-item-card/feed-item-card.component';
-import { CommunityCardComponent } from '../../ui/community-card/community-card.component';
-import { CommunityHeroCardComponent } from '../../ui/community-hero-card/community-hero-card.component';
-import { FeedItemDto, CommunitySectionDto } from '../../data-access/model/feed-item.dto';
+import { NeighborhoodCardComponent } from '../../ui/neighborhood-card/neighborhood-card.component';
+import { NeighborhoodHeroCardComponent } from '../../ui/neighborhood-hero-card/neighborhood-hero-card.component';
+import { FeedItemDto, NeighborhoodSectionDto } from '../../data-access/model/feed-item.dto';
 import { FeedTab } from '../../data-access/feed.service';
 import { PageModel } from '../../../shared/data-access/page.model';
 import { LocationService } from '../../../shared/data-access/location.service';
-import { AlertCreateComponent } from '../../../community-alert/feature/alert-create/alert-create.component';
+import { AlertCreateComponent } from '../../../neighborhood-alert/feature/alert-create/alert-create.component';
 
-export type CommunityView = 'mural' | 'feed';
+export type NeighborhoodView = 'mural' | 'feed';
 
 /** Section metadata for rendering icons and routes */
 const SECTION_META: Record<string, { icon: string; color: string; route: string | null }> = {
@@ -42,8 +42,8 @@ const SECTION_META: Record<string, { icon: string; color: string; route: string 
     MatButtonModule,
     MatIconModule,
     FeedItemCardComponent,
-    CommunityCardComponent,
-    CommunityHeroCardComponent
+    NeighborhoodCardComponent,
+    NeighborhoodHeroCardComponent
   ],
   templateUrl: './feed.component.html',
   styleUrl: './feed.component.css'
@@ -63,17 +63,17 @@ export class FeedComponent implements OnInit {
 
   readonly activeTab = this.feedService.activeTab;
 
-  // ── Community view toggle (mural vs feed) ─────────
-  readonly communityView = signal<CommunityView>('mural');
+  // ── Neighborhood view toggle (mural vs feed) ─────────
+  readonly neighborhoodView = signal<NeighborhoodView>('mural');
 
-  // ── Sectioned community feed ──────────────────────
+  // ── Sectioned neighborhood feed ──────────────────────
   readonly heroItem = signal<FeedItemDto | null>(null);
-  readonly sections = signal<CommunitySectionDto[]>([]);
+  readonly sections = signal<NeighborhoodSectionDto[]>([]);
 
-  // ── Flat community feed ───────────────────────────
-  readonly communityFeedItems = signal<FeedItemDto[]>([]);
-  readonly communityFeedTotal = signal(0);
-  readonly communityFeedPage = signal(0);
+  // ── Flat neighborhood feed ───────────────────────────
+  readonly neighborhoodFeedItems = signal<FeedItemDto[]>([]);
+  readonly neighborhoodFeedTotal = signal(0);
+  readonly neighborhoodFeedPage = signal(0);
 
   /** Get section metadata (icon, color, route) */
   sectionMeta(key: string) {
@@ -81,16 +81,16 @@ export class FeedComponent implements OnInit {
   }
 
   constructor() {
-    // React to location changes — reload community feed
+    // React to location changes — reload neighborhood feed
     effect(() => {
       const lat = this.locationService.latitude();
       const lon = this.locationService.longitude();
       const _radius = this.locationService.radiusKm();
-      if (this.activeTab() === 'community' && lat !== null && lon !== null) {
-        if (this.communityView() === 'mural') {
-          this.loadCommunitySections();
+      if (this.activeTab() === 'neighborhood' && lat !== null && lon !== null) {
+        if (this.neighborhoodView() === 'mural') {
+          this.loadNeighborhoodSections();
         } else {
-          this.loadCommunityFeed(0);
+          this.loadNeighborhoodFeed(0);
         }
       }
     });
@@ -108,18 +108,18 @@ export class FeedComponent implements OnInit {
     this.currentPage.set(0);
     this.heroItem.set(null);
     this.sections.set([]);
-    this.communityView.set('mural');
-    this.communityFeedItems.set([]);
-    this.communityFeedTotal.set(0);
-    this.communityFeedPage.set(0);
+    this.neighborhoodView.set('mural');
+    this.neighborhoodFeedItems.set([]);
+    this.neighborhoodFeedTotal.set(0);
+    this.neighborhoodFeedPage.set(0);
 
-    if (tab === 'community') {
+    if (tab === 'neighborhood') {
       if (this.locationService.hasLocation()) {
-        this.loadCommunitySections();
+        this.loadNeighborhoodSections();
       } else {
         this.locationService.requestBrowserLocation().then(() => {
           if (this.locationService.hasLocation()) {
-            this.loadCommunitySections();
+            this.loadNeighborhoodSections();
           }
         });
       }
@@ -129,8 +129,8 @@ export class FeedComponent implements OnInit {
   }
 
   loadPage(page: number): void {
-    if (this.activeTab() === 'community') {
-      this.loadCommunitySections();
+    if (this.activeTab() === 'neighborhood') {
+      this.loadNeighborhoodSections();
       return;
     }
     this.loading.set(true);
@@ -168,43 +168,43 @@ export class FeedComponent implements OnInit {
     this.router.navigate([route], { queryParams: params });
   }
 
-  // ── Community View Toggle ────────────────────────────
+  // ── Neighborhood View Toggle ────────────────────────────
 
-  switchCommunityView(view: CommunityView): void {
-    if (view === this.communityView()) return;
-    this.communityView.set(view);
-    this.communityFeedItems.set([]);
-    this.communityFeedTotal.set(0);
-    this.communityFeedPage.set(0);
+  switchNeighborhoodView(view: NeighborhoodView): void {
+    if (view === this.neighborhoodView()) return;
+    this.neighborhoodView.set(view);
+    this.neighborhoodFeedItems.set([]);
+    this.neighborhoodFeedTotal.set(0);
+    this.neighborhoodFeedPage.set(0);
     this.heroItem.set(null);
     this.sections.set([]);
     if (this.locationService.hasLocation()) {
       if (view === 'feed') {
-        this.loadCommunityFeed(0);
+        this.loadNeighborhoodFeed(0);
       } else {
-        this.loadCommunitySections();
+        this.loadNeighborhoodSections();
       }
     }
   }
 
-  loadCommunityFeed(page: number): void {
+  loadNeighborhoodFeed(page: number): void {
     const lat = this.locationService.latitude();
     const lon = this.locationService.longitude();
     if (lat === null || lon === null) return;
     this.loading.set(true);
-    this.feedService.getCommunityFeed(lat, lon, page, this.pageSize, this.locationService.radiusKm()).subscribe({
+    this.feedService.getNeighborhoodFeed(lat, lon, page, this.pageSize, this.locationService.radiusKm()).subscribe({
       next: (result) => {
-        this.communityFeedItems.set(result.content);
-        this.communityFeedTotal.set(result.totalElements);
-        this.communityFeedPage.set(result.number);
+        this.neighborhoodFeedItems.set(result.content);
+        this.neighborhoodFeedTotal.set(result.totalElements);
+        this.neighborhoodFeedPage.set(result.number);
         this.loading.set(false);
       },
       error: () => { this.loading.set(false); }
     });
   }
 
-  onCommunityFeedPageChange(event: PageEvent): void {
-    this.loadCommunityFeed(event.pageIndex);
+  onNeighborhoodFeedPageChange(event: PageEvent): void {
+    this.loadNeighborhoodFeed(event.pageIndex);
   }
 
   openCreatePost(): void {
@@ -215,15 +215,15 @@ export class FeedComponent implements OnInit {
     this.bottomSheet.open(AlertCreateComponent);
   }
 
-  // ── Community Sections ──────────────────────────────
+  // ── Neighborhood Sections ──────────────────────────────
 
-  private loadCommunitySections(): void {
+  private loadNeighborhoodSections(): void {
     const lat = this.locationService.latitude();
     const lon = this.locationService.longitude();
     if (lat === null || lon === null) return;
 
     this.loading.set(true);
-    this.feedService.getCommunitySections(lat, lon, this.locationService.radiusKm()).subscribe({
+    this.feedService.getNeighborhoodSections(lat, lon, this.locationService.radiusKm()).subscribe({
       next: (result) => {
         this.heroItem.set(result.hero);
         this.sections.set(result.sections);

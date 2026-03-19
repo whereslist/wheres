@@ -93,8 +93,8 @@ mat-paginator {
   background: transparent;
 }
 
-/* ── Community view toggle (Mural / Feed) ── */
-.community-view-toggle {
+/* ── Neighborhood view toggle (Mural / Feed) ── */
+.neighborhood-view-toggle {
   display: flex;
   gap: 4px;
   background: var(--mat-sys-surface-container, #f0f0f0);
@@ -135,8 +135,8 @@ mat-paginator {
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
-/* ── Community Discover ── */
-.community-discover {
+/* ── Neighborhood Discover ── */
+.neighborhood-discover {
   display: flex;
   flex-direction: column;
   gap: 28px;

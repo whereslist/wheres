@@ -99,7 +99,7 @@ public class CreateAnnouncementUseCase {
                 ownerAlias,
                 dto.title(),
                 dto.description(),
-                dto.announcementType() != null ? dto.announcementType() : AnnouncementType.COMMUNITY,
+                dto.announcementType() != null ? dto.announcementType() : AnnouncementType.NEIGHBORHOOD,
                 null,
                 place,
                 address,

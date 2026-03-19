@@ -7,7 +7,7 @@ import com.wheres.api.event.infrastructure.persistence.SpringDataEventRepository
 import com.wheres.api.favorite.domain.repository.FavoriteRepository;
 import com.wheres.api.feed.application.resolver.AliasPhotoResolver;
 import com.wheres.api.feed.domain.entity.FeedItem;
-import com.wheres.api.feed.domain.model.CommunityFeedContext;
+import com.wheres.api.feed.domain.model.NeighborhoodFeedContext;
 import com.wheres.api.feed.domain.model.FeedItemType;
 import com.wheres.api.follow.domain.entity.TargetType;
 import com.wheres.api.follow.domain.repository.FollowRepository;
@@ -40,7 +40,7 @@ import java.util.stream.Collectors;
  * in a 7-day window. Sorted by combined engagement score descending.
  */
 @Component
-public class TrendingFeedSource implements SectionedCommunityFeedSource {
+public class TrendingFeedSource implements SectionedNeighborhoodFeedSource {
 
     private static final int TRENDING_WINDOW_DAYS = 7;
 
@@ -91,7 +91,7 @@ public class TrendingFeedSource implements SectionedCommunityFeedSource {
     }
 
     @Override
-    public List<FeedItem> getItems(CommunityFeedContext context, int limit) {
+    public List<FeedItem> getItems(NeighborhoodFeedContext context, int limit) {
         double lat = context.latitude().doubleValue();
         double lon = context.longitude().doubleValue();
         double radius = context.radiusKm();

@@ -24,7 +24,7 @@ export interface SearchFilter {
   // Service-specific filters
   serviceMode?: 'REMOTE' | 'ON_SITE' | 'BOTH';
   // Announcement-specific filters
-  announcementType?: 'LOOKING_FOR' | 'OFFERING' | 'LOST_AND_FOUND' | 'COMMUNITY';
+  announcementType?: 'LOOKING_FOR' | 'OFFERING' | 'LOST_AND_FOUND' | 'NEIGHBORHOOD';
   // Price range (literal value, currency-specific)
   minPrice?: number;
   maxPrice?: number;

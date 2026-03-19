@@ -70,7 +70,7 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'alerts', title: 'Alerts',
-    loadComponent: () => import('./community-alert/feature/alerts-page/alerts-page.component').then(m => m.AlertsPageComponent),
+    loadComponent: () => import('./neighborhood-alert/feature/alerts-page/alerts-page.component').then(m => m.AlertsPageComponent),
     canActivate: [authGuard, locationRequiredGuard],
     data: { isPublic: true, layout: 'main' }
   },
@@ -169,7 +169,7 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'alert/:slug', title: 'Alert',
-    loadComponent: () => import('./community-alert/feature/alert-detail/alert-detail.component').then(m => m.AlertDetailComponent),
+    loadComponent: () => import('./neighborhood-alert/feature/alert-detail/alert-detail.component').then(m => m.AlertDetailComponent),
     canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },

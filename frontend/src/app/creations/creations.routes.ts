@@ -12,7 +12,7 @@ import { MyAnnouncementsComponent } from "./feature/my-announcements/my-announce
 import { AnnouncementEditComponent } from "../announcement/feature/announcement-edit/announcement-edit.component";
 import { EditServiceProviderComponent } from "../service-provider/feature/edit-service-provider/edit-service-provider.component";
 import { MyAlertsComponent } from "./feature/my-alerts/my-alerts.component";
-import { AlertEditComponent } from "../community-alert/feature/alert-edit/alert-edit.component";
+import { AlertEditComponent } from "../neighborhood-alert/feature/alert-edit/alert-edit.component";
 import { MyPostsComponent } from "./feature/my-posts/my-posts.component";
 
 export const CREATION_ROUTES: Routes = [

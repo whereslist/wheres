@@ -83,7 +83,7 @@ public class Announcement {
         this.ownerAlias = ownerAlias;
         this.title = title;
         this.description = description;
-        this.announcementType = announcementType != null ? announcementType : AnnouncementType.COMMUNITY;
+        this.announcementType = announcementType != null ? announcementType : AnnouncementType.NEIGHBORHOOD;
         this.status = status != null ? status : AnnouncementStatus.ACTIVE;
         this.place = place;
         this.address = address;

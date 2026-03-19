@@ -6,7 +6,7 @@ import com.wheres.api.event.infrastructure.mapper.EventMapper;
 import com.wheres.api.event.infrastructure.persistence.SpringDataEventRepository;
 import com.wheres.api.feed.application.resolver.AliasPhotoResolver;
 import com.wheres.api.feed.domain.entity.FeedItem;
-import com.wheres.api.feed.domain.model.CommunityFeedContext;
+import com.wheres.api.feed.domain.model.NeighborhoodFeedContext;
 import com.wheres.api.feed.domain.model.FeedItemType;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.product.infrastructure.mapper.ProductMapper;
@@ -31,7 +31,7 @@ import java.util.Map;
  * Items carry {@code evidenceTag="new"} and a relative-time detail.
  */
 @Component
-public class NewNearbyFeedSource implements SectionedCommunityFeedSource {
+public class NewNearbyFeedSource implements SectionedNeighborhoodFeedSource {
 
     private static final int FRESHNESS_DAYS = 3;
 
@@ -70,7 +70,7 @@ public class NewNearbyFeedSource implements SectionedCommunityFeedSource {
     }
 
     @Override
-    public List<FeedItem> getItems(CommunityFeedContext context, int limit) {
+    public List<FeedItem> getItems(NeighborhoodFeedContext context, int limit) {
         double lat = context.latitude().doubleValue();
         double lon = context.longitude().doubleValue();
         double radius = context.radiusKm();

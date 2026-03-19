@@ -322,7 +322,7 @@
       "searching": "Searching places...",
       "found": "places found",
       "noResults": "No places found for",
-      "explore": "Explore places in the community",
+      "explore": "Explore places in the neighborhood",
       "useSearch": "Use the search above to find places"
     },
     "events": {
@@ -330,7 +330,7 @@
       "searching": "Searching events...",
       "found": "events found",
       "noResults": "No events found for",
-      "explore": "Discover events in the community",
+      "explore": "Discover events in the neighborhood",
       "useSearch": "Use the search above to find events"
     },
     "persons": {
@@ -354,7 +354,7 @@
       "searching": "Searching services...",
       "found": "services found",
       "noResults": "No services found for",
-      "explore": "Explore services in the community",
+      "explore": "Explore services in the neighborhood",
       "useSearch": "Use the search above to find services"
     },
     "announcements": {
@@ -362,7 +362,7 @@
       "searching": "Searching announcements...",
       "found": "announcements found",
       "noResults": "No announcements found for",
-      "explore": "Explore announcements in the community",
+      "explore": "Explore announcements in the neighborhood",
       "useSearch": "Use the search above to find announcements"
     },
     "providers": {
@@ -370,7 +370,7 @@
       "searching": "Searching providers...",
       "found": "providers found",
       "noResults": "No providers found for",
-      "explore": "Explore providers in the community",
+      "explore": "Explore providers in the neighborhood",
       "useSearch": "Use the search above to find providers",
       "reviews": "reviews"
     },
@@ -429,7 +429,7 @@
       "following": "Following",
       "follow": "Follow",
       "followThisProfile": "people follow this profile",
-      "communityMember": "Wheres community member",
+      "neighborhoodMember": "Wheres neighborhood member",
       "openNow": "Open now",
       "closed": "Closed",
       "open": "Open",
@@ -618,7 +618,7 @@
       "noResults": "No alerts found",
       "clearFilters": "Clear filters",
       "empty": "No alerts yet",
-      "emptyHint": "Create alerts from the Community tab in the feed"
+      "emptyHint": "Create alerts from the Neighborhood tab in the feed"
     },
     "myPosts": {
       "title": "My Posts",
@@ -790,7 +790,7 @@
   },
   "createAnnouncement": {
     "title": "Create announcement",
-    "subtitle": "Share your announcement with the community.",
+    "subtitle": "Share your announcement with the neighborhood.",
     "successMessage": "Announcement created successfully.",
     "errorMessage": "Failed to create announcement."
   },
@@ -801,7 +801,7 @@
       "description": "Description (optional)",
       "expiresAt": "Expires at",
       "location": "Location",
-      "locationPlaceholder": "Type how this location should be shown to the community",
+      "locationPlaceholder": "Type how this location should be shown to the neighborhood",
       "selectValidLocation": "Select an existing place or provide country, state, and a point on the map.",
       "contactPhone": "Contact phone",
       "contactEmail": "Contact email",
@@ -812,7 +812,7 @@
       "looking_for": "Looking for",
       "offering": "Offering",
       "lost_and_found": "Lost & Found",
-      "community": "Community"
+      "neighborhood": "Neighborhood"
     },
     "status": {
       "active": "Active",
@@ -859,7 +859,7 @@
     "country": "Country",
     "state": "State",
     "location": "Location",
-    "locationPlaceholder": "Type how this location should be shown to the community",
+    "locationPlaceholder": "Type how this location should be shown to the neighborhood",
     "locationHint": "Select country and state, click on the map, and type how it should be shown",
     "findOnMap": "Find on map",
     "selectValidLocation": "Select an existing place or provide country, state, and a point on the map.",
@@ -883,7 +883,7 @@
     "country": "Country",
     "state": "State",
     "eventLocation": "Event location",
-    "locationPlaceholder": "Type how this location should be shown to the community",
+    "locationPlaceholder": "Type how this location should be shown to the neighborhood",
     "selectValidLocation": "Select an existing place or provide country, state, and a point on the map.",
     "startDate": "Start date",
     "endDate": "End date (Optional)",
@@ -1375,12 +1375,12 @@
     "title": "Feed",
     "tabs": {
       "following": "Following",
-      "community": "Community"
+      "neighborhood": "Neighborhood"
     },
     "emptyTitle": "Nothing here yet",
     "emptyHint": "Follow or favorite people, places and events to see their activity.",
     "exploreCta": "Explore",
-    "community": {
+    "neighborhood": {
       "locating": "Finding your location...",
       "noGeolocation": "Your browser does not support geolocation.",
       "locationDenied": "Location access denied",
@@ -1400,7 +1400,7 @@
       "PLACE": "Place",
       "REVIEW": "Review",
       "AGENDA_ITEM": "Agenda",
-      "COMMUNITY_ALERT": "Alert",
+      "NEIGHBORHOOD_ALERT": "Alert",
       "POST": "Post"
     },
     "activity": {
@@ -1411,7 +1411,7 @@
       "PLACE": "is a nearby place",
       "REVIEW": "left a review",
       "AGENDA_ITEM": "added to agenda",
-      "COMMUNITY_ALERT": "issued an alert",
+      "NEIGHBORHOOD_ALERT": "issued an alert",
       "POST": "posted"
     },
     "view": {
@@ -1422,7 +1422,7 @@
       "PLACE": "View place",
       "REVIEW": "View review",
       "AGENDA_ITEM": "View details",
-      "COMMUNITY_ALERT": "View alert",
+      "NEIGHBORHOOD_ALERT": "View alert",
       "POST": "View post"
     },
     "section": {
@@ -1630,7 +1630,7 @@
       "about": "About you",
       "tags": "Specialties",
       "location": "Location",
-      "locationPlaceholder": "Type how this location should be shown to the community",
+      "locationPlaceholder": "Type how this location should be shown to the neighborhood",
       "selectValidLocation": "Enter how the location should be shown and select a point on the map.",
       "selectCategory": "Select a valid category.",
       "contactPhone": "Phone / WhatsApp",

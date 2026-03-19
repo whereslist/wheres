@@ -35,7 +35,7 @@ public interface SpringDataProductRepository extends JpaRepository<ProductEntity
             @Param("aliasNames") Set<String> aliasNames, Pageable pageable);
 
     /**
-     * Community feed: finds active products within a geographic radius using the Haversine formula.
+     * Neighborhood feed: finds active products within a geographic radius using the Haversine formula.
      * Falls back to the product's place address when the product has no direct address.
      */
     @Query(nativeQuery = true, value = """

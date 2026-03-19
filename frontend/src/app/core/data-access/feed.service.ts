@@ -3,9 +3,9 @@ import { inject, Injectable, signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { PageModel } from '../../shared/data-access/page.model';
-import { FeedItemDto, CommunitySectionsDto } from './model/feed-item.dto';
+import { FeedItemDto, NeighborhoodSectionsDto } from './model/feed-item.dto';
 
-export type FeedTab = 'following' | 'community';
+export type FeedTab = 'following' | 'neighborhood';
 
 @Injectable({ providedIn: 'root' })
 export class FeedService {
@@ -22,7 +22,7 @@ export class FeedService {
     );
   }
 
-  getCommunityFeed(
+  getNeighborhoodFeed(
     lat: number, lon: number,
     page: number, size: number,
     radiusKm?: number, maxAgeDays?: number
@@ -35,21 +35,21 @@ export class FeedService {
     if (radiusKm) params = params.set('radiusKm', radiusKm.toString());
     if (maxAgeDays) params = params.set('maxAgeDays', maxAgeDays.toString());
     return this.http.get<PageModel<FeedItemDto>>(
-      `${this.url}/auth/feed/community`, { params }
+      `${this.url}/auth/feed/neighborhood`, { params }
     );
   }
 
-  getCommunitySections(
+  getNeighborhoodSections(
     lat: number, lon: number,
     radiusKm?: number, maxAgeDays?: number
-  ): Observable<CommunitySectionsDto> {
+  ): Observable<NeighborhoodSectionsDto> {
     let params = new HttpParams()
       .set('lat', lat.toString())
       .set('lon', lon.toString());
     if (radiusKm) params = params.set('radiusKm', radiusKm.toString());
     if (maxAgeDays) params = params.set('maxAgeDays', maxAgeDays.toString());
-    return this.http.get<CommunitySectionsDto>(
-      `${this.url}/auth/feed/community/sections`, { params }
+    return this.http.get<NeighborhoodSectionsDto>(
+      `${this.url}/auth/feed/neighborhood/sections`, { params }
     );
   }
 }

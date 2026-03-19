@@ -6,7 +6,7 @@ import com.wheres.api.event.infrastructure.mapper.EventMapper;
 import com.wheres.api.event.infrastructure.persistence.SpringDataEventRepository;
 import com.wheres.api.feed.application.resolver.AliasPhotoResolver;
 import com.wheres.api.feed.domain.entity.FeedItem;
-import com.wheres.api.feed.domain.model.CommunityFeedContext;
+import com.wheres.api.feed.domain.model.NeighborhoodFeedContext;
 import com.wheres.api.feed.domain.model.FeedItemType;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.infrastructure.mapper.PlaceMapper;
@@ -31,7 +31,7 @@ import java.util.ResourceBundle;
  * Each item carries {@code isLive=true} and {@code evidenceTag="happening_now"}.
  */
 @Component
-public class HappeningNowFeedSource implements SectionedCommunityFeedSource {
+public class HappeningNowFeedSource implements SectionedNeighborhoodFeedSource {
 
     private final SpringDataEventRepository eventRepository;
     private final SpringDataPlaceRepository placeRepository;
@@ -62,7 +62,7 @@ public class HappeningNowFeedSource implements SectionedCommunityFeedSource {
     }
 
     @Override
-    public List<FeedItem> getItems(CommunityFeedContext context, int limit) {
+    public List<FeedItem> getItems(NeighborhoodFeedContext context, int limit) {
         // 1. Collect filtered domain objects
         List<Event> happeningEvents = eventRepository.findNearbyPublished(
                 context.latitude().doubleValue(),

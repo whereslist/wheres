@@ -1,6 +1,6 @@
 import { NewAddressDto } from '../../../address/data-access/model/new-address.dto';
 
-export type AnnouncementType = 'LOOKING_FOR' | 'OFFERING' | 'LOST_AND_FOUND' | 'COMMUNITY';
+export type AnnouncementType = 'LOOKING_FOR' | 'OFFERING' | 'LOST_AND_FOUND' | 'NEIGHBORHOOD';
 export type AnnouncementStatus = 'ACTIVE' | 'RESOLVED' | 'EXPIRED';
 export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT';
 

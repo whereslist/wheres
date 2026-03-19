@@ -9,7 +9,7 @@ import { SharedAccountService } from "../../../account/data-access/shared-accoun
 import { FeedService } from '../../data-access/feed.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
-import { AlertNearbyWidgetComponent } from '../../../community-alert/ui/alert-nearby-widget/alert-nearby-widget.component';
+import { AlertNearbyWidgetComponent } from '../../../neighborhood-alert/ui/alert-nearby-widget/alert-nearby-widget.component';
 
 @Component({
   selector: 'app-right-sidebar',
@@ -37,8 +37,8 @@ export class RightSidebarComponent {
     return this.router.url === '/feed' || this.router.url.startsWith('/feed?') || this.router.url.startsWith('/feed#');
   }
 
-  get isOnCommunityFeed(): boolean {
-    return this.isOnFeed && this.feedService.activeTab() === 'community';
+  get isOnNeighborhoodFeed(): boolean {
+    return this.isOnFeed && this.feedService.activeTab() === 'neighborhood';
   }
 
   sidebarItems: ButtonConfigModel[] = [

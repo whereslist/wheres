@@ -114,7 +114,7 @@
     color: #e65100;
 }
 
-.type-badge[data-type="COMMUNITY"] {
+.type-badge[data-type="NEIGHBORHOOD"] {
     background: var(--brand-orange-bg);
     color: var(--brand-orange-dark);
 }

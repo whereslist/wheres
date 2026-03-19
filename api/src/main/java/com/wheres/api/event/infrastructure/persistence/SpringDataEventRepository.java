@@ -202,7 +202,7 @@ public interface SpringDataEventRepository extends JpaRepository<EventEntity, UU
     List<Object[]> findPhotoUrlsByAliasNameIn(@Param("aliasNames") Collection<String> aliasNames);
 
     /**
-     * Community feed: finds published/ongoing events within a geographic radius using the Haversine formula.
+     * Neighborhood feed: finds published/ongoing events within a geographic radius using the Haversine formula.
      * Falls back to the event's place address when the event has no direct address.
      */
     @Query(nativeQuery = true, value = """

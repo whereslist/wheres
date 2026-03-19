@@ -52,7 +52,7 @@ public class AnnouncementEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "announcement_type", nullable = false, length = 20)
-    private AnnouncementType announcementType = AnnouncementType.COMMUNITY;
+    private AnnouncementType announcementType = AnnouncementType.NEIGHBORHOOD;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)

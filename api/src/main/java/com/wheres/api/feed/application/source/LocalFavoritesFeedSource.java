@@ -3,7 +3,7 @@ package com.wheres.api.feed.application.source;
 import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.feed.application.resolver.AliasPhotoResolver;
 import com.wheres.api.feed.domain.entity.FeedItem;
-import com.wheres.api.feed.domain.model.CommunityFeedContext;
+import com.wheres.api.feed.domain.model.NeighborhoodFeedContext;
 import com.wheres.api.feed.domain.model.FeedItemType;
 import com.wheres.api.follow.domain.entity.TargetType;
 import com.wheres.api.follow.domain.repository.FollowRepository;
@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
  * Shows the best-rated, most-followed establishments in the area.
  */
 @Component
-public class LocalFavoritesFeedSource implements SectionedCommunityFeedSource {
+public class LocalFavoritesFeedSource implements SectionedNeighborhoodFeedSource {
 
     private final SpringDataPlaceRepository placeRepository;
     private final PlaceMapper placeMapper;
@@ -54,7 +54,7 @@ public class LocalFavoritesFeedSource implements SectionedCommunityFeedSource {
     }
 
     @Override
-    public List<FeedItem> getItems(CommunityFeedContext context, int limit) {
+    public List<FeedItem> getItems(NeighborhoodFeedContext context, int limit) {
         // 1. Fetch nearby places
         List<Place> places = placeRepository.findNearby(
                 context.latitude().doubleValue(),

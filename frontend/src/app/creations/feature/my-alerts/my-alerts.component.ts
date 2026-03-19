@@ -7,8 +7,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
-import { CommunityAlertService } from '../../../community-alert/data-access/community-alert.service';
-import { CommunityAlertDto } from '../../../community-alert/data-access/model/community-alert.model';
+import { NeighborhoodAlertService } from '../../../neighborhood-alert/data-access/neighborhood-alert.service';
+import { NeighborhoodAlertDto } from '../../../neighborhood-alert/data-access/model/neighborhood-alert.model';
 
 const CATEGORY_COLOR: Record<string, string> = {
   EMERGENCY: '#f44336',
@@ -35,12 +35,12 @@ const TYPE_ICON: Record<string, string> = {
 })
 export class MyAlertsComponent implements OnInit {
 
-  private readonly alertService = inject(CommunityAlertService);
+  private readonly alertService = inject(NeighborhoodAlertService);
   private readonly navigationService = inject(NavigationService);
   private readonly translate = inject(TranslateService);
 
-  alerts: CommunityAlertDto[] = [];
-  filtered: CommunityAlertDto[] = [];
+  alerts: NeighborhoodAlertDto[] = [];
+  filtered: NeighborhoodAlertDto[] = [];
   isLoading = true;
   filterStatus: 'all' | 'active' | 'expired' | 'dismissed' = 'all';
 
@@ -68,11 +68,11 @@ export class MyAlertsComponent implements OnInit {
     this.updateFiltered();
   }
 
-  onCardClick(alert: CommunityAlertDto): void {
+  onCardClick(alert: NeighborhoodAlertDto): void {
     this.navigationService.navigate('/alert', alert.slug);
   }
 
-  onEditClick(alert: CommunityAlertDto): void {
+  onEditClick(alert: NeighborhoodAlertDto): void {
     this.navigationService.navigate('/my-creations', 'alerts', alert.slug);
   }
 

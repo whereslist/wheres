@@ -216,7 +216,7 @@ public class DevPostInitializer implements CommandLineRunner {
                     daysAgo(1));
         }
 
-        // John Doe — community post
+        // John Doe — neighborhood post
         if (johndoeAccount != null) {
             created += createPost(johndoeAccount.getId(),
                     "post-johndoe-queens01",

@@ -7,7 +7,7 @@ import { getEntityColor, getEntityGradient } from '../../../shared/util/entity-s
 
 /**
  * Featured/hero search result card for the primary result.
- * Community-forward design: no CTA buttons, social signals, warm palette.
+ * Neighborhood-forward design: no CTA buttons, social signals, warm palette.
  */
 @Component({
   selector: 'app-search-featured-result-card',

@@ -45,7 +45,7 @@ export class AnnouncementSearchCardComponent {
     }
 
     get typeKey(): string {
-        return 'announcement.type.' + (this.announcementType?.toLowerCase() ?? 'community');
+        return 'announcement.type.' + (this.announcementType?.toLowerCase() ?? 'neighborhood');
     }
 
     get typeBadgeClass(): string {
@@ -53,8 +53,8 @@ export class AnnouncementSearchCardComponent {
             case 'OFFERING': return 'badge-offering';
             case 'LOOKING_FOR': return 'badge-looking-for';
             case 'LOST_AND_FOUND': return 'badge-lost-and-found';
-            case 'COMMUNITY': return 'badge-community';
-            default: return 'badge-community';
+            case 'NEIGHBORHOOD': return 'badge-neighborhood';
+            default: return 'badge-neighborhood';
         }
     }
 
