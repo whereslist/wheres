@@ -103,6 +103,10 @@
     "gallery": {
       "title": "Gallery"
     },
+    "posts": {
+      "title": "Posts",
+      "loadMore": "Load more posts"
+    },
     "teeth": {
       "Review": "Reviews",
       "Event": "Events",
@@ -516,7 +520,8 @@
       "myServices": "My Services",
       "myAnnouncements": "My Announcements",
       "myServiceProvider": "My Service Provider Profile",
-      "myAlerts": "My Alerts"
+      "myAlerts": "My Alerts",
+      "myPosts": "My Posts"
     },
     "status": {
       "active": "Active",
@@ -614,6 +619,15 @@
       "clearFilters": "Clear filters",
       "empty": "No alerts yet",
       "emptyHint": "Create alerts from the Community tab in the feed"
+    },
+    "myPosts": {
+      "title": "My Posts",
+      "loading": "Loading...",
+      "post": "post",
+      "posts": "posts",
+      "new": "New post",
+      "empty": "No posts yet",
+      "emptyHint": "Share what's happening around you."
     }
   },
   "editPlace": {
@@ -1386,7 +1400,8 @@
       "PLACE": "Place",
       "REVIEW": "Review",
       "AGENDA_ITEM": "Agenda",
-      "COMMUNITY_ALERT": "Alert"
+      "COMMUNITY_ALERT": "Alert",
+      "POST": "Post"
     },
     "activity": {
       "PRODUCT": "published an item",
@@ -1396,7 +1411,8 @@
       "PLACE": "is a nearby place",
       "REVIEW": "left a review",
       "AGENDA_ITEM": "added to agenda",
-      "COMMUNITY_ALERT": "issued an alert"
+      "COMMUNITY_ALERT": "issued an alert",
+      "POST": "posted"
     },
     "view": {
       "PRODUCT": "View item",
@@ -1406,7 +1422,8 @@
       "PLACE": "View place",
       "REVIEW": "View review",
       "AGENDA_ITEM": "View details",
-      "COMMUNITY_ALERT": "View alert"
+      "COMMUNITY_ALERT": "View alert",
+      "POST": "View post"
     },
     "section": {
       "EVENT": "Events nearby",
@@ -1416,6 +1433,7 @@
       "PLACE": "Places nearby",
       "REVIEW": "Reviews nearby",
       "AGENDA_ITEM": "Agenda nearby",
+      "POST": "Posts nearby",
       "happening_now": "Happening now",
       "new_nearby": "What's new",
       "trending": "Trending",
@@ -1437,6 +1455,33 @@
       "hours": "{{count}}h",
       "days": "{{count}}d"
     }
+  },
+  "post": {
+    "create": {
+      "title": "New post",
+      "placeholder": "What's happening around you?",
+      "submit": "Post",
+      "fab": "New post"
+    },
+    "detail": {
+      "title": "Post"
+    },
+    "audience": {
+      "NEIGHBORHOOD": "Neighborhood",
+      "FOLLOWERS": "Followers"
+    },
+    "comment": {
+      "placeholder": "Write a comment...",
+      "loadMore": "Load more comments"
+    },
+    "success": {
+      "create": "Post published!"
+    },
+    "error": {
+      "create": "Could not publish post. Try again."
+    },
+    "notFound": "Post not found",
+    "back": "Go back"
   },
   "alert": {
     "type": {

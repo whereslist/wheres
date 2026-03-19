@@ -20,6 +20,9 @@ import com.wheres.api.announcementDocument.domain.repository.AnnouncementDocumen
 import com.wheres.api.serviceProviderDocument.application.usecase.IndexServiceProviderUseCase;
 import com.wheres.api.serviceProvider.domain.entity.ServiceProvider;
 import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
+import com.wheres.api.post.domain.entity.Post;
+import com.wheres.api.post.domain.repository.PostRepository;
+import com.wheres.api.postDocument.domain.repository.PostDocumentRepository;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.repository.ServiceRepository;
 import com.wheres.api.serviceDocument.domain.repository.ServiceDocumentRepository;
@@ -63,6 +66,8 @@ public class ElasticsearchDevInitializer {
     private final AnnouncementDocumentRepository announcementDocumentRepository;
     private final ServiceProviderRepository serviceProviderRepository;
     private final IndexServiceProviderUseCase indexServiceProviderUseCase;
+    private final PostRepository postRepository;
+    private final PostDocumentRepository postDocumentRepository;
 
     public ElasticsearchDevInitializer(ElasticsearchOperations elasticsearchOperations,
                                        PersonRepository personRepository,
@@ -79,7 +84,9 @@ public class ElasticsearchDevInitializer {
                                        AnnouncementRepository announcementRepository,
                                        AnnouncementDocumentRepository announcementDocumentRepository,
                                        ServiceProviderRepository serviceProviderRepository,
-                                       IndexServiceProviderUseCase indexServiceProviderUseCase) {
+                                       IndexServiceProviderUseCase indexServiceProviderUseCase,
+                                       PostRepository postRepository,
+                                       PostDocumentRepository postDocumentRepository) {
         this.elasticsearchOperations = elasticsearchOperations;
         this.mappingContext = elasticsearchOperations.getElasticsearchConverter().getMappingContext();
         this.personRepository = personRepository;
@@ -97,6 +104,8 @@ public class ElasticsearchDevInitializer {
         this.announcementDocumentRepository = announcementDocumentRepository;
         this.serviceProviderRepository = serviceProviderRepository;
         this.indexServiceProviderUseCase = indexServiceProviderUseCase;
+        this.postRepository = postRepository;
+        this.postDocumentRepository = postDocumentRepository;
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -191,6 +200,12 @@ public class ElasticsearchDevInitializer {
         if (!serviceProvidersFromDb.isEmpty()) {
             serviceProvidersFromDb.forEach(indexServiceProviderUseCase::execute);
             logger.info("{} ServiceProvider entities were synchronized to Elasticsearch.", serviceProvidersFromDb.size());
+        }
+
+        List<Post> postsFromDb = postRepository.findAll();
+        if (!postsFromDb.isEmpty()) {
+            postsFromDb.forEach(postDocumentRepository::save);
+            logger.info("{} Post entities were synchronized to Elasticsearch.", postsFromDb.size());
         }
 
         logger.info("Data synchronization for Elasticsearch completed.");

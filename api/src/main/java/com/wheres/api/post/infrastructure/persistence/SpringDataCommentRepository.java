@@ -1,0 +1,20 @@
+package com.wheres.api.post.infrastructure.persistence;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface SpringDataCommentRepository extends JpaRepository<CommentEntity, UUID> {
+
+    @EntityGraph(attributePaths = {"ownerAlias"})
+    Page<CommentEntity> findByPostIdOrderByCreatedAtAsc(UUID postId, Pageable pageable);
+
+    @EntityGraph(attributePaths = {"ownerAlias"})
+    Optional<CommentEntity> findById(UUID id);
+
+    long countByPostId(UUID postId);
+}

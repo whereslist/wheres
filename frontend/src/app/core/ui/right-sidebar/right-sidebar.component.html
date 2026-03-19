@@ -1,7 +1,7 @@
 <div class="right-sidebar-container" [class.collapsed]="(isSidebarCollapsed$ | async) ?? false">
 
-  <!-- Nearby alerts widget — only on /feed -->
-  @if (!(isSidebarCollapsed$ | async) && isOnFeed) {
+  <!-- Nearby alerts widget — only on community/neighborhood tab -->
+  @if (!(isSidebarCollapsed$ | async) && isOnCommunityFeed) {
   <app-alert-nearby-widget />
   }
 

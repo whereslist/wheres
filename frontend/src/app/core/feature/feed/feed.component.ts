@@ -12,11 +12,11 @@ import { FeedItemCardComponent } from '../../ui/feed-item-card/feed-item-card.co
 import { CommunityCardComponent } from '../../ui/community-card/community-card.component';
 import { CommunityHeroCardComponent } from '../../ui/community-hero-card/community-hero-card.component';
 import { FeedItemDto, CommunitySectionDto } from '../../data-access/model/feed-item.dto';
+import { FeedTab } from '../../data-access/feed.service';
 import { PageModel } from '../../../shared/data-access/page.model';
 import { LocationService } from '../../../shared/data-access/location.service';
 import { AlertCreateComponent } from '../../../community-alert/feature/alert-create/alert-create.component';
 
-export type FeedTab = 'following' | 'community';
 export type CommunityView = 'mural' | 'feed';
 
 /** Section metadata for rendering icons and routes */
@@ -61,7 +61,7 @@ export class FeedComponent implements OnInit {
   readonly totalElements = signal(0);
   readonly currentPage = signal(0);
 
-  readonly activeTab = signal<FeedTab>('following');
+  readonly activeTab = this.feedService.activeTab;
 
   // ── Community view toggle (mural vs feed) ─────────
   readonly communityView = signal<CommunityView>('mural');
@@ -205,6 +205,10 @@ export class FeedComponent implements OnInit {
 
   onCommunityFeedPageChange(event: PageEvent): void {
     this.loadCommunityFeed(event.pageIndex);
+  }
+
+  openCreatePost(): void {
+    this.router.navigate(['/create/post']);
   }
 
   openCreateAlert(): void {

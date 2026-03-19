@@ -28,6 +28,9 @@ import { EventSummary } from '../../../event/data-access/model/event.model';
 import { AnnouncementSummary } from '../../../announcement/data-access/model/announcement.model';
 import { AnnouncementCardComponent } from '../../../announcement/ui/announcement-card/announcement-card.component';
 import { EventCardComponent } from '../../../event/ui/event-card/event-card.component';
+import { PostService } from '../../../post/data-access/post.service';
+import { PostSummary } from '../../../post/data-access/model/post.model';
+import { PostCardComponent } from '../../../post/ui/post-card/post-card.component';
 import { TranslateModule } from "@ngx-translate/core";
 import { MatIconModule } from '@angular/material/icon';
 import { PlaceSearchResult } from '../../../place/data-access/place.service';
@@ -41,6 +44,7 @@ import { PlaceSearchResult } from '../../../place/data-access/place.service';
     EventCardComponent,
     ServiceCardComponent,
     AnnouncementCardComponent,
+    PostCardComponent,
     TranslateModule,
     MatIconModule,
     RouterLink,
@@ -60,12 +64,19 @@ export class ProfilePersonComponent implements OnInit {
   private serviceApi = inject(ServiceApiService);
   private announcementService = inject(AnnouncementService);
   private eventService = inject(EventService);
+  private postService = inject(PostService);
   private searchService = inject(SearchService);
   private destroyRef = inject(DestroyRef);
   private route = inject(ActivatedRoute);
   public ProfileTooth = ProfileTooth;
 
   personAliasName: string | null = null;
+
+  posts = signal<PostSummary[]>([]);
+  isLoadingPosts = signal<boolean>(false);
+  hasMorePosts = signal<boolean>(true);
+  private postsPage = 0;
+
   hasLoadedAgenda = signal<boolean>(false);
   isLoadingAgenda = signal<boolean>(false);
   agendaItems = signal<AgendaEntry[]>([]);
@@ -144,12 +155,30 @@ export class ProfilePersonComponent implements OnInit {
       const aliasName = this.route.snapshot.paramMap.get('aliasName');
       if (!aliasName) return;
       this.personAliasName = aliasName;
+      this.posts.set([]);
+      this.postsPage = 0;
+      this.hasMorePosts.set(true);
       this.hasLoadedAgenda.set(false);
       this.agendaItems.set([]);
       this.showHistory.set(false);
       this.hasLoadedHistory.set(false);
       this.historyItems.set([]);
       this.profileState.loadProfile(aliasName, this.fetchData);
+      this.loadPosts();
+    });
+  }
+
+  loadPosts(): void {
+    if (!this.personAliasName || this.isLoadingPosts()) return;
+    this.isLoadingPosts.set(true);
+    this.postService.getByOwner(this.personAliasName, this.postsPage, 5).subscribe({
+      next: (page) => {
+        this.posts.update(list => [...list, ...page.content]);
+        this.hasMorePosts.set(!page.last);
+        this.postsPage++;
+        this.isLoadingPosts.set(false);
+      },
+      error: () => this.isLoadingPosts.set(false)
     });
   }
 

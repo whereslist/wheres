@@ -108,7 +108,6 @@
 
 .widget-divider {
   height: 1px;
-  background: var(--mat-sys-outline-variant, #e0e0e0);
   width: 100%;
   margin: 4px 0;
 }

@@ -103,6 +103,10 @@
     "gallery": {
       "title": "Galeria"
     },
+    "posts": {
+      "title": "Posts",
+      "loadMore": "Carregar mais posts"
+    },
     "teeth": {
       "Review": "Avaliações",
       "Event": "Eventos",
@@ -518,7 +522,8 @@
       "myServices": "Meus Serviços",
       "myAnnouncements": "Meus Anúncios",
       "myServiceProvider": "Meu Perfil de Prestador de Serviços",
-      "myAlerts": "Meus Alertas"
+      "myAlerts": "Meus Alertas",
+      "myPosts": "Meus Posts"
     },
     "status": {
       "active": "Ativo",
@@ -616,6 +621,15 @@
       "clearFilters": "Limpar filtros",
       "empty": "Nenhum alerta ainda",
       "emptyHint": "Crie alertas pela aba Community do feed"
+    },
+    "myPosts": {
+      "title": "Meus Posts",
+      "loading": "Carregando...",
+      "post": "post",
+      "posts": "posts",
+      "new": "Novo post",
+      "empty": "Nenhum post ainda",
+      "emptyHint": "Compartilhe o que está acontecendo ao seu redor."
     }
   },
   "editPlace": {
@@ -1388,7 +1402,8 @@
       "PLACE": "Lugar",
       "REVIEW": "Avaliação",
       "AGENDA_ITEM": "Agenda",
-      "COMMUNITY_ALERT": "Alerta"
+      "COMMUNITY_ALERT": "Alerta",
+      "POST": "Post"
     },
     "activity": {
       "PRODUCT": "publicou um item",
@@ -1398,7 +1413,8 @@
       "PLACE": "é um lugar por perto",
       "REVIEW": "deixou uma avaliação",
       "AGENDA_ITEM": "adicionou à sua agenda",
-      "COMMUNITY_ALERT": "emitiu um alerta"
+      "COMMUNITY_ALERT": "emitiu um alerta",
+      "POST": "publicou"
     },
     "view": {
       "PRODUCT": "Ver item",
@@ -1408,7 +1424,8 @@
       "PLACE": "Ver lugar",
       "REVIEW": "Ver avaliação",
       "AGENDA_ITEM": "Ver detalhes",
-      "COMMUNITY_ALERT": "Ver alerta"
+      "COMMUNITY_ALERT": "Ver alerta",
+      "POST": "Ver post"
     },
     "section": {
       "EVENT": "Eventos por perto",
@@ -1418,6 +1435,7 @@
       "PLACE": "Lugares por perto",
       "REVIEW": "Avaliações por perto",
       "AGENDA_ITEM": "Itens na agenda por perto",
+      "POST": "Posts por perto",
       "happening_now": "Acontecendo agora",
       "new_nearby": "Novidades",
       "trending": "Em alta",
@@ -1439,6 +1457,33 @@
       "hours": "{{count}}h",
       "days": "{{count}}d"
     }
+  },
+  "post": {
+    "create": {
+      "title": "Novo post",
+      "placeholder": "O que está acontecendo ao seu redor?",
+      "submit": "Publicar",
+      "fab": "Novo post"
+    },
+    "detail": {
+      "title": "Post"
+    },
+    "audience": {
+      "NEIGHBORHOOD": "Vizinhança",
+      "FOLLOWERS": "Seguidores"
+    },
+    "comment": {
+      "placeholder": "Escreva um comentário...",
+      "loadMore": "Carregar mais comentários"
+    },
+    "success": {
+      "create": "Post publicado!"
+    },
+    "error": {
+      "create": "Não foi possível publicar. Tente novamente."
+    },
+    "notFound": "Post não encontrado",
+    "back": "Voltar"
   },
   "alert": {
     "type": {

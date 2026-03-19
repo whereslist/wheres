@@ -64,25 +64,6 @@
   opacity: 0.5;
 }
 
-.type-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 20px;
-  border: 1.5px solid;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.type-badge mat-icon {
-  font-size: 14px;
-  width: 14px;
-  height: 14px;
-}
-
 /* ── Media body (Product / Service / Event / Agenda) ── */
 .post-media {
   width: 100%;
@@ -165,29 +146,46 @@
   height: 15px;
 }
 
-.post-cta {
+/* ── Post (social) body ── */
+.post-text-body {
+  padding: 2px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.post-text-content {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.post-inline-image {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.post-engagement {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  margin-top: 6px;
-  background: none;
-  border: none;
-  padding: 0;
+  gap: 4px;
   font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  align-self: flex-start;
-  transition: opacity 0.2s;
+  color: #888;
 }
 
-.post-cta:hover {
-  opacity: 0.7;
-}
-
-.post-cta mat-icon {
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
+.post-engagement mat-icon {
+  font-size: 15px;
+  width: 15px;
+  height: 15px;
 }
 
 /* ── Review body ── */

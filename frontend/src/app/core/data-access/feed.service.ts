@@ -1,15 +1,20 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { PageModel } from '../../shared/data-access/page.model';
 import { FeedItemDto, CommunitySectionsDto } from './model/feed-item.dto';
+
+export type FeedTab = 'following' | 'community';
 
 @Injectable({ providedIn: 'root' })
 export class FeedService {
 
   private readonly url = environment.BASE_URL;
   private readonly http = inject(HttpClient);
+
+  /** Active feed tab — shared across components */
+  readonly activeTab = signal<FeedTab>('following');
 
   getFeed(page: number, size: number): Observable<PageModel<FeedItemDto>> {
     return this.http.get<PageModel<FeedItemDto>>(

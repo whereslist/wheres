@@ -1,0 +1,149 @@
+<div class="post-page">
+    @if (isLoading()) {
+    <div class="loading-state">
+        <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+    </div>
+    } @else if (post()) {
+    <div class="post-detail">
+
+        <!-- Header -->
+        <div class="post-header">
+            <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'">
+            </app-button>
+            <span class="header-title">{{ 'post.detail.title' | translate }}</span>
+        </div>
+
+        <!-- Author row -->
+        <div class="author-row" (click)="navigateToAlias(post()!.ownerAliasName)">
+            <app-avatar [name]="post()!.ownerAliasName" [photoUrl]="post()!.ownerPhotoUrl" width="44px"
+                height="44px" borderRadius="50%" />
+            <div class="author-meta">
+                <span class="author-name">&amp;{{ post()!.ownerAliasName }}</span>
+                <span class="post-time">
+                    {{ 'post.audience.' + post()!.audienceType | translate }}
+                    <span class="dot">·</span>
+                    {{ timeAgo }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="post-content">
+            <p class="content-text">{{ post()!.content }}</p>
+        </div>
+
+        <!-- Mentions -->
+        @if (post()!.mentionedAliasNames.length) {
+        <div class="mentions-row">
+            @for (alias of post()!.mentionedAliasNames; track alias) {
+            <button class="mention-chip" (click)="navigateToAlias(alias); $event.stopPropagation()">
+                &amp;{{ alias }}
+            </button>
+            }
+        </div>
+        }
+
+        <!-- Photos -->
+        @if (post()!.photoUrls.length) {
+        <div class="photos-section">
+            <app-photo-gallery [photos]="post()!.photoUrls" [alt]="'Post photo'"
+                [startIndex]="activePhotoIndex()" (indexChange)="activePhotoIndex.set($event)">
+            </app-photo-gallery>
+        </div>
+        }
+
+        <!-- Place / Location -->
+        @if (post()!.placeName || post()!.addressFormatted) {
+        <div class="location-row">
+            <mat-icon>place</mat-icon>
+            <span>{{ post()!.placeName || post()!.addressFormatted }}</span>
+        </div>
+        }
+
+        <!-- Engagement bar -->
+        <div class="engagement-bar">
+            @if (isLoggedIn()) {
+            <button class="engagement-btn" [class.liked]="liked()" (click)="toggleLike()">
+                <mat-icon>{{ liked() ? 'favorite' : 'favorite_border' }}</mat-icon>
+                @if (likeCount() > 0) {
+                <span>{{ likeCount() }}</span>
+                }
+            </button>
+            } @else {
+            <div class="engagement-btn disabled">
+                <mat-icon>favorite_border</mat-icon>
+                @if (likeCount() > 0) {
+                <span>{{ likeCount() }}</span>
+                }
+            </div>
+            }
+            <div class="engagement-btn">
+                <mat-icon>chat_bubble_outline</mat-icon>
+                @if (post()!.commentCount > 0) {
+                <span>{{ post()!.commentCount }}</span>
+                }
+            </div>
+            @if (post()!.viewCount > 0) {
+            <div class="engagement-stat">
+                <mat-icon>visibility</mat-icon>
+                <span>{{ post()!.viewCount }}</span>
+            </div>
+            }
+        </div>
+
+        <!-- Comment input (only for authenticated users) -->
+        @if (isLoggedIn()) {
+        <div class="comment-input-row">
+            <input class="comment-input" [value]="commentText()" (input)="onCommentInput($event)"
+                [placeholder]="'post.comment.placeholder' | translate"
+                (keydown.enter)="submitComment()" maxlength="500" />
+            <button class="send-btn" [disabled]="!commentText().trim() || isSendingComment()"
+                (click)="submitComment()">
+                @if (isSendingComment()) {
+                <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
+                } @else {
+                <mat-icon>send</mat-icon>
+                }
+            </button>
+        </div>
+        }
+
+        <!-- Comments list -->
+        @if (comments().length) {
+        <div class="comments-section">
+            @for (comment of comments(); track comment.id) {
+            <div class="comment-item">
+                <app-avatar [name]="comment.ownerAliasName" [photoUrl]="comment.ownerPhotoUrl" width="32px"
+                    height="32px" borderRadius="50%" />
+                <div class="comment-body">
+                    <div class="comment-header">
+                        <button class="comment-alias"
+                            (click)="navigateToAlias(comment.ownerAliasName)">&amp;{{ comment.ownerAliasName }}</button>
+                        <span class="comment-time">{{ commentTimeAgo(comment.createdAt) }}</span>
+                    </div>
+                    <p class="comment-text">{{ comment.content }}</p>
+                </div>
+            </div>
+            }
+            @if (hasMoreComments) {
+            <button class="load-more-btn" (click)="loadMoreComments()" [disabled]="isLoadingComments()">
+                @if (isLoadingComments()) {
+                <mat-progress-spinner mode="indeterminate" diameter="20"></mat-progress-spinner>
+                } @else {
+                {{ 'post.comment.loadMore' | translate }}
+                }
+            </button>
+            }
+        </div>
+        }
+    </div>
+    } @else {
+    <div class="not-found">
+        <mat-icon>article</mat-icon>
+        <p>{{ 'post.notFound' | translate }}</p>
+        <button mat-flat-button color="primary" (click)="goBack()">
+            {{ 'post.back' | translate }}
+        </button>
+    </div>
+    }
+</div>

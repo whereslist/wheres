@@ -105,6 +105,11 @@
   </div>
   }
 
+  <!-- ── FAB: create post ── -->
+  <button class="post-fab" (click)="openCreatePost()" [attr.aria-label]="'post.create.fab' | translate">
+    <mat-icon>edit</mat-icon>
+  </button>
+
   <!-- ── FAB: create alert (community tab) ── -->
   @if (activeTab() === 'community' && locationService.hasLocation()) {
   <button class="alert-fab" (click)="openCreateAlert()" [attr.aria-label]="'alert.create.fab' | translate">

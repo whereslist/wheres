@@ -32,6 +32,7 @@ import { ServicesSearchComponent } from './search/feature/services-search/servic
 import { ServiceReviewsPageComponent } from './service/feature/service-reviews-page/service-reviews-page.component';
 import { AnnouncementDetailComponent } from './announcement/feature/announcement-detail/announcement-detail.component';
 import { AnnouncementsSearchComponent } from './search/feature/announcements-search/announcements-search.component';
+import { PostDetailComponent } from './post/feature/post-detail/post-detail.component';
 import { ProvidersSearchComponent } from './search/feature/providers-search/providers-search.component';
 
 export const APP_ROUTES: Routes = [
@@ -160,6 +161,10 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'a/:slug', title: 'Announcement', component: AnnouncementDetailComponent, canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: 'post/:slug', title: 'Post', component: PostDetailComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {

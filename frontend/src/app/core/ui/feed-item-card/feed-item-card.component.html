@@ -1,6 +1,6 @@
 <article class="post" (click)="navigate()">
 
-  <!-- ── Header (identical for ALL types) ── -->
+  <!-- ── Header ── -->
   <div class="post-header">
     <app-avatar [name]="item.ownerAliasName" [photoUrl]="item.ownerPhotoUrl" width="38px" height="38px"
       borderRadius="50%" />
@@ -12,10 +12,6 @@
         {{ timeAgo }}
       </span>
     </div>
-    <span class="type-badge" [style.color]="typeColor" [style.border-color]="typeColor">
-      <mat-icon>{{ typeIcon }}</mat-icon>
-      {{ 'feed.type.' + item.type | translate }}
-    </span>
   </div>
 
   <!-- ── Body: PRODUCT / SERVICE / EVENT — full media ── -->
@@ -49,6 +45,22 @@
   </div>
   }
 
+  <!-- ── Body: POST — text content + optional photo + engagement ── -->
+  @if (item.type === 'POST') {
+  <div class="post-text-body">
+    <p class="post-text-content">{{ item.title }}</p>
+    @if (item.thumbnailUrl) {
+    <img [src]="item.thumbnailUrl" [alt]="'Post photo'" class="post-inline-image" />
+    }
+    @if (item.recentEngagement != null && item.recentEngagement > 0) {
+    <span class="post-engagement">
+      <mat-icon>chat_bubble_outline</mat-icon>
+      {{ item.recentEngagement }}
+    </span>
+    }
+  </div>
+  }
+
   <!-- ── Body: AGENDA_ITEM — media + scheduled date ── -->
   @if (item.type === 'AGENDA_ITEM') {
   <div class="post-media">
@@ -62,7 +74,8 @@
   </div>
   }
 
-  <!-- ── Footer (identical for ALL types) ── -->
+  <!-- ── Footer (not shown for POST — body already has the content) ── -->
+  @if (item.type !== 'POST') {
   <div class="post-content">
     <p class="post-title">{{ item.title }}</p>
 
@@ -88,11 +101,7 @@
     item.currency)) {
     <p class="post-subtitle">{{ item.subtitle }}</p>
     }
-
-    <button class="post-cta" [style.color]="typeColor" (click)="navigate(); $event.stopPropagation()">
-      {{ 'feed.view.' + item.type | translate }}
-      <mat-icon>arrow_forward</mat-icon>
-    </button>
   </div>
+  }
 
 </article>

@@ -292,4 +292,22 @@
     }
   </div>
 
+  @if (posts().length > 0) {
+  <div postsContent class="profile-posts">
+    <div class="posts-header">
+      <span class="posts-title">{{ 'profile.posts.title' | translate }}</span>
+    </div>
+    <div class="posts-feed">
+      @for (post of posts(); track post.slug) {
+      <app-post-card [post]="post" [showAuthor]="false"></app-post-card>
+      }
+    </div>
+    @if (hasMorePosts()) {
+    <button class="posts-load-more" (click)="loadPosts()" [disabled]="isLoadingPosts()">
+      {{ 'profile.posts.loadMore' | translate }}
+    </button>
+    }
+  </div>
+  }
+
 </app-profile>

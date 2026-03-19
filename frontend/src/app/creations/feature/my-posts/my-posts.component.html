@@ -1,0 +1,74 @@
+<div class="list-page">
+    <header class="page-header">
+        <div class="header-top">
+            <button mat-icon-button class="back-button" (click)="goBack()">
+                <mat-icon>arrow_back</mat-icon>
+            </button>
+            <h1>{{ 'creation.myPosts.title' | translate }}</h1>
+        </div>
+        <p class="header-subtitle">
+            @if (isLoading) {
+            {{ 'creation.myPosts.loading' | translate }}
+            } @else {
+            {{ posts.length }} {{ posts.length === 1 ? ('creation.myPosts.post' | translate) :
+            ('creation.myPosts.posts' | translate) }}
+            }
+        </p>
+    </header>
+
+    @if (!isLoading && posts.length > 0) {
+    <div class="filters-bar">
+        <a mat-flat-button color="primary" routerLink="/create/post" class="new-btn">
+            <mat-icon>add</mat-icon>
+            {{ 'creation.myPosts.new' | translate }}
+        </a>
+    </div>
+    }
+
+    @if (isLoading) {
+    <div class="loading-container">
+        <mat-spinner diameter="48"></mat-spinner>
+    </div>
+    }
+
+    @if (!isLoading && posts.length === 0) {
+    <div class="empty-state">
+        <div class="empty-icon">
+            <mat-icon>article</mat-icon>
+        </div>
+        <h2>{{ 'creation.myPosts.empty' | translate }}</h2>
+        <p>{{ 'creation.myPosts.emptyHint' | translate }}</p>
+        <a mat-flat-button color="primary" routerLink="/create/post">
+            <mat-icon>add</mat-icon>
+            {{ 'creation.myPosts.new' | translate }}
+        </a>
+    </div>
+    }
+
+    @if (!isLoading && posts.length > 0) {
+    <div class="cards-list">
+        @for (post of posts; track post.slug) {
+        <div class="post-card" (click)="onCardClick(post)">
+            @if (post.photoUrl) {
+            <img class="card-thumb" [src]="post.photoUrl" alt="Post photo" />
+            }
+            <div class="card-body">
+                <p class="card-content">{{ post.contentPreview }}</p>
+                <div class="card-meta">
+                    <span class="audience-badge">
+                        <mat-icon>{{ post.audienceType === 'NEIGHBORHOOD' ? 'location_on' : 'group' }}</mat-icon>
+                        {{ 'post.audience.' + post.audienceType | translate }}
+                    </span>
+                    <span class="stat">
+                        <mat-icon>favorite</mat-icon> {{ post.reactionCount }}
+                    </span>
+                    <span class="stat">
+                        <mat-icon>chat_bubble_outline</mat-icon> {{ post.commentCount }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    }
+</div>

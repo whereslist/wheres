@@ -1,0 +1,63 @@
+<div class="composer">
+
+    <!-- Header -->
+    <div class="composer-header">
+        <app-button (action)="goBack()" [appearance]="'default'" [icon]="'close'" [style]="'icon'">
+        </app-button>
+        <span class="composer-title">{{ 'post.create.title' | translate }}</span>
+        <button class="submit-btn" [disabled]="!canSubmit" (click)="submit()">
+            @if (isSending()) {
+            <mat-progress-spinner mode="indeterminate" diameter="20"></mat-progress-spinner>
+            } @else {
+            {{ 'post.create.submit' | translate }}
+            }
+        </button>
+    </div>
+
+    <!-- Author row -->
+    <div class="composer-author">
+        <app-avatar [name]="aliasName()" [photoUrl]="aliasPhotoUrl()" width="40px" height="40px"
+            borderRadius="50%" />
+        <div class="author-info">
+            <span class="author-name">&amp;{{ aliasName() }}</span>
+            <button class="audience-chip" (click)="toggleAudience()">
+                <mat-icon>{{ audienceType() === 'NEIGHBORHOOD' ? 'location_on' : 'group' }}</mat-icon>
+                {{ 'post.audience.' + audienceType() | translate }}
+                <mat-icon class="chip-arrow">expand_more</mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <!-- Content area -->
+    <div class="composer-body">
+        <textarea class="content-input" [value]="content()" (input)="onContentInput($event)"
+            [placeholder]="'post.create.placeholder' | translate" [maxLength]="maxLength"
+            rows="6"></textarea>
+
+        <div class="char-counter" [class.near-limit]="charCount > maxLength * 0.9">
+            {{ charCount }}/{{ maxLength }}
+        </div>
+    </div>
+
+    <!-- Photo previews -->
+    @if (photoPreviews().length) {
+    <div class="photo-previews">
+        @for (url of photoPreviews(); track url; let i = $index) {
+        <div class="photo-preview">
+            <img [src]="url" alt="Photo" />
+            <button class="remove-photo" (click)="removePhoto(i)">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+        }
+    </div>
+    }
+
+    <!-- Toolbar -->
+    <div class="composer-toolbar">
+        <label class="toolbar-btn">
+            <mat-icon>photo_camera</mat-icon>
+            <input type="file" accept="image/*" multiple hidden (change)="onPhotoSelected($event)" />
+        </label>
+    </div>
+</div>

@@ -230,10 +230,41 @@ mat-paginator {
   }
 }
 
+/* ── Post FAB ── */
+.post-fab {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #5c6bc0;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(92, 107, 192, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  z-index: 100;
+}
+
+.post-fab:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(92, 107, 192, 0.5);
+}
+
+.post-fab mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
 /* ── Alert FAB ── */
 .alert-fab {
   position: fixed;
-  bottom: 80px;
+  bottom: 148px;
   right: 20px;
   width: 56px;
   height: 56px;

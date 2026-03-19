@@ -1,0 +1,41 @@
+<div class="post-card" (click)="navigateToPost()">
+
+  @if (showAuthor) {
+  <div class="post-author" (click)="navigateToAlias($event)">
+    <app-avatar [name]="post.ownerAliasName" [photoUrl]="post.ownerPhotoUrl" width="36px" height="36px"
+      borderRadius="50%" />
+    <div class="author-info">
+      <span class="author-name">&amp;{{ post.ownerAliasName }}</span>
+      <span class="post-time">{{ timeAgo }}</span>
+    </div>
+  </div>
+  } @else {
+  <div class="post-time-only">
+    <span class="post-time">{{ timeAgo }}</span>
+  </div>
+  }
+
+  <p class="post-text">{{ post.contentPreview }}</p>
+
+  @if (post.photoUrl) {
+  <div class="post-photo">
+    <img [src]="post.photoUrl" alt="Post" loading="lazy" />
+  </div>
+  }
+
+  <div class="post-stats">
+    @if (post.reactionCount > 0) {
+    <span class="stat">
+      <mat-icon>favorite</mat-icon>
+      {{ post.reactionCount }}
+    </span>
+    }
+    @if (post.commentCount > 0) {
+    <span class="stat">
+      <mat-icon>chat_bubble_outline</mat-icon>
+      {{ post.commentCount }}
+    </span>
+    }
+  </div>
+
+</div>
