@@ -168,6 +168,12 @@ export const APP_ROUTES: Routes = [
     data: { isPublic: true, layout: 'main' }
   },
   {
+    path: 'act/:slug', title: 'Activity',
+    loadComponent: () => import('./activity/feature/activity-detail/activity-detail.component').then(m => m.ActivityDetailComponent),
+    canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
     path: 'alert/:slug', title: 'Alert',
     loadComponent: () => import('./neighborhood-alert/feature/alert-detail/alert-detail.component').then(m => m.AlertDetailComponent),
     canActivate: [authGuard],

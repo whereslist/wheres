@@ -27,6 +27,7 @@ export class NeighborhoodCardComponent {
             case 'AGENDA_ITEM': return 'calendar_today';
             case 'ANNOUNCEMENT': return 'campaign';
             case 'NEIGHBORHOOD_ALERT': return 'warning';
+            case 'ACTIVITY': return 'event_repeat';
             default: return 'circle';
         }
     }
@@ -41,6 +42,7 @@ export class NeighborhoodCardComponent {
             case 'AGENDA_ITEM': return '#43a047';
             case 'ANNOUNCEMENT': return '#c62828';
             case 'NEIGHBORHOOD_ALERT': return '#E53935';
+            case 'ACTIVITY': return '#00897b';
             default: return '#757575';
         }
     }
@@ -55,6 +57,7 @@ export class NeighborhoodCardComponent {
             case 'AGENDA_ITEM': return 'linear-gradient(135deg, #e8f5e9, #c8e6c9)';
             case 'ANNOUNCEMENT': return 'linear-gradient(135deg, #ffebee, #ffcdd2)';
             case 'NEIGHBORHOOD_ALERT': return 'linear-gradient(135deg, #ffebee, #ffcdd2)';
+            case 'ACTIVITY': return 'linear-gradient(135deg, #e0f2f1, #b2dfdb)';
             default: return 'linear-gradient(135deg, #f5f5f5, #eeeeee)';
         }
     }
@@ -116,6 +119,8 @@ export class NeighborhoodCardComponent {
                 this.router.navigate(['/a', this.item.slug]); break;
             case 'NEIGHBORHOOD_ALERT':
                 this.router.navigate(['/alert', this.item.slug]); break;
+            case 'ACTIVITY':
+                this.router.navigate(['/act', this.item.slug]); break;
             default:
                 // No route, do nothing or show a message
                 break;

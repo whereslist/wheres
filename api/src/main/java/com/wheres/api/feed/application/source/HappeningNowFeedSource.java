@@ -1,5 +1,8 @@
 package com.wheres.api.feed.application.source;
 
+import com.wheres.api.activity.domain.entity.Activity;
+import com.wheres.api.activity.infrastructure.mapper.ActivityMapper;
+import com.wheres.api.activity.infrastructure.persistence.SpringDataActivityRepository;
 import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.infrastructure.mapper.EventMapper;
@@ -8,14 +11,12 @@ import com.wheres.api.feed.application.resolver.AliasPhotoResolver;
 import com.wheres.api.feed.domain.entity.FeedItem;
 import com.wheres.api.feed.domain.model.NeighborhoodFeedContext;
 import com.wheres.api.feed.domain.model.FeedItemType;
-import com.wheres.api.place.domain.entity.Place;
-import com.wheres.api.place.infrastructure.mapper.PlaceMapper;
-import com.wheres.api.place.infrastructure.persistence.SpringDataPlaceRepository;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 
 import java.text.MessageFormat;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -27,27 +28,28 @@ import java.util.Map;
 import java.util.ResourceBundle;
 
 /**
- * "Acontecendo agora" — events currently happening and places currently open nearby.
+ * "Acontecendo agora" — events currently happening and activities in progress nearby.
  * Each item carries {@code isLive=true} and {@code evidenceTag="happening_now"}.
+ * Open places are handled separately by {@link OpenNowFeedSource}.
  */
 @Component
 public class HappeningNowFeedSource implements SectionedNeighborhoodFeedSource {
 
     private final SpringDataEventRepository eventRepository;
-    private final SpringDataPlaceRepository placeRepository;
+    private final SpringDataActivityRepository activityRepository;
     private final EventMapper eventMapper;
-    private final PlaceMapper placeMapper;
+    private final ActivityMapper activityMapper;
     private final AliasPhotoResolver aliasPhotoResolver;
 
     public HappeningNowFeedSource(SpringDataEventRepository eventRepository,
-                                  SpringDataPlaceRepository placeRepository,
+                                  SpringDataActivityRepository activityRepository,
                                   EventMapper eventMapper,
-                                  PlaceMapper placeMapper,
+                                  ActivityMapper activityMapper,
                                   AliasPhotoResolver aliasPhotoResolver) {
         this.eventRepository = eventRepository;
-        this.placeRepository = placeRepository;
+        this.activityRepository = activityRepository;
         this.eventMapper = eventMapper;
-        this.placeMapper = placeMapper;
+        this.activityMapper = activityMapper;
         this.aliasPhotoResolver = aliasPhotoResolver;
     }
 
@@ -63,7 +65,7 @@ public class HappeningNowFeedSource implements SectionedNeighborhoodFeedSource {
 
     @Override
     public List<FeedItem> getItems(NeighborhoodFeedContext context, int limit) {
-        // 1. Collect filtered domain objects
+        // 1. Events currently happening
         List<Event> happeningEvents = eventRepository.findNearbyPublished(
                 context.latitude().doubleValue(),
                 context.longitude().doubleValue(),
@@ -74,25 +76,31 @@ public class HappeningNowFeedSource implements SectionedNeighborhoodFeedSource {
                 .filter(Event::isHappening)
                 .toList();
 
-        List<Place> openPlaces = placeRepository.findNearby(
+        // 2. Activities happening now
+        List<Activity> happeningActivities = activityRepository.findNearbyActive(
                 context.latitude().doubleValue(),
                 context.longitude().doubleValue(),
                 context.radiusKm(),
                 PageRequest.of(0, limit * 2)).stream()
-                .map(placeMapper::toDomain)
-                .filter(Place::isOpen)
+                .map(activityMapper::toDomain)
+                .filter(a -> a.isHappeningNow(ZoneId.of("America/Sao_Paulo")))
                 .toList();
 
-        // 2. Batch photo resolve (1 query instead of N)
+        // 3. Batch photo resolve
         Map<String, AliasType> photoKeys = new HashMap<>();
         happeningEvents.forEach(e -> photoKeys.put(e.getAliasName(), AliasType.EVENT));
-        openPlaces.forEach(p -> photoKeys.put(p.getAliasName(), AliasType.PLACE));
+        happeningActivities.forEach(a -> {
+            if (a.getOwnerAliasName() != null) {
+                AliasType t = a.getOwnerAlias() != null ? a.getOwnerAlias().getAliasType() : AliasType.PERSON;
+                photoKeys.put(a.getOwnerAliasName(), t);
+            }
+        });
         Map<String, String> photos = aliasPhotoResolver.resolveAll(photoKeys);
 
-        // 3. Build FeedItems
+        // 4. Build FeedItems
         List<FeedItem> items = new ArrayList<>();
         happeningEvents.stream().map(e -> eventToFeedItem(e, photos)).forEach(items::add);
-        openPlaces.stream().map(p -> placeToFeedItem(p, photos)).forEach(items::add);
+        happeningActivities.stream().map(a -> activityToFeedItem(a, photos)).forEach(items::add);
 
         return items.stream().limit(limit).toList();
     }
@@ -119,23 +127,22 @@ public class HappeningNowFeedSource implements SectionedNeighborhoodFeedSource {
                 .build();
     }
 
-    private FeedItem placeToFeedItem(Place p, Map<String, String> photos) {
-        String ownerPhotoUrl = photos.get(p.getAliasName());
-        Double score = p.getReviewSummary() != null ? p.getReviewSummary().getScore() : null;
-        String detail = score != null
-                ? getMessage("evidence.detail.open_with_rating", String.format("%.1f", score))
-                : getMessage("evidence.detail.open_now");
+    private FeedItem activityToFeedItem(Activity a, Map<String, String> photos) {
+        String ownerPhotoUrl = photos.get(a.getOwnerAliasName());
+        String detail = getMessage("evidence.detail.happening_now");
+        String thumbnail = (a.getPhotoUrls() != null && !a.getPhotoUrls().isEmpty())
+                ? a.getPhotoUrls().get(0) : null;
         return FeedItem.builder()
-                .slug(p.getAliasName())
-                .type(FeedItemType.PLACE)
-                .title(p.getName())
-                .subtitle(p.getCategory() != null ? p.getCategoryName(null) : null)
-                .thumbnailUrl(p.getPhotoUrl())
-                .ownerAliasName(p.getAliasName())
+                .slug(a.getSlug())
+                .type(FeedItemType.ACTIVITY)
+                .title(a.getTitle())
+                .subtitle(a.getPlaceName())
+                .thumbnailUrl(thumbnail)
+                .ownerAliasName(a.getOwnerAliasName())
                 .ownerPhotoUrl(ownerPhotoUrl)
-                .createdAt(null)
-                .isLive(false)
-                .evidenceTag("open_now")
+                .createdAt(a.getNextOccurrence() != null ? a.getNextOccurrence() : a.getCreatedAt())
+                .isLive(true)
+                .evidenceTag("happening_now")
                 .evidenceDetail(detail)
                 .build();
     }

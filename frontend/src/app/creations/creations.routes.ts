@@ -33,4 +33,14 @@ export const CREATION_ROUTES: Routes = [
   { path: 'alerts', title: 'My alerts', component: MyAlertsComponent, data: { layout: 'main' } },
   { path: 'alerts/:slug', title: 'Edit alert', component: AlertEditComponent, data: { layout: 'main' } },
   { path: 'posts', title: 'My posts', component: MyPostsComponent, data: { layout: 'main' } },
+  {
+    path: 'activities', title: 'My activities',
+    loadComponent: () => import('./feature/my-activities/my-activities.component').then(m => m.MyActivitiesComponent),
+    data: { layout: 'main' }
+  },
+  {
+    path: 'activities/:slug', title: 'Edit activity',
+    loadComponent: () => import('../activity/feature/activity-edit/activity-edit.component').then(m => m.ActivityEditComponent),
+    data: { layout: 'main' }
+  },
 ];

@@ -75,6 +75,8 @@ export class FeedItemCardComponent {
     return this.translate.instant('feed.time.days', { count: days });
   }
 
+
+
   navigate(): void {
     switch (this.item.type) {
       case 'PRODUCT':

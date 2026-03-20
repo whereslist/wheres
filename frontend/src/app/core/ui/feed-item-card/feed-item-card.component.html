@@ -18,7 +18,7 @@
   @if (item.type === 'PRODUCT' || item.type === 'SERVICE' || item.type === 'EVENT') {
   <div class="post-media">
     @if (item.thumbnailUrl) {
-    <img [src]="item.thumbnailUrl" [alt]="item.title" class="post-image" />
+    <img [src]="item.thumbnailUrl" [alt]="item.title | translate" class="post-image" />
     } @else {
     <div class="post-media-placeholder" [style.background]="placeholderGradient">
       <mat-icon [style.color]="typeColor">{{ typeIcon }}</mat-icon>
@@ -38,8 +38,8 @@
     }
     @if (item.thumbnailUrl) {
     <div class="review-target-row">
-      <img [src]="item.thumbnailUrl" [alt]="item.title" class="review-thumb" />
-      <span class="review-target-name">{{ item.title }}</span>
+      <img [src]="item.thumbnailUrl" [alt]="item.title | translate" class="review-thumb" />
+      <span class="review-target-name">{{ item.title | translate }}</span>
     </div>
     }
   </div>
@@ -77,7 +77,7 @@
   <!-- ── Footer (not shown for POST — body already has the content) ── -->
   @if (item.type !== 'POST') {
   <div class="post-content">
-    <p class="post-title">{{ item.title }}</p>
+    <p class="post-title">{{ item.title | translate }}</p>
 
     @if (item.price != null && item.currency) {
     <p class="post-price">{{ item.price | currency:item.currency:'symbol':'1.0-2' }}</p>

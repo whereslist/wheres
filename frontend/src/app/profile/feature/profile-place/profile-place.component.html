@@ -58,6 +58,22 @@
     </div>
     }
 
+    @case (ProfileTooth.Activity) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Activity" [fetchDataFn]="fetchActivitiesFn">
+      <ng-template #item let-activity>
+        <div class="activity-tooth-card" [routerLink]="['/a', activity.slug]">
+          <div class="activity-tooth-title">{{ activity.title }}</div>
+          @if (activity.addressFormatted) {
+          <span class="activity-tooth-place">{{ activity.addressFormatted }}</span>
+          }
+          @if (activity.happeningNow) {
+          <span class="activity-tooth-live">{{ 'activity.happeningNow' | translate }}</span>
+          }
+        </div>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
+
     @case (ProfileTooth.Event) {
     <app-profile-panel-loader [panelType]="ProfileTooth.Event" [fetchDataFn]="fetchEventsFn">
       <ng-template #item let-event>
@@ -88,7 +104,6 @@
       }
       @if (profileState.data()?.addressFormatted) {
       <div class="info-row">
-        <span class="info-icon"><mat-icon>pin_drop</mat-icon></span>
         <span>{{ profileState.data()!.addressFormatted }}</span>
       </div>
       }

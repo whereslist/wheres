@@ -22,6 +22,8 @@ import { AnnouncementCardComponent } from '../../../announcement/ui/announcement
 import { EventService } from '../../../event/data-access/event.service';
 import { EventSummary } from '../../../event/data-access/model/event.model';
 import { EventCardComponent } from '../../../event/ui/event-card/event-card.component';
+import { ActivityService } from '../../../activity/data-access/activity.service';
+import { ActivitySummary } from '../../../activity/data-access/model/activity.model';
 
 import { ProfileComponent } from "../../ui/profile/profile.component";
 import { ProfilePanelLoaderComponent } from "../../ui/profile-panel-loader/profile-panel-loader.component";
@@ -59,6 +61,7 @@ export class ProfilePlaceComponent implements OnInit {
   private serviceApi = inject(ServiceApiService);
   private announcementService = inject(AnnouncementService);
   private eventService = inject(EventService);
+  private activityService = inject(ActivityService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
@@ -80,7 +83,7 @@ export class ProfilePlaceComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Review, ProfileTooth.Service, ProfileTooth.Item, ProfileTooth.Event, ProfileTooth.Announcement, ProfileTooth.Info],
+    panels: [ProfileTooth.Review, ProfileTooth.Activity, ProfileTooth.Service, ProfileTooth.Item, ProfileTooth.Event, ProfileTooth.Announcement, ProfileTooth.Info],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,
@@ -171,5 +174,9 @@ export class ProfilePlaceComponent implements OnInit {
 
   fetchAnnouncementsFn = (page: number, size: number): Observable<PageModel<AnnouncementSummary>> => {
     return this.announcementService.getByOwner(this.aliasName, page, size);
+  }
+
+  fetchActivitiesFn = (page: number, size: number): Observable<PageModel<ActivitySummary>> => {
+    return this.activityService.getByOwner(this.aliasName, page, size);
   }
 }

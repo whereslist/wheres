@@ -1,6 +1,6 @@
 export interface FeedItemDto {
   slug: string;
-  type: 'PRODUCT' | 'SERVICE' | 'EVENT' | 'PLACE' | 'REVIEW' | 'AGENDA_ITEM' | 'ANNOUNCEMENT' | 'NEIGHBORHOOD_ALERT' | 'POST';
+  type: 'PRODUCT' | 'SERVICE' | 'EVENT' | 'PLACE' | 'REVIEW' | 'AGENDA_ITEM' | 'ANNOUNCEMENT' | 'NEIGHBORHOOD_ALERT' | 'POST' | 'ACTIVITY';
   title: string;
   subtitle: string | null;
   thumbnailUrl: string | null;
@@ -27,6 +27,16 @@ export interface NeighborhoodSectionsDto {
 }
 
 export interface NeighborhoodSectionDto {
+  key: string;
+  items: FeedItemDto[];
+}
+
+/** Response from /auth/feed/discover */
+export interface DiscoveryFeedDto {
+  sections: DiscoverySectionDto[];
+}
+
+export interface DiscoverySectionDto {
   key: string;
   items: FeedItemDto[];
 }

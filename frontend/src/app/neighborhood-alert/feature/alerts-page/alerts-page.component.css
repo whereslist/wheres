@@ -10,15 +10,14 @@
   align-items: center;
   gap: 4px;
   padding: 8px 0 16px;
-  border-bottom: 1px solid var(--mat-sys-outline-variant, #f0f0f0);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .page-header h2 {
   margin: 0;
   font-size: 17px;
-  font-weight: 600;
-  color: var(--mat-sys-on-surface, #1a1a1a);
+  font-weight: 700;
+  color: #2D2926;
 }
 
 .alerts-list {
@@ -38,7 +37,7 @@
   align-items: center;
   gap: 10px;
   padding: 60px 0;
-  color: var(--mat-sys-on-surface-variant, #888);
+  color: #b0a8a0;
   text-align: center;
 }
 
@@ -46,7 +45,7 @@
   font-size: 44px;
   width: 44px;
   height: 44px;
-  opacity: 0.3;
+  opacity: 0.4;
 }
 
 .empty-state p {

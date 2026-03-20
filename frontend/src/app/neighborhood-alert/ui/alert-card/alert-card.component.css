@@ -4,34 +4,50 @@
 
 .alert-card {
   display: flex;
-  gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--mat-sys-outline-variant, #f0f0f0);
+  gap: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: #fff;
   cursor: pointer;
-  transition: background 0.12s;
-  border-radius: 0;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 8px rgba(140, 110, 90, 0.06);
 }
 
 .alert-card:hover {
-  background: var(--mat-sys-surface-container-lowest, #fafafa);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(140, 110, 90, 0.10);
 }
 
-/* Avatar circle */
+.alert-card:active {
+  transform: scale(0.98);
+}
+
+.alert-card.emergency {
+  background: #FFF5F3;
+  box-shadow: 0 1px 10px rgba(229, 57, 53, 0.08);
+}
+
+.alert-card.emergency:hover {
+  box-shadow: 0 4px 18px rgba(229, 57, 53, 0.13);
+}
+
+/* Avatar */
 .alert-avatar {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--alert-color, #757575) 14%, transparent);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--alert-color, #757575) 12%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .alert-avatar mat-icon {
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
   color: var(--alert-color, #666);
 }
 
@@ -41,26 +57,25 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
-/* Top row: type · time */
 .alert-top-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .alert-type-label {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--mat-sys-on-surface, #1a1a1a);
+  color: #2D2926;
 }
 
 .alert-time {
   font-size: 12px;
-  color: var(--mat-sys-on-surface-variant, #999);
+  color: #b0a8a0;
   margin-left: auto;
   flex-shrink: 0;
 }
@@ -69,24 +84,25 @@
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: #fff;
-  background: #d32f2f;
-  padding: 1px 6px;
-  border-radius: 4px;
-  animation: blink 1.5s step-start infinite;
+  background: #e53935;
+  padding: 2px 8px;
+  border-radius: 8px;
+  animation: pulse-badge 2s ease-in-out infinite;
 }
 
-@keyframes blink {
-  50% { opacity: 0.35; }
+@keyframes pulse-badge {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
 }
 
 /* Description */
 .alert-description {
   margin: 2px 0 0;
   font-size: 14px;
-  color: var(--mat-sys-on-surface, #222);
-  line-height: 1.45;
+  color: #3D3633;
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -97,9 +113,9 @@
 .alert-location {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   font-size: 12px;
-  color: var(--mat-sys-on-surface-variant, #888);
+  color: #8E8580;
   margin-top: 2px;
 }
 
@@ -113,8 +129,8 @@
 .alert-footer {
   display: flex;
   align-items: center;
-  gap: 18px;
-  margin-top: 6px;
+  gap: 10px;
+  margin-top: 8px;
 }
 
 .vote-btn {
@@ -122,35 +138,49 @@
   align-items: center;
   gap: 5px;
   background: none;
-  border: none;
+  border: 1.5px solid transparent;
   cursor: pointer;
-  padding: 0;
+  padding: 4px 10px;
   font-size: 13px;
-  color: var(--mat-sys-on-surface-variant, #888);
-  transition: color 0.15s;
+  color: #8E8580;
+  border-radius: 20px;
+  transition: all 0.15s;
 }
 
 .vote-btn mat-icon {
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
 }
 
-.vote-btn.confirm:hover:not(.voted) { color: #2e7d32; }
-.vote-btn.dismiss:hover:not(.voted) { color: #c62828; }
-.vote-btn.voted { opacity: 0.35; cursor: default; }
+.vote-btn.confirm:hover:not(.voted) {
+  color: #4a90e2;
+  background: #EBF3FD;
+  border-color: #BDD7F5;
+}
+
+.vote-btn.dismiss:hover:not(.voted) {
+  color: #c62828;
+  background: #ffebee;
+  border-color: #ffcdd2;
+}
+
+.vote-btn.voted {
+  opacity: 0.3;
+  cursor: default;
+}
 
 /* TTL bar */
 .ttl-bar {
   flex: 1;
-  height: 2px;
-  background: var(--mat-sys-outline-variant, #e8e8e8);
-  border-radius: 2px;
+  height: 3px;
+  background: #f0ece8;
+  border-radius: 3px;
   overflow: hidden;
 }
 
 .ttl-fill {
   height: 100%;
-  background: color-mix(in srgb, var(--alert-color, #999) 60%, transparent);
-  border-radius: 2px;
+  background: color-mix(in srgb, var(--alert-color, #999) 50%, transparent);
+  border-radius: 3px;
 }

@@ -1,0 +1,122 @@
+<div class="detail-page">
+    @if (isLoading()) {
+    <div class="loading-state">
+        <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+    </div>
+    } @else if (activity()) {
+
+    <!-- Status banner (only if not ACTIVE) -->
+    @if (activity()!.status !== 'ACTIVE') {
+    <div class="status-banner">
+        {{ statusKey | translate }}
+    </div>
+    }
+
+    <!-- Photos hero -->
+    @if (activity()!.photoUrls.length) {
+    <div class="hero-photos">
+        <app-photo-gallery [photos]="activity()!.photoUrls" [alt]="activity()!.title"
+            [startIndex]="activePhotoIndex()" (indexChange)="activePhotoIndex.set($event)">
+        </app-photo-gallery>
+    </div>
+    }
+
+    <div class="detail-body">
+        <div class="detail-top">
+            <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'">
+            </app-button>
+            <h1 class="detail-title">{{ activity()!.title }}</h1>
+            @if (activity()!.happeningNow) {
+            <span class="live-tag">
+                <span class="live-dot"></span>
+                {{ 'activity.detail.happeningNow' | translate }}
+            </span>
+            }
+        </div>
+
+        <!-- Owner (who is more important than what) -->
+        @if (activity()!.ownerAliasName) {
+        <a class="detail-owner" [routerLink]="['/', activity()!.ownerAliasName]">
+            @if (activity()!.ownerPhotoUrl) {
+            <img [src]="activity()!.ownerPhotoUrl" [alt]="activity()!.ownerAliasName" class="owner-avatar">
+            } @else {
+            <div class="owner-avatar owner-avatar--empty">
+                <mat-icon>person</mat-icon>
+            </div>
+            }
+            <span>&amp;{{ activity()!.ownerAliasName }}</span>
+        </a>
+        }
+
+        <!-- Place -->
+        @if (activity()!.placeName) {
+        <a class="detail-place" [routerLink]="['/', activity()!.placeAliasName]">
+            <mat-icon>place</mat-icon>
+            {{ activity()!.placeName }}
+        </a>
+        }
+
+        <!-- Price (natural text, not a pill) -->
+        @if (priceLabel) {
+        <p class="detail-price">{{ priceLabel }}</p>
+        }
+
+        @if (activity()!.description) {
+        <p class="detail-desc">{{ activity()!.description }}</p>
+        }
+
+        <!-- Skill level hint (only if not ALL, as subtle note) -->
+        @if (activity()!.skillLevel && activity()!.skillLevel !== 'ALL') {
+        <p class="detail-skill-hint">{{ skillLevelKey | translate }}</p>
+        }
+
+        @if (activity()!.schedules.length) {
+        <div class="detail-schedule">
+            @if (activity()!.nextOccurrence) {
+            <div class="next-when">
+                <mat-icon>event_upcoming</mat-icon>
+                {{ 'activity.detail.nextOccurrence' | translate }}
+                {{ activity()!.nextOccurrence | date:'EEE, dd MMM HH:mm' }}
+            </div>
+            }
+            @for (s of activity()!.schedules; track s.dayOfWeek) {
+            <div class="schedule-row">{{ formatSchedule(s) }}</div>
+            }
+        </div>
+        }
+
+        @if (activity()!.tags.length) {
+        <div class="detail-tags">
+            @for (tag of activity()!.tags; track tag) {
+            <span class="tag">{{ tag }}</span>
+            }
+        </div>
+        }
+
+        <!-- Join area with participant count -->
+        @if (isAuthenticated) {
+        <div class="join-area">
+            <button class="join-btn" (click)="join()" [disabled]="joining()">
+                <mat-icon>person_add</mat-icon>
+                {{ 'activity.detail.join' | translate }}
+            </button>
+            @if (activity()!.participantCount > 0) {
+            <span class="participant-count">
+                {{ activity()!.participantCount }} {{ 'activity.detail.participants' | translate }}
+                @if (activity()!.capacity) { / {{ activity()!.capacity }} }
+            </span>
+            }
+        </div>
+        }
+    </div>
+
+    } @else {
+    <div class="not-found">
+        <mat-icon>event_repeat</mat-icon>
+        <p>{{ 'activity.detail.notFound' | translate }}</p>
+        <button mat-flat-button color="primary" (click)="goBack()">
+            {{ 'activity.detail.back' | translate }}
+        </button>
+    </div>
+    }
+</div>

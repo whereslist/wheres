@@ -1,0 +1,120 @@
+<div class="list-page">
+  <header class="page-header">
+    <div class="header-top">
+      <button mat-icon-button class="back-button" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>{{ 'creation.myActivities.title' | translate }}</h1>
+    </div>
+    <p class="header-subtitle">
+      @if (isLoading) {
+      {{ 'creation.myActivities.loading' | translate }}
+      } @else {
+      {{ activities.length }} {{ activities.length === 1 ? ('creation.myActivities.activity' | translate) : ('creation.myActivities.activities' | translate) }}
+      }
+    </p>
+  </header>
+
+  @if (!isLoading && activities.length > 0) {
+  <div class="filters-bar">
+    <div class="filter-group">
+      <button mat-stroked-button [matMenuTriggerFor]="filterMenu" class="filter-button">
+        <mat-icon>filter_list</mat-icon>
+        {{ getFilterLabel() }}
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #filterMenu="matMenu">
+        <button mat-menu-item (click)="onFilterChange('all')">
+          <mat-icon>{{ filterStatus === 'all' ? 'check' : '' }}</mat-icon>
+          {{ 'creation.myActivities.all' | translate }}
+        </button>
+        <button mat-menu-item (click)="onFilterChange('active')">
+          <mat-icon>{{ filterStatus === 'active' ? 'check' : '' }}</mat-icon>
+          {{ 'activity.status.ACTIVE' | translate }}
+        </button>
+        <button mat-menu-item (click)="onFilterChange('paused')">
+          <mat-icon>{{ filterStatus === 'paused' ? 'check' : '' }}</mat-icon>
+          {{ 'activity.status.PAUSED' | translate }}
+        </button>
+        <button mat-menu-item (click)="onFilterChange('cancelled')">
+          <mat-icon>{{ filterStatus === 'cancelled' ? 'check' : '' }}</mat-icon>
+          {{ 'activity.status.CANCELLED' | translate }}
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+  }
+
+  @if (isLoading) {
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+  }
+
+  @if (!isLoading && filtered.length === 0) {
+  <div class="empty-state">
+    <div class="empty-icon"><mat-icon>event_repeat</mat-icon></div>
+    @if (filterStatus !== 'all') {
+    <h2>{{ 'creation.myActivities.noResults' | translate }}</h2>
+    <button mat-stroked-button (click)="onFilterChange('all')">
+      {{ 'creation.myActivities.clearFilters' | translate }}
+    </button>
+    } @else {
+    <h2>{{ 'creation.myActivities.empty' | translate }}</h2>
+    <p>{{ 'creation.myActivities.emptyHint' | translate }}</p>
+    }
+  </div>
+  }
+
+  @if (!isLoading && filtered.length > 0) {
+  <div class="cards-grid">
+    @for (act of filtered; track act.slug) {
+    <div class="activity-card" (click)="onCardClick(act)" [style.--ac]="statusColor(act.status)">
+      <button mat-icon-button class="edit-btn" (click)="$event.stopPropagation(); onEditClick(act)">
+        <mat-icon>edit</mat-icon>
+      </button>
+
+      @if (act.photoUrls.length > 0) {
+      <img class="card-thumb" [src]="act.photoUrls[0]" [alt]="act.title" />
+      }
+
+      <div class="card-body">
+        <div class="card-header">
+          <span class="card-title">{{ act.title }}</span>
+          <span class="status-badge" [class]="'status-' + act.status.toLowerCase()">
+            {{ 'activity.status.' + act.status | translate }}
+          </span>
+        </div>
+
+        @if (act.placeName) {
+        <span class="card-place">
+          <mat-icon>place</mat-icon>
+          {{ act.placeName }}
+        </span>
+        }
+
+        @if (act.nextOccurrence) {
+        <span class="card-next">
+          <mat-icon>schedule</mat-icon>
+          {{ act.nextOccurrence | date:'short' }}
+        </span>
+        }
+
+        <div class="card-meta">
+          @if (act.happeningNow) {
+          <span class="happening-badge">{{ 'activity.detail.happeningNow' | translate }}</span>
+          }
+          @if (act.free) {
+          <span class="free-badge">{{ 'activity.detail.free' | translate }}</span>
+          }
+          <span class="participants">
+            <mat-icon>group</mat-icon>
+            {{ act.participantCount }}
+          </span>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  }
+</div>

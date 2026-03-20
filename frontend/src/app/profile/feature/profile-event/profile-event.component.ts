@@ -25,6 +25,9 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
 import { TagListComponent } from '../../../shared/ui/tag-list/tag-list.component';
 import { MatIconModule } from "@angular/material/icon";
+import { ActivityService } from '../../../activity/data-access/activity.service';
+import { ActivitySummary } from '../../../activity/data-access/model/activity.model';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-profile-event',
@@ -38,7 +41,8 @@ import { MatIconModule } from "@angular/material/icon";
     TranslateModule,
     ButtonComponent,
     TagListComponent,
-    MatIconModule
+    MatIconModule,
+    RouterLink
   ],
   templateUrl: './profile-event.component.html',
   styleUrl: './profile-event.component.css'
@@ -50,6 +54,7 @@ export class ProfileEventComponent implements OnInit {
   private productService = inject(ProductService);
   private serviceApi = inject(ServiceApiService);
   private announcementService = inject(AnnouncementService);
+  private activityService = inject(ActivityService);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
   private translate = inject(TranslateService);
@@ -96,7 +101,7 @@ export class ProfileEventComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Schedule, ProfileTooth.Item, ProfileTooth.Announcement, ProfileTooth.Info],
+    panels: [ProfileTooth.Schedule, ProfileTooth.Activity, ProfileTooth.Item, ProfileTooth.Announcement, ProfileTooth.Info],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true,
@@ -158,6 +163,10 @@ export class ProfileEventComponent implements OnInit {
 
   fetchAnnouncementsFn = (page: number, size: number): Observable<PageModel<AnnouncementSummary>> => {
     return this.announcementService.getByOwner(this.eventAliasName ?? '', page, size);
+  }
+
+  fetchActivitiesFn = (page: number, size: number): Observable<PageModel<ActivitySummary>> => {
+    return this.activityService.getByOwner(this.eventAliasName ?? '', page, size);
   }
 
   private onSchedulePanelActivated(): void {

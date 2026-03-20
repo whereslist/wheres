@@ -1,7 +1,9 @@
 package com.wheres.api.feed.infrastructure.rest;
 
+import com.wheres.api.feed.application.dto.DiscoveryFeedResponseDTO;
 import com.wheres.api.feed.application.dto.NeighborhoodSectionsResponseDTO;
 import com.wheres.api.feed.application.dto.FeedItemResponseDTO;
+import com.wheres.api.feed.application.usecase.GetDiscoveryFeedUseCase;
 import com.wheres.api.feed.application.usecase.GetNeighborhoodFeedUseCase;
 import com.wheres.api.feed.application.usecase.GetNeighborhoodSectionsFeedUseCase;
 import com.wheres.api.feed.application.usecase.GetFeedUseCase;
@@ -22,15 +24,18 @@ public class FeedController {
     private final GetFeedUseCase getFeedUseCase;
     private final GetNeighborhoodFeedUseCase getNeighborhoodFeedUseCase;
     private final GetNeighborhoodSectionsFeedUseCase getNeighborhoodSectionsFeedUseCase;
+    private final GetDiscoveryFeedUseCase getDiscoveryFeedUseCase;
     private final FeedPresenter feedPresenter;
 
     public FeedController(GetFeedUseCase getFeedUseCase,
                           GetNeighborhoodFeedUseCase getNeighborhoodFeedUseCase,
                           GetNeighborhoodSectionsFeedUseCase getNeighborhoodSectionsFeedUseCase,
+                          GetDiscoveryFeedUseCase getDiscoveryFeedUseCase,
                           FeedPresenter feedPresenter) {
         this.getFeedUseCase = getFeedUseCase;
         this.getNeighborhoodFeedUseCase = getNeighborhoodFeedUseCase;
         this.getNeighborhoodSectionsFeedUseCase = getNeighborhoodSectionsFeedUseCase;
+        this.getDiscoveryFeedUseCase = getDiscoveryFeedUseCase;
         this.feedPresenter = feedPresenter;
     }
 
@@ -61,6 +66,15 @@ public class FeedController {
             @RequestParam(required = false) Double radiusKm,
             @RequestParam(required = false) Integer maxAgeDays) {
         var result = getNeighborhoodSectionsFeedUseCase.execute(lat, lon, radiusKm, maxAgeDays);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/auth/feed/discover")
+    public ResponseEntity<DiscoveryFeedResponseDTO> getDiscoveryFeed(
+            @RequestParam BigDecimal lat,
+            @RequestParam BigDecimal lon,
+            @RequestParam(required = false) Double radiusKm) {
+        var result = getDiscoveryFeedUseCase.execute(lat, lon, radiusKm);
         return ResponseEntity.ok(result);
     }
 }

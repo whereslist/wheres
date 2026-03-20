@@ -9,5 +9,6 @@ public enum FeedItemType {
     AGENDA_ITEM,
     ANNOUNCEMENT,
     COMMUNITY_ALERT,
-    POST
+    POST,
+    ACTIVITY
 }

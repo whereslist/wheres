@@ -40,5 +40,10 @@ export const CREATE_ROUTES: Routes = [
   {
     path: 'post', title: 'New post', component: PostCreateComponent,
     data: { layout: 'main' }
+  },
+  {
+    path: 'activity', title: 'New activity',
+    loadComponent: () => import('../activity/feature/activity-create/activity-create.component').then(m => m.ActivityCreateComponent),
+    data: { layout: 'main' }
   }
 ]

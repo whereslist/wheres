@@ -108,3 +108,41 @@ app-rating-snippet {
 .info-link:hover {
   text-decoration: underline;
 }
+
+/* ── Activity tooth card ── */
+.activity-tooth-card {
+  padding: 12px 16px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgba(140, 110, 90, 0.08);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.activity-tooth-card:hover {
+  transform: translateY(-1px);
+}
+
+.activity-tooth-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2D2926;
+}
+
+.activity-tooth-place {
+  display: block;
+  font-size: 13px;
+  color: #8E8580;
+  margin-top: 2px;
+}
+
+.activity-tooth-live {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #FFF0E6;
+  color: #f99c57;
+}

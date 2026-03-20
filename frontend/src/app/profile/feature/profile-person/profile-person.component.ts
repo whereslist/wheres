@@ -31,6 +31,8 @@ import { EventCardComponent } from '../../../event/ui/event-card/event-card.comp
 import { PostService } from '../../../post/data-access/post.service';
 import { PostSummary } from '../../../post/data-access/model/post.model';
 import { PostCardComponent } from '../../../post/ui/post-card/post-card.component';
+import { ActivityService } from '../../../activity/data-access/activity.service';
+import { ActivitySummary } from '../../../activity/data-access/model/activity.model';
 import { TranslateModule } from "@ngx-translate/core";
 import { MatIconModule } from '@angular/material/icon';
 import { PlaceSearchResult } from '../../../place/data-access/place.service';
@@ -64,6 +66,7 @@ export class ProfilePersonComponent implements OnInit {
   private serviceApi = inject(ServiceApiService);
   private announcementService = inject(AnnouncementService);
   private eventService = inject(EventService);
+  private activityService = inject(ActivityService);
   private postService = inject(PostService);
   private searchService = inject(SearchService);
   private destroyRef = inject(DestroyRef);
@@ -139,7 +142,7 @@ export class ProfilePersonComponent implements OnInit {
   }
 
   profileConfig: ProfileConfigModel = {
-    panels: [ProfileTooth.Agenda, ProfileTooth.Service, ProfileTooth.Item, ProfileTooth.Event, ProfileTooth.Announcement],
+    panels: [ProfileTooth.Agenda, ProfileTooth.Activity, ProfileTooth.Service, ProfileTooth.Item, ProfileTooth.Event, ProfileTooth.Announcement],
     showTabs: true,
     showBackButton: true,
     showFollowButton: true
@@ -360,6 +363,9 @@ export class ProfilePersonComponent implements OnInit {
     return this.eventService.getByOwner(this.personAliasName ?? '', page, size);
   }
 
+  fetchActivitiesFn = (page: number, size: number): Observable<PageModel<ActivitySummary>> => {
+    return this.activityService.getByOwner(this.personAliasName ?? '', page, size);
+  }
 
   private searchAgendaEntities(query: string): Observable<GeneralResponseDto[]> {
     if (this.newItemMode() === 'place') {

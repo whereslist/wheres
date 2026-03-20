@@ -15,9 +15,9 @@ Os 4 juntos formam um ciclo completo:
 Descubro uma Activity (Yoga no Parque)
   -> Vou, conheço pessoas
     -> Entro na Community (Bem-Estar do Bairro)
-      -> Descubro um ServiceProvider (@ProfYoga)
+      -> Descubro um ServiceProvider (&ProfYoga)
         -> Contrato um Service (aula particular)
-          -> Compro um Product (tapete de yoga do @ProfYoga)
+          -> Compro um Product (tapete de yoga do &ProfYoga)
             -> Tudo no Wheres, tudo local, tudo conectado
 ```
 
@@ -57,7 +57,7 @@ Sem o pilar "Vida" (Activity), o ciclo nao tem **porta de entrada organica**. A 
 | Item | Descricao |
 |---|---|
 | **Entidade Post** | `Post { id, ownerAlias, content (texto), mediaUrls[], mentionedEntities[] (alias refs), audienceType (NEIGHBORHOOD/FOLLOWERS/COMMUNITY), audienceId? (communityId), location?, createdAt, updatedAt }` |
-| **Mentioned Entities** | Post pode referenciar Place, Event, Product, Service, SP via `@aliasName` -> renderiza como card rico inline |
+| **Mentioned Entities** | Post pode referenciar Place, Event, Product, Service, SP via `&aliasName` -> renderiza como card rico inline |
 | **Reacoes** | Like/reactions simples (nao precisa ser complexo no MVP) |
 | **Comentarios** | `Comment { id, postId, ownerAlias, content, createdAt }` — flat, sem threading no MVP |
 | **ES Index** | `posts` — para busca por conteudo, geo, comunidade |
@@ -125,13 +125,13 @@ Exemplos concretos:
 
 | Activity | Place vinculado | Recorrencia | Vibe |
 |---|---|---|---|
-| Futebol society | @CampoDoParque | Terca e Quinta, 19h | Qualquer nivel, chega e joga |
-| Roda de samba | @BarDoZé | Sexta, 21h | Ao vivo, sem couvert |
-| Yoga no parque | @PracaDaLiberdade | Sabado, 7h | Gratuito, traga seu mat |
-| Feira de troca | @EscolaMonteAlegre | 1o domingo do mes | Traga o que nao usa |
-| Clube do livro | @CaféLetra | Quarta, 19h30 | Livro do mes: Saramago |
-| Pedal noturno | @PracaOsorio (saida) | Sexta, 22h | 20km, ritmo moderado |
-| Aula de danca | @EstudioMove | Seg/Qua/Sex 18h | Forro, nivel iniciante |
+| Futebol society | &CampoDoParque | Terca e Quinta, 19h | Qualquer nivel, chega e joga |
+| Roda de samba | &BarDoZé | Sexta, 21h | Ao vivo, sem couvert |
+| Yoga no parque | &PracaDaLiberdade | Sabado, 7h | Gratuito, traga seu mat |
+| Feira de troca | &EscolaMonteAlegre | 1o domingo do mes | Traga o que nao usa |
+| Clube do livro | &CaféLetra | Quarta, 19h30 | Livro do mes: Saramago |
+| Pedal noturno | &PracaOsorio (saida) | Sexta, 22h | 20km, ritmo moderado |
+| Aula de danca | &EstudioMove | Seg/Qua/Sex 18h | Forro, nivel iniciante |
 
 #### O que diferencia Activity de Event?
 
@@ -180,7 +180,7 @@ Exemplos concretos:
 |                                          |
 |  Acontecendo agora:                      |
 |  |-- Yoga no Parque (ate 19:30) - 400m  |
-|  +-- Open Mic @BarDaEsquina - 200m      |
+|  +-- Open Mic &BarDaEsquina - 200m      |
 |                                          |
 |  Em breve:                               |
 |  |-- Futebol Society - 19:00 - 1.2km    |
@@ -264,7 +264,7 @@ Community **depende do tipo**:
 |---|---|---|
 | **Geographic** | Sim — poligono ou ponto + raio | É a definicao da community. "Moradores do Jardim Botanico" = poligono do bairro |
 | **Interest + Local** | Regiao textual + ponto central aproximado | "Ciclistas do Centro" -> centro de Curitiba como ponto de referencia, sem poligono preciso |
-| **Entity-linked** | Herda do entity vinculado | "Comunidade do @CafeDoBeco" -> lat/lng do Place |
+| **Entity-linked** | Herda do entity vinculado | "Comunidade do &CafeDoBeco" -> lat/lng do Place |
 | **Institutional** | Herda ou define proprio | Prefeitura pode ter poligono do bairro, escola tem endereco |
 
 ```

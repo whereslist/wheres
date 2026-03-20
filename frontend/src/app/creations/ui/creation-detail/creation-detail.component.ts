@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { NeighborhoodAlertService } from '../../../neighborhood-alert/data-access/neighborhood-alert.service';
@@ -26,11 +26,13 @@ import { ServiceResponse } from '../../../service/data-access/model/service.mode
 import { AnnouncementResponse } from '../../../announcement/data-access/model/announcement.model';
 import { CreationCardComponent, CreationCardData } from '../creation-card/creation-card.component';
 import { SelectionPlaceService } from '../../../place/data-access/selection-place.service';
+import { ActivityService } from '../../../activity/data-access/activity.service';
+import { ActivityResponse } from '../../../activity/data-access/model/activity.model';
 
 interface CreationSection {
   title: string;
   icon: string;
-  type: 'places' | 'events' | 'products' | 'services' | 'announcements' | 'serviceProvider' | 'alerts';
+  type: 'places' | 'events' | 'products' | 'services' | 'announcements' | 'serviceProvider' | 'alerts' | 'activities';
   items: CreationCardData[];
   originalItems: any[];
   routerLink: string[];
@@ -55,6 +57,7 @@ interface CreationSection {
 })
 export class CreationDetailComponent implements OnInit {
   private navigationService = inject(NavigationService);
+  private translate = inject(TranslateService);
   private alertService = inject(NeighborhoodAlertService);
   private placeService = inject(PlaceService);
   private eventService = inject(EventService);
@@ -63,6 +66,7 @@ export class CreationDetailComponent implements OnInit {
   private announcementService = inject(AnnouncementService);
   private selectionPlaceService = inject(SelectionPlaceService);
   private serviceProviderApi = inject(ServiceProviderApiService);
+  private activityService = inject(ActivityService);
 
   isLoading = true;
   myServiceProvider = signal<ServiceProviderProfileResponse | null>(null);
@@ -98,8 +102,11 @@ export class CreationDetailComponent implements OnInit {
         catchError(() => of({ content: [] as AnnouncementResponse[], totalElements: 0, totalPages: 0, number: 0, size: 100, first: true, last: true, empty: true }))
       ),
       serviceProviderProfile: this.serviceProviderApi.getMe().pipe(catchError(() => of(null as ServiceProviderProfileResponse | null))),
-      alerts: this.alertService.getMine().pipe(catchError(() => of([] as NeighborhoodAlertDto[])))
-    }).subscribe(({ places, events, products, services, announcements, serviceProviderProfile, alerts }) => {
+      alerts: this.alertService.getMine().pipe(catchError(() => of([] as NeighborhoodAlertDto[]))),
+      activities: this.activityService.getMyActivities(0, 100).pipe(
+        catchError(() => of({ content: [] as ActivityResponse[], totalElements: 0, totalPages: 0, number: 0, size: 100, first: true, last: true, empty: true }))
+      )
+    }).subscribe(({ places, events, products, services, announcements, serviceProviderProfile, alerts, activities }) => {
       this.sections = [];
       if (serviceProviderProfile) {
         // add service provider profile as its own small section so it renders with creation cards
@@ -128,6 +135,10 @@ export class CreationDetailComponent implements OnInit {
 
       if (alerts.length > 0) {
         this.sections.push(this.createAlertsSection(alerts));
+      }
+
+      if (activities.content.length > 0) {
+        this.sections.push(this.createActivitiesSection(activities.content));
       }
 
       this.isLoading = false;
@@ -259,14 +270,14 @@ export class CreationDetailComponent implements OnInit {
 
   private createAlertsSection(alerts: NeighborhoodAlertDto[]): CreationSection {
     const items: CreationCardData[] = alerts.map(a => ({
-      name: 'alert.type.' + a.type,
+      name: this.translate.instant('alert.type.' + a.type),
       aliasName: a.slug,
       showAlias: false,
       photoUrl: a.photoUrl ?? undefined,
       description: a.description ?? undefined,
       subtitle: a.locationLabel ?? undefined,
       status: a.status === 'ACTIVE' ? 'active' : a.status === 'DISMISSED' ? 'inactive' : 'past',
-      badge: 'alert.category.' + a.category
+      badge: this.translate.instant('alert.category.' + a.category)
     }));
 
     return {
@@ -279,6 +290,31 @@ export class CreationDetailComponent implements OnInit {
       maxVisible: this.MAX_VISIBLE_ITEMS,
       hasMore: alerts.length > this.MAX_VISIBLE_ITEMS,
       totalCount: alerts.length
+    };
+  }
+
+  private createActivitiesSection(activities: ActivityResponse[]): CreationSection {
+    const items: CreationCardData[] = activities.map(a => ({
+      name: a.title,
+      aliasName: a.slug,
+      showAlias: false,
+      photoUrl: a.photoUrls[0] ?? undefined,
+      description: a.description ?? undefined,
+      subtitle: a.placeName ?? undefined,
+      status: a.status === 'ACTIVE' ? 'active' : 'inactive' as any,
+      badge: a.free ? 'Free' : undefined
+    }));
+
+    return {
+      title: 'creation.detail.myActivities',
+      icon: 'event_repeat',
+      type: 'activities',
+      items: items.slice(0, this.MAX_VISIBLE_ITEMS),
+      originalItems: activities,
+      routerLink: ['/my-creations', 'activities'],
+      maxVisible: this.MAX_VISIBLE_ITEMS,
+      hasMore: activities.length > this.MAX_VISIBLE_ITEMS,
+      totalCount: activities.length
     };
   }
 
@@ -332,6 +368,8 @@ export class CreationDetailComponent implements OnInit {
       this.navigationService.navigate('/a', item.aliasName);
     } else if (section.type === 'alerts') {
       this.navigationService.navigate('/alert', item.aliasName);
+    } else if (section.type === 'activities') {
+      this.navigationService.navigate('/act', item.aliasName);
     } else {
       this.navigationService.navigate(item.aliasName);
     }
@@ -346,6 +384,8 @@ export class CreationDetailComponent implements OnInit {
       this.navigationService.navigate('/my-creations', 'announcements', item.aliasName);
     } else if (section.type === 'alerts') {
       this.navigationService.navigate('/my-creations', 'alerts', item.aliasName);
+    } else if (section.type === 'activities') {
+      this.navigationService.navigate('/my-creations', 'activities', item.aliasName);
     } else if (section.type === 'places') {
       const originalPlace = section.originalItems.find(
         (p: PlaceResponse) => p.aliasName === item.aliasName

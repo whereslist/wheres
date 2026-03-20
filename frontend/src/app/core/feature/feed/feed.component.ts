@@ -11,7 +11,7 @@ import { FeedService } from '../../data-access/feed.service';
 import { FeedItemCardComponent } from '../../ui/feed-item-card/feed-item-card.component';
 import { NeighborhoodCardComponent } from '../../ui/neighborhood-card/neighborhood-card.component';
 import { NeighborhoodHeroCardComponent } from '../../ui/neighborhood-hero-card/neighborhood-hero-card.component';
-import { FeedItemDto, NeighborhoodSectionDto } from '../../data-access/model/feed-item.dto';
+import { FeedItemDto, NeighborhoodSectionDto, DiscoverySectionDto } from '../../data-access/model/feed-item.dto';
 import { FeedTab } from '../../data-access/feed.service';
 import { PageModel } from '../../../shared/data-access/page.model';
 import { LocationService } from '../../../shared/data-access/location.service';
@@ -22,13 +22,15 @@ export type NeighborhoodView = 'mural' | 'feed';
 /** Section metadata for rendering icons and routes */
 const SECTION_META: Record<string, { icon: string; color: string; route: string | null }> = {
   'happening_now': { icon: 'sensors', color: '#d32f2f', route: null },
+  'open_now': { icon: 'storefront', color: '#8E8580', route: '/places' },
   'new_nearby': { icon: 'new_releases', color: '#4a90e2', route: null },
   'trending': { icon: 'trending_up', color: '#f57c00', route: null },
   'local_favorites': { icon: 'favorite', color: '#c62828', route: '/places' },
   'EVENT': { icon: 'event', color: '#7b1fa2', route: '/events' },
-  'SERVICE': { icon: ' explore_outlined ', color: '#4a90e2', route: '/services' },
+  'SERVICE': { icon: 'explore_outlined', color: '#4a90e2', route: '/services' },
   'PRODUCT': { icon: 'inventory_2', color: '#f57c00', route: '/market' },
   'ANNOUNCEMENT': { icon: 'campaign', color: '#e67e22', route: '/announcements' },
+  'ACTIVITY': { icon: 'event_repeat', color: '#f99c57', route: null },
   'alerts_nearby': { icon: 'warning', color: '#E53935', route: null }
 };
 
@@ -75,22 +77,93 @@ export class FeedComponent implements OnInit {
   readonly neighborhoodFeedTotal = signal(0);
   readonly neighborhoodFeedPage = signal(0);
 
+  // ── Discovery feed ─────────────────────────────────
+  readonly discoverySections = signal<DiscoverySectionDto[]>([]);
+
   /** Get section metadata (icon, color, route) */
   sectionMeta(key: string) {
     return SECTION_META[key] ?? { icon: 'category', color: '#757575', route: null };
   }
 
+  // ── Discovery helpers ───────────────────────────────
+
+  /** Navigate a discovery item based on its type */
+  navigateDiscoveryItem(item: FeedItemDto): void {
+    switch (item.type) {
+      case 'ACTIVITY': this.router.navigate(['/act', item.slug]); break;
+      case 'EVENT': this.router.navigate(['/', item.slug]); break;
+      case 'PLACE': this.router.navigate(['/', item.slug]); break;
+      case 'PRODUCT': this.router.navigate(['/p', item.slug]); break;
+      case 'SERVICE': this.router.navigate(['/s', item.slug]); break;
+      case 'ANNOUNCEMENT': this.router.navigate(['/a', item.slug]); break;
+      default: this.router.navigate(['/', item.slug]); break;
+    }
+  }
+
+  /** Extract clock time from evidenceDetail like "Starts at 15:00" or "Começa às 15:00" */
+  extractTime(item: FeedItemDto): string | null {
+    if (!item.evidenceDetail) return null;
+    const match = item.evidenceDetail.match(/(\d{1,2}:\d{2})/);
+    return match ? match[1] : null;
+  }
+
+  /** Icon for item type in discovery cards */
+  discoveryTypeIcon(type: string): string {
+    switch (type) {
+      case 'ACTIVITY': return 'event_repeat';
+      case 'EVENT': return 'event';
+      case 'PLACE': return 'storefront';
+      case 'PRODUCT': return 'inventory_2';
+      case 'SERVICE': return 'explore';
+      default: return 'circle';
+    }
+  }
+
+  /** Get the "now" section */
+  get nowSection(): DiscoverySectionDto | null {
+    return this.discoverySections().find(s => s.key === 'now') ?? null;
+  }
+
+  /** Get the "later_today" section */
+  get laterTodaySection(): DiscoverySectionDto | null {
+    return this.discoverySections().find(s => s.key === 'later_today') ?? null;
+  }
+
+  /** Get the "this_week" section */
+  get thisWeekSection(): DiscoverySectionDto | null {
+    return this.discoverySections().find(s => s.key === 'this_week') ?? null;
+  }
+
+  /** Group "this_week" items by day label from evidenceDetail */
+  get thisWeekGrouped(): { day: string; items: FeedItemDto[] }[] {
+    const section = this.thisWeekSection;
+    if (!section) return [];
+    const groups: Map<string, FeedItemDto[]> = new Map();
+    for (const item of section.items) {
+      // evidenceDetail is like "Wed 19:00" or "Qua 19:00" — extract day part
+      const day = item.evidenceDetail?.split(/\s/)[0] ?? '?';
+      const capitalized = day.charAt(0).toUpperCase() + day.slice(1);
+      if (!groups.has(capitalized)) groups.set(capitalized, []);
+      groups.get(capitalized)!.push(item);
+    }
+    return Array.from(groups.entries()).map(([day, items]) => ({ day, items }));
+  }
+
   constructor() {
-    // React to location changes — reload neighborhood feed
+    // React to location changes — reload neighborhood/discovery feed
     effect(() => {
       const lat = this.locationService.latitude();
       const lon = this.locationService.longitude();
       const _radius = this.locationService.radiusKm();
-      if (this.activeTab() === 'neighborhood' && lat !== null && lon !== null) {
-        if (this.neighborhoodView() === 'mural') {
-          this.loadNeighborhoodSections();
-        } else {
-          this.loadNeighborhoodFeed(0);
+      if (lat !== null && lon !== null) {
+        if (this.activeTab() === 'neighborhood') {
+          if (this.neighborhoodView() === 'mural') {
+            this.loadNeighborhoodSections();
+          } else {
+            this.loadNeighborhoodFeed(0);
+          }
+        } else if (this.activeTab() === 'discover') {
+          this.loadDiscoveryFeed();
         }
       }
     });
@@ -112,14 +185,18 @@ export class FeedComponent implements OnInit {
     this.neighborhoodFeedItems.set([]);
     this.neighborhoodFeedTotal.set(0);
     this.neighborhoodFeedPage.set(0);
+    this.discoverySections.set([]);
 
-    if (tab === 'neighborhood') {
+    if (tab === 'neighborhood' || tab === 'discover') {
+      const loadFn = tab === 'discover'
+        ? () => this.loadDiscoveryFeed()
+        : () => this.loadNeighborhoodSections();
       if (this.locationService.hasLocation()) {
-        this.loadNeighborhoodSections();
+        loadFn();
       } else {
         this.locationService.requestBrowserLocation().then(() => {
           if (this.locationService.hasLocation()) {
-            this.loadNeighborhoodSections();
+            loadFn();
           }
         });
       }
@@ -233,5 +310,28 @@ export class FeedComponent implements OnInit {
         this.loading.set(false);
       }
     });
+  }
+
+  // ── Discovery Feed ────────────────────────────────────
+
+  private loadDiscoveryFeed(): void {
+    const lat = this.locationService.latitude();
+    const lon = this.locationService.longitude();
+    if (lat === null || lon === null) return;
+
+    this.loading.set(true);
+    this.feedService.getDiscoveryFeed(lat, lon, this.locationService.radiusKm()).subscribe({
+      next: (result) => {
+        this.discoverySections.set(result.sections);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.loading.set(false);
+      }
+    });
+  }
+
+  openCreateActivity(): void {
+    this.router.navigate(['/create/activity']);
   }
 }

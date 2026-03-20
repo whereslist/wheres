@@ -3,9 +3,9 @@ import { inject, Injectable, signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { PageModel } from '../../shared/data-access/page.model';
-import { FeedItemDto, NeighborhoodSectionsDto } from './model/feed-item.dto';
+import { FeedItemDto, NeighborhoodSectionsDto, DiscoveryFeedDto } from './model/feed-item.dto';
 
-export type FeedTab = 'following' | 'neighborhood';
+export type FeedTab = 'following' | 'neighborhood' | 'discover';
 
 @Injectable({ providedIn: 'root' })
 export class FeedService {
@@ -50,6 +50,19 @@ export class FeedService {
     if (maxAgeDays) params = params.set('maxAgeDays', maxAgeDays.toString());
     return this.http.get<NeighborhoodSectionsDto>(
       `${this.url}/auth/feed/neighborhood/sections`, { params }
+    );
+  }
+
+  getDiscoveryFeed(
+    lat: number, lon: number,
+    radiusKm?: number
+  ): Observable<DiscoveryFeedDto> {
+    let params = new HttpParams()
+      .set('lat', lat.toString())
+      .set('lon', lon.toString());
+    if (radiusKm) params = params.set('radiusKm', radiusKm.toString());
+    return this.http.get<DiscoveryFeedDto>(
+      `${this.url}/auth/feed/discover`, { params }
     );
   }
 }

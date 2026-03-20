@@ -23,7 +23,7 @@
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: var(--mat-sys-on-surface-variant, #444);
+  color: var(--text-secondary);
   position: relative;
   transition: all 0.2s ease;
   border-radius: 10px;
@@ -34,14 +34,14 @@
 }
 
 .feed-tab.active {
-  color: var(--mat-sys-on-surface, #1a1a1a);
+  color: var(--text-primary);
   font-weight: 600;
-  background: var(--mat-sys-surface-container-low, #f5f5f5);
+  background: var(--surface-page);
 }
 
 .feed-tab:hover:not(.active) {
-  color: var(--mat-sys-on-surface, #333);
-  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-primary);
+  background: var(--surface-hover);
 }
 
 /* ── Feed title (removed, tabs replace it) ── */
@@ -65,20 +65,20 @@
   font-size: 56px;
   width: 56px;
   height: 56px;
-  color: var(--mat-sys-outline, #aaa);
+  color: var(--text-tertiary);
 }
 
 .empty-title {
   margin: 0;
   font-size: 18px;
   font-weight: 600;
-  color: var(--mat-sys-on-surface, #1a1a1a);
+  color: var(--text-primary);
 }
 
 .empty-hint {
   margin: 0;
   font-size: 14px;
-  color: var(--mat-sys-on-surface-variant, #444);
+  color: var(--text-secondary);
   max-width: 360px;
 }
 
@@ -97,7 +97,7 @@ mat-paginator {
 .neighborhood-view-toggle {
   display: flex;
   gap: 4px;
-  background: var(--mat-sys-surface-container, #f0f0f0);
+  background: var(--surface-muted);
   border-radius: 10px;
   padding: 3px;
   margin-bottom: 20px;
@@ -117,7 +117,7 @@ mat-paginator {
   padding: 7px 16px;
   font-size: 13px;
   font-weight: 500;
-  color: var(--mat-sys-on-surface-variant, #555);
+  color: var(--text-secondary);
   border-radius: 8px;
   transition: all 0.15s ease;
 }
@@ -129,10 +129,10 @@ mat-paginator {
 }
 
 .view-toggle-btn.active {
-  background: var(--mat-sys-surface, #fff);
-  color: var(--mat-sys-on-surface, #1a1a1a);
+  background: var(--surface-card);
+  color: var(--text-primary);
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 3px var(--shadow-warm);
 }
 
 /* ── Neighborhood Discover ── */
@@ -177,7 +177,7 @@ mat-paginator {
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: var(--mat-sys-on-surface, #1a1a1a);
+  color: var(--text-primary);
 }
 
 .category-see-more {
@@ -189,7 +189,7 @@ mat-paginator {
   cursor: pointer;
   font-size: 13px;
   font-weight: 500;
-  color: var(--mat-sys-primary, #1976d2);
+  color: var(--brand-orange);
   padding: 4px 2px;
   transition: opacity 0.15s;
 }
@@ -287,6 +287,238 @@ mat-paginator {
 }
 
 .alert-fab mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+/* ══════════════════════════════════════
+   DISCOVERY
+   ══════════════════════════════════════ */
+
+.disco {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.disco-ts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  padding: 6px 0 2px;
+}
+
+.disco-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-orange);
+  animation: disco-beat 2s ease-in-out infinite;
+}
+
+@keyframes disco-beat {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249, 156, 87, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(249, 156, 87, 0); }
+}
+
+/* NOW — photo-forward vertical cards */
+.disco-now {
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface-card);
+  box-shadow: 0 2px 20px var(--shadow-warm);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  animation: disco-pop 0.35s ease both;
+}
+
+.disco-now:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px var(--shadow-warm-hover);
+}
+
+.disco-now:active {
+  transform: scale(0.98);
+}
+
+.disco-now-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.disco-now-img--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FFDCC8, #FFE8D8);
+  color: #D4842A;
+}
+
+.disco-now-img--empty mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+}
+
+.disco-now-body {
+  padding: 14px 18px 16px;
+}
+
+.disco-now-body h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* LATER — big time + title */
+.disco-later {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--surface-page);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+  animation: disco-pop 0.3s ease both;
+}
+
+.disco-later:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(140, 110, 90, 0.08);
+}
+
+.disco-later:active {
+  transform: scale(0.98);
+}
+
+.disco-clock {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-blue);
+  flex-shrink: 0;
+}
+
+.disco-later-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.disco-later-body h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* WEEK */
+.disco-day {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  padding: 8px 4px 2px;
+}
+
+.disco-wk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.12s;
+  animation: disco-pop 0.25s ease both;
+}
+
+.disco-wk:hover {
+  background: var(--surface-page);
+}
+
+.disco-wk:active {
+  transform: scale(0.98);
+}
+
+.disco-wk h3 {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.disco-wk-time {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+/* Shared */
+.disco-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.disco-sub mat-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+@keyframes disco-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Activity FAB ── */
+.activity-fab {
+  position: fixed;
+  bottom: 148px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--brand-orange);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(249, 156, 87, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  z-index: 100;
+}
+
+.activity-fab:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(249, 156, 87, 0.5);
+}
+
+.activity-fab mat-icon {
   font-size: 24px;
   width: 24px;
   height: 24px;

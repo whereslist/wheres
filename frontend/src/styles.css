@@ -36,6 +36,22 @@
   /* Black & White (UI standard) */
   --black: #181818;
   --white: #fff;
+
+  /* ── Semantic UI tokens ── */
+  --text-primary: #2D2926;
+  --text-secondary: #8E8580;
+  --text-tertiary: #b0a8a0;
+
+  --surface-page: #FFF8F5;
+  --surface-card: #fff;
+  --surface-muted: #f5f0ec;
+  --surface-hover: rgba(140, 110, 90, 0.06);
+
+  --shadow-warm: rgba(140, 110, 90, 0.08);
+  --shadow-warm-hover: rgba(140, 110, 90, 0.13);
+
+  --border-light: #e8e2dc;
+  --border-lighter: #f2efeb;
 }
 
 html,
@@ -43,7 +59,7 @@ body {
   height: 100%;
   margin: 0;
   overflow-x: hidden;
-  background-color: #F8F9FA;
+  background-color: var(--surface-page);
 }
 
 img {

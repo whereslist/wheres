@@ -523,7 +523,8 @@
       "myAnnouncements": "Meus Anúncios",
       "myServiceProvider": "Meu Perfil de Prestador de Serviços",
       "myAlerts": "Meus Alertas",
-      "myPosts": "Meus Posts"
+      "myPosts": "Meus Posts",
+      "myActivities": "Minhas Atividades"
     },
     "status": {
       "active": "Ativo",
@@ -621,6 +622,17 @@
       "clearFilters": "Limpar filtros",
       "empty": "Nenhum alerta ainda",
       "emptyHint": "Crie alertas pela aba Vizinhança do feed"
+    },
+    "myActivities": {
+      "title": "Minhas Atividades",
+      "loading": "Carregando...",
+      "activity": "atividade",
+      "activities": "atividades",
+      "all": "Todas",
+      "noResults": "Nenhuma atividade encontrada",
+      "clearFilters": "Limpar filtros",
+      "empty": "Nenhuma atividade ainda",
+      "emptyHint": "Crie atividades recorrentes para sua comunidade"
     },
     "myPosts": {
       "title": "Meus Posts",
@@ -1377,7 +1389,8 @@
     "title": "Feed",
     "tabs": {
       "following": "Seguindo",
-      "neighborhood": "Vizinhança"
+      "neighborhood": "Vizinhança",
+      "discover": "O que fazer"
     },
     "emptyTitle": "Nada por aqui ainda",
     "emptyHint": "Siga ou favorite pessoas, lugares e eventos para ver as atividades deles.",
@@ -1394,6 +1407,15 @@
         "feed": "Feed"
       }
     },
+    "discover": {
+      "emptyTitle": "Nada para fazer por perto",
+      "emptyHint": "Não há atividades, eventos ou lugares abertos neste raio agora.",
+      "section": {
+        "now": "Agora",
+        "later_today": "Mais tarde",
+        "this_week": "Essa semana"
+      }
+    },
     "type": {
       "PRODUCT": "Item",
       "ANNOUNCEMENT": "Anúncio",
@@ -1403,7 +1425,8 @@
       "REVIEW": "Avaliação",
       "AGENDA_ITEM": "Agenda",
       "NEIGHBORHOOD_ALERT": "Alerta",
-      "POST": "Post"
+      "POST": "Post",
+      "ACTIVITY": "Atividade"
     },
     "activity": {
       "PRODUCT": "publicou um item",
@@ -1414,7 +1437,8 @@
       "REVIEW": "deixou uma avaliação",
       "AGENDA_ITEM": "adicionou à sua agenda",
       "NEIGHBORHOOD_ALERT": "emitiu um alerta",
-      "POST": "publicou"
+      "POST": "publicou",
+      "ACTIVITY": "organiza uma atividade"
     },
     "view": {
       "PRODUCT": "Ver item",
@@ -1425,7 +1449,8 @@
       "REVIEW": "Ver avaliação",
       "AGENDA_ITEM": "Ver detalhes",
       "NEIGHBORHOOD_ALERT": "Ver alerta",
-      "POST": "Ver post"
+      "POST": "Ver post",
+      "ACTIVITY": "Ver atividade"
     },
     "section": {
       "EVENT": "Eventos por perto",
@@ -1436,7 +1461,9 @@
       "REVIEW": "Avaliações por perto",
       "AGENDA_ITEM": "Itens na agenda por perto",
       "POST": "Posts por perto",
+      "ACTIVITY": "Atividades por perto",
       "happening_now": "Acontecendo agora",
+      "open_now": "Aberto agora",
       "new_nearby": "Novidades",
       "trending": "Em alta",
       "local_favorites": "Locais favoritos",
@@ -1684,5 +1711,92 @@
   "event": {
     "title": "Eventos",
     "status": "Status"
+  },
+  "activity": {
+    "create": {
+      "title": "Nova Atividade",
+      "subtitle": "Crie uma atividade recorrente em um lugar perto de você.",
+      "successMessage": "Atividade criada!",
+      "fab": "Criar atividade"
+    },
+    "detail": {
+      "schedule": "Horários",
+      "nextOccurrence": "Próxima",
+      "participants": "Participantes",
+      "capacity": "Capacidade",
+      "free": "Gratuito",
+      "happeningNow": "Acontecendo agora",
+      "join": "Participar",
+      "leave": "Sair",
+      "place": "Local",
+      "notFound": "Atividade não encontrada",
+      "back": "Voltar"
+    },
+    "form": {
+      "title": "Título",
+      "titlePlaceholder": "Ex: Futebol no parque",
+      "description": "Descrição",
+      "descriptionPlaceholder": "Sobre o que é essa atividade?",
+      "place": "Local",
+      "placePlaceholder": "Buscar um lugar cadastrado",
+      "scheduleLabel": "Horário",
+      "dayOfWeek": "Dia",
+      "startTime": "Início",
+      "endTime": "Fim",
+      "recurrence": "Recorrência",
+      "addSchedule": "Adicionar outro horário",
+      "free": "Atividade gratuita",
+      "price": "Preço",
+      "currency": "Moeda",
+      "skillLevel": "Nível",
+      "capacity": "Capacidade",
+      "capacityPlaceholder": "Máximo de participantes (opcional)",
+      "tags": "Tags",
+      "tagsPlaceholder": "Ex: futebol, ao ar livre"
+    },
+    "skillLevel": {
+      "ALL": "Todos os níveis",
+      "BEGINNER": "Iniciante",
+      "INTERMEDIATE": "Intermediário",
+      "ADVANCED": "Avançado"
+    },
+    "recurrence": {
+      "WEEKLY": "Semanal",
+      "BIWEEKLY": "Quinzenal",
+      "MONTHLY_FIRST": "Primeiro do mês",
+      "MONTHLY_LAST": "Último do mês",
+      "natural": {
+        "WEEKLY": "toda",
+        "BIWEEKLY": "a cada duas",
+        "MONTHLY_FIRST": "primeira",
+        "MONTHLY_LAST": "última"
+      }
+    },
+    "day": {
+      "1": "Domingo",
+      "2": "Segunda",
+      "3": "Terça",
+      "4": "Quarta",
+      "5": "Quinta",
+      "6": "Sexta",
+      "7": "Sábado",
+      "short": {
+        "1": "Dom",
+        "2": "Seg",
+        "3": "Ter",
+        "4": "Qua",
+        "5": "Qui",
+        "6": "Sex",
+        "7": "Sáb"
+      }
+    },
+    "status": {
+      "ACTIVE": "Ativa",
+      "PAUSED": "Pausada",
+      "CANCELLED": "Cancelada"
+    },
+    "edit": {
+      "title": "Editar Atividade"
+    }
   }
 }

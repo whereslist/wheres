@@ -1,6 +1,6 @@
 <div class="feed-container">
 
-  <!-- ── Tab toggle: Following / Neighborhood ── -->
+  <!-- ── Tab toggle: Following / Neighborhood / Discover ── -->
   <div class="feed-tabs">
     <button class="feed-tab" [class.active]="activeTab() === 'following'" (click)="switchTab('following')">
       {{ 'feed.tabs.following' | translate }}
@@ -8,32 +8,38 @@
     <button class="feed-tab" [class.active]="activeTab() === 'neighborhood'" (click)="switchTab('neighborhood')">
       {{ 'feed.tabs.neighborhood' | translate }}
     </button>
+    <button class="feed-tab" [class.active]="activeTab() === 'discover'" (click)="switchTab('discover')">
+      {{ 'feed.tabs.discover' | translate }}
+    </button>
   </div>
 
   <!-- ── Neighborhood: view toggle (Mural / Feed) ── -->
-  @if (activeTab() === 'neighborhood' && !locationService.loading() && !locationService.error()) {
+  @if (activeTab() === 'neighborhood' && !locationService.loading() && !locationService.error() &&
+  locationService.hasLocation()) {
   <div class="neighborhood-view-toggle">
-    <button class="view-toggle-btn" [class.active]="neighborhoodView() === 'mural'" (click)="switchNeighborhoodView('mural')">
+    <button class="view-toggle-btn" [class.active]="neighborhoodView() === 'mural'"
+      (click)="switchNeighborhoodView('mural')">
       <mat-icon>grid_view</mat-icon>
       {{ 'feed.neighborhood.viewToggle.mural' | translate }}
     </button>
-    <button class="view-toggle-btn" [class.active]="neighborhoodView() === 'feed'" (click)="switchNeighborhoodView('feed')">
+    <button class="view-toggle-btn" [class.active]="neighborhoodView() === 'feed'"
+      (click)="switchNeighborhoodView('feed')">
       <mat-icon>view_stream</mat-icon>
       {{ 'feed.neighborhood.viewToggle.feed' | translate }}
     </button>
   </div>
   }
 
-  <!-- ── Neighborhood: location loading ── -->
-  @if (activeTab() === 'neighborhood' && locationService.loading()) {
+  <!-- ── Location loading (neighborhood / discover) ── -->
+  @if ((activeTab() === 'neighborhood' || activeTab() === 'discover') && locationService.loading()) {
   <div class="feed-empty">
     <mat-spinner diameter="36" />
     <p class="empty-hint">{{ 'feed.neighborhood.locating' | translate }}</p>
   </div>
   }
 
-  <!-- ── Neighborhood: location error ── -->
-  @if (activeTab() === 'neighborhood' && locationService.error()) {
+  <!-- ── Location error (neighborhood / discover) ── -->
+  @if ((activeTab() === 'neighborhood' || activeTab() === 'discover') && locationService.error()) {
   <div class="feed-empty">
     <mat-icon class="empty-icon">location_off</mat-icon>
     <p class="empty-title">{{ locationService.error()! | translate }}</p>
@@ -85,7 +91,8 @@
   }
 
   <!-- ── Neighborhood Feed (flat) ── -->
-  @if (!loading() && activeTab() === 'neighborhood' && neighborhoodView() === 'feed' && neighborhoodFeedItems().length > 0) {
+  @if (!loading() && activeTab() === 'neighborhood' && neighborhoodView() === 'feed' && neighborhoodFeedItems().length >
+  0) {
   <div class="feed-list">
     @for (item of neighborhoodFeedItems(); track item.slug) {
     <app-neighborhood-card [item]="item" />
@@ -105,6 +112,77 @@
   </div>
   }
 
+  <!-- ── Discovery: empty state ── -->
+  @if (!loading() && !locationService.loading() && !locationService.error() && activeTab() === 'discover' &&
+  discoverySections().length === 0 && locationService.hasLocation()) {
+  <div class="feed-empty">
+    <mat-icon class="empty-icon">explore_off</mat-icon>
+    <p class="empty-title">{{ 'feed.discover.emptyTitle' | translate }}</p>
+    <p class="empty-hint">{{ 'feed.discover.emptyHint' | translate }}</p>
+  </div>
+  }
+
+  <!-- ── Discovery ── -->
+  @if (!loading() && activeTab() === 'discover' && discoverySections().length > 0) {
+  <div class="disco">
+
+    @if (nowSection; as now) {
+    <div class="disco-ts"><span class="disco-pulse"></span>{{ 'feed.discover.section.now' | translate }}</div>
+    @for (item of now.items; track item.slug; let i = $index) {
+    <article class="disco-now" (click)="navigateDiscoveryItem(item)" [style.animation-delay]="i * 100 + 'ms'">
+      @if (item.thumbnailUrl) {
+      <img class="disco-now-img" [src]="item.thumbnailUrl" [alt]="item.title" />
+      } @else {
+      <div class="disco-now-img disco-now-img--empty">
+        <mat-icon>{{ discoveryTypeIcon(item.type) }}</mat-icon>
+      </div>
+      }
+      <div class="disco-now-body">
+        <h3>{{ item.title }}</h3>
+        @if (item.subtitle) {
+        <span class="disco-sub"><mat-icon>place</mat-icon>{{ item.subtitle }}</span>
+        }
+      </div>
+    </article>
+    }
+    }
+
+    @if (laterTodaySection; as later) {
+    <div class="disco-ts">{{ 'feed.discover.section.later_today' | translate }}</div>
+    @for (item of later.items; track item.slug; let i = $index) {
+    <article class="disco-later" (click)="navigateDiscoveryItem(item)" [style.animation-delay]="i * 70 + 'ms'">
+      <span class="disco-clock">{{ extractTime(item) ?? '--:--' }}</span>
+      <div class="disco-later-body">
+        <h3>{{ item.title }}</h3>
+        @if (item.subtitle) {
+        <span class="disco-sub">{{ item.subtitle }}</span>
+        }
+      </div>
+    </article>
+    }
+    }
+
+    @if (thisWeekSection) {
+    <div class="disco-ts">{{ 'feed.discover.section.this_week' | translate }}</div>
+    @for (group of thisWeekGrouped; track group.day) {
+    <span class="disco-day">{{ group.day }}</span>
+    @for (item of group.items; track item.slug) {
+    <article class="disco-wk" (click)="navigateDiscoveryItem(item)">
+      <h3>{{ item.title }}</h3>
+      @if (item.subtitle) {
+      <span class="disco-sub">{{ item.subtitle }}</span>
+      }
+      @if (extractTime(item); as time) {
+      <span class="disco-wk-time">{{ time }}</span>
+      }
+    </article>
+    }
+    }
+    }
+
+  </div>
+  }
+
   <!-- ── FAB: create post ── -->
   <button class="post-fab" (click)="openCreatePost()" [attr.aria-label]="'post.create.fab' | translate">
     <mat-icon>edit</mat-icon>
@@ -118,7 +196,8 @@
   }
 
   <!-- ── Neighborhood Discover (mural) ── -->
-  @if (!loading() && activeTab() === 'neighborhood' && neighborhoodView() === 'mural' && (heroItem() || sections().length > 0)) {
+  @if (!loading() && activeTab() === 'neighborhood' && neighborhoodView() === 'mural' && (heroItem() ||
+  sections().length > 0)) {
   <div class="neighborhood-discover">
 
     <!-- Featured hero card -->

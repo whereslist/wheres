@@ -1,0 +1,66 @@
+<div class="edit-container">
+    @if (isLoading()) {
+    <div class="loading">
+        <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+    </div>
+    } @else if (activity()) {
+
+    <div class="page-header">
+        <button mat-icon-button (click)="goBack()">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h2>{{ 'activity.edit.title' | translate }}</h2>
+    </div>
+
+    <!-- Photos -->
+    <app-edit-section [sectionTitle]="'Photos'" sectionIcon="photo_library">
+        <div class="photos-row">
+            @for (url of activity()!.photoUrls; track url) {
+            <div class="photo-thumb">
+                <img [src]="url" alt="" />
+            </div>
+            }
+            <button mat-stroked-button class="add-photo-btn" (click)="triggerPhotoUpload()"
+                [disabled]="isUploadingPhoto">
+                @if (!isUploadingPhoto) {
+                <mat-icon>add_a_photo</mat-icon>
+                }
+                @if (isUploadingPhoto) {
+                <mat-progress-spinner mode="indeterminate" diameter="20"></mat-progress-spinner>
+                }
+            </button>
+            <input #photoInput type="file" accept="image/*" (change)="onPhotoSelected($event)"
+                class="hidden-file-input" />
+        </div>
+    </app-edit-section>
+
+    <!-- Basic info -->
+    <app-edit-section [sectionTitle]="'Basic Info'" sectionIcon="info"
+        [formConfig]="basicInfoFormConfig" [initialData]="basicInfoData" [saveData]="saveBasicInfo">
+    </app-edit-section>
+
+    <!-- Pricing -->
+    <app-edit-section [sectionTitle]="'Pricing'" sectionIcon="attach_money"
+        [formConfig]="pricingFormConfig" [initialData]="pricingData" [saveData]="savePricing">
+    </app-edit-section>
+
+    <!-- Details -->
+    <app-edit-section [sectionTitle]="'Details'" sectionIcon="tune"
+        [formConfig]="detailsFormConfig" [initialData]="detailsData" [saveData]="saveDetails">
+    </app-edit-section>
+
+    <!-- Status -->
+    <app-edit-section [sectionTitle]="'Status'" sectionIcon="toggle_on"
+        [formConfig]="statusFormConfig" [initialData]="statusData" [saveData]="saveStatus">
+    </app-edit-section>
+
+    <!-- Delete -->
+    <div class="danger-zone">
+        <button mat-flat-button color="warn" (click)="deleteActivity()">
+            <mat-icon>delete</mat-icon>
+            Delete activity
+        </button>
+    </div>
+
+    }
+</div>
