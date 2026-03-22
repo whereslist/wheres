@@ -36,7 +36,6 @@ public class FeedPresenter {
                 item.getPrice(),
                 item.getCurrency(),
                 item.getRating(),
-                item.getReviewedEntityType(),
                 item.getScheduledDate(),
                 item.getFollowerCount(),
                 item.getRecentEngagement(),

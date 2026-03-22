@@ -18,7 +18,6 @@ public record FeedItemResponseDTO(
         BigDecimal price,
         String currency,
         Float rating,
-        String reviewedEntityType,
         LocalDate scheduledDate,
         Long followerCount,
         Long recentEngagement,

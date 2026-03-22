@@ -27,24 +27,6 @@
   </div>
   }
 
-  <!-- ── Body: REVIEW — stars + blockquote + inline thumbnail ── -->
-  @if (item.type === 'REVIEW') {
-  <div class="review-body">
-    @if (item.rating) {
-    <div class="review-stars" [style.color]="typeColor">{{ starRating }}</div>
-    }
-    @if (item.subtitle) {
-    <blockquote class="review-comment">"{{ item.subtitle }}"</blockquote>
-    }
-    @if (item.thumbnailUrl) {
-    <div class="review-target-row">
-      <img [src]="item.thumbnailUrl" [alt]="item.title | translate" class="review-thumb" />
-      <span class="review-target-name">{{ item.title | translate }}</span>
-    </div>
-    }
-  </div>
-  }
-
   <!-- ── Body: POST — text content + optional photo + engagement ── -->
   @if (item.type === 'POST') {
   <div class="post-text-body">

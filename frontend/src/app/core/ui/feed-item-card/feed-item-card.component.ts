@@ -23,7 +23,6 @@ export class FeedItemCardComponent {
       case 'PRODUCT': return 'inventory_2';
       case 'SERVICE': return ' explore_outlined ';
       case 'EVENT': return 'event';
-      case 'REVIEW': return 'star';
       case 'AGENDA_ITEM': return 'calendar_today';
       case 'ANNOUNCEMENT': return 'campaign';
       case 'POST': return 'article';
@@ -36,7 +35,6 @@ export class FeedItemCardComponent {
       case 'PRODUCT': return '#f57c00';
       case 'SERVICE': return '#4a90e2';
       case 'EVENT': return '#7b1fa2';
-      case 'REVIEW': return '#f9a825';
       case 'AGENDA_ITEM': return '#43a047';
       case 'ANNOUNCEMENT': return '#e67e22';
       case 'POST': return '#5c6bc0';
@@ -49,18 +47,11 @@ export class FeedItemCardComponent {
       case 'PRODUCT': return 'linear-gradient(135deg, #fff3e0, #ffe0b2)';
       case 'SERVICE': return 'linear-gradient(135deg, #e3f2fd, #bbdefb)';
       case 'EVENT': return 'linear-gradient(135deg, #f3e5f5, #e1bee7)';
-      case 'REVIEW': return 'linear-gradient(135deg, #fffde7, #fff9c4)';
       case 'AGENDA_ITEM': return 'linear-gradient(135deg, #e8f5e9, #c8e6c9)';
       case 'ANNOUNCEMENT': return 'linear-gradient(135deg, #fff3e0, #ffe0b2)';
       case 'POST': return 'linear-gradient(135deg, #e8eaf6, #c5cae9)';
       default: return 'linear-gradient(135deg, #f5f5f5, #eeeeee)';
     }
-  }
-
-  get starRating(): string {
-    if (!this.item.rating) return '';
-    const full = Math.round(this.item.rating);
-    return '★'.repeat(full) + '☆'.repeat(5 - full);
   }
 
   get timeAgo(): string {
@@ -85,7 +76,6 @@ export class FeedItemCardComponent {
         this.router.navigate(['/s', this.item.slug]); break;
       case 'EVENT':
       case 'AGENDA_ITEM':
-      case 'REVIEW':
         this.router.navigate(['/', this.item.slug]); break;
       case 'ANNOUNCEMENT':
         this.router.navigate(['/a', this.item.slug]); break;

@@ -1,6 +1,6 @@
 export interface FeedItemDto {
   slug: string;
-  type: 'PRODUCT' | 'SERVICE' | 'EVENT' | 'PLACE' | 'REVIEW' | 'AGENDA_ITEM' | 'ANNOUNCEMENT' | 'NEIGHBORHOOD_ALERT' | 'POST' | 'ACTIVITY';
+  type: 'PRODUCT' | 'SERVICE' | 'EVENT' | 'PLACE' | 'AGENDA_ITEM' | 'ANNOUNCEMENT' | 'NEIGHBORHOOD_ALERT' | 'POST' | 'ACTIVITY';
   title: string;
   subtitle: string | null;
   thumbnailUrl: string | null;
@@ -10,7 +10,6 @@ export interface FeedItemDto {
   price: number | null;
   currency: string | null;
   rating: number | null;
-  reviewedEntityType: string | null;
   scheduledDate: string | null;
   // Neighborhood evidence fields
   followerCount: number | null;

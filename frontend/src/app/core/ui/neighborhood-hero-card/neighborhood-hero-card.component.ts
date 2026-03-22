@@ -34,7 +34,6 @@ export class NeighborhoodHeroCardComponent {
             case 'SERVICE': return ' explore_outlined ';
             case 'EVENT': return 'event';
             case 'PLACE': return 'place';
-            case 'REVIEW': return 'star';
             case 'AGENDA_ITEM': return 'calendar_today';
             case 'NEIGHBORHOOD_ALERT': return 'warning';
             default: return 'circle';
@@ -47,7 +46,6 @@ export class NeighborhoodHeroCardComponent {
             case 'SERVICE': return '#4a90e2';
             case 'EVENT': return '#7b1fa2';
             case 'PLACE': return '#2e7d32';
-            case 'REVIEW': return '#f9a825';
             case 'AGENDA_ITEM': return '#43a047';
             case 'NEIGHBORHOOD_ALERT': return '#E53935';
             default: return '#757575';
@@ -60,7 +58,6 @@ export class NeighborhoodHeroCardComponent {
             case 'SERVICE': return 'linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%)';
             case 'EVENT': return 'linear-gradient(135deg, #f3e5f5 0%, #e1bee7 50%, #ce93d8 100%)';
             case 'PLACE': return 'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%)';
-            case 'REVIEW': return 'linear-gradient(135deg, #fffde7 0%, #fff9c4 50%, #fff59d 100%)';
             case 'AGENDA_ITEM': return 'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%)';
             case 'NEIGHBORHOOD_ALERT': return 'linear-gradient(135deg, #ffebee 0%, #ffcdd2 50%, #ef9a9a 100%)';
             default: return 'linear-gradient(135deg, #f5f5f5 0%, #eeeeee 50%, #e0e0e0 100%)';
@@ -113,7 +110,6 @@ export class NeighborhoodHeroCardComponent {
                 this.router.navigate(['/', this.item.slug]); break;
             case 'EVENT':
             case 'AGENDA_ITEM':
-            case 'REVIEW':
                 this.router.navigate(['/', this.item.slug]); break;
             case 'NEIGHBORHOOD_ALERT':
                 this.router.navigate(['/alert', this.item.slug]); break;

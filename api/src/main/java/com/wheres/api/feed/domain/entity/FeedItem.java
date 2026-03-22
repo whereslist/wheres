@@ -47,11 +47,9 @@ public class FeedItem {
     private final BigDecimal price;
     private final String currency;
 
-    // ── Review fields ──────────────────────────────────────────────────────────
-    /** Star rating (1–5). Populated for REVIEW items. */
+    // ── Ranking / quality fields ───────────────────────────────────────────────
+    /** Optional score used by some feed surfaces such as local favorites. */
     private final Float rating;
-    /** PLACE or SERVICE. Populated for REVIEW items. */
-    private final String reviewedEntityType;
 
     // ── Agenda fields ──────────────────────────────────────────────────────────
     /** Scheduled date for the agenda entry. Populated for AGENDA_ITEM items. */
