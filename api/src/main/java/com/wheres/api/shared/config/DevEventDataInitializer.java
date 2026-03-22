@@ -43,8 +43,8 @@ public class DevEventDataInitializer implements CommandLineRunner {
 
     private static final String USA_COUNTRY_CODE = "USA";
     private static final String CALIFORNIA_REGION_CODE = "US-CA";
-    private static final BigDecimal CRYSTAL_COVE_LAT = new BigDecimal("33.5669");
-    private static final BigDecimal CRYSTAL_COVE_LNG = new BigDecimal("-117.8340");
+    private static final BigDecimal CRYSTAL_COVE_LAT = new BigDecimal("33.5670");
+    private static final BigDecimal CRYSTAL_COVE_LNG = new BigDecimal("-117.8260");
 
     private final EventRepository eventRepository;
     private final AccountRepository accountRepository;
@@ -1016,8 +1016,8 @@ public class DevEventDataInitializer implements CommandLineRunner {
                 .country(country)
                 .region(region)
                 .formattedAddress(formattedAddress)
-                .latitude(CRYSTAL_COVE_LAT)
-                .longitude(CRYSTAL_COVE_LNG)
+                .latitude(CRYSTAL_COVE_LAT.add(new BigDecimal("0.005")))
+                .longitude(CRYSTAL_COVE_LNG.subtract(new BigDecimal("0.003")))
                 .build();
         Address savedAddress = addressRepository.save(address);
 

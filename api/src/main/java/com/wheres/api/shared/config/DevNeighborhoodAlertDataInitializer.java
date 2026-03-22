@@ -26,9 +26,9 @@ public class DevNeighborhoodAlertDataInitializer implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DevNeighborhoodAlertDataInitializer.class);
 
-    // Crystal Cove, CA
-    private static final BigDecimal CC_LAT = new BigDecimal("33.5669");
-    private static final BigDecimal CC_LON = new BigDecimal("-117.8340");
+    // Crystal Cove, CA — inland town center
+    private static final BigDecimal CC_LAT = new BigDecimal("33.5670");
+    private static final BigDecimal CC_LON = new BigDecimal("-117.8260");
 
     // Greenwich Village, NYC
     private static final BigDecimal GV_LAT = new BigDecimal("40.7335");

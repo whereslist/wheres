@@ -1,6 +1,7 @@
 package com.wheres.api.neighborhoodAlert.infrastructure.persistence;
 
 import com.wheres.api.neighborhoodAlert.domain.model.AlertStatus;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -45,4 +46,22 @@ public interface SpringDataNeighborhoodAlertRepository extends JpaRepository<Nei
     @Modifying
     @Query("UPDATE NeighborhoodAlertEntity a SET a.status = :status WHERE a.expiresAt <= :now AND a.status = 'ACTIVE'")
     int expireOlderThan(@Param("now") Instant now, @Param("status") AlertStatus status);
+
+    /**
+     * Finds active, non-expired alerts within a bounding box (for map viewport).
+     */
+    @Query(nativeQuery = true, value = """
+            SELECT * FROM neighborhood_alerts
+            WHERE status = 'ACTIVE'
+              AND expires_at > CURRENT_TIMESTAMP
+              AND latitude BETWEEN :swLat AND :neLat
+              AND longitude BETWEEN :swLon AND :neLon
+            ORDER BY created_at DESC
+            """)
+    List<NeighborhoodAlertEntity> findWithinBounds(
+            @Param("swLat") double swLat,
+            @Param("swLon") double swLon,
+            @Param("neLat") double neLat,
+            @Param("neLon") double neLon,
+            Pageable pageable);
 }

@@ -62,4 +62,25 @@ public interface SpringDataActivityRepository extends JpaRepository<ActivityEnti
             @Param("lon") double lon,
             @Param("radiusKm") double radiusKm,
             Pageable pageable);
+
+    /**
+     * Finds active activities within a bounding box (for map viewport).
+     */
+    @Query(nativeQuery = true, value = """
+            SELECT act.* FROM activities act
+            LEFT JOIN places pl ON pl.id = act.place_id
+            LEFT JOIN addresses pa ON pa.id = COALESCE(pl.address_id, act.address_id)
+            WHERE act.status = 'ACTIVE'
+              AND pa.latitude IS NOT NULL
+              AND pa.longitude IS NOT NULL
+              AND pa.latitude BETWEEN :swLat AND :neLat
+              AND pa.longitude BETWEEN :swLon AND :neLon
+            ORDER BY act.next_occurrence ASC
+            """)
+    List<ActivityEntity> findWithinBounds(
+            @Param("swLat") double swLat,
+            @Param("swLon") double swLon,
+            @Param("neLat") double neLat,
+            @Param("neLon") double neLon,
+            Pageable pageable);
 }

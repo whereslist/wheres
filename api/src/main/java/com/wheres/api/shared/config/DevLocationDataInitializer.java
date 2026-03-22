@@ -26,8 +26,8 @@ public class DevLocationDataInitializer implements CommandLineRunner {
 
     private static final Logger logger = LoggerFactory.getLogger(DevLocationDataInitializer.class);
 
-    private static final BigDecimal CRYSTAL_COVE_LAT = new BigDecimal("33.5669");
-    private static final BigDecimal CRYSTAL_COVE_LNG = new BigDecimal("-117.8340");
+    private static final BigDecimal CRYSTAL_COVE_LAT = new BigDecimal("33.5670");
+    private static final BigDecimal CRYSTAL_COVE_LNG = new BigDecimal("-117.8260");
 
     @PersistenceContext
     private EntityManager em;

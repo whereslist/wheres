@@ -119,8 +119,8 @@ public class DevServiceProviderDataInitializer implements CommandLineRunner {
             "Former animal shelter volunteer with 15 years of hands-on experience. Trained in anxiety-free grooming techniques. Every session ends with a Scooby Snack — for the dog, not the owner.",
             "USA",
             "US-CA",
-            new java.math.BigDecimal("33.5669"),
-            new java.math.BigDecimal("-117.8340"),
+            new java.math.BigDecimal("33.5690"),
+            new java.math.BigDecimal("-117.8240"),
             "Crystal Cove, CA, USA",
             15,
             shaggyLinks
@@ -146,8 +146,8 @@ public class DevServiceProviderDataInitializer implements CommandLineRunner {
             "CompTIA Security+ and CEH certified. Specialties include network setup, malware removal, data recovery, and cybersecurity audits. Serving micro and small businesses since 2016.",
             "USA",
             "US-CA",
-            new java.math.BigDecimal("33.5670"),
-            new java.math.BigDecimal("-117.8341"),
+            new java.math.BigDecimal("33.5658"),
+            new java.math.BigDecimal("-117.8258"),
             "Crystal Cove, CA, USA",
             8,
             velmaLinks

@@ -77,4 +77,22 @@ public interface SpringDataPlaceRepository extends JpaRepository<PlaceEntity, UU
             @Param("lon") double lon,
             @Param("radiusKm") double radiusKm,
             Pageable pageable);
+
+    /**
+     * Finds places within a bounding box (for map viewport).
+     */
+    @Query(nativeQuery = true, value = """
+            SELECT p.* FROM places p
+            JOIN addresses a ON a.id = p.address_id
+            WHERE a.latitude IS NOT NULL
+              AND a.longitude IS NOT NULL
+              AND a.latitude BETWEEN :swLat AND :neLat
+              AND a.longitude BETWEEN :swLon AND :neLon
+            """)
+    List<PlaceEntity> findWithinBounds(
+            @Param("swLat") double swLat,
+            @Param("swLon") double swLon,
+            @Param("neLat") double neLat,
+            @Param("neLon") double neLon,
+            Pageable pageable);
 }

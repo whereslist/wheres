@@ -75,6 +75,12 @@ export const APP_ROUTES: Routes = [
     data: { isPublic: true, layout: 'main' }
   },
   {
+    path: 'map', title: 'Map',
+    loadComponent: () => import('./map/feature/live-map/live-map.component').then(m => m.LiveMapComponent),
+    canActivate: [authGuard, locationRequiredGuard],
+    data: { isPublic: true }
+  },
+  {
     path: 'categories', title: 'Categories', component: CategoryComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'public' }
   },

@@ -233,4 +233,28 @@ public interface SpringDataEventRepository extends JpaRepository<EventEntity, UU
             @Param("radiusKm") double radiusKm,
             @Param("maxAgeDays") int maxAgeDays,
             Pageable pageable);
+
+    /**
+     * Finds published/ongoing events within a bounding box (for map viewport).
+     * Falls back to the event's place address when the event has no direct address.
+     */
+    @Query(nativeQuery = true, value = """
+            SELECT e.* FROM events e
+            LEFT JOIN addresses a  ON a.id = e.address_id
+            LEFT JOIN places    pl ON pl.id = e.place_id
+            LEFT JOIN addresses pa ON pa.id = pl.address_id
+            WHERE e.status IN ('PUBLISHED', 'ONGOING')
+              AND COALESCE(a.latitude, pa.latitude) IS NOT NULL
+              AND COALESCE(a.longitude, pa.longitude) IS NOT NULL
+              AND COALESCE(a.latitude, pa.latitude) BETWEEN :swLat AND :neLat
+              AND COALESCE(a.longitude, pa.longitude) BETWEEN :swLon AND :neLon
+              AND (e.end_date IS NULL OR e.end_date >= CURRENT_TIMESTAMP)
+            ORDER BY e.start_date ASC
+            """)
+    List<EventEntity> findWithinBounds(
+            @Param("swLat") double swLat,
+            @Param("swLon") double swLon,
+            @Param("neLat") double neLat,
+            @Param("neLon") double neLon,
+            Pageable pageable);
 }

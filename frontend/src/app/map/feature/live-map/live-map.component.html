@@ -1,0 +1,55 @@
+<div class="live-map-wrapper">
+  <div #mapContainer class="map-container"></div>
+
+  <!-- Controls -->
+  <button class="map-btn back-btn" (click)="goBack()">
+    <span class="material-icons-outlined">arrow_back</span>
+  </button>
+
+  <!-- Time filters -->
+  <div class="filter-bar">
+    @for (f of filters; track f.value) {
+      <button
+        class="filter-chip"
+        [class.active]="activeFilter() === f.value"
+        (click)="setFilter(f.value)">
+        {{ f.labelKey | translate }}
+      </button>
+    }
+  </div>
+
+  <button class="map-btn recenter-btn" (click)="recenter()">
+    <span class="material-icons-outlined">my_location</span>
+  </button>
+
+  @if (loading()) {
+    <div class="loading-indicator">
+      <div class="loading-spinner"></div>
+    </div>
+  }
+
+  <!-- Preview card -->
+  @if (selectedItem(); as item) {
+    <div class="preview-card" [style.border-left-color]="getTypeColor(item.type)" (click)="navigateToDetail()">
+      @if (item.thumbnailUrl) {
+        <img class="preview-thumb" [src]="item.thumbnailUrl" [alt]="item.title" />
+      } @else {
+        <div class="preview-thumb preview-thumb-placeholder" [style.background]="getTypeColor(item.type)">
+          <span class="material-icons-outlined">{{ getTypeIcon(item.type) }}</span>
+        </div>
+      }
+      <div class="preview-info">
+        <span class="preview-title">{{ item.title }}</span>
+        @if (item.subtitle) {
+          <span class="preview-subtitle">{{ item.subtitle }}</span>
+        }
+        @if (item.evidenceDetail) {
+          <span class="preview-evidence">{{ item.evidenceDetail }}</span>
+        }
+      </div>
+      <button class="preview-close" (click)="closePreview(); $event.stopPropagation()">
+        <span class="material-icons-outlined">close</span>
+      </button>
+    </div>
+  }
+</div>

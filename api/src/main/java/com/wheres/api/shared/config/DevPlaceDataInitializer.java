@@ -66,9 +66,9 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
     private static final String CALIFORNIA_REGION_CODE = "US-CA";
     private static final String NEW_YORK_REGION_CODE   = "US-NY";
 
-    // Crystal Cove is fictional but inspired by California coastal towns
-    private static final BigDecimal CRYSTAL_COVE_LAT = new BigDecimal("33.5669");
-    private static final BigDecimal CRYSTAL_COVE_LNG = new BigDecimal("-117.8340");
+    // Crystal Cove is fictional but inspired by California coastal towns — inland town center
+    private static final BigDecimal CRYSTAL_COVE_LAT = new BigDecimal("33.5670");
+    private static final BigDecimal CRYSTAL_COVE_LNG = new BigDecimal("-117.8260");
 
         private final PlaceRepository placeRepository;
         private final CategoryRepository categoryRepository;
@@ -141,7 +141,7 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
 
         // --- Commercial places ---
 
-        // Mystery Inc Headquarters (commercial) - owned by Fred
+        // Mystery Inc Headquarters (commercial) - owned by Fred — downtown
         created += createIfNotExists(
                 "mysteryinc",
                 "Mystery Inc.",
@@ -150,11 +150,12 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Crystal Cove, CA",
+                new BigDecimal("33.5672"), new BigDecimal("-117.8265"),
                 PlaceFilter.builder().isCommercial(true).build(),
                 fredOwner
         );
 
-        // The Malt Shop - where Shaggy and Scooby eat (commercial) - owned by Shaggy
+        // The Malt Shop - where Shaggy and Scooby eat (commercial) - owned by Shaggy — downtown
         created += createIfNotExists(
                 "themaltshop",
                 "The Malt Shop",
@@ -163,13 +164,14 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Crystal Cove, CA",
+                new BigDecimal("33.5685"), new BigDecimal("-117.8248"),
                 PlaceFilter.builder().isCommercial(true).build(),
                 shaggyOwner
         );
 
         // --- Residence ---
 
-        // Creepy Mansion - a typical Scooby-Doo haunted house (residence) - owned by Velma
+        // Creepy Mansion - a typical Scooby-Doo haunted house (residence) - owned by Velma — hilltop outskirts
         created += createIfNotExists(
                 "creepymansion",
                 "Creepy Old Mansion",
@@ -178,13 +180,14 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Outskirts of Crystal Cove, CA",
+                new BigDecimal("33.5610"), new BigDecimal("-117.8195"),
                 PlaceFilter.builder().isResidence(true).build(),
                 velmaOwner
         );
 
         // --- Public space ---
 
-        // Crystal Cove Museum (commercial + public space) - owned by Velma
+        // Crystal Cove Museum (commercial + public space) - owned by Velma — near town center
         Place museumPlace = createIfNotExistsAndReturn(
                 "crystalcovemuseum",
                 "Crystal Cove Museum",
@@ -193,6 +196,7 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Crystal Cove, CA",
+                new BigDecimal("33.5695"), new BigDecimal("-117.8280"),
                 PlaceFilter.builder().isCommercial(true).isPublicSpace(true).build(),
                 velmaOwner
         );
@@ -213,7 +217,7 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
 
         // --- Nature ---
 
-        // Crystal Cove Beach (nature + public space) - owned by Fred
+        // Crystal Cove Beach (nature + public space) - owned by Fred — on the coastline
         created += createIfNotExists(
                 "crystalcovebeach",
                 "Crystal Cove Beach",
@@ -222,11 +226,12 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Crystal Cove Beach, CA",
+                new BigDecimal("33.5715"), new BigDecimal("-117.8360"),
                 PlaceFilter.builder().isNature(true).isPublicSpace(true).build(),
                 fredOwner
         );
 
-        // Spooky Island Forest (nature) - owned by Velma
+        // Spooky Island Forest (nature) - owned by Velma — inland hills south of town
         created += createIfNotExists(
                 "spookyforest",
                 "Spooky Island Forest",
@@ -235,13 +240,14 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Spooky Island, Crystal Cove, CA",
+                new BigDecimal("33.5620"), new BigDecimal("-117.8230"),
                 PlaceFilter.builder().isNature(true).build(),
                 velmaOwner
         );
 
         // --- Mobile ---
 
-        // The Mystery Machine (mobile + commercial) - owned by Fred
+        // The Mystery Machine (mobile + commercial) - owned by Fred — parked downtown
         created += createIfNotExists(
                 "mysterymachine",
                 "The Mystery Machine",
@@ -250,13 +256,14 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Crystal Cove, CA",
+                new BigDecimal("33.5678"), new BigDecimal("-117.8255"),
                 PlaceFilter.builder().isCommercial(true).isMobile(true).build(),
                 fredOwner
         );
 
         // --- Public space ---
 
-        // Crystal Cove Town Square (public space) - owned by Fred
+        // Crystal Cove Town Square (public space) - owned by Fred — town center
         created += createIfNotExists(
                 "crystalcovesquare",
                 "Crystal Cove Town Square",
@@ -265,13 +272,14 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Town Square, Crystal Cove, CA",
+                new BigDecimal("33.5665"), new BigDecimal("-117.8270"),
                 PlaceFilter.builder().isPublicSpace(true).build(),
                 fredOwner
         );
 
         // --- Residence ---
 
-        // Rogers Residence (residence) - owned by Shaggy
+        // Rogers Residence (residence) - owned by Shaggy — residential area east of downtown
         created += createIfNotExists(
                 "rogersresidence",
                 "Rogers Residence",
@@ -280,6 +288,7 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
                 usa,
                 california,
                 "Elm Street 42, Crystal Cove, CA",
+                new BigDecimal("33.5645"), new BigDecimal("-117.8215"),
                 PlaceFilter.builder().isResidence(true).build(),
                 shaggyOwner
         );
@@ -810,6 +819,43 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
         Place place = createTestPlace(aliasName, name, description, category, country, region, formattedAddress, null, filter, owner);
         logger.info("Created test place: {} with alias @{} in {}", place.getName(), place.getAliasName(), formattedAddress);
         return place;
+    }
+
+    private Place createIfNotExistsAndReturn(String aliasName, String name, String description, Category category,
+                                              Country country, Region region, String formattedAddress,
+                                              BigDecimal lat, BigDecimal lng, PlaceFilter filter,
+                                              PlaceOwner owner) {
+        var existing = placeRepository.findByAliasName(aliasName);
+        if (existing.isPresent()) {
+            return existing.get();
+        }
+        Alias alias = Alias.builder().aliasName(aliasName).aliasType(AliasType.PLACE).build();
+        com.wheres.api.shared.feature.domain.entity.Profile profile = new com.wheres.api.shared.feature.domain.entity.Profile();
+        profile.setName(name);
+        profile.setDescription(description);
+        Address addr = Address.builder()
+                .formattedAddress(formattedAddress)
+                .country(country).region(region)
+                .latitude(lat).longitude(lng)
+                .build();
+        Address savedAddress = addressRepository.save(addr);
+        Place place = Place.builder()
+                .alias(alias).profile(profile)
+                .category(category).address(savedAddress)
+                .placeFilter(filter).placeOwner(owner)
+                .build();
+        Place saved = placeRepository.save(place);
+        try {
+            java.util.List<String> photos = DevSeedFileHelper.moveAliasFilesToId("places", aliasName, saved.getId(), "profile-photos");
+            if (!photos.isEmpty()) {
+                saved.getProfile().setPhotoUrl(photos.get(0));
+                saved = placeRepository.save(saved);
+            }
+        } catch (Exception e) {
+            logger.warn("Failed to attach seeded photo for place {}: {}", aliasName, e.getMessage());
+        }
+        logger.info("Created test place: {} with alias @{} in {}", saved.getName(), saved.getAliasName(), formattedAddress);
+        return saved;
     }
 
     private int createIfNotExistsWithParent(String aliasName, String name, String description, Category category,

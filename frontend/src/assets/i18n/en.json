@@ -17,7 +17,8 @@
     "categories": "Categories",
     "products": "Market",
     "announcements": "Announcements",
-    "serviceProviders": "Providers"
+    "serviceProviders": "Providers",
+    "map": "Map"
   },
   "auth": {
     "login": {
@@ -1791,6 +1792,13 @@
     },
     "edit": {
       "title": "Edit Activity"
+    }
+  },
+  "map": {
+    "filter": {
+      "now": "Now",
+      "today": "Today",
+      "this_week": "This week"
     }
   }
 }
