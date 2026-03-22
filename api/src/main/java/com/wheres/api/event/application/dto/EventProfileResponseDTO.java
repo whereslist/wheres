@@ -35,6 +35,7 @@ public record EventProfileResponseDTO(
         boolean isFollowing,
         boolean isConfirmed,
         boolean isFavorite,
+        long followersCount,
         boolean isListedOnProfile,
 
         // ── Hierarchy fields ──────────────────────────────────────────────────

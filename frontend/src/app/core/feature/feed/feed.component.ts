@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, OnInit, effect } from '@angular/core';
+import { Component, inject, signal, computed, OnInit, effect, untracked } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
@@ -150,21 +150,23 @@ export class FeedComponent implements OnInit {
   }
 
   constructor() {
-    // React to location changes — reload neighborhood/discovery feed
+    // React to location changes only — reload current tab's feed
     effect(() => {
       const lat = this.locationService.latitude();
       const lon = this.locationService.longitude();
       const _radius = this.locationService.radiusKm();
       if (lat !== null && lon !== null) {
-        if (this.activeTab() === 'neighborhood') {
-          if (this.neighborhoodView() === 'mural') {
-            this.loadNeighborhoodSections();
-          } else {
-            this.loadNeighborhoodFeed(0);
+        untracked(() => {
+          if (this.activeTab() === 'neighborhood') {
+            if (this.neighborhoodView() === 'mural') {
+              this.loadNeighborhoodSections();
+            } else {
+              this.loadNeighborhoodFeed(0);
+            }
+          } else if (this.activeTab() === 'discover') {
+            this.loadDiscoveryFeed();
           }
-        } else if (this.activeTab() === 'discover') {
-          this.loadDiscoveryFeed();
-        }
+        });
       }
     });
   }

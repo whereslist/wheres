@@ -141,7 +141,7 @@
       "edit": "Editar"
     },
     "face": {
-      "confirmed": "confirmados",
+      "interested": "interessados",
       "spotsLeft": "vagas restantes",
       "followers": "seguidores",
       "following": "seguindo",
@@ -162,13 +162,12 @@
     "followButton": {
       "edit": "Editar",
       "following": "Seguindo",
-      "follow": "Seguir",
-      "interested": "Tenho Interesse",
-      "confirmedPresence": "Confirmei Presença"
+      "follow": "Seguir"
     },
     "confirmButton": {
-      "confirm": "Confirmar Presença",
-      "confirmed": "Vou Participar ✓"
+      "confirm": "Me interessa",
+      "confirmed": "Interessado",
+      "interestedCount": "interessados"
     },
     "panel": {
       "noItems": "Nenhum item encontrado.",
@@ -1726,8 +1725,9 @@
       "capacity": "Capacidade",
       "free": "Gratuito",
       "happeningNow": "Acontecendo agora",
-      "join": "Participar",
-      "leave": "Sair",
+      "interested": "Me interessa",
+      "alreadyInterested": "Interessado",
+      "interestedCount": "interessados",
       "place": "Local",
       "notFound": "Atividade não encontrada",
       "back": "Voltar"

@@ -190,7 +190,7 @@ public class GetDiscoveryFeedUseCase {
                 .slug(e.getAliasName())
                 .type(FeedItemType.EVENT)
                 .title(e.getName())
-                .subtitle(e.getStartDate() != null ? e.getStartDate().toString() : null)
+                .subtitle(e.getStartDate() != null ? formatEventSubtitle(e.getStartDate()) : null)
                 .thumbnailUrl(e.getPhotoUrl())
                 .ownerAliasName(e.getAliasName())
                 .ownerPhotoUrl(ownerPhotoUrl)
@@ -202,6 +202,12 @@ public class GetDiscoveryFeedUseCase {
     }
 
     // ── Formatting helpers ───────────────────────────────────────
+
+    private String formatEventSubtitle(LocalDateTime dt) {
+        Locale locale = LocaleContextHolder.getLocale();
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("EEE, dd MMM · HH:mm", locale);
+        return dt.format(fmt);
+    }
 
     private String formatTime(ZonedDateTime dt) {
         return dt.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm"));

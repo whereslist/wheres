@@ -141,7 +141,7 @@
       "edit": "Edit"
     },
     "face": {
-      "confirmed": "confirmed",
+      "interested": "interested",
       "spotsLeft": "spots left",
       "followers": "followers",
       "following": "following",
@@ -162,13 +162,12 @@
     "followButton": {
       "edit": "Edit",
       "following": "Following",
-      "follow": "Follow",
-      "interested": "Interested",
-      "confirmedPresence": "Confirmed Presence"
+      "follow": "Follow"
     },
     "confirmButton": {
-      "confirm": "Confirm Attendance",
-      "confirmed": "Attending ✓"
+      "confirm": "I'm interested",
+      "confirmed": "Interested",
+      "interestedCount": "interested"
     },
     "panel": {
       "noItems": "No items found.",
@@ -1724,8 +1723,9 @@
       "capacity": "Capacity",
       "free": "Free",
       "happeningNow": "Happening now",
-      "join": "Join",
-      "leave": "Leave",
+      "interested": "I'm interested",
+      "alreadyInterested": "Interested",
+      "interestedCount": "interested",
       "place": "Place",
       "notFound": "Activity not found",
       "back": "Go back"

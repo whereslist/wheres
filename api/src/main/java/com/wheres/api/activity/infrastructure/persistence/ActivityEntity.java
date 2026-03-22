@@ -64,7 +64,7 @@ public class ActivityEntity {
     @JoinColumn(name = "category_id")
     private CategoryEntity categoryEntity;
 
-    @OneToMany(mappedBy = "activity", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "activity", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<ActivityScheduleEntity> schedules = new ArrayList<>();
 
     @Column(name = "is_free", nullable = false)
@@ -93,12 +93,12 @@ public class ActivityEntity {
     @Column(name = "linked_community_alias_name", length = 100)
     private String linkedCommunityAliasName;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "activity_photos", joinColumns = @JoinColumn(name = "activity_id"))
     @Column(name = "photo_url")
     private List<String> photoUrls = new ArrayList<>();
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "activity_tags", joinColumns = @JoinColumn(name = "activity_id"))
     @Column(name = "tag", length = 100)
     private List<String> tags = new ArrayList<>();

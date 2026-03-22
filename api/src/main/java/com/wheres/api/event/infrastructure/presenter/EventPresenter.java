@@ -12,6 +12,8 @@ import com.wheres.api.event.domain.model.VinculationMode;
 import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
+import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.follow.domain.repository.FollowRepository;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import com.wheres.api.event.application.dto.EventSummaryDTO;
@@ -33,14 +35,17 @@ public class EventPresenter {
     private final StorageGateway storageGateway;
     private final PersonRepository personRepository;
     private final EventRepository eventRepository;
+    private final FollowRepository followRepository;
 
     public EventPresenter(
             StorageGateway storageGateway,
             PersonRepository personRepository,
-            EventRepository eventRepository) {
+            EventRepository eventRepository,
+            FollowRepository followRepository) {
         this.storageGateway = storageGateway;
         this.personRepository = personRepository;
         this.eventRepository = eventRepository;
+        this.followRepository = followRepository;
     }
 
     public EventProfileResponseDTO toEventProfileResponseDTO(
@@ -76,6 +81,8 @@ public class EventPresenter {
         // ── Build featured participants (unique, max 5) ───────────────────────
         List<ScheduleParticipantDTO> featuredParticipants = buildFeaturedParticipants(event);
 
+        long followersCount = followRepository.countFollowers(TargetType.EVENT, event.getId());
+
         return new EventProfileResponseDTO(
             profileDto,
             event.getAliasName(),
@@ -99,6 +106,7 @@ public class EventPresenter {
             isFollowing,
             isConfirmed,
             isFavorite,
+            followersCount,
             event.isListedOnProfile(),
             // Hierarchy fields
             event.getParentAliasName(),

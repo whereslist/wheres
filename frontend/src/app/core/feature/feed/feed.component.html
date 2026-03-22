@@ -140,7 +140,7 @@
       <div class="disco-now-body">
         <h3>{{ item.title }}</h3>
         @if (item.subtitle) {
-        <span class="disco-sub"><mat-icon>place</mat-icon>{{ item.subtitle }}</span>
+        <span class="disco-sub"><mat-icon>place</mat-icon> {{ item.subtitle }}</span>
         }
       </div>
     </article>
@@ -151,6 +151,9 @@
     <div class="disco-ts">{{ 'feed.discover.section.later_today' | translate }}</div>
     @for (item of later.items; track item.slug; let i = $index) {
     <article class="disco-later" (click)="navigateDiscoveryItem(item)" [style.animation-delay]="i * 70 + 'ms'">
+      @if (item.thumbnailUrl) {
+      <img class="disco-later-img" [src]="item.thumbnailUrl" [alt]="item.title" />
+      }
       <span class="disco-clock">{{ extractTime(item) ?? '--:--' }}</span>
       <div class="disco-later-body">
         <h3>{{ item.title }}</h3>
@@ -168,13 +171,18 @@
     <span class="disco-day">{{ group.day }}</span>
     @for (item of group.items; track item.slug) {
     <article class="disco-wk" (click)="navigateDiscoveryItem(item)">
-      <h3>{{ item.title }}</h3>
-      @if (item.subtitle) {
-      <span class="disco-sub">{{ item.subtitle }}</span>
+      @if (item.thumbnailUrl) {
+      <img class="disco-wk-img" [src]="item.thumbnailUrl" [alt]="item.title" />
       }
-      @if (extractTime(item); as time) {
-      <span class="disco-wk-time">{{ time }}</span>
-      }
+      <div class="disco-wk-body">
+        <h3>{{ item.title }}</h3>
+        @if (item.subtitle) {
+        <span class="disco-sub">{{ item.subtitle }}</span>
+        }
+        @if (extractTime(item); as time) {
+        <span class="disco-wk-time">{{ time }}</span>
+        }
+      </div>
     </article>
     }
     }

@@ -381,8 +381,9 @@ mat-paginator {
 /* LATER — big time + title */
 .disco-later {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 12px 16px;
   padding: 16px 18px;
   border-radius: 18px;
   background: var(--surface-page);
@@ -398,6 +399,14 @@ mat-paginator {
 
 .disco-later:active {
   transform: scale(0.98);
+}
+
+.disco-later-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
 }
 
 .disco-clock {
@@ -434,13 +443,22 @@ mat-paginator {
 
 .disco-wk {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 10px 12px;
   padding: 12px 16px;
   border-radius: 16px;
   cursor: pointer;
   transition: background 0.12s;
   animation: disco-pop 0.25s ease both;
+}
+
+.disco-wk-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
 }
 
 .disco-wk:hover {
@@ -451,10 +469,13 @@ mat-paginator {
   transform: scale(0.98);
 }
 
-.disco-wk h3 {
-  margin: 0;
+.disco-wk-body {
   flex: 1;
   min-width: 0;
+}
+
+.disco-wk-body h3 {
+  margin: 0;
   font-size: 14px;
   font-weight: 600;
   color: var(--text-primary);
@@ -464,11 +485,12 @@ mat-paginator {
 }
 
 .disco-wk-time {
-  font-size: 14px;
+  display: block;
+  font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--text-tertiary);
-  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 /* Shared */

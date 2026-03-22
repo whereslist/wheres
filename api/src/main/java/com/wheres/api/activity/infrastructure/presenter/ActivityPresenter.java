@@ -6,6 +6,7 @@ import com.wheres.api.activity.application.dto.ActivitySummaryDTO;
 import com.wheres.api.activity.domain.entity.Activity;
 import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.feed.application.resolver.AliasPhotoResolver;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.data.domain.Page;
@@ -19,9 +20,11 @@ import java.util.List;
 public class ActivityPresenter {
 
     private final StorageGateway storageGateway;
+    private final AliasPhotoResolver aliasPhotoResolver;
 
-    public ActivityPresenter(StorageGateway storageGateway) {
+    public ActivityPresenter(StorageGateway storageGateway, AliasPhotoResolver aliasPhotoResolver) {
         this.storageGateway = storageGateway;
+        this.aliasPhotoResolver = aliasPhotoResolver;
     }
 
     public ActivityResponseDTO toResponseDTO(Activity activity) {
@@ -51,7 +54,7 @@ public class ActivityPresenter {
                 activity.getSlug(),
                 activity.getOwnerAliasName(),
                 activity.getOwnerAliasType(),
-                null, // ownerPhotoUrl resolved by caller if needed
+                resolveOwnerPhotoUrl(activity),
                 activity.getTitle(),
                 activity.getDescription(),
                 activity.getPlaceAliasName(),
@@ -166,6 +169,13 @@ public class ActivityPresenter {
             }
         } catch (Exception ignored) {}
         return ZoneId.of("America/Sao_Paulo");
+    }
+
+    private String resolveOwnerPhotoUrl(Activity activity) {
+        if (activity.getOwnerAliasName() == null || activity.getOwnerAliasType() == null) return null;
+        return aliasPhotoResolver.resolve(activity.getOwnerAliasName(), activity.getOwnerAliasType())
+                .map(this::generateSecurePhotoUrl)
+                .orElse(null);
     }
 
     private String generateSecurePhotoUrl(String photoPath) {

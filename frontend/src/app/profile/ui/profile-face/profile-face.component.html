@@ -22,13 +22,13 @@
   </div>
   <div class="metrics-row">
     @if (data.startDate) {
-    <!-- Events: confirmed + remaining spots -->
+    <!-- Events: followers + remaining spots -->
     <div class="profile-stats">
-      <span class="stat-item"><strong>{{ data.confirmedCount ?? 0 }}</strong> {{ 'profile.face.confirmed' | translate
+      <span class="stat-item"><strong>{{ data.followersCount ?? 0 }}</strong> {{ 'profile.face.followers' | translate
         }}</span>
       @if (data.capacity) {
       <span class="stat-divider">•</span>
-      <span class="stat-item"><strong>{{ data.capacity - data.confirmedCount }}</strong> {{ 'profile.face.spotsLeft' |
+      <span class="stat-item"><strong>{{ data.capacity - (data.confirmedCount ?? 0) }}</strong> {{ 'profile.face.spotsLeft' |
         translate }}</span>
       }
     </div>
@@ -80,31 +80,31 @@
 
   <!-- Tags — estilo por entidade -->
   @if (data.tags?.length) {
-    @if (!config.tagStyle || config.tagStyle === 'check') {
-      <!-- Service Provider: checks verdes (persuasivo) -->
-      <span class="profile-tags-inline">
-        @for (tag of data.tags; track tag) {
-          <span class="tag-check">
-            <mat-icon>check</mat-icon>
-            <span>{{ tag }}</span>
-          </span>
-        }
-      </span>
-    } @else if (config.tagStyle === 'chip') {
-      <!-- Place: chips âmbar (amenidades/características) -->
-      <div class="profile-tags-chips">
-        @for (tag of data.tags; track tag) {
-          <span class="tag-chip">{{ tag }}</span>
-        }
-      </div>
-    } @else if (config.tagStyle === 'hashtag') {
-      <!-- Event: hashtags roxos (gênero/tema) -->
-      <div class="profile-tags-hashtags">
-        @for (tag of data.tags; track tag) {
-          <span class="tag-hashtag">#{{ tag }}</span>
-        }
-      </div>
+  @if (!config.tagStyle || config.tagStyle === 'check') {
+  <!-- Service Provider: checks verdes (persuasivo) -->
+  <span class="profile-tags-inline">
+    @for (tag of data.tags; track tag) {
+    <span class="tag-check">
+      <mat-icon>check</mat-icon>
+      <span>{{ tag }}</span>
+    </span>
     }
+  </span>
+  } @else if (config.tagStyle === 'chip') {
+  <!-- Place: chips âmbar (amenidades/características) -->
+  <div class="profile-tags-chips">
+    @for (tag of data.tags; track tag) {
+    <span class="tag-chip">{{ tag }}</span>
+    }
+  </div>
+  } @else if (config.tagStyle === 'hashtag') {
+  <!-- Event: hashtags roxos (gênero/tema) -->
+  <div class="profile-tags-hashtags">
+    @for (tag of data.tags; track tag) {
+    <span class="tag-hashtag">#{{ tag }}</span>
+    }
+  </div>
+  }
   }
 
   <!-- Parent Place (for places inside other places) -->

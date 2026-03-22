@@ -23,6 +23,7 @@ public class ActivityController {
     private final GetActivityBySlugUseCase getActivityBySlugUseCase;
     private final GetActivitiesByOwnerUseCase getActivitiesByOwnerUseCase;
     private final GetMyActivitiesUseCase getMyActivitiesUseCase;
+    private final GetMyActivityParticipationUseCase getMyActivityParticipationUseCase;
     private final UpdateActivityUseCase updateActivityUseCase;
     private final DeleteActivityUseCase deleteActivityUseCase;
     private final JoinActivityUseCase joinActivityUseCase;
@@ -35,6 +36,7 @@ public class ActivityController {
             GetActivityBySlugUseCase getActivityBySlugUseCase,
             GetActivitiesByOwnerUseCase getActivitiesByOwnerUseCase,
             GetMyActivitiesUseCase getMyActivitiesUseCase,
+            GetMyActivityParticipationUseCase getMyActivityParticipationUseCase,
             UpdateActivityUseCase updateActivityUseCase,
             DeleteActivityUseCase deleteActivityUseCase,
             JoinActivityUseCase joinActivityUseCase,
@@ -45,6 +47,7 @@ public class ActivityController {
         this.getActivityBySlugUseCase = getActivityBySlugUseCase;
         this.getActivitiesByOwnerUseCase = getActivitiesByOwnerUseCase;
         this.getMyActivitiesUseCase = getMyActivitiesUseCase;
+        this.getMyActivityParticipationUseCase = getMyActivityParticipationUseCase;
         this.updateActivityUseCase = updateActivityUseCase;
         this.deleteActivityUseCase = deleteActivityUseCase;
         this.joinActivityUseCase = joinActivityUseCase;
@@ -98,6 +101,13 @@ public class ActivityController {
     public ResponseEntity<Void> delete(@PathVariable String slug) {
         deleteActivityUseCase.execute(slug);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/api/auth/activities/{slug}/my-participation")
+    public ResponseEntity<ParticipantStatus> getMyParticipation(@PathVariable String slug) {
+        return getMyActivityParticipationUseCase.execute(slug)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.noContent().build());
     }
 
     @PostMapping("/api/auth/activities/{slug}/join")

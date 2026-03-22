@@ -53,9 +53,6 @@ export class ProfileStateService {
 
     // For events, use different terminology
     const entityType = this._currentAliasType();
-    if (entityType === 'EVENT') {
-      return this.isFollowing() ? this.translate.instant('profile.followButton.following') : this.translate.instant('profile.followButton.interested');
-    }
 
     return this.isFollowing() ? this.translate.instant('profile.followButton.following') : this.translate.instant('profile.followButton.follow');
   });

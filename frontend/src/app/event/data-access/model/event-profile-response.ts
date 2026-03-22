@@ -88,6 +88,7 @@ export interface EventProfileResponse {
   isHappening: boolean;
   isFollowing: boolean;
   isFavorite?: boolean;
+  followersCount: number;
   isConfirmed: boolean;
 
   // ── Hierarchy fields ──────────────────────────────────────────────────────

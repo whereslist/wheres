@@ -10,6 +10,17 @@ export interface ActivitySchedule {
   recurrenceType: RecurrenceType;
 }
 
+export interface ActivityAddressResponse {
+  id: number;
+  formattedAddress: string;
+  latitude: number;
+  longitude: number;
+  number: string | null;
+  unitNumber: string | null;
+  country: { countryCode: string; countryCodeAlpha2: string; name: string } | null;
+  region: { regionShortCode: string; name: string } | null;
+}
+
 export interface ActivityResponse {
   slug: string;
   ownerAliasName: string;
@@ -20,6 +31,7 @@ export interface ActivityResponse {
   placeAliasName: string | null;
   placeName: string | null;
   addressFormatted: string | null;
+  address: ActivityAddressResponse | null;
   categoryName: string | null;
   schedules: ActivitySchedule[];
   free: boolean;

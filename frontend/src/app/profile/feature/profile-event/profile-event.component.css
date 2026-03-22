@@ -148,6 +148,64 @@
   margin-top: 2px;
 }
 
+/* ── Interest area ── */
+.interest-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+}
+
+.interest-count {
+  font-size: 14px;
+  font-weight: 500;
+  color: #8E8580;
+}
+
+.interest-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 24px;
+  border: 1.5px solid #d4cec8;
+  background: transparent;
+  color: #6B5E56;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.interest-btn:hover {
+  border-color: #b0a8a0;
+  color: #3D3633;
+}
+
+.interest-btn:active {
+  transform: scale(0.97);
+}
+
+.interest-btn.interested {
+  border-color: #e07a5f;
+  color: #e07a5f;
+}
+
+.interest-btn.interested:hover {
+  border-color: #c96a50;
+  color: #c96a50;
+}
+
+.interest-btn mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.interest-btn.interested mat-icon {
+  color: #e07a5f;
+}
+
 .activity-tooth-live {
   display: inline-block;
   margin-top: 6px;

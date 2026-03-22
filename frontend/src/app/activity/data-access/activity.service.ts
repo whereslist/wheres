@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { PageModel } from '../../shared/data-access/page.model';
 import { ActivityResponse, ActivitySummary, CreateActivityDto, UpdateActivityDto } from './model/activity.model';
@@ -45,6 +46,12 @@ export class ActivityService {
 
   leave(slug: string): Observable<void> {
     return this.http.delete<void>(`${this.url}/auth/activities/${slug}/leave`);
+  }
+
+  getMyParticipation(slug: string): Observable<string | null> {
+    return this.http.get<string>(`${this.url}/auth/activities/${slug}/my-participation`).pipe(
+      catchError(() => of(null))
+    );
   }
 
   uploadPhoto(slug: string, file: File): Observable<ActivityResponse> {

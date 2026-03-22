@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,7 +10,9 @@ import { ActivityService } from '../../data-access/activity.service';
 import { ActivityResponse, ActivitySchedule } from '../../data-access/model/activity.model';
 import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
 import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-gallery.component';
+import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/profile-mini-map.component';
 import { SharedAccountService } from '../../../account/data-access/shared-account.service';
+import { Title } from '@angular/platform-browser';
 
 @Component({
     selector: 'app-activity-detail',
@@ -23,7 +25,8 @@ import { SharedAccountService } from '../../../account/data-access/shared-accoun
         TranslateModule,
         DatePipe,
         ButtonComponent,
-        PhotoGalleryComponent
+        PhotoGalleryComponent,
+        ProfileMiniMapComponent
     ],
     templateUrl: './activity-detail.component.html',
     styleUrl: './activity-detail.component.css'
@@ -33,19 +36,27 @@ export class ActivityDetailComponent implements OnInit {
     private route = inject(ActivatedRoute);
     private navigationService = inject(NavigationService);
     private translate = inject(TranslateService);
+    private titleService = inject(Title);
     private sharedAccountService = inject(SharedAccountService);
+
+    @ViewChild('miniMap') miniMap?: ProfileMiniMapComponent;
 
     activity = signal<ActivityResponse | null>(null);
     isLoading = signal(true);
     activePhotoIndex = signal(0);
-    joining = signal(false);
+    isInterested = signal(false);
+    toggling = signal(false);
 
     ngOnInit(): void {
         const slug = this.route.snapshot.paramMap.get('slug') ?? '';
         this.activityService.getBySlug(slug).subscribe({
             next: (a) => {
                 this.activity.set(a);
+                this.titleService.setTitle(`${a?.title} ~ Wheres`);
                 this.isLoading.set(false);
+                if (this.isAuthenticated) {
+                    this.checkParticipation(slug);
+                }
             },
             error: () => {
                 this.isLoading.set(false);
@@ -55,6 +66,10 @@ export class ActivityDetailComponent implements OnInit {
 
     goBack(): void {
         this.navigationService.back();
+    }
+
+    toggleMap(): void {
+        this.miniMap?.toggle();
     }
 
     get isAuthenticated(): boolean {
@@ -86,35 +101,44 @@ export class ActivityDetailComponent implements OnInit {
         return `${recurrence} ${day}, ${time}`;
     }
 
-    join(): void {
+    toggleInterest(): void {
         const slug = this.activity()?.slug;
-        if (!slug || this.joining()) return;
-        this.joining.set(true);
-        this.activityService.join(slug).subscribe({
-            next: () => {
-                const a = this.activity();
-                if (a) {
-                    this.activity.set({ ...a, participantCount: a.participantCount + 1 });
-                }
-                this.joining.set(false);
-            },
-            error: () => this.joining.set(false)
-        });
+        if (!slug || this.toggling()) return;
+        this.toggling.set(true);
+
+        if (this.isInterested()) {
+            this.activityService.leave(slug).subscribe({
+                next: () => {
+                    const a = this.activity();
+                    if (a) {
+                        this.activity.set({ ...a, participantCount: Math.max(0, a.participantCount - 1) });
+                    }
+                    this.isInterested.set(false);
+                    this.toggling.set(false);
+                },
+                error: () => this.toggling.set(false)
+            });
+        } else {
+            this.activityService.join(slug).subscribe({
+                next: () => {
+                    const a = this.activity();
+                    if (a) {
+                        this.activity.set({ ...a, participantCount: a.participantCount + 1 });
+                    }
+                    this.isInterested.set(true);
+                    this.toggling.set(false);
+                },
+                error: () => this.toggling.set(false)
+            });
+        }
     }
 
-    leave(): void {
-        const slug = this.activity()?.slug;
-        if (!slug || this.joining()) return;
-        this.joining.set(true);
-        this.activityService.leave(slug).subscribe({
-            next: () => {
-                const a = this.activity();
-                if (a) {
-                    this.activity.set({ ...a, participantCount: Math.max(0, a.participantCount - 1) });
-                }
-                this.joining.set(false);
+    private checkParticipation(slug: string): void {
+        this.activityService.getMyParticipation(slug).subscribe({
+            next: (status) => {
+                this.isInterested.set(status != null);
             },
-            error: () => this.joining.set(false)
+            error: () => { }
         });
     }
 }

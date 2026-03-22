@@ -12,15 +12,6 @@
     </div>
     }
 
-    <!-- Photos hero -->
-    @if (activity()!.photoUrls.length) {
-    <div class="hero-photos">
-        <app-photo-gallery [photos]="activity()!.photoUrls" [alt]="activity()!.title"
-            [startIndex]="activePhotoIndex()" (indexChange)="activePhotoIndex.set($event)">
-        </app-photo-gallery>
-    </div>
-    }
-
     <div class="detail-body">
         <div class="detail-top">
             <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'" [style]="'icon'">
@@ -34,42 +25,16 @@
             }
         </div>
 
-        <!-- Owner (who is more important than what) -->
-        @if (activity()!.ownerAliasName) {
-        <a class="detail-owner" [routerLink]="['/', activity()!.ownerAliasName]">
-            @if (activity()!.ownerPhotoUrl) {
-            <img [src]="activity()!.ownerPhotoUrl" [alt]="activity()!.ownerAliasName" class="owner-avatar">
-            } @else {
-            <div class="owner-avatar owner-avatar--empty">
-                <mat-icon>person</mat-icon>
-            </div>
-            }
-            <span>&amp;{{ activity()!.ownerAliasName }}</span>
-        </a>
+        <!-- Photo banner (horizontal, rounded) -->
+        @if (activity()!.photoUrls?.length) {
+        <div class="detail-banner">
+            <app-photo-gallery [photos]="activity()!.photoUrls" [alt]="activity()!.title"
+                [startIndex]="activePhotoIndex()" (indexChange)="activePhotoIndex.set($event)">
+            </app-photo-gallery>
+        </div>
         }
 
-        <!-- Place -->
-        @if (activity()!.placeName) {
-        <a class="detail-place" [routerLink]="['/', activity()!.placeAliasName]">
-            <mat-icon>place</mat-icon>
-            {{ activity()!.placeName }}
-        </a>
-        }
-
-        <!-- Price (natural text, not a pill) -->
-        @if (priceLabel) {
-        <p class="detail-price">{{ priceLabel }}</p>
-        }
-
-        @if (activity()!.description) {
-        <p class="detail-desc">{{ activity()!.description }}</p>
-        }
-
-        <!-- Skill level hint (only if not ALL, as subtle note) -->
-        @if (activity()!.skillLevel && activity()!.skillLevel !== 'ALL') {
-        <p class="detail-skill-hint">{{ skillLevelKey | translate }}</p>
-        }
-
+        <!-- Schedule -->
         @if (activity()!.schedules.length) {
         <div class="detail-schedule">
             @if (activity()!.nextOccurrence) {
@@ -85,6 +50,43 @@
         </div>
         }
 
+        <!-- Price (natural text) -->
+        @if (priceLabel) {
+        <p class="detail-price">{{ priceLabel }}</p>
+        }
+
+        @if (activity()!.description) {
+        <p class="detail-desc">{{ activity()!.description }}</p>
+        }
+
+        <!-- Skill level hint (only if not ALL, as subtle note) -->
+        @if (activity()!.skillLevel && activity()!.skillLevel !== 'ALL') {
+        <p class="detail-skill-hint">{{ skillLevelKey | translate }}</p>
+        }
+
+        <!-- Place (profile-style link) -->
+        @if (activity()!.placeName && activity()!.placeAliasName) {
+        <div class="detail-location">
+            <app-button [link]="'/' + activity()!.placeAliasName!" icon="store" [linkUnderline]="true"
+                appearance="default" [text]="activity()!.placeName!">
+            </app-button>
+        </div>
+        }
+
+        <!-- Address + mini map -->
+        @if (activity()!.addressFormatted) {
+        <div class="detail-location">
+            <app-button icon="location_on" [linkUnderline]="false" appearance="default"
+                [text]="activity()!.addressFormatted!" (action)="toggleMap()">
+            </app-button>
+        </div>
+        }
+        @if (activity()!.address?.latitude && activity()!.address?.longitude) {
+        <app-profile-mini-map #miniMap [latitude]="activity()!.address!.latitude"
+            [longitude]="activity()!.address!.longitude" [label]="activity()!.title">
+        </app-profile-mini-map>
+        }
+
         @if (activity()!.tags.length) {
         <div class="detail-tags">
             @for (tag of activity()!.tags; track tag) {
@@ -93,20 +95,34 @@
         </div>
         }
 
-        <!-- Join area with participant count -->
+        <!-- Interest area -->
         @if (isAuthenticated) {
-        <div class="join-area">
-            <button class="join-btn" (click)="join()" [disabled]="joining()">
-                <mat-icon>person_add</mat-icon>
-                {{ 'activity.detail.join' | translate }}
+        <div class="interest-area">
+            <button class="interest-btn" [class.interested]="isInterested()" (click)="toggleInterest()"
+                [disabled]="toggling()">
+                <mat-icon>{{ isInterested() ? 'favorite' : 'favorite_border' }}</mat-icon>
+                {{ (isInterested() ? 'activity.detail.alreadyInterested' : 'activity.detail.interested') | translate }}
             </button>
             @if (activity()!.participantCount > 0) {
-            <span class="participant-count">
-                {{ activity()!.participantCount }} {{ 'activity.detail.participants' | translate }}
-                @if (activity()!.capacity) { / {{ activity()!.capacity }} }
+            <span class="interest-count">
+                {{ activity()!.participantCount }} {{ 'activity.detail.interestedCount' | translate }}
             </span>
             }
         </div>
+        }
+
+        <!-- Owner (bottom-right, discrete) -->
+        @if (activity()!.ownerAliasName) {
+        <a class="detail-owner" [routerLink]="['/', activity()!.ownerAliasName]">
+            @if (activity()!.ownerPhotoUrl) {
+            <img [src]="activity()!.ownerPhotoUrl" [alt]="activity()!.ownerAliasName" class="owner-avatar">
+            } @else {
+            <div class="owner-avatar owner-avatar--empty">
+                <mat-icon>person</mat-icon>
+            </div>
+            }
+            <span>&amp;{{ activity()!.ownerAliasName }}</span>
+        </a>
         }
     </div>
 

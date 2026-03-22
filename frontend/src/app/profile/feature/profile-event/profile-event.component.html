@@ -1,16 +1,22 @@
 <app-profile [fetchData]="fetchData" [config]="profileConfig">
 
-  @if (profileState.isLoggedIn() && !profileState.isCurrentUser()) {
-  <app-button extraButton [text]="profileState.confirmButtonText()" (action)="profileState.confirmButtonAction()"
-    [style]="'basic'" [appearance]="'default'" [theme]="{
-        '--btn-bg-color': profileState.isConfirmed() ? '#1cd14f' : '#f2f2f2',
-        '--btn-color': profileState.isConfirmed() ? '#fff' : '#555',
-        '--btn-border': 'none'
-      }">
-  </app-button>
-  }
+  <div extraBody>
+    <app-tag-list [tags]="profileState.data()?.tags ?? []"></app-tag-list>
 
-  <app-tag-list extraBody [tags]="profileState.data()?.tags ?? []"></app-tag-list>
+    @if (profileState.isLoggedIn() && !profileState.isCurrentUser()) {
+    <div class="interest-area">
+      <button class="interest-btn" [class.interested]="profileState.isConfirmed()" (click)="profileState.confirmButtonAction()">
+        <mat-icon>{{ profileState.isConfirmed() ? 'favorite' : 'favorite_border' }}</mat-icon>
+        {{ profileState.confirmButtonText() }}
+      </button>
+      @if (profileState.data()?.confirmedCount > 0) {
+      <span class="interest-count">
+        {{ profileState.data()!.confirmedCount }} {{ 'profile.confirmButton.interestedCount' | translate }}
+      </span>
+      }
+    </div>
+    }
+  </div>
 
   <div panelContent>
 
