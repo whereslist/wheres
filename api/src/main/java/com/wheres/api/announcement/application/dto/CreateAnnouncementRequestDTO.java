@@ -2,6 +2,7 @@ package com.wheres.api.announcement.application.dto;
 
 import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.announcement.domain.model.AnnouncementType;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 
@@ -17,8 +18,7 @@ public record CreateAnnouncementRequestDTO(
         UUID placeId,
         String placeAliasName,
         @Valid NewAddressDTO address,
-        String contactPhone,
-        String contactEmail,
+        ContactInfoDTO contactInfo,
         boolean showAuthor,
         boolean listedOnProfile,
         List<String> photoUrls,

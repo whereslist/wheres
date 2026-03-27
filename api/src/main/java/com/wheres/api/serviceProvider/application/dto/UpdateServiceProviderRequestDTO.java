@@ -1,6 +1,7 @@
 package com.wheres.api.serviceProvider.application.dto;
 
 import com.wheres.api.address.application.dto.NewAddressDTO;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
 
@@ -26,11 +27,7 @@ public record UpdateServiceProviderRequestDTO(
 
         String photoUrl,
 
-        @Size(max = 50)
-        String contactPhone,
-
-        @Size(max = 255)
-        String contactEmail,
+        ContactInfoDTO contactInfo,
 
         @Valid
         NewAddressDTO address,

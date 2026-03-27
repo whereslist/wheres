@@ -9,6 +9,7 @@ import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
 import com.wheres.api.product.domain.model.ProductType;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 
 import java.time.LocalDate;
@@ -18,6 +19,7 @@ public record ProductResponseDTO(
         String slug,
         String ownerAliasName,
         AliasType ownerAliasType,
+        String ownerPhotoUrl,
         boolean showSeller,
         String title,
         String description,
@@ -32,8 +34,7 @@ public record ProductResponseDTO(
         String placeName,
         String addressFormatted,
         AddressResponseDTO address,
-        String contactPhone,
-        String contactEmail,
+        ContactInfoDTO contactInfo,
         List<String> photoUrls,
         LocalDate createdAt,
         LocalDate updatedAt,

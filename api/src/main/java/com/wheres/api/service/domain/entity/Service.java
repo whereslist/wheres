@@ -8,6 +8,7 @@ import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.review.domain.entity.Review;
 import com.wheres.api.review.domain.entity.ReviewSummary;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
@@ -47,8 +48,7 @@ public class Service {
     private Place place;
     private Address address;
 
-    private String contactPhone;
-    private String contactEmail;
+    private ContactInfo contactInfo;
 
     private boolean showProvider;
     private boolean listedOnProfile;
@@ -82,8 +82,7 @@ public class Service {
             ServiceMode mode,
             Place place,
             Address address,
-            String contactPhone,
-            String contactEmail,
+            ContactInfo contactInfo,
             boolean showProvider,
             boolean listedOnProfile,
             List<String> photoUrls,
@@ -114,8 +113,7 @@ public class Service {
         this.mode = mode != null ? mode : ServiceMode.ON_SITE;
         this.place = place;
         this.address = address;
-        this.contactPhone = contactPhone;
-        this.contactEmail = contactEmail;
+        this.contactInfo = contactInfo != null ? contactInfo : new ContactInfo();
         this.showProvider = showProvider;
         this.listedOnProfile = listedOnProfile;
         this.photoUrls = photoUrls != null ? photoUrls : List.of();

@@ -5,6 +5,7 @@ import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.announcement.domain.model.AnnouncementStatus;
 import com.wheres.api.announcement.domain.model.AnnouncementType;
 import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
+import com.wheres.api.shared.feature.infrastructure.persistence.ContactInfoEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -66,11 +67,9 @@ public class AnnouncementEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     private AddressEntity addressEntity;
 
-    @Column(name = "contact_phone", length = 50)
-    private String contactPhone;
-
-    @Column(name = "contact_email", length = 255)
-    private String contactEmail;
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JoinColumn(name = "contact_info_id")
+    private ContactInfoEntity contactInfo;
 
     @Column(name = "show_author", nullable = false)
     private boolean showAuthor;

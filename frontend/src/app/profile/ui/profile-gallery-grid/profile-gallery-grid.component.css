@@ -1,0 +1,130 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* ── Shared cell styles ───────────────────────────────────── */
+.bento-cell {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: none;
+  background: #f0f0f0;
+  cursor: pointer;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.bento-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.bento-cell:hover img {
+  filter: brightness(0.92);
+}
+
+/* ── "+N" overlay on last cell ────────────────────────────── */
+.bento-overflow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+}
+
+/* ── Grid layouts ─────────────────────────────────────────── */
+.bento {
+  display: grid;
+  gap: 3px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* 1 photo — full width hero */
+.bento-1 {
+  grid-template-columns: 1fr;
+}
+
+.bento-1 .hero {
+  aspect-ratio: 16 / 9;
+}
+
+/* 2 photos — side by side */
+.bento-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.bento-2 .bento-cell {
+  aspect-ratio: 4 / 3;
+}
+
+/* 3 photos — hero left (2 rows), two stacked right */
+.bento-3 {
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.bento-3 .hero {
+  grid-row: 1 / 3;
+}
+
+/* 4 photos — hero left (tall), 3 stacked right */
+.bento-4 {
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: 1fr 1fr 1fr;
+}
+
+.bento-4 .hero {
+  grid-row: 1 / 4;
+}
+
+/* 5 photos — Airbnb: hero left (2 rows), 2x2 grid right */
+.bento-5 {
+  grid-template-columns: 3fr 2fr 2fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.bento-5 .hero {
+  grid-row: 1 / 3;
+}
+
+/* Constrain total grid height */
+.bento-3,
+.bento-4,
+.bento-5 {
+  max-height: 320px;
+}
+
+.bento-3 .bento-cell,
+.bento-4 .bento-cell,
+.bento-5 .bento-cell {
+  min-height: 0;
+}
+
+/* ── Mobile ───────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .bento {
+    gap: 2px;
+    border-radius: 10px;
+  }
+
+  .bento-3,
+  .bento-4,
+  .bento-5 {
+    max-height: 240px;
+  }
+
+  .bento-overflow {
+    font-size: 18px;
+  }
+}

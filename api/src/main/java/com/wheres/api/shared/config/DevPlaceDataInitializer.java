@@ -537,11 +537,10 @@ public class DevPlaceDataInitializer implements CommandLineRunner {
 
     private void seedPhoneIfMissing(String aliasName, String countryCode, String number) {
         placeRepository.findByAliasName(aliasName).ifPresent(place -> {
-            if (place.getPhoneNumber() == null || place.getPhoneNumber().getNumber() == null
-                    || place.getPhoneNumber().getNumber().isBlank()) {
-                place.setPhoneNumber(
-                    com.wheres.api.shared.feature.domain.entity.PhoneNumber.builder()
-                        .countryCode(countryCode).number(number).build());
+            if (place.getContactInfo() == null || !place.getContactInfo().hasPhone()) {
+                String fullPhone = "+" + countryCode + " " + number;
+                place.setContactInfo(new com.wheres.api.shared.feature.domain.entity.ContactInfo(
+                    java.util.List.of(fullPhone), java.util.List.of()));
                 placeRepository.save(place);
                 logger.info("Seeded phone for place @{}", aliasName);
             }

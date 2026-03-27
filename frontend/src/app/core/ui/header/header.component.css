@@ -1,5 +1,6 @@
-mat-toolbar{
-	background-color: #00bfff; /* ceu azul profundo: 00bfff, ceu azul claro: 87cefa, ceu azul: 87ceeb */
+mat-toolbar {
+  background-color: #00bfff;
+  /* ceu azul profundo: 00bfff, ceu azul claro: 87cefa, ceu azul: 87ceeb */
   position: relative;
   width: 100%;
 }
@@ -40,7 +41,7 @@ mat-toolbar{
   font-size: large;
   margin: auto;
   text-decoration: none;
-  --color: #f99c57;
+  --color: var(--brand-orange);
   color: #4B4B4B;
   cursor: pointer;
 }

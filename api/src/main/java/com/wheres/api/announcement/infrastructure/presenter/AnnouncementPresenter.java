@@ -3,8 +3,10 @@ package com.wheres.api.announcement.infrastructure.presenter;
 import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.announcement.application.dto.AnnouncementResponseDTO;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.announcement.application.dto.AnnouncementSummaryDTO;
 import com.wheres.api.announcement.domain.entity.Announcement;
+import com.wheres.api.feed.application.resolver.AliasPhotoResolver;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.data.domain.Page;
@@ -19,9 +21,11 @@ import java.util.List;
 public class AnnouncementPresenter {
 
     private final StorageGateway storageGateway;
+    private final AliasPhotoResolver aliasPhotoResolver;
 
-    public AnnouncementPresenter(StorageGateway storageGateway) {
+    public AnnouncementPresenter(StorageGateway storageGateway, AliasPhotoResolver aliasPhotoResolver) {
         this.storageGateway = storageGateway;
+        this.aliasPhotoResolver = aliasPhotoResolver;
     }
 
     public AnnouncementResponseDTO toResponseDTO(Announcement announcement) {
@@ -40,10 +44,15 @@ public class AnnouncementPresenter {
                         .map(this::generateSecurePhotoUrl)
                         .toList();
 
+        String ownerPhotoUrl = aliasPhotoResolver.resolve(announcement.getOwnerAliasName(), announcement.getOwnerAliasType())
+                .map(this::generateSecurePhotoUrl)
+                .orElse(null);
+
         return new AnnouncementResponseDTO(
                 announcement.getSlug(),
                 announcement.getOwnerAliasName(),
                 announcement.getOwnerAliasType(),
+                ownerPhotoUrl,
                 announcement.isShowAuthor(),
                 announcement.getTitle(),
                 announcement.getDescription(),
@@ -53,8 +62,9 @@ public class AnnouncementPresenter {
                 announcement.getPlaceName(),
                 announcement.getAddressFormatted(),
                 buildAddressResponseDTO(announcement),
-                announcement.getContactPhone(),
-                announcement.getContactEmail(),
+                new ContactInfoDTO(
+                        announcement.getContactInfo() != null ? announcement.getContactInfo().getPhones() : java.util.List.of(),
+                        announcement.getContactInfo() != null ? announcement.getContactInfo().getEmails() : java.util.List.of()),
                 photoUrls,
                 expiresAt,
                 createdAt,

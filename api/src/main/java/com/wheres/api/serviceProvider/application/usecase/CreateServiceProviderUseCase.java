@@ -10,6 +10,8 @@ import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.category.domain.repository.CategoryRepository;
 import com.wheres.api.shared.exception.RecordNotFoundException;
 import com.wheres.api.serviceProvider.application.dto.CreateServiceProviderRequestDTO;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
+import com.wheres.api.shared.feature.domain.entity.Profile;
 import com.wheres.api.serviceProvider.domain.entity.ServiceProvider;
 import com.wheres.api.serviceProvider.domain.event.ServiceProviderSavedEvent;
 import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
@@ -73,15 +75,14 @@ public class CreateServiceProviderUseCase {
         ServiceProvider profile = ServiceProvider.builder()
                 .id(UUID.randomUUID())
                 .ownerAccountId(accountId)
+                .profile(new Profile(dto.name(), dto.description(), dto.photoUrl()))
                 .alias(alias)
-                .name(dto.name())
-                .description(dto.description())
                 .category(category)
                 .tags(dto.tags() != null ? new ArrayList<>(dto.tags()) : new ArrayList<>())
                 .galleryUrls(dto.galleryUrls() != null ? new ArrayList<>(dto.galleryUrls()) : new ArrayList<>())
-                .photoUrl(dto.photoUrl())
-                .contactPhone(dto.contactPhone())
-                .contactEmail(dto.contactEmail())
+                .contactInfo(dto.contactInfo() != null
+                        ? new ContactInfo(dto.contactInfo().phones(), dto.contactInfo().emails())
+                        : new ContactInfo())
                 .address(address)
                 .experienceYears(dto.experienceYears())
                 .languages(dto.languages() != null ? new ArrayList<>(dto.languages()) : new ArrayList<>())

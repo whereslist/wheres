@@ -11,6 +11,7 @@ import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.product.application.dto.CreateProductRequestDTO;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.product.domain.event.ProductSavedEvent;
 import com.wheres.api.product.domain.model.PriceUnit;
@@ -116,8 +117,9 @@ public class CreateProductUseCase {
                 ProductStatus.ACTIVE,
                 place,
                 address,
-                dto.contactPhone(),
-                dto.contactEmail(),
+                dto.contactInfo() != null
+                        ? new ContactInfo(dto.contactInfo().phones(), dto.contactInfo().emails())
+                        : new ContactInfo(),
                 dto.showSeller(),
                 dto.listedOnProfile(),
                 dto.photoUrls(),

@@ -1,0 +1,177 @@
+:host {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+
+/* ── Shared cell ──────────────────────────────────────────── */
+.cell {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: none;
+  background: #e8e8e8;
+  cursor: pointer;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.cell:hover img {
+  filter: brightness(0.9);
+}
+
+/* ── "+N" overflow ────────────────────────────────────────── */
+.overflow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+  transition: background 0.2s;
+}
+
+.cell:hover .overflow {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* ── Grid base ────────────────────────────────────────────── */
+.bento {
+  display: grid;
+  gap: 4px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* ── 1 photo ─ full-width hero ────────────────────────────── */
+.bento-1 {
+  grid-template-columns: 1fr;
+}
+
+.bento-1 .hero {
+  aspect-ratio: 16 / 10;
+}
+
+/* ── 2 photos ─ hero left (60%), side right (40%) ─────────── */
+.bento-2 {
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: 1fr;
+}
+
+.bento-2 .cell {
+  aspect-ratio: auto;
+  height: 280px;
+}
+
+/* ── 3 photos ─ hero left, 2 stacked right ────────────────── */
+.bento-3 {
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: 1fr 1fr;
+  height: 340px;
+}
+
+.bento-3 .hero {
+  grid-row: 1 / 3;
+}
+
+/* ── 4 photos ─ hero top-left, 3 around ───────────────────── */
+.bento-4 {
+  grid-template-columns: 3fr 2fr 2fr;
+  grid-template-rows: 1fr 1fr;
+  height: 340px;
+}
+
+.bento-4 .hero {
+  grid-row: 1 / 3;
+}
+
+/* ── 5+ photos ─ Airbnb: hero left, 2x2 right ────────────── */
+.bento-5 {
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  height: 380px;
+}
+
+.bento-5 .hero {
+  grid-row: 1 / 3;
+}
+
+/* ── "Show all photos" button ─────────────────────────────── */
+.show-all-btn {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, border-color 0.2s;
+  z-index: 2;
+}
+
+.show-all-btn:hover {
+  background: rgba(0, 0, 0, 0.85);
+  border-color: #fff;
+}
+
+.show-all-btn mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Mobile ───────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .bento {
+    gap: 2px;
+    border-radius: 12px;
+  }
+
+  .bento-2 .cell {
+    height: 200px;
+  }
+
+  .bento-3 {
+    height: 260px;
+  }
+
+  .bento-4 {
+    height: 260px;
+  }
+
+  .bento-5 {
+    height: 280px;
+  }
+
+  .overflow {
+    font-size: 18px;
+  }
+
+  .show-all-btn {
+    bottom: 10px;
+    right: 10px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}

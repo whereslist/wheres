@@ -6,6 +6,7 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.repository.AliasRepository;
 import com.wheres.api.announcement.application.dto.UpdateAnnouncementRequestDTO;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 import com.wheres.api.announcement.domain.entity.Announcement;
 import com.wheres.api.announcement.domain.event.AnnouncementSavedEvent;
 import com.wheres.api.announcement.domain.repository.AnnouncementRepository;
@@ -97,8 +98,9 @@ public class UpdateAnnouncementUseCase {
             announcement.setPlace(null);
         }
 
-        if (dto.contactPhone() != null) announcement.setContactPhone(dto.contactPhone());
-        if (dto.contactEmail() != null) announcement.setContactEmail(dto.contactEmail());
+        if (dto.contactInfo() != null) {
+            announcement.setContactInfo(new ContactInfo(dto.contactInfo().phones(), dto.contactInfo().emails()));
+        }
         if (dto.showAuthor() != null) announcement.setShowAuthor(dto.showAuthor());
         if (dto.listedOnProfile() != null) announcement.setListedOnProfile(dto.listedOnProfile());
         if (dto.photoUrls() != null) announcement.setPhotoUrls(dto.photoUrls());

@@ -11,6 +11,7 @@ import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.product.application.dto.UpdateProductRequestDTO;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.product.domain.event.ProductSavedEvent;
 import com.wheres.api.product.domain.repository.ProductRepository;
@@ -103,8 +104,9 @@ public class UpdateProductUseCase {
             product.setPlace(null);
         }
 
-        if (dto.contactPhone() != null) product.setContactPhone(dto.contactPhone());
-        if (dto.contactEmail() != null) product.setContactEmail(dto.contactEmail());
+        if (dto.contactInfo() != null) {
+            product.setContactInfo(new ContactInfo(dto.contactInfo().phones(), dto.contactInfo().emails()));
+        }
         if (dto.showSeller() != null) product.setShowSeller(dto.showSeller());
         if (dto.listedOnProfile() != null) product.setListedOnProfile(dto.listedOnProfile());
         if (dto.photoUrls() != null) product.setPhotoUrls(dto.photoUrls());

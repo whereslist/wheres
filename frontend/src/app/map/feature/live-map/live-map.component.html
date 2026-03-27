@@ -9,12 +9,9 @@
   <!-- Time filters -->
   <div class="filter-bar">
     @for (f of filters; track f.value) {
-      <button
-        class="filter-chip"
-        [class.active]="activeFilter() === f.value"
-        (click)="setFilter(f.value)">
-        {{ f.labelKey | translate }}
-      </button>
+    <button class="filter-chip" [class.active]="activeFilter() === f.value" (click)="setFilter(f.value)">
+      {{ f.labelKey | translate }}
+    </button>
     }
   </div>
 
@@ -23,33 +20,61 @@
   </button>
 
   @if (loading()) {
-    <div class="loading-indicator">
-      <div class="loading-spinner"></div>
-    </div>
+  <div class="loading-indicator">
+    <div class="loading-spinner"></div>
+  </div>
   }
 
   <!-- Preview card -->
   @if (selectedItem(); as item) {
-    <div class="preview-card" [style.border-left-color]="getTypeColor(item.type)" (click)="navigateToDetail()">
+  <div class="preview-card" [style.--preview-accent]="getTypeColor(item.type)"
+    [style.--preview-accent-soft]="getTypeSoftColor(item.type, 0.14)"
+    [style.--preview-accent-strong]="getTypeSoftColor(item.type, 0.24)" (click)="navigateToDetail()">
+    <div class="preview-thumb-shell">
       @if (item.thumbnailUrl) {
-        <img class="preview-thumb" [src]="item.thumbnailUrl" [alt]="item.title" />
+      <img class="preview-thumb" [src]="item.thumbnailUrl" [alt]="item.title" />
       } @else {
-        <div class="preview-thumb preview-thumb-placeholder" [style.background]="getTypeColor(item.type)">
-          <span class="material-icons-outlined">{{ getTypeIcon(item.type) }}</span>
+      <div class="preview-thumb preview-thumb-placeholder">
+        <div class="preview-thumb-mascot" [style.background-image]="'url(' + getTypeMarkerPreviewUrl(item.type) + ')'">
         </div>
-      }
-      <div class="preview-info">
-        <span class="preview-title">{{ item.title }}</span>
-        @if (item.subtitle) {
-          <span class="preview-subtitle">{{ item.subtitle }}</span>
-        }
-        @if (item.evidenceDetail) {
-          <span class="preview-evidence">{{ item.evidenceDetail }}</span>
-        }
       </div>
-      <button class="preview-close" (click)="closePreview(); $event.stopPropagation()">
-        <span class="material-icons-outlined">close</span>
-      </button>
+      }
+
+      <div class="preview-thumb-badge">
+        <span class="material-icons-outlined">{{ getTypeIcon(item.type) }}</span>
+      </div>
     </div>
+
+    <div class="preview-info">
+      <div class="preview-pill-row">
+        <span class="preview-type-pill">
+          {{ ('feed.type.' + getFeedTypeKey(item.type)) | translate }}
+        </span>
+      </div>
+
+      <span class="preview-title">{{ item.title }}</span>
+
+      @if (item.subtitle) {
+      <span class="preview-subtitle">{{ item.subtitle }}</span>
+      }
+
+      @if (item.evidenceDetail) {
+      <span class="preview-note">{{ item.evidenceDetail }}</span>
+      }
+
+      <div class="preview-footer">
+        <span class="preview-action">
+          {{ ('feed.view.' + getFeedTypeKey(item.type)) | translate }}
+        </span>
+        <span class="preview-arrow">
+          <span class="material-icons-outlined">arrow_outward</span>
+        </span>
+      </div>
+    </div>
+
+    <button class="preview-close" (click)="closePreview(); $event.stopPropagation()">
+      <span class="material-icons-outlined">close</span>
+    </button>
+  </div>
   }
 </div>

@@ -129,9 +129,9 @@
    display: inline-flex;
    align-items: center;
    gap: 3px;
-   font-size: 0.875rem;
+   font-size: 0.9rem;
    font-weight: 700;
-   color: var(--brand-green-dark);
+   color: var(--brand-green);
  }
 
  .tag-check mat-icon {
@@ -453,44 +453,38 @@
    white-space: normal;
  }
 
- /* ── Contato inline — texto simples ao lado do alias ───────────────────── */
- .name-row {
-   display: flex;
-   align-items: center;
-   gap: 6px;
-   flex-wrap: wrap;
- }
+ /* ── Contact icon buttons ao lado do alias ───────────────────── */
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
 
- .contact-inline {
-   font-size: 1rem;
-   color: var(--brand-blue);
-   text-decoration: none;
-   border-radius: 6px;
-   padding: 2px 12px;
-   margin: 0 4px 4px 0;
-   font-weight: 600;
-   display: inline-block;
-   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-   transition: background 0.2s, color 0.2s;
-   border: none;
- }
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #888;
+  transition: background 0.2s, transform 0.15s;
+}
 
- .contact-inline:hover {
-   cursor: pointer;
-   background: var(--brand-blue-bg);
-   color: var(--brand-blue);
- }
+.contact-icon mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
 
- .contact-inline--wa {
-   color: var(--white);
-   background: var(--brand-green);
-   font-weight: 600;
- }
-
- .contact-sep {
-   font-size: 0.875rem;
-   color: #ccc;
- }
+.contact-icon:hover {
+  background: rgba(0, 0, 0, 0.06);
+  transform: scale(1.1);
+}
 
  /* ============================
   RESPONSIVIDADE (Celular)

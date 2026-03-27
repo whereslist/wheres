@@ -2,8 +2,10 @@ package com.wheres.api.service.infrastructure.presenter;
 
 import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.feed.application.resolver.AliasPhotoResolver;
 import com.wheres.api.review.infrastructure.presenter.ReviewPresenter;
 import com.wheres.api.service.application.dto.ServiceResponseDTO;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.service.application.dto.ServiceSummaryDTO;
 import com.wheres.api.service.domain.entity.AvailabilityDay;
 import com.wheres.api.service.domain.entity.AvailabilityShift;
@@ -28,10 +30,12 @@ public class ServicePresenter {
 
     private final StorageGateway storageGateway;
     private final ReviewPresenter reviewPresenter;
+    private final AliasPhotoResolver aliasPhotoResolver;
 
-    public ServicePresenter(StorageGateway storageGateway, ReviewPresenter reviewPresenter) {
+    public ServicePresenter(StorageGateway storageGateway, ReviewPresenter reviewPresenter, AliasPhotoResolver aliasPhotoResolver) {
         this.storageGateway = storageGateway;
         this.reviewPresenter = reviewPresenter;
+        this.aliasPhotoResolver = aliasPhotoResolver;
     }
 
     public ServiceResponseDTO toResponseDTO(Service service) {
@@ -52,10 +56,13 @@ public class ServicePresenter {
         java.util.UUID categoryId = service.getCategory() != null ? service.getCategory().getId() : null;
         String categoryName = service.getCategory() != null ? service.getCategory().getName(locale) : null;
 
+        String ownerPhotoUrl = resolveOwnerPhotoUrl(service);
+
         return new ServiceResponseDTO(
                 service.getSlug(),
                 service.getOwnerAliasName(),
                 service.getOwnerAliasType(),
+                ownerPhotoUrl,
                 service.isShowProvider(),
                 service.getTitle(),
                 service.getDescription(),
@@ -70,8 +77,9 @@ public class ServicePresenter {
                 service.getPlaceName(),
                 service.getAddressFormatted(),
                 buildAddressResponseDTO(service),
-                service.getContactPhone(),
-                service.getContactEmail(),
+                new ContactInfoDTO(
+                        service.getContactInfo() != null ? service.getContactInfo().getPhones() : java.util.List.of(),
+                        service.getContactInfo() != null ? service.getContactInfo().getEmails() : java.util.List.of()),
                 photoUrls,
                 createdAt,
                 service.getUpdatedAt(),
@@ -178,6 +186,12 @@ public class ServicePresenter {
                     entry.getValue().stream().map(AvailabilityShift::name).toList());
         }
         return result;
+    }
+
+    private String resolveOwnerPhotoUrl(Service service) {
+        return aliasPhotoResolver.resolve(service.getOwnerAliasName(), service.getOwnerAliasType())
+                .map(this::generateSecurePhotoUrl)
+                .orElse(null);
     }
 
     private String generateSecurePhotoUrl(String photoPath) {

@@ -4,6 +4,7 @@ import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 
 import java.util.List;
@@ -22,8 +23,7 @@ public record UpdateServiceRequestDTO(
         UUID placeId,
         String placeAliasName,
         NewAddressDTO address,
-        String contactPhone,
-        String contactEmail,
+        ContactInfoDTO contactInfo,
         Boolean showProvider,
         Boolean listedOnProfile,
         List<String> photoUrls,

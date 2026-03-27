@@ -359,24 +359,20 @@ export class ServiceEditComponent implements OnInit {
     return {
       fields: [
         {
-          name: 'contactPhone',
-          type: 'text',
+          name: 'phones',
+          type: 'chip-list',
           label: this.translate.instant('service.form.contactPhone'),
           iconPrefix: 'phone',
           appearance: 'fill',
-          hideLabel: true,
-          validators: [{ type: 'maxLength', value: 50 }],
-          hintNumber: 50,
+          placeholder: this.translate.instant('form.chipPlaceholder'),
         },
         {
-          name: 'contactEmail',
-          type: 'text',
+          name: 'emails',
+          type: 'chip-list',
           label: this.translate.instant('service.form.contactEmail'),
           iconPrefix: 'email',
           appearance: 'fill',
-          hideLabel: true,
-          validators: [{ type: 'maxLength', value: 255 }, { type: 'email' }],
-          hintNumber: 255,
+          placeholder: this.translate.instant('form.chipPlaceholder'),
         },
       ]
     };
@@ -385,13 +381,12 @@ export class ServiceEditComponent implements OnInit {
   get contactData() {
     const s = this.service();
     if (!s) return undefined;
-    return { contactPhone: s.contactPhone ?? '', contactEmail: s.contactEmail ?? '' };
+    return { phones: s.contactInfo?.phones ?? [], emails: s.contactInfo?.emails ?? [] };
   }
 
   saveContact = (data: any): Observable<any> => {
     const dto: UpdateServiceDto = {
-      contactPhone: data.contactPhone || undefined,
-      contactEmail: data.contactEmail || undefined,
+      contactInfo: { phones: data.phones ?? [], emails: data.emails ?? [] },
     };
     return this.serviceApiService.update(this.slug, dto).pipe(
       tap(updated => this.service.set(updated))

@@ -1,4 +1,5 @@
 import { NewAddressDto } from '../../../address/data-access/model/new-address.dto';
+import { ContactInfoDto } from '../../../shared/data-access/contact-info.model';
 
 export type ServiceStatus = 'ACTIVE' | 'PAUSED';
 export type ServicePriceUnit = 'TOTAL' | 'HOURLY' | 'DAILY' | 'MONTHLY' | 'PER_SESSION';
@@ -36,6 +37,7 @@ export interface ServiceResponse {
   slug: string;
   ownerAliasName: string;
   ownerAliasType: OwnerAliasType;
+  ownerPhotoUrl: string | null;
   showProvider: boolean;
   title: string;
   description: string | null;
@@ -50,8 +52,7 @@ export interface ServiceResponse {
   placeName: string | null;
   addressFormatted: string | null;
   address: AddressResponseDto | null;
-  contactPhone: string | null;
-  contactEmail: string | null;
+  contactInfo: ContactInfoDto | null;
   photoUrls: string[];
   listedOnProfile: boolean;
   createdAt: string;
@@ -94,8 +95,7 @@ export interface CreateServiceDto {
   placeId?: string;
   placeAliasName?: string;
   address?: NewAddressDto;
-  contactPhone?: string;
-  contactEmail?: string;
+  contactInfo?: ContactInfoDto;
   showProvider: boolean;
   listedOnProfile: boolean;
   photoUrls: string[];
@@ -119,8 +119,7 @@ export interface UpdateServiceDto {
   placeId?: string;
   placeAliasName?: string;
   address?: NewAddressDto;
-  contactPhone?: string;
-  contactEmail?: string;
+  contactInfo?: ContactInfoDto;
   showProvider?: boolean;
   listedOnProfile?: boolean;
   photoUrls?: string[];

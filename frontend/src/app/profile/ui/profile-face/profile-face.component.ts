@@ -18,6 +18,7 @@ import { TranslateModule } from "@ngx-translate/core";
 import { LocaleDatePipe } from '../../../shared/pipes/locale-date.pipe';
 import { RouterLink } from '@angular/router';
 import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-gallery.component';
+import { ProfileContactModalComponent } from '../profile-contact-modal/profile-contact-modal.component';
 
 @Component({
   selector: 'app-profile-face',
@@ -54,11 +55,6 @@ export class ProfileFaceComponent implements OnInit {
   public readonly currentUserReview = this._currentUserReview.asReadonly();
 
   public readonly availabilityExpanded = signal(false);
-  public readonly contactExpanded = signal(false);
-
-  get whatsappUrl(): string {
-    return `https://wa.me/${(this.data?.contactPhone ?? '').replace(/\D/g, '')}`;
-  }
 
   ngOnInit(): void {
     if (this.config.showReviews && this.sharedAccountService.isLoggedIn()) {
@@ -82,6 +78,34 @@ export class ProfileFaceComponent implements OnInit {
   public onAddressClick(): void {
     this.miniMap?.toggle();
     this.mapExpanded.set(this.miniMap?.expanded() ?? false);
+  }
+
+  get hasPhones(): boolean {
+    return (this.data.contactInfo?.phones?.length ?? 0) > 0;
+  }
+
+  get hasEmails(): boolean {
+    return (this.data.contactInfo?.emails?.length ?? 0) > 0;
+  }
+
+  public openPhoneModal(): void {
+    this.dialog.open(ProfileContactModalComponent, {
+      data: {
+        profileName: this.data.profileName,
+        type: 'phone',
+        values: this.data.contactInfo?.phones ?? [],
+      },
+    });
+  }
+
+  public openEmailModal(): void {
+    this.dialog.open(ProfileContactModalComponent, {
+      data: {
+        profileName: this.data.profileName,
+        type: 'email',
+        values: this.data.contactInfo?.emails ?? [],
+      },
+    });
   }
 
   public openReviewModal(): void {

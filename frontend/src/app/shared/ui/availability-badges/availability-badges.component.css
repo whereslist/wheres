@@ -20,12 +20,11 @@
 }
 
 .day-label {
-  font-size: 11px;
-  color: #bbb;
+  font-size: 13px;
+  color: var(--text-secondary);
   font-weight: 600;
   letter-spacing: 0.2px;
   white-space: nowrap;
-  text-transform: uppercase;
 }
 
 .dot {

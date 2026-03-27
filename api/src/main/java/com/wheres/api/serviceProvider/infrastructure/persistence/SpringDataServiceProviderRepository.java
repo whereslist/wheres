@@ -19,6 +19,6 @@ public interface SpringDataServiceProviderRepository extends JpaRepository<Servi
     @Query("SELECT COUNT(p) > 0 FROM ServiceProviderEntity p JOIN p.aliasEntity a WHERE a.aliasName = :aliasName")
     boolean existsByAliasName(String aliasName);
 
-    @Query("SELECT p.photoUrl FROM ServiceProviderEntity p JOIN p.aliasEntity a WHERE a.aliasName = :aliasName")
+    @Query("SELECT p.profile.photoUrl FROM ServiceProviderEntity p JOIN p.aliasEntity a WHERE a.aliasName = :aliasName")
     Optional<String> findPhotoUrlByAliasName(String aliasName);
 }

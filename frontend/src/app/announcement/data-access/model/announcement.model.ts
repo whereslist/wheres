@@ -1,4 +1,5 @@
 import { NewAddressDto } from '../../../address/data-access/model/new-address.dto';
+import { ContactInfoDto } from '../../../shared/data-access/contact-info.model';
 
 export type AnnouncementType = 'LOOKING_FOR' | 'OFFERING' | 'LOST_AND_FOUND' | 'NEIGHBORHOOD';
 export type AnnouncementStatus = 'ACTIVE' | 'RESOLVED' | 'EXPIRED';
@@ -19,6 +20,7 @@ export interface AnnouncementResponse {
     slug: string;
     ownerAliasName: string;
     ownerAliasType: OwnerAliasType;
+    ownerPhotoUrl: string | null;
     showAuthor: boolean;
     title: string;
     description: string | null;
@@ -28,8 +30,7 @@ export interface AnnouncementResponse {
     placeName: string | null;
     addressFormatted: string | null;
     address: AddressResponseDto | null;
-    contactPhone: string | null;
-    contactEmail: string | null;
+    contactInfo: ContactInfoDto | null;
     photoUrls: string[];
     listedOnProfile: boolean;
     expiresAt: string | null;
@@ -61,8 +62,7 @@ export interface CreateAnnouncementDto {
     placeId?: string;
     placeAliasName?: string;
     address?: NewAddressDto;
-    contactPhone?: string;
-    contactEmail?: string;
+    contactInfo?: ContactInfoDto;
     showAuthor: boolean;
     listedOnProfile: boolean;
     expiresAt?: string;
@@ -79,8 +79,7 @@ export interface UpdateAnnouncementDto {
     placeId?: string;
     placeAliasName?: string;
     address?: NewAddressDto;
-    contactPhone?: string;
-    contactEmail?: string;
+    contactInfo?: ContactInfoDto;
     showAuthor?: boolean;
     listedOnProfile?: boolean;
     expiresAt?: string;

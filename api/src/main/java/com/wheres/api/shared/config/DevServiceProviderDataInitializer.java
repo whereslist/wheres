@@ -6,6 +6,7 @@ import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.serviceProviderDocument.application.usecase.IndexServiceProviderUseCase;
 import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
 import com.wheres.api.serviceProvider.infrastructure.persistence.ServiceProviderEntity;
+import com.wheres.api.shared.feature.infrastructure.persistence.ContactInfoEntity;
 import com.wheres.api.serviceProvider.infrastructure.persistence.ServiceProviderPhotoEntity;
 import com.wheres.api.serviceProvider.infrastructure.persistence.SpringDataServiceProviderRepository;
 import com.wheres.api.address.domain.repository.AddressRepository;
@@ -86,8 +87,8 @@ public class DevServiceProviderDataInitializer implements CommandLineRunner {
             List.of("English"),
             "Available Monday to Saturday, flexible hours.",
             "I respond within 24 hours.",
-            "+1 212-555-0001",
-            "johndoe@email.com",
+            List.of("+1 212-555-0001"),
+            List.of("johndoe@email.com"),
             null,
             null,
             "Certified plumber and licensed electrician. Specialties include bathroom renovations, kitchen fittings, and full electrical rewiring. All work guaranteed for 12 months.",
@@ -112,8 +113,8 @@ public class DevServiceProviderDataInitializer implements CommandLineRunner {
             List.of("English"),
             "Home visits available, morning hours.",
             "I respond within 12 hours.",
-            "+1 555-0100",
-            "shaggy@mysterymachine.com",
+            List.of("+1 555-0100"),
+            List.of("shaggy@mysterymachine.com"),
             null,
             null,
             "Former animal shelter volunteer with 15 years of hands-on experience. Trained in anxiety-free grooming techniques. Every session ends with a Scooby Snack — for the dog, not the owner.",
@@ -139,8 +140,8 @@ public class DevServiceProviderDataInitializer implements CommandLineRunner {
             List.of("Portuguese", "English"),
             "Remote and on-site service.",
             "I respond within 6 hours.",
-            "+1 415-555-0123",
-            "velma@mysterymachine.com",
+            List.of("+1 415-555-0123"),
+            List.of("velma@mysterymachine.com"),
             null,
             null,
             "CompTIA Security+ and CEH certified. Specialties include network setup, malware removal, data recovery, and cybersecurity audits. Serving micro and small businesses since 2016.",
@@ -161,8 +162,8 @@ public class DevServiceProviderDataInitializer implements CommandLineRunner {
                                    List<String> languages,
                                    String availabilityNote,
                                    String responseTimeNote,
-                                   String contactPhone,
-                                   String contactEmail,
+                                   List<String> contactPhones,
+                                   List<String> contactEmails,
                                    List<String> galleryUrls,
                                    String photoUrl,
                                    String about,
@@ -222,14 +223,16 @@ public class DevServiceProviderDataInitializer implements CommandLineRunner {
         ServiceProviderEntity entity = new ServiceProviderEntity();
         entity.setOwnerAccountId(accountId);
         entity.setAliasEntity(alias);
-        entity.setName(name);
-        entity.setDescription(description);
+        entity.getProfile().setName(name);
+        entity.getProfile().setDescription(description);
         entity.setTags(tags);
         entity.setLanguages(languages);
         entity.setAvailabilityNote(availabilityNote);
         entity.setResponseTimeNote(responseTimeNote);
-        entity.setContactPhone(contactPhone);
-        entity.setContactEmail(contactEmail);
+        ContactInfoEntity contactInfo = new ContactInfoEntity();
+        contactInfo.setPhoneValues(contactPhones);
+        contactInfo.setEmailValues(contactEmails);
+        entity.setContactInfo(contactInfo);
         List<ServiceProviderPhotoEntity> galleryEntities = new ArrayList<>();
         for (int i = 0; i < finalPortfolio.size(); i++) {
             ServiceProviderPhotoEntity photo = new ServiceProviderPhotoEntity();
@@ -239,7 +242,7 @@ public class DevServiceProviderDataInitializer implements CommandLineRunner {
             galleryEntities.add(photo);
         }
         entity.setGallery(galleryEntities);
-        entity.setPhotoUrl(finalPhotoUrl);
+        entity.getProfile().setPhotoUrl(finalPhotoUrl);
         entity.setAbout(about);
         entity.setExperienceYears(experienceYears);
         if (socialLinks != null) entity.setSocialLinks(new LinkedHashMap<>(socialLinks));

@@ -6,6 +6,8 @@ import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.review.domain.entity.Review;
 import com.wheres.api.review.domain.entity.ReviewSummary;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
+import com.wheres.api.shared.feature.domain.entity.Profile;
 import lombok.*;
 
 import java.time.Instant;
@@ -27,9 +29,8 @@ import java.util.UUID;
 public class ServiceProvider {
     private UUID id;
     private UUID ownerAccountId;
+    private Profile profile;
     private Alias alias;
-    private String name;
-    private String description;
     private String about;
 
     @Builder.Default
@@ -39,9 +40,7 @@ public class ServiceProvider {
     @Builder.Default
     private List<String> galleryUrls = new ArrayList<>();
 
-    private String photoUrl;
-    private String contactPhone;
-    private String contactEmail;
+    private ContactInfo contactInfo;
     private Address address;
     private Category category;
     private PriceEmbeddable startingPrice;
@@ -64,15 +63,36 @@ public class ServiceProvider {
     private Instant createdAt;
     private Instant updatedAt;
 
+    public String getName() {
+        return this.profile.getName();
+    }
+
+    public void setName(String name) {
+        this.profile.setName(name);
+    }
+
+    public String getDescription() {
+        return this.profile.getDescription();
+    }
+
+    public void setDescription(String description) {
+        this.profile.setDescription(description);
+    }
+
+    public String getPhotoUrl() {
+        return this.profile.getPhotoUrl();
+    }
+
+    public void setPhotoUrl(String photoUrl) {
+        this.profile.setPhotoUrl(photoUrl);
+    }
+
     public String getAliasName() {
-        return alias != null ? alias.getAliasName() : null;
+        return this.alias.getAliasName();
     }
 
     public void setAliasName(String aliasName) {
-        if (alias == null) {
-            alias = new Alias();
-        }
-        alias.setAliasName(aliasName);
+        this.alias.setAliasName(aliasName);
     }
 
     /**

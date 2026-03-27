@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -11,6 +11,9 @@ import { AnnouncementResponse } from '../../data-access/model/announcement.model
 import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
 import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/profile-mini-map.component';
 import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-gallery.component';
+import { ProfileContactModalComponent } from '../../../profile/ui/profile-contact-modal/profile-contact-modal.component';
+import { MatDialog } from '@angular/material/dialog';
+import { Title } from '@angular/platform-browser';
 
 @Component({
     selector: 'app-announcement-detail',
@@ -31,10 +34,10 @@ import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-ga
 })
 export class AnnouncementDetailComponent implements OnInit {
     private announcementService = inject(AnnouncementService);
+    private dialog = inject(MatDialog);
     private route = inject(ActivatedRoute);
-    private router = inject(Router);
     private navigationService = inject(NavigationService);
-
+    private titleService = inject(Title);
     @ViewChild('miniMap') miniMap?: ProfileMiniMapComponent;
 
     announcement = signal<AnnouncementResponse | null>(null);
@@ -46,6 +49,7 @@ export class AnnouncementDetailComponent implements OnInit {
         this.announcementService.getBySlug(slug).subscribe({
             next: (a) => {
                 this.announcement.set(a);
+                this.titleService.setTitle(`${a?.title} ~ Wheres`);
                 this.isLoading.set(false);
             },
             error: () => {
@@ -57,6 +61,19 @@ export class AnnouncementDetailComponent implements OnInit {
 
     goBack(): void {
         this.navigationService.back();
+    }
+
+    openContactModal(): void {
+        const a = this.announcement();
+        if (!a) return;
+        this.dialog.open(ProfileContactModalComponent, {
+            data: {
+                profileName: a.title,
+                type: 'combined',
+                phones: a.contactInfo?.phones ?? [],
+                emails: a.contactInfo?.emails ?? [],
+            },
+        });
     }
 
     toggleMap(): void {

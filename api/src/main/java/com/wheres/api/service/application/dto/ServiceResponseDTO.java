@@ -5,6 +5,7 @@ import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.review.application.dto.ReviewSummaryDTO;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 
 import java.time.Instant;
@@ -17,6 +18,7 @@ public record ServiceResponseDTO(
         String slug,
         String ownerAliasName,
         AliasType ownerAliasType,
+        String ownerPhotoUrl,
         boolean showProvider,
         String title,
         String description,
@@ -31,8 +33,7 @@ public record ServiceResponseDTO(
         String placeName,
         String addressFormatted,
         AddressResponseDTO address,
-        String contactPhone,
-        String contactEmail,
+        ContactInfoDTO contactInfo,
         List<String> photoUrls,
         LocalDate createdAt,
         Instant updatedAt,

@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe, DecimalPipe, LowerCasePipe } from '@angular/common';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -11,6 +11,8 @@ import { ProductResponse } from '../../data-access/model/product.model';
 import { ButtonComponent } from '../../../shared/ui/button/ui/button/button.component';
 import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/profile-mini-map.component';
 import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-gallery.component';
+import { ProfileContactModalComponent } from '../../../profile/ui/profile-contact-modal/profile-contact-modal.component';
+import { MatDialog } from '@angular/material/dialog';
 import { Title } from '@angular/platform-browser';
 
 @Component({
@@ -35,8 +37,8 @@ import { Title } from '@angular/platform-browser';
 })
 export class ProductDetailComponent implements OnInit {
   private productService = inject(ProductService);
+  private dialog = inject(MatDialog);
   private route = inject(ActivatedRoute);
-  private router = inject(Router);
   private navigationService = inject(NavigationService);
   private titleService = inject(Title);
 
@@ -63,6 +65,19 @@ export class ProductDetailComponent implements OnInit {
 
   goBack(): void {
     this.navigationService.back();
+  }
+
+  openContactModal(): void {
+    const p = this.product();
+    if (!p) return;
+    this.dialog.open(ProfileContactModalComponent, {
+      data: {
+        profileName: p.title,
+        type: 'combined',
+        phones: p.contactInfo?.phones ?? [],
+        emails: p.contactInfo?.emails ?? [],
+      },
+    });
   }
 
   toggleMap(): void {

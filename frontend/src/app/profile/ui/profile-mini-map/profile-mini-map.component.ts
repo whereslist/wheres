@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { Map, Marker } from 'mapbox-gl';
 import { environment } from '../../../../environments/environment';
+import { createCartoonMarkerElement } from '../../../shared/util/cartoon-marker.util';
 
 @Component({
   selector: 'app-profile-mini-map',
@@ -56,7 +57,13 @@ export class ProfileMiniMapComponent implements OnDestroy {
         interactive: false
       });
 
-      this.marker = new Marker()
+      this.marker = new Marker({
+        element: createCartoonMarkerElement('PERSON', {
+          size: 52,
+          title: this.label ?? 'Profile location'
+        }),
+        anchor: 'bottom'
+      })
         .setLngLat([this.longitude, this.latitude])
         .addTo(this.map);
     });

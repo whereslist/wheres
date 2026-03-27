@@ -14,9 +14,8 @@
     <div class="layout" [class.no-photos]="!service()!.photoUrls.length">
       @if (service()!.photoUrls.length) {
       <div class="photos-section">
-        <app-photo-gallery [photos]="service()!.photoUrls" [alt]="service()!.title" [startIndex]="activePhotoIndex()"
-          (indexChange)="activePhotoIndex.set($event)">
-        </app-photo-gallery>
+        <app-detail-bento-gallery [photos]="service()!.photoUrls" [alt]="service()!.title">
+        </app-detail-bento-gallery>
         @if (service()!.status === 'PAUSED') {
         <div class="paused-banner">{{ 'service.status.paused' | translate }}</div>
         }
@@ -102,28 +101,25 @@
         </div>
         }
 
-        <div class="contact-box">
-          <h3>{{ 'service.contact' | translate }}</h3>
-          @if (service()!.contactPhone) {
-          <a class="contact-item" [href]="'https://wa.me/' + service()!.contactPhone?.replace(/\D/g, '')"
-            target="_blank" rel="noopener">
-            <mat-icon>phone</mat-icon>
-            <span>{{ service()!.contactPhone }}</span>
-          </a>
-          }
-          @if (service()!.contactEmail) {
-          <a class="contact-item" [href]="'mailto:' + service()!.contactEmail">
-            <mat-icon>email</mat-icon>
-            <span>{{ service()!.contactEmail }}</span>
-          </a>
-          }
-          @if (service()!.showProvider) {
-          <a class="provider-link" [routerLink]="['/', service()!.ownerAliasName]">
+        @if (service()!.contactInfo?.phones?.length || service()!.contactInfo?.emails?.length) {
+        <button class="contact-btn" (click)="openContactModal()" type="button">
+          <mat-icon>chat_bubble_outline</mat-icon>
+          {{ 'contact.getInTouch' | translate }}
+        </button>
+        }
+
+        @if (service()!.showProvider) {
+        <a class="detail-owner" [routerLink]="['/', service()!.ownerAliasName]">
+          @if (service()!.ownerPhotoUrl) {
+          <img [src]="service()!.ownerPhotoUrl" [alt]="service()!.ownerAliasName" class="owner-avatar">
+          } @else {
+          <div class="owner-avatar owner-avatar--empty">
             <mat-icon>person</mat-icon>
-            {{ 'service.viewProvider' | translate }}
-          </a>
+          </div>
           }
-        </div>
+          <span>&{{ service()!.ownerAliasName }}</span>
+        </a>
+        }
 
         @if (service()!.address?.latitude && service()!.address?.longitude && !isModeRemote) {
         <app-profile-mini-map #miniMap [latitude]="service()!.address!.latitude!"

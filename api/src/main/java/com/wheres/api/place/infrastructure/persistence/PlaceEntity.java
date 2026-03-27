@@ -6,7 +6,7 @@ import com.wheres.api.category.infrastructure.persistence.CategoryEntity;
 import com.wheres.api.openingHour.infrastructure.persistence.WeeklyOpeningHoursEmbeddable;
 import com.wheres.api.placeOwner.infrastructure.persistence.PlaceOwnerEntity;
 import com.wheres.api.review.infrastructure.persistence.ReviewSummaryEmbeddable;
-import com.wheres.api.shared.feature.infrastructure.persistence.PhoneNumberEmbeddable;
+import com.wheres.api.shared.feature.infrastructure.persistence.ContactInfoEntity;
 import com.wheres.api.shared.feature.infrastructure.persistence.ProfileEmbeddable;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
@@ -89,10 +89,11 @@ public class PlaceEntity implements Serializable {
     private AddressEntity addressEntity;
 
     /**
-     * (Optional) The phone number of the place.
+     * (Optional) Contact information of the place.
      */
-    @Embedded
-    private PhoneNumberEmbeddable phoneNumber = new PhoneNumberEmbeddable();
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JoinColumn(name = "contact_info_id")
+    private ContactInfoEntity contactInfo;
 
     /**
      * (Optional) Long-form description written by the place owner (shown in the Info tab).

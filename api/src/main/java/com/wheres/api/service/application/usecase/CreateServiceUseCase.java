@@ -13,6 +13,7 @@ import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepositor
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.category.domain.repository.CategoryRepository;
 import com.wheres.api.service.application.dto.CreateServiceRequestDTO;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.event.ServiceSavedEvent;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
@@ -121,8 +122,9 @@ public class CreateServiceUseCase {
                 dto.mode(),
                 place,
                 address,
-                dto.contactPhone(),
-                dto.contactEmail(),
+                dto.contactInfo() != null
+                        ? new ContactInfo(dto.contactInfo().phones(), dto.contactInfo().emails())
+                        : new ContactInfo(),
                 dto.showProvider(),
                 dto.listedOnProfile(),
                 dto.photoUrls(),

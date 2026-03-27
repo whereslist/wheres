@@ -91,8 +91,8 @@ export class ProductFormComponent implements OnInit {
       type: [d?.type ?? 'SALE', [Validators.required]],
       priceUnit: [d?.priceUnit ?? 'TOTAL'],
       condition: [d?.condition ?? 'USED', [Validators.required]],
-      contactPhone: [d?.contactPhone ?? '', [Validators.maxLength(50)]],
-      contactEmail: [d?.contactEmail ?? '', [Validators.maxLength(255), Validators.email]],
+      contactPhone: [d?.contactInfo?.phones?.[0] ?? '', [Validators.maxLength(50)]],
+      contactEmail: [d?.contactInfo?.emails?.[0] ?? '', [Validators.maxLength(255), Validators.email]],
       showSeller: [d?.showSeller ?? true],
       listedOnProfile: [d?.listedOnProfile ?? true],
       status: [d?.status ?? 'ACTIVE']
@@ -138,8 +138,10 @@ export class ProductFormComponent implements OnInit {
       type: v.type,
       priceUnit: v.type === 'RENT' ? v.priceUnit : undefined,
       condition: v.condition,
-      contactPhone: v.contactPhone || undefined,
-      contactEmail: v.contactEmail || undefined,
+      contactInfo: (v.contactPhone || v.contactEmail) ? {
+        phones: v.contactPhone ? [v.contactPhone] : [],
+        emails: v.contactEmail ? [v.contactEmail] : [],
+      } : undefined,
       showSeller: v.showSeller,
       listedOnProfile: v.listedOnProfile
     };

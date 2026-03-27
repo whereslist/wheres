@@ -3,9 +3,11 @@ package com.wheres.api.serviceProvider.infrastructure.persistence;
 import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.category.infrastructure.persistence.CategoryEntity;
+import com.wheres.api.shared.feature.infrastructure.persistence.ContactInfoEntity;
+import com.wheres.api.shared.feature.infrastructure.persistence.ProfileEmbeddable;
 import com.wheres.api.review.infrastructure.persistence.ReviewSummaryEmbeddable;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
@@ -44,16 +46,21 @@ public class ServiceProviderEntity implements Serializable {
     @NotNull
     private UUID ownerAccountId;
 
-    @JoinColumn(name = "alias_id", nullable = false, unique = true)
+    /**
+     * The profile of the entity.
+     * It contains the name, description, photo URL.
+     */
+    @Embedded
+    @Valid
+    private ProfileEmbeddable profile = new ProfileEmbeddable();
+
+    /**
+     * The alias of the entity.
+     */
+    @JoinColumn(name = "alias_id", nullable = false)
+    @NotNull(message = "The alias cannot be null")
     @OneToOne(cascade = CascadeType.ALL, optional = false, fetch = FetchType.LAZY)
     private AliasEntity aliasEntity;
-
-    @Column(name = "name", nullable = false, length = 100)
-    @NotBlank
-    private String name;
-
-    @Column(name = "description", columnDefinition = "TEXT")
-    private String description;
 
     @Column(name = "about", columnDefinition = "TEXT")
     private String about;
@@ -68,14 +75,9 @@ public class ServiceProviderEntity implements Serializable {
     @OrderBy("displayOrder ASC")
     private List<ServiceProviderPhotoEntity> gallery = new ArrayList<>();
 
-    @Column(name = "photo_url", length = 2000)
-    private String photoUrl;
-
-    @Column(name = "contact_phone", length = 50)
-    private String contactPhone;
-
-    @Column(name = "contact_email", length = 255)
-    private String contactEmail;
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JoinColumn(name = "contact_info_id")
+    private ContactInfoEntity contactInfo;
 
     @JoinColumn(name = "address_id")
     @ManyToOne(fetch = FetchType.LAZY)

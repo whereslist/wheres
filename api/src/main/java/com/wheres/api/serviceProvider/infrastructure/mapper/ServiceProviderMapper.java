@@ -6,6 +6,7 @@ import com.wheres.api.serviceProvider.domain.entity.ServiceProvider;
 import com.wheres.api.serviceProvider.infrastructure.persistence.ServiceProviderEntity;
 import com.wheres.api.serviceProvider.infrastructure.persistence.ServiceProviderPhotoEntity;
 import com.wheres.api.review.infrastructure.mapper.ReviewSummaryMapper;
+import com.wheres.api.shared.feature.infrastructure.mapper.ProfileMapper;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -13,8 +14,8 @@ import org.mapstruct.Mapping;
 import java.util.Comparator;
 import java.util.List;
 
-@Mapper(componentModel = "spring", uses = {AliasMapper.class, ReviewSummaryMapper.class, AddressMapper.class,
-        com.wheres.api.category.infrastructure.mapper.CategoryMapper.class})
+@Mapper(componentModel = "spring", uses = {ProfileMapper.class, AliasMapper.class, ReviewSummaryMapper.class, AddressMapper.class,
+        com.wheres.api.category.infrastructure.mapper.CategoryMapper.class, com.wheres.api.shared.feature.infrastructure.mapper.ContactInfoMapper.class})
 public interface ServiceProviderMapper {
 
     @Mapping(source = "aliasEntity", target = "alias")

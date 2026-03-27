@@ -24,7 +24,11 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
+
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Component
@@ -238,6 +242,10 @@ public class DevServiceInitializer implements CommandLineRunner {
                        String contactPhone, String contactEmail,
                        boolean showProvider,
                        int availabilitySlotsBitmask) {
+        // Build ContactInfo from legacy phone/email strings
+        List<String> phones = contactPhone != null ? List.of(contactPhone) : List.of();
+        List<String> emails = contactEmail != null ? List.of(contactEmail) : List.of();
+        ContactInfo contactInfo = new ContactInfo(phones, emails);
         var existing = serviceRepository.findBySlug(slug);
         if (existing.isPresent()) {
             indexServiceUseCase.execute(existing.get());
@@ -266,8 +274,7 @@ public class DevServiceInitializer implements CommandLineRunner {
             .mode(mode)
             .place(null)
             .address(address)
-            .contactPhone(contactPhone)
-            .contactEmail(contactEmail)
+            .contactInfo(contactInfo)
             .showProvider(showProvider)
             .listedOnProfile(true)
             .photoUrls(null)

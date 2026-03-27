@@ -22,7 +22,6 @@ import { AnnouncementService } from '../../../announcement/data-access/announcem
 import { AnnouncementSummary } from '../../../announcement/data-access/model/announcement.model';
 import { AnnouncementCardComponent } from '../../../announcement/ui/announcement-card/announcement-card.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ButtonComponent } from "../../../shared/ui/button/ui/button/button.component";
 import { TagListComponent } from '../../../shared/ui/tag-list/tag-list.component';
 import { MatIconModule } from "@angular/material/icon";
 import { ActivityService } from '../../../activity/data-access/activity.service';
@@ -39,7 +38,6 @@ import { RouterLink } from '@angular/router';
     ServiceCardComponent,
     AnnouncementCardComponent,
     TranslateModule,
-    ButtonComponent,
     TagListComponent,
     MatIconModule,
     RouterLink

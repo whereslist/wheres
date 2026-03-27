@@ -158,7 +158,10 @@
       "partOf": "Parte de",
       "participants": "participantes",
       "hideMap": "Ocultar mapa",
-      "showMap": "Mostrar mapa"
+      "showMap": "Mostrar mapa",
+      "contact": "Contato",
+      "contactPhones": "Telefones",
+      "contactEmails": "E-mails"
     },
     "followButton": {
       "edit": "Editar",
@@ -1111,9 +1114,17 @@
     "removePhoto": "Remover Foto",
     "preview": "Pré-visualização da imagem"
   },
+  "gallery": {
+    "showAll": "Mostrar todas as fotos ({{count}})"
+  },
+  "contact": {
+    "title": "Contato",
+    "getInTouch": "Como entrar em contato"
+  },
   "common": {
     "loading": "Carregando...",
     "linkCopied": "Link copiado",
+    "copy": "Copiar",
     "linkCopyError": "Erro ao copiar link.",
     "yes": "Sim",
     "no": "Não",

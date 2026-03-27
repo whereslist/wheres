@@ -189,8 +189,10 @@ export class CreateServiceProviderComponent {
       name: formValue['displayName'],
       description: formValue['bio'] || undefined,
       categoryId,
-      contactPhone: formValue['contactPhone'] || undefined,
-      contactEmail: formValue['contactEmail'] || undefined,
+      contactInfo: (formValue['contactPhone'] || formValue['contactEmail']) ? {
+        phones: formValue['contactPhone'] ? [formValue['contactPhone']] : [],
+        emails: formValue['contactEmail'] ? [formValue['contactEmail']] : [],
+      } : undefined,
       address
     };
   }

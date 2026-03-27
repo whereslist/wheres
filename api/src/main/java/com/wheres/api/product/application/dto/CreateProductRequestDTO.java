@@ -7,6 +7,7 @@ import com.wheres.api.product.domain.model.PriceUnit;
 import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductType;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -27,8 +28,7 @@ public record CreateProductRequestDTO(
         UUID placeId,
         String placeAliasName,
         @Valid NewAddressDTO address,
-        String contactPhone,
-        String contactEmail,
+        ContactInfoDTO contactInfo,
         boolean showSeller,
         boolean listedOnProfile,
         List<String> photoUrls,

@@ -1,0 +1,81 @@
+<!-- Fullscreen zoom viewer (hidden until opened) -->
+<app-photo-gallery #viewer [photos]="photos" [viewerOnly]="true"
+  [showThumbnails]="false" [alt]="alt">
+</app-photo-gallery>
+
+@if (photos.length === 1) {
+<!-- Single photo — full-width hero -->
+<div class="bento bento-1">
+  <button class="bento-cell hero" (click)="open(0)" type="button">
+    <img [src]="photos[0]" [alt]="alt" loading="lazy">
+  </button>
+</div>
+}
+
+@else if (photos.length === 2) {
+<!-- Two photos — side by side -->
+<div class="bento bento-2">
+  @for (photo of visiblePhotos; track photo; let i = $index) {
+  <button class="bento-cell" (click)="open(i)" type="button">
+    <img [src]="photo" [alt]="alt" loading="lazy">
+  </button>
+  }
+</div>
+}
+
+@else if (photos.length === 3) {
+<!-- Three photos — hero left, two stacked right -->
+<div class="bento bento-3">
+  <button class="bento-cell hero" (click)="open(0)" type="button">
+    <img [src]="photos[0]" [alt]="alt" loading="lazy">
+  </button>
+  <button class="bento-cell" (click)="open(1)" type="button">
+    <img [src]="photos[1]" [alt]="alt" loading="lazy">
+  </button>
+  <button class="bento-cell" (click)="open(2)" type="button">
+    <img [src]="photos[2]" [alt]="alt" loading="lazy">
+  </button>
+</div>
+}
+
+@else if (photos.length === 4) {
+<!-- Four photos — hero left, three stacked right -->
+<div class="bento bento-4">
+  <button class="bento-cell hero" (click)="open(0)" type="button">
+    <img [src]="photos[0]" [alt]="alt" loading="lazy">
+  </button>
+  <button class="bento-cell" (click)="open(1)" type="button">
+    <img [src]="photos[1]" [alt]="alt" loading="lazy">
+  </button>
+  <button class="bento-cell" (click)="open(2)" type="button">
+    <img [src]="photos[2]" [alt]="alt" loading="lazy">
+  </button>
+  <button class="bento-cell" (click)="open(3)" type="button">
+    <img [src]="photos[3]" [alt]="alt" loading="lazy">
+  </button>
+</div>
+}
+
+@else if (photos.length >= 5) {
+<!-- 5+ photos — Airbnb bento: hero left, 4 small right, last shows "+N" if overflow -->
+<div class="bento bento-5">
+  <button class="bento-cell hero" (click)="open(0)" type="button">
+    <img [src]="photos[0]" [alt]="alt" loading="lazy">
+  </button>
+  <button class="bento-cell" (click)="open(1)" type="button">
+    <img [src]="photos[1]" [alt]="alt" loading="lazy">
+  </button>
+  <button class="bento-cell" (click)="open(2)" type="button">
+    <img [src]="photos[2]" [alt]="alt" loading="lazy">
+  </button>
+  <button class="bento-cell" (click)="open(3)" type="button">
+    <img [src]="photos[3]" [alt]="alt" loading="lazy">
+  </button>
+  <button class="bento-cell" (click)="open(4)" type="button">
+    <img [src]="photos[4]" [alt]="alt" loading="lazy">
+    @if (overflowCount > 0) {
+    <span class="bento-overflow">+{{ overflowCount }}</span>
+    }
+  </button>
+</div>
+}

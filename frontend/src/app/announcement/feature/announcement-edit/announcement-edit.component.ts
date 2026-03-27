@@ -219,24 +219,20 @@ export class AnnouncementEditComponent implements OnInit {
         return {
             fields: [
                 {
-                    name: 'contactPhone',
-                    type: 'text',
+                    name: 'phones',
+                    type: 'chip-list',
                     label: this.translate.instant('announcement.form.contactPhone'),
                     iconPrefix: 'phone',
                     appearance: 'fill',
-                    hideLabel: true,
-                    validators: [{ type: 'maxLength', value: 50 }],
-                    hintNumber: 50,
+                    placeholder: this.translate.instant('form.chipPlaceholder'),
                 },
                 {
-                    name: 'contactEmail',
-                    type: 'text',
+                    name: 'emails',
+                    type: 'chip-list',
                     label: this.translate.instant('announcement.form.contactEmail'),
                     iconPrefix: 'email',
                     appearance: 'fill',
-                    hideLabel: true,
-                    validators: [{ type: 'maxLength', value: 255 }, { type: 'email' }],
-                    hintNumber: 255,
+                    placeholder: this.translate.instant('form.chipPlaceholder'),
                 },
             ]
         };
@@ -245,13 +241,12 @@ export class AnnouncementEditComponent implements OnInit {
     get contactData() {
         const a = this.announcement();
         if (!a) return undefined;
-        return { contactPhone: a.contactPhone ?? '', contactEmail: a.contactEmail ?? '' };
+        return { phones: a.contactInfo?.phones ?? [], emails: a.contactInfo?.emails ?? [] };
     }
 
     saveContact = (data: any): Observable<any> => {
         const dto: UpdateAnnouncementDto = {
-            contactPhone: data.contactPhone || undefined,
-            contactEmail: data.contactEmail || undefined,
+            contactInfo: { phones: data.phones ?? [], emails: data.emails ?? [] },
         };
         return this.announcementService.update(this.slug, dto).pipe(
             tap(updated => this.announcement.set(updated))

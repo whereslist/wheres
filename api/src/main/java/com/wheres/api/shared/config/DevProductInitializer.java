@@ -25,7 +25,10 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
+
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 
 @Component
@@ -344,6 +347,9 @@ public class DevProductInitializer implements CommandLineRunner {
         String ownerAliasName = personOpt.get().getAliasName();
 
         Address address = createAddress(countryCode, regionCode, lat, lng, formattedAddress);
+        ContactInfo contactInfo = new ContactInfo(
+                contactPhone != null ? List.of(contactPhone) : List.of(),
+                contactEmail != null ? List.of(contactEmail) : List.of());
 
         Product product = new Product(
                 null,
@@ -362,8 +368,7 @@ public class DevProductInitializer implements CommandLineRunner {
                 ProductStatus.ACTIVE,
                 null,
                 address,
-                contactPhone,
-                contactEmail,
+                contactInfo,
                 showSeller,
                 true,
                 null,
@@ -406,6 +411,9 @@ public class DevProductInitializer implements CommandLineRunner {
 
         String currency = "BRA".equals(countryCode) ? "BRL" : "USD";
         Address address = createAddress(countryCode, regionCode, lat, lng, formattedAddress);
+        ContactInfo contactInfo = new ContactInfo(
+                contactPhone != null ? List.of(contactPhone) : List.of(),
+                contactEmail != null ? List.of(contactEmail) : List.of());
 
         Product product = new Product(
                 null,
@@ -424,8 +432,7 @@ public class DevProductInitializer implements CommandLineRunner {
                 ProductStatus.ACTIVE,
                 null,
                 address,
-                contactPhone,
-                contactEmail,
+                contactInfo,
                 showSeller,
                 true,
                 null,

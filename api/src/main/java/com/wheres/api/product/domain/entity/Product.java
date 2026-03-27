@@ -11,6 +11,7 @@ import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
 import com.wheres.api.product.domain.model.ProductType;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -47,8 +48,7 @@ public class Product {
     private Place place;
     private Address address;
 
-    private String contactPhone;
-    private String contactEmail;
+    private ContactInfo contactInfo;
 
     private boolean showSeller;
     private boolean listedOnProfile;
@@ -88,8 +88,7 @@ public class Product {
             ProductStatus status,
             Place place,
             Address address,
-            String contactPhone,
-            String contactEmail,
+            ContactInfo contactInfo,
             boolean showSeller,
             boolean listedOnProfile,
             List<String> photoUrls,
@@ -127,8 +126,7 @@ public class Product {
         this.status = status != null ? status : ProductStatus.ACTIVE;
         this.place = place;
         this.address = address;
-        this.contactPhone = contactPhone;
-        this.contactEmail = contactEmail;
+        this.contactInfo = contactInfo != null ? contactInfo : new ContactInfo();
         this.showSeller = showSeller;
         this.listedOnProfile = listedOnProfile;
         this.photoUrls = photoUrls != null ? photoUrls : List.of();

@@ -17,7 +17,7 @@ import java.util.Comparator;
 import java.util.Currency;
 import java.util.List;
 
-@Mapper(componentModel = "spring", uses = {PlaceMapper.class, AddressMapper.class, AliasMapper.class, CategoryMapper.class, ReviewSummaryMapper.class})
+@Mapper(componentModel = "spring", uses = {PlaceMapper.class, AddressMapper.class, AliasMapper.class, CategoryMapper.class, ReviewSummaryMapper.class, com.wheres.api.shared.feature.infrastructure.mapper.ContactInfoMapper.class})
 public interface ServiceMapper {
 
     @Mapping(target = "photoUrls", expression = "java(toPhotoUrls(entity.getPhotos()))")

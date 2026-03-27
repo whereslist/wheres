@@ -158,7 +158,10 @@
       "partOf": "Part of",
       "participants": "participants",
       "hideMap": "Hide map",
-      "showMap": "Show map"
+      "showMap": "Show map",
+      "contact": "Contact",
+      "contactPhones": "Phone numbers",
+      "contactEmails": "Email addresses"
     },
     "followButton": {
       "edit": "Edit",
@@ -1109,9 +1112,17 @@
     "removePhoto": "Remove Photo",
     "preview": "Image preview"
   },
+  "gallery": {
+    "showAll": "Show all photos ({{count}})"
+  },
+  "contact": {
+    "title": "Contact",
+    "getInTouch": "How to get in touch"
+  },
   "common": {
     "loading": "Loading...",
     "linkCopied": "Link copied",
+    "copy": "Copy",
     "linkCopyError": "Error copying link.",
     "yes": "Yes",
     "no": "No",

@@ -85,37 +85,34 @@
         </div>
         }
 
-        <!-- Contact + Map side by side -->
-        <div class="contact-map-row">
-            <div class="contact-box">
-                <h3>{{ 'announcement.contact' | translate }}</h3>
-                @if (announcement()!.contactPhone) {
-                <a class="contact-item" [href]="'https://wa.me/' + announcement()!.contactPhone?.replace(/\D/g, '')"
-                    target="_blank" rel="noopener">
-                    <mat-icon>phone</mat-icon>
-                    <span>{{ announcement()!.contactPhone }}</span>
-                </a>
-                }
-                @if (announcement()!.contactEmail) {
-                <a class="contact-item" [href]="'mailto:' + announcement()!.contactEmail">
-                    <mat-icon>email</mat-icon>
-                    <span>{{ announcement()!.contactEmail }}</span>
-                </a>
-                }
-                @if (announcement()!.showAuthor) {
-                <a class="author-link" [routerLink]="['/', announcement()!.ownerAliasName]">
-                    <mat-icon>person</mat-icon>
-                    {{ 'announcement.viewAuthor' | translate }}
-                </a>
-                }
-            </div>
+        <!-- Contact + Owner -->
+        <div class="contact-owner-row">
+            @if (announcement()!.contactInfo?.phones?.length || announcement()!.contactInfo?.emails?.length) {
+            <button class="contact-btn" (click)="openContactModal()" type="button">
+                <mat-icon>chat_bubble_outline</mat-icon>
+                {{ 'contact.getInTouch' | translate }}
+            </button>
+            }
 
-            @if (announcement()!.address?.latitude && announcement()!.address?.longitude) {
-            <app-profile-mini-map #miniMap [latitude]="announcement()!.address!.latitude!"
-                [longitude]="announcement()!.address!.longitude!" [label]="announcement()!.title">
-            </app-profile-mini-map>
+            @if (announcement()!.showAuthor) {
+            <a class="detail-owner" [routerLink]="['/', announcement()!.ownerAliasName]">
+                @if (announcement()!.ownerPhotoUrl) {
+                <img [src]="announcement()!.ownerPhotoUrl" [alt]="announcement()!.ownerAliasName" class="owner-avatar">
+                } @else {
+                <div class="owner-avatar owner-avatar--empty">
+                    <mat-icon>person</mat-icon>
+                </div>
+                }
+                <span>&{{ announcement()!.ownerAliasName }}</span>
+            </a>
             }
         </div>
+
+        @if (announcement()!.address?.latitude && announcement()!.address?.longitude) {
+        <app-profile-mini-map #miniMap [latitude]="announcement()!.address!.latitude!"
+            [longitude]="announcement()!.address!.longitude!" [label]="announcement()!.title">
+        </app-profile-mini-map>
+        }
     </div>
     } @else {
     <div class="not-found">

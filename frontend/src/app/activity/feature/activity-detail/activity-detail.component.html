@@ -26,7 +26,7 @@
         </div>
 
         <!-- Photo banner (horizontal, rounded) -->
-        @if (activity()!.photoUrls?.length) {
+        @if (activity()!.photoUrls.length) {
         <div class="detail-banner">
             <app-photo-gallery [photos]="activity()!.photoUrls" [alt]="activity()!.title"
                 [startIndex]="activePhotoIndex()" (indexChange)="activePhotoIndex.set($event)">
@@ -75,7 +75,7 @@
 
         <!-- Address + mini map -->
         @if (activity()!.addressFormatted) {
-        <div class="detail-location">
+        <div>
             <app-button icon="location_on" [linkUnderline]="false" appearance="default"
                 [text]="activity()!.addressFormatted!" (action)="toggleMap()">
             </app-button>

@@ -63,16 +63,16 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  color: #2a9d8f;
+  color: var(--brand-green);
 }
 
 .tag-item mat-icon {
   font-size: 14px;
   width: 14px;
   height: 14px;
-  color: #2a9d8f;
+  color: var(--brand-green);
 }
 
 /* Preço inicial */

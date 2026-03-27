@@ -3,6 +3,7 @@ package com.wheres.api.serviceProvider.infrastructure.presenter;
 import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.serviceProvider.application.dto.ServiceProviderResponseDTO;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.serviceProvider.domain.entity.ServiceProvider;
 import com.wheres.api.review.application.dto.ReviewSummaryDTO;
 import com.wheres.api.review.domain.entity.ReviewSummary;
@@ -44,8 +45,9 @@ public class ServiceProviderPresenter {
             profile.getTags(),
             galleryUrls,
             photoUrl,
-            profile.getContactPhone(),
-            profile.getContactEmail(),
+            new ContactInfoDTO(
+                    profile.getContactInfo() != null ? profile.getContactInfo().getPhones() : java.util.List.of(),
+                    profile.getContactInfo() != null ? profile.getContactInfo().getEmails() : java.util.List.of()),
             addressDto,
             profile.getExperienceYears(),
             profile.getStartingPrice(),

@@ -4,6 +4,7 @@ import com.wheres.api.account.domain.gateway.AccountGateway;
 import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.category.domain.repository.CategoryRepository;
 import com.wheres.api.serviceProvider.application.dto.UpdateServiceProviderRequestDTO;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 import com.wheres.api.serviceProvider.domain.entity.ServiceProvider;
 import com.wheres.api.serviceProvider.domain.event.ServiceProviderSavedEvent;
 import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
@@ -63,11 +64,8 @@ public class UpdateServiceProviderUseCase {
         if (dto.photoUrl() != null) {
             profile.setPhotoUrl(dto.photoUrl());
         }
-        if (dto.contactPhone() != null) {
-            profile.setContactPhone(dto.contactPhone());
-        }
-        if (dto.contactEmail() != null) {
-            profile.setContactEmail(dto.contactEmail());
+        if (dto.contactInfo() != null) {
+            profile.setContactInfo(new ContactInfo(dto.contactInfo().phones(), dto.contactInfo().emails()));
         }
         if (dto.address() != null) {
             profile.setAddress(findOrCreateAddressUseCase.execute(dto.address()));

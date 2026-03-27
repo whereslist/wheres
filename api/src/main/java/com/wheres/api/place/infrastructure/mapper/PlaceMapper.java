@@ -8,7 +8,7 @@ import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.infrastructure.persistence.PlaceEntity;
 import com.wheres.api.placeOwner.infrastructure.mapper.PlaceOwnerMapper;
 import com.wheres.api.review.infrastructure.mapper.ReviewSummaryMapper;
-import com.wheres.api.shared.feature.infrastructure.mapper.PhoneNumberMapper;
+import com.wheres.api.shared.feature.infrastructure.mapper.ContactInfoMapper;
 import com.wheres.api.shared.feature.infrastructure.mapper.ProfileMapper;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
@@ -21,7 +21,7 @@ import org.mapstruct.Mapping;
                 AliasMapper.class,
                 PlaceOwnerMapper.class,
                 AddressMapper.class,
-                PhoneNumberMapper.class,
+                ContactInfoMapper.class,
                 CategoryMapper.class,
                 WeeklyOpeningHourMapper.class,
                 PlaceFilterMapper.class,

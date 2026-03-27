@@ -42,7 +42,7 @@
         }
 
         @if (item.subtitle && !item.evidenceDetail) {
-        <p class="hero-subtitle">{{ item.subtitle }}</p>
+        <p class="hero-subtitle">{{ item.subtitle | translate }} </p>
         }
 
         @if (item.price != null && item.currency) {

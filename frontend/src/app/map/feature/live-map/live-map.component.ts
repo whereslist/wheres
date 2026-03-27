@@ -13,15 +13,16 @@ import { Map, GeoJSONSource } from 'mapbox-gl';
 import { Subject, debounceTime, takeUntil } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { LocationService } from '../../../shared/data-access/location.service';
+import { getCartoonMarkerColor, getCartoonMarkerDataUrl, loadCartoonMarkerImage } from '../../../shared/util/cartoon-marker.util';
 import { MapService } from '../../data-access/map.service';
 import { MapItemDto, MapItemType, MapTimeFilter } from '../../data-access/model/map-item.dto';
 import { TranslateModule } from '@ngx-translate/core';
 
 const TYPE_COLORS: Record<MapItemType, string> = {
-  PLACE:    '#2e7d32',
-  EVENT:    '#7b1fa2',
-  ACTIVITY: '#00897b',
-  ALERT:    '#E53935'
+  PLACE: getCartoonMarkerColor('PLACE'),
+  EVENT: getCartoonMarkerColor('EVENT'),
+  ACTIVITY: getCartoonMarkerColor('ACTIVITY'),
+  ALERT: getCartoonMarkerColor('ALERT')
 };
 
 const TYPE_ICONS: Record<MapItemType, string> = {
@@ -31,9 +32,18 @@ const TYPE_ICONS: Record<MapItemType, string> = {
   ALERT:    'warning'
 };
 
+const PREVIEW_MARKER_URLS: Record<MapItemType, string> = {
+  PLACE: getCartoonMarkerDataUrl('PLACE', { size: 76 }),
+  EVENT: getCartoonMarkerDataUrl('EVENT', { size: 76 }),
+  ACTIVITY: getCartoonMarkerDataUrl('ACTIVITY', { size: 76 }),
+  ALERT: getCartoonMarkerDataUrl('ALERT', { size: 76 })
+};
+
 const SOURCE_ID = 'map-items';
 const CLUSTER_RADIUS = 50;
 const CLUSTER_MAX_ZOOM = 14;
+const OVERLAP_GROUP_PRECISION = 6;
+const OVERLAP_RING_CAPACITY = 6;
 
 @Component({
   selector: 'app-live-map',
@@ -124,6 +134,18 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
     return TYPE_ICONS[type] ?? 'place';
   }
 
+  getFeedTypeKey(type: MapItemType): string {
+    return type === 'ALERT' ? 'NEIGHBORHOOD_ALERT' : type;
+  }
+
+  getTypeSoftColor(type: MapItemType, alpha: number = 0.16): string {
+    return this.hexToRgba(this.getTypeColor(type), alpha);
+  }
+
+  getTypeMarkerPreviewUrl(type: MapItemType): string {
+    return PREVIEW_MARKER_URLS[type] ?? PREVIEW_MARKER_URLS.PLACE;
+  }
+
   private initMap(): void {
     if (!environment.MAPBOX_TOKEN) return;
 
@@ -143,8 +165,7 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
       });
 
       this.map.on('load', () => {
-        this.setupSourceAndLayers();
-        this.loadItems();
+        void this.initializeLayers();
       });
 
       this.map.on('moveend', () => {
@@ -207,11 +228,16 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
     ).subscribe(() => this.loadItems());
   }
 
-  private setupSourceAndLayers(): void {
+  private async initializeLayers(): Promise<void> {
+    await this.setupSourceAndLayers();
+    this.loadItems();
+  }
+
+  private async setupSourceAndLayers(): Promise<void> {
     if (!this.map || this.layersReady) return;
 
     // Register marker icons for each type
-    this.registerMarkerImages();
+    await this.registerMarkerImages();
 
     // GeoJSON source with clustering
     this.map.addSource(SOURCE_ID, {
@@ -257,61 +283,29 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
       }
     });
 
-    // Live glow ring (behind the point, only for live items)
-    this.map.addLayer({
-      id: 'live-glow',
-      type: 'circle',
-      source: SOURCE_ID,
-      filter: ['all',
-        ['!', ['has', 'point_count']],
-        ['==', ['get', 'isLive'], true]
-      ],
-      paint: {
-        'circle-color': ['get', 'color'],
-        'circle-radius': [
-          'interpolate', ['linear'], ['zoom'],
-          12, 10,
-          15, 18
-        ],
-        'circle-opacity': 0.25,
-        'circle-blur': 0.6
-      }
-    });
-
-    // Unclustered points — colored circle background
+    // Unclustered points — the custom cartoon marker itself
     this.map.addLayer({
       id: 'unclustered-points',
-      type: 'circle',
-      source: SOURCE_ID,
-      filter: ['!', ['has', 'point_count']],
-      paint: {
-        'circle-color': ['get', 'color'],
-        'circle-radius': [
-          'interpolate', ['linear'], ['zoom'],
-          12, 6,
-          14, 12,
-          16, 14
-        ],
-        'circle-stroke-width': 2,
-        'circle-stroke-color': '#ffffff'
-      }
-    });
-
-    // Unclustered points — icon on top of circle (visible at zoom >= 13)
-    this.map.addLayer({
-      id: 'unclustered-icons',
       type: 'symbol',
       source: SOURCE_ID,
       filter: ['!', ['has', 'point_count']],
-      minzoom: 13,
+      minzoom: 12,
       layout: {
-        'icon-image': ['concat', 'marker-', ['get', 'type']],
+        'icon-image': [
+          'concat',
+          'marker-',
+          ['get', 'type'],
+          ['case', ['boolean', ['get', 'isLive'], false], '-live', '']
+        ],
         'icon-size': [
           'interpolate', ['linear'], ['zoom'],
-          13, 0.45,
-          16, 0.65
+          12, 0.5,
+          14, 0.62,
+          16, 0.74
         ],
-        'icon-allow-overlap': true
+        'icon-anchor': 'bottom',
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true
       }
     });
 
@@ -325,8 +319,8 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
       layout: {
         'text-field': ['get', 'title'],
         'text-size': 11,
-        'text-offset': [0, 1.8],
-        'text-anchor': 'top',
+        'text-offset': [0, -3.25],
+        'text-anchor': 'bottom',
         'text-max-width': 10,
         'text-allow-overlap': false
       },
@@ -341,38 +335,31 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
   }
 
   /**
-   * Creates canvas-rendered marker images for each entity type
+   * Creates SVG-based marker images for each entity type
    * and registers them in the Mapbox style so symbol layers can reference them.
    */
-  private registerMarkerImages(): void {
+  private async registerMarkerImages(): Promise<void> {
     if (!this.map) return;
 
-    const icons: Record<MapItemType, string> = {
-      PLACE:    '\uEA12', // storefront (Material Symbols codepoint)
-      EVENT:    '\uE878', // event
-      ACTIVITY: '\uE8DF', // event_repeat / update
-      ALERT:    '\uE002'  // warning
-    };
+    const registrations: Promise<{ id: string; image: HTMLImageElement }>[] = [];
 
     for (const type of Object.keys(TYPE_COLORS) as MapItemType[]) {
-      const id = `marker-${type}`;
-      if (this.map.hasImage(id)) continue;
+      for (const live of [false, true] as const) {
+        const id = `marker-${type}${live ? '-live' : ''}`;
+        if (this.map.hasImage(id)) continue;
 
-      const size = 48;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d')!;
+        registrations.push(
+          loadCartoonMarkerImage(type, { live, size: 96 }).then((image) => ({ id, image }))
+        );
+      }
+    }
 
-      // White icon
-      ctx.font = `${size * 0.5}px "Material Icons Outlined"`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(icons[type], size / 2, size / 2);
+    const images = await Promise.all(registrations);
 
-      const imageData = ctx.getImageData(0, 0, size, size);
-      this.map.addImage(id, imageData, { pixelRatio: 2 });
+    for (const { id, image } of images) {
+      if (this.map && !this.map.hasImage(id)) {
+        this.map.addImage(id, image, { pixelRatio: 2 });
+      }
     }
   }
 
@@ -415,11 +402,13 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
     const source = this.map.getSource(SOURCE_ID) as GeoJSONSource;
     if (!source) return;
 
-    const features: GeoJSON.Feature[] = items.map(item => ({
+    const positionedItems = this.positionCoincidentItems(items);
+
+    const features: GeoJSON.Feature[] = positionedItems.map(({ item, latitude, longitude }) => ({
       type: 'Feature' as const,
       geometry: {
         type: 'Point' as const,
-        coordinates: [item.longitude, item.latitude]
+        coordinates: [longitude, latitude]
       },
       properties: {
         slug: item.slug,
@@ -433,6 +422,78 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
     source.setData({ type: 'FeatureCollection', features });
   }
 
+  private positionCoincidentItems(items: MapItemDto[]): Array<{ item: MapItemDto; latitude: number; longitude: number }> {
+    const validItems = items.filter((item) => Number.isFinite(item.latitude) && Number.isFinite(item.longitude));
+    const groups = new globalThis.Map<string, MapItemDto[]>();
+
+    for (const item of validItems) {
+      const key = `${item.latitude.toFixed(OVERLAP_GROUP_PRECISION)}:${item.longitude.toFixed(OVERLAP_GROUP_PRECISION)}`;
+      const group = groups.get(key);
+
+      if (group) {
+        group.push(item);
+      } else {
+        groups.set(key, [item]);
+      }
+    }
+
+    return Array.from(groups.values()).flatMap((group) => this.positionCoincidentGroup(group));
+  }
+
+  private positionCoincidentGroup(group: MapItemDto[]): Array<{ item: MapItemDto; latitude: number; longitude: number }> {
+    if (group.length <= 1) {
+      return group.map((item) => ({
+        item,
+        latitude: item.latitude,
+        longitude: item.longitude
+      }));
+    }
+
+    const ordered = [...group].sort((left, right) => {
+      const priority = this.getMapRenderPriority(left.type) - this.getMapRenderPriority(right.type);
+      if (priority !== 0) return priority;
+      return left.title.localeCompare(right.title);
+    });
+
+    const anchorIndex = ordered.findIndex((item) => item.type === 'PLACE');
+    const anchor = anchorIndex >= 0 ? ordered[anchorIndex] : ordered[0];
+    const orbitingItems = ordered.filter((item) => item.slug !== anchor.slug);
+    const positioned: Array<{ item: MapItemDto; latitude: number; longitude: number }> = [
+      {
+        item: anchor,
+        latitude: anchor.latitude,
+        longitude: anchor.longitude
+      }
+    ];
+
+    let consumed = 0;
+    let ring = 0;
+
+    while (consumed < orbitingItems.length) {
+      const ringSize = Math.min(OVERLAP_RING_CAPACITY + (ring * 2), orbitingItems.length - consumed);
+      const pixelRadius = 22 + (ring * 14);
+      const radiusMeters = this.pixelsToMeters(pixelRadius, anchor.latitude);
+      const startAngle = (-Math.PI / 2) + (ring % 2 === 0 ? 0 : Math.PI / ringSize);
+
+      for (let index = 0; index < ringSize; index++) {
+        const item = orbitingItems[consumed + index];
+        const angle = startAngle + ((Math.PI * 2 * index) / ringSize);
+        const offset = this.offsetCoordinate(anchor.latitude, anchor.longitude, radiusMeters, angle);
+
+        positioned.push({
+          item,
+          latitude: offset.latitude,
+          longitude: offset.longitude
+        });
+      }
+
+      consumed += ringSize;
+      ring += 1;
+    }
+
+    return positioned;
+  }
+
   private radiusToZoom(radiusKm: number): number {
     if (radiusKm <= 1) return 16;
     if (radiusKm <= 2) return 15;
@@ -441,5 +502,52 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
     if (radiusKm <= 25) return 12;
     if (radiusKm <= 50) return 11;
     return 10;
+  }
+
+  private hexToRgba(hex: string, alpha: number): string {
+    const normalized = hex.replace('#', '');
+    const red = Number.parseInt(normalized.slice(0, 2), 16);
+    const green = Number.parseInt(normalized.slice(2, 4), 16);
+    const blue = Number.parseInt(normalized.slice(4, 6), 16);
+
+    return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+  }
+
+  private getMapRenderPriority(type: MapItemType): number {
+    switch (type) {
+      case 'PLACE':
+        return 0;
+      case 'EVENT':
+        return 1;
+      case 'ACTIVITY':
+        return 2;
+      case 'ALERT':
+        return 3;
+      default:
+        return 99;
+    }
+  }
+
+  private pixelsToMeters(pixels: number, latitude: number): number {
+    const zoom = this.map?.getZoom() ?? 14;
+    const metersPerPixel = (156543.03392 * Math.cos((latitude * Math.PI) / 180)) / Math.pow(2, zoom);
+    return Math.min(140, Math.max(28, pixels * metersPerPixel));
+  }
+
+  private offsetCoordinate(
+    latitude: number,
+    longitude: number,
+    radiusMeters: number,
+    angle: number
+  ): { latitude: number; longitude: number } {
+    const dx = Math.cos(angle) * radiusMeters;
+    const dy = Math.sin(angle) * radiusMeters;
+    const latitudeOffset = dy / 111320;
+    const longitudeOffset = dx / (111320 * Math.max(Math.cos((latitude * Math.PI) / 180), 0.2));
+
+    return {
+      latitude: latitude + latitudeOffset,
+      longitude: longitude + longitudeOffset
+    };
   }
 }

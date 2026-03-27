@@ -13,6 +13,7 @@ import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepositor
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.category.domain.repository.CategoryRepository;
 import com.wheres.api.service.application.dto.UpdateServiceRequestDTO;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.event.ServiceSavedEvent;
 import com.wheres.api.service.domain.repository.ServiceRepository;
@@ -113,8 +114,9 @@ public class UpdateServiceUseCase {
             service.setPlace(null);
         }
 
-        if (dto.contactPhone() != null) service.setContactPhone(dto.contactPhone());
-        if (dto.contactEmail() != null) service.setContactEmail(dto.contactEmail());
+        if (dto.contactInfo() != null) {
+            service.setContactInfo(new ContactInfo(dto.contactInfo().phones(), dto.contactInfo().emails()));
+        }
         if (dto.showProvider() != null) service.setShowProvider(dto.showProvider());
         if (dto.listedOnProfile() != null) service.setListedOnProfile(dto.listedOnProfile());
         if (dto.photoUrls() != null) service.setPhotoUrls(dto.photoUrls());

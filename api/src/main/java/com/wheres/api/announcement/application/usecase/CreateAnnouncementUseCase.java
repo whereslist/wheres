@@ -6,6 +6,7 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.repository.AliasRepository;
 import com.wheres.api.announcement.application.dto.CreateAnnouncementRequestDTO;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 import com.wheres.api.announcement.domain.entity.Announcement;
 import com.wheres.api.announcement.domain.event.AnnouncementSavedEvent;
 import com.wheres.api.announcement.domain.model.AnnouncementType;
@@ -103,8 +104,9 @@ public class CreateAnnouncementUseCase {
                 null,
                 place,
                 address,
-                dto.contactPhone(),
-                dto.contactEmail(),
+                dto.contactInfo() != null
+                        ? new ContactInfo(dto.contactInfo().phones(), dto.contactInfo().emails())
+                        : new ContactInfo(),
                 dto.showAuthor(),
                 dto.listedOnProfile(),
                 dto.photoUrls(),

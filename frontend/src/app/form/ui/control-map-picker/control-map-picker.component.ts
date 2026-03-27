@@ -16,6 +16,7 @@ import { environment } from "../../../../environments/environment";
 import { FormFieldModel, ReverseGeocodeDataSource } from "../../data-access/model/form-field.model";
 import { GeocodingSuggestionDto } from "../../../geocoding/data-access/model/geocoding-suggestion.dto";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { createCartoonMarkerElement } from "../../../shared/util/cartoon-marker.util";
 
 
 import { BehaviorSubject, startWith } from "rxjs";
@@ -161,7 +162,13 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy, OnIn
       if (this.marker) {
         this.marker.setLngLat([lng, lat]);
       } else {
-        this.marker = new Marker().setLngLat([lng, lat]).addTo(this.map!);
+        this.marker = new Marker({
+          element: createCartoonMarkerElement('LOCATION', {
+            size: 54,
+            title: 'Selected map location'
+          }),
+          anchor: 'bottom'
+        }).setLngLat([lng, lat]).addTo(this.map!);
       }
     });
   }

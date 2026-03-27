@@ -6,6 +6,7 @@ import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.announcement.domain.model.AnnouncementStatus;
 import com.wheres.api.announcement.domain.model.AnnouncementType;
 import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 import lombok.*;
 
 import java.time.Instant;
@@ -34,8 +35,7 @@ public class Announcement {
     private Place place;
     private Address address;
 
-    private String contactPhone;
-    private String contactEmail;
+    private ContactInfo contactInfo;
 
     private boolean showAuthor;
     private boolean listedOnProfile;
@@ -61,8 +61,7 @@ public class Announcement {
             AnnouncementStatus status,
             Place place,
             Address address,
-            String contactPhone,
-            String contactEmail,
+            ContactInfo contactInfo,
             boolean showAuthor,
             boolean listedOnProfile,
             List<String> photoUrls,
@@ -87,8 +86,7 @@ public class Announcement {
         this.status = status != null ? status : AnnouncementStatus.ACTIVE;
         this.place = place;
         this.address = address;
-        this.contactPhone = contactPhone;
-        this.contactEmail = contactEmail;
+        this.contactInfo = contactInfo != null ? contactInfo : new ContactInfo();
         this.showAuthor = showAuthor;
         this.listedOnProfile = listedOnProfile;
         this.photoUrls = photoUrls != null ? photoUrls : List.of();

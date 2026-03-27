@@ -1,0 +1,61 @@
+<app-modal-layout [title]="titleKey | translate">
+
+  <div modal-content class="contact-content">
+    @if (isCombined) {
+      @if (phones.length) {
+      <div class="contact-section">
+        <span class="section-label">{{ 'profile.face.contactPhones' | translate }}</span>
+        @for (phone of phones; track phone) {
+        <div class="contact-row">
+          <div class="contact-info">
+            <mat-icon class="contact-type-icon">phone</mat-icon>
+            <span class="contact-value">{{ phone }}</span>
+          </div>
+          <div class="contact-actions">
+            <button class="action-btn" (click)="copyToClipboard(phone)" [title]="'common.copy' | translate">
+              <mat-icon>content_copy</mat-icon>
+            </button>
+          </div>
+        </div>
+        }
+      </div>
+      }
+
+      @if (emails.length) {
+      <div class="contact-section">
+        <span class="section-label">{{ 'profile.face.contactEmails' | translate }}</span>
+        @for (email of emails; track email) {
+        <div class="contact-row">
+          <div class="contact-info">
+            <mat-icon class="contact-type-icon">mail</mat-icon>
+            <span class="contact-value">{{ email }}</span>
+          </div>
+          <div class="contact-actions">
+            <button class="action-btn" (click)="copyToClipboard(email)" [title]="'common.copy' | translate">
+              <mat-icon>content_copy</mat-icon>
+            </button>
+          </div>
+        </div>
+        }
+      </div>
+      }
+    } @else {
+      @for (value of data.values; track value) {
+      <div class="contact-row">
+        <div class="contact-info">
+          <mat-icon class="contact-type-icon">{{ icon }}</mat-icon>
+          <span class="contact-value">{{ value }}</span>
+        </div>
+        <div class="contact-actions">
+          <button class="action-btn" (click)="copyToClipboard(value)" [title]="'common.copy' | translate">
+            <mat-icon>content_copy</mat-icon>
+          </button>
+        </div>
+      </div>
+      }
+    }
+  </div>
+
+  <button modal-action-end mat-button (click)="close()">{{ 'profile.share.close' | translate }}</button>
+
+</app-modal-layout>

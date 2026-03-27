@@ -8,19 +8,11 @@
 
   @if (profileState.data()?.galleryUrls?.length) {
   <div galleryContent>
-    <!-- Hidden gallery — viewer-only mode, zoom triggered by grid thumbnail clicks -->
-    <app-photo-gallery #portfolioGallery [photos]="profileState.data()!.galleryUrls" [viewerOnly]="true"
-      [showThumbnails]="false" [alt]="profileState.data()?.profile?.name ?? ''">
-    </app-photo-gallery>
-
     <app-profile-neck [title]="'profile.gallery.title' | translate">
-      <div class="neck-gallery">
-        @for (photo of profileState.data()!.galleryUrls; track photo; let i = $index) {
-        <button class="neck-gallery-item" (click)="openGallery(i)" type="button">
-          <img class="neck-gallery-photo" [src]="photo" alt="Portfolio" loading="lazy">
-        </button>
-        }
-      </div>
+      <app-profile-gallery-grid #portfolioGallery
+        [photos]="profileState.data()!.galleryUrls"
+        [alt]="profileState.data()?.profile?.name ?? ''">
+      </app-profile-gallery-grid>
     </app-profile-neck>
   </div>
   }

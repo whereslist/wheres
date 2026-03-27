@@ -2,7 +2,9 @@ package com.wheres.api.product.infrastructure.presenter;
 
 import com.wheres.api.address.application.dto.AddressResponseDTO;
 import com.wheres.api.address.domain.entity.Address;
+import com.wheres.api.feed.application.resolver.AliasPhotoResolver;
 import com.wheres.api.product.application.dto.ProductResponseDTO;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.product.application.dto.ProductSummaryDTO;
 import com.wheres.api.product.domain.entity.Product;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
@@ -21,9 +23,11 @@ import java.util.List;
 public class ProductPresenter {
 
     private final StorageGateway storageGateway;
+    private final AliasPhotoResolver aliasPhotoResolver;
 
-    public ProductPresenter(StorageGateway storageGateway) {
+    public ProductPresenter(StorageGateway storageGateway, AliasPhotoResolver aliasPhotoResolver) {
         this.storageGateway = storageGateway;
+        this.aliasPhotoResolver = aliasPhotoResolver;
     }
 
     public ProductResponseDTO toResponseDTO(Product product) {
@@ -43,10 +47,13 @@ public class ProductPresenter {
                 ? new PriceDTO(product.getPrice(), toCurrency(product.getCurrency()))
                 : null;
 
+        String ownerPhotoUrl = resolveOwnerPhotoUrl(product);
+
         return new ProductResponseDTO(
                 product.getSlug(),
                 product.getOwnerAliasName(),
                 product.getOwnerAliasType(),
+                ownerPhotoUrl,
                 product.isShowSeller(),
                 product.getTitle(),
                 product.getDescription(),
@@ -61,8 +68,9 @@ public class ProductPresenter {
                 product.getPlaceName(),
                 product.getAddressFormatted(),
                 buildAddressResponseDTO(product),
-                product.getContactPhone(),
-                product.getContactEmail(),
+                new ContactInfoDTO(
+                        product.getContactInfo() != null ? product.getContactInfo().getPhones() : java.util.List.of(),
+                        product.getContactInfo() != null ? product.getContactInfo().getEmails() : java.util.List.of()),
                 photoUrls,
                 createdAt,
                 updatedAt,
@@ -168,6 +176,12 @@ public class ProductPresenter {
         } catch (IllegalArgumentException e) {
             return Currency.getInstance("USD");
         }
+    }
+
+    private String resolveOwnerPhotoUrl(Product product) {
+        return aliasPhotoResolver.resolve(product.getOwnerAliasName(), product.getOwnerAliasType())
+                .map(this::generateSecurePhotoUrl)
+                .orElse(null);
     }
 
     private String generateSecurePhotoUrl(String photoPath) {

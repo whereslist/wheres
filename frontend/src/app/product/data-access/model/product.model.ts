@@ -1,4 +1,5 @@
 import { NewAddressDto } from '../../../address/data-access/model/new-address.dto';
+import { ContactInfoDto } from '../../../shared/data-access/contact-info.model';
 
 export type ProductCondition = 'NEW' | 'USED';
 export type ProductStatus = 'ACTIVE' | 'SOLD' | 'PAUSED';
@@ -30,6 +31,7 @@ export interface ProductResponse {
   slug: string;
   ownerAliasName: string;
   ownerAliasType: OwnerAliasType;
+  ownerPhotoUrl: string | null;
   showSeller: boolean;
   title: string;
   description: string | null;
@@ -44,8 +46,7 @@ export interface ProductResponse {
   placeName: string | null;
   addressFormatted: string | null;
   address: AddressResponseDto | null;
-  contactPhone: string | null;
-  contactEmail: string | null;
+  contactInfo: ContactInfoDto | null;
   photoUrls: string[];
   listedOnProfile: boolean;
   createdAt: string;
@@ -98,8 +99,7 @@ export interface CreateProductDto {
   placeId?: string;
   placeAliasName?: string;
   address?: NewAddressDto;
-  contactPhone?: string;
-  contactEmail?: string;
+  contactInfo?: ContactInfoDto;
   showSeller: boolean;
   listedOnProfile: boolean;
   photoUrls: string[];
@@ -128,8 +128,7 @@ export interface UpdateProductDto {
   placeId?: string;
   placeAliasName?: string;
   address?: NewAddressDto;
-  contactPhone?: string;
-  contactEmail?: string;
+  contactInfo?: ContactInfoDto;
   showSeller?: boolean;
   listedOnProfile?: boolean;
   status?: ProductStatus;

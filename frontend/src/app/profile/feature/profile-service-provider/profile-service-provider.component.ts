@@ -22,7 +22,7 @@ import { CreateUpdateReviewModalComponent } from '../../../review/feature/create
 import { ReviewResponseDto } from '../../../review/data-access/model/review-response.dto';
 import { ProfileNeckComponent } from '../../ui/profile-neck/profile-neck.component';
 import { ViewChild } from '@angular/core';
-import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-gallery.component';
+import { ProfileGalleryGridComponent } from '../../ui/profile-gallery-grid/profile-gallery-grid.component';
 
 @Component({
   selector: 'app-profile-service-provider',
@@ -30,7 +30,7 @@ import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-ga
     ProfileComponent, ProfilePanelLoaderComponent, ServiceCardComponent,
     TranslateModule, RouterLink, MatIconModule,
     ReviewCardComponent, RatingSnippetComponent, ProfileNeckComponent, MatDialogModule, MatButtonModule,
-    PhotoGalleryComponent
+    ProfileGalleryGridComponent
   ],
   templateUrl: './profile-service-provider.component.html',
   styleUrl: './profile-service-provider.component.css'
@@ -43,7 +43,7 @@ export class ProfileServiceProviderComponent implements OnInit {
   private serviceProviderApi = inject(ServiceProviderApiService);
   private serviceApi = inject(ServiceApiService);
   private dialog = inject(MatDialog);
-  @ViewChild('portfolioGallery') portfolioGallery?: PhotoGalleryComponent;
+  @ViewChild('portfolioGallery') portfolioGallery?: ProfileGalleryGridComponent;
   public ProfileTooth = ProfileTooth;
 
   isOwner = signal<boolean>(false);
@@ -91,8 +91,7 @@ export class ProfileServiceProviderComponent implements OnInit {
           followersCount: p.followersCount,
           reviewSummary: p.reviewSummary,
           tags: p.tags,
-          contactPhone: p.contactPhone,
-          contactEmail: p.contactEmail,
+          contactInfo: p.contactInfo,
           addressFormatted: p.address?.formattedAddress ?? null,
           address: (p.address?.latitude && p.address?.longitude) ? { latitude: Number(p.address.latitude), longitude: Number(p.address.longitude) } : null,
           galleryUrls: p.galleryUrls ?? [],
@@ -175,7 +174,7 @@ export class ProfileServiceProviderComponent implements OnInit {
   }
 
   openGallery(index: number): void {
-    this.portfolioGallery?.openAt(index);
+    this.portfolioGallery?.open(index);
   }
 
   navigateToReviewsWithFilter(star: number): void {

@@ -1,6 +1,7 @@
 package com.wheres.api.serviceProvider.application.dto;
 
 import com.wheres.api.address.application.dto.NewAddressDTO;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -27,11 +28,7 @@ public record CreateServiceProviderRequestDTO(
 
         String photoUrl,
 
-        @Size(max = 50)
-        String contactPhone,
-
-        @Size(max = 255)
-        String contactEmail,
+        ContactInfoDTO contactInfo,
 
         @NotNull(message = "Address is required")
         @Valid

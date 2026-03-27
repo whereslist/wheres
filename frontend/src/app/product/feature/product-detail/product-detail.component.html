@@ -152,28 +152,25 @@
         </div>
         }
 
-        <div class="contact-box">
-          <h3>{{ 'product.contact' | translate }}</h3>
-          @if (product()!.contactPhone) {
-          <a class="contact-item" [href]="'https://wa.me/' + product()!.contactPhone?.replace(/\D/g, '')"
-            target="_blank" rel="noopener">
-            <mat-icon>phone</mat-icon>
-            <span>{{ product()!.contactPhone }}</span>
-          </a>
-          }
-          @if (product()!.contactEmail) {
-          <a class="contact-item" [href]="'mailto:' + product()!.contactEmail">
-            <mat-icon>email</mat-icon>
-            <span>{{ product()!.contactEmail }}</span>
-          </a>
-          }
-          @if (product()!.showSeller) {
-          <a class="seller-link" [routerLink]="['/', product()!.ownerAliasName]">
+        @if (product()!.contactInfo?.phones?.length || product()!.contactInfo?.emails?.length) {
+        <button class="contact-btn" (click)="openContactModal()" type="button">
+          <mat-icon>chat_bubble_outline</mat-icon>
+          {{ 'contact.getInTouch' | translate }}
+        </button>
+        }
+
+        @if (product()!.showSeller) {
+        <a class="detail-owner" [routerLink]="['/', product()!.ownerAliasName]">
+          @if (product()!.ownerPhotoUrl) {
+          <img [src]="product()!.ownerPhotoUrl" [alt]="product()!.ownerAliasName" class="owner-avatar">
+          } @else {
+          <div class="owner-avatar owner-avatar--empty">
             <mat-icon>person</mat-icon>
-            {{ 'product.viewSeller' | translate }}
-          </a>
+          </div>
           }
-        </div>
+          <span>&{{ product()!.ownerAliasName }}</span>
+        </a>
+        }
 
         @if (product()!.address?.latitude && product()!.address?.longitude && product()!.deliveryType !== 'DELIVERY') {
         <app-profile-mini-map #miniMap [latitude]="product()!.address!.latitude!"

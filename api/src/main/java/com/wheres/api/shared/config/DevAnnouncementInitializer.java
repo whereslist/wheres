@@ -22,9 +22,12 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.UUID;
 
 @Component
@@ -259,6 +262,9 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
         String ownerAliasName = personOpt.get().getAliasName();
 
         Address address = createAddress(countryCode, regionCode, lat, lng, formattedAddress);
+        ContactInfo contactInfo = new ContactInfo(
+                contactPhone != null ? List.of(contactPhone) : List.of(),
+                contactEmail != null ? List.of(contactEmail) : List.of());
 
         Announcement announcement = new Announcement(
                 null,                       // id
@@ -271,8 +277,7 @@ public class DevAnnouncementInitializer implements CommandLineRunner {
                 AnnouncementStatus.ACTIVE,  // status
                 null,                       // place
                 address,                    // address
-                contactPhone,               // contactPhone
-                contactEmail,               // contactEmail
+                contactInfo,                // contactInfo
                 showAuthor,                 // showAuthor
                 true,                       // listedOnProfile
                 null,                       // photoUrls

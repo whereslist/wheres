@@ -12,7 +12,7 @@ import com.wheres.api.place.domain.model.PlaceFilter;
 import com.wheres.api.placeOwner.domain.entity.PlaceOwner;
 import com.wheres.api.review.domain.entity.Review;
 import com.wheres.api.review.domain.entity.ReviewSummary;
-import com.wheres.api.shared.feature.domain.entity.PhoneNumber;
+import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 import com.wheres.api.shared.feature.domain.entity.Profile;
 import com.wheres.api.street.domain.entity.Street;
 import com.wheres.api.timeZone.domain.entity.TimeZone;
@@ -35,7 +35,7 @@ public class Place {
     private List<String> tags = new ArrayList<>();
     private PlaceOwner placeOwner;
     private Address address = new Address();
-    private PhoneNumber phoneNumber = new PhoneNumber();
+    private ContactInfo contactInfo = new ContactInfo();
     private Category category = new Category();
     private WeeklyOpeningHours weeklyOpeningHours = new WeeklyOpeningHours();
     private PlaceFilter placeFilter = new PlaceFilter();

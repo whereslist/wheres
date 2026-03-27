@@ -1,6 +1,7 @@
 import { AddressResponseDTO } from '../../../place/data-access/place-response';
 import { NewAddressDto } from '../../../address/data-access/model/new-address.dto';
 import { PriceDto } from '../../../shared/data-access/price.model';
+import { ContactInfoDto } from '../../../shared/data-access/contact-info.model';
 
 export interface ServiceProviderProfileResponse {
   aliasName: string;
@@ -9,8 +10,7 @@ export interface ServiceProviderProfileResponse {
   tags: string[];
   galleryUrls: string[];
   photoUrl: string | null;
-  contactPhone: string | null;
-  contactEmail: string | null;
+  contactInfo: ContactInfoDto | null;
   address: AddressResponseDTO | null;
   about: string | null;
   availabilityNote: string | null;
@@ -39,8 +39,7 @@ export interface CreateServiceProviderDto {
   categoryId: string;
   tags?: string[];
   photoUrl?: string;
-  contactPhone?: string;
-  contactEmail?: string;
+  contactInfo?: ContactInfoDto;
   address: NewAddressDto;
   startingPrice?: PriceDto;
 }
@@ -52,8 +51,7 @@ export interface UpdateServiceProviderDto {
   about?: string;
   tags?: string[];
   photoUrl?: string;
-  contactPhone?: string;
-  contactEmail?: string;
+  contactInfo?: ContactInfoDto;
   address?: any;
   galleryUrls?: string[];
   categoryId?: string;

@@ -10,6 +10,7 @@ import com.wheres.api.product.domain.model.ProductCategory;
 import com.wheres.api.product.domain.model.ProductCondition;
 import com.wheres.api.product.domain.model.ProductStatus;
 import com.wheres.api.product.domain.model.ProductType;
+import com.wheres.api.shared.feature.infrastructure.persistence.ContactInfoEntity;
 import com.wheres.api.shared.feature.infrastructure.persistence.PriceEmbeddable;
 import jakarta.persistence.*;
 import lombok.*;
@@ -92,11 +93,9 @@ public class ProductEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     private AddressEntity addressEntity;
 
-    @Column(name = "contact_phone", length = 50)
-    private String contactPhone;
-
-    @Column(name = "contact_email", length = 255)
-    private String contactEmail;
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JoinColumn(name = "contact_info_id")
+    private ContactInfoEntity contactInfo;
 
     @Column(name = "show_seller", nullable = false)
     private boolean showSeller;

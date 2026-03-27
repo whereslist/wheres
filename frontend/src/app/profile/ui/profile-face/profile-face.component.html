@@ -1,24 +1,18 @@
 <div class="profile-left-column">
 
-  <!-- Alias + contato inline (texto simples, sem link) -->
+  <!-- Alias + contact icon button -->
   <div class="name-row">
     <span class="profile-alias">&amp;{{ data.aliasName }}</span>
-    @if (data.contactPhone) {
-    <span class="contact-inline">
-      <mat-icon style="font-size:14px;vertical-align:middle;color:#6b6b6b;margin-right:4px;">phone</mat-icon>
-      {{ data.contactPhone }}
-    </span>
+    @if (hasPhones) {
+    <button class="contact-icon" (click)="openPhoneModal()" [title]="'profile.face.contactPhones' | translate">
+      <mat-icon>phone</mat-icon>
+    </button>
     }
-    @if (data.contactPhone && data.contactEmail) {
-    <span class="contact-sep">·</span>
+    @if (hasEmails) {
+    <button class="contact-icon" (click)="openEmailModal()" [title]="'profile.face.contactEmails' | translate">
+      <mat-icon>mail</mat-icon>
+    </button>
     }
-    @if (data.contactEmail) {
-    <span class="contact-inline">
-      <mat-icon style="font-size:14px;vertical-align:middle;color:#6b6b6b;margin-right:4px;">mail</mat-icon>
-      {{ data.contactEmail }}
-    </span>
-    }
-
   </div>
   <div class="metrics-row">
     @if (data.startDate) {
@@ -28,7 +22,8 @@
         }}</span>
       @if (data.capacity) {
       <span class="stat-divider">•</span>
-      <span class="stat-item"><strong>{{ data.capacity - (data.confirmedCount ?? 0) }}</strong> {{ 'profile.face.spotsLeft' |
+      <span class="stat-item"><strong>{{ data.capacity - (data.confirmedCount ?? 0) }}</strong> {{
+        'profile.face.spotsLeft' |
         translate }}</span>
       }
     </div>
@@ -152,15 +147,9 @@
   <!-- Profile Address -->
   @if (config.showAddress && data.addressFormatted) {
   <div class="profile-address">
-    @if (data.placeAliasName) {
     <app-button icon="location_on" [linkUnderline]="false" appearance="default" [text]="data.addressFormatted"
       (action)="onAddressClick()">
     </app-button>
-    } @else {
-    <app-button icon="location_on" [linkUnderline]="false" appearance="default" [text]="data.addressFormatted"
-      (action)="onAddressClick()">
-    </app-button>
-    }
   </div>
   @if (data.address?.latitude && data.address?.longitude) {
   <app-profile-mini-map #miniMap [latitude]="data.address.latitude" [longitude]="data.address.longitude"

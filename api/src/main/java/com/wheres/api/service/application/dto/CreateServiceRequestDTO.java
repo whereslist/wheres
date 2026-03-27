@@ -3,6 +3,7 @@ package com.wheres.api.service.application.dto;
 import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -22,8 +23,7 @@ public record CreateServiceRequestDTO(
         UUID placeId,
         String placeAliasName,
         @Valid NewAddressDTO address,
-        String contactPhone,
-        String contactEmail,
+        ContactInfoDTO contactInfo,
         boolean showProvider,
         boolean listedOnProfile,
         List<String> photoUrls,

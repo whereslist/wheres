@@ -14,11 +14,12 @@ import { ProfileMiniMapComponent } from '../../../profile/ui/profile-mini-map/pr
 import { SummaryReviewComponent } from '../../../review/ui/summary-review/summary-review.component';
 import { RatingSnippetComponent } from '../../../review/ui/rating-snippet/rating-snippet.component';
 import { ReviewCardComponent } from '../../../review/ui/review-card/review-card.component';
-import { PhotoGalleryComponent } from '../../../shared/ui/photo-gallery/photo-gallery.component';
+import { DetailBentoGalleryComponent } from '../../../shared/ui/detail-bento-gallery/detail-bento-gallery.component';
 import { ReviewResponseDto } from '../../../review/data-access/model/review-response.dto';
 import { SharedAccountService } from '../../../account/data-access/shared-account.service';
 import { CreateUpdateReviewModalComponent } from '../../../review/feature/create-update-review-modal/create-update-review-modal.component';
 import { AvailabilityBadgesComponent } from '../../../shared/ui/availability-badges/availability-badges.component';
+import { ProfileContactModalComponent } from '../../../profile/ui/profile-contact-modal/profile-contact-modal.component';
 import { Title } from '@angular/platform-browser';
 
 @Component({
@@ -33,7 +34,7 @@ import { Title } from '@angular/platform-browser';
     CurrencyPipe,
     ButtonComponent,
     ProfileMiniMapComponent,
-    PhotoGalleryComponent,
+    DetailBentoGalleryComponent,
     SummaryReviewComponent,
     RatingSnippetComponent,
     ReviewCardComponent,
@@ -55,7 +56,6 @@ export class ServiceDetailComponent implements OnInit {
 
   service = signal<ServiceResponse | null>(null);
   isLoading = signal(true);
-  activePhotoIndex = signal(0);
   myReview = signal<ReviewResponseDto | null>(null);
   inlineReviews = signal<ReviewResponseDto[]>([]);
   private slug = '';
@@ -121,6 +121,19 @@ export class ServiceDetailComponent implements OnInit {
     this.navigationService.back();
   }
 
+
+  openContactModal(): void {
+    const s = this.service();
+    if (!s) return;
+    this.dialog.open(ProfileContactModalComponent, {
+      data: {
+        profileName: s.title,
+        type: 'combined',
+        phones: s.contactInfo?.phones ?? [],
+        emails: s.contactInfo?.emails ?? [],
+      },
+    });
+  }
 
   toggleMap(): void {
     this.miniMap?.toggle();
