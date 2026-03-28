@@ -75,7 +75,7 @@
 
   <!-- Disponibilidade -->
   <app-edit-section [sectionTitle]="'service.availability.title' | translate" sectionIcon="event_available">
-    <app-weekly-availability-picker [slots]="availabilitySlots()" (slotsChange)="availabilitySlots.set($event)">
+    <app-weekly-availability-picker [rules]="availabilityRules()" (rulesChange)="availabilityRules.set($event)">
     </app-weekly-availability-picker>
     <div class="section-save">
       <button mat-stroked-button color="primary" (click)="saveAvailability()"

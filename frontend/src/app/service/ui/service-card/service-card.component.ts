@@ -42,38 +42,34 @@ export class ServiceCardComponent {
   }
 
   get availabilityBadge(): string | null {
-    const slots: Record<string, string[]> = ('availableSlots' in this.service)
-      ? (this.service.availableSlots ?? {}) : {};
-    const days = Object.keys(slots);
-    if (!days.length) return null;
+    const rules = this.service?.availabilityRules;
+    if (!rules?.length) return null;
 
-    const DAY_ORDER = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
-    const sortedDays = days.slice().sort((a, b) => DAY_ORDER.indexOf(a) - DAY_ORDER.indexOf(b));
+    const DAY_ORDER = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
+    const uniqueDays = [...new Set(rules.map(r => r.dayOfWeek))];
+    const sortedDays = uniqueDays.sort((a, b) => DAY_ORDER.indexOf(a) - DAY_ORDER.indexOf(b));
 
     let dayPart = '';
-    const weekdays = ['MON', 'TUE', 'WED', 'THU', 'FRI'];
-    const weekend = ['SAT', 'SUN'];
-    const hasAllWeekdays = weekdays.every(d => days.includes(d));
-    const hasWeekend = weekend.some(d => days.includes(d));
+    const weekdays = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'];
+    const weekend = ['SATURDAY', 'SUNDAY'];
+    const hasAllWeekdays = weekdays.every(d => uniqueDays.includes(d));
+    const hasWeekend = weekend.some(d => uniqueDays.includes(d));
     if (hasAllWeekdays && !hasWeekend) {
       dayPart = 'Seg–Sex';
     } else if (hasAllWeekdays && hasWeekend) {
       dayPart = 'Seg–Dom';
     } else {
       const labels: Record<string, string> = {
-        SUN: 'Dom', MON: 'Seg', TUE: 'Ter', WED: 'Qua',
-        THU: 'Qui', FRI: 'Sex', SAT: 'Sáb'
+        MONDAY: 'Seg', TUESDAY: 'Ter', WEDNESDAY: 'Qua', THURSDAY: 'Qui',
+        FRIDAY: 'Sex', SATURDAY: 'Sáb', SUNDAY: 'Dom'
       };
       dayPart = sortedDays.map(d => labels[d] ?? d).join(', ');
     }
 
-    const allShifts = new Set(days.flatMap(d => slots[d] ?? []));
-    const shiftLabels: Record<string, string> = {
-      MORNING: 'Manhã', AFTERNOON: 'Tarde', EVENING: 'Noite'
-    };
-    const shiftOrder = ['MORNING', 'AFTERNOON', 'EVENING'];
-    const shiftPart = shiftOrder.filter(s => allShifts.has(s)).map(s => shiftLabels[s]).join('/');
+    const starts = rules.map(r => r.startTime).sort();
+    const ends = rules.map(r => r.endTime).sort();
+    const timePart = starts[0] + '–' + ends[ends.length - 1];
 
-    return [dayPart, shiftPart].filter(Boolean).join(' · ') || null;
+    return [dayPart, timePart].filter(Boolean).join(' · ') || null;
   }
 }

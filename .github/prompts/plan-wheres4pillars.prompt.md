@@ -204,7 +204,7 @@ Exemplos concretos:
 | Item | Descricao |
 |---|---|
 | **Entidade Notification** | `Notification { id, recipientAccountId, type, title, body, entityType, entityId, read, createdAt }` |
-| **Tipos** | `NEW_FOLLOWER`, `NEW_REVIEW`, `POST_COMMENT`, `POST_REACTION`, `COMMUNITY_JOIN_REQUEST`, `COMMUNITY_APPROVED`, `ACTIVITY_REMINDER` (30min antes), `ACTIVITY_CANCELLED`, `EVENT_STARTING`, `COMMUNITY_ALERT_NEARBY`, `MENTION_IN_POST` |
+| **Tipos** | `NEW_FOLLOWER`, `NEW_REVIEW`, `POST_COMMENT`, `POST_REACTION`, `COMMUNITY_JOIN_REQUEST`, `COMMUNITY_APPROVED`, `ACTIVITY_REMINDER` (30min antes), `ACTIVITY_CANCELLED`, `EVENT_STARTING`, `NEIGHBORHOOD_ALERT`, `MENTION_IN_POST` |
 | **Canais** | In-app (MVP) -> Push notification (depois) -> Email digest (depois) |
 | **Preferencias** | Respeitar AccountPreference — quais tipos o usuario quer receber |
 | **Frontend** | NotificationBellComponent no header, NotificationListComponent, badge de contagem, mark as read |

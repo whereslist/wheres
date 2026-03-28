@@ -5,13 +5,13 @@ import com.wheres.api.alias.domain.model.AliasType;
 import com.wheres.api.review.application.dto.ReviewSummaryDTO;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
+import com.wheres.api.shared.feature.application.dto.AvailabilityRuleDTO;
 import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 public record ServiceResponseDTO(
@@ -40,6 +40,6 @@ public record ServiceResponseDTO(
         Integer sessionDurationMinutes,
         boolean negotiable,
         String availabilityNote,
-        Map<String, List<String>> availableSlots,
+        List<AvailabilityRuleDTO> availabilityRules,
         ReviewSummaryDTO reviewSummary
 ) {}

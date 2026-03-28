@@ -35,7 +35,7 @@ export class NeighborhoodHeroCardComponent {
             case 'EVENT': return 'event';
             case 'PLACE': return 'place';
             case 'AGENDA_ITEM': return 'calendar_today';
-            case 'NEIGHBORHOOD_ALERT': return 'warning';
+            case 'ACTIVITY': return 'event_repeat';
             default: return 'circle';
         }
     }
@@ -48,6 +48,7 @@ export class NeighborhoodHeroCardComponent {
             case 'PLACE': return '#2e7d32';
             case 'AGENDA_ITEM': return '#43a047';
             case 'NEIGHBORHOOD_ALERT': return '#E53935';
+            case 'ACTIVITY': return '#00897b';
             default: return '#757575';
         }
     }
@@ -60,6 +61,7 @@ export class NeighborhoodHeroCardComponent {
             case 'PLACE': return 'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%)';
             case 'AGENDA_ITEM': return 'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%)';
             case 'NEIGHBORHOOD_ALERT': return 'linear-gradient(135deg, #ffebee 0%, #ffcdd2 50%, #ef9a9a 100%)';
+            case 'ACTIVITY': return 'linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 50%, #80cbc4 100%)';
             default: return 'linear-gradient(135deg, #f5f5f5 0%, #eeeeee 50%, #e0e0e0 100%)';
         }
     }
@@ -113,6 +115,8 @@ export class NeighborhoodHeroCardComponent {
                 this.router.navigate(['/', this.item.slug]); break;
             case 'NEIGHBORHOOD_ALERT':
                 this.router.navigate(['/alert', this.item.slug]); break;
+            case 'ACTIVITY':
+                this.router.navigate(['/act', this.item.slug]); break;
         }
     }
 }

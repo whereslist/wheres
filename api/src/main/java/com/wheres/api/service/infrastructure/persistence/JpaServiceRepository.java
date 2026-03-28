@@ -5,6 +5,9 @@ import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.repository.ServiceRepository;
 import com.wheres.api.service.infrastructure.mapper.ServiceMapper;
 import com.wheres.api.service.infrastructure.persistence.ServiceSpecifications;
+import com.wheres.api.shared.feature.infrastructure.mapper.AvailabilityMapper;
+import com.wheres.api.shared.feature.infrastructure.persistence.AvailabilityRuleEntity;
+import com.wheres.api.shared.feature.infrastructure.persistence.AvailabilityRuleRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
@@ -20,13 +23,21 @@ import java.util.UUID;
 @Repository
 public class JpaServiceRepository implements ServiceRepository {
 
+    private static final String OWNER_TYPE = "SERVICE";
+
     private final SpringDataServiceRepository springDataServiceRepository;
     private final ServiceMapper serviceMapper;
+    private final AvailabilityRuleRepository availabilityRuleRepository;
+    private final AvailabilityMapper availabilityMapper;
 
     public JpaServiceRepository(SpringDataServiceRepository springDataServiceRepository,
-                                ServiceMapper serviceMapper) {
+                                ServiceMapper serviceMapper,
+                                AvailabilityRuleRepository availabilityRuleRepository,
+                                AvailabilityMapper availabilityMapper) {
         this.springDataServiceRepository = springDataServiceRepository;
         this.serviceMapper = serviceMapper;
+        this.availabilityRuleRepository = availabilityRuleRepository;
+        this.availabilityMapper = availabilityMapper;
     }
 
     @Override
@@ -34,52 +45,63 @@ public class JpaServiceRepository implements ServiceRepository {
         ServiceEntity entity = serviceMapper.toEntity(service);
         setPhotos(entity, service.getPhotoUrls());
         ServiceEntity saved = springDataServiceRepository.save(entity);
-        return serviceMapper.toDomain(saved);
+
+        // Persist availability rules (replace-all strategy)
+        if (service.getAvailabilityRules() != null) {
+            availabilityRuleRepository.deleteByOwnerIdAndOwnerType(saved.getId(), OWNER_TYPE);
+            availabilityRuleRepository.flush();
+            List<AvailabilityRuleEntity> ruleEntities = service.getAvailabilityRules().stream()
+                    .map(rule -> availabilityMapper.toEntity(rule, saved.getId(), OWNER_TYPE))
+                    .toList();
+            availabilityRuleRepository.saveAll(ruleEntities);
+        }
+
+        return toDomainWithRules(saved);
     }
 
     @Override
     public Optional<Service> findBySlug(String slug) {
         return springDataServiceRepository.findBySlug(slug)
-                .map(serviceMapper::toDomain);
+                .map(this::toDomainWithRules);
     }
 
     @Override
     public Page<Service> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable) {
         return springDataServiceRepository
                 .findByOwnerAlias_AliasNameAndListedOnProfileTrueOrderByCreatedAtDesc(ownerAliasName, pageable)
-                .map(serviceMapper::toDomain);
+                .map(this::toDomainWithRules);
     }
 
     @Override
     public Page<Service> findListedByOwnerAliasName(String ownerAliasName, Pageable pageable, ServiceListingFilter filter) {
         var spec = ServiceSpecifications.listedByOwnerAliasWithFilter(ownerAliasName, filter);
         return springDataServiceRepository.findAll(spec, pageable)
-                .map(serviceMapper::toDomain);
+                .map(this::toDomainWithRules);
     }
 
     @Override
     public Page<Service> findByOwnerAccountId(UUID ownerAccountId, Pageable pageable) {
         return springDataServiceRepository
                 .findByOwnerAccountIdOrderByCreatedAtDesc(ownerAccountId, pageable)
-                .map(serviceMapper::toDomain);
+                .map(this::toDomainWithRules);
     }
 
     @Override
     public Page<Service> findAllActive(Pageable pageable) {
         return springDataServiceRepository.findAllActive(pageable)
-                .map(serviceMapper::toDomain);
+                .map(this::toDomainWithRules);
     }
 
     @Override
     public Page<Service> findAllActiveByQuery(String query, Pageable pageable) {
         return springDataServiceRepository.findAllActiveByQuery(query, pageable)
-                .map(serviceMapper::toDomain);
+                .map(this::toDomainWithRules);
     }
 
     @Override
     public List<Service> findAll() {
         return springDataServiceRepository.findAll().stream()
-                .map(serviceMapper::toDomain)
+                .map(this::toDomainWithRules)
                 .toList();
     }
 
@@ -88,7 +110,7 @@ public class JpaServiceRepository implements ServiceRepository {
         if (aliasNames == null || aliasNames.isEmpty()) return List.of();
         return springDataServiceRepository.findActiveListedByOwnerAliasNameIn(aliasNames, Pageable.ofSize(limit))
                 .stream()
-                .map(serviceMapper::toDomain)
+                .map(this::toDomainWithRules)
                 .toList();
     }
 
@@ -110,7 +132,7 @@ public class JpaServiceRepository implements ServiceRepository {
     public List<Service> findAllByOwnerAliasName(String ownerAliasName) {
         return springDataServiceRepository.findAllByOwnerAliasName(ownerAliasName)
                 .stream()
-                .map(serviceMapper::toDomain)
+                .map(this::toDomainWithRules)
                 .toList();
     }
 
@@ -118,6 +140,13 @@ public class JpaServiceRepository implements ServiceRepository {
     public void delete(Service service) {
         springDataServiceRepository.findBySlug(service.getSlug())
                 .ifPresent(springDataServiceRepository::delete);
+    }
+
+    private Service toDomainWithRules(ServiceEntity entity) {
+        Service service = serviceMapper.toDomain(entity);
+        var ruleEntities = availabilityRuleRepository.findByOwnerIdAndOwnerType(entity.getId(), OWNER_TYPE);
+        service.setAvailabilityRules(availabilityMapper.toDomainRules(ruleEntities));
+        return service;
     }
 
     private void setPhotos(ServiceEntity entity, List<String> photoUrls) {

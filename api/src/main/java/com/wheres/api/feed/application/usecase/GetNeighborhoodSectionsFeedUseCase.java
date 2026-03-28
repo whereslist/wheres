@@ -55,7 +55,7 @@ public class GetNeighborhoodSectionsFeedUseCase {
 
         // Elect hero: best composite score — alerts are never heroes
         FeedItem heroItem = allItems.stream()
-                .filter(item -> item.getType() != FeedItemType.COMMUNITY_ALERT)
+                .filter(item -> item.getType() != FeedItemType.NEIGHBORHOOD_ALERT)
                 .max(Comparator.comparingDouble(this::heroScore))
                 .orElse(null);
 

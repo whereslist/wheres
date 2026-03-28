@@ -1304,14 +1304,16 @@
         "THU": "Thu",
         "FRI": "Fri",
         "SAT": "Sat",
-        "SUN": "Sun"
+        "SUN": "Sun",
+        "MONDAY": "Mon",
+        "TUESDAY": "Tue",
+        "WEDNESDAY": "Wed",
+        "THURSDAY": "Thu",
+        "FRIDAY": "Fri",
+        "SATURDAY": "Sat",
+        "SUNDAY": "Sun"
       },
-      "shifts": {
-        "title": "Shifts",
-        "MORNING": "Morning",
-        "AFTERNOON": "Afternoon",
-        "EVENING": "Evening"
-      },
+      "copyToAll": "Copy to all days",
       "weekdays": "Mon–Fri",
       "weekend": "Weekend",
       "notSet": "Check availability"
@@ -1607,14 +1609,16 @@
       "THU": "Thu",
       "FRI": "Fri",
       "SAT": "Sat",
-      "SUN": "Sun"
+      "SUN": "Sun",
+      "MONDAY": "Mon",
+      "TUESDAY": "Tue",
+      "WEDNESDAY": "Wed",
+      "THURSDAY": "Thu",
+      "FRIDAY": "Fri",
+      "SATURDAY": "Sat",
+      "SUNDAY": "Sun"
     },
-    "shifts": {
-      "title": "Shifts",
-      "MORNING": "Morning",
-      "AFTERNOON": "Afternoon",
-      "EVENING": "Evening"
-    },
+    "copyToAll": "Copy to all days",
     "weekdays": "Mon–Fri",
     "weekend": "Weekend",
     "notSet": "Check availability"
@@ -1810,6 +1814,19 @@
       "now": "Now",
       "today": "Today",
       "this_week": "This week"
+    },
+    "search": {
+      "brand_note": "Live on the map",
+      "placeholder": "Search the map or jump to an address",
+      "in_map": "On map",
+      "address": "Address",
+      "loading_addresses": "Looking up addresses...",
+      "empty_title": "Nothing matched here",
+      "empty_note": "Try another name, place, event, activity or address.",
+      "sections": {
+        "live_now": "On the map right now",
+        "addresses": "Addresses"
+      }
     }
   }
 }

@@ -1306,14 +1306,16 @@
         "THU": "Qui",
         "FRI": "Sex",
         "SAT": "Sáb",
-        "SUN": "Dom"
+        "SUN": "Dom",
+        "MONDAY": "Seg",
+        "TUESDAY": "Ter",
+        "WEDNESDAY": "Qua",
+        "THURSDAY": "Qui",
+        "FRIDAY": "Sex",
+        "SATURDAY": "Sáb",
+        "SUNDAY": "Dom"
       },
-      "shifts": {
-        "title": "Turnos",
-        "MORNING": "Manhã",
-        "AFTERNOON": "Tarde",
-        "EVENING": "Noite"
-      },
+      "copyToAll": "Copiar para todos os dias",
       "weekdays": "Seg–Sex",
       "weekend": "Fim de semana",
       "notSet": "Consultar disponibilidade"
@@ -1609,14 +1611,16 @@
       "THU": "Qui",
       "FRI": "Sex",
       "SAT": "Sáb",
-      "SUN": "Dom"
+      "SUN": "Dom",
+      "MONDAY": "Seg",
+      "TUESDAY": "Ter",
+      "WEDNESDAY": "Qua",
+      "THURSDAY": "Qui",
+      "FRIDAY": "Sex",
+      "SATURDAY": "Sáb",
+      "SUNDAY": "Dom"
     },
-    "shifts": {
-      "title": "Turnos",
-      "MORNING": "Manhã",
-      "AFTERNOON": "Tarde",
-      "EVENING": "Noite"
-    },
+    "copyToAll": "Copiar para todos os dias",
     "weekdays": "Seg–Sex",
     "weekend": "Fim de semana",
     "notSet": "Consultar disponibilidade"
@@ -1812,6 +1816,19 @@
       "now": "Agora",
       "today": "Hoje",
       "this_week": "Esta semana"
+    },
+    "search": {
+      "brand_note": "Ao vivo no mapa",
+      "placeholder": "Buscar no mapa ou por endereco",
+      "in_map": "No mapa",
+      "address": "Endereco",
+      "loading_addresses": "Procurando enderecos...",
+      "empty_title": "Nada encontrado por aqui",
+      "empty_note": "Tente outro nome, lugar, evento, atividade ou endereco.",
+      "sections": {
+        "live_now": "No mapa agora",
+        "addresses": "Enderecos"
+      }
     }
   }
 }

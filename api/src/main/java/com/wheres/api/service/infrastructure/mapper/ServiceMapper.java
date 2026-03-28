@@ -27,6 +27,8 @@ public interface ServiceMapper {
     @Mapping(source = "addressEntity", target = "address")
     @Mapping(source = "ownerAlias", target = "ownerAlias")
     @Mapping(source = "categoryEntity", target = "category")
+    @Mapping(target = "availabilityRules", ignore = true)
+    @Mapping(target = "availabilityOverrides", ignore = true)
     Service toDomain(ServiceEntity entity);
 
     @Mapping(target = "price", expression = "java(toPriceEmbeddable(domain.getPrice(), domain.getCurrency()))")

@@ -1,76 +1,102 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
 
-export const AVAILABILITY_DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'] as const;
-export const AVAILABILITY_SHIFTS = ['MORNING', 'AFTERNOON', 'EVENING'] as const;
-
+export const AVAILABILITY_DAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'] as const;
 export type AvailabilityDay = typeof AVAILABILITY_DAYS[number];
-export type AvailabilityShift = typeof AVAILABILITY_SHIFTS[number];
 
-// Bit position: dayIndex * 3 + shiftIndex (matches backend AvailabilityDay/AvailabilityShift bitPosition)
-const DAY_BIT_POS: Record<AvailabilityDay, number> = {
-  SUN: 0, MON: 1, TUE: 2, WED: 3, THU: 4, FRI: 5, SAT: 6
-};
-const SHIFT_BIT_POS: Record<AvailabilityShift, number> = {
-  MORNING: 0, AFTERNOON: 1, EVENING: 2
-};
-
-/** Converts a Record<day, shifts[]> to the 21-bit slots bitmask. */
-export function slotsToSlotsBitmask(slots: Record<string, string[]>): number {
-  let mask = 0;
-  for (const [day, shifts] of Object.entries(slots)) {
-    const dayPos = DAY_BIT_POS[day as AvailabilityDay];
-    if (dayPos == null) continue;
-    for (const shift of shifts) {
-      const shiftPos = SHIFT_BIT_POS[shift as AvailabilityShift];
-      if (shiftPos == null) continue;
-      mask |= (1 << (dayPos * 3 + shiftPos));
-    }
-  }
-  return mask;
+export interface AvailabilityRule {
+  id?: string;
+  dayOfWeek: string;
+  startTime: string;  // "HH:mm"
+  endTime: string;    // "HH:mm"
 }
 
 @Component({
   selector: 'app-weekly-availability-picker',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, FormsModule, MatIconModule, TranslateModule],
   templateUrl: './weekly-availability-picker.component.html',
   styleUrl: './weekly-availability-picker.component.css',
 })
 export class WeeklyAvailabilityPickerComponent {
-  /** slots: maps day name → list of active shift names, e.g. {MON: ['MORNING','EVENING']} */
-  @Input() slots: Record<string, string[]> = {};
+  @Input() set rules(value: AvailabilityRule[]) {
+    this._rules.set(value ?? []);
+  }
   @Input() readonly: boolean = false;
 
-  @Output() slotsChange = new EventEmitter<Record<string, string[]>>();
+  @Output() rulesChange = new EventEmitter<AvailabilityRule[]>();
 
-  readonly dayOrder = AVAILABILITY_DAYS as unknown as AvailabilityDay[];
-  readonly shiftOrder = AVAILABILITY_SHIFTS as unknown as AvailabilityShift[];
+  readonly dayOrder = AVAILABILITY_DAYS;
 
-  isSlotActive(day: AvailabilityDay, shift: AvailabilityShift): boolean {
-    return (this.slots[day] ?? []).includes(shift);
+  _rules = signal<AvailabilityRule[]>([]);
+
+  rulesForDay(day: AvailabilityDay): AvailabilityRule[] {
+    return this._rules().filter(r => r.dayOfWeek === day);
   }
 
   isDayActive(day: AvailabilityDay): boolean {
-    return (this.slots[day]?.length ?? 0) > 0;
+    return this.rulesForDay(day).length > 0;
   }
 
-  toggleSlot(day: AvailabilityDay, shift: AvailabilityShift): void {
+  addBlock(day: AvailabilityDay): void {
     if (this.readonly) return;
-    const updated = { ...this.slots };
-    const dayShifts = [...(updated[day] ?? [])];
-    const idx = dayShifts.indexOf(shift);
-    if (idx >= 0) {
-      dayShifts.splice(idx, 1);
-    } else {
-      dayShifts.push(shift);
+    const existing = this.rulesForDay(day);
+    let startTime = '09:00';
+    let endTime = '18:00';
+    if (existing.length > 0) {
+      const last = existing[existing.length - 1];
+      const lastEnd = last.endTime;
+      if (lastEnd < '22:00') {
+        startTime = lastEnd;
+        const h = parseInt(lastEnd.split(':')[0], 10) + 2;
+        endTime = (h < 10 ? '0' : '') + h + ':00';
+        if (endTime > '23:59') endTime = '23:59';
+      }
     }
-    if (dayShifts.length === 0) {
-      delete updated[day];
-    } else {
-      updated[day] = dayShifts;
+    const updated = [...this._rules(), { dayOfWeek: day, startTime, endTime }];
+    this._rules.set(updated);
+    this.rulesChange.emit(updated);
+  }
+
+  removeBlock(day: AvailabilityDay, index: number): void {
+    if (this.readonly) return;
+    const dayRules = this.rulesForDay(day);
+    const ruleToRemove = dayRules[index];
+    const updated = this._rules().filter(r => r !== ruleToRemove);
+    this._rules.set(updated);
+    this.rulesChange.emit(updated);
+  }
+
+  updateTime(day: AvailabilityDay, blockIndex: number, field: 'startTime' | 'endTime', value: string): void {
+    if (this.readonly) return;
+    const dayRules = this.rulesForDay(day);
+    const ruleToUpdate = dayRules[blockIndex];
+    const updated = this._rules().map(r => {
+      if (r === ruleToUpdate) {
+        return { ...r, [field]: value };
+      }
+      return r;
+    });
+    this._rules.set(updated);
+    this.rulesChange.emit(updated);
+  }
+
+  copyToAllDays(sourceDay: AvailabilityDay): void {
+    if (this.readonly) return;
+    const sourceRules = this.rulesForDay(sourceDay);
+    if (sourceRules.length === 0) return;
+
+    let updated = this._rules().filter(r => r.dayOfWeek === sourceDay);
+    for (const day of this.dayOrder) {
+      if (day === sourceDay) continue;
+      for (const rule of sourceRules) {
+        updated.push({ dayOfWeek: day, startTime: rule.startTime, endTime: rule.endTime });
+      }
     }
-    this.slotsChange.emit(updated);
+    this._rules.set(updated);
+    this.rulesChange.emit(updated);
   }
 }

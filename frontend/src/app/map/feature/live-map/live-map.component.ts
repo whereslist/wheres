@@ -10,8 +10,10 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { Map, GeoJSONSource } from 'mapbox-gl';
-import { Subject, debounceTime, takeUntil } from 'rxjs';
+import { Subject, catchError, debounceTime, distinctUntilChanged, of, switchMap, takeUntil } from 'rxjs';
 import { environment } from '../../../../environments/environment';
+import { LocationSearchService } from '../../../address/data-access/location-search.service';
+import { GeocodingSuggestionDto } from '../../../geocoding/data-access/model/geocoding-suggestion.dto';
 import { LocationService } from '../../../shared/data-access/location.service';
 import { getCartoonMarkerColor, getCartoonMarkerDataUrl, loadCartoonMarkerImage } from '../../../shared/util/cartoon-marker.util';
 import { MapService } from '../../data-access/map.service';
@@ -38,6 +40,7 @@ const PREVIEW_MARKER_URLS: Record<MapItemType, string> = {
   ACTIVITY: getCartoonMarkerDataUrl('ACTIVITY', { size: 76 }),
   ALERT: getCartoonMarkerDataUrl('ALERT', { size: 76 })
 };
+const SEARCH_ADDRESS_MARKER_URL = getCartoonMarkerDataUrl('LOCATION', { size: 68 });
 
 const SOURCE_ID = 'map-items';
 const CLUSTER_RADIUS = 50;
@@ -58,18 +61,25 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
 
   private readonly zone = inject(NgZone);
   private readonly router = inject(Router);
+  private readonly locationSearchService = inject(LocationSearchService);
   private readonly locationService = inject(LocationService);
   private readonly mapService = inject(MapService);
 
   private map?: Map;
   private items: MapItemDto[] = [];
   private readonly moveEnd$ = new Subject<void>();
+  private readonly searchQuery$ = new Subject<string>();
   private readonly destroy$ = new Subject<void>();
   private layersReady = false;
 
   selectedItem = signal<MapItemDto | null>(null);
   loading = signal(false);
   activeFilter = signal<MapTimeFilter>('NOW');
+  searchQuery = signal('');
+  searchDropdownOpen = signal(false);
+  searchingAddresses = signal(false);
+  localSearchResults = signal<MapItemDto[]>([]);
+  addressSearchResults = signal<GeocodingSuggestionDto[]>([]);
 
   readonly filters: { value: MapTimeFilter; labelKey: string }[] = [
     { value: 'NOW', labelKey: 'map.filter.now' },
@@ -83,12 +93,14 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    this.setupSearch();
     this.initMap();
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+    this.searchQuery$.complete();
     this.map?.remove();
   }
 
@@ -106,6 +118,96 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
 
   closePreview(): void {
     this.selectedItem.set(null);
+  }
+
+  onSearchInput(rawValue: string): void {
+    const query = rawValue.replace(/^\s+/, '');
+    const trimmedQuery = query.trim();
+
+    this.searchQuery.set(query);
+    this.searchDropdownOpen.set(true);
+    this.localSearchResults.set(this.filterMapItems(trimmedQuery));
+    this.searchingAddresses.set(trimmedQuery.length >= 3);
+    this.searchQuery$.next(trimmedQuery);
+  }
+
+  onSearchFocusIn(): void {
+    this.searchDropdownOpen.set(true);
+  }
+
+  onSearchFocusOut(event: FocusEvent): void {
+    const current = event.currentTarget as HTMLElement | null;
+    const related = event.relatedTarget as Node | null;
+
+    if (current && related && current.contains(related)) {
+      return;
+    }
+
+    this.searchDropdownOpen.set(false);
+  }
+
+  onSearchSubmit(): void {
+    const localResult = this.localSearchResults()[0];
+    if (localResult) {
+      this.selectMapItemResult(localResult);
+      return;
+    }
+
+    const addressResult = this.addressSearchResults()[0];
+    if (addressResult) {
+      this.selectAddressResult(addressResult);
+    }
+  }
+
+  clearSearch(): void {
+    this.searchQuery.set('');
+    this.searchingAddresses.set(false);
+    this.localSearchResults.set([]);
+    this.addressSearchResults.set([]);
+    this.searchQuery$.next('');
+  }
+
+  shouldShowSearchDropdown(): boolean {
+    return this.searchDropdownOpen() && (
+      this.searchingAddresses()
+      || this.localSearchResults().length > 0
+      || this.addressSearchResults().length > 0
+      || this.searchQuery().trim().length >= 2
+    );
+  }
+
+  selectMapItemResult(item: MapItemDto): void {
+    this.selectedItem.set(item);
+    this.searchQuery.set(item.title);
+    this.searchDropdownOpen.set(false);
+    this.localSearchResults.set([]);
+    this.addressSearchResults.set([]);
+    this.searchingAddresses.set(false);
+    this.searchQuery$.next('');
+
+    if (this.map) {
+      this.map.flyTo({
+        center: [item.longitude, item.latitude],
+        zoom: Math.max(this.map.getZoom(), 15)
+      });
+    }
+  }
+
+  selectAddressResult(result: GeocodingSuggestionDto): void {
+    this.selectedItem.set(null);
+    this.searchQuery.set(result.fullAddress);
+    this.searchDropdownOpen.set(false);
+    this.localSearchResults.set([]);
+    this.addressSearchResults.set([]);
+    this.searchingAddresses.set(false);
+    this.searchQuery$.next('');
+
+    if (this.map) {
+      this.map.flyTo({
+        center: [result.longitude, result.latitude],
+        zoom: Math.max(this.map.getZoom(), 15.5)
+      });
+    }
   }
 
   navigateToDetail(): void {
@@ -144,6 +246,14 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
 
   getTypeMarkerPreviewUrl(type: MapItemType): string {
     return PREVIEW_MARKER_URLS[type] ?? PREVIEW_MARKER_URLS.PLACE;
+  }
+
+  getAddressMarkerPreviewUrl(): string {
+    return SEARCH_ADDRESS_MARKER_URL;
+  }
+
+  getMapSearchSubtitle(item: MapItemDto): string {
+    return item.subtitle || item.evidenceDetail || '';
   }
 
   private initMap(): void {
@@ -226,6 +336,34 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
       debounceTime(500),
       takeUntil(this.destroy$)
     ).subscribe(() => this.loadItems());
+  }
+
+  private setupSearch(): void {
+    this.searchQuery$.pipe(
+      debounceTime(240),
+      distinctUntilChanged(),
+      switchMap((query) => {
+        if (query.length < 3) {
+          return of([] as GeocodingSuggestionDto[]);
+        }
+
+        return this.locationSearchService.searchGeocodingOnly(query).pipe(
+          catchError(() => of([] as GeocodingSuggestionDto[]))
+        );
+      }),
+      takeUntil(this.destroy$)
+    ).subscribe((results) => {
+      const activeQuery = this.searchQuery().trim();
+
+      if (activeQuery.length < 3) {
+        this.addressSearchResults.set([]);
+        this.searchingAddresses.set(false);
+        return;
+      }
+
+      this.addressSearchResults.set(results.slice(0, 5));
+      this.searchingAddresses.set(false);
+    });
   }
 
   private async initializeLayers(): Promise<void> {
@@ -388,6 +526,9 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
         next: (items) => {
           this.items = items;
           this.updateSource(items);
+          if (this.searchQuery().trim().length > 0) {
+            this.localSearchResults.set(this.filterMapItems(this.searchQuery().trim()));
+          }
           this.zone.run(() => this.loading.set(false));
         },
         error: () => {
@@ -494,6 +635,22 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
     return positioned;
   }
 
+  private filterMapItems(query: string): MapItemDto[] {
+    if (query.length < 1) {
+      return [];
+    }
+
+    const normalizedQuery = this.normalizeSearchText(query);
+    if (!normalizedQuery) {
+      return [];
+    }
+
+    return [...this.items]
+      .filter((item) => this.getSearchableMapText(item).includes(normalizedQuery))
+      .sort((left, right) => this.getMapSearchScore(left, normalizedQuery) - this.getMapSearchScore(right, normalizedQuery))
+      .slice(0, 5);
+  }
+
   private radiusToZoom(radiusKm: number): number {
     if (radiusKm <= 1) return 16;
     if (radiusKm <= 2) return 15;
@@ -526,6 +683,33 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
       default:
         return 99;
     }
+  }
+
+  private getMapSearchScore(item: MapItemDto, query: string): number {
+    const normalizedTitle = this.normalizeSearchText(item.title);
+    const normalizedSubtitle = this.normalizeSearchText(item.subtitle || item.evidenceDetail || '');
+
+    if (normalizedTitle === query) return 0;
+    if (normalizedTitle.startsWith(query)) return 1;
+    if (normalizedSubtitle.startsWith(query)) return 2;
+    if (normalizedTitle.includes(query)) return 3;
+    return 4;
+  }
+
+  private getSearchableMapText(item: MapItemDto): string {
+    return this.normalizeSearchText([
+      item.title,
+      item.subtitle,
+      item.evidenceDetail
+    ].filter(Boolean).join(' '));
+  }
+
+  private normalizeSearchText(value: string): string {
+    return value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
   }
 
   private pixelsToMeters(pixels: number, latitude: number): number {

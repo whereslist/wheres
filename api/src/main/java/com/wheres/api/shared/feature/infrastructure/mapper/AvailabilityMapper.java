@@ -33,7 +33,7 @@ public interface AvailabilityMapper {
     default AvailabilityRuleEntity toEntity(AvailabilityRule domain, UUID ownerId, String ownerType) {
         if (domain == null) return null;
         AvailabilityRuleEntity entity = new AvailabilityRuleEntity();
-        entity.setId(domain.getId());
+        // Don't set ID — let JPA generate it (replace-all strategy always inserts new rows)
         entity.setOwnerId(ownerId);
         entity.setOwnerType(ownerType);
         entity.setDayOfWeek(domain.getDayOfWeek());
@@ -63,7 +63,7 @@ public interface AvailabilityMapper {
     default AvailabilityOverrideEntity toEntity(AvailabilityOverride domain, UUID ownerId, String ownerType) {
         if (domain == null) return null;
         AvailabilityOverrideEntity entity = new AvailabilityOverrideEntity();
-        entity.setId(domain.getId());
+        // Don't set ID — let JPA generate it (replace-all strategy always inserts new rows)
         entity.setOwnerId(ownerId);
         entity.setOwnerType(ownerType);
         entity.setDate(domain.getDate());

@@ -14,6 +14,7 @@ import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.category.domain.repository.CategoryRepository;
 import com.wheres.api.service.application.dto.UpdateServiceRequestDTO;
 import com.wheres.api.shared.feature.domain.entity.ContactInfo;
+import com.wheres.api.shared.feature.infrastructure.mapper.AvailabilityMapper;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.event.ServiceSavedEvent;
 import com.wheres.api.service.domain.repository.ServiceRepository;
@@ -35,6 +36,7 @@ public class UpdateServiceUseCase {
     private final AliasRepository aliasRepository;
     private final ServiceProviderRepository serviceProviderRepository;
     private final CategoryRepository categoryRepository;
+    private final AvailabilityMapper availabilityMapper;
 
     public UpdateServiceUseCase(
             ServiceRepository serviceRepository,
@@ -45,7 +47,8 @@ public class UpdateServiceUseCase {
             PersonRepository personRepository,
             AliasRepository aliasRepository,
             ServiceProviderRepository serviceProviderRepository,
-            CategoryRepository categoryRepository) {
+            CategoryRepository categoryRepository,
+            AvailabilityMapper availabilityMapper) {
         this.serviceRepository = serviceRepository;
         this.accountGateway = accountGateway;
         this.eventPublisher = eventPublisher;
@@ -55,6 +58,7 @@ public class UpdateServiceUseCase {
         this.aliasRepository = aliasRepository;
         this.serviceProviderRepository = serviceProviderRepository;
         this.categoryRepository = categoryRepository;
+        this.availabilityMapper = availabilityMapper;
     }
 
     public Service execute(String slug, UpdateServiceRequestDTO dto) {
@@ -82,7 +86,7 @@ public class UpdateServiceUseCase {
         if (dto.sessionDurationMinutes() != null) service.setSessionDurationMinutes(dto.sessionDurationMinutes());
         if (dto.negotiable() != null) service.setNegotiable(dto.negotiable());
         if (dto.availabilityNote() != null) service.setAvailabilityNote(dto.availabilityNote());
-        if (dto.availabilitySlotsBitmask() != null) service.setAvailabilitySlotsBitmask(dto.availabilitySlotsBitmask());
+        if (dto.availabilityRules() != null) service.setAvailabilityRules(availabilityMapper.ruleDtosToDomain(dto.availabilityRules()));
         service.setUpdatedAt(Instant.now());
 
         if (dto.ownerAliasName() != null) {

@@ -44,13 +44,20 @@
 }
 
 .dot.level-low {
-  background: #EF5350;
-}
-
-.dot.level-partial {
   background: #F57C00;
 }
 
-.dot.level-full {
+.dot.level-partial {
   background: #43A047;
+}
+
+.dot.level-full {
+  background: #2E7D32;
+}
+
+.hours-label {
+  font-size: 10px;
+  color: #999;
+  font-weight: 500;
+  white-space: nowrap;
 }

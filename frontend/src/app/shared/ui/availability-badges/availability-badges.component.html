@@ -9,6 +9,9 @@
         [matTooltip]="getTooltip(day)"
         matTooltipPosition="above"
       ></span>
+      @if (getRulesForDay(day).length > 0) {
+        <span class="hours-label">{{ getTotalHours(day) }}</span>
+      }
     </div>
     }
   </div>

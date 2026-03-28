@@ -5,14 +5,12 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.feed.application.resolver.AliasPhotoResolver;
 import com.wheres.api.review.infrastructure.presenter.ReviewPresenter;
 import com.wheres.api.service.application.dto.ServiceResponseDTO;
+import com.wheres.api.shared.feature.application.dto.AvailabilityRuleDTO;
 import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.service.application.dto.ServiceSummaryDTO;
-import com.wheres.api.service.domain.entity.AvailabilityDay;
-import com.wheres.api.service.domain.entity.AvailabilityShift;
 import com.wheres.api.service.domain.entity.Service;
+import com.wheres.api.shared.feature.infrastructure.mapper.AvailabilityMapper;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -31,11 +29,14 @@ public class ServicePresenter {
     private final StorageGateway storageGateway;
     private final ReviewPresenter reviewPresenter;
     private final AliasPhotoResolver aliasPhotoResolver;
+    private final AvailabilityMapper availabilityMapper;
 
-    public ServicePresenter(StorageGateway storageGateway, ReviewPresenter reviewPresenter, AliasPhotoResolver aliasPhotoResolver) {
+    public ServicePresenter(StorageGateway storageGateway, ReviewPresenter reviewPresenter,
+                            AliasPhotoResolver aliasPhotoResolver, AvailabilityMapper availabilityMapper) {
         this.storageGateway = storageGateway;
         this.reviewPresenter = reviewPresenter;
         this.aliasPhotoResolver = aliasPhotoResolver;
+        this.availabilityMapper = availabilityMapper;
     }
 
     public ServiceResponseDTO toResponseDTO(Service service) {
@@ -86,7 +87,7 @@ public class ServicePresenter {
                 service.getSessionDurationMinutes(),
                 service.isNegotiable(),
                 service.getAvailabilityNote(),
-                toAvailableSlotsDTO(service),
+                availabilityMapper.toRuleDTOs(service.getAvailabilityRules()),
                 reviewPresenter.toReviewSummaryDTO(service.getReviewSummary())
         );
     }
@@ -118,7 +119,7 @@ public class ServicePresenter {
                 service.getStatus(),
                 service.getAddressFormatted(),
                 service.getAvailabilityNote(),
-                toAvailableSlotsDTO(service),
+                availabilityMapper.toRuleDTOs(service.getAvailabilityRules()),
                 reviewScore,
                 reviewCount
         );
@@ -176,16 +177,6 @@ public class ServicePresenter {
         } catch (IllegalArgumentException e) {
             return Currency.getInstance("USD");
         }
-    }
-
-    private Map<String, List<String>> toAvailableSlotsDTO(Service service) {
-        Map<AvailabilityDay, List<AvailabilityShift>> slots = service.getAvailableSlots();
-        Map<String, List<String>> result = new LinkedHashMap<>();
-        for (Map.Entry<AvailabilityDay, List<AvailabilityShift>> entry : slots.entrySet()) {
-            result.put(entry.getKey().name(),
-                    entry.getValue().stream().map(AvailabilityShift::name).toList());
-        }
-        return result;
     }
 
     private String resolveOwnerPhotoUrl(Service service) {

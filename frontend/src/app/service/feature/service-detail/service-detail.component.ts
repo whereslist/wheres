@@ -155,7 +155,7 @@ export class ServiceDetailComponent implements OnInit {
     return this.service()?.mode === 'ON_SITE';
   }
 
-  get hasAvailabilitySlots(): boolean {
-    return Object.keys(this.service()?.availableSlots ?? {}).length > 0;
+  get hasAvailabilityRules(): boolean {
+    return (this.service()?.availabilityRules ?? []).length > 0;
   }
 }

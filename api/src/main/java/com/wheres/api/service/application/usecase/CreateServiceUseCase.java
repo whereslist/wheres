@@ -13,7 +13,9 @@ import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepositor
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.category.domain.repository.CategoryRepository;
 import com.wheres.api.service.application.dto.CreateServiceRequestDTO;
+import com.wheres.api.shared.feature.domain.entity.AvailabilityRule;
 import com.wheres.api.shared.feature.domain.entity.ContactInfo;
+import com.wheres.api.shared.feature.infrastructure.mapper.AvailabilityMapper;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.event.ServiceSavedEvent;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
@@ -36,6 +38,7 @@ public class CreateServiceUseCase {
     private final AliasRepository aliasRepository;
     private final ServiceProviderRepository serviceProviderRepository;
     private final CategoryRepository categoryRepository;
+    private final AvailabilityMapper availabilityMapper;
 
     public CreateServiceUseCase(
             ServiceRepository serviceRepository,
@@ -46,7 +49,8 @@ public class CreateServiceUseCase {
             PersonRepository personRepository,
             AliasRepository aliasRepository,
             ServiceProviderRepository serviceProviderRepository,
-            CategoryRepository categoryRepository) {
+            CategoryRepository categoryRepository,
+            AvailabilityMapper availabilityMapper) {
         this.serviceRepository = serviceRepository;
         this.accountGateway = accountGateway;
         this.eventPublisher = eventPublisher;
@@ -56,6 +60,7 @@ public class CreateServiceUseCase {
         this.aliasRepository = aliasRepository;
         this.serviceProviderRepository = serviceProviderRepository;
         this.categoryRepository = categoryRepository;
+        this.availabilityMapper = availabilityMapper;
     }
 
     public Service execute(CreateServiceRequestDTO dto) {
@@ -133,7 +138,8 @@ public class CreateServiceUseCase {
                 dto.sessionDurationMinutes(),
                 dto.negotiable() != null && dto.negotiable(),
                 dto.availabilityNote(),
-                dto.availabilitySlotsBitmask() != null ? dto.availabilitySlotsBitmask() : 0,
+                dto.availabilityRules() != null ? availabilityMapper.ruleDtosToDomain(dto.availabilityRules()) : null,
+                null,
                 category,
                 null
         );

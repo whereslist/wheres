@@ -54,6 +54,7 @@ export class LeftSidebarComponent implements OnInit {
         link: this.isLoggedIn() ? '/feed' : '/home',
         exactLink: true
       },
+      { type: 'link', appearance: 'pill', icon: 'map', text: this.translate.instant('nav.map'), style: "basic", link: '/map' },
       { type: 'link', appearance: 'pill', icon: 'people', text: this.translate.instant('nav.people'), style: "basic", link: '/persons' },
       { type: 'link', appearance: 'pill', icon: 'location_on', text: this.translate.instant('nav.places'), style: "basic", link: '/places' },
       { type: 'link', appearance: 'pill', icon: 'event', text: this.translate.instant('nav.events'), style: "basic", link: '/events' },

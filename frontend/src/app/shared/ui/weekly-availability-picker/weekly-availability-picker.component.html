@@ -2,22 +2,43 @@
   <div class="days-grid">
     @for (day of dayOrder; track day) {
     <div class="day-col" [class.day-active]="isDayActive(day)">
-      <span class="day-label">{{ 'availability.days.' + day | translate }}</span>
-      <div class="shift-buttons">
-        @for (shift of shiftOrder; track shift) {
-        <button
-          class="shift-btn"
-          [class.active]="isSlotActive(day, shift)"
-          [class.readonly]="readonly"
-          [disabled]="readonly"
-          (click)="toggleSlot(day, shift)"
-          type="button"
-          [title]="'availability.shifts.' + shift | translate"
-        >
-          {{ ('availability.shifts.' + shift | translate).charAt(0) }}
-        </button>
+      <div class="day-header">
+        <span class="day-label">{{ 'availability.days.' + day | translate }}</span>
+        @if (!readonly && isDayActive(day)) {
+          <button class="copy-btn" type="button"
+            [title]="'availability.copyToAll' | translate"
+            (click)="copyToAllDays(day)">
+            <mat-icon>content_copy</mat-icon>
+          </button>
         }
       </div>
+
+      <div class="time-blocks">
+        @for (block of rulesForDay(day); track $index; let i = $index) {
+        <div class="time-block">
+          <input type="time" class="time-input"
+            [value]="block.startTime"
+            [disabled]="readonly"
+            (change)="updateTime(day, i, 'startTime', $any($event.target).value)" />
+          <span class="time-sep">–</span>
+          <input type="time" class="time-input"
+            [value]="block.endTime"
+            [disabled]="readonly"
+            (change)="updateTime(day, i, 'endTime', $any($event.target).value)" />
+          @if (!readonly) {
+            <button class="remove-btn" type="button" (click)="removeBlock(day, i)">
+              <mat-icon>close</mat-icon>
+            </button>
+          }
+        </div>
+        }
+      </div>
+
+      @if (!readonly) {
+        <button class="add-btn" type="button" (click)="addBlock(day)">
+          <mat-icon>add</mat-icon>
+        </button>
+      }
     </div>
     }
   </div>

@@ -22,6 +22,14 @@
   min-width: 0;
 }
 
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  justify-content: center;
+}
+
 .day-label {
   font-size: 11px;
   font-weight: 600;
@@ -34,50 +42,119 @@
   color: #555;
 }
 
-.shift-buttons {
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: #ccc;
+  transition: color 0.12s;
+}
+
+.copy-btn:hover {
+  color: #f57c00;
+}
+
+.copy-btn mat-icon {
+  font-size: 13px;
+  width: 13px;
+  height: 13px;
+}
+
+.time-blocks {
   display: flex;
   flex-direction: column;
   gap: 4px;
   width: 100%;
 }
 
-.shift-btn {
+.time-block {
+  display: flex;
+  align-items: center;
+  gap: 2px;
   width: 100%;
-  padding: 5px 0;
-  border: 1.5px solid #e0e0e0;
-  border-radius: 6px;
-  background: #fff;
-  color: #bbb;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.12s ease;
-  line-height: 1.2;
-  user-select: none;
-  text-align: center;
+  position: relative;
 }
 
-.shift-btn:hover:not(.readonly):not([disabled]) {
-  border-color: #f99c57;
-  color: #f99c57;
+.time-input {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  color: #555;
+  background: #fff;
+  transition: border-color 0.12s;
+  outline: none;
+}
+
+.time-input:focus {
+  border-color: #f57c00;
+}
+
+.time-input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.time-sep {
+  font-size: 10px;
+  color: #bbb;
+  flex-shrink: 0;
+}
+
+.remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: #ddd;
+  flex-shrink: 0;
+  transition: color 0.12s;
+}
+
+.remove-btn:hover {
+  color: #e53935;
+}
+
+.remove-btn mat-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 3px 0;
+  border: 1.5px dashed #e0e0e0;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  color: #ccc;
+  transition: all 0.12s;
+}
+
+.add-btn:hover {
+  border-color: #f57c00;
+  color: #f57c00;
   background: #fff8f2;
 }
 
-.shift-btn.active {
-  background: #f57c00;
-  border-color: #f57c00;
-  color: #fff;
-  font-weight: 700;
-}
-
-.shift-btn.readonly,
-.shift-btn[disabled] {
-  cursor: default;
-  pointer-events: none;
-}
-
-.shift-btn.readonly:not(.active) {
-  opacity: 0.35;
+.add-btn mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
 }
 
 @media (max-width: 480px) {
@@ -85,8 +162,8 @@
     gap: 4px;
   }
 
-  .shift-btn {
-    padding: 4px 0;
-    font-size: 11px;
+  .time-input {
+    font-size: 10px;
+    padding: 3px 1px;
   }
 }

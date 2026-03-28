@@ -3,6 +3,7 @@ package com.wheres.api.service.application.dto;
 import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
+import com.wheres.api.shared.feature.application.dto.AvailabilityRuleDTO;
 import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 import jakarta.validation.Valid;
@@ -30,5 +31,5 @@ public record CreateServiceRequestDTO(
         Integer sessionDurationMinutes,
         Boolean negotiable,
         String availabilityNote,
-        Integer availabilitySlotsBitmask
+        List<AvailabilityRuleDTO> availabilityRules
 ) {}

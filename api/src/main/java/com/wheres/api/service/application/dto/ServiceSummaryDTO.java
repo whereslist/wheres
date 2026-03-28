@@ -2,10 +2,10 @@ package com.wheres.api.service.application.dto;
 
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
+import com.wheres.api.shared.feature.application.dto.AvailabilityRuleDTO;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * Lightweight DTO for service listing/card views.
@@ -21,7 +21,7 @@ public record ServiceSummaryDTO(
         ServiceStatus status,
         String addressFormatted,
         String availabilityNote,
-        Map<String, List<String>> availableSlots,
+        List<AvailabilityRuleDTO> availabilityRules,
         Double reviewScore,
         Integer reviewCount
 ) {}

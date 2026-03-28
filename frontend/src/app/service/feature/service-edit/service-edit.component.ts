@@ -12,7 +12,7 @@ import { EditAddressSectionComponent } from '../../../address/feature/edit-addre
 import { ServiceApiService } from '../../data-access/service-api.service';
 import { ServiceResponse, UpdateServiceDto } from '../../data-access/model/service.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
-import { WeeklyAvailabilityPickerComponent, slotsToSlotsBitmask } from '../../../shared/ui/weekly-availability-picker/weekly-availability-picker.component';
+import { WeeklyAvailabilityPickerComponent, AvailabilityRule } from '../../../shared/ui/weekly-availability-picker/weekly-availability-picker.component';
 import { CategoryService } from '../../../category/data-access/category.service';
 import { PersonService } from '../../../person/data-access/person.service';
 import { PlaceService } from '../../../place/data-access/place.service';
@@ -56,22 +56,21 @@ export class ServiceEditComponent implements OnInit {
   private slug!: string;
 
   // ── Section: Disponibilidade ──────────────────────────────────────────────
-  availabilitySlots = signal<Record<string, string[]>>({});
+  availabilityRules = signal<AvailabilityRule[]>([]);
   isSavingAvailability = signal(false);
-  private _originalSlots: Record<string, string[]> = {};
+  private _originalRules: AvailabilityRule[] = [];
 
   isAvailabilityDirty(): boolean {
-    return JSON.stringify(this.availabilitySlots()) !== JSON.stringify(this._originalSlots);
+    return JSON.stringify(this.availabilityRules()) !== JSON.stringify(this._originalRules);
   }
 
   saveAvailability(): void {
-    const bitmask = slotsToSlotsBitmask(this.availabilitySlots());
     this.isSavingAvailability.set(true);
-    this.serviceApiService.update(this.slug, { availabilitySlotsBitmask: bitmask }).subscribe({
+    this.serviceApiService.update(this.slug, { availabilityRules: this.availabilityRules() }).subscribe({
       next: (updated) => {
         this.service.set(updated);
-        this._originalSlots = { ...(updated.availableSlots ?? {}) };
-        this.availabilitySlots.set(updated.availableSlots ?? {});
+        this._originalRules = [...(updated.availabilityRules ?? [])];
+        this.availabilityRules.set(updated.availabilityRules ?? []);
         this.isSavingAvailability.set(false);
         this.onSectionSuccess();
       },
@@ -92,8 +91,8 @@ export class ServiceEditComponent implements OnInit {
       next: (s) => {
         this.service.set(s);
         this.selectedOwnerAlias.set(s.ownerAliasName);
-        this._originalSlots = { ...(s.availableSlots ?? {}) };
-        this.availabilitySlots.set(s.availableSlots ?? {});
+        this._originalRules = [...(s.availabilityRules ?? [])];
+        this.availabilityRules.set(s.availabilityRules ?? []);
         this.isLoading.set(false);
         this.loadOwnerOptions();
       },

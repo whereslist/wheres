@@ -89,9 +89,6 @@ public class ServiceEntity {
     @Column(name = "availability_note", length = 255)
     private String availabilityNote;
 
-    @Column(name = "availability_slots_bitmask", nullable = false)
-    private int availabilitySlotsBitmask = 0;
-
     @JoinColumn(name = "place_id")
     @ManyToOne(fetch = FetchType.LAZY)
     private PlaceEntity placeEntity;

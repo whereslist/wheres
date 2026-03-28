@@ -14,6 +14,7 @@ import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
 import com.wheres.api.service.domain.repository.ServiceRepository;
 import com.wheres.api.serviceDocument.application.usecase.IndexServiceUseCase;
+import com.wheres.api.shared.feature.domain.entity.AvailabilityRule;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.slf4j.Logger;
@@ -27,6 +28,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 
 import java.math.BigDecimal;
+import java.time.DayOfWeek;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -76,21 +79,19 @@ public class DevServiceInitializer implements CommandLineRunner {
 
         int created = 0;
 
-        // 21-bit slots bitmask: bit = dayBitPos*3 + shiftBitPos
-        // SUN=bitPos0 MON=1 TUE=2 WED=3 THU=4 FRI=5 SAT=6 | MORNING=0 AFTERNOON=1 EVENING=2
-        // Helper: slots(days...) x shifts computed inline using bit formula
-        // MON(1): M=bit3(8),A=bit4(16),E=bit5(32) → AM_PM=24, PM_EVE=48, ALL=56
-        // TUE(2): M=bit6(64),A=bit7(128),E=bit8(256) → AM_PM=192, PM_EVE=384, ALL=448
-        // WED(3): M=bit9(512),A=bit10(1024),E=bit11(2048) → AM_PM=1536, PM_EVE=3072, ALL=3584
-        // THU(4): M=bit12(4096),A=bit13(8192),E=bit14(16384) → AM_PM=12288, PM_EVE=24576, ALL=28672
-        // FRI(5): M=bit15(32768),A=bit16(65536),E=bit17(131072) → AM_PM=98304, PM_EVE=196608, ALL=229376
-        // SAT(6): M=bit18(262144),A=bit19(524288),E=bit20(1048576) → AM_PM=786432, PM_EVE=1572864, ALL=1835008
-        // SUN(0): M=bit0(1),A=bit1(2),E=bit2(4) → AM_PM=3, PM_EVE=6, ALL=7
-        final int WEEKDAYS_AM_PM   = 24+192+1536+12288+98304;          // MON–FRI, Manhã+Tarde
-        final int WEEKDAYS_PM_EVE  = 48+384+3072+24576+196608;         // MON–FRI, Tarde+Noite
-        final int WEEKDAYS_ALL     = 56+448+3584+28672+229376;         // MON–FRI, todos os turnos
-        final int MON_SAT_AM_PM    = WEEKDAYS_AM_PM+786432;            // MON–SAT, Manhã+Tarde
-        final int FRI_SAT_SUN_PM_EVE = 196608+1572864+6;              // Sex+Sáb+Dom, Tarde+Noite
+        // Availability rule helpers
+        List<AvailabilityRule> WEEKDAYS_PM_EVE = weekdayRules(LocalTime.of(13, 0), LocalTime.of(21, 0));
+        List<AvailabilityRule> WEEKDAYS_AM_PM  = weekdayRules(LocalTime.of(8, 0), LocalTime.of(18, 0));
+        List<AvailabilityRule> WEEKDAYS_ALL    = weekdayRules(LocalTime.of(8, 0), LocalTime.of(21, 0));
+        List<AvailabilityRule> MON_SAT_AM_PM   = rules(
+                List.of(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY),
+                LocalTime.of(8, 0), LocalTime.of(18, 0));
+        List<AvailabilityRule> FRI_SAT_SUN_PM_EVE = rules(
+                List.of(DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY),
+                LocalTime.of(14, 0), LocalTime.of(22, 0));
+        List<AvailabilityRule> ALL_DAYS_AM_PM = rules(
+                List.of(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY),
+                LocalTime.of(8, 0), LocalTime.of(18, 0));
 
         // Fred — investigation consulting (weekdays, afternoons+evenings)
         if (fredAccount != null) {
@@ -126,7 +127,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                     new BigDecimal("800.00"), ServicePriceUnit.TOTAL, ServiceMode.REMOTE,
                     USA, US_CA, new BigDecimal("33.5950"), new BigDecimal("-117.8311"), "Crystal Cove, CA, USA",
                     null, "velma@mysterymachine.com", true,
-                    WEEKDAYS_AM_PM + MON_SAT_AM_PM); // all days, AM+PM — reuse combination
+                    ALL_DAYS_AM_PM);
         }
 
         // Bob Dylan — music lessons (Fri/Sat/Sun, afternoons+evenings)
@@ -241,7 +242,7 @@ public class DevServiceInitializer implements CommandLineRunner {
                        BigDecimal lat, BigDecimal lng, String formattedAddress,
                        String contactPhone, String contactEmail,
                        boolean showProvider,
-                       int availabilitySlotsBitmask) {
+                       List<AvailabilityRule> availabilityRules) {
         // Build ContactInfo from legacy phone/email strings
         List<String> phones = contactPhone != null ? List.of(contactPhone) : List.of();
         List<String> emails = contactEmail != null ? List.of(contactEmail) : List.of();
@@ -283,7 +284,8 @@ public class DevServiceInitializer implements CommandLineRunner {
             .sessionDurationMinutes(null)
             .negotiable(false)
             .availabilityNote(null)
-            .availabilitySlotsBitmask(availabilitySlotsBitmask)
+            .availabilityRules(availabilityRules)
+            .availabilityOverrides(null)
             .category(null)
             .reviewSummary(null)
             .build();
@@ -297,6 +299,17 @@ public class DevServiceInitializer implements CommandLineRunner {
         indexServiceUseCase.execute(saved);
         logger.info("Created test service: '{}' (@{}) with {} photo(s)", title, ownerAliasName, photoUrls.size());
         return 1;
+    }
+
+    private static List<AvailabilityRule> weekdayRules(LocalTime start, LocalTime end) {
+        return rules(List.of(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY,
+                DayOfWeek.THURSDAY, DayOfWeek.FRIDAY), start, end);
+    }
+
+    private static List<AvailabilityRule> rules(List<DayOfWeek> days, LocalTime start, LocalTime end) {
+        return days.stream()
+                .map(day -> AvailabilityRule.builder().dayOfWeek(day).startTime(start).endTime(end).build())
+                .toList();
     }
 
     /**

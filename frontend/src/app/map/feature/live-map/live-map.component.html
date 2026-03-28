@@ -6,6 +6,108 @@
     <span class="material-icons-outlined">arrow_back</span>
   </button>
 
+  <div class="map-topbar">
+    <div class="map-brand" aria-hidden="true">
+      <div class="map-brand-mark">
+        <span class="map-brand-mark-ring"></span>
+        <span class="map-brand-mark-letter">W</span>
+      </div>
+      <span class="map-brand-name">Wheres</span>
+    </div>
+
+    <div class="map-search-shell" (focusin)="onSearchFocusIn()" (focusout)="onSearchFocusOut($event)">
+      <label class="map-search-bar" [class.map-search-bar--open]="searchDropdownOpen()">
+        <span class="material-icons-outlined map-search-icon">search</span>
+        <input #mapSearchInput class="map-search-input" type="text" [value]="searchQuery()"
+          [placeholder]="'map.search.placeholder' | translate" (input)="onSearchInput(mapSearchInput.value)"
+          (keydown.enter)="onSearchSubmit(); $event.preventDefault()" />
+
+        @if (searchQuery()) {
+        <button class="map-search-clear" type="button" (click)="clearSearch(); mapSearchInput.focus()">
+          <span class="material-icons-outlined">close</span>
+        </button>
+        }
+      </label>
+
+      @if (shouldShowSearchDropdown()) {
+      <div class="map-search-dropdown">
+        @if (localSearchResults().length > 0) {
+        <div class="map-search-section">
+          <div class="map-search-section-title">
+            <span class="material-icons-outlined">travel_explore</span>
+            {{ 'map.search.sections.live_now' | translate }}
+          </div>
+
+          @for (item of localSearchResults(); track item.slug) {
+          <button class="map-search-option" type="button" (click)="selectMapItemResult(item)">
+            <span class="map-search-option-marker"
+              [style.background-image]="'url(' + getTypeMarkerPreviewUrl(item.type) + ')'">
+            </span>
+
+            <span class="map-search-option-copy">
+              <span class="map-search-option-title">{{ item.title }}</span>
+              <span class="map-search-option-subtitle">
+                {{ ('feed.type.' + getFeedTypeKey(item.type)) | translate }}
+                @if (getMapSearchSubtitle(item)) {
+                · {{ getMapSearchSubtitle(item) }}
+                }
+              </span>
+            </span>
+
+            <span class="map-search-option-chip">{{ 'map.search.in_map' | translate }}</span>
+          </button>
+          }
+        </div>
+        }
+
+        @if (searchingAddresses()) {
+        <div class="map-search-loading">
+          <span class="material-icons-outlined">progress_activity</span>
+          {{ 'map.search.loading_addresses' | translate }}
+        </div>
+        }
+
+        @if (addressSearchResults().length > 0) {
+        <div class="map-search-section">
+          <div class="map-search-section-title">
+            <span class="material-icons-outlined">near_me</span>
+            {{ 'map.search.sections.addresses' | translate }}
+          </div>
+
+          @for (result of addressSearchResults(); track result.fullAddress) {
+          <button class="map-search-option" type="button" (click)="selectAddressResult(result)">
+            <span class="map-search-option-marker map-search-option-marker--address"
+              [style.background-image]="'url(' + getAddressMarkerPreviewUrl() + ')'">
+            </span>
+
+            <span class="map-search-option-copy">
+              <span class="map-search-option-title">{{ result.name }}</span>
+              <span class="map-search-option-subtitle">{{ result.fullAddress }}</span>
+            </span>
+
+            <span class="map-search-option-chip map-search-option-chip--address">
+              {{ 'map.search.address' | translate }}
+            </span>
+          </button>
+          }
+        </div>
+        }
+
+        @if (!searchingAddresses() && searchQuery().trim().length >= 2 && localSearchResults().length === 0 &&
+        addressSearchResults().length === 0) {
+        <div class="map-search-empty">
+          <span class="material-icons-outlined">explore_off</span>
+          <div class="map-search-empty-copy">
+            <span class="map-search-empty-title">{{ 'map.search.empty_title' | translate }}</span>
+            <span class="map-search-empty-note">{{ 'map.search.empty_note' | translate }}</span>
+          </div>
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+
   <!-- Time filters -->
   <div class="filter-bar">
     @for (f of filters; track f.value) {

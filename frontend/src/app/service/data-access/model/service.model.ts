@@ -61,7 +61,7 @@ export interface ServiceResponse {
   sessionDurationMinutes?: number;
   negotiable: boolean;
   availabilityNote?: string | null;
-  availableSlots?: Record<string, string[]>;
+  availabilityRules?: AvailabilityRuleDto[];
   reviewSummary?: ReviewSummaryDto;
 }
 
@@ -76,12 +76,19 @@ export interface ServiceSummary {
   addressFormatted: string | null;
   experienceYears?: number;
   availabilityNote?: string | null;
-  availableSlots?: Record<string, string[]>;
+  availabilityRules?: AvailabilityRuleDto[];
   reviewScore?: number | null;
   reviewCount?: number;
 }
 
 export type ServiceCardData = ServiceResponse | ServiceSummary;
+
+export interface AvailabilityRuleDto {
+  id?: string;
+  dayOfWeek: string;
+  startTime: string;
+  endTime: string;
+}
 
 export interface CreateServiceDto {
   title: string;
@@ -103,7 +110,7 @@ export interface CreateServiceDto {
   experienceYears?: number;
   sessionDurationMinutes?: number;
   availabilityNote?: string;
-  availabilitySlotsBitmask?: number;
+  availabilityRules?: AvailabilityRuleDto[];
 }
 
 export interface UpdateServiceDto {
@@ -127,5 +134,5 @@ export interface UpdateServiceDto {
   sessionDurationMinutes?: number;
   negotiable?: boolean;
   availabilityNote?: string;
-  availabilitySlotsBitmask?: number;
+  availabilityRules?: AvailabilityRuleDto[];
 }

@@ -8,6 +8,8 @@ import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.review.domain.entity.Review;
 import com.wheres.api.review.domain.entity.ReviewSummary;
+import com.wheres.api.shared.feature.domain.entity.AvailabilityOverride;
+import com.wheres.api.shared.feature.domain.entity.AvailabilityRule;
 import com.wheres.api.shared.feature.domain.entity.ContactInfo;
 import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
@@ -16,8 +18,8 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -61,7 +63,11 @@ public class Service {
     private boolean negotiable;
 
     private String availabilityNote;
-    private int availabilitySlotsBitmask;
+
+    @Builder.Default
+    private List<AvailabilityRule> availabilityRules = new ArrayList<>();
+    @Builder.Default
+    private List<AvailabilityOverride> availabilityOverrides = new ArrayList<>();
 
     private Category category;
 
@@ -91,7 +97,8 @@ public class Service {
             Integer sessionDurationMinutes,
             boolean negotiable,
             String availabilityNote,
-            int availabilitySlotsBitmask,
+            List<AvailabilityRule> availabilityRules,
+            List<AvailabilityOverride> availabilityOverrides,
             Category category,
             ReviewSummary reviewSummary) {
 
@@ -122,13 +129,10 @@ public class Service {
         this.sessionDurationMinutes = sessionDurationMinutes;
         this.negotiable = negotiable;
         this.availabilityNote = availabilityNote;
-        this.availabilitySlotsBitmask = availabilitySlotsBitmask;
+        this.availabilityRules = availabilityRules != null ? availabilityRules : new ArrayList<>();
+        this.availabilityOverrides = availabilityOverrides != null ? availabilityOverrides : new ArrayList<>();
         this.category = category;
         this.reviewSummary = reviewSummary != null ? reviewSummary : new ReviewSummary();
-    }
-
-    public Map<AvailabilityDay, List<AvailabilityShift>> getAvailableSlots() {
-        return AvailabilityDay.fromSlotsBitmask(this.availabilitySlotsBitmask);
     }
 
     public String getOwnerAliasName() {

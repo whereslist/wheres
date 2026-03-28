@@ -51,7 +51,7 @@ public class NeighborhoodAlertFeedSource implements NeighborhoodFeedSource, Sect
     private FeedItem toFeedItem(NeighborhoodAlert alert) {
         return FeedItem.builder()
                 .slug(alert.getSlug())
-                .type(FeedItemType.COMMUNITY_ALERT)
+                .type(FeedItemType.NEIGHBORHOOD_ALERT)
                 .title(alert.getType() != null ? "alert.type." + alert.getType().name() : "alert.type.SECURITY_ALERT")
                 .subtitle(alert.getDescription())
                 .thumbnailUrl(alert.getPhotoUrl())

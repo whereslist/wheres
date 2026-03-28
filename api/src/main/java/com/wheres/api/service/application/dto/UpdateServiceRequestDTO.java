@@ -4,6 +4,7 @@ import com.wheres.api.address.application.dto.NewAddressDTO;
 import com.wheres.api.service.domain.model.ServiceMode;
 import com.wheres.api.service.domain.model.ServicePriceUnit;
 import com.wheres.api.service.domain.model.ServiceStatus;
+import com.wheres.api.shared.feature.application.dto.AvailabilityRuleDTO;
 import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.shared.feature.application.dto.PriceDTO;
 
@@ -30,5 +31,5 @@ public record UpdateServiceRequestDTO(
         Integer sessionDurationMinutes,
         Boolean negotiable,
         String availabilityNote,
-        Integer availabilitySlotsBitmask
+        List<AvailabilityRuleDTO> availabilityRules
 ) {}

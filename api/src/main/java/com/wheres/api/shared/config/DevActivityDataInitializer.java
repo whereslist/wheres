@@ -310,8 +310,13 @@ public class DevActivityDataInitializer implements CommandLineRunner {
         Instant next = activity.calculateNextOccurrence(tz);
         activity.setNextOccurrence(next);
 
-        activityRepository.save(activity);
-        logger.info("Created test activity: '{}' at {}", title, place.getName());
+                Activity saved = activityRepository.save(activity);
+                java.util.List<String> photoUrls = DevSeedFileHelper.moveAliasFilesToId("activities", slug, saved.getId(), "photos");
+                if (!photoUrls.isEmpty()) {
+                        saved.setPhotoUrls(photoUrls);
+                        activityRepository.save(saved);
+                }
+                logger.info("Created test activity: '{}' at {} ({} photo(s))", title, place.getName(), photoUrls.size());
         return 1;
     }
 
