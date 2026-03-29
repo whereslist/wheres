@@ -1,0 +1,8 @@
+package com.wheres.api.topic.application.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record CreateTopicRequestDTO(
+        @NotBlank @Size(max = 120) String title
+) {}

@@ -117,7 +117,11 @@
       "Announcement": "Announcements",
       "Activity": "Activities",
       "Agenda": "Agenda",
-      "Info": "Info"
+      "Info": "Info",
+      "Post": "Posts",
+      "Member": "Members",
+      "Feed": "Feed",
+      "Channel": "Channels"
     },
     "header": {
       "open": "Open",
@@ -157,6 +161,7 @@
       "within": "Within",
       "partOf": "Part of",
       "participants": "participants",
+      "members": "members",
       "hideMap": "Hide map",
       "showMap": "Show map",
       "contact": "Contact",
@@ -461,28 +466,35 @@
     "people": "People",
     "places": "Places",
     "events": "Events",
+    "communities": "Communities",
     "removeFromFavorites": "Remove from favorites",
     "person": "Person",
     "place": "Place",
     "event": "Event",
+    "community": "Community",
     "emptyPerson": "No favorite people",
     "emptyPlace": "No favorite places",
     "emptyEvent": "No favorite events",
+    "emptyCommunity": "No favorite communities",
     "emptyAll": "No favorites yet",
     "hintPerson": "Favorite people to find their profiles quickly.",
     "hintPlace": "Favorite places to access their information easily.",
     "hintEvent": "Favorite events so you don't miss any.",
+    "hintCommunity": "Favorite communities to keep up with what is happening there.",
     "hintAll": "Explore profiles and places and add to your favorites."
   },
   "following": {
     "title": "Following",
-    "description": "Manage the people and places you follow.",
+    "description": "Manage the people, places, and communities you follow.",
     "people": "People",
     "places": "Places",
+    "communities": "Communities",
     "emptyPerson": "No people followed",
     "hintPerson": "You don't follow anyone yet.",
     "emptyPlace": "No places followed",
     "hintPlace": "You don't follow any places yet.",
+    "emptyCommunity": "No communities followed",
+    "hintCommunity": "You don't follow any communities yet.",
     "followingLabel": "Following",
     "unfollow": "Unfollow"
   },
@@ -763,6 +775,7 @@
     "photoError": "Error updating photo",
     "saveSuccess": "Changes saved successfully!",
     "saveError": "Error saving changes",
+    "publishAs": "Choose which profile this event belongs to:",
     "formInvalid": "Please fill in all required fields",
     "scheduleItemNameRequired": "Each schedule item needs a title",
     "name": "Event name",
@@ -788,6 +801,8 @@
     "subtitle": "Choose what you want to create and share with the world.",
     "place": "Place",
     "placeDesc": "Commercial or non-commercial",
+    "community": "Community",
+    "communityDesc": "Bring people together around shared interests and local life",
     "event": "Event",
     "eventDesc": "Share your schedule",
     "service": "Service",
@@ -809,8 +824,114 @@
     "successMessage": "Announcement created successfully.",
     "errorMessage": "Failed to create announcement."
   },
+  "community": {
+    "create": {
+      "title": "Create community",
+      "subtitle": "Create a living space where people, conversations, and local happenings come together.",
+      "success": "Community created successfully."
+    },
+    "edit": {
+      "title": "Edit community",
+      "subtitle": "Adjust your community identity and how it works.",
+      "loading": "Loading community...",
+      "success": "Community updated successfully."
+    },
+    "form": {
+      "alias": "Alias",
+      "aliasHint": "This is your community's unique identifier in the URL.",
+      "name": "Community name",
+      "description": "Short description",
+      "visibility": "Privacy",
+      "locationHint": "Place context",
+      "about": "About the community",
+      "guidelines": "Rules and norms",
+      "tags": "Interests",
+      "tagsPlaceholder": "Add interests or themes"
+    },
+    "visibility": {
+      "PUBLIC": "Open",
+      "REQUEST_TO_JOIN": "Request to join",
+      "PRIVATE": "Private"
+    },
+    "profile": {
+      "liveTitle": "A living neighborhood space",
+      "liveSubtitle": "Conversations, activities, announcements, and events all show up here together.",
+      "happeningNow": "Happening now",
+      "createdAt": "Created on"
+    },
+    "membership": {
+      "join": "Join",
+      "leave": "Leave",
+      "requestToJoin": "Request to join",
+      "cancelRequest": "Cancel request",
+      "lockedTitle": "This community's content is for members",
+      "lockedHint": "Join the community to follow conversations, events, activities, and announcements.",
+      "pendingHint": "Your request is pending. You can cancel it while you wait for approval."
+    },
+    "requests": {
+      "title": "Join requests",
+      "loading": "Loading requests...",
+      "requestedAt": "Requested on",
+      "approve": "Approve",
+      "reject": "Reject",
+      "empty": "No pending requests."
+    },
+    "feed": {
+      "empty": "Nothing here yet. When members post, share events or activities, they'll show up in the feed.",
+      "loading": "Loading feed...",
+      "loadMore": "Load more"
+    },
+    "posts": {
+      "composerPlaceholder": "Share something with the community...",
+      "publish": "Publish",
+      "empty": "No posts yet. Be the first to share something!",
+      "loading": "Loading posts...",
+      "loadMore": "Load more",
+      "pin": "Pin post"
+    },
+    "comments": {
+      "loading": "Loading comments...",
+      "empty": "No comments yet.",
+      "placeholder": "Write a comment..."
+    },
+    "members": {
+      "title": "Members",
+      "loading": "Loading members...",
+      "empty": "No members yet.",
+      "promote": "Promote",
+      "demote": "Demote",
+      "remove": "Remove member"
+    },
+    "roles": {
+      "OWNER": "Owner",
+      "ADMIN": "Admin",
+      "MODERATOR": "Moderator",
+      "MEMBER": "Member"
+    },
+    "channels": {
+      "loading": "Loading...",
+      "empty": "No channels yet.",
+      "noTopics": "No topics yet. Start a conversation!",
+      "noMessages": "No messages yet. Say something!",
+      "messages": "messages",
+      "channelPlaceholder": "New channel name...",
+      "topicPlaceholder": "New topic title...",
+      "messagePlaceholder": "Type a message..."
+    }
+  },
+  "channels": {
+    "thread": {
+      "otherTopics": "Other topics",
+      "startedBy": "Started by"
+    },
+    "messages": {
+      "threadStart": "This is the beginning of this topic. Say something!",
+      "placeholder": "Message"
+    }
+  },
   "announcement": {
     "form": {
+      "ownerAlias": "Publish as",
       "title": "Title",
       "type": "Type",
       "description": "Description (optional)",
@@ -857,6 +978,7 @@
       "profilePerson": "Person",
       "profilePlace": "Place",
       "profileEvent": "Event",
+      "profileCommunity": "Community",
       "profileSaveSuccess": "Profile updated.",
       "saveSuccess": "Updated successfully.",
       "saveError": "Failed to save.",
@@ -1237,6 +1359,7 @@
       "profilePerson": "Personal profile",
       "profilePlace": "Place",
       "profileEvent": "Event",
+      "profileCommunity": "Community",
       "profileSaveSuccess": "Profile updated."
     },
     "category": {
@@ -1369,6 +1492,7 @@
       "profilePerson": "Personal profile",
       "profilePlace": "Place",
       "profileEvent": "Event",
+      "profileCommunity": "Community",
       "profileProfessional": "Professional profile",
       "profileSaveSuccess": "Profile updated."
     },
@@ -1743,6 +1867,7 @@
       "back": "Go back"
     },
     "form": {
+      "ownerAlias": "Publish as",
       "title": "Title",
       "titlePlaceholder": "e.g. Soccer at the park",
       "description": "Description",

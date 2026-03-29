@@ -9,6 +9,7 @@ import { FollowService } from "../../follow/data-access/follow.service";
 import { FavoriteService } from '../../favorite/data-access/favorite.service';
 import { TranslateService } from "@ngx-translate/core";
 import { EventService } from "../../event/data-access/event.service";
+import { CommunityApiService } from '../../community/data-access/community-api.service';
 
 @Injectable()
 export class ProfileStateService {
@@ -19,6 +20,7 @@ export class ProfileStateService {
   private followService = inject(FollowService);
   private favoriteService = inject(FavoriteService);
   private eventService = inject(EventService);
+  private communityApi = inject(CommunityApiService);
   private translate = inject(TranslateService);
 
   readonly activePanel = signal<ProfileTooth | null>(null);
@@ -51,8 +53,20 @@ export class ProfileStateService {
   public readonly followButtonText = computed<string>(() => {
     if (this.isCurrentUser()) return this.translate.instant('profile.followButton.edit');
 
-    // For events, use different terminology
     const entityType = this._currentAliasType();
+    if (entityType === 'COMMUNITY') {
+      const membershipStatus = this._data()?.viewerMembershipStatus as string | null | undefined;
+      if (membershipStatus === 'ACTIVE') {
+        return this.translate.instant('community.membership.leave');
+      }
+      if (membershipStatus === 'PENDING') {
+        return this.translate.instant('community.membership.cancelRequest');
+      }
+      const visibility = this._data()?.visibility as string | null | undefined;
+      return visibility === 'PUBLIC'
+        ? this.translate.instant('community.membership.join')
+        : this.translate.instant('community.membership.requestToJoin');
+    }
 
     return this.isFollowing() ? this.translate.instant('profile.followButton.following') : this.translate.instant('profile.followButton.follow');
   });
@@ -110,8 +124,16 @@ export class ProfileStateService {
         this.navigationService.navigate('/my-creations', 'service-providers', alias);
         return;
       }
+      if (type === 'COMMUNITY' && alias) {
+        this.navigationService.navigate('/my-creations', 'communities', alias);
+        return;
+      }
       this.navigationService.navigate('/settings/my-profile');
     } else {
+      if (this._currentAliasType() === 'COMMUNITY') {
+        this.performCommunityMembershipAction();
+        return;
+      }
       this.performFollowAction();
     }
   }
@@ -212,6 +234,24 @@ export class ProfileStateService {
         error: (err) => console.error('Erro ao seguir', err)
       });
     }
+  }
+
+  private performCommunityMembershipAction(): void {
+    if (!this.isLoggedIn()) return;
+
+    const alias = this._viewedProfileAliasName();
+    const data = this.data();
+    if (!alias || !data) return;
+
+    const membershipStatus = data.viewerMembershipStatus as string | null | undefined;
+    const request$ = membershipStatus === 'ACTIVE' || membershipStatus === 'PENDING'
+      ? this.communityApi.leave(alias)
+      : this.communityApi.join(alias);
+
+    request$.subscribe({
+      next: (community) => this.handleData(community),
+      error: (err) => console.error('Erro ao atualizar membership da community', err)
+    });
   }
 
   private handleData(data: any): void {

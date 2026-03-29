@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Observable, throwError, of } from 'rxjs';
+import { Observable, catchError, forkJoin, map, of, throwError } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageConfigModel } from '../../../page/data-access/model/page-config.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
@@ -12,6 +12,10 @@ import { CountryService } from '../../../country/data-access/country.service';
 import { RegionService } from '../../../region/data-access/region.service';
 import { LocationSearchService } from '../../../address/data-access/location-search.service';
 import { GeocodingService } from '../../../geocoding/data-access/geocoding.service';
+import { PersonService } from '../../../person/data-access/person.service';
+import { PlaceService } from '../../../place/data-access/place.service';
+import { EventService } from '../../../event/data-access/event.service';
+import { CommunityApiService } from '../../../community/data-access/community-api.service';
 
 @Component({
     selector: 'app-announcement-create',
@@ -25,6 +29,10 @@ export class AnnouncementCreateComponent {
     private regionService = inject(RegionService);
     private geocodingService = inject(GeocodingService);
     private locationSearchService = inject(LocationSearchService);
+    private personService = inject(PersonService);
+    private placeService = inject(PlaceService);
+    private eventService = inject(EventService);
+    private communityApi = inject(CommunityApiService);
     private translate = inject(TranslateService);
     private announcementService = inject(AnnouncementService);
     private navigationService = inject(NavigationService);
@@ -41,6 +49,19 @@ export class AnnouncementCreateComponent {
     public get formConfig(): FormConfigModel {
         return {
             fields: [
+                {
+                    name: 'ownerAliasName',
+                    type: 'select',
+                    label: this.translate.instant('announcement.form.ownerAlias'),
+                    iconPrefix: 'alternate_email',
+                    appearance: 'fill',
+                    dataSource: {
+                        type: 'remote',
+                        load: () => this.loadOwnerAliasOptions(),
+                    },
+                    trackBy: 'value',
+                    displayBy: 'label',
+                },
                 {
                     name: 'title',
                     type: 'text',
@@ -215,6 +236,7 @@ export class AnnouncementCreateComponent {
             }
 
             return {
+                ownerAliasName: data.ownerAliasName || undefined,
                 title: data.title,
                 description: data.description || undefined,
                 announcementType: (data.announcementType || 'LOOKING_FOR') as AnnouncementType,
@@ -254,6 +276,7 @@ export class AnnouncementCreateComponent {
         }
 
         return {
+            ownerAliasName: data.ownerAliasName || undefined,
             title: data.title,
             description: data.description || undefined,
             announcementType: (data.announcementType || 'LOOKING_FOR') as AnnouncementType,
@@ -267,5 +290,48 @@ export class AnnouncementCreateComponent {
             listedOnProfile: data.listedOnProfile ?? true,
             photoUrls: [],
         };
+    }
+
+    private loadOwnerAliasOptions(): Observable<Array<{ value: string; label: string }>> {
+        return forkJoin({
+            person: this.personService.getCurrentPerson().pipe(catchError(() => of(null))),
+            places: this.placeService.getPlacesByPlaceOwner().pipe(catchError(() => of([]))),
+            events: this.eventService.getEventsByOwner().pipe(catchError(() => of([]))),
+            communities: this.communityApi.getMine().pipe(catchError(() => of([]))),
+        }).pipe(
+            map(({ person, places, events, communities }) => {
+                const options: Array<{ value: string; label: string }> = [];
+
+                if (person?.aliasName) {
+                    options.push({
+                        value: person.aliasName,
+                        label: `&${person.aliasName} · ${this.translate.instant('announcement.edit.profilePerson')}`
+                    });
+                }
+
+                places.forEach((place: any) => {
+                    options.push({
+                        value: place.aliasName,
+                        label: `${place.profile?.name ?? place.aliasName} · ${this.translate.instant('announcement.edit.profilePlace')}`
+                    });
+                });
+
+                events.forEach((event: any) => {
+                    options.push({
+                        value: event.aliasName,
+                        label: `${event.profile?.name ?? event.aliasName} · ${this.translate.instant('announcement.edit.profileEvent')}`
+                    });
+                });
+
+                communities.forEach((community: any) => {
+                    options.push({
+                        value: community.aliasName,
+                        label: `${community.name ?? community.aliasName} · ${this.translate.instant('announcement.edit.profileCommunity')}`
+                    });
+                });
+
+                return options;
+            })
+        );
     }
 }

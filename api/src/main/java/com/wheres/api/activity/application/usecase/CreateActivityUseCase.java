@@ -16,6 +16,7 @@ import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.repository.AliasRepository;
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.category.domain.repository.CategoryRepository;
+import com.wheres.api.community.domain.repository.CommunityRepository;
 import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
@@ -39,6 +40,7 @@ public class CreateActivityUseCase {
     private final PersonRepository personRepository;
     private final AliasRepository aliasRepository;
     private final EventRepository eventRepository;
+    private final CommunityRepository communityRepository;
     private final CategoryRepository categoryRepository;
     private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
 
@@ -50,6 +52,7 @@ public class CreateActivityUseCase {
             PersonRepository personRepository,
             AliasRepository aliasRepository,
             EventRepository eventRepository,
+            CommunityRepository communityRepository,
             CategoryRepository categoryRepository,
             FindOrCreateAddressUseCase findOrCreateAddressUseCase) {
         this.activityRepository = activityRepository;
@@ -59,6 +62,7 @@ public class CreateActivityUseCase {
         this.personRepository = personRepository;
         this.aliasRepository = aliasRepository;
         this.eventRepository = eventRepository;
+        this.communityRepository = communityRepository;
         this.categoryRepository = categoryRepository;
         this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
     }
@@ -172,6 +176,13 @@ public class CreateActivityUseCase {
                         .orElseThrow(() -> new RecordNotFoundException("event " + requestedAliasName));
                 if (!event.getOwnerAccountId().equals(accountId)) {
                     throw new IllegalArgumentException("Not authorized to create activity as this event");
+                }
+            }
+            case COMMUNITY -> {
+                var community = communityRepository.findByAliasName(requestedAliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("community " + requestedAliasName));
+                if (!community.getOwnerAccountId().equals(accountId)) {
+                    throw new IllegalArgumentException("Not authorized to create activity as this community");
                 }
             }
         }

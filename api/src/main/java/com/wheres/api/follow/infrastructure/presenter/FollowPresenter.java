@@ -3,6 +3,7 @@ package com.wheres.api.follow.infrastructure.presenter;
 import com.wheres.api.follow.application.dto.FollowingDTO;
 import com.wheres.api.follow.application.dto.FollowingOutput;
 import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.community.domain.entity.Community;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -29,6 +30,12 @@ public class FollowPresenter {
         String categoryLabel = "Pessoa";
         if (output.type() == TargetType.PLACE && output.targetEntity() instanceof Place p) {
             categoryLabel = p.getCategory().getName(locale);
+        } else if (output.type() == TargetType.COMMUNITY && output.targetEntity() instanceof Community c) {
+            categoryLabel = "PUBLIC".equalsIgnoreCase(String.valueOf(c.getVisibility()))
+                    ? "Community"
+                    : "Community · " + c.getVisibility().name().replace('_', ' ');
+        } else if (output.type() == TargetType.SERVICE_PROVIDER) {
+            categoryLabel = "Profissional";
         }
 
         return new FollowingDTO(

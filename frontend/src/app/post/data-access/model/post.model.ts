@@ -2,7 +2,7 @@ import { NewAddressDto } from '../../../address/data-access/model/new-address.dt
 
 export type AudienceType = 'NEIGHBORHOOD' | 'FOLLOWERS';
 export type PostStatus = 'ACTIVE' | 'DELETED';
-export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT' | 'SERVICE_PROVIDER';
+export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT' | 'SERVICE_PROVIDER' | 'COMMUNITY';
 
 export interface AddressResponseDto {
     id: number;

@@ -3,7 +3,7 @@ import { ContactInfoDto } from '../../../shared/data-access/contact-info.model';
 
 export type ServiceStatus = 'ACTIVE' | 'PAUSED';
 export type ServicePriceUnit = 'TOTAL' | 'HOURLY' | 'DAILY' | 'MONTHLY' | 'PER_SESSION';
-export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT' | 'SERVICE_PROVIDER';
+export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT' | 'SERVICE_PROVIDER' | 'COMMUNITY';
 export type ServiceMode = 'REMOTE' | 'ON_SITE' | 'BOTH';
 
 export interface ReviewSummaryDto {

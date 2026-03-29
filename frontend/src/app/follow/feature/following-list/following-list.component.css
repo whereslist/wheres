@@ -90,6 +90,10 @@
   background: linear-gradient(135deg, #f093fb, #f5576c);
 }
 
+.community-badge {
+  background: linear-gradient(135deg, #ffca7a, #c56a00);
+}
+
 /* Item info */
 .item-info {
   flex: 1;

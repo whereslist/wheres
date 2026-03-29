@@ -7,6 +7,7 @@ import { Observable, forkJoin, of, catchError } from 'rxjs';
 import { EventService } from '../../../event/data-access/event.service';
 import { PersonService } from '../../../person/data-access/person.service';
 import { PlaceService } from '../../../place/data-access/place.service';
+import { CommunityApiService } from '../../../community/data-access/community-api.service';
 import { EventProfileResponse, ScheduleItemResponse } from '../../../event/data-access/model/event-profile-response';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
@@ -15,6 +16,7 @@ import { EditPhotoCardComponent } from '../../../shared/ui/edit-photo-card/edit-
 import { EditAddressSectionComponent } from '../../../address/feature/edit-address-section/edit-address-section.component';
 import { EditScheduleSectionComponent } from '../../../event/feature/edit-schedule-section/edit-schedule-section.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { CommunitySummary } from '../../../community/data-access/model/community.model';
 
 @Component({
   selector: 'app-update-event',
@@ -38,6 +40,7 @@ export class UpdateEventComponent implements OnInit {
   private translate = inject(TranslateService);
   private personService = inject(PersonService);
   private placeService = inject(PlaceService);
+  private communityApi = inject(CommunityApiService);
 
   event: EventProfileResponse | null = null;
   scheduleData: ScheduleItemResponse[] = [];
@@ -46,7 +49,7 @@ export class UpdateEventComponent implements OnInit {
   // ── Section: Public profile ───────────────────────────────────────────────
   personAliasName = '';
   availablePlaces: any[] = [];
-  availableEvents: any[] = [];
+  availableCommunities: CommunitySummary[] = [];
   selectedOwnerAlias: string | null = null;
   isSavingOwnerAlias = false;
 
@@ -207,7 +210,7 @@ export class UpdateEventComponent implements OnInit {
         this.selectedOwnerAlias = event.ownerAliasName ?? null;
         this.scheduleData = schedule;
         this.isLoading = false;
-        // load available owner options (person, places, events) once event is present
+        // load available owner options once event is present
         this.loadOwnerOptions();
       },
       error: () => {
@@ -221,7 +224,7 @@ export class UpdateEventComponent implements OnInit {
     // current person
     this.personService.getCurrentPerson().subscribe({ next: p => this.personAliasName = p.aliasName });
     this.placeService.getPlacesByPlaceOwner().subscribe({ next: pl => this.availablePlaces = pl });
-    this.eventService.getEventsByOwner().subscribe({ next: ev => this.availableEvents = ev });
+    this.communityApi.getMine().subscribe({ next: communities => this.availableCommunities = communities });
   }
 
   selectOwnerAlias(aliasName: string): void {

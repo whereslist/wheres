@@ -7,6 +7,7 @@ import { ServiceCreateComponent } from "../service/feature/service-create/servic
 import { AnnouncementCreateComponent } from "../announcement/feature/announcement-create/announcement-create.component";
 import { CreateServiceProviderComponent } from "../service-provider/feature/create-service-provider/create-service-provider.component";
 import { PostCreateComponent } from "../post/feature/post-create/post-create.component";
+import { CreateCommunityComponent } from "../community/feature/create-community/create-community.component";
 
 export const CREATE_ROUTES: Routes = [
   {
@@ -35,6 +36,10 @@ export const CREATE_ROUTES: Routes = [
   },
   {
     path: 'service-provider', title: 'New service provider profile', component: CreateServiceProviderComponent,
+    data: { layout: 'main' }
+  },
+  {
+    path: 'community', title: 'New community', component: CreateCommunityComponent,
     data: { layout: 'main' }
   },
   {

@@ -25,7 +25,7 @@ export interface AddressResponseDto {
   region: { regionShortCode: string; name: string } | null;
 }
 
-export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT';
+export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT' | 'COMMUNITY';
 
 export interface ProductResponse {
   slug: string;

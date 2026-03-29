@@ -4,6 +4,7 @@ import { ProfilePersonComponent } from '../profile-person/profile-person.compone
 import { ProfilePlaceComponent } from '../profile-place/profile-place.component';
 import { ProfileEventComponent } from '../profile-event/profile-event.component';
 import { ProfileServiceProviderComponent } from '../profile-service-provider/profile-service-provider.component';
+import { ProfileCommunityComponent } from '../profile-community/profile-community.component';
 import { ProfileStateService } from "../../data-access/profile-state.service";
 
 @Component({
@@ -12,7 +13,8 @@ import { ProfileStateService } from "../../data-access/profile-state.service";
     ProfilePersonComponent,
     ProfilePlaceComponent,
     ProfileEventComponent,
-    ProfileServiceProviderComponent
+    ProfileServiceProviderComponent,
+    ProfileCommunityComponent
   ],
   templateUrl: './profile-operator.component.html',
   styleUrl: './profile-operator.component.css',

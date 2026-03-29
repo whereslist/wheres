@@ -9,5 +9,6 @@ public enum FeedItemType {
     ANNOUNCEMENT,
     NEIGHBORHOOD_ALERT,
     POST,
-    ACTIVITY
+    ACTIVITY,
+    COMMUNITY_POST
 }

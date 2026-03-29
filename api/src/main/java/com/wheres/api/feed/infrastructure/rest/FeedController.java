@@ -3,6 +3,7 @@ package com.wheres.api.feed.infrastructure.rest;
 import com.wheres.api.feed.application.dto.DiscoveryFeedResponseDTO;
 import com.wheres.api.feed.application.dto.NeighborhoodSectionsResponseDTO;
 import com.wheres.api.feed.application.dto.FeedItemResponseDTO;
+import com.wheres.api.feed.application.usecase.GetCommunityFeedUseCase;
 import com.wheres.api.feed.application.usecase.GetDiscoveryFeedUseCase;
 import com.wheres.api.feed.application.usecase.GetNeighborhoodFeedUseCase;
 import com.wheres.api.feed.application.usecase.GetNeighborhoodSectionsFeedUseCase;
@@ -10,10 +11,7 @@ import com.wheres.api.feed.application.usecase.GetFeedUseCase;
 import com.wheres.api.feed.infrastructure.presenter.FeedPresenter;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 
@@ -25,17 +23,20 @@ public class FeedController {
     private final GetNeighborhoodFeedUseCase getNeighborhoodFeedUseCase;
     private final GetNeighborhoodSectionsFeedUseCase getNeighborhoodSectionsFeedUseCase;
     private final GetDiscoveryFeedUseCase getDiscoveryFeedUseCase;
+    private final GetCommunityFeedUseCase getCommunityFeedUseCase;
     private final FeedPresenter feedPresenter;
 
     public FeedController(GetFeedUseCase getFeedUseCase,
                           GetNeighborhoodFeedUseCase getNeighborhoodFeedUseCase,
                           GetNeighborhoodSectionsFeedUseCase getNeighborhoodSectionsFeedUseCase,
                           GetDiscoveryFeedUseCase getDiscoveryFeedUseCase,
+                          GetCommunityFeedUseCase getCommunityFeedUseCase,
                           FeedPresenter feedPresenter) {
         this.getFeedUseCase = getFeedUseCase;
         this.getNeighborhoodFeedUseCase = getNeighborhoodFeedUseCase;
         this.getNeighborhoodSectionsFeedUseCase = getNeighborhoodSectionsFeedUseCase;
         this.getDiscoveryFeedUseCase = getDiscoveryFeedUseCase;
+        this.getCommunityFeedUseCase = getCommunityFeedUseCase;
         this.feedPresenter = feedPresenter;
     }
 
@@ -76,5 +77,14 @@ public class FeedController {
             @RequestParam(required = false) Double radiusKm) {
         var result = getDiscoveryFeedUseCase.execute(lat, lon, radiusKm);
         return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/public/communities/{aliasName}/feed")
+    public ResponseEntity<Page<FeedItemResponseDTO>> getCommunityFeed(
+            @PathVariable String aliasName,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        var feedPage = getCommunityFeedUseCase.execute(aliasName, page, size);
+        return ResponseEntity.ok(feedPresenter.toResponsePage(feedPage));
     }
 }

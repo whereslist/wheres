@@ -7,6 +7,7 @@ import {AliasService} from "../../../alias/data-access/alias.service";
 import {catchError, of} from "rxjs";
 import {PersonService} from "../../../person/data-access/person.service";
 import {PlaceService} from "../../../place/data-access/place.service";
+import { CommunityApiService } from '../../../community/data-access/community-api.service';
 import html2canvas from 'html2canvas';
 import {TranslateModule, TranslateService} from '@ngx-translate/core';
 
@@ -27,6 +28,7 @@ export class ProfileQrPageComponent implements OnInit {
   private aliasService = inject(AliasService);
   private personService = inject(PersonService);
   private placeService = inject(PlaceService);
+  private communityApi = inject(CommunityApiService);
 
   profileData = signal<any>(null);
 
@@ -70,6 +72,14 @@ export class ProfileQrPageComponent implements OnInit {
                 this.profileData.set(place);
               },
               error: (err) => console.error('Erro ao buscar lugar:', err)
+            });
+          }
+          else if (type === 'COMMUNITY') {
+            this.communityApi.getByAliasName(aliasName).subscribe({
+              next: (community) => {
+                this.profileData.set(community);
+              },
+              error: (err) => console.error('Erro ao buscar community:', err)
             });
           }
           else {

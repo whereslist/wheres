@@ -26,6 +26,7 @@ export class FeedItemCardComponent {
       case 'AGENDA_ITEM': return 'calendar_today';
       case 'ANNOUNCEMENT': return 'campaign';
       case 'POST': return 'article';
+      case 'COMMUNITY_POST': return 'forum';
       default: return 'circle';
     }
   }
@@ -38,6 +39,7 @@ export class FeedItemCardComponent {
       case 'AGENDA_ITEM': return '#43a047';
       case 'ANNOUNCEMENT': return '#e67e22';
       case 'POST': return '#5c6bc0';
+      case 'COMMUNITY_POST': return '#26a69a';
       default: return '#757575';
     }
   }
@@ -50,6 +52,7 @@ export class FeedItemCardComponent {
       case 'AGENDA_ITEM': return 'linear-gradient(135deg, #e8f5e9, #c8e6c9)';
       case 'ANNOUNCEMENT': return 'linear-gradient(135deg, #fff3e0, #ffe0b2)';
       case 'POST': return 'linear-gradient(135deg, #e8eaf6, #c5cae9)';
+      case 'COMMUNITY_POST': return 'linear-gradient(135deg, #e0f2f1, #b2dfdb)';
       default: return 'linear-gradient(135deg, #f5f5f5, #eeeeee)';
     }
   }
@@ -81,6 +84,8 @@ export class FeedItemCardComponent {
         this.router.navigate(['/a', this.item.slug]); break;
       case 'POST':
         this.router.navigate(['/post', this.item.slug]); break;
+      case 'COMMUNITY_POST':
+        this.router.navigate(['/', this.item.ownerAliasName]); break;
     }
   }
 

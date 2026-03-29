@@ -4,6 +4,7 @@ import com.wheres.api.favorite.application.dto.FavoriteOutput;
 import com.wheres.api.favorite.domain.entity.Favorite;
 import com.wheres.api.favorite.domain.repository.FavoriteRepository;
 import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.community.domain.repository.CommunityRepository;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.event.domain.repository.EventRepository;
@@ -26,17 +27,20 @@ public class ListFavoritesUseCase {
     private final PlaceRepository placeRepository;
     private final EventRepository eventRepository;
     private final ServiceProviderRepository serviceProviderRepository;
+    private final CommunityRepository communityRepository;
 
     public ListFavoritesUseCase(FavoriteRepository favoriteRepository,
                                 PersonRepository personRepository,
                                 PlaceRepository placeRepository,
                                 EventRepository eventRepository,
-                                ServiceProviderRepository serviceProviderRepository) {
+                                ServiceProviderRepository serviceProviderRepository,
+                                CommunityRepository communityRepository) {
         this.favoriteRepository = favoriteRepository;
         this.personRepository = personRepository;
         this.placeRepository = placeRepository;
         this.eventRepository = eventRepository;
         this.serviceProviderRepository = serviceProviderRepository;
+        this.communityRepository = communityRepository;
     }
 
     public Page<FavoriteOutput> execute(UUID followerId, int page, int size) {
@@ -58,6 +62,9 @@ public class ListFavoritesUseCase {
                         .orElse(null);
                 case SERVICE_PROVIDER -> serviceProviderRepository.findById(fav.getTargetId())
                         .map(p -> new FavoriteOutput(fav.getId(), fav.getFollowerId(), TargetType.SERVICE_PROVIDER, fav.getTargetId(), p.getAliasName(), p.getName(), p.getPhotoUrl(), fav.getCreatedAt()))
+                        .orElse(null);
+                case COMMUNITY -> communityRepository.findById(fav.getTargetId())
+                        .map(c -> new FavoriteOutput(fav.getId(), fav.getFollowerId(), TargetType.COMMUNITY, fav.getTargetId(), c.getAliasName(), c.getName(), c.getPhotoUrl(), fav.getCreatedAt()))
                         .orElse(null);
             };
         }).filter(Objects::nonNull).toList();

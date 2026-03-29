@@ -65,4 +65,11 @@ export class FeedService {
       `${this.url}/auth/feed/discover`, { params }
     );
   }
+
+  getCommunityFeed(aliasName: string, page: number, size: number): Observable<PageModel<FeedItemDto>> {
+    const params = new HttpParams().set('page', page.toString()).set('size', size.toString());
+    return this.http.get<PageModel<FeedItemDto>>(
+      `${this.url}/public/communities/${aliasName}/feed`, { params }
+    );
+  }
 }

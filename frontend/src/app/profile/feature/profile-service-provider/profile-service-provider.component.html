@@ -7,7 +7,7 @@
   }
 
   @if (profileState.data()?.galleryUrls?.length) {
-  <div galleryContent>
+  <div neckContent>
     <app-profile-neck [title]="'profile.gallery.title' | translate">
       <app-profile-gallery-grid #portfolioGallery
         [photos]="profileState.data()!.galleryUrls"

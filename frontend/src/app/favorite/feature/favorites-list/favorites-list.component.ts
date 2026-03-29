@@ -9,7 +9,7 @@ import { FavoriteService } from '../../data-access/favorite.service';
 import { FavoriteListDTO } from '../../data-access/model/favorite-list.dto';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 
-type FilterType = 'ALL' | 'PERSON' | 'PLACE' | 'EVENT';
+type FilterType = 'ALL' | 'PERSON' | 'PLACE' | 'EVENT' | 'COMMUNITY';
 
 @Component({
     selector: 'app-favorites-list',
@@ -28,6 +28,7 @@ export class FavoritesListComponent implements OnInit {
     people = computed(() => this._favorites().filter(i => i.type === 'PERSON'));
     places = computed(() => this._favorites().filter(i => i.type === 'PLACE'));
     events = computed(() => this._favorites().filter(i => i.type === 'EVENT'));
+    communities = computed(() => this._favorites().filter(i => i.type === 'COMMUNITY'));
     totalCount = computed(() => this._favorites().length);
 
     filteredFavorites = computed(() => {
@@ -41,6 +42,7 @@ export class FavoritesListComponent implements OnInit {
         { value: 'PERSON' as FilterType, labelKey: 'favorites.people', icon: 'person', count: computed(() => this.people().length) },
         { value: 'PLACE' as FilterType, labelKey: 'favorites.places', icon: 'place', count: computed(() => this.places().length) },
         { value: 'EVENT' as FilterType, labelKey: 'favorites.events', icon: 'event', count: computed(() => this.events().length) },
+        { value: 'COMMUNITY' as FilterType, labelKey: 'favorites.communities', icon: 'hub', count: computed(() => this.communities().length) },
     ];
 
     ngOnInit() {
@@ -74,6 +76,7 @@ export class FavoritesListComponent implements OnInit {
             case 'PERSON': return 'person';
             case 'PLACE': return 'place';
             case 'EVENT': return 'event';
+            case 'COMMUNITY': return 'hub';
             default: return 'star';
         }
     }
@@ -83,6 +86,7 @@ export class FavoritesListComponent implements OnInit {
             case 'PERSON': return this.translate.instant('favorites.person');
             case 'PLACE': return this.translate.instant('favorites.place');
             case 'EVENT': return this.translate.instant('favorites.event');
+            case 'COMMUNITY': return this.translate.instant('favorites.community');
             default: return '';
         }
     }
@@ -92,6 +96,7 @@ export class FavoritesListComponent implements OnInit {
             case 'PERSON': return 'person_off';
             case 'PLACE': return 'location_off';
             case 'EVENT': return 'event_busy';
+            case 'COMMUNITY': return 'groups_2';
             default: return 'star_outline';
         }
     }
@@ -101,6 +106,7 @@ export class FavoritesListComponent implements OnInit {
             case 'PERSON': return this.translate.instant('favorites.emptyPerson');
             case 'PLACE': return this.translate.instant('favorites.emptyPlace');
             case 'EVENT': return this.translate.instant('favorites.emptyEvent');
+            case 'COMMUNITY': return this.translate.instant('favorites.emptyCommunity');
             default: return this.translate.instant('favorites.emptyAll');
         }
     }
@@ -110,6 +116,7 @@ export class FavoritesListComponent implements OnInit {
             case 'PERSON': return this.translate.instant('favorites.hintPerson');
             case 'PLACE': return this.translate.instant('favorites.hintPlace');
             case 'EVENT': return this.translate.instant('favorites.hintEvent');
+            case 'COMMUNITY': return this.translate.instant('favorites.hintCommunity');
             default: return this.translate.instant('favorites.hintAll');
         }
     }

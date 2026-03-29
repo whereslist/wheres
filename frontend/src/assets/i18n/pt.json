@@ -117,7 +117,11 @@
       "Announcement": "Anúncios",
       "Activity": "Atividades",
       "Agenda": "Agenda",
-      "Info": "Informações"
+      "Info": "Informações",
+      "Post": "Posts",
+      "Member": "Membros",
+      "Feed": "Feed",
+      "Channel": "Canais"
     },
     "header": {
       "open": "Aberto",
@@ -157,6 +161,7 @@
       "within": "Dentro de",
       "partOf": "Parte de",
       "participants": "participantes",
+      "members": "membros",
       "hideMap": "Ocultar mapa",
       "showMap": "Mostrar mapa",
       "contact": "Contato",
@@ -460,28 +465,35 @@
     "people": "Pessoas",
     "places": "Lugares",
     "events": "Eventos",
+    "communities": "Communities",
     "removeFromFavorites": "Remover dos favoritos",
     "person": "Pessoa",
     "place": "Lugar",
     "event": "Evento",
+    "community": "Community",
     "emptyPerson": "Nenhuma pessoa favorita",
     "emptyPlace": "Nenhum lugar favorito",
     "emptyEvent": "Nenhum evento favorito",
+    "emptyCommunity": "Nenhuma community favorita",
     "emptyAll": "Nenhum favorito ainda",
     "hintPerson": "Favorite pessoas para encontrar seus perfis rapidamente.",
     "hintPlace": "Favorite lugares para acessar suas informações facilmente.",
     "hintEvent": "Favorite eventos para não perder nenhum compromisso.",
+    "hintCommunity": "Favorite communities para acompanhar o que acontece nelas.",
     "hintAll": "Explore perfis e lugares e adicione aos seus favoritos."
   },
   "following": {
     "title": "Seguindo",
-    "description": "Gerencie as pessoas e lugares que você acompanha.",
+    "description": "Gerencie as pessoas, lugares e communities que você acompanha.",
     "people": "Pessoas",
     "places": "Lugares",
+    "communities": "Communities",
     "emptyPerson": "Nenhuma pessoa seguida",
     "hintPerson": "Você ainda não segue nenhuma pessoa.",
     "emptyPlace": "Nenhum lugar seguido",
     "hintPlace": "Você ainda não segue nenhum lugar.",
+    "emptyCommunity": "Nenhuma community seguida",
+    "hintCommunity": "Você ainda não segue nenhuma community.",
     "followingLabel": "Seguindo",
     "unfollow": "Deixar de seguir"
   },
@@ -765,6 +777,7 @@
     "photoError": "Erro ao atualizar a foto",
     "saveSuccess": "Alterações salvas com sucesso!",
     "saveError": "Erro ao salvar alterações",
+    "publishAs": "Escolha em qual perfil este evento pertence:",
     "formInvalid": "Preencha todos os campos obrigatórios",
     "scheduleItemNameRequired": "Cada item do cronograma precisa de um título",
     "name": "Nome do evento",
@@ -790,6 +803,8 @@
     "subtitle": "Escolha o que você deseja criar e compartilhe com o mundo.",
     "place": "Lugar",
     "placeDesc": "Comercial ou não comercial",
+    "community": "Community",
+    "communityDesc": "Reúna pessoas por interesse e movimente a vida local",
     "event": "Evento",
     "eventDesc": "Compartilhe sua agenda",
     "service": "Serviço",
@@ -811,8 +826,114 @@
     "successMessage": "Anúncio criado com sucesso.",
     "errorMessage": "Falha ao criar o anúncio."
   },
+  "community": {
+    "create": {
+      "title": "Criar community",
+      "subtitle": "Crie um espaço vivo para reunir pessoas, conversas e o que acontece ali.",
+      "success": "Community criada com sucesso."
+    },
+    "edit": {
+      "title": "Editar community",
+      "subtitle": "Ajuste a identidade e o funcionamento da sua community.",
+      "loading": "Carregando community...",
+      "success": "Community atualizada com sucesso."
+    },
+    "form": {
+      "alias": "Alias",
+      "aliasHint": "Esse é o identificador único da sua community na URL.",
+      "name": "Nome da community",
+      "description": "Descrição curta",
+      "visibility": "Privacidade",
+      "locationHint": "Contexto de lugar",
+      "about": "Sobre a community",
+      "guidelines": "Regras e combinados",
+      "tags": "Interesses",
+      "tagsPlaceholder": "Adicione interesses ou temas"
+    },
+    "visibility": {
+      "PUBLIC": "Aberta",
+      "REQUEST_TO_JOIN": "Entrada por solicitação",
+      "PRIVATE": "Privada"
+    },
+    "profile": {
+      "liveTitle": "Um espaço vivo da vizinhança",
+      "liveSubtitle": "Conversas, atividades, anúncios e eventos aparecem juntos por aqui.",
+      "happeningNow": "Acontecendo agora",
+      "createdAt": "Criada em"
+    },
+    "membership": {
+      "join": "Entrar",
+      "leave": "Sair",
+      "requestToJoin": "Solicitar entrada",
+      "cancelRequest": "Cancelar pedido",
+      "lockedTitle": "O conteúdo desta community é só para membros",
+      "lockedHint": "Entre na community para acompanhar conversas, eventos, atividades e anúncios.",
+      "pendingHint": "Seu pedido está pendente. Você pode cancelar enquanto aguarda aprovação."
+    },
+    "requests": {
+      "title": "Pedidos de entrada",
+      "loading": "Carregando pedidos...",
+      "requestedAt": "Solicitado em",
+      "approve": "Aprovar",
+      "reject": "Recusar",
+      "empty": "Nenhum pedido pendente."
+    },
+    "feed": {
+      "empty": "Nada aqui ainda. Quando membros postarem, compartilharem eventos ou atividades, tudo aparece no feed.",
+      "loading": "Carregando feed...",
+      "loadMore": "Carregar mais"
+    },
+    "posts": {
+      "composerPlaceholder": "Compartilhe algo com a community...",
+      "publish": "Publicar",
+      "empty": "Nenhum post ainda. Seja a primeira pessoa a compartilhar!",
+      "loading": "Carregando posts...",
+      "loadMore": "Carregar mais",
+      "pin": "Fixar post"
+    },
+    "comments": {
+      "loading": "Carregando comentários...",
+      "empty": "Nenhum comentário ainda.",
+      "placeholder": "Escreva um comentário..."
+    },
+    "members": {
+      "title": "Membros",
+      "loading": "Carregando membros...",
+      "empty": "Nenhum membro ainda.",
+      "promote": "Promover",
+      "demote": "Rebaixar",
+      "remove": "Remover membro"
+    },
+    "roles": {
+      "OWNER": "Dono",
+      "ADMIN": "Admin",
+      "MODERATOR": "Moderador",
+      "MEMBER": "Membro"
+    },
+    "channels": {
+      "loading": "Carregando...",
+      "empty": "Nenhum canal ainda.",
+      "noTopics": "Nenhum tópico ainda. Inicie uma conversa!",
+      "noMessages": "Nenhuma mensagem ainda. Diga algo!",
+      "messages": "mensagens",
+      "channelPlaceholder": "Nome do novo canal...",
+      "topicPlaceholder": "Título do novo tópico...",
+      "messagePlaceholder": "Escreva uma mensagem..."
+    }
+  },
+  "channels": {
+    "thread": {
+      "otherTopics": "Outros tópicos",
+      "startedBy": "Iniciado por"
+    },
+    "messages": {
+      "threadStart": "Este é o início deste tópico. Diga algo!",
+      "placeholder": "Mensagem"
+    }
+  },
   "announcement": {
     "form": {
+      "ownerAlias": "Publicar como",
       "title": "Título",
       "type": "Tipo",
       "description": "Descrição (opcional)",
@@ -859,6 +980,7 @@
       "profilePerson": "Pessoa",
       "profilePlace": "Lugar",
       "profileEvent": "Evento",
+      "profileCommunity": "Community",
       "profileSaveSuccess": "Perfil atualizado.",
       "saveSuccess": "Atualizado com sucesso.",
       "saveError": "Falha ao salvar.",
@@ -1239,6 +1361,7 @@
       "profilePerson": "Perfil pessoal",
       "profilePlace": "Lugar",
       "profileEvent": "Evento",
+      "profileCommunity": "Community",
       "profileSaveSuccess": "Perfil atualizado."
     },
     "category": {
@@ -1371,6 +1494,7 @@
       "profilePerson": "Perfil pessoal",
       "profilePlace": "Lugar",
       "profileEvent": "Evento",
+      "profileCommunity": "Community",
       "profileProfessional": "Perfil profissional",
       "profileSaveSuccess": "Perfil atualizado."
     },
@@ -1745,6 +1869,7 @@
       "back": "Voltar"
     },
     "form": {
+      "ownerAlias": "Publicar como",
       "title": "Título",
       "titlePlaceholder": "Ex: Futebol no parque",
       "description": "Descrição",

@@ -27,6 +27,11 @@
         translate }}</span>
       }
     </div>
+    } @else if (data.membersCount !== undefined) {
+    <div class="profile-stats">
+      <span class="stat-item"><strong>{{ data.membersCount ?? 0 }}</strong> {{ 'profile.face.members' | translate
+        }}</span>
+    </div>
     } @else if (data.followingCount !== undefined) {
     <!-- Persons: followers + following -->
     <div class="profile-stats">

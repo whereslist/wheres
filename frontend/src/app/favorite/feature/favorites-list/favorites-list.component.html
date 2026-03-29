@@ -40,7 +40,8 @@
         <span class="type-label"
           [class.person]="item.type === 'PERSON'"
           [class.place]="item.type === 'PLACE'"
-          [class.event]="item.type === 'EVENT'">
+          [class.event]="item.type === 'EVENT'"
+          [class.community]="item.type === 'COMMUNITY'">
           <mat-icon>{{ getTypeIcon(item.type) }}</mat-icon>
           {{ getTypeLabel(item.type) }}
         </span>

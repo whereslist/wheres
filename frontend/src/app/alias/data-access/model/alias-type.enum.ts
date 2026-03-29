@@ -3,4 +3,5 @@ export enum AliasType {
   Person = "PE",
   Event = "EV",
   ServiceProvider = "SP",
+  Community = "CM",
 }

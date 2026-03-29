@@ -1,5 +1,6 @@
 package com.wheres.api.event.infrastructure.rest;
 
+import com.wheres.api.community.application.service.CommunityAccessService;
 import com.wheres.api.event.application.dto.EventParticipantDTO;
 import com.wheres.api.event.application.dto.EventProfileResponseDTO;
 import com.wheres.api.event.application.dto.NewEventDTO;
@@ -59,6 +60,7 @@ public class EventController {
     private final GetEventParticipantsUseCase getEventParticipantsUseCase;
     private final EventRepository eventRepository;
     private final EventPresenter eventPresenter;
+    private final CommunityAccessService communityAccessService;
 
     public EventController(
             CreateEventUseCase createEventUseCase,
@@ -71,7 +73,8 @@ public class EventController {
             CancelEventParticipationUseCase cancelEventParticipationUseCase,
             GetEventParticipantsUseCase getEventParticipantsUseCase,
             EventRepository eventRepository,
-            EventPresenter eventPresenter) {
+            EventPresenter eventPresenter,
+            CommunityAccessService communityAccessService) {
         this.createEventUseCase = createEventUseCase;
         this.findEventByAliasNameUseCase = findEventByAliasNameUseCase;
         this.findEventsByOwnerUseCase = findEventsByOwnerUseCase;
@@ -83,6 +86,7 @@ public class EventController {
         this.getEventParticipantsUseCase = getEventParticipantsUseCase;
         this.eventRepository = eventRepository;
         this.eventPresenter = eventPresenter;
+        this.communityAccessService = communityAccessService;
     }
 
     @GetMapping("/public/events/by-alias/{aliasName}")
@@ -126,6 +130,7 @@ public class EventController {
             @RequestParam(name = "sort", defaultValue = "newest") String sort) {
 
         Pageable pageable = PageRequest.of(Math.max(0, page), Math.max(1, size));
+        communityAccessService.assertCanViewContent(ownerAlias);
 
         var filter = new EventListingFilter();
         filter.setQ(q);

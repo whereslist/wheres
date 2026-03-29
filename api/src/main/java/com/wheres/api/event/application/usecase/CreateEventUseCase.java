@@ -10,19 +10,26 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.application.usecase.CheckAliasAvailabilityUseCase;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.model.AliasType;
+import com.wheres.api.alias.domain.repository.AliasRepository;
 import com.wheres.api.alias.domain.service.AliasGenerator;
+import com.wheres.api.community.domain.repository.CommunityRepository;
 import com.wheres.api.event.application.dto.NewEventDTO;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.domain.event.EventSavedEvent;
 import com.wheres.api.event.domain.model.EventStatus;
 import com.wheres.api.event.domain.repository.EventRepository;
+import com.wheres.api.person.domain.entity.Person;
+import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.place.domain.repository.PlaceRepository;
+import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepository;
 import com.wheres.api.shared.feature.domain.entity.Profile;
+import com.wheres.api.shared.exception.RecordNotFoundException;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -39,6 +46,10 @@ public class CreateEventUseCase {
     private final AccountGateway accountGateway;
     private final AccountRepository accountRepository;
     private final FindOrCreateAddressUseCase findOrCreateAddressUseCase;
+    private final PersonRepository personRepository;
+    private final AliasRepository aliasRepository;
+    private final ServiceProviderRepository serviceProviderRepository;
+    private final CommunityRepository communityRepository;
 
     public CreateEventUseCase(
             EventRepository eventRepository,
@@ -48,7 +59,11 @@ public class CreateEventUseCase {
             ApplicationEventPublisher eventPublisher,
             AccountGateway accountGateway,
             AccountRepository accountRepository,
-            FindOrCreateAddressUseCase findOrCreateAddressUseCase) {
+            FindOrCreateAddressUseCase findOrCreateAddressUseCase,
+            PersonRepository personRepository,
+            AliasRepository aliasRepository,
+            ServiceProviderRepository serviceProviderRepository,
+            CommunityRepository communityRepository) {
         this.eventRepository = eventRepository;
         this.placeRepository = placeRepository;
         this.checkAliasAvailabilityUseCase = checkAliasAvailabilityUseCase;
@@ -57,6 +72,10 @@ public class CreateEventUseCase {
         this.accountGateway = accountGateway;
         this.accountRepository = accountRepository;
         this.findOrCreateAddressUseCase = findOrCreateAddressUseCase;
+        this.personRepository = personRepository;
+        this.aliasRepository = aliasRepository;
+        this.serviceProviderRepository = serviceProviderRepository;
+        this.communityRepository = communityRepository;
     }
 
     @Transactional
@@ -116,9 +135,12 @@ public class CreateEventUseCase {
             throw new IllegalArgumentException("Selected place does not have valid coordinates");
         }
 
+        Alias ownerAlias = resolveOwnerAlias(dto.ownerAliasName(), ownerAccountId);
+
         var newEvent = Event.builder()
                 .profile(profile)
                 .alias(alias)
+                .ownerAlias(ownerAlias)
                 .ownerAccountId(ownerAccountId)
                 .startDate(dto.startDate())
                 .endDate(dto.endDate())
@@ -141,5 +163,50 @@ public class CreateEventUseCase {
         Event savedEvent = eventRepository.save(newEvent);
         eventPublisher.publishEvent(new EventSavedEvent(savedEvent));
         return savedEvent;
+    }
+
+    private Alias resolveOwnerAlias(String requestedAliasName, UUID accountId) {
+        if (requestedAliasName == null || requestedAliasName.isBlank()) {
+            return personRepository.findByAccountId(accountId)
+                    .map(Person::getAlias)
+                    .orElseThrow(() -> new RecordNotFoundException("person for account " + accountId));
+        }
+
+        Alias alias = aliasRepository.findByAliasName(requestedAliasName)
+                .orElseThrow(() -> new RecordNotFoundException("alias " + requestedAliasName));
+
+        switch (alias.getAliasType()) {
+            case PERSON -> {
+                Person person = personRepository.findByAccountId(accountId)
+                        .orElseThrow(() -> new RecordNotFoundException("person for account " + accountId));
+                if (!Objects.equals(person.getAliasName(), requestedAliasName)) {
+                    throw new IllegalArgumentException("Cannot publish as another person's profile");
+                }
+            }
+            case PLACE -> {
+                Place place = placeRepository.findByAliasName(requestedAliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("place " + requestedAliasName));
+                if (!Objects.equals(place.getPlaceOwnerAccountId(), accountId)) {
+                    throw new IllegalArgumentException("Not authorized to publish as this place");
+                }
+            }
+            case EVENT -> throw new IllegalArgumentException("Events cannot be published under an event alias");
+            case SERVICE_PROVIDER -> {
+                var profile = serviceProviderRepository.findByAliasName(requestedAliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("service provider profile " + requestedAliasName));
+                if (!Objects.equals(profile.getOwnerAccountId(), accountId)) {
+                    throw new IllegalArgumentException("Not authorized to publish as this professional profile");
+                }
+            }
+            case COMMUNITY -> {
+                var community = communityRepository.findByAliasName(requestedAliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("community " + requestedAliasName));
+                if (!Objects.equals(community.getOwnerAccountId(), accountId)) {
+                    throw new IllegalArgumentException("Not authorized to publish as this community");
+                }
+            }
+        }
+
+        return alias;
     }
 }

@@ -4,5 +4,6 @@ public enum TargetType {
     PERSON,
     PLACE,
     EVENT,
-    SERVICE_PROVIDER
+    SERVICE_PROVIDER,
+    COMMUNITY
 }

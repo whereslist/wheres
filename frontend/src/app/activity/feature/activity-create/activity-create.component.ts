@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
+import { Observable, catchError, forkJoin, map, of, throwError } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageConfigModel } from '../../../page/data-access/model/page-config.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
@@ -11,7 +11,10 @@ import { CreateActivityDto, ActivitySchedule } from '../../data-access/model/act
 import { LocationSearchService } from '../../../address/data-access/location-search.service';
 import { CountryService } from '../../../country/data-access/country.service';
 import { RegionService } from '../../../region/data-access/region.service';
-import { of } from 'rxjs';
+import { PersonService } from '../../../person/data-access/person.service';
+import { PlaceService } from '../../../place/data-access/place.service';
+import { EventService } from '../../../event/data-access/event.service';
+import { CommunityApiService } from '../../../community/data-access/community-api.service';
 
 @Component({
     selector: 'app-activity-create',
@@ -27,6 +30,10 @@ export class ActivityCreateComponent {
     private locationSearchService = inject(LocationSearchService);
     private countryService = inject(CountryService);
     private regionService = inject(RegionService);
+    private personService = inject(PersonService);
+    private placeService = inject(PlaceService);
+    private eventService = inject(EventService);
+    private communityApi = inject(CommunityApiService);
     private snackBar = inject(MatSnackBar);
 
     public get pageConfig(): PageConfigModel {
@@ -40,6 +47,19 @@ export class ActivityCreateComponent {
     public get formConfig(): FormConfigModel {
         return {
             fields: [
+                {
+                    name: 'ownerAliasName',
+                    type: 'select',
+                    label: this.translate.instant('activity.form.ownerAlias'),
+                    iconPrefix: 'alternate_email',
+                    appearance: 'fill',
+                    dataSource: {
+                        type: 'remote',
+                        load: () => this.loadOwnerAliasOptions(),
+                    },
+                    trackBy: 'value',
+                    displayBy: 'label',
+                },
                 {
                     name: 'title',
                     type: 'text',
@@ -257,6 +277,7 @@ export class ActivityCreateComponent {
         const dto: CreateActivityDto = {
             title: data.title,
             description: data.description || undefined,
+            ownerAliasName: data.ownerAliasName || undefined,
             schedules: [schedule],
             free: !!data.free,
             price: data.free ? undefined : (parseFloat(data.price) || undefined),
@@ -287,5 +308,48 @@ export class ActivityCreateComponent {
         }
 
         return dto;
+    }
+
+    private loadOwnerAliasOptions(): Observable<Array<{ value: string; label: string }>> {
+        return forkJoin({
+            person: this.personService.getCurrentPerson().pipe(catchError(() => of(null))),
+            places: this.placeService.getPlacesByPlaceOwner().pipe(catchError(() => of([]))),
+            events: this.eventService.getEventsByOwner().pipe(catchError(() => of([]))),
+            communities: this.communityApi.getMine().pipe(catchError(() => of([]))),
+        }).pipe(
+            map(({ person, places, events, communities }) => {
+                const options: Array<{ value: string; label: string }> = [];
+
+                if (person?.aliasName) {
+                    options.push({
+                        value: person.aliasName,
+                        label: `&${person.aliasName} · ${this.translate.instant('announcement.edit.profilePerson')}`
+                    });
+                }
+
+                places.forEach((place: any) => {
+                    options.push({
+                        value: place.aliasName,
+                        label: `${place.profile?.name ?? place.aliasName} · ${this.translate.instant('announcement.edit.profilePlace')}`
+                    });
+                });
+
+                events.forEach((event: any) => {
+                    options.push({
+                        value: event.aliasName,
+                        label: `${event.profile?.name ?? event.aliasName} · ${this.translate.instant('announcement.edit.profileEvent')}`
+                    });
+                });
+
+                communities.forEach((community: any) => {
+                    options.push({
+                        value: community.aliasName,
+                        label: `${community.name ?? community.aliasName} · ${this.translate.instant('announcement.edit.profileCommunity')}`
+                    });
+                });
+
+                return options;
+            })
+        );
     }
 }

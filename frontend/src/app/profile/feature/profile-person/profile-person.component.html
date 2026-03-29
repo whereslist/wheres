@@ -309,7 +309,7 @@
   </div>
 
   @if (posts().length > 0) {
-  <div postsContent class="profile-posts">
+  <div bodyContent class="profile-posts">
     <div class="posts-feed">
       @for (post of posts(); track post.slug) {
       <app-post-card [post]="post" [showAuthor]="false"></app-post-card>

@@ -1,0 +1,13 @@
+@if (isLoading()) {
+  <div class="community-edit-loading">
+    {{ 'community.edit.loading' | translate }}
+  </div>
+} @else if (initialData()) {
+  <app-dynamic-page
+    [pageConfig]="pageConfig"
+    [formConfig]="formConfig"
+    [initialData]="initialData()"
+    [saveData]="saveData"
+    [onSuccess]="onSuccess">
+  </app-dynamic-page>
+}

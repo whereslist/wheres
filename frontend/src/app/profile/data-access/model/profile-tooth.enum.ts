@@ -8,5 +8,8 @@ export enum ProfileTooth {
   Review = 'Review',
   Agenda = 'Agenda',
   Info = 'Info',
-  Post = 'Post'
+  Post = 'Post',
+  Member = 'Member',
+  Feed = 'Feed',
+  Channel = 'Channel'
 }

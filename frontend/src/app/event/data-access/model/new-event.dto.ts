@@ -9,6 +9,7 @@ export interface NewEventDto {
   eventType: EventType;
   capacity?: number;
   externalUrl?: string;
+  ownerAliasName?: string;
   placeId?: string;
   placeAliasName?: string;
   /** Full address from geocoding (when user selects a new address instead of a place) */

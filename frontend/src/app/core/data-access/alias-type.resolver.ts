@@ -30,6 +30,9 @@ export const aliasTypeResolver: ResolveFn<string> = (route, state) => {
         case 'SP':
         case 'SERVICE_PROVIDER':
           return 'SERVICE_PROVIDER';
+        case 'CM':
+        case 'COMMUNITY':
+          return 'COMMUNITY';
         default:
           return String(data.aliasType);
       }

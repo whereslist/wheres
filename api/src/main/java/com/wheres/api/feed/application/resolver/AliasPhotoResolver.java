@@ -1,6 +1,7 @@
 package com.wheres.api.feed.application.resolver;
 
 import com.wheres.api.alias.domain.model.AliasType;
+import com.wheres.api.community.domain.repository.CommunityRepository;
 import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.repository.PlaceRepository;
@@ -22,15 +23,18 @@ public class AliasPhotoResolver {
     private final PlaceRepository placeRepository;
     private final EventRepository eventRepository;
     private final ServiceProviderRepository serviceProviderRepository;
+    private final CommunityRepository communityRepository;
 
     public AliasPhotoResolver(PersonRepository personRepository,
                                PlaceRepository placeRepository,
                                EventRepository eventRepository,
-                               ServiceProviderRepository serviceProviderRepository) {
+                               ServiceProviderRepository serviceProviderRepository,
+                               CommunityRepository communityRepository) {
         this.personRepository = personRepository;
         this.placeRepository  = placeRepository;
         this.eventRepository  = eventRepository;
         this.serviceProviderRepository = serviceProviderRepository;
+        this.communityRepository = communityRepository;
     }
 
     public Optional<String> resolve(String aliasName, AliasType type) {
@@ -40,6 +44,7 @@ public class AliasPhotoResolver {
             case PLACE        -> placeRepository.findPhotoUrlByAliasName(aliasName);
             case EVENT        -> eventRepository.findPhotoUrlByAliasName(aliasName);
             case SERVICE_PROVIDER -> serviceProviderRepository.findPhotoUrlByAliasName(aliasName);
+            case COMMUNITY -> communityRepository.findPhotoUrlByAliasName(aliasName);
         };
     }
 
@@ -78,6 +83,12 @@ public class AliasPhotoResolver {
         Set<String> professionalAliases = byType.getOrDefault(AliasType.SERVICE_PROVIDER, Set.of());
         for (String aliasName : professionalAliases) {
             serviceProviderRepository.findPhotoUrlByAliasName(aliasName)
+                    .ifPresent(url -> result.put(aliasName, url));
+        }
+
+        Set<String> communityAliases = byType.getOrDefault(AliasType.COMMUNITY, Set.of());
+        for (String aliasName : communityAliases) {
+            communityRepository.findPhotoUrlByAliasName(aliasName)
                     .ifPresent(url -> result.put(aliasName, url));
         }
 

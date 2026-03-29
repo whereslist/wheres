@@ -96,6 +96,15 @@
             </button>
             }
 
+            @for (community of availableCommunities(); track community.aliasName) {
+            <button class="profile-option" [class.selected]="selectedOwnerAlias() === community.aliasName"
+                (click)="selectOwnerAlias(community.aliasName)">
+                <mat-icon>hub</mat-icon>
+                <span class="option-name">{{ community.name }}</span>
+                <span class="option-type">{{ 'announcement.edit.profileCommunity' | translate }}</span>
+            </button>
+            }
+
         </div>
         <div class="section-save">
             <button mat-stroked-button color="primary" (click)="saveOwnerAlias()"

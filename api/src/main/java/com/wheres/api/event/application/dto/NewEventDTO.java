@@ -30,6 +30,8 @@ public record NewEventDTO(
 
         String externalUrl,
 
+        String ownerAliasName,
+
         UUID placeId,
 
         String placeAliasName,

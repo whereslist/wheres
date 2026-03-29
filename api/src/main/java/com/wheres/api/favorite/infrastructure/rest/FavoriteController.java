@@ -7,6 +7,7 @@ import com.wheres.api.favorite.infrastructure.presenter.FavoritePresenter;
 import com.wheres.api.favorite.application.dto.FavoriteDTO;
 import com.wheres.api.favorite.application.dto.FavoriteListDTO;
 import com.wheres.api.follow.domain.entity.TargetType;
+import com.wheres.api.community.domain.repository.CommunityRepository;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import com.wheres.api.event.domain.repository.EventRepository;
@@ -32,6 +33,7 @@ public class FavoriteController {
     private final PlaceRepository placeRepository;
     private final EventRepository eventRepository;
     private final ServiceProviderRepository serviceProviderRepository;
+    private final CommunityRepository communityRepository;
 
     public FavoriteController(FavoriteUseCase favoriteUseCase,
                               UnfavoriteUseCase unfavoriteUseCase,
@@ -40,7 +42,8 @@ public class FavoriteController {
                               PersonRepository personRepository,
                               PlaceRepository placeRepository,
                               EventRepository eventRepository,
-                              ServiceProviderRepository serviceProviderRepository) {
+                              ServiceProviderRepository serviceProviderRepository,
+                              CommunityRepository communityRepository) {
         this.favoriteUseCase = favoriteUseCase;
         this.unfavoriteUseCase = unfavoriteUseCase;
         this.listFavoritesUseCase = listFavoritesUseCase;
@@ -49,6 +52,7 @@ public class FavoriteController {
         this.placeRepository = placeRepository;
         this.eventRepository = eventRepository;
         this.serviceProviderRepository = serviceProviderRepository;
+        this.communityRepository = communityRepository;
     }
 
     @PostMapping("/{targetType}/{aliasName}")
@@ -89,6 +93,7 @@ public class FavoriteController {
             case PLACE -> placeRepository.findIdByAliasName(aliasName).orElse(null);
             case EVENT -> eventRepository.findIdByAliasName(aliasName).orElse(null);
             case SERVICE_PROVIDER -> serviceProviderRepository.findByAliasName(aliasName).map(p -> p.getId()).orElse(null);
+            case COMMUNITY -> communityRepository.findByAliasName(aliasName).map(c -> c.getId()).orElse(null);
         };
     }
 }

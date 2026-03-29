@@ -1,0 +1,116 @@
+<div class="thread-page">
+
+  <!-- Breadcrumb header -->
+  <header class="thread-header">
+    <button class="back-btn" (click)="goBackToChannel()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <nav class="thread-breadcrumb">
+      <a [routerLink]="['/', aliasName]" class="breadcrumb-link">{{ aliasName }}</a>
+      <mat-icon class="breadcrumb-sep">chevron_right</mat-icon>
+      <span class="breadcrumb-channel">
+        <mat-icon class="breadcrumb-hash">tag</mat-icon>
+        {{ channel()?.name ?? channelSlug }}
+      </span>
+    </nav>
+
+    <!-- Sibling topics dropdown -->
+    @if (siblingTopics().length > 0) {
+      <button class="siblings-toggle" (click)="showSiblings.set(!showSiblings())">
+        <mat-icon>{{ showSiblings() ? 'expand_less' : 'expand_more' }}</mat-icon>
+        {{ 'channels.thread.otherTopics' | translate }}
+      </button>
+    }
+  </header>
+
+  @if (showSiblings()) {
+    <div class="siblings-dropdown">
+      @for (t of siblingTopics(); track t.slug) {
+        <a class="sibling-item" (click)="navigateToTopic(t.slug)">
+          @if (t.pinned) {
+            <mat-icon class="sibling-pin">push_pin</mat-icon>
+          }
+          <span class="sibling-title">{{ t.title }}</span>
+          <span class="sibling-meta">{{ t.messageCount }} msgs</span>
+        </a>
+      }
+    </div>
+  }
+
+  <!-- Topic title -->
+  <div class="thread-topic-bar">
+    @if (topic()?.pinned) {
+      <mat-icon class="pinned-icon">push_pin</mat-icon>
+    }
+    <h1 class="thread-topic-title">{{ topic()?.title }}</h1>
+    <span class="thread-topic-author">
+      {{ 'channels.thread.startedBy' | translate }}
+      <a [routerLink]="['/', topic()?.authorAliasName]">{{ topic()?.authorAliasName }}</a>
+      &middot;
+      {{ topic()?.createdAt | date:'mediumDate' }}
+    </span>
+  </div>
+
+  <!-- Messages -->
+  <div class="thread-messages">
+    @if (messagesLoading()) {
+      <div class="messages-loading">
+        @for (i of [1,2,3,4]; track i) {
+          <div class="msg-skeleton">
+            <div class="skel-avatar"></div>
+            <div class="skel-body">
+              <div class="skel-line short"></div>
+              <div class="skel-line"></div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      @if (messages().length === 0) {
+        <div class="thread-empty">
+          <mat-icon>chat_bubble_outline</mat-icon>
+          <p>{{ 'channels.messages.threadStart' | translate }}</p>
+        </div>
+      }
+
+      @for (msg of messages(); track msg.id) {
+        <div class="message-row">
+          <div class="msg-avatar-col">
+            @if (msg.authorPhotoUrl) {
+              <img [src]="msg.authorPhotoUrl" [alt]="msg.authorAliasName" class="msg-avatar">
+            } @else {
+              <div class="msg-avatar fallback">
+                <mat-icon>person</mat-icon>
+              </div>
+            }
+          </div>
+          <div class="msg-body">
+            <div class="msg-meta">
+              <a [routerLink]="['/', msg.authorAliasName]" class="msg-author">{{ msg.authorAliasName }}</a>
+              <time class="msg-time">{{ msg.createdAt | date:'short' }}</time>
+            </div>
+            <p class="msg-text">{{ msg.content }}</p>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Composer -->
+  @if (isActiveMember()) {
+    <div class="thread-composer">
+      <input
+        type="text"
+        [ngModel]="newMessageContent()"
+        (ngModelChange)="newMessageContent.set($event)"
+        (keyup.enter)="submitMessage()"
+        [placeholder]="('channels.messages.placeholder' | translate) + ' #' + (channel()?.name ?? '')"
+        maxlength="2000"
+        class="composer-input">
+      <button class="composer-send" (click)="submitMessage()" [disabled]="!newMessageContent().trim()">
+        <mat-icon>send</mat-icon>
+      </button>
+    </div>
+  }
+</div>

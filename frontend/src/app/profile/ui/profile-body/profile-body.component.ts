@@ -1,22 +1,11 @@
-import {Component} from '@angular/core';
-import {MatDividerModule} from "@angular/material/divider";
-import {MatTabsModule} from "@angular/material/tabs";
-import {CommonModule} from "@angular/common";
-
-interface TabConfig {
-  label: string;
-  contentSelector: string;
-}
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-profile-body',
-  imports: [
-    CommonModule,
-    MatTabsModule,
-    MatDividerModule,
-  ],
+  imports: [],
   templateUrl: './profile-body.component.html',
   styleUrl: './profile-body.component.css'
 })
-export class ProfileTabsComponent {
+export class ProfileBodyComponent {
+  @Input() title: string = '';
 }

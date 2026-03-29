@@ -67,12 +67,12 @@
       </button>
       }
 
-      @for (eventItem of availableEvents; track eventItem.aliasName) {
-      <button class="profile-option" [class.selected]="selectedOwnerAlias === eventItem.aliasName"
-        (click)="selectOwnerAlias(eventItem.aliasName)">
-        <mat-icon>event</mat-icon>
-        <span class="option-name">{{ eventItem.profile.name }}</span>
-        <span class="option-type">{{ 'product.edit.profileEvent' | translate }}</span>
+      @for (community of availableCommunities; track community.aliasName) {
+      <button class="profile-option" [class.selected]="selectedOwnerAlias === community.aliasName"
+        (click)="selectOwnerAlias(community.aliasName)">
+        <mat-icon>hub</mat-icon>
+        <span class="option-name">{{ community.name }}</span>
+        <span class="option-type">{{ 'product.edit.profileCommunity' | translate }}</span>
       </button>
       }
 

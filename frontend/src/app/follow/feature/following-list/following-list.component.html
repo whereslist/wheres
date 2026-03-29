@@ -40,17 +40,35 @@
         }
       </div>
     </mat-tab>
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">hub</mat-icon>
+        <span>{{ 'following.communities' | translate }} ({{ communities().length }})</span>
+      </ng-template>
+      <div class="list-grid">
+        @for (community of communities(); track community.aliasName) {
+        <ng-container *ngTemplateOutlet="itemCard; context: { $implicit: community, type: 'community' }"></ng-container>
+        } @empty {
+        <div class="empty-state">
+          <mat-icon class="empty-icon">groups_2</mat-icon>
+          <h3>{{ 'following.emptyCommunity' | translate }}</h3>
+          <p>{{ 'following.hintCommunity' | translate }}</p>
+        </div>
+        }
+      </div>
+    </mat-tab>
   </mat-tab-group>
 </div>
 
 <ng-template #itemCard let-item let-type="type">
-  <div class="follow-card" [class.person-card]="type === 'person'" [class.place-card]="type === 'place'"
+  <div class="follow-card" [class.person-card]="type === 'person'" [class.place-card]="type === 'place'" [class.community-card]="type === 'community'"
     (click)="goToProfile(item)">
     <div class="avatar-wrapper">
       <app-avatar [name]="item.name" [photoUrl]="item.photoUrl" [width]="'56px'" [height]="'56px'">
       </app-avatar>
-      <div class="type-badge" [class.person-badge]="type === 'person'" [class.place-badge]="type === 'place'">
-        <mat-icon>{{ type === 'person' ? 'person' : 'place' }}</mat-icon>
+      <div class="type-badge" [class.person-badge]="type === 'person'" [class.place-badge]="type === 'place'" [class.community-badge]="type === 'community'">
+        <mat-icon>{{ getBadgeIcon(type) }}</mat-icon>
       </div>
     </div>
 
@@ -59,7 +77,7 @@
       <span class="alias">&amp;{{ item.aliasName }}</span>
       @if (item.category) {
       <span class="category">
-        <mat-icon>{{ type === 'person' ? 'emoji_people' : 'category' }}</mat-icon>
+        <mat-icon>{{ getCategoryIcon(type) }}</mat-icon>
         {{ item.category }}
       </span>
       }

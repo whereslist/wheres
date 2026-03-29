@@ -5,6 +5,7 @@ import com.wheres.api.address.application.usecase.FindOrCreateAddressUseCase;
 import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.repository.AliasRepository;
+import com.wheres.api.community.domain.repository.CommunityRepository;
 import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.person.domain.entity.Person;
 import com.wheres.api.person.domain.repository.PersonRepository;
@@ -36,6 +37,7 @@ public class CreateProductUseCase {
     private final PersonRepository personRepository;
     private final AliasRepository aliasRepository;
     private final EventRepository eventRepository;
+    private final CommunityRepository communityRepository;
 
     public CreateProductUseCase(
             ProductRepository productRepository,
@@ -45,7 +47,8 @@ public class CreateProductUseCase {
             FindOrCreateAddressUseCase findOrCreateAddressUseCase,
             PersonRepository personRepository,
             AliasRepository aliasRepository,
-            EventRepository eventRepository) {
+            EventRepository eventRepository,
+            CommunityRepository communityRepository) {
         this.productRepository = productRepository;
         this.accountGateway = accountGateway;
         this.eventPublisher = eventPublisher;
@@ -54,6 +57,7 @@ public class CreateProductUseCase {
         this.personRepository = personRepository;
         this.aliasRepository = aliasRepository;
         this.eventRepository = eventRepository;
+        this.communityRepository = communityRepository;
     }
 
     public Product execute(CreateProductRequestDTO dto) {
@@ -164,6 +168,13 @@ public class CreateProductUseCase {
                         .orElseThrow(() -> new RecordNotFoundException("event " + requestedAliasName));
                 if (!event.getOwnerAccountId().equals(accountId)) {
                     throw new IllegalArgumentException("Not authorized to publish as this event");
+                }
+            }
+            case COMMUNITY -> {
+                var community = communityRepository.findByAliasName(requestedAliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("community " + requestedAliasName));
+                if (!community.getOwnerAccountId().equals(accountId)) {
+                    throw new IllegalArgumentException("Not authorized to publish as this community");
                 }
             }
         }

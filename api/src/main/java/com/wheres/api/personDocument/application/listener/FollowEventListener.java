@@ -79,6 +79,7 @@ public class FollowEventListener {
             case PERSON -> reindexPersonById(targetId);
             case PLACE -> reindexPlaceById(targetId);
             case EVENT -> reindexEventById(targetId);
+            case SERVICE_PROVIDER, COMMUNITY -> { }
         }
     }
 

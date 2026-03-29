@@ -6,6 +6,7 @@ import com.wheres.api.favorite.domain.repository.FavoriteRepository;
 import com.wheres.api.feed.domain.model.FeedContext;
 import com.wheres.api.follow.domain.entity.Follow;
 import com.wheres.api.follow.domain.repository.FollowRepository;
+import com.wheres.api.community.domain.repository.CommunityRepository;
 import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.place.domain.repository.PlaceRepository;
 import org.springframework.stereotype.Service;
@@ -33,17 +34,20 @@ public class FeedContextBuilder {
     private final PersonRepository personRepository;
     private final PlaceRepository placeRepository;
     private final EventRepository eventRepository;
+    private final CommunityRepository communityRepository;
 
     public FeedContextBuilder(FollowRepository followRepository,
                               FavoriteRepository favoriteRepository,
                               PersonRepository personRepository,
                               PlaceRepository placeRepository,
-                              EventRepository eventRepository) {
+                              EventRepository eventRepository,
+                              CommunityRepository communityRepository) {
         this.followRepository = followRepository;
         this.favoriteRepository = favoriteRepository;
         this.personRepository = personRepository;
         this.placeRepository = placeRepository;
         this.eventRepository = eventRepository;
+        this.communityRepository = communityRepository;
     }
 
     public FeedContext build(UUID accountId) {
@@ -69,6 +73,7 @@ public class FeedContextBuilder {
             case "PERSON" -> personRepository.findAliasNameById(targetId);
             case "PLACE"  -> placeRepository.findAliasNameById(targetId);
             case "EVENT"  -> eventRepository.findAliasNameById(targetId);
+            case "COMMUNITY" -> communityRepository.findAliasNameById(targetId);
             default       -> Optional.empty();
         };
     }

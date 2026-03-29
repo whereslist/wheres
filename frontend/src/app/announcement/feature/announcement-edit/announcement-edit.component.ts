@@ -15,8 +15,10 @@ import { FormConfigModel } from '../../../form/data-access/model/form-config.mod
 import { PersonService } from '../../../person/data-access/person.service';
 import { PlaceService } from '../../../place/data-access/place.service';
 import { EventService } from '../../../event/data-access/event.service';
+import { CommunityApiService } from '../../../community/data-access/community-api.service';
 import { PlaceResponse } from '../../../place/data-access/place-response';
 import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
+import { CommunitySummary } from '../../../community/data-access/model/community.model';
 import { Title } from '@angular/platform-browser';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 
@@ -41,6 +43,7 @@ export class AnnouncementEditComponent implements OnInit {
     private personService = inject(PersonService);
     private placeService = inject(PlaceService);
     private eventService = inject(EventService);
+    private communityApi = inject(CommunityApiService);
     private router = inject(Router);
     private route = inject(ActivatedRoute);
     private snackBar = inject(MatSnackBar);
@@ -57,6 +60,7 @@ export class AnnouncementEditComponent implements OnInit {
     personAliasName = signal<string | null>(null);
     availablePlaces = signal<PlaceResponse[]>([]);
     availableEvents = signal<EventProfileResponse[]>([]);
+    availableCommunities = signal<CommunitySummary[]>([]);
     selectedOwnerAlias = signal<string | null>(null);
     isSavingOwnerAlias = signal(false);
 
@@ -87,6 +91,9 @@ export class AnnouncementEditComponent implements OnInit {
         });
         this.eventService.getEventsByOwner().subscribe({
             next: (events) => this.availableEvents.set(events)
+        });
+        this.communityApi.getMine().subscribe({
+            next: (communities) => this.availableCommunities.set(communities)
         });
     }
 

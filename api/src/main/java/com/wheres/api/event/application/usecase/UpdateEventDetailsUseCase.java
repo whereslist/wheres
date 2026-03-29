@@ -4,6 +4,7 @@ import com.wheres.api.account.application.usecase.GetCurrentAccountUseCase;
 import com.wheres.api.alias.application.usecase.ValidateAliasUniquenessUseCase;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.alias.domain.repository.AliasRepository;
+import com.wheres.api.community.domain.repository.CommunityRepository;
 import com.wheres.api.event.application.dto.UpdateEventDetailsRequestDTO;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.domain.event.EventSavedEvent;
@@ -38,6 +39,7 @@ public class UpdateEventDetailsUseCase {
     private final PlaceRepository placeRepository;
     private final AliasRepository aliasRepository;
     private final ServiceProviderRepository serviceProviderRepository;
+    private final CommunityRepository communityRepository;
 
     public UpdateEventDetailsUseCase(
             EventRepository eventRepository,
@@ -47,7 +49,8 @@ public class UpdateEventDetailsUseCase {
             PersonRepository personRepository,
             PlaceRepository placeRepository,
             AliasRepository aliasRepository,
-            ServiceProviderRepository serviceProviderRepository) {
+            ServiceProviderRepository serviceProviderRepository,
+            CommunityRepository communityRepository) {
         this.eventRepository = eventRepository;
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
         this.validateAliasUniquenessUseCase = validateAliasUniquenessUseCase;
@@ -56,6 +59,7 @@ public class UpdateEventDetailsUseCase {
         this.placeRepository = placeRepository;
         this.aliasRepository = aliasRepository;
         this.serviceProviderRepository = serviceProviderRepository;
+        this.communityRepository = communityRepository;
     }
 
     @Transactional
@@ -163,6 +167,13 @@ public class UpdateEventDetailsUseCase {
                         .orElseThrow(() -> new RecordNotFoundException("service provider profile " + aliasName));
                 if (!profProfile.getOwnerAccountId().equals(accountId)) {
                     throw new IllegalArgumentException("Not authorized to publish as this professional profile");
+                }
+            }
+            case COMMUNITY -> {
+                var community = communityRepository.findByAliasName(aliasName)
+                        .orElseThrow(() -> new RecordNotFoundException("community " + aliasName));
+                if (!community.getOwnerAccountId().equals(accountId)) {
+                    throw new IllegalArgumentException("Not authorized to publish as this community");
                 }
             }
         }

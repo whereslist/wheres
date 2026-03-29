@@ -1,6 +1,6 @@
 export interface FeedItemDto {
   slug: string;
-  type: 'PRODUCT' | 'SERVICE' | 'EVENT' | 'PLACE' | 'AGENDA_ITEM' | 'ANNOUNCEMENT' | 'NEIGHBORHOOD_ALERT' | 'POST' | 'ACTIVITY';
+  type: 'PRODUCT' | 'SERVICE' | 'EVENT' | 'PLACE' | 'AGENDA_ITEM' | 'ANNOUNCEMENT' | 'NEIGHBORHOOD_ALERT' | 'POST' | 'ACTIVITY' | 'COMMUNITY_POST';
   title: string;
   subtitle: string | null;
   thumbnailUrl: string | null;

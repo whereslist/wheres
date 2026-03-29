@@ -24,7 +24,11 @@ public enum AliasType {
     /**
      * Represents the alias of a service provider profile.
      */
-    SERVICE_PROVIDER("SP");
+    SERVICE_PROVIDER("SP"),
+    /**
+     * Represents the alias of a community.
+     */
+    COMMUNITY("CM");
 
     private final String value;
 

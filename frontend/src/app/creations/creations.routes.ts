@@ -14,6 +14,7 @@ import { EditServiceProviderComponent } from "../service-provider/feature/edit-s
 import { MyAlertsComponent } from "./feature/my-alerts/my-alerts.component";
 import { AlertEditComponent } from "../neighborhood-alert/feature/alert-edit/alert-edit.component";
 import { MyPostsComponent } from "./feature/my-posts/my-posts.component";
+import { EditCommunityComponent } from "../community/feature/edit-community/edit-community.component";
 
 export const CREATION_ROUTES: Routes = [
   { path: '', title: 'My creations', component: CreationDetailComponent, data: { layout: 'main' } },
@@ -23,6 +24,9 @@ export const CREATION_ROUTES: Routes = [
   { path: 'events/:aliasName', title: 'Edit event', component: UpdateEventComponent, data: { layout: 'main' } },
   {
     path: 'service-providers/:aliasName', title: 'Edit service provider', component: EditServiceProviderComponent, data: { layout: 'main' }
+  },
+  {
+    path: 'communities/:aliasName', title: 'Edit community', component: EditCommunityComponent, data: { layout: 'main' }
   },
   { path: 'items', title: 'Market', component: MyProductsComponent, data: { layout: 'main' } },
   { path: 'items/:slug', title: 'Edit item', component: ProductEditComponent, data: { layout: 'main' } },

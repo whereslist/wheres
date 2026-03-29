@@ -3,7 +3,7 @@ import { ContactInfoDto } from '../../../shared/data-access/contact-info.model';
 
 export type AnnouncementType = 'LOOKING_FOR' | 'OFFERING' | 'LOST_AND_FOUND' | 'NEIGHBORHOOD';
 export type AnnouncementStatus = 'ACTIVE' | 'RESOLVED' | 'EXPIRED';
-export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT';
+export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT' | 'COMMUNITY';
 
 export interface AddressResponseDto {
     id: number;
@@ -59,6 +59,7 @@ export interface CreateAnnouncementDto {
     title: string;
     description?: string;
     announcementType: AnnouncementType;
+    ownerAliasName?: string;
     placeId?: string;
     placeAliasName?: string;
     address?: NewAddressDto;

@@ -221,6 +221,11 @@
   color: #c05621;
 }
 
+.type-label.community {
+  background: #fff7e6;
+  color: #9a5c00;
+}
+
 .unfavorite-btn {
   display: flex;
   align-items: center;

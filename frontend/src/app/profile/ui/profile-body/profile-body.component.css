@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.body-wrapper {
+  padding: 0 16px;
+}
+
+.body-title {
+  display: block;
+  font-size: 1.0rem;
+  font-weight: 600;
+  color: #333;
+  padding: 14px 16px 4px;
+}
+
+.body-content {
+  /* conteúdo projetado — estilos definidos pelo componente pai */
+}

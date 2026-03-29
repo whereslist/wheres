@@ -1,7 +1,7 @@
 export type ActivityStatus = 'ACTIVE' | 'PAUSED' | 'CANCELLED';
 export type SkillLevel = 'ALL' | 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
 export type RecurrenceType = 'WEEKLY' | 'BIWEEKLY' | 'MONTHLY_FIRST' | 'MONTHLY_LAST';
-export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT' | 'SERVICE_PROVIDER';
+export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT' | 'SERVICE_PROVIDER' | 'COMMUNITY';
 
 export interface ActivitySchedule {
   dayOfWeek: number; // 1=Sun..7=Sat (Wheres convention)
