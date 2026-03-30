@@ -24,12 +24,12 @@
     }
   </div>
 
-  <!-- Neck: members horizontal scroll -->
+  <!-- Neck: members horizontal scroll (max 8 + see all) -->
   @if (canViewContent() && members().length > 0) {
     <div neckContent>
       <app-profile-neck [title]="'community.members.title' | translate">
         <div class="members-strip">
-          @for (member of members(); track member.memberId) {
+          @for (member of members().slice(0, 8); track member.memberId) {
             <a class="member-chip" [routerLink]="member.aliasName ? ['/', member.aliasName] : []">
               @if (member.photoUrl) {
                 <img [src]="member.photoUrl" [alt]="member.name" class="member-chip-avatar">
@@ -42,6 +42,14 @@
               @if (member.role === 'OWNER' || member.role === 'ADMIN') {
                 <span class="member-chip-badge" [attr.data-role]="member.role">{{ roleLabel(member.role) }}</span>
               }
+            </a>
+          }
+          @if (members().length > 8) {
+            <a class="member-chip see-all-chip" [routerLink]="['/', aliasName, 'members']">
+              <div class="member-chip-avatar placeholder">
+                <mat-icon>groups</mat-icon>
+              </div>
+              <span class="member-chip-name">{{ 'profile.panel.seeAll' | translate }}</span>
             </a>
           }
         </div>
@@ -273,7 +281,7 @@
           @if (membersLoading()) {
             <p class="members-loading">{{ 'community.members.loading' | translate }}</p>
           } @else {
-            @for (member of members(); track member.memberId) {
+            @for (member of members().slice(0, 10); track member.memberId) {
               <div class="member-card">
                 <div class="member-info">
                   @if (member.photoUrl) {
@@ -321,6 +329,13 @@
             } @empty {
               <p class="members-empty">{{ 'community.members.empty' | translate }}</p>
             }
+          }
+          @if (members().length > 10) {
+            <div class="panel-see-all">
+              <a class="see-all-btn" [routerLink]="['/', aliasName, 'members']">
+                {{ 'profile.panel.seeAll' | translate }} <mat-icon>arrow_forward</mat-icon>
+              </a>
+            </div>
           }
         </section>
       }

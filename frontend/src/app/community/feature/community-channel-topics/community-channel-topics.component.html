@@ -1,0 +1,80 @@
+<div class="topics-page">
+
+  <header class="page-header">
+    <button class="back-btn" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="header-text">
+      <div class="header-title-row">
+        <mat-icon class="header-hash">tag</mat-icon>
+        <h1>{{ channel()?.name ?? channelSlug }}</h1>
+      </div>
+      <nav class="header-breadcrumb">
+        <a [routerLink]="['/', aliasName]">{{ aliasName }}</a>
+        <mat-icon class="bc-sep">chevron_right</mat-icon>
+        <a [routerLink]="['/', aliasName, 'channels']">{{ 'community.channels.pageTitle' | translate }}</a>
+      </nav>
+    </div>
+  </header>
+
+  @if (channel()?.description) {
+    <p class="channel-description">{{ channel()?.description }}</p>
+  }
+
+  @if (isActiveMember()) {
+    <div class="topic-composer">
+      <input
+        type="text"
+        [ngModel]="newTopicTitle()"
+        (ngModelChange)="newTopicTitle.set($event)"
+        (keyup.enter)="submitTopic()"
+        [placeholder]="'community.channels.topicPlaceholder' | translate"
+        maxlength="120"
+        class="composer-input">
+      <button class="composer-btn" (click)="submitTopic()" [disabled]="!newTopicTitle().trim()">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+  }
+
+  <div class="topics-list">
+    @if (topicsLoading() && topics().length === 0) {
+      <div class="page-loading">{{ 'community.channels.loading' | translate }}</div>
+    } @else {
+      @for (topic of topics(); track topic.slug) {
+        <div class="topic-row" (click)="openTopic(topic.slug)">
+          <div class="topic-main">
+            <div class="topic-title-row">
+              @if (topic.pinned) {
+                <mat-icon class="pin-icon">push_pin</mat-icon>
+              }
+              <strong class="topic-title">{{ topic.title }}</strong>
+            </div>
+            <div class="topic-meta">
+              @if (topic.authorPhotoUrl) {
+                <img [src]="topic.authorPhotoUrl" [alt]="topic.authorAliasName" class="topic-author-avatar">
+              }
+              <span class="topic-author">{{ topic.authorAliasName }}</span>
+              <span class="meta-dot">&middot;</span>
+              <span>{{ topic.messageCount }} {{ 'community.channels.messages' | translate }}</span>
+              <span class="meta-dot">&middot;</span>
+              <span>{{ topic.lastActivityAt | date:'short' }}</span>
+            </div>
+          </div>
+          <mat-icon class="topic-arrow">chevron_right</mat-icon>
+        </div>
+      } @empty {
+        <div class="page-empty">
+          <mat-icon>topic</mat-icon>
+          <p>{{ 'community.channels.noTopics' | translate }}</p>
+        </div>
+      }
+      @if (hasMore()) {
+        <button class="load-more-btn" (click)="loadMore()" [disabled]="topicsLoading()">
+          {{ topicsLoading() ? ('loadingMore' | translate) : ('loadMore' | translate) }}
+        </button>
+      }
+    }
+  </div>
+
+</div>

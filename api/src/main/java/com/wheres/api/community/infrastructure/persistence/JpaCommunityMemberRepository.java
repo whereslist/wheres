@@ -3,6 +3,8 @@ package com.wheres.api.community.infrastructure.persistence;
 import com.wheres.api.community.domain.entity.CommunityMember;
 import com.wheres.api.community.domain.model.CommunityMemberStatus;
 import com.wheres.api.community.domain.repository.CommunityMemberRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -44,6 +46,12 @@ public class JpaCommunityMemberRepository implements CommunityMemberRepository {
                 .stream()
                 .map(this::toDomain)
                 .toList();
+    }
+
+    @Override
+    public Page<CommunityMember> findByCommunityIdAndStatus(UUID communityId, CommunityMemberStatus status, Pageable pageable) {
+        return springDataRepository.findByCommunityIdAndStatusOrderByCreatedAtAsc(communityId, status, pageable)
+                .map(this::toDomain);
     }
 
     @Override

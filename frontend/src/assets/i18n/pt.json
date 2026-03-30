@@ -836,7 +836,12 @@
       "title": "Editar community",
       "subtitle": "Ajuste a identidade e o funcionamento da sua community.",
       "loading": "Carregando community...",
-      "success": "Community atualizada com sucesso."
+      "success": "Community atualizada com sucesso.",
+      "notFound": "Community não encontrada.",
+      "sectionIdentity": "Identidade",
+      "sectionPrivacy": "Privacidade",
+      "sectionAbout": "Sobre & Regras",
+      "sectionDetails": "Localização & Interesses"
     },
     "form": {
       "alias": "Alias",
@@ -898,6 +903,7 @@
     },
     "members": {
       "title": "Membros",
+      "count": "membros",
       "loading": "Carregando membros...",
       "empty": "Nenhum membro ainda.",
       "promote": "Promover",
@@ -911,6 +917,8 @@
       "MEMBER": "Membro"
     },
     "channels": {
+      "pageTitle": "Canais",
+      "topics": "tópicos",
       "loading": "Carregando...",
       "empty": "Nenhum canal ainda.",
       "noTopics": "Nenhum tópico ainda. Inicie uma conversa!",

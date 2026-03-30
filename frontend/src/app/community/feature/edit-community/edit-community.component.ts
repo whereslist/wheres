@@ -1,19 +1,26 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
-import { PageConfigModel } from '../../../page/data-access/model/page-config.model';
-import { DynamicPageComponent } from '../../../page/ui/dynamic-page/dynamic-page.component';
+import { Observable, tap } from 'rxjs';
+import { EditSectionComponent } from '../../../shared/ui/edit-section/edit-section.component';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { CommunityApiService } from '../../data-access/community-api.service';
 import { CommunityProfileResponse, UpdateCommunityDto } from '../../data-access/model/community.model';
+import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
 
 @Component({
   selector: 'app-edit-community',
-  imports: [DynamicPageComponent, TranslateModule],
+  imports: [
+    EditSectionComponent,
+    MatProgressSpinnerModule,
+    MatIconModule,
+    MatButtonModule,
+    TranslateModule,
+  ],
   templateUrl: './edit-community.component.html',
   styleUrl: './edit-community.component.css'
 })
@@ -25,9 +32,9 @@ export class EditCommunityComponent implements OnInit {
   private readonly snackBar = inject(MatSnackBar);
   private readonly translate = inject(TranslateService);
 
-  currentAliasName = '';
+  community = signal<CommunityProfileResponse | null>(null);
   isLoading = signal(true);
-  initialData = signal<any | null>(null);
+  private currentAliasName = '';
 
   ngOnInit(): void {
     this.currentAliasName = this.route.snapshot.paramMap.get('aliasName') ?? '';
@@ -38,25 +45,24 @@ export class EditCommunityComponent implements OnInit {
 
     this.communityApi.getByAliasName(this.currentAliasName).subscribe({
       next: (community) => {
-        this.initialData.set(this.toFormData(community));
+        this.community.set(community);
         this.isLoading.set(false);
       },
       error: () => {
         this.isLoading.set(false);
+        this.snackBar.open(this.translate.instant('community.edit.notFound'), 'Ok', { duration: 3000 });
         this.navigationService.back();
       }
     });
   }
 
-  get pageConfig(): PageConfigModel {
-    return {
-      type: 'details',
-      title: this.translate.instant('community.edit.title'),
-      description: this.translate.instant('community.edit.subtitle'),
-    };
+  onBack(): void {
+    this.navigationService.back();
   }
 
-  get formConfig(): FormConfigModel {
+  // ── Section: Identity ────────────────────────────────────────────────────
+
+  get identityFormConfig(): FormConfigModel {
     return {
       fields: [
         {
@@ -65,11 +71,12 @@ export class EditCommunityComponent implements OnInit {
           label: this.translate.instant('community.form.alias'),
           appearance: 'fill',
           textPrefix: '&',
+          hintText: this.translate.instant('community.form.aliasHint'),
           validators: [
             { type: 'required' },
             { type: 'minLength', value: 3 },
             { type: 'maxLength', value: 30 },
-            { type: 'pattern', value: '^[\\\\p{L}\\\\p{N}_\\\\-.]+$' }
+            { type: 'pattern', value: '^[a-zA-Z0-9_\\-.]+$' }
           ],
         },
         {
@@ -92,6 +99,41 @@ export class EditCommunityComponent implements OnInit {
           validators: [{ type: 'maxLength', value: 150 }],
           hintNumber: 150,
         },
+      ]
+    };
+  }
+
+  get identityData() {
+    const c = this.community();
+    if (!c) return undefined;
+    return {
+      aliasName: c.aliasName,
+      name: c.profile.name,
+      description: c.profile.description ?? '',
+    };
+  }
+
+  saveIdentity = (data: any): Observable<any> => {
+    const dto: UpdateCommunityDto = {
+      aliasName: data.aliasName?.trim(),
+      name: data.name?.trim(),
+      description: data.description?.trim() || undefined,
+    };
+    return this.communityApi.update(this.currentAliasName, dto).pipe(
+      tap(updated => {
+        this.community.set(updated);
+        if (updated.aliasName !== this.currentAliasName) {
+          this.currentAliasName = updated.aliasName;
+        }
+      })
+    );
+  };
+
+  // ── Section: Privacy ─────────────────────────────────────────────────────
+
+  get privacyFormConfig(): FormConfigModel {
+    return {
+      fields: [
         {
           name: 'visibility',
           type: 'toggle-group',
@@ -102,14 +144,28 @@ export class EditCommunityComponent implements OnInit {
             { value: 'PRIVATE', label: this.translate.instant('community.visibility.PRIVATE') },
           ]
         },
-        {
-          name: 'locationHint',
-          type: 'text',
-          label: this.translate.instant('community.form.locationHint'),
-          appearance: 'fill',
-          validators: [{ type: 'maxLength', value: 120 }],
-          hintNumber: 120,
-        },
+      ]
+    };
+  }
+
+  get privacyData() {
+    const c = this.community();
+    if (!c) return undefined;
+    return { visibility: c.visibility };
+  }
+
+  savePrivacy = (data: any): Observable<any> => {
+    const dto: UpdateCommunityDto = { visibility: data.visibility };
+    return this.communityApi.update(this.currentAliasName, dto).pipe(
+      tap(updated => this.community.set(updated))
+    );
+  };
+
+  // ── Section: About ───────────────────────────────────────────────────────
+
+  get aboutFormConfig(): FormConfigModel {
+    return {
+      fields: [
         {
           name: 'about',
           type: 'textarea',
@@ -128,55 +184,76 @@ export class EditCommunityComponent implements OnInit {
           validators: [{ type: 'maxLength', value: 1000 }],
           hintNumber: 1000,
         },
+      ]
+    };
+  }
+
+  get aboutData() {
+    const c = this.community();
+    if (!c) return undefined;
+    return {
+      about: c.about ?? '',
+      guidelines: c.guidelines ?? '',
+    };
+  }
+
+  saveAbout = (data: any): Observable<any> => {
+    const dto: UpdateCommunityDto = {
+      about: data.about?.trim() || undefined,
+      guidelines: data.guidelines?.trim() || undefined,
+    };
+    return this.communityApi.update(this.currentAliasName, dto).pipe(
+      tap(updated => this.community.set(updated))
+    );
+  };
+
+  // ── Section: Location & Tags ─────────────────────────────────────────────
+
+  get detailsFormConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'locationHint',
+          type: 'text',
+          label: this.translate.instant('community.form.locationHint'),
+          appearance: 'fill',
+          iconPrefix: 'place',
+          validators: [{ type: 'maxLength', value: 120 }],
+          hintNumber: 120,
+        },
         {
           name: 'tags',
           type: 'chip-list',
           label: this.translate.instant('community.form.tags'),
           appearance: 'fill',
           placeholder: this.translate.instant('community.form.tagsPlaceholder'),
-        }
+        },
       ]
     };
   }
 
-  saveData = (data: any): Observable<any> => {
-    const dto: UpdateCommunityDto = {
-      aliasName: data.aliasName?.trim(),
-      name: data.name?.trim(),
-      description: data.description?.trim() || undefined,
-      about: data.about?.trim() || undefined,
-      guidelines: data.guidelines?.trim() || undefined,
-      locationHint: data.locationHint?.trim() || undefined,
-      visibility: data.visibility ?? 'PUBLIC',
-      tags: Array.isArray(data.tags) ? data.tags : []
+  get detailsData() {
+    const c = this.community();
+    if (!c) return undefined;
+    return {
+      locationHint: c.locationHint ?? '',
+      tags: c.tags ?? [],
     };
+  }
 
+  saveDetails = (data: any): Observable<any> => {
+    const dto: UpdateCommunityDto = {
+      locationHint: data.locationHint?.trim() || undefined,
+      tags: Array.isArray(data.tags) ? data.tags : [],
+    };
     return this.communityApi.update(this.currentAliasName, dto).pipe(
-      tap((response: CommunityProfileResponse) => {
-        const previousAlias = this.currentAliasName;
-        this.currentAliasName = response.aliasName;
-        this.initialData.set(this.toFormData(response));
-        if (previousAlias !== response.aliasName) {
-          this.navigationService.navigate('/my-creations', 'communities', response.aliasName);
-        }
-      })
+      tap(updated => this.community.set(updated))
     );
   };
 
-  onSuccess = () => {
+  // ── Common success ────────────────────────────────────────────────────────
+
+  onSectionSuccess = () => {
     this.snackBar.open(this.translate.instant('community.edit.success'), 'Ok', { duration: 3000 });
   };
-
-  private toFormData(community: CommunityProfileResponse): any {
-    return {
-      aliasName: community.aliasName,
-      name: community.profile.name,
-      description: community.profile.description ?? '',
-      visibility: community.visibility,
-      locationHint: community.locationHint ?? '',
-      about: community.about ?? '',
-      guidelines: community.guidelines ?? '',
-      tags: community.tags ?? [],
-    };
-  }
 }

@@ -47,7 +47,7 @@ export class CreateCommunityComponent {
             { type: 'required' },
             { type: 'minLength', value: 3 },
             { type: 'maxLength', value: 30 },
-            { type: 'pattern', value: '^[\\\\p{L}\\\\p{N}_\\\\-.]+$' }
+            { type: 'pattern', value: '^[a-zA-Z0-9_\\-.]+$' }
           ],
           asyncValidators: [{ type: 'aliasAvailable' }]
         },

@@ -1,0 +1,49 @@
+<div class="listing-page">
+
+  <header class="listing-header">
+    <button class="back-btn" (click)="goBack()" type="button" [title]="'common.back' | translate">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="listing-header-text">
+      <h1>{{ 'community.members.title' | translate }}</h1>
+      @if (entityName()) {
+        <span class="listing-entity-name">{{ entityName() }}</span>
+      }
+      @if (totalElements() > 0) {
+        <span class="listing-count">{{ totalElements() }} {{ 'community.members.count' | translate }}</span>
+      }
+    </div>
+  </header>
+
+  <div class="listing-items">
+    @if (isLoading() && items().length === 0) {
+      <div class="listing-loading">{{ 'community.members.loading' | translate }}</div>
+    } @else if (items().length === 0) {
+      <div class="listing-empty">{{ 'community.members.empty' | translate }}</div>
+    } @else {
+      @for (member of items(); track member.memberId) {
+        <a class="member-row" [routerLink]="member.aliasName ? ['/', member.aliasName] : []">
+          @if (member.photoUrl) {
+            <img [src]="member.photoUrl" [alt]="member.name" class="member-avatar">
+          } @else {
+            <div class="member-avatar placeholder">
+              <mat-icon>person</mat-icon>
+            </div>
+          }
+          <div class="member-info">
+            <span class="member-name">{{ member.name }}</span>
+            @if (member.role !== 'MEMBER') {
+              <span class="member-badge" [attr.data-role]="member.role">{{ roleLabel(member.role) }}</span>
+            }
+          </div>
+        </a>
+      }
+      @if (hasMore()) {
+        <button class="load-more-btn" (click)="loadMore()" [disabled]="isLoading()">
+          {{ isLoading() ? ('loadingMore' | translate) : ('loadMore' | translate) }}
+        </button>
+      }
+    }
+  </div>
+
+</div>

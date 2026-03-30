@@ -20,6 +20,8 @@ import com.wheres.api.community.application.usecase.RemoveMemberUseCase;
 import com.wheres.api.community.application.usecase.UpdateCommunityUseCase;
 import com.wheres.api.community.application.usecase.UpdateMemberRoleUseCase;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -128,6 +130,14 @@ public class CommunityController {
     @GetMapping("/public/communities/{aliasName}/members")
     public ResponseEntity<List<CommunityMemberDTO>> getMembers(@PathVariable String aliasName) {
         return ResponseEntity.ok(listCommunityMembersUseCase.execute(aliasName));
+    }
+
+    @GetMapping("/public/communities/{aliasName}/members/page")
+    public ResponseEntity<Page<CommunityMemberDTO>> getMembersPaged(
+            @PathVariable String aliasName,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ResponseEntity.ok(listCommunityMembersUseCase.execute(aliasName, PageRequest.of(page, size)));
     }
 
     @PatchMapping("/communities/{aliasName}/members/{memberId}/role")

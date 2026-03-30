@@ -1,0 +1,38 @@
+<div class="channels-page">
+
+  <header class="page-header">
+    <button class="back-btn" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="header-text">
+      <h1>{{ 'community.channels.pageTitle' | translate }}</h1>
+      <a class="header-alias" [routerLink]="['/', aliasName]">{{ aliasName }}</a>
+    </div>
+  </header>
+
+  <div class="channels-list">
+    @if (loading()) {
+      <div class="page-loading">{{ 'community.channels.loading' | translate }}</div>
+    } @else {
+      @for (channel of channels(); track channel.slug) {
+        <div class="channel-row" (click)="selectChannel(channel.slug)">
+          <mat-icon class="channel-hash">tag</mat-icon>
+          <div class="channel-info">
+            <strong class="channel-name">{{ channel.name }}</strong>
+            @if (channel.description) {
+              <span class="channel-desc">{{ channel.description }}</span>
+            }
+          </div>
+          <span class="channel-count">{{ channel.topicCount }} {{ 'community.channels.topics' | translate }}</span>
+          <mat-icon class="channel-arrow">chevron_right</mat-icon>
+        </div>
+      } @empty {
+        <div class="page-empty">
+          <mat-icon>forum</mat-icon>
+          <p>{{ 'community.channels.empty' | translate }}</p>
+        </div>
+      }
+    }
+  </div>
+
+</div>

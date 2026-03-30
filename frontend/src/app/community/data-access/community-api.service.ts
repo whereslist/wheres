@@ -16,6 +16,7 @@ import {
   TopicResponse,
   UpdateCommunityDto
 } from './model/community.model';
+import { PageModel } from '../../shared/data-access/page.model';
 
 @Injectable({ providedIn: 'root' })
 export class CommunityApiService {
@@ -62,6 +63,11 @@ export class CommunityApiService {
   // v2: Members
   getMembers(aliasName: string): Observable<CommunityMember[]> {
     return this.http.get<CommunityMember[]>(`${this.url}/public/communities/${aliasName}/members`);
+  }
+
+  getMembersPaged(aliasName: string, page = 0, size = 20): Observable<PageModel<CommunityMember>> {
+    const params = new HttpParams().set('page', page).set('size', size);
+    return this.http.get<PageModel<CommunityMember>>(`${this.url}/public/communities/${aliasName}/members/page`, { params });
   }
 
   updateMemberRole(aliasName: string, memberId: string, role: string): Observable<void> {

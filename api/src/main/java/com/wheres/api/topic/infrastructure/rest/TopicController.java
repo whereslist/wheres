@@ -1,13 +1,13 @@
 package com.wheres.api.topic.infrastructure.rest;
 
-import com.wheres.api.person.domain.repository.PersonRepository;
 import com.wheres.api.topic.application.dto.CreateTopicRequestDTO;
 import com.wheres.api.topic.application.dto.TopicResponseDTO;
 import com.wheres.api.topic.application.usecase.CreateTopicUseCase;
 import com.wheres.api.topic.application.usecase.ListTopicsUseCase;
 import com.wheres.api.topic.application.usecase.TogglePinTopicUseCase;
 import com.wheres.api.topic.domain.entity.Topic;
-import com.wheres.api.upload.domain.gateway.StorageGateway;
+import com.wheres.api.topic.infrastructure.presenter.TopicPresenter;
+import com.wheres.api.person.domain.repository.PersonRepository;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -15,7 +15,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.Duration;
 import java.util.Map;
 
 @RestController
@@ -25,20 +24,20 @@ public class TopicController {
     private final ListTopicsUseCase listTopicsUseCase;
     private final CreateTopicUseCase createTopicUseCase;
     private final TogglePinTopicUseCase togglePinTopicUseCase;
+    private final TopicPresenter topicPresenter;
     private final PersonRepository personRepository;
-    private final StorageGateway storageGateway;
 
     public TopicController(
             ListTopicsUseCase listTopicsUseCase,
             CreateTopicUseCase createTopicUseCase,
             TogglePinTopicUseCase togglePinTopicUseCase,
-            PersonRepository personRepository,
-            StorageGateway storageGateway) {
+            TopicPresenter topicPresenter,
+            PersonRepository personRepository) {
         this.listTopicsUseCase = listTopicsUseCase;
         this.createTopicUseCase = createTopicUseCase;
         this.togglePinTopicUseCase = togglePinTopicUseCase;
+        this.topicPresenter = topicPresenter;
         this.personRepository = personRepository;
-        this.storageGateway = storageGateway;
     }
 
     @GetMapping("/public/channels/{channelSlug}/topics")
@@ -46,7 +45,8 @@ public class TopicController {
             @PathVariable String channelSlug,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
-        return ResponseEntity.ok(listTopicsUseCase.execute(channelSlug, PageRequest.of(page, size)));
+        var result = listTopicsUseCase.execute(channelSlug, PageRequest.of(page, size));
+        return ResponseEntity.ok(topicPresenter.toResponsePage(result.topics(), result.photoMap()));
     }
 
     @PostMapping("/channels/{channelSlug}/topics")
@@ -54,17 +54,11 @@ public class TopicController {
             @PathVariable String channelSlug,
             @Valid @RequestBody CreateTopicRequestDTO dto) {
         Topic topic = createTopicUseCase.execute(channelSlug, dto);
-        String photoUrl = personRepository.findByAccountId(topic.getAuthorAccountId())
+        String rawPhotoUrl = personRepository.findByAccountId(topic.getAuthorAccountId())
                 .map(p -> p.getPhotoUrl())
                 .orElse(null);
-        if (photoUrl != null && !photoUrl.isBlank()
-                && !photoUrl.startsWith("http://") && !photoUrl.startsWith("https://")) {
-            photoUrl = storageGateway.generateTemporaryAccessUrl(photoUrl, Duration.ofMinutes(5));
-        }
-        return ResponseEntity.status(HttpStatus.CREATED).body(new TopicResponseDTO(
-                topic.getSlug(), topic.getTitle(), topic.getAuthorAliasName(),
-                photoUrl, topic.isPinned(), topic.getMessageCount(),
-                topic.getLastActivityAt(), topic.getCreatedAt()));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(topicPresenter.toResponseDTO(topic, rawPhotoUrl));
     }
 
     @PostMapping("/topics/{topicSlug}/pin")

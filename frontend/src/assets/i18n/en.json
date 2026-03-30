@@ -834,7 +834,12 @@
       "title": "Edit community",
       "subtitle": "Adjust your community identity and how it works.",
       "loading": "Loading community...",
-      "success": "Community updated successfully."
+      "success": "Community updated successfully.",
+      "notFound": "Community not found.",
+      "sectionIdentity": "Identity",
+      "sectionPrivacy": "Privacy",
+      "sectionAbout": "About & Rules",
+      "sectionDetails": "Location & Interests"
     },
     "form": {
       "alias": "Alias",
@@ -896,6 +901,7 @@
     },
     "members": {
       "title": "Members",
+      "count": "members",
       "loading": "Loading members...",
       "empty": "No members yet.",
       "promote": "Promote",
@@ -909,6 +915,8 @@
       "MEMBER": "Member"
     },
     "channels": {
+      "pageTitle": "Channels",
+      "topics": "topics",
       "loading": "Loading...",
       "empty": "No channels yet.",
       "noTopics": "No topics yet. Start a conversation!",

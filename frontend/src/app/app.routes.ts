@@ -192,6 +192,24 @@ export const APP_ROUTES: Routes = [
     data: { isPublic: true, layout: 'main' }
   },
   {
+    path: ':aliasName/channels/:channelSlug', title: 'Channel',
+    loadComponent: () => import('./community/feature/community-channel-topics/community-channel-topics.component').then(m => m.CommunityChannelTopicsComponent),
+    canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: ':aliasName/channels', title: 'Channels',
+    loadComponent: () => import('./community/feature/community-channels-list/community-channels-list.component').then(m => m.CommunityChannelsListComponent),
+    canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: ':aliasName/members', title: 'Members',
+    loadComponent: () => import('./community/feature/community-members-page/community-members-page.component').then(m => m.CommunityMembersPageComponent),
+    canActivate: [authGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
     path: ':aliasName', title: 'Profile', component: ProfileOperatorComponent, canActivate: [authGuard],
     resolve: {
       aliasType: aliasTypeResolver
