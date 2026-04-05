@@ -3,19 +3,19 @@
   <mat-form-field [appearance]="field.appearance ?? 'outline'" class="chip-input-field">
     <mat-chip-grid #chipGrid>
       @for (chip of chips; track chip) {
-        <mat-chip-row (removed)="remove(chip)">
-          {{ chip }}
-          <button matChipRemove>
-            <mat-icon>cancel</mat-icon>
-          </button>
-        </mat-chip-row>
+      <mat-chip-row (removed)="remove(chip)">
+        {{ chip }}
+        <button matChipRemove>
+          <mat-icon>cancel</mat-icon>
+        </button>
+      </mat-chip-row>
       }
     </mat-chip-grid>
-    <input
-      [placeholder]="field.placeholder ?? 'Adicionar...'"
-      [matChipInputFor]="chipGrid"
-      [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-      (matChipInputTokenEnd)="add($event)"
-    />
+    <input [placeholder]="field.placeholder ?? 'Adicionar...'" [disabled]="hasReachedMaxItems"
+      [matChipInputFor]="chipGrid" [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+      (matChipInputTokenEnd)="add($event)" />
+    @if (maxItems !== null) {
+    <mat-hint align="end">{{ chips.length }} / {{ maxItems }}</mat-hint>
+    }
   </mat-form-field>
 </div>

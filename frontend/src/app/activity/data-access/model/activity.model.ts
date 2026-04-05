@@ -13,6 +13,7 @@ export interface ActivitySchedule {
 export interface ActivityAddressResponse {
   id: number;
   formattedAddress: string;
+  displayAddress?: string;
   latitude: number;
   longitude: number;
   number: string | null;

@@ -5,24 +5,24 @@
   </h3>
 
   @if (existingPlaceName || existingAddressFormatted) {
-    <div class="current-address">
-      <mat-icon>place</mat-icon>
-      <div>
-        @if (existingPlaceName) {
-          <strong>{{ existingPlaceName }}</strong>
-        }
-        @if (existingAddressFormatted) {
-          <span>{{ existingAddressFormatted }}</span>
-        }
-      </div>
+  <div class="current-address">
+    <mat-icon>place</mat-icon>
+    <div>
+      @if (existingPlaceName) {
+      <strong>{{ existingPlaceName }}</strong>
+      }
+      @if (existingAddressFormatted) {
+      <span>{{ existingAddressFormatted }}</span>
+      }
     </div>
+  </div>
   }
 
   <p class="section-hint">
     @if (searchMode === 'unified') {
-      {{ 'editAddress.hintUnified' | translate }}
+    {{ 'editAddress.hintUnified' | translate }}
     } @else {
-      {{ 'editAddress.hintGeocoding' | translate }}
+    {{ 'editAddress.hintGeocoding' | translate }}
     }
   </p>
 
@@ -34,7 +34,7 @@
     <mat-autocomplete #countryAuto="matAutocomplete" [displayWith]="displayCountry"
       (optionSelected)="onCountrySelected($event.option.value)">
       @for (country of filteredCountries$ | async; track country.countryCode) {
-        <mat-option [value]="country">{{ country.name }}</mat-option>
+      <mat-option [value]="country">{{ country.name }}</mat-option>
       }
     </mat-autocomplete>
     <mat-icon matPrefix>flag</mat-icon>
@@ -48,7 +48,7 @@
     <mat-autocomplete #regionAuto="matAutocomplete" [displayWith]="displayRegion"
       (optionSelected)="onRegionSelected($event.option.value)">
       @for (region of filteredRegions$ | async; track region.regionShortCode) {
-        <mat-option [value]="region">{{ region.name }}</mat-option>
+      <mat-option [value]="region">{{ region.name }}</mat-option>
       }
     </mat-autocomplete>
     <mat-icon matPrefix>map</mat-icon>
@@ -57,22 +57,21 @@
   <!-- Location Search -->
   <mat-form-field appearance="outline" class="full-width">
     <mat-label>{{ 'editAddress.searchLocation' | translate }}</mat-label>
-    <input matInput [formControl]="locationControl" [matAutocomplete]="locationAuto"
-      (input)="onLocationInput($event)"
+    <input matInput [formControl]="locationControl" [matAutocomplete]="locationAuto" (input)="onLocationInput($event)"
       [placeholder]="'editAddress.searchPlaceholder' | translate" />
     <mat-autocomplete #locationAuto="matAutocomplete" [displayWith]="displayLocation"
       (optionSelected)="onLocationSelected($event.option.value)">
       @for (item of suggestions$ | async; track item.fullAddress) {
-        <mat-option [value]="item">
-          <div class="location-option">
-            @if (isLocationResult(item) && item.isPlace) {
-              <mat-icon>store</mat-icon>
-            } @else {
-              <mat-icon>place</mat-icon>
-            }
-            <span>{{ item.fullAddress }}</span>
-          </div>
-        </mat-option>
+      <mat-option [value]="item">
+        <div class="location-option">
+          @if (isLocationResult(item) && item.isPlace) {
+          <mat-icon>store</mat-icon>
+          } @else {
+          <mat-icon>place</mat-icon>
+          }
+          <span>{{ item.fullAddress }}</span>
+        </div>
+      </mat-option>
       }
     </mat-autocomplete>
     <mat-icon matPrefix>search</mat-icon>
@@ -94,10 +93,19 @@
   </div>
   }
 
-  <!-- Formatted address override -->
-  @if (selectedResult) {
+  <!-- Display address override -->
+  @if (!isDisplayAddressEditing && !existingAddress?.displayAddress) {
+  <div class="map-toggle-row">
+    <button mat-stroked-button type="button" (click)="enableDisplayAddressEditing()">
+      <mat-icon>edit_location</mat-icon>
+      Edit display address
+    </button>
+  </div>
+  }
+
+  @if (isDisplayAddressEditing || existingAddress?.displayAddress) {
   <mat-form-field appearance="outline" class="full-width">
-    <mat-label>{{ 'editAddress.formattedAddress' | translate }}</mat-label>
+    <mat-label>Display address</mat-label>
     <input matInput [formControl]="formattedAddressControl"
       [placeholder]="'editAddress.formattedAddressPlaceholder' | translate" />
     <mat-icon matPrefix>edit_location</mat-icon>
@@ -108,11 +116,11 @@
   <!-- Save Button -->
   <div class="section-save">
     <button mat-stroked-button color="primary" type="button"
-      [disabled]="!selectedResult || isSaving" (click)="save()">
+      [disabled]="(!selectedResult && !existingAddress) || isSaving" (click)="save()">
       @if (isSaving) {
-        <mat-icon class="spin">sync</mat-icon>
+      <mat-icon class="spin">sync</mat-icon>
       } @else {
-        <mat-icon>save</mat-icon>
+      <mat-icon>save</mat-icon>
       }
       {{ 'editAddress.save' | translate }}
     </button>

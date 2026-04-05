@@ -47,7 +47,7 @@ export class ServiceCreateComponent {
           name: 'title',
           type: 'text',
           label: this.translate.instant('service.form.title'),
-          iconPrefix: 'explore_outlined',
+          iconPrefix: 'room_service',
           appearance: 'fill',
           validators: [{ type: 'required' }, { type: 'maxLength', value: 100 }],
           hintNumber: 100,

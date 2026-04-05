@@ -1,6 +1,7 @@
 package com.wheres.api.shared.config;
 
 import com.wheres.api.account.domain.entity.Account;
+import com.wheres.api.account.domain.model.Role;
 import com.wheres.api.account.domain.repository.AccountRepository;
 import com.wheres.api.accountPreference.domain.entity.AccountPreference;
 import com.wheres.api.accountSecurityDetail.domain.entity.AccountSecurityDetail;
@@ -134,6 +135,15 @@ public class DevDataInitializer implements CommandLineRunner {
                 LocalDate.of(1984, 11, 22), Gender.FEMALE, brazilNationality, englishLanguage,
                 "Former spy. Current Avenger. I have red in my ledger; I'd like to wipe it out.");
 
+        // System bot account — owns all auto-imported data (Overture, Eventbrite, etc.)
+        created += createIfNotExists("charlotte@wheres.app", "123456", "Charlotte", "Wheres", "charlotte",
+                LocalDate.of(2000, 1, 1), Gender.FEMALE, brazilNationality, portugueseLanguage,
+                "Official Wheres bot. I automatically discover and import places, events, and services for your neighborhood.");
+
+        // Grant ROLE_ADMIN to johndoe and charlotte for dev dashboard access
+        grantAdminIfNeeded("johndoe@email.com");
+        grantAdminIfNeeded("charlotte@wheres.app");
+
         if (created > 0) {
             logger.info("Created {} new test user(s)", created);
         } else {
@@ -216,5 +226,15 @@ public class DevDataInitializer implements CommandLineRunner {
         // handle bulk indexing after all test users are created, avoiding redundant ES operations
 
         return savedAccount;
+    }
+
+    private void grantAdminIfNeeded(String email) {
+        accountRepository.findByUsername(email).ifPresent(account -> {
+            if (!account.getRoles().contains(Role.ROLE_ADMIN)) {
+                account.addRole(Role.ROLE_ADMIN);
+                accountRepository.save(account);
+                logger.info("Granted ROLE_ADMIN to {}", email);
+            }
+        });
     }
 }

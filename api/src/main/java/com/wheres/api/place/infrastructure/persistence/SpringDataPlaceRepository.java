@@ -78,6 +78,14 @@ public interface SpringDataPlaceRepository extends JpaRepository<PlaceEntity, UU
             @Param("radiusKm") double radiusKm,
             Pageable pageable);
 
+    @Query("SELECT p FROM PlaceEntity p WHERE p.websiteUrl IS NOT NULL AND p.id NOT IN :excludeIds")
+    List<PlaceEntity> findWithWebsiteUrlExcluding(
+            @Param("excludeIds") Collection<UUID> excludeIds,
+            Pageable pageable);
+
+    @Query("SELECT p FROM PlaceEntity p WHERE p.websiteUrl IS NOT NULL")
+    List<PlaceEntity> findAllWithWebsiteUrl(Pageable pageable);
+
     /**
      * Finds places within a bounding box (for map viewport).
      */

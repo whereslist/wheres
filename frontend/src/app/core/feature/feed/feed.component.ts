@@ -27,7 +27,7 @@ const SECTION_META: Record<string, { icon: string; color: string; route: string 
   'trending': { icon: 'trending_up', color: '#f57c00', route: null },
   'local_favorites': { icon: 'favorite', color: '#c62828', route: '/places' },
   'EVENT': { icon: 'event', color: '#7b1fa2', route: '/events' },
-  'SERVICE': { icon: 'explore_outlined', color: '#4a90e2', route: '/services' },
+  'SERVICE': { icon: 'room_service', color: '#4a90e2', route: '/services' },
   'PRODUCT': { icon: 'inventory_2', color: '#f57c00', route: '/market' },
   'ANNOUNCEMENT': { icon: 'campaign', color: '#e67e22', route: '/announcements' },
   'ACTIVITY': { icon: 'event_repeat', color: '#f99c57', route: null },
@@ -90,12 +90,12 @@ export class FeedComponent implements OnInit {
   /** Navigate a discovery item based on its type */
   navigateDiscoveryItem(item: FeedItemDto): void {
     switch (item.type) {
-      case 'ACTIVITY': this.router.navigate(['/act', item.slug]); break;
+      case 'ACTIVITY': this.router.navigate(['/activities', item.slug]); break;
       case 'EVENT': this.router.navigate(['/', item.slug]); break;
       case 'PLACE': this.router.navigate(['/', item.slug]); break;
-      case 'PRODUCT': this.router.navigate(['/p', item.slug]); break;
-      case 'SERVICE': this.router.navigate(['/s', item.slug]); break;
-      case 'ANNOUNCEMENT': this.router.navigate(['/a', item.slug]); break;
+      case 'PRODUCT': this.router.navigate(['/items', item.slug]); break;
+      case 'SERVICE': this.router.navigate(['/services', item.slug]); break;
+      case 'ANNOUNCEMENT': this.router.navigate(['/announcements', item.slug]); break;
       default: this.router.navigate(['/', item.slug]); break;
     }
   }
@@ -114,7 +114,7 @@ export class FeedComponent implements OnInit {
       case 'EVENT': return 'event';
       case 'PLACE': return 'storefront';
       case 'PRODUCT': return 'inventory_2';
-      case 'SERVICE': return 'explore';
+      case 'SERVICE': return 'local_activity';
       default: return 'circle';
     }
   }

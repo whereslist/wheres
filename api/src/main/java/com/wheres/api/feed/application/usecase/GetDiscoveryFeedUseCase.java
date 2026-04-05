@@ -95,15 +95,17 @@ public class GetDiscoveryFeedUseCase {
 
         // Activities
         for (Activity a : activities) {
-            if (a.isHappeningNow(DEFAULT_TZ)) {
+            ZoneId activityTimezone = resolveActivityTimezone(a);
+            if (a.isHappeningNow(activityTimezone)) {
                 nowItems.add(activityToFeedItem(a, photos, "happening_now",
                         getMessage("discovery.happening_now")));
             } else if (a.getNextOccurrence() != null) {
-                ZonedDateTime next = a.getNextOccurrence().atZone(DEFAULT_TZ);
-                if (isLaterToday(next, now)) {
+                ZonedDateTime next = a.getNextOccurrence().atZone(activityTimezone);
+                ZonedDateTime activityNow = ZonedDateTime.now(activityTimezone);
+                if (isLaterToday(next, activityNow)) {
                     String detail = getMessage("discovery.starts_at", formatTime(next));
                     laterTodayItems.add(activityToFeedItem(a, photos, "later_today", detail));
-                } else if (isThisWeek(next, now)) {
+                } else if (isThisWeek(next, activityNow)) {
                     String detail = getMessage("discovery.on_day", formatDayTime(next));
                     thisWeekItems.add(activityToFeedItem(a, photos, "this_week", detail));
                 }
@@ -228,5 +230,17 @@ public class GetDiscoveryFeedUseCase {
         } catch (Exception e) {
             return key;
         }
+    }
+
+    private ZoneId resolveActivityTimezone(Activity activity) {
+        try {
+            var addr = activity.getEffectiveAddress();
+            if (addr != null && addr.getStreet() != null
+                    && addr.getStreet().getCity() != null
+                    && addr.getStreet().getCity().getTimeZone() != null) {
+                return ZoneId.of(addr.getStreet().getCity().getTimeZone().getTimeZone());
+            }
+        } catch (Exception ignored) {}
+        return ZoneId.systemDefault();
     }
 }

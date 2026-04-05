@@ -61,7 +61,7 @@
     @case (ProfileTooth.Activity) {
     <app-profile-panel-loader [panelType]="ProfileTooth.Activity" [fetchDataFn]="fetchActivitiesFn">
       <ng-template #item let-activity>
-        <div class="activity-tooth-card" [routerLink]="['/a', activity.slug]">
+        <div class="activity-tooth-card" [routerLink]="['/announcements', activity.slug]">
           <div class="activity-tooth-title">{{ activity.title }}</div>
           @if (activity.addressFormatted) {
           <span class="activity-tooth-place">{{ activity.addressFormatted }}</span>
@@ -106,6 +106,22 @@
       <div class="info-row">
         <span>{{ profileState.data()!.addressFormatted }}</span>
       </div>
+      }
+      @if (profileState.data()?.contactInfo?.phones?.length) {
+      @for (phone of profileState.data()!.contactInfo!.phones; track phone) {
+      <div class="info-row">
+        <mat-icon class="info-icon">phone</mat-icon>
+        <a class="info-link" [href]="'tel:' + phone">{{ phone }}</a>
+      </div>
+      }
+      }
+      @if (profileState.data()?.contactInfo?.emails?.length) {
+      @for (email of profileState.data()!.contactInfo!.emails; track email) {
+      <div class="info-row">
+        <mat-icon class="info-icon">mail</mat-icon>
+        <a class="info-link" [href]="'mailto:' + email">{{ email }}</a>
+      </div>
+      }
       }
     </div>
     }

@@ -5,7 +5,8 @@
 
     @if (profileState.isLoggedIn() && !profileState.isCurrentUser()) {
     <div class="interest-area">
-      <button class="interest-btn" [class.interested]="profileState.isConfirmed()" (click)="profileState.confirmButtonAction()">
+      <button class="interest-btn" [class.interested]="profileState.isConfirmed()"
+        (click)="profileState.confirmButtonAction()">
         <mat-icon>{{ profileState.isConfirmed() ? 'favorite' : 'favorite_border' }}</mat-icon>
         {{ profileState.confirmButtonText() }}
       </button>
@@ -58,7 +59,7 @@
     @case (ProfileTooth.Activity) {
     <app-profile-panel-loader [panelType]="ProfileTooth.Activity" [fetchDataFn]="fetchActivitiesFn">
       <ng-template #item let-activity>
-        <div class="activity-tooth-card" [routerLink]="['/a', activity.slug]">
+        <div class="activity-tooth-card" [routerLink]="['/announcements', activity.slug]">
           <div class="activity-tooth-title">{{ activity.title }}</div>
           @if (activity.addressFormatted) {
           <span class="activity-tooth-place">{{ activity.addressFormatted }}</span>

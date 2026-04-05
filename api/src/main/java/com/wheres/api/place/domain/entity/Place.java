@@ -4,6 +4,7 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.alias.domain.entity.Alias;
 import com.wheres.api.category.domain.entity.Category;
 import com.wheres.api.city.domain.entity.City;
+import com.wheres.api.ingestion.domain.model.DataSource;
 import com.wheres.api.openingHour.domain.entity.ClosedDay;
 import com.wheres.api.openingHour.domain.entity.OpeningHour;
 import com.wheres.api.openingHour.domain.entity.WeeklyOpeningHours;
@@ -43,6 +44,12 @@ public class Place {
 
     /** Optional long-form description written by the place owner (shown in the Info tab). */
     private String about;
+
+    /** Null for user-created places; set for auto-imported data. */
+    private DataSource dataSource;
+
+    /** Website URL (populated from external data sources like Overture Maps). */
+    private String websiteUrl;
 
     /**
      * Optional parent place (e.g., a food truck inside a mall, a store in a shopping center)

@@ -4,6 +4,7 @@
     "people": "Pessoas",
     "places": "Lugares",
     "events": "Eventos",
+    "activities": "Atividades",
     "services": "Serviços",
     "profile": "Perfil",
     "settings": "Configurações",
@@ -341,6 +342,14 @@
       "explore": "Descubra eventos na vizinhança",
       "useSearch": "Use a busca acima para encontrar eventos"
     },
+    "activities": {
+      "placeholder": "Buscar atividades...",
+      "searching": "Buscando atividades...",
+      "found": "atividades encontradas",
+      "noResults": "Nenhuma atividade encontrada para",
+      "explore": "Descubra atividades na vizinhança",
+      "useSearch": "Use a busca acima para encontrar atividades"
+    },
     "persons": {
       "placeholder": "Buscar pessoas...",
       "searching": "Buscando pessoas...",
@@ -386,6 +395,7 @@
       "all": "Todos",
       "places": "Lugares",
       "events": "Eventos",
+      "activities": "Atividades",
       "people": "Pessoas",
       "products": "Mercado",
       "services": "Serviços",
@@ -449,6 +459,7 @@
       "type": {
         "place": "Lugar",
         "event": "Evento",
+        "activity": "Atividade",
         "person": "Pessoa",
         "product": "Item",
         "service": "Serviço",
@@ -1581,6 +1592,7 @@
       "AGENDA_ITEM": "adicionou à sua agenda",
       "NEIGHBORHOOD_ALERT": "emitiu um alerta",
       "POST": "publicou",
+      "COMMUNITY_POST": "publicou na comunidade",
       "ACTIVITY": "organiza uma atividade"
     },
     "view": {
@@ -1592,6 +1604,7 @@
       "AGENDA_ITEM": "Ver detalhes",
       "NEIGHBORHOOD_ALERT": "Ver alerta",
       "POST": "Ver post",
+      "COMMUNITY_POST": "Ver post",
       "ACTIVITY": "Ver atividade"
     },
     "section": {
@@ -1790,6 +1803,7 @@
       "sectionCategory": "Categoria",
       "sectionExperience": "Experiência e Idiomas",
       "sectionAvailability": "Disponibilidade",
+      "startingPrice": "A partir de",
       "addPhoto": "Adicionar foto",
       "photoSuccess": "Foto adicionada.",
       "photoRemoved": "Foto removida.",
@@ -1801,6 +1815,7 @@
       "description": "Descrição curta",
       "about": "Sobre você",
       "tags": "Especialidades",
+      "startingPrice": "A partir de",
       "location": "Localização",
       "locationPlaceholder": "Digite como este local deve aparecer para a vizinhança",
       "selectValidLocation": "Digite como a localização deve aparecer e selecione um ponto no mapa.",

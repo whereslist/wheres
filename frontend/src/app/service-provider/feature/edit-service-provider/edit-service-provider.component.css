@@ -1,10 +1,10 @@
-.edit-container {
-  max-width: 700px;
+.edit-page {
+  max-width: 600px;
   margin: 0 auto;
   padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 24px;
 }
 
 .loading {
@@ -13,17 +13,22 @@
   padding: 48px;
 }
 
-.page-header {
+.edit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 4px;
 }
 
-.page-header h2 {
-  font-size: 1.1rem;
-  font-weight: 600;
+.header-left h1 {
   margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
 }
 
 /* ── Gallery ───────────────────────────────────────── */
@@ -62,7 +67,7 @@
   font-size: 18px;
   line-height: 1;
   cursor: grab;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 .drag-handle mat-icon {
@@ -110,4 +115,10 @@
 
 .hidden-file-input {
   display: none;
+}
+
+@media (max-width: 480px) {
+  .edit-page {
+    padding: 12px;
+  }
 }

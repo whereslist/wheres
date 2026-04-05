@@ -158,10 +158,12 @@
 }
 
 .see-all-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   margin-top: 16px;
+  width: 100%;
   padding: 8px 16px;
   border: 1.5px solid #c98e35;
   border-radius: 20px;
@@ -171,6 +173,7 @@
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
+  box-sizing: border-box;
 }
 
 /* Requests */
@@ -1015,4 +1018,3 @@ a.member-name:hover {
   width: 32px;
   height: 32px;
 }
-

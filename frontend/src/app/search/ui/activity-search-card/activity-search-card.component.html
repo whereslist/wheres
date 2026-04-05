@@ -1,0 +1,40 @@
+<app-search-card-base [result]="result" [compact]="compact" [showPreviewButton]="showPreview"
+    [entityColor]="activityColor" [showEntityBadge]="showEntityBadge" (cardClick)="onCardClick($event)"
+    (previewClick)="onPreviewClick($event)">
+
+    <div card-details class="activity-details">
+        <div class="activity-quick-info">
+
+            @if (nextOccurrence) {
+            <span class="activity-date-badge">
+                <mat-icon>schedule</mat-icon>
+                {{ formatDate(nextOccurrence) }}
+            </span>
+            }
+        </div>
+
+        @if (placeName || address) {
+        <div class="activity-location">
+            <mat-icon>place</mat-icon>
+            <span>{{ placeName || address }}</span>
+        </div>
+        }
+
+        @if (tags?.length) {
+        <div class="activity-tags">
+            @for (tag of tags!.slice(0, 3); track tag) {
+            <span class="activity-tag">#{{ tag }}</span>
+            }
+        </div>
+        }
+    </div>
+
+    <div card-expanded-details class="activity-expanded">
+        @if (nextOccurrence) {
+        <div class="expanded-info-item">
+            <mat-icon>event_available</mat-icon>
+            <span>{{ formatDate(nextOccurrence) }}</span>
+        </div>
+        }
+    </div>
+</app-search-card-base>

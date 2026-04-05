@@ -7,400 +7,395 @@
     </div>
 
     @if (profileState.data()?.locationHint) {
-      <div class="community-meta">
-        <mat-icon>place</mat-icon>
-        <span>{{ profileState.data()?.locationHint }}</span>
-      </div>
+    <div class="community-meta">
+      <mat-icon>place</mat-icon>
+      <span>{{ profileState.data()?.locationHint }}</span>
+    </div>
     }
 
     @if (!canViewContent()) {
-      <div class="community-locked">
-        <mat-icon>lock</mat-icon>
-        <div>
-          <strong>{{ 'community.membership.lockedTitle' | translate }}</strong>
-          <span>{{ membershipHint() }}</span>
-        </div>
+    <div class="community-locked">
+      <mat-icon>lock</mat-icon>
+      <div>
+        <strong>{{ 'community.membership.lockedTitle' | translate }}</strong>
+        <span>{{ membershipHint() }}</span>
       </div>
+    </div>
     }
   </div>
 
   <!-- Neck: members horizontal scroll (max 8 + see all) -->
   @if (canViewContent() && members().length > 0) {
-    <div neckContent>
-      <app-profile-neck [title]="'community.members.title' | translate">
-        <div class="members-strip">
-          @for (member of members().slice(0, 8); track member.memberId) {
-            <a class="member-chip" [routerLink]="member.aliasName ? ['/', member.aliasName] : []">
-              @if (member.photoUrl) {
-                <img [src]="member.photoUrl" [alt]="member.name" class="member-chip-avatar">
-              } @else {
-                <div class="member-chip-avatar placeholder">
-                  <mat-icon>person</mat-icon>
-                </div>
-              }
-              <span class="member-chip-name">{{ member.name }}</span>
-              @if (member.role === 'OWNER' || member.role === 'ADMIN') {
-                <span class="member-chip-badge" [attr.data-role]="member.role">{{ roleLabel(member.role) }}</span>
-              }
-            </a>
+  <div neckContent>
+    <app-profile-neck [title]="'community.members.title' | translate">
+      <div class="members-strip">
+        @for (member of members().slice(0, 8); track member.memberId) {
+        <a class="member-chip" [routerLink]="member.aliasName ? ['/', member.aliasName] : []">
+          @if (member.photoUrl) {
+          <img [src]="member.photoUrl" [alt]="member.name" class="member-chip-avatar">
+          } @else {
+          <div class="member-chip-avatar placeholder">
+            <mat-icon>person</mat-icon>
+          </div>
           }
-          @if (members().length > 8) {
-            <a class="member-chip see-all-chip" [routerLink]="['/', aliasName, 'members']">
-              <div class="member-chip-avatar placeholder">
-                <mat-icon>groups</mat-icon>
-              </div>
-              <span class="member-chip-name">{{ 'profile.panel.seeAll' | translate }}</span>
-            </a>
+          <span class="member-chip-name">{{ member.name }}</span>
+          @if (member.role === 'OWNER' || member.role === 'ADMIN') {
+          <span class="member-chip-badge" [attr.data-role]="member.role">{{ roleLabel(member.role) }}</span>
           }
-        </div>
-      </app-profile-neck>
-    </div>
+        </a>
+        }
+        @if (members().length > 8) {
+        <a class="member-chip see-all-chip" [routerLink]="['/', aliasName, 'members']">
+          <div class="member-chip-avatar placeholder">
+            <mat-icon>groups</mat-icon>
+          </div>
+          <span class="member-chip-name">{{ 'profile.panel.seeAll' | translate }}</span>
+        </a>
+        }
+      </div>
+    </app-profile-neck>
+  </div>
   }
 
   <!-- Body: post composer + unified feed -->
   @if (canViewContent()) {
-    <div bodyContent>
-      <app-profile-body>
+  <div bodyContent>
+    <app-profile-body>
 
-        @if (isActiveMember()) {
-          <div class="post-composer">
-            <textarea
-              [ngModel]="newPostContent()"
-              (ngModelChange)="newPostContent.set($event)"
-              [placeholder]="'community.posts.composerPlaceholder' | translate"
-              rows="3"
-              maxlength="2000"></textarea>
-            <button class="post-submit" (click)="submitPost()" [disabled]="!newPostContent().trim()">
-              <mat-icon>send</mat-icon>
-              {{ 'community.posts.publish' | translate }}
-            </button>
-          </div>
-        }
+      @if (isActiveMember()) {
+      <div class="post-composer">
+        <textarea [ngModel]="newPostContent()" (ngModelChange)="newPostContent.set($event)"
+          [placeholder]="'community.posts.composerPlaceholder' | translate" rows="3" maxlength="2000"></textarea>
+        <button class="post-submit" (click)="submitPost()" [disabled]="!newPostContent().trim()">
+          <mat-icon>send</mat-icon>
+          {{ 'community.posts.publish' | translate }}
+        </button>
+      </div>
+      }
 
-        @if (feedItems().length === 0 && !feedLoading()) {
-          <div class="feed-empty">
-            <mat-icon>dynamic_feed</mat-icon>
-            <p>{{ 'community.feed.empty' | translate }}</p>
-          </div>
-        }
+      @if (feedItems().length === 0 && !feedLoading()) {
+      <div class="feed-empty">
+        <mat-icon>dynamic_feed</mat-icon>
+        <p>{{ 'community.feed.empty' | translate }}</p>
+      </div>
+      }
 
-        @for (item of feedItems(); track item.slug) {
-          <app-feed-item-card [item]="item"></app-feed-item-card>
-        }
+      @for (item of feedItems(); track item.slug) {
+      <app-feed-item-card [item]="item"></app-feed-item-card>
+      }
 
-        @if (feedLoading()) {
-          <p class="feed-loading">{{ 'community.feed.loading' | translate }}</p>
-        }
+      @if (feedLoading()) {
+      <p class="feed-loading">{{ 'community.feed.loading' | translate }}</p>
+      }
 
-        @if (feedHasMore() && !feedLoading() && feedItems().length > 0) {
-          <button class="load-more-btn" (click)="loadMoreFeed()">
-            {{ 'community.feed.loadMore' | translate }}
-          </button>
-        }
+      @if (feedHasMore() && !feedLoading() && feedItems().length > 0) {
+      <button class="load-more-btn" (click)="loadMoreFeed()">
+        {{ 'community.feed.loadMore' | translate }}
+      </button>
+      }
 
-      </app-profile-body>
-    </div>
+    </app-profile-body>
+  </div>
   }
 
   <div panelContent>
     @if (!canViewContent()) {
-      <section class="community-info">
-        <div class="community-block">
-          <h3>{{ 'community.membership.lockedTitle' | translate }}</h3>
-          <p>{{ membershipHint() }}</p>
-        </div>
+    <section class="community-info">
+      <div class="community-block">
+        <h3>{{ 'community.membership.lockedTitle' | translate }}</h3>
+        <p>{{ membershipHint() }}</p>
+      </div>
 
-        @if (profileState.data()?.about) {
-          <div class="community-block">
-            <h3>{{ 'community.form.about' | translate }}</h3>
-            <p>{{ profileState.data()?.about }}</p>
-          </div>
-        }
-      </section>
+      @if (profileState.data()?.about) {
+      <div class="community-block">
+        <h3>{{ 'community.form.about' | translate }}</h3>
+        <p>{{ profileState.data()?.about }}</p>
+      </div>
+      }
+    </section>
     } @else {
     @switch (profileState.activePanel()) {
 
-      @case (ProfileTooth.Channel) {
-        <section class="channels-panel">
+    @case (ProfileTooth.Channel) {
+    <section class="channels-panel">
 
-          <!-- Level 2: Topic list inside a channel -->
-          @if (activeChannelSlug()) {
-            <div class="thread-header">
-              <button class="back-btn" (click)="backToChannels()">
-                <mat-icon>arrow_back</mat-icon>
-              </button>
-              <mat-icon class="header-hash">tag</mat-icon>
-              <span class="thread-title">{{ activeChannelSlug() }}</span>
-            </div>
+      <!-- Level 2: Topic list inside a channel -->
+      @if (activeChannelSlug()) {
+      <div class="thread-header">
+        <button class="back-btn" (click)="backToChannels()">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <mat-icon class="header-hash">tag</mat-icon>
+        <span class="thread-title">{{ activeChannelSlug() }}</span>
+      </div>
 
-            @if (isActiveMember()) {
-              <div class="inline-composer">
-                <input
-                  type="text"
-                  [ngModel]="newTopicTitle()"
-                  (ngModelChange)="newTopicTitle.set($event)"
-                  (keyup.enter)="submitTopic()"
-                  [placeholder]="'community.channels.topicPlaceholder' | translate"
-                  maxlength="120">
-                <button class="send-btn" (click)="submitTopic()" [disabled]="!newTopicTitle().trim()">
-                  <mat-icon>add</mat-icon>
-                </button>
-              </div>
-            }
+      @if (isActiveMember()) {
+      <div class="inline-composer">
+        <input type="text" [ngModel]="newTopicTitle()" (ngModelChange)="newTopicTitle.set($event)"
+          (keyup.enter)="submitTopic()" [placeholder]="'community.channels.topicPlaceholder' | translate"
+          maxlength="120">
+        <button class="send-btn" (click)="submitTopic()" [disabled]="!newTopicTitle().trim()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+      }
 
-            @if (topicsLoading()) {
-              <p class="panel-loading">{{ 'community.channels.loading' | translate }}</p>
-            } @else {
-              @for (topic of topics(); track topic.slug) {
-                <div class="topic-card" (click)="openTopic(topic.slug)">
-                  <div class="topic-head">
-                    @if (topic.pinned) {
-                      <mat-icon class="pin-icon">push_pin</mat-icon>
-                    }
-                    <strong class="topic-title">{{ topic.title }}</strong>
-                  </div>
-                  <div class="topic-meta">
-                    <span>{{ topic.authorAliasName }}</span>
-                    <span>&middot;</span>
-                    <span>{{ topic.messageCount }} {{ 'community.channels.messages' | translate }}</span>
-                    <span>&middot;</span>
-                    <span>{{ topic.lastActivityAt | date:'short' }}</span>
-                  </div>
-                  @if ((isOwner() || isAdmin())) {
-                    <button class="pin-topic-btn" (click)="togglePinTopic(topic.slug); $event.stopPropagation()">
-                      <mat-icon>push_pin</mat-icon>
-                    </button>
-                  }
-                </div>
-              } @empty {
-                <div class="panel-empty">
-                  <mat-icon>topic</mat-icon>
-                  <p>{{ 'community.channels.noTopics' | translate }}</p>
-                </div>
-              }
-            }
-
-          <!-- Level 1: Channel list -->
-          } @else {
-
-            @if ((isOwner() || isAdmin())) {
-              <div class="inline-composer">
-                <input
-                  type="text"
-                  [ngModel]="newTopicTitle()"
-                  (ngModelChange)="newTopicTitle.set($event)"
-                  (keyup.enter)="createChannel()"
-                  [placeholder]="'community.channels.channelPlaceholder' | translate"
-                  maxlength="60">
-                <button class="send-btn" (click)="createChannel()" [disabled]="!newTopicTitle().trim()">
-                  <mat-icon>add</mat-icon>
-                </button>
-              </div>
-            }
-
-            @if (channelsLoading()) {
-              <p class="panel-loading">{{ 'community.channels.loading' | translate }}</p>
-            } @else {
-              @for (channel of channels(); track channel.slug) {
-                <div class="channel-card" (click)="selectChannel(channel.slug)">
-                  <div class="channel-info">
-                    <mat-icon>tag</mat-icon>
-                    <div>
-                      <strong class="channel-name">{{ channel.name }}</strong>
-                      @if (channel.description) {
-                        <span class="channel-desc">{{ channel.description }}</span>
-                      }
-                    </div>
-                  </div>
-                  <div class="channel-right">
-                    <span class="channel-count">{{ channel.topicCount }}</span>
-                    @if ((isOwner() || isAdmin()) && !channel.isDefault) {
-                      <button class="delete-channel-btn" (click)="deleteChannel(channel.slug); $event.stopPropagation()">
-                        <mat-icon>close</mat-icon>
-                      </button>
-                    }
-                  </div>
-                </div>
-              } @empty {
-                <div class="panel-empty">
-                  <mat-icon>forum</mat-icon>
-                  <p>{{ 'community.channels.empty' | translate }}</p>
-                </div>
-              }
-            }
+      @if (topicsLoading()) {
+      <p class="panel-loading">{{ 'community.channels.loading' | translate }}</p>
+      } @else {
+      @for (topic of topics(); track topic.slug) {
+      <div class="topic-card" (click)="openTopic(topic.slug)">
+        <div class="topic-head">
+          @if (topic.pinned) {
+          <mat-icon class="pin-icon">push_pin</mat-icon>
           }
-        </section>
+          <strong class="topic-title">{{ topic.title }}</strong>
+        </div>
+        <div class="topic-meta">
+          <span>{{ topic.authorAliasName }}</span>
+          <span>&middot;</span>
+          <span>{{ topic.messageCount }} {{ 'community.channels.messages' | translate }}</span>
+          <span>&middot;</span>
+          <span>{{ topic.lastActivityAt | date:'short' }}</span>
+        </div>
+        @if ((isOwner() || isAdmin())) {
+        <button class="pin-topic-btn" (click)="togglePinTopic(topic.slug); $event.stopPropagation()">
+          <mat-icon>push_pin</mat-icon>
+        </button>
+        }
+      </div>
+      } @empty {
+      <div class="panel-empty">
+        <mat-icon>topic</mat-icon>
+        <p>{{ 'community.channels.noTopics' | translate }}</p>
+      </div>
+      }
       }
 
-      @case (ProfileTooth.Activity) {
-        <app-profile-panel-loader [panelType]="ProfileTooth.Activity" [fetchDataFn]="fetchActivitiesFn">
-          <ng-template #item let-activity>
-            <a class="community-activity-card" [routerLink]="['/act', activity.slug]">
-              <div class="activity-card-head">
-                <strong>{{ activity.title }}</strong>
-                @if (activity.happeningNow) {
-                  <span class="live-chip">{{ 'community.profile.happeningNow' | translate }}</span>
-                }
-              </div>
-              @if (activity.addressFormatted) {
-                <span class="activity-card-meta">{{ activity.addressFormatted }}</span>
-              }
-              @if (activity.nextOccurrence) {
-                <span class="activity-card-meta">
-                  {{ activity.nextOccurrence | date:'medium' }}
-                </span>
-              }
-            </a>
-          </ng-template>
-        </app-profile-panel-loader>
+      <!-- Level 1: Channel list -->
+      } @else {
+
+      @if ((isOwner() || isAdmin())) {
+      <div class="inline-composer">
+        <input type="text" [ngModel]="newTopicTitle()" (ngModelChange)="newTopicTitle.set($event)"
+          (keyup.enter)="createChannel()" [placeholder]="'community.channels.channelPlaceholder' | translate"
+          maxlength="60">
+        <button class="send-btn" (click)="createChannel()" [disabled]="!newTopicTitle().trim()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
       }
 
-      @case (ProfileTooth.Announcement) {
-        <app-profile-panel-loader [panelType]="ProfileTooth.Announcement" [fetchDataFn]="fetchAnnouncementsFn">
-          <ng-template #item let-announcement>
-            <app-announcement-card [announcement]="announcement"></app-announcement-card>
-          </ng-template>
-        </app-profile-panel-loader>
-      }
-
-      @case (ProfileTooth.Event) {
-        <app-profile-panel-loader [panelType]="ProfileTooth.Event" [fetchDataFn]="fetchEventsFn">
-          <ng-template #item let-event>
-            <app-event-card [event]="event"></app-event-card>
-          </ng-template>
-          <div panelActions class="panel-see-all">
-            <a class="see-all-btn" [routerLink]="['/', profileState.data()?.aliasName, 'events']">
-              {{ 'profile.panel.seeAll' | translate }} <mat-icon>arrow_forward</mat-icon>
-            </a>
+      @if (channelsLoading()) {
+      <p class="panel-loading">{{ 'community.channels.loading' | translate }}</p>
+      } @else {
+      @for (channel of channels(); track channel.slug) {
+      <div class="channel-card" (click)="selectChannel(channel.slug)">
+        <div class="channel-info">
+          <mat-icon>tag</mat-icon>
+          <div>
+            <strong class="channel-name">{{ channel.name }}</strong>
+            @if (channel.description) {
+            <span class="channel-desc">{{ channel.description }}</span>
+            }
           </div>
-        </app-profile-panel-loader>
+        </div>
+        <div class="channel-right">
+          <span class="channel-count">{{ channel.topicCount }}</span>
+          @if ((isOwner() || isAdmin()) && !channel.isDefault) {
+          <button class="delete-channel-btn" (click)="deleteChannel(channel.slug); $event.stopPropagation()">
+            <mat-icon>close</mat-icon>
+          </button>
+          }
+        </div>
+      </div>
+      } @empty {
+      <div class="panel-empty">
+        <mat-icon>forum</mat-icon>
+        <p>{{ 'community.channels.empty' | translate }}</p>
+      </div>
       }
+      }
+      }
+    </section>
+    }
 
-      @case (ProfileTooth.Member) {
-        <section class="community-members">
-          @if (membersLoading()) {
-            <p class="members-loading">{{ 'community.members.loading' | translate }}</p>
-          } @else {
-            @for (member of members().slice(0, 10); track member.memberId) {
-              <div class="member-card">
-                <div class="member-info">
-                  @if (member.photoUrl) {
-                    <img [src]="member.photoUrl" [alt]="member.name" class="member-avatar">
-                  } @else {
-                    <div class="member-avatar-placeholder">
-                      <mat-icon>person</mat-icon>
-                    </div>
-                  }
-                  <div class="member-details">
-                    @if (member.aliasName) {
-                      <a [routerLink]="['/', member.aliasName]" class="member-name">{{ member.name }}</a>
-                    } @else {
-                      <span class="member-name">{{ member.name }}</span>
-                    }
-                    <span class="member-role-badge" [attr.data-role]="member.role">{{ roleLabel(member.role) }}</span>
-                  </div>
-                </div>
-                @if ((isOwner() || isAdmin()) && member.role !== 'OWNER') {
-                  <div class="member-actions">
-                    @if (member.role === 'MEMBER') {
-                      <button class="member-action-btn" (click)="updateMemberRole(member.memberId, 'MODERATOR')" [title]="'community.members.promote' | translate">
-                        <mat-icon>arrow_upward</mat-icon>
-                      </button>
-                    }
-                    @if (member.role === 'MODERATOR') {
-                      <button class="member-action-btn" (click)="updateMemberRole(member.memberId, 'ADMIN')" [title]="'community.members.promote' | translate">
-                        <mat-icon>arrow_upward</mat-icon>
-                      </button>
-                      <button class="member-action-btn" (click)="updateMemberRole(member.memberId, 'MEMBER')" [title]="'community.members.demote' | translate">
-                        <mat-icon>arrow_downward</mat-icon>
-                      </button>
-                    }
-                    @if (member.role === 'ADMIN' && isOwner()) {
-                      <button class="member-action-btn" (click)="updateMemberRole(member.memberId, 'MODERATOR')" [title]="'community.members.demote' | translate">
-                        <mat-icon>arrow_downward</mat-icon>
-                      </button>
-                    }
-                    <button class="member-action-btn danger" (click)="removeMember(member.memberId)" [title]="'community.members.remove' | translate">
-                      <mat-icon>person_remove</mat-icon>
-                    </button>
-                  </div>
-                }
-              </div>
-            } @empty {
-              <p class="members-empty">{{ 'community.members.empty' | translate }}</p>
+    @case (ProfileTooth.Activity) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Activity" [fetchDataFn]="fetchActivitiesFn">
+      <ng-template #item let-activity>
+        <a class="community-activity-card" [routerLink]="['/activities', activity.slug]">
+          <div class="activity-card-head">
+            <strong>{{ activity.title }}</strong>
+            @if (activity.happeningNow) {
+            <span class="live-chip">{{ 'community.profile.happeningNow' | translate }}</span>
             }
+          </div>
+          @if (activity.addressFormatted) {
+          <span class="activity-card-meta">{{ activity.addressFormatted }}</span>
           }
-          @if (members().length > 10) {
-            <div class="panel-see-all">
-              <a class="see-all-btn" [routerLink]="['/', aliasName, 'members']">
-                {{ 'profile.panel.seeAll' | translate }} <mat-icon>arrow_forward</mat-icon>
-              </a>
-            </div>
+          @if (activity.nextOccurrence) {
+          <span class="activity-card-meta">
+            {{ activity.nextOccurrence | date:'medium' }}
+          </span>
           }
-        </section>
+        </a>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
+
+    @case (ProfileTooth.Announcement) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Announcement" [fetchDataFn]="fetchAnnouncementsFn">
+      <ng-template #item let-announcement>
+        <app-announcement-card [announcement]="announcement"></app-announcement-card>
+      </ng-template>
+    </app-profile-panel-loader>
+    }
+
+    @case (ProfileTooth.Event) {
+    <app-profile-panel-loader [panelType]="ProfileTooth.Event" [fetchDataFn]="fetchEventsFn">
+      <ng-template #item let-event>
+        <app-event-card [event]="event"></app-event-card>
+      </ng-template>
+      <div panelActions class="panel-see-all">
+        <a class="see-all-btn" [routerLink]="['/', profileState.data()?.aliasName, 'events']">
+          {{ 'profile.panel.seeAll' | translate }} <mat-icon>arrow_forward</mat-icon>
+        </a>
+      </div>
+    </app-profile-panel-loader>
+    }
+
+    @case (ProfileTooth.Member) {
+    <section class="community-members">
+      @if (membersLoading()) {
+      <p class="members-loading">{{ 'community.members.loading' | translate }}</p>
+      } @else {
+      @for (member of members().slice(0, 10); track member.memberId) {
+      <div class="member-card">
+        <div class="member-info">
+          @if (member.photoUrl) {
+          <img [src]="member.photoUrl" [alt]="member.name" class="member-avatar">
+          } @else {
+          <div class="member-avatar-placeholder">
+            <mat-icon>person</mat-icon>
+          </div>
+          }
+          <div class="member-details">
+            @if (member.aliasName) {
+            <a [routerLink]="['/', member.aliasName]" class="member-name">{{ member.name }}</a>
+            } @else {
+            <span class="member-name">{{ member.name }}</span>
+            }
+            <span class="member-role-badge" [attr.data-role]="member.role">{{ roleLabel(member.role) }}</span>
+          </div>
+        </div>
+        @if ((isOwner() || isAdmin()) && member.role !== 'OWNER') {
+        <div class="member-actions">
+          @if (member.role === 'MEMBER') {
+          <button class="member-action-btn" (click)="updateMemberRole(member.memberId, 'MODERATOR')"
+            [title]="'community.members.promote' | translate">
+            <mat-icon>arrow_upward</mat-icon>
+          </button>
+          }
+          @if (member.role === 'MODERATOR') {
+          <button class="member-action-btn" (click)="updateMemberRole(member.memberId, 'ADMIN')"
+            [title]="'community.members.promote' | translate">
+            <mat-icon>arrow_upward</mat-icon>
+          </button>
+          <button class="member-action-btn" (click)="updateMemberRole(member.memberId, 'MEMBER')"
+            [title]="'community.members.demote' | translate">
+            <mat-icon>arrow_downward</mat-icon>
+          </button>
+          }
+          @if (member.role === 'ADMIN' && isOwner()) {
+          <button class="member-action-btn" (click)="updateMemberRole(member.memberId, 'MODERATOR')"
+            [title]="'community.members.demote' | translate">
+            <mat-icon>arrow_downward</mat-icon>
+          </button>
+          }
+          <button class="member-action-btn danger" (click)="removeMember(member.memberId)"
+            [title]="'community.members.remove' | translate">
+            <mat-icon>person_remove</mat-icon>
+          </button>
+        </div>
+        }
+      </div>
+      } @empty {
+      <p class="members-empty">{{ 'community.members.empty' | translate }}</p>
+      }
+      }
+      @if (members().length > 10) {
+      <div class="panel-see-all">
+        <a class="see-all-btn" [routerLink]="['/', aliasName, 'members']">
+          {{ 'profile.panel.seeAll' | translate }} <mat-icon>arrow_forward</mat-icon>
+        </a>
+      </div>
+      }
+    </section>
+    }
+
+    @case (ProfileTooth.Info) {
+    <section class="community-info">
+      @if (profileState.data()?.about) {
+      <div class="community-block">
+        <h3>{{ 'community.form.about' | translate }}</h3>
+        <p>{{ profileState.data()?.about }}</p>
+      </div>
       }
 
-      @case (ProfileTooth.Info) {
-        <section class="community-info">
-          @if (profileState.data()?.about) {
-            <div class="community-block">
-              <h3>{{ 'community.form.about' | translate }}</h3>
-              <p>{{ profileState.data()?.about }}</p>
-            </div>
-          }
+      @if (profileState.data()?.guidelines) {
+      <div class="community-block">
+        <h3>{{ 'community.form.guidelines' | translate }}</h3>
+        <p>{{ profileState.data()?.guidelines }}</p>
+      </div>
+      }
 
-          @if (profileState.data()?.guidelines) {
-            <div class="community-block">
-              <h3>{{ 'community.form.guidelines' | translate }}</h3>
-              <p>{{ profileState.data()?.guidelines }}</p>
-            </div>
-          }
+      @if (profileState.data()?.createdAt) {
+      <div class="community-block compact">
+        <mat-icon>calendar_month</mat-icon>
+        <span>{{ 'community.profile.createdAt' | translate }} {{ profileState.data()?.createdAt | date:'mediumDate'
+          }}</span>
+      </div>
+      }
 
-          @if (profileState.data()?.createdAt) {
-            <div class="community-block compact">
-              <mat-icon>calendar_month</mat-icon>
-              <span>{{ 'community.profile.createdAt' | translate }} {{ profileState.data()?.createdAt | date:'mediumDate' }}</span>
-            </div>
-          }
+      @if (isOwner() && profileState.data()?.pendingRequestsCount) {
+      <div class="community-block">
+        <div class="community-block-head">
+          <h3>{{ 'community.requests.title' | translate }}</h3>
+          <span>{{ profileState.data()?.pendingRequestsCount }}</span>
+        </div>
 
-          @if (isOwner() && profileState.data()?.pendingRequestsCount) {
-            <div class="community-block">
-              <div class="community-block-head">
-                <h3>{{ 'community.requests.title' | translate }}</h3>
-                <span>{{ profileState.data()?.pendingRequestsCount }}</span>
-              </div>
-
-              @if (requestsLoading()) {
-                <p class="community-helper">{{ 'community.requests.loading' | translate }}</p>
-              } @else {
-                <div class="request-list">
-                  @for (request of pendingRequests(); track request.memberId) {
-                    <div class="request-card">
-                      <div class="request-meta">
-                        <strong>{{ request.name }}</strong>
-                        @if (request.aliasName) {
-                          <span>&amp;{{ request.aliasName }}</span>
-                        }
-                        <small>{{ 'community.requests.requestedAt' | translate }} {{ request.requestedAt | date:'mediumDate' }}</small>
-                      </div>
-                      <div class="request-actions">
-                        <button type="button" class="request-approve" (click)="approveRequest(request.memberId)">
-                          {{ 'community.requests.approve' | translate }}
-                        </button>
-                        <button type="button" class="request-reject" (click)="rejectRequest(request.memberId)">
-                          {{ 'community.requests.reject' | translate }}
-                        </button>
-                      </div>
-                    </div>
-                  } @empty {
-                    <p class="community-helper">{{ 'community.requests.empty' | translate }}</p>
-                  }
-                </div>
+        @if (requestsLoading()) {
+        <p class="community-helper">{{ 'community.requests.loading' | translate }}</p>
+        } @else {
+        <div class="request-list">
+          @for (request of pendingRequests(); track request.memberId) {
+          <div class="request-card">
+            <div class="request-meta">
+              <strong>{{ request.name }}</strong>
+              @if (request.aliasName) {
+              <span>&amp;{{ request.aliasName }}</span>
               }
+              <small>{{ 'community.requests.requestedAt' | translate }} {{ request.requestedAt | date:'mediumDate'
+                }}</small>
             </div>
+            <div class="request-actions">
+              <button type="button" class="request-approve" (click)="approveRequest(request.memberId)">
+                {{ 'community.requests.approve' | translate }}
+              </button>
+              <button type="button" class="request-reject" (click)="rejectRequest(request.memberId)">
+                {{ 'community.requests.reject' | translate }}
+              </button>
+            </div>
+          </div>
+          } @empty {
+          <p class="community-helper">{{ 'community.requests.empty' | translate }}</p>
           }
-        </section>
+        </div>
+        }
+      </div>
       }
+    </section>
+    }
     }
     }
   </div>

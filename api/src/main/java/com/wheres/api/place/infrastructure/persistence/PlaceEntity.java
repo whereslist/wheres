@@ -3,6 +3,7 @@ package com.wheres.api.place.infrastructure.persistence;
 import com.wheres.api.address.infrastructure.persistence.AddressEntity;
 import com.wheres.api.alias.infrastructure.persistence.AliasEntity;
 import com.wheres.api.category.infrastructure.persistence.CategoryEntity;
+import com.wheres.api.ingestion.domain.model.DataSource;
 import com.wheres.api.openingHour.infrastructure.persistence.WeeklyOpeningHoursEmbeddable;
 import com.wheres.api.placeOwner.infrastructure.persistence.PlaceOwnerEntity;
 import com.wheres.api.review.infrastructure.persistence.ReviewSummaryEmbeddable;
@@ -100,6 +101,19 @@ public class PlaceEntity implements Serializable {
      */
     @Column(columnDefinition = "TEXT")
     private String about;
+
+    /**
+     * Null for user-created places; set for auto-imported data (e.g. OVERTURE, GOOGLE_PLACES).
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "data_source")
+    private DataSource dataSource;
+
+    /**
+     * (Optional) Website URL, typically populated from external data sources.
+     */
+    @Column(length = 2048)
+    private String websiteUrl;
 
     /**
      * (Optional) The information of the place.

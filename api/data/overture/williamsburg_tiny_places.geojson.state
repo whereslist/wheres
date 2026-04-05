@@ -1,0 +1,14 @@
+{
+  "last_release": "2026-03-18.0",
+  "last_run": "2026-04-01T16:59:01.922949+00:00",
+  "theme": "places",
+  "type": "place",
+  "bbox": {
+    "xmin": -73.9615,
+    "ymin": 40.711,
+    "xmax": -73.9555,
+    "ymax": 40.717
+  },
+  "backend": "geojson",
+  "output": "/home/alefmemtav/Works/Wheres/wheres/api/data/overture/williamsburg_tiny_places.geojson"
+}

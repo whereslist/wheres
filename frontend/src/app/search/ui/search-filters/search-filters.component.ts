@@ -100,6 +100,7 @@ export class SearchFiltersComponent {
       { label: this.translate.instant('search.filters.all'), value: '', icon: 'apps' },
       { label: this.translate.instant('search.filters.places'), value: 'place', icon: 'location_on' },
       { label: this.translate.instant('search.filters.events'), value: 'event', icon: 'event' },
+      { label: this.translate.instant('search.filters.activities'), value: 'activity', icon: 'local_activity' },
       { label: this.translate.instant('search.filters.people'), value: 'person', icon: 'person' },
       { label: this.translate.instant('search.filters.products'), value: 'product', icon: 'storefront' },
       { label: this.translate.instant('search.filters.services'), value: 'service', icon: 'star' },

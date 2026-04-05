@@ -23,7 +23,6 @@
   align-items: center;
   gap: 10px;
   padding: 12px 20px;
-  background: var(--surface-card, #fff);
   border-bottom: 1px solid var(--border-light, #e8e2dc);
   flex-shrink: 0;
 }
@@ -339,7 +338,6 @@
   align-items: center;
   gap: 10px;
   padding: 12px 20px 16px;
-  background: var(--surface-card, #fff);
   border-top: 1px solid var(--border-lighter, #f2efeb);
   flex-shrink: 0;
 }

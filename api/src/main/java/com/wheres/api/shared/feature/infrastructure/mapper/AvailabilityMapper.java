@@ -2,6 +2,7 @@ package com.wheres.api.shared.feature.infrastructure.mapper;
 
 import com.wheres.api.shared.feature.application.dto.AvailabilityOverrideDTO;
 import com.wheres.api.shared.feature.application.dto.AvailabilityRuleDTO;
+import com.wheres.api.shared.feature.application.dto.PublicAvailabilityRuleDTO;
 import com.wheres.api.shared.feature.domain.entity.AvailabilityOverride;
 import com.wheres.api.shared.feature.domain.entity.AvailabilityRule;
 import com.wheres.api.shared.feature.infrastructure.persistence.AvailabilityOverrideEntity;
@@ -93,6 +94,20 @@ public interface AvailabilityMapper {
     default List<AvailabilityRuleDTO> toRuleDTOs(List<AvailabilityRule> rules) {
         if (rules == null) return List.of();
         return rules.stream().map(this::toDTO).toList();
+    }
+
+    default PublicAvailabilityRuleDTO toPublicDTO(AvailabilityRule rule) {
+        if (rule == null) return null;
+        return new PublicAvailabilityRuleDTO(
+                rule.getDayOfWeek().name(),
+                rule.getStartTime().format(DateTimeFormatter.ofPattern("HH:mm")),
+                rule.getEndTime().format(DateTimeFormatter.ofPattern("HH:mm"))
+        );
+    }
+
+    default List<PublicAvailabilityRuleDTO> toPublicRuleDTOs(List<AvailabilityRule> rules) {
+        if (rules == null) return List.of();
+        return rules.stream().map(this::toPublicDTO).toList();
     }
 
     // ── Override: Domain → DTO ───────────────────────────────────────────────

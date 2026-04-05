@@ -6,12 +6,14 @@ import com.wheres.api.search.application.dto.SearchGeneralResponseDTO;
 import com.wheres.api.search.application.dto.SearchPlacesResponseDTO;
 import com.wheres.api.search.application.dto.SearchEventsResponseDTO;
 import com.wheres.api.search.application.dto.EventDocumentResponseDTO;
+import com.wheres.api.search.domain.entity.SearchAvailabilityRule;
 import com.wheres.api.search.domain.entity.SearchEventResult;
 import com.wheres.api.search.domain.entity.SearchPlaceResult;
 import com.wheres.api.search.domain.entity.SearchPlacesResults;
 import com.wheres.api.search.domain.entity.SearchResult;
 import com.wheres.api.search.domain.entity.SearchResults;
 import com.wheres.api.search.domain.entity.SearchEventsResults;
+import com.wheres.api.shared.feature.application.dto.PublicAvailabilityRuleDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.stereotype.Component;
 
@@ -71,7 +73,8 @@ public class SearchPresenter {
                     result.priceUnit(),
                     result.serviceStatus(),
                     result.serviceMode(),
-                    result.rating()
+                    result.rating(),
+                    toPublicAvailabilityRules(result.availabilityRules())
             );
         }
 
@@ -115,6 +118,20 @@ public class SearchPresenter {
                     result.announcementStatus(),
                     result.announcementExpiresAt(),
                     result.announcementCreatedAt()
+            );
+        }
+
+        // Check if this is an activity result (must come before place/event heuristics)
+        if ("activity".equals(result.type())) {
+            return GeneralResponseDTO.forActivity(
+                    result.slug(),
+                    securePhotoUrl,
+                    result.name(),
+                    result.description(),
+                    result.startDate(),
+                    result.placeName(),
+                    result.address(),
+                    result.tags()
             );
         }
 
@@ -228,5 +245,14 @@ public class SearchPresenter {
                 photoPath,
                 URL_VALIDITY_DURATION
         );
+    }
+
+    private List<PublicAvailabilityRuleDTO> toPublicAvailabilityRules(List<SearchAvailabilityRule> rules) {
+        if (rules == null || rules.isEmpty()) {
+            return null;
+        }
+        return rules.stream()
+                .map(rule -> new PublicAvailabilityRuleDTO(rule.dayOfWeek(), rule.startTime(), rule.endTime()))
+                .toList();
     }
 }

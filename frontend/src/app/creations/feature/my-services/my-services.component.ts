@@ -76,7 +76,7 @@ export class MyServicesComponent implements OnInit {
   }
 
   onCardClick(service: ServiceResponse): void {
-    this.navigationService.navigate('/s', service.slug);
+    this.navigationService.navigate('/services', service.slug);
   }
 
   onEditClick(service: ServiceResponse): void {

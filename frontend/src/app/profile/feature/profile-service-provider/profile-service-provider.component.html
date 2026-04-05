@@ -9,8 +9,7 @@
   @if (profileState.data()?.galleryUrls?.length) {
   <div neckContent>
     <app-profile-neck [title]="'profile.gallery.title' | translate">
-      <app-profile-gallery-grid #portfolioGallery
-        [photos]="profileState.data()!.galleryUrls"
+      <app-profile-gallery-grid #portfolioGallery [photos]="profileState.data()!.galleryUrls"
         [alt]="profileState.data()?.profile?.name ?? ''">
       </app-profile-gallery-grid>
     </app-profile-neck>
@@ -75,6 +74,22 @@
         <mat-icon>location_on</mat-icon>
         <span>{{ profileState.data()!.addressFormatted }}</span>
       </div>
+      }
+      @if (profileState.data()?.contactInfo?.phones?.length) {
+      @for (phone of profileState.data()!.contactInfo!.phones; track phone) {
+      <div class="pro-info-row">
+        <mat-icon>phone</mat-icon>
+        <a class="pro-info-link" [href]="'tel:' + phone">{{ phone }}</a>
+      </div>
+      }
+      }
+      @if (profileState.data()?.contactInfo?.emails?.length) {
+      @for (email of profileState.data()!.contactInfo!.emails; track email) {
+      <div class="pro-info-row">
+        <mat-icon>mail</mat-icon>
+        <a class="pro-info-link" [href]="'mailto:' + email">{{ email }}</a>
+      </div>
+      }
       }
     </div>
     }

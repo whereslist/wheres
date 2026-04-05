@@ -1,33 +1,39 @@
 @switch (normalizedType) {
 @case ('place') {
-<app-place-search-card [result]="result" [compact]="compact" [showPreview]="showPreview" [showEntityBadge]="true"
-  (cardClick)="onCardClick($event)" (previewClick)="onPreviewClick($event)">
+<app-place-search-card [result]="result" [compact]="compact" [showPreview]="showPreview"
+  [showEntityBadge]="showEntityBadge" (cardClick)="onCardClick($event)" (previewClick)="onPreviewClick($event)">
 </app-place-search-card>
 }
 @case ('event') {
-<app-event-search-card [result]="result" [compact]="compact" [showPreview]="showPreview" [showEntityBadge]="true"
-  (cardClick)="onCardClick($event)" (previewClick)="onPreviewClick($event)">
+<app-event-search-card [result]="result" [compact]="compact" [showPreview]="showPreview"
+  [showEntityBadge]="showEntityBadge" (cardClick)="onCardClick($event)" (previewClick)="onPreviewClick($event)">
 </app-event-search-card>
 }
+@case ('activity') {
+<app-activity-search-card [result]="result" [compact]="compact" [showPreview]="showPreview"
+  [showEntityBadge]="showEntityBadge" (cardClick)="onCardClick($event)" (previewClick)="onPreviewClick($event)">
+</app-activity-search-card>
+}
 @case ('person') {
-<app-person-search-card [result]="result" [compact]="compact" [showPreview]="showPreview" [showEntityBadge]="true"
-  (cardClick)="onCardClick($event)" (previewClick)="onPreviewClick($event)">
+<app-person-search-card [result]="result" [compact]="compact" [showPreview]="showPreview"
+  [showEntityBadge]="showEntityBadge" (cardClick)="onCardClick($event)" (previewClick)="onPreviewClick($event)">
 </app-person-search-card>
 }
 @case ('product') {
-<app-product-search-card [result]="result" [showEntityBadge]="true" (cardClick)="onCardClick($event)">
+<app-product-search-card [result]="result" [showEntityBadge]="showEntityBadge" (cardClick)="onCardClick($event)">
 </app-product-search-card>
 }
 @case ('service') {
-<app-service-search-card [result]="result" [showEntityBadge]="true" (cardClick)="onCardClick($event)">
+<app-service-search-card [result]="result" [showEntityBadge]="showEntityBadge" (cardClick)="onCardClick($event)">
 </app-service-search-card>
 }
 @case ('announcement') {
-<app-announcement-search-card [result]="result" [showEntityBadge]="true" (cardClick)="onCardClick($event)">
+<app-announcement-search-card [result]="result" [showEntityBadge]="showEntityBadge" (cardClick)="onCardClick($event)">
 </app-announcement-search-card>
 }
 @case ('service_provider') {
-<app-service-provider-search-card [result]="result" [compact]="compact" [showEntityBadge]="true" (cardClick)="onCardClick($event)">
+<app-service-provider-search-card [result]="result" [compact]="compact" [showEntityBadge]="showEntityBadge"
+  (cardClick)="onCardClick($event)">
 </app-service-provider-search-card>
 }
 @default {

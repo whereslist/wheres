@@ -5,6 +5,8 @@ export function getEntityColor(type: string | undefined): string {
     case 'places': return '#2e7d32';
     case 'event':
     case 'events': return '#7b1fa2';
+    case 'activity':
+    case 'activities': return '#00897b';
     case 'product':
     case 'products': return '#f57c00';
     case 'service':
@@ -25,6 +27,8 @@ export function getEntityGradient(type: string | undefined): string {
     case 'places': return 'linear-gradient(135deg, #e8f5e9, #c8e6c9)';
     case 'event':
     case 'events': return 'linear-gradient(135deg, #f3e5f5, #e1bee7)';
+    case 'activity':
+    case 'activities': return 'linear-gradient(135deg, #e0f2f1, #b2dfdb)';
     case 'product':
     case 'products': return 'linear-gradient(135deg, #fff3e0, #ffe0b2)';
     case 'service':

@@ -126,24 +126,37 @@ public class GetLiveMapItemsUseCase {
     }
 
     private boolean matchesActivityFilter(Activity a, MapTimeFilter filter) {
+        ZoneId activityTimezone = resolveActivityTimezone(a);
         switch (filter) {
             case NOW:
-                return a.isHappeningNow(DEFAULT_TIMEZONE);
+                return a.isHappeningNow(activityTimezone);
             case TODAY: {
-                if (a.isHappeningNow(DEFAULT_TIMEZONE)) return true;
-                return hasScheduleOnDay(a, LocalDate.now(DEFAULT_TIMEZONE));
+                if (a.isHappeningNow(activityTimezone)) return true;
+                return hasScheduleOnDay(a, LocalDate.now(activityTimezone));
             }
             case THIS_WEEK: {
-                if (a.isHappeningNow(DEFAULT_TIMEZONE)) return true;
-                LocalDate today = LocalDate.now(DEFAULT_TIMEZONE);
+                if (a.isHappeningNow(activityTimezone)) return true;
+                LocalDate today = LocalDate.now(activityTimezone);
                 for (int i = 0; i < 7; i++) {
                     if (hasScheduleOnDay(a, today.plusDays(i))) return true;
                 }
                 return false;
             }
             default:
-                return a.isHappeningNow(DEFAULT_TIMEZONE);
+                return a.isHappeningNow(activityTimezone);
         }
+    }
+
+    private ZoneId resolveActivityTimezone(Activity activity) {
+        try {
+            var addr = activity.getEffectiveAddress();
+            if (addr != null && addr.getStreet() != null
+                    && addr.getStreet().getCity() != null
+                    && addr.getStreet().getCity().getTimeZone() != null) {
+                return ZoneId.of(addr.getStreet().getCity().getTimeZone().getTimeZone());
+            }
+        } catch (Exception ignored) {}
+        return ZoneId.systemDefault();
     }
 
     private boolean hasScheduleOnDay(Activity a, LocalDate date) {

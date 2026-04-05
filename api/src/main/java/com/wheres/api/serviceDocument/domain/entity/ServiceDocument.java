@@ -6,6 +6,7 @@ import org.springframework.data.elasticsearch.annotations.Document;
 import org.springframework.data.elasticsearch.annotations.GeoPointField;
 import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
+import java.util.List;
 import java.util.UUID;
 
 @Document(indexName = "services")
@@ -30,6 +31,7 @@ public class ServiceDocument {
     private String mode;        // REMOTE | ON_SITE | BOTH
     private String locationLabel;
     private Double rating;      // Score 1-5 from reviews
+    private List<ServiceDocumentAvailabilityRule> availabilityRules;
     @GeoPointField
     private GeoPoint location;
 }

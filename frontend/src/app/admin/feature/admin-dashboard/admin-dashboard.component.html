@@ -1,0 +1,406 @@
+<div class="admin-dashboard">
+  <div class="admin-header">
+    <h1>
+      <mat-icon class="header-icon">admin_panel_settings</mat-icon>
+      Data Ingestion
+    </h1>
+    <p class="subtitle">Manage automatic data import pipelines</p>
+  </div>
+
+  <!-- Stats Cards -->
+  @if (loadingStats()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  @if (stats(); as s) {
+  <div class="stats-grid">
+    <mat-card class="stat-card total">
+      <mat-card-content>
+        <div class="stat-value">{{ s.totalRecords }}</div>
+        <div class="stat-label">Ingested Records</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card crawl">
+      <mat-card-content>
+        <div class="stat-value">{{ s.placesCrawled }}</div>
+        <div class="stat-label">Places Crawled</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card metadata">
+      <mat-card-content>
+        <div class="stat-value">{{ s.totalMetadataItems }}</div>
+        <div class="stat-label">Scraped Entities</div>
+      </mat-card-content>
+    </mat-card>
+
+    @for (key of getSourceKeys(); track key) {
+    @if (s.bySource[key] > 0) {
+    <mat-card class="stat-card source">
+      <mat-card-content>
+        <div class="stat-value">{{ s.bySource[key] }}</div>
+        <div class="stat-label">{{ key }}</div>
+      </mat-card-content>
+    </mat-card>
+    }
+    }
+  </div>
+
+  <!-- Overture Status Breakdown -->
+  @if (s.bySource['OVERTURE'] > 0) {
+  <mat-card class="status-breakdown">
+    <mat-card-header>
+      <mat-card-title>Overture Status</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="status-chips">
+        @for (key of getStatusKeys(); track key) {
+        @if (s.overtureByStatus[key] > 0) {
+        <span class="status-chip" [class]="'status-' + key.toLowerCase()">
+          {{ key }}: {{ s.overtureByStatus[key] }}
+        </span>
+        }
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+  }
+  }
+
+  <mat-divider class="section-divider"></mat-divider>
+
+  <!-- Phase 0: Overture Import -->
+  <mat-card class="import-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="phase-icon">public</mat-icon>
+      <mat-card-title>Phase 0 — Overture Maps Import</mat-card-title>
+      <mat-card-subtitle>Import POIs from Overture Maps GeoJSON files</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="import-form">
+        <div class="section-title">Phase 0 - Overture Import</div>
+        <mat-form-field appearance="outline">
+          <mat-label>Dataset</mat-label>
+          <mat-select [disabled]="loadingOvertureDatasets()" [value]="importForm.filePath"
+            (valueChange)="selectOvertureDataset($event)">
+            <mat-option *ngFor="let dataset of overtureDatasets()" [value]="dataset.filePath">
+              {{ dataset.fileName }}
+            </mat-option>
+          </mat-select>
+          <mat-hint *ngIf="overtureDatasets().length === 0 && !loadingOvertureDatasets()">
+            No local GeoJSON datasets found in data/overture
+          </mat-hint>
+        </mat-form-field>
+
+        @if (getSelectedOvertureDataset(); as dataset) {
+        <div class="phase-hint">
+          {{ dataset.sizeBytes | number }} bytes
+        </div>
+        }
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>GeoJSON File Path</mat-label>
+          <input matInput [(ngModel)]="importForm.filePath" placeholder="data/overture/aspen_places.geojson">
+          <mat-icon matSuffix>folder_open</mat-icon>
+        </mat-form-field>
+
+        <div class="bbox-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Min Latitude</mat-label>
+            <input matInput type="number" [(ngModel)]="importForm.minLat" step="0.01">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Max Latitude</mat-label>
+            <input matInput type="number" [(ngModel)]="importForm.maxLat" step="0.01">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Min Longitude</mat-label>
+            <input matInput type="number" [(ngModel)]="importForm.minLon" step="0.01">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Max Longitude</mat-label>
+            <input matInput type="number" [(ngModel)]="importForm.maxLon" step="0.01">
+          </mat-form-field>
+        </div>
+
+        @if (importing()) {
+        <mat-progress-bar mode="indeterminate" class="import-progress"></mat-progress-bar>
+        }
+
+        @if (lastImportResult(); as result) {
+        <div class="import-result">
+          <span class="result-imported">{{ result.imported }} imported</span>
+          <span class="result-skipped">{{ result.skipped }} skipped</span>
+          <span class="result-failed">{{ result.failed }} failed</span>
+        </div>
+        }
+      </div>
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <button mat-flat-button color="primary" (click)="triggerImport()" [disabled]="importing()">
+        <mat-icon>cloud_download</mat-icon>
+        {{ importing() ? 'Importing...' : 'Run Import' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <!-- Phase 1: Web Scraping -->
+  <mat-card class="import-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="phase-icon">language</mat-icon>
+      <mat-card-title>Phase 1 — Web Scraping</mat-card-title>
+      <mat-card-subtitle>Crawl place websites to extract services, menus, events, and products</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="import-form">
+        <p class="phase-description">
+          Fetches HTML from place websites imported via Overture Maps. Extracts structured data
+          (JSON-LD, OpenGraph, microdata) for free, then falls back to Claude Haiku for unstructured pages.
+        </p>
+
+        <div class="crawl-config">
+          <mat-form-field appearance="outline">
+            <mat-label>Batch Size</mat-label>
+            <input matInput type="number" [(ngModel)]="crawlBatchSize" min="1" max="500">
+            <mat-hint>Number of places to crawl per batch</mat-hint>
+          </mat-form-field>
+        </div>
+
+        @if (crawling()) {
+        <mat-progress-bar mode="indeterminate" class="import-progress"></mat-progress-bar>
+        }
+
+        @if (lastCrawlResult(); as result) {
+        <div class="import-result">
+          <span class="result-imported">{{ result.crawled }} crawled</span>
+          <span class="result-imported">{{ result.extracted }} extracted</span>
+          <span class="result-skipped">{{ result.skipped }} already done</span>
+          <span class="result-failed">{{ result.failed }} failed</span>
+        </div>
+        }
+      </div>
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <button mat-flat-button color="primary" (click)="triggerBatchCrawl()" [disabled]="crawling()">
+        <mat-icon>travel_explore</mat-icon>
+        {{ crawling() ? 'Crawling...' : 'Run Batch Crawl' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <!-- Phase 2: Eventbrite Sync -->
+  <mat-card class="import-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="phase-icon">event</mat-icon>
+      <mat-card-title>Phase 2 — Eventbrite Sync</mat-card-title>
+      <mat-card-subtitle>Sync upcoming events from Eventbrite API</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="import-form">
+        <div class="bbox-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Center Latitude</mat-label>
+            <input matInput type="number" [(ngModel)]="eventbriteForm.centerLat" step="0.0001">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Center Longitude</mat-label>
+            <input matInput type="number" [(ngModel)]="eventbriteForm.centerLon" step="0.0001">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Within</mat-label>
+            <input matInput [(ngModel)]="eventbriteForm.within" placeholder="50km">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Page Size</mat-label>
+            <input matInput type="number" [(ngModel)]="eventbriteForm.pageSize" min="1" max="100">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Max Pages</mat-label>
+            <input matInput type="number" [(ngModel)]="eventbriteForm.maxPages" min="1" max="20">
+          </mat-form-field>
+        </div>
+
+        @if (syncingEventbrite()) {
+        <mat-progress-bar mode="indeterminate" class="import-progress"></mat-progress-bar>
+        }
+
+        @if (lastEventbriteResult(); as result) {
+        <div class="import-result">
+          <span class="result-imported">{{ result.imported }} imported</span>
+          <span class="result-skipped">{{ result.skipped }} skipped</span>
+          <span class="result-failed">{{ result.failed }} failed</span>
+        </div>
+        }
+      </div>
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <button mat-flat-button color="primary" (click)="triggerEventbriteSync()" [disabled]="syncingEventbrite()">
+        <mat-icon>event_available</mat-icon>
+        {{ syncingEventbrite() ? 'Syncing...' : 'Run Eventbrite Sync' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <!-- Future Phases -->
+  <div class="future-phases">
+    <mat-card class="phase-card disabled">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="phase-icon future">verified</mat-icon>
+        <mat-card-title>Phase 3 — Micro-Confirmations</mat-card-title>
+        <mat-card-subtitle>Crowdsourced freshness checks</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <span class="coming-soon">Coming soon</span>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="phase-card disabled">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="phase-icon future">tips_and_updates</mat-icon>
+        <mat-card-title>Phase 4 — Tips com LLM</mat-card-title>
+        <mat-card-subtitle>Estruturar dicas livres dos usuários</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <span class="coming-soon">Coming soon</span>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-divider class="section-divider"></mat-divider>
+
+  <!-- Quality Gate Rejections -->
+  <mat-card class="records-card">
+    <mat-card-header>
+      <mat-card-title>Quality Gate Rejections</mat-card-title>
+      <div class="records-filter">
+        <mat-form-field appearance="outline" class="source-filter">
+          <mat-label>Filter by reason</mat-label>
+          <input matInput [ngModel]="rejectionReasonFilter()" (ngModelChange)="onRejectionReasonChange($event)"
+            placeholder="Ex: low_confidence" />
+        </mat-form-field>
+      </div>
+    </mat-card-header>
+    <mat-card-content>
+      @if (loadingRejections()) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+
+      <table mat-table [dataSource]="rejections()" class="records-table">
+        <ng-container matColumnDef="reason">
+          <th mat-header-cell *matHeaderCellDef>Reason</th>
+          <td mat-cell *matCellDef="let row">{{ extractRejectionReason(row.externalId) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="entityType">
+          <th mat-header-cell *matHeaderCellDef>Type</th>
+          <td mat-cell *matCellDef="let row">{{ row.entityType }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="status-chip" [class]="'status-' + row.status.toLowerCase()">{{ row.status }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="confidenceScore">
+          <th mat-header-cell *matHeaderCellDef>Confidence</th>
+          <td mat-cell *matCellDef="let row">{{ row.confidenceScore | number:'1.2-2' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="ingestedAt">
+          <th mat-header-cell *matHeaderCellDef>Rejected At</th>
+          <td mat-cell *matCellDef="let row">{{ row.ingestedAt | date:'short' }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="rejectionColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: rejectionColumns;"></tr>
+      </table>
+
+      @if (rejections().length === 0 && !loadingRejections()) {
+      <div class="empty-state">
+        <mat-icon>check_circle</mat-icon>
+        <p>No quality gate rejections found for current filter.</p>
+      </div>
+      }
+
+      <mat-paginator [length]="totalRejections()" [pageSize]="rejectionPageSize()" [pageIndex]="rejectionPageIndex()"
+        [pageSizeOptions]="[10, 20, 50]" (page)="onRejectionPageChange($event)" showFirstLastButtons>
+      </mat-paginator>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-divider class="section-divider"></mat-divider>
+
+  <!-- Records Table -->
+  <mat-card class="records-card">
+    <mat-card-header>
+      <mat-card-title>Ingested Records</mat-card-title>
+      <div class="records-filter">
+        <mat-form-field appearance="outline" class="source-filter">
+          <mat-label>Filter by source</mat-label>
+          <mat-select [value]="sourceFilter()" (selectionChange)="onSourceFilterChange($event.value)">
+            <mat-option value="">All</mat-option>
+            <mat-option value="OVERTURE">Overture</mat-option>
+            <mat-option value="EVENTBRITE">Eventbrite</mat-option>
+            <mat-option value="GOOGLE_PLACES">Google Places</mat-option>
+            <mat-option value="OSM">OSM</mat-option>
+            <mat-option value="SCRAPED">Scraped</mat-option>
+            <mat-option value="TIP">Tip</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </mat-card-header>
+    <mat-card-content>
+      @if (loadingRecords()) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+
+      <table mat-table [dataSource]="records()" class="records-table">
+        <ng-container matColumnDef="source">
+          <th mat-header-cell *matHeaderCellDef>Source</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="source-badge" [class]="'source-' + row.source.toLowerCase()">{{ row.source }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="externalId">
+          <th mat-header-cell *matHeaderCellDef>External ID</th>
+          <td mat-cell *matCellDef="let row" class="external-id">{{ row.externalId | slice:0:20 }}...</td>
+        </ng-container>
+
+        <ng-container matColumnDef="entityType">
+          <th mat-header-cell *matHeaderCellDef>Type</th>
+          <td mat-cell *matCellDef="let row">{{ row.entityType }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="status-chip" [class]="'status-' + row.status.toLowerCase()">{{ row.status }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="ingestedAt">
+          <th mat-header-cell *matHeaderCellDef>Ingested At</th>
+          <td mat-cell *matCellDef="let row">{{ row.ingestedAt | date:'short' }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      @if (records().length === 0 && !loadingRecords()) {
+      <div class="empty-state">
+        <mat-icon>inbox</mat-icon>
+        <p>No ingested records yet. Run an import to get started.</p>
+      </div>
+      }
+
+      <mat-paginator [length]="totalRecords()" [pageSize]="pageSize()" [pageIndex]="pageIndex()"
+        [pageSizeOptions]="[10, 20, 50]" (page)="onPageChange($event)" showFirstLastButtons>
+      </mat-paginator>
+    </mat-card-content>
+  </mat-card>
+</div>

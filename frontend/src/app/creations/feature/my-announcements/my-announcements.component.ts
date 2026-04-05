@@ -72,7 +72,7 @@ export class MyAnnouncementsComponent implements OnInit {
   }
 
   onCardClick(announcement: AnnouncementResponse): void {
-    this.navigationService.navigate('/a', announcement.slug);
+    this.navigationService.navigate('/announcements', announcement.slug);
   }
 
   onEditClick(announcement: AnnouncementResponse): void {

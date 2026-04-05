@@ -52,6 +52,16 @@
   flex-shrink: 0;
 }
 
+.pro-info-link {
+  color: #4a90e2;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.pro-info-link:hover {
+  text-decoration: underline;
+}
+
 /* ── Empty state ─────────────────────────────────────────── */
 .pro-empty {
   text-align: center;
@@ -88,10 +98,12 @@
 }
 
 .see-all-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   margin-top: 16px;
+  width: 100%;
   padding: 8px 16px;
   border: 1.5px solid var(--brand-blue, #4a90e2);
   border-radius: 20px;
@@ -101,6 +113,7 @@
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
+  box-sizing: border-box;
   transition: background 0.15s, color 0.15s;
 }
 

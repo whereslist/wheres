@@ -272,7 +272,9 @@ export class ActivityCreateComponent {
         };
 
         const tagsRaw = data.tags?.trim();
-        const tags = tagsRaw ? tagsRaw.split(',').map((t: string) => t.trim()).filter((t: string) => t) : undefined;
+        const tags = tagsRaw
+            ? tagsRaw.split(',').map((t: string) => t.trim()).filter((t: string) => t).slice(0, 5)
+            : undefined;
 
         const dto: CreateActivityDto = {
             title: data.title,

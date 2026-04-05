@@ -73,9 +73,11 @@ export class SearchCardBaseComponent {
     switch (this.result?.type) {
       case 'places': return 'location_on';
       case 'events': return 'event';
+      case 'activities':
+      case 'activity': return 'local_activity';
       case 'persons': return 'person';
       case 'products': return 'inventory_2';
-      case 'services': return ' explore_outlined ';
+      case 'services': return ' room_service ';
       case 'announcements': return 'campaign';
       case 'service_provider':
       case 'service_providers': return 'handshake';
@@ -89,6 +91,8 @@ export class SearchCardBaseComponent {
       case 'places': return 'search.card.type.place';
       case 'event':
       case 'events': return 'search.card.type.event';
+      case 'activity':
+      case 'activities': return 'search.card.type.activity';
       case 'person':
       case 'persons': return 'search.card.type.person';
       case 'product':

@@ -69,7 +69,8 @@ public record SearchResult(
         // ServiceProvider-specific fields (optional)
         Integer reviewsCount,
         List<String> tags,
-        String availabilityNote
+        String availabilityNote,
+        List<SearchAvailabilityRule> availabilityRules
 ) {
     public SearchResult(String type, String aliasName, String slug, String photoUrl, String name, String description) {
         this(type, aliasName, slug, photoUrl, name, description,
@@ -79,7 +80,7 @@ public record SearchResult(
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null,
-                null, null, null);
+                null, null, null, null);
     }
 
     public static SearchResult forPlace(String type, String aliasName, String photoUrl, String name,
@@ -95,7 +96,7 @@ public record SearchResult(
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null,
-                null, tags, null);
+                null, tags, null, null);
     }
 
     public static SearchResult forEvent(String type, String aliasName, String photoUrl, String name,
@@ -109,8 +110,21 @@ public record SearchResult(
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null,
-                null, tags, null);
+                null, tags, null, null);
     }
+
+        public static SearchResult forActivity(String slug, String photoUrl, String name,
+                                                                                   String description, String startDate, String placeName,
+                                                                                   String address, List<String> tags) {
+                return new SearchResult("activity", null, slug, photoUrl, name, description,
+                                null, address, null, null, null, null, null, null, null, null,
+                                startDate, null, placeName, null, null, null,
+                                null, null, null, null,
+                                null, null, null,
+                                null, null, null, null, null, null, null, null, null, null, null,
+                                null, null, null, null,
+                                null, tags, null, null);
+        }
 
     public static SearchResult forPerson(String type, String aliasName, String photoUrl, String name,
                                           String description, Long followerCount, Long followingCount) {
@@ -121,7 +135,7 @@ public record SearchResult(
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null,
-                null, null, null);
+                null, null, null, null);
     }
 
     public static SearchResult forProduct(String type, String slug, String photoUrl, String name,
@@ -138,7 +152,7 @@ public record SearchResult(
                 productCategory, productType, productPriceUnit, bedrooms, areaM2, vehicleYear, mileageKm,
                 bathrooms, petFriendly, furnished, parkingSpots,
                 null, null, null, null,
-                null, null, null);
+                null, null, null, null);
     }
 
     public static SearchResult forService(String type, String slug, String photoUrl, String name,
@@ -151,12 +165,19 @@ public record SearchResult(
                 priceUnit, serviceStatus, serviceMode,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null,
-                null, null, null);
+                null, null, null, null);
     }
 
     public static SearchResult forService(String type, String slug, String photoUrl, String name,
                                            String description, String locationLabel, Double price,
                                            String currency, String priceUnit, String serviceStatus, String serviceMode, Float rating) {
+        return forService(type, slug, photoUrl, name, description, locationLabel, price, currency, priceUnit, serviceStatus, serviceMode, rating, null);
+    }
+
+    public static SearchResult forService(String type, String slug, String photoUrl, String name,
+                                           String description, String locationLabel, Double price,
+                                           String currency, String priceUnit, String serviceStatus, String serviceMode, Float rating,
+                                           List<SearchAvailabilityRule> availabilityRules) {
         return new SearchResult(type, null, slug, photoUrl, name, description,
                 null, locationLabel, null, rating, null, null, null, null, null, null,
                 null, null, null, null, null, null,
@@ -164,7 +185,7 @@ public record SearchResult(
                 priceUnit, serviceStatus, serviceMode,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null,
-                null, null, null);
+                null, null, null, availabilityRules);
     }
 
     public static SearchResult forAnnouncement(String type, String slug, String photoUrl, String name,
@@ -178,7 +199,7 @@ public record SearchResult(
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 announcementType, announcementStatus, expiresAt, createdAt,
-                null, null, null);
+                null, null, null, null);
     }
 
     public static SearchResult forServiceProviderProfile(String aliasName, String photoUrl, String name,
@@ -193,6 +214,6 @@ public record SearchResult(
                 null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null,
-                reviewsCount, tags, availabilityNote);
+                                reviewsCount, tags, availabilityNote, null);
     }
 }

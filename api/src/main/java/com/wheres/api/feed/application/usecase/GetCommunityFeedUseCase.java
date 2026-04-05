@@ -21,6 +21,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.*;
 import java.util.stream.Stream;
@@ -131,9 +132,21 @@ public class GetCommunityFeedUseCase {
                 .createdAt(a.getNextOccurrence() != null ? a.getNextOccurrence() : a.getCreatedAt())
                 .price(a.isFree() ? null : a.getPrice())
                 .currency(a.getCurrency())
-                .isLive(a.isHappeningNow(java.time.ZoneId.of("America/Sao_Paulo")))
+                                .isLive(a.isHappeningNow(resolveActivityTimezone(a)))
                 .build();
     }
+
+        private ZoneId resolveActivityTimezone(Activity activity) {
+                try {
+                        var addr = activity.getEffectiveAddress();
+                        if (addr != null && addr.getStreet() != null
+                                        && addr.getStreet().getCity() != null
+                                        && addr.getStreet().getCity().getTimeZone() != null) {
+                                return ZoneId.of(addr.getStreet().getCity().getTimeZone().getTimeZone());
+                        }
+                } catch (Exception ignored) {}
+                return ZoneId.systemDefault();
+        }
 
     private FeedItem announcementToFeedItem(Announcement a, String communityPhoto) {
         String thumbnail = (a.getPhotoUrls() != null && !a.getPhotoUrls().isEmpty())

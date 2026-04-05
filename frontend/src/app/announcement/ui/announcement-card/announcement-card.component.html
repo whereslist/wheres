@@ -1,4 +1,4 @@
-<a class="announcement-card" [routerLink]="['/a', announcement.slug]">
+<a class="announcement-card" [routerLink]="['/announcements', announcement.slug]">
     <div class="card-photo">
         @if (photoUrl) {
         <img [src]="photoUrl" [alt]="announcement.title" />

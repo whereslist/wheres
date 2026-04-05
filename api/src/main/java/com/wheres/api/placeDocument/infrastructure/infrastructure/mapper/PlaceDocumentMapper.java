@@ -36,6 +36,7 @@ public interface PlaceDocumentMapper {
     @Mapping(source = "place.placeFilter.residence", target = "residence")
     @Mapping(source = "place.placeFilter.publicSpace", target = "publicSpace")
     @Mapping(source = "place.tags", target = "tags")
+    @Mapping(source = "place", target = "dataSource", qualifiedByName = "mapDataSource")
     @Mapping(source = "place", target = "location", qualifiedByName = "mapLocation")
     PlaceDocument toDocument(Place place, Long followerCount);
     
@@ -72,6 +73,11 @@ public interface PlaceDocumentMapper {
             return null;
         }
         return reviewSummary.getPriceRange().name();
+    }
+
+    @Named("mapDataSource")
+    default String mapDataSource(Place place) {
+        return place.getDataSource() != null ? place.getDataSource().name() : null;
     }
 
     @Named("mapLocation")

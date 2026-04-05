@@ -152,7 +152,7 @@ export class AnnouncementEditComponent implements OnInit {
                     type: 'date',
                     label: this.translate.instant('announcement.form.expiresAt'),
                     iconPrefix: 'event',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     hideLabel: true,
                 },
             ]
@@ -187,7 +187,7 @@ export class AnnouncementEditComponent implements OnInit {
                     name: 'title',
                     type: 'text',
                     label: this.translate.instant('announcement.form.title'),
-                    appearance: 'fill',
+                    appearance: 'outline',
                     validators: [{ type: 'required' }, { type: 'maxLength', value: 100 }],
                     hintNumber: 100,
                 },
@@ -195,7 +195,7 @@ export class AnnouncementEditComponent implements OnInit {
                     name: 'description',
                     type: 'textarea',
                     label: this.translate.instant('announcement.form.description'),
-                    appearance: 'fill',
+                    appearance: 'outline',
                     rows: 4,
                     validators: [{ type: 'maxLength', value: 500 }],
                     hintNumber: 500,
@@ -230,7 +230,7 @@ export class AnnouncementEditComponent implements OnInit {
                     type: 'chip-list',
                     label: this.translate.instant('announcement.form.contactPhone'),
                     iconPrefix: 'phone',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     placeholder: this.translate.instant('form.chipPlaceholder'),
                 },
                 {
@@ -238,7 +238,7 @@ export class AnnouncementEditComponent implements OnInit {
                     type: 'chip-list',
                     label: this.translate.instant('announcement.form.contactEmail'),
                     iconPrefix: 'email',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     placeholder: this.translate.instant('form.chipPlaceholder'),
                 },
             ]
@@ -363,6 +363,6 @@ export class AnnouncementEditComponent implements OnInit {
     };
 
     get currentLocationLabel(): string | null {
-        return this.announcement()?.addressFormatted ?? null;
+        return this.announcement()?.address?.displayAddress ?? this.announcement()?.addressFormatted ?? null;
     }
 }

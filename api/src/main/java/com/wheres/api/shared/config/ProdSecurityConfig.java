@@ -57,6 +57,7 @@ public class ProdSecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/api/public/**").permitAll()
                         .requestMatchers(path + "**").permitAll()
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/protected/places/**").hasAnyRole("PLACE_OWNER", "PLACE_MANAGER")
                         .requestMatchers("/api/protected/events/**").hasAnyRole("EVENT_ORGANIZER", "EVENT_MANAGER")
                         .requestMatchers("/api/protected/products/**").hasAnyRole("PRODUCT_OWNER", "PRODUCT_MANAGER")

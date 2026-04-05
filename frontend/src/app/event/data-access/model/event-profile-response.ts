@@ -15,6 +15,7 @@ export interface AddressRegionDTO {
 export interface AddressResponseDTO {
   id: number;
   formattedAddress: string;
+  displayAddress?: string;
   latitude: number;
   longitude: number;
   number?: string;

@@ -36,15 +36,16 @@ public class ElasticsearchSearchGateway implements SearchGateway {
 
     private static final Logger log = LoggerFactory.getLogger(ElasticsearchSearchGateway.class);
     private static final int PAGE_SIZE = 15;
-    private static final List<String> DEFAULT_INDICES = List.of("persons", "places", "events", "products", "services", "announcements", "service_providers");
+        private static final List<String> DEFAULT_INDICES = List.of("persons", "places", "events", "activities", "products", "services", "announcements", "service_providers");
     private static final Set<String> LOCATION_REQUIRED_TYPES = Set.of(
-            "place", "event", "person", "product", "service", "announcement", "service_provider"
+            "place", "event", "activity", "person", "product", "service", "announcement", "service_provider"
     );
 
     // Maps entity type (singular form) to Elasticsearch index name
     private static final Map<String, String> TYPE_TO_INDEX = Map.ofEntries(
             Map.entry("place", "places"),
             Map.entry("event", "events"),
+            Map.entry("activity", "activities"),
             Map.entry("person", "persons"),
             Map.entry("product", "products"),
             Map.entry("service", "services"),
@@ -423,6 +424,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         return switch (type) {
             case "places" -> "place";
             case "events" -> "event";
+            case "activities" -> "activity";
             case "persons" -> "person";
             case "products" -> "product";
             case "services" -> "service";
@@ -514,6 +516,7 @@ public class ElasticsearchSearchGateway implements SearchGateway {
     private static final Map<String, String> INDEX_TO_TYPE = Map.ofEntries(
             Map.entry("places", "place"),
             Map.entry("events", "event"),
+            Map.entry("activities", "activity"),
             Map.entry("persons", "person"),
             Map.entry("products", "product"),
             Map.entry("services", "service"),
@@ -526,9 +529,21 @@ public class ElasticsearchSearchGateway implements SearchGateway {
         String type = INDEX_TO_TYPE.getOrDefault(hit.index(), hit.index());
 
         if (specificResult instanceof SearchResult sr) {
+            if ("activity".equals(type)) {
+                return SearchResult.forActivity(
+                        sr.slug(),
+                        sr.photoUrl(),
+                        sr.name(),
+                        sr.description(),
+                        sr.startDate(),
+                        sr.placeName(),
+                        sr.address(),
+                        sr.tags()
+                );
+            }
             if ("service".equals(type)) {
                 return SearchResult.forService(type, sr.slug(), sr.photoUrl(), sr.name(),
-                        sr.description(), sr.address(), sr.price(), sr.currency(), sr.priceUnit(), sr.serviceStatus(), sr.serviceMode(), sr.rating());
+                        sr.description(), sr.address(), sr.price(), sr.currency(), sr.priceUnit(), sr.serviceStatus(), sr.serviceMode(), sr.rating(), sr.availabilityRules());
             }
             if ("product".equals(type)) {
                 return SearchResult.forProduct(type, sr.slug(), sr.photoUrl(), sr.name(),

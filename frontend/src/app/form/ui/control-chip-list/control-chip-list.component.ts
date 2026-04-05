@@ -26,6 +26,16 @@ export class ControlChipListComponent implements OnInit {
   readonly separatorKeysCodes = [ENTER, COMMA] as const;
   chips: string[] = [];
 
+  get maxItems(): number | null {
+    return typeof this.field.maxItems === 'number' && this.field.maxItems > 0
+      ? this.field.maxItems
+      : null;
+  }
+
+  get hasReachedMaxItems(): boolean {
+    return this.maxItems !== null && this.chips.length >= this.maxItems;
+  }
+
   ngOnInit(): void {
     const val = this.form.get(this.field.name)?.value;
     this.chips = Array.isArray(val) ? [...val] : [];
@@ -33,12 +43,17 @@ export class ControlChipListComponent implements OnInit {
 
   add(event: MatChipInputEvent): void {
     const value = (event.value || '').trim();
+    if (this.hasReachedMaxItems) {
+      event.chipInput?.clear();
+      return;
+    }
+
     if (value && !this.chips.includes(value)) {
       this.chips = [...this.chips, value];
       this.form.get(this.field.name)?.setValue(this.chips);
       this.form.get(this.field.name)?.markAsDirty();
     }
-    event.chipInput!.clear();
+    event.chipInput?.clear();
   }
 
   remove(chip: string): void {

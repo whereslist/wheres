@@ -77,11 +77,11 @@ export class MyProductsComponent implements OnInit {
   }
 
   onCardClick(product: ProductResponse): void {
-    this.navigationService.navigate('/p', product.slug);
+    this.navigationService.navigate('/items', product.slug);
   }
 
   onEditClick(product: ProductResponse): void {
-    this.navigationService.navigate('/p', product.slug, 'editar');
+    this.navigationService.navigate('/items', product.slug, 'editar');
   }
 
   goBack(): void {

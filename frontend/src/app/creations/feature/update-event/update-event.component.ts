@@ -5,9 +5,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute } from '@angular/router';
 import { Observable, forkJoin, of, catchError } from 'rxjs';
 import { EventService } from '../../../event/data-access/event.service';
-import { PersonService } from '../../../person/data-access/person.service';
-import { PlaceService } from '../../../place/data-access/place.service';
-import { CommunityApiService } from '../../../community/data-access/community-api.service';
+import { OwnerProfileOptionsService } from '../../../account/data-access/owner-profile-options.service';
 import { EventProfileResponse, ScheduleItemResponse } from '../../../event/data-access/model/event-profile-response';
 import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
@@ -38,9 +36,7 @@ export class UpdateEventComponent implements OnInit {
   private snackBar = inject(MatSnackBar);
   private route = inject(ActivatedRoute);
   private translate = inject(TranslateService);
-  private personService = inject(PersonService);
-  private placeService = inject(PlaceService);
-  private communityApi = inject(CommunityApiService);
+  private ownerProfileOptionsService = inject(OwnerProfileOptionsService);
 
   event: EventProfileResponse | null = null;
   scheduleData: ScheduleItemResponse[] = [];
@@ -166,6 +162,10 @@ export class UpdateEventComponent implements OnInit {
     return this.eventService.updateDetails(this.event!.aliasName, { schedule: scheduleItems });
   };
 
+  get currentLocationLabel(): string | null {
+    return this.event?.address?.displayAddress ?? this.event?.addressFormatted ?? null;
+  }
+
   get tagsConfig(): FormConfigModel {
     return {
       fields: [
@@ -173,7 +173,8 @@ export class UpdateEventComponent implements OnInit {
           name: 'tags',
           type: 'chip-list',
           label: this.translate.instant('editEvent.tags'),
-          appearance: 'fill',
+          appearance: 'outline',
+          maxItems: 5,
           placeholder: this.translate.instant('form.chipPlaceholder'),
         },
       ]
@@ -221,10 +222,26 @@ export class UpdateEventComponent implements OnInit {
   }
 
   private loadOwnerOptions(): void {
-    // current person
-    this.personService.getCurrentPerson().subscribe({ next: p => this.personAliasName = p.aliasName });
-    this.placeService.getPlacesByPlaceOwner().subscribe({ next: pl => this.availablePlaces = pl });
-    this.communityApi.getMine().subscribe({ next: communities => this.availableCommunities = communities });
+    this.ownerProfileOptionsService.getMyOwnerOptions().subscribe({
+      next: (options) => {
+        this.personAliasName = options.person?.aliasName ?? '';
+        this.availablePlaces = options.places.map(place => ({
+          aliasName: place.aliasName,
+          profile: { name: place.name }
+        }));
+        this.availableCommunities = options.communities.map(community => ({
+          aliasName: community.aliasName,
+          name: community.name,
+          photoUrl: community.photoUrl,
+          visibility: 'PUBLIC'
+        } as CommunitySummary));
+      },
+      error: () => {
+        this.personAliasName = '';
+        this.availablePlaces = [];
+        this.availableCommunities = [];
+      }
+    });
   }
 
   selectOwnerAlias(aliasName: string): void {

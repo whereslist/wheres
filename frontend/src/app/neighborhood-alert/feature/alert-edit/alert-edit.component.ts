@@ -13,6 +13,7 @@ import { EditPhotoCardComponent } from '../../../shared/ui/edit-photo-card/edit-
 import { EditSectionComponent } from '../../../shared/ui/edit-section/edit-section.component';
 import { EditAddressSectionComponent } from '../../../address/feature/edit-address-section/edit-address-section.component';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
+import { NavigationService } from 'src/app/shared/data-access/navigation.service';
 
 const CATEGORY_COLOR: Record<string, string> = {
   EMERGENCY: '#f44336',
@@ -53,6 +54,7 @@ export class AlertEditComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly snackBar = inject(MatSnackBar);
   private readonly translate = inject(TranslateService);
+  private readonly navigationService = inject(NavigationService);
 
   readonly loading = signal(true);
   readonly alert = signal<NeighborhoodAlertDto | null>(null);
@@ -138,6 +140,6 @@ export class AlertEditComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/alert', this.slug]);
+    this.navigationService.back();
   }
 }

@@ -161,7 +161,7 @@ export class ServiceEditComponent implements OnInit {
           type: 'autocomplete',
           label: this.translate.instant('service.form.category'),
           iconPrefix: 'category',
-          appearance: 'fill',
+          appearance: 'outline',
           dataSource: {
             type: 'remote-search',
             search: (query: string) => this.categoryService.search(query),
@@ -223,7 +223,7 @@ export class ServiceEditComponent implements OnInit {
           name: 'sessionDurationMinutes',
           type: 'number',
           label: this.translate.instant('service.form.sessionDurationMinutes'),
-          appearance: 'fill',
+          appearance: 'outline',
           iconPrefix: 'schedule',
           validators: [{ type: 'min', value: 1 }],
         },
@@ -311,7 +311,7 @@ export class ServiceEditComponent implements OnInit {
           name: 'title',
           type: 'text',
           label: this.translate.instant('service.form.title'),
-          appearance: 'fill',
+          appearance: 'outline',
           validators: [{ type: 'required' }, { type: 'maxLength', value: 100 }],
           hintNumber: 100,
         },
@@ -319,7 +319,7 @@ export class ServiceEditComponent implements OnInit {
           name: 'description',
           type: 'textarea',
           label: this.translate.instant('service.form.description'),
-          appearance: 'fill',
+          appearance: 'outline',
           rows: 3,
           validators: [{ type: 'maxLength', value: 150 }],
           hintNumber: 150,
@@ -328,7 +328,7 @@ export class ServiceEditComponent implements OnInit {
           name: 'additionalInfo',
           type: 'textarea',
           label: this.translate.instant('service.form.additionalInfo'),
-          appearance: 'fill',
+          appearance: 'outline',
           rows: 4,
         },
       ]
@@ -362,7 +362,7 @@ export class ServiceEditComponent implements OnInit {
           type: 'chip-list',
           label: this.translate.instant('service.form.contactPhone'),
           iconPrefix: 'phone',
-          appearance: 'fill',
+          appearance: 'outline',
           placeholder: this.translate.instant('form.chipPlaceholder'),
         },
         {
@@ -370,7 +370,7 @@ export class ServiceEditComponent implements OnInit {
           type: 'chip-list',
           label: this.translate.instant('service.form.contactEmail'),
           iconPrefix: 'email',
-          appearance: 'fill',
+          appearance: 'outline',
           placeholder: this.translate.instant('form.chipPlaceholder'),
         },
       ]
@@ -505,6 +505,6 @@ export class ServiceEditComponent implements OnInit {
   };
 
   get currentLocationLabel(): string | null {
-    return this.service()?.addressFormatted ?? null;
+    return this.service()?.address?.displayAddress ?? this.service()?.addressFormatted ?? null;
   }
 }

@@ -1,83 +1,61 @@
 <div class="edit-page">
   @if (isLoading) {
-    <div class="loading-container">
-      <p>{{ 'editPlace.loading' | translate }}</p>
-    </div>
+  <div class="loading-container">
+    <p>{{ 'editPlace.loading' | translate }}</p>
+  </div>
   } @else if (place) {
-    <!-- Header -->
-    <header class="edit-header">
-      <div class="header-left">
-        <button mat-icon-button (click)="goBack()" [attr.aria-label]="'editPlace.back' | translate">
-          <mat-icon>arrow_back</mat-icon>
-        </button>
-        <h1>{{ 'editPlace.title' | translate }}</h1>
-      </div>
-    </header>
-
-    <!-- Photo Card -->
-    <app-edit-photo-card
-      [photoUrl]="placePhotoUrl"
-      [name]="placeName"
-      [aliasName]="place.aliasName"
-      [subtitle]="place.category"
-      [secondaryText]="place.addressFormatted"
-      (photoSelected)="uploadPhoto($event)">
-    </app-edit-photo-card>
-
-    <!-- Basic Info -->
-    <app-edit-section
-      [sectionTitle]="'editPlace.basicInfo' | translate"
-      sectionIcon="info"
-      [formConfig]="basicInfoConfig"
-      [initialData]="basicInfoData"
-      [saveData]="saveBasicInfo">
-    </app-edit-section>
-
-    <!-- Location -->
-    <app-edit-address-section
-      searchMode="unified"
-      [existingAddress]="place.address"
-      [existingAddressFormatted]="place.addressFormatted"
-      [saveAddress]="saveAddress">
-    </app-edit-address-section>
-
-    <!-- Opening Hours -->
-    <app-edit-section
-      [sectionTitle]="'editPlace.openingHours' | translate"
-      sectionIcon="schedule">
-      @if (hasOpeningHours && placeOpeningHours) {
-        <app-opening-hour-list [openingHoursByDay]="placeOpeningHours"></app-opening-hour-list>
-      } @else {
-        <p class="empty-message">{{ 'editPlace.noOpeningHours' | translate }}</p>
-      }
-      <button mat-stroked-button color="primary" type="button" (click)="openOpeningHoursModal()">
-        <mat-icon>edit</mat-icon>
-        {{ 'editPlace.manageHours' | translate }}
+  <!-- Header -->
+  <header class="edit-header">
+    <div class="header-left">
+      <button mat-icon-button (click)="goBack()" [attr.aria-label]="'editPlace.back' | translate">
+        <mat-icon>arrow_back</mat-icon>
       </button>
-    </app-edit-section>
-
-    <!-- Tags -->
-    <app-edit-section
-      [sectionTitle]="'editPlace.tags' | translate"
-      sectionIcon="label"
-      [formConfig]="tagsConfig"
-      [initialData]="tagsData"
-      [saveData]="saveTags">
-    </app-edit-section>
-
-    <!-- Characteristics -->
-    <app-edit-section
-      [sectionTitle]="'editPlace.characteristics' | translate"
-      sectionIcon="tune"
-      [formConfig]="characteristicsConfig"
-      [initialData]="characteristicsData"
-      [saveData]="saveCharacteristics">
-    </app-edit-section>
-  } @else {
-    <div class="error-container">
-      <mat-icon>error_outline</mat-icon>
-      <p>{{ 'editPlace.notFound' | translate }}</p>
-      <button mat-button (click)="goBack()">{{ 'editPlace.back' | translate }}</button>
+      <h1>{{ 'editPlace.title' | translate }}</h1>
     </div>
+  </header>
+
+  <!-- Photo Card -->
+  <app-edit-photo-card [photoUrl]="placePhotoUrl" [name]="placeName" [aliasName]="place.aliasName"
+    [subtitle]="place.category" [secondaryText]="place.addressFormatted" (photoSelected)="uploadPhoto($event)">
+  </app-edit-photo-card>
+
+  <!-- Basic Info -->
+  <app-edit-section [sectionTitle]="'editPlace.basicInfo' | translate" sectionIcon="info" [formConfig]="basicInfoConfig"
+    [initialData]="basicInfoData" [saveData]="saveBasicInfo">
+  </app-edit-section>
+
+  <!-- Location -->
+  <app-edit-address-section searchMode="unified" [existingAddress]="place.address"
+    [existingAddressFormatted]="currentLocationLabel" [saveAddress]="saveAddress">
+  </app-edit-address-section>
+
+  <!-- Opening Hours -->
+  <app-edit-section [sectionTitle]="'editPlace.openingHours' | translate" sectionIcon="schedule">
+    @if (hasOpeningHours && placeOpeningHours) {
+    <app-opening-hour-list [openingHoursByDay]="placeOpeningHours"></app-opening-hour-list>
+    } @else {
+    <p class="empty-message">{{ 'editPlace.noOpeningHours' | translate }}</p>
+    }
+    <button mat-stroked-button color="primary" type="button" (click)="openOpeningHoursModal()">
+      <mat-icon>edit</mat-icon>
+      {{ 'editPlace.manageHours' | translate }}
+    </button>
+  </app-edit-section>
+
+  <!-- Tags -->
+  <app-edit-section [sectionTitle]="'editPlace.tags' | translate" sectionIcon="label" [formConfig]="tagsConfig"
+    [initialData]="tagsData" [saveData]="saveTags">
+  </app-edit-section>
+
+  <!-- Characteristics -->
+  <app-edit-section [sectionTitle]="'editPlace.characteristics' | translate" sectionIcon="tune"
+    [formConfig]="characteristicsConfig" [initialData]="characteristicsData" [saveData]="saveCharacteristics">
+  </app-edit-section>
+  } @else {
+  <div class="error-container">
+    <mat-icon>error_outline</mat-icon>
+    <p>{{ 'editPlace.notFound' | translate }}</p>
+    <button mat-button (click)="goBack()">{{ 'editPlace.back' | translate }}</button>
+  </div>
   }
 </div>

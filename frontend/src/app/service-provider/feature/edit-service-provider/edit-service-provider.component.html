@@ -1,41 +1,42 @@
-<div class="edit-container">
+<div class="edit-page">
   @if (isLoading()) {
   <div class="loading">
     <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
   </div>
   } @else if (profile()) {
 
-  <div class="page-header">
-    <button mat-icon-button (click)="onBack()">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <h2>{{ 'serviceProvider.edit.title' | translate }}</h2>
-  </div>
+  <header class="edit-header">
+    <div class="header-left">
+      <button mat-icon-button (click)="onBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>{{ 'serviceProvider.edit.title' | translate }}</h1>
+    </div>
+  </header>
 
   <!-- Foto de perfil -->
-  <app-edit-photo-card
-    [photoUrl]="profile()!.photoUrl"
-    [name]="profile()!.name"
-    [aliasName]="profile()!.aliasName"
-    [isUploading]="isUploadingPhoto()"
-    (photoSelected)="onProfilePhotoSelected($event)">
+  <app-edit-photo-card [photoUrl]="profile()!.photoUrl" [name]="profile()!.name" [aliasName]="profile()!.aliasName"
+    [isUploading]="isUploadingPhoto()" (photoSelected)="onProfilePhotoSelected($event)">
   </app-edit-photo-card>
 
   <!-- Galeria -->
   <app-edit-section [sectionTitle]="'serviceProvider.edit.sectionGallery' | translate" sectionIcon="photo_library">
-    <div class="photos-row" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="onGalleryDrop($event)">
+    <div class="photos-row" cdkDropList cdkDropListOrientation="horizontal"
+      (cdkDropListDropped)="onGalleryDrop($event)">
       @for (url of profile()!.galleryUrls; track url; let i = $index) {
       <div class="photo-thumb" cdkDrag>
         <img [src]="url" alt="" />
         <div class="drag-handle" cdkDragHandle>
           <mat-icon>drag_indicator</mat-icon>
         </div>
-        <button mat-icon-button class="remove-photo-btn" (click)="removeGalleryPhoto(i)" [disabled]="isUploadingGallery()">
+        <button mat-icon-button class="remove-photo-btn" (click)="removeGalleryPhoto(i)"
+          [disabled]="isUploadingGallery()">
           <mat-icon>close</mat-icon>
         </button>
       </div>
       }
-      <button mat-stroked-button class="add-photo-btn" (click)="triggerGalleryUpload()" [disabled]="isUploadingGallery()">
+      <button mat-stroked-button class="add-photo-btn" (click)="triggerGalleryUpload()"
+        [disabled]="isUploadingGallery()">
         @if (!isUploadingGallery()) {
         <mat-icon>add_a_photo</mat-icon>
         }
@@ -44,7 +45,8 @@
         }
         {{ 'serviceProvider.edit.addPhoto' | translate }}
       </button>
-      <input #galleryInput type="file" accept="image/*" (change)="onGalleryPhotoSelected($event)" class="hidden-file-input" />
+      <input #galleryInput type="file" accept="image/*" (change)="onGalleryPhotoSelected($event)"
+        class="hidden-file-input" />
     </div>
   </app-edit-section>
 
@@ -54,10 +56,14 @@
     [onSuccess]="onSectionSuccess">
   </app-edit-section>
 
+  <!-- Preço -->
+  <app-edit-section [sectionTitle]="'serviceProvider.form.startingPrice' | translate" sectionIcon="sell"
+    [formConfig]="priceFormConfig" [initialData]="priceData" [saveData]="savePrice" [onSuccess]="onSectionSuccess">
+  </app-edit-section>
+
   <!-- Especialidades -->
   <app-edit-section [sectionTitle]="'serviceProvider.edit.sectionTags' | translate" sectionIcon="label"
-    [formConfig]="tagsFormConfig" [initialData]="tagsData" [saveData]="saveTags"
-    [onSuccess]="onSectionSuccess">
+    [formConfig]="tagsFormConfig" [initialData]="tagsData" [saveData]="saveTags" [onSuccess]="onSectionSuccess">
   </app-edit-section>
 
   <!-- Categoria -->
@@ -73,9 +79,9 @@
   </app-edit-section>
 
   <!-- Disponibilidade -->
-  <app-edit-section [sectionTitle]="'serviceProvider.edit.sectionAvailability' | translate" sectionIcon="event_available"
-    [formConfig]="availabilityFormConfig" [initialData]="availabilityData" [saveData]="saveAvailability"
-    [onSuccess]="onSectionSuccess">
+  <app-edit-section [sectionTitle]="'serviceProvider.edit.sectionAvailability' | translate"
+    sectionIcon="event_available" [formConfig]="availabilityFormConfig" [initialData]="availabilityData"
+    [saveData]="saveAvailability" [onSuccess]="onSectionSuccess">
   </app-edit-section>
 
   <!-- Contato -->
@@ -85,8 +91,8 @@
   </app-edit-section>
 
   <!-- Localização -->
-  <app-edit-address-section searchMode="geocoding-only" [existingAddressFormatted]="currentLocationLabel"
-    [saveAddress]="saveAddress">
+  <app-edit-address-section searchMode="geocoding-only" [existingAddress]="profile()?.address"
+    [existingAddressFormatted]="currentLocationLabel" [saveAddress]="saveAddress">
   </app-edit-address-section>
 
   }

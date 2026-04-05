@@ -133,11 +133,13 @@ export class SearchOverviewComponent implements OnInit, OnDestroy {
   onCardClick(result: GeneralResponseDto): void {
     const type = result.type?.toLowerCase();
     if (type === 'product' || type === 'products') {
-      this.navigationService.navigate('/p', result.slug!);
+      this.navigationService.navigate('/items', result.slug!);
     } else if (type === 'service' || type === 'services') {
-      this.navigationService.navigate('/s', result.slug!);
+      this.navigationService.navigate('/services', result.slug!);
     } else if (type === 'announcement' || type === 'announcements') {
-      this.navigationService.navigate('/a', result.slug!);
+      this.navigationService.navigate('/announcements', result.slug!);
+    } else if (type === 'activity' || type === 'activities') {
+      this.navigationService.navigate('/activities', result.slug!);
     } else {
       this.navigationService.navigate(result.aliasName!);
     }

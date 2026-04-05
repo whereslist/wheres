@@ -6,12 +6,20 @@
       borderRadius="50%" />
     <div class="author-info">
       <span class="author-name">&amp;{{ post.ownerAliasName }}</span>
-      <span class="post-time">{{ timeAgo }}</span>
+      <span class="post-meta">
+        {{ 'post.audience.' + post.audienceType | translate }}
+        <span class="dot">·</span>
+        {{ timeAgo }}
+      </span>
     </div>
   </div>
   } @else {
   <div class="post-time-only">
-    <span class="post-time">{{ timeAgo }}</span>
+    <span class="post-meta">
+      {{ 'post.audience.' + post.audienceType | translate }}
+      <span class="dot">·</span>
+      {{ timeAgo }}
+    </span>
   </div>
   }
 

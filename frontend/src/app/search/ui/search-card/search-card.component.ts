@@ -9,6 +9,7 @@ import { ProductSearchCardComponent } from '../product-search-card/product-searc
 import { ServiceSearchCardComponent } from '../service-search-card/service-search-card.component';
 import { AnnouncementSearchCardComponent } from '../announcement-search-card/announcement-search-card.component';
 import { ServiceProviderSearchCardComponent } from '../service-provider-search-card/service-provider-search-card.component';
+import { ActivitySearchCardComponent } from '../activity-search-card/activity-search-card.component';
 
 /**
  * Unified search card that automatically selects the appropriate card type
@@ -21,6 +22,7 @@ import { ServiceProviderSearchCardComponent } from '../service-provider-search-c
     CommonModule,
     PlaceSearchCardComponent,
     EventSearchCardComponent,
+    ActivitySearchCardComponent,
     PersonSearchCardComponent,
     ProductSearchCardComponent,
     ServiceSearchCardComponent,
@@ -35,6 +37,7 @@ export class SearchCardComponent {
   @Input() result!: GeneralResponseDto;
   @Input() compact = false;
   @Input() showPreview = true;
+  @Input() showEntityBadge = false;
 
   @Output() cardClick = new EventEmitter<GeneralResponseDto>();
   @Output() previewClick = new EventEmitter<GeneralResponseDto>();
@@ -51,6 +54,7 @@ export class SearchCardComponent {
     const typeMap: Record<string, string> = {
       'places': 'place',
       'events': 'event',
+      'activities': 'activity',
       'persons': 'person',
       'products': 'product',
       'services': 'service',

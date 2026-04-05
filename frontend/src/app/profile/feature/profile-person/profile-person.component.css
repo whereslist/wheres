@@ -1,9 +1,11 @@
 /* ── See-all button ─────────────────────────────────────── */
 .see-all-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   margin-top: 16px;
+  width: 100%;
   padding: 8px 16px;
   border: 1.5px solid var(--brand-blue, #4a90e2);
   border-radius: 20px;
@@ -13,6 +15,7 @@
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
+  box-sizing: border-box;
   transition: background 0.15s, color 0.15s;
 }
 
@@ -584,8 +587,6 @@
 
 .profile-posts {
   margin-top: 8px;
-  background: #fff;
-  border-top: 1px solid #eee;
 }
 
 .posts-header {

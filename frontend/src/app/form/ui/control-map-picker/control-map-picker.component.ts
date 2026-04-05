@@ -113,14 +113,23 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy, OnIn
       return;
     }
 
+    const initialPosition = this.extractCoordinates(this.myControl?.value);
+    const initialCenter: [number, number] = initialPosition
+      ? [initialPosition.lng, initialPosition.lat]
+      : [-47.9297, -15.7797];
+
     this.map = new Map({
       container: this.mapContainer.nativeElement,
       style: 'mapbox://styles/alefmemtav/cmgwspx9f000p01s380pt4sih',
-      center: [-47.9297, -15.7797],
+      center: initialCenter,
       zoom: 12,
       accessToken: environment.MAPBOX_TOKEN,
       customAttribution: '© Wheres'
     });
+
+    if (initialPosition) {
+      this.updateMapPosition(initialPosition.lng, initialPosition.lat, false);
+    }
 
     this.map.on('click', (e) => {
       if (this.isDisabled.value) return;
@@ -141,16 +150,33 @@ export class ControlMapPickerComponent implements AfterViewInit, OnDestroy, OnIn
     if (!addressControl) return;
 
     addressControl.valueChanges.pipe(
+      startWith(addressControl.value),
       takeUntilDestroyed(this.destroyRef)
     ).subscribe(value => {
-      if (typeof value === 'object' && value !== null && value.latitude && value.longitude) {
+      const coords = this.extractCoordinates(value);
+      if (coords) {
         if (!this.isDisabled.value) {
-          this.updateMapPosition(value.longitude, value.latitude, true);
+          this.updateMapPosition(coords.lng, coords.lat, true);
         }
       } else {
         this.clearMapMarker();
       }
     });
+  }
+
+  private extractCoordinates(value: any): { lng: number; lat: number } | null {
+    if (!value || typeof value !== 'object') {
+      return null;
+    }
+
+    const lat = Number(value.latitude);
+    const lng = Number(value.longitude);
+
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+      return { lng, lat };
+    }
+
+    return null;
   }
 
   private updateMapPosition(lng: number, lat: number, flyTo: boolean = false): void {

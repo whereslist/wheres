@@ -1,16 +1,18 @@
-<div class="edit-container">
+<div class="edit-page">
   @if (isLoading()) {
   <div class="loading">
     <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
   </div>
   } @else if (community()) {
 
-  <div class="page-header">
-    <button mat-icon-button (click)="onBack()">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <h2>{{ 'community.edit.title' | translate }}</h2>
-  </div>
+  <header class="edit-header">
+    <div class="header-left">
+      <button mat-icon-button (click)="onBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>{{ 'community.edit.title' | translate }}</h1>
+    </div>
+  </header>
 
   <!-- Identity: alias, name, description -->
   <app-edit-section [sectionTitle]="'community.edit.sectionIdentity' | translate" sectionIcon="badge"
@@ -26,8 +28,7 @@
 
   <!-- About & Guidelines -->
   <app-edit-section [sectionTitle]="'community.edit.sectionAbout' | translate" sectionIcon="info"
-    [formConfig]="aboutFormConfig" [initialData]="aboutData" [saveData]="saveAbout"
-    [onSuccess]="onSectionSuccess">
+    [formConfig]="aboutFormConfig" [initialData]="aboutData" [saveData]="saveAbout" [onSuccess]="onSectionSuccess">
   </app-edit-section>
 
   <!-- Location & Tags -->

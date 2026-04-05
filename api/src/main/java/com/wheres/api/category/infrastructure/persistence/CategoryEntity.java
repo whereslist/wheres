@@ -48,4 +48,11 @@ public class CategoryEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @Valid
     private SectionCategoryEntity sectionCategoryEntity;
+
+    /**
+     * Convenience accessor returning the category name from the associated text.
+     */
+    public String getName() {
+        return this.textEntity != null ? this.textEntity.getDefaultText() : null;
+    }
 }

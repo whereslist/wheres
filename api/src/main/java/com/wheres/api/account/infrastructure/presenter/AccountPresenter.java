@@ -1,19 +1,27 @@
 package com.wheres.api.account.infrastructure.presenter;
 
 import com.wheres.api.account.application.dto.AccountDTO;
+import com.wheres.api.account.application.dto.OwnerProfileOptionDTO;
+import com.wheres.api.account.application.dto.OwnerProfileOptionsResponseDTO;
 import com.wheres.api.account.application.dto.UserDTO;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.model.Role;
 import com.wheres.api.accountPreference.application.dto.AccountPreferenceDTO;
 import com.wheres.api.accountSecurityDetail.application.dto.AccountSecurityDetailDTO;
+import com.wheres.api.community.application.dto.CommunitySummaryDTO;
+import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.language.application.dto.LanguageDTO;
 import com.wheres.api.nationality.application.dto.NationalityDTO;
+import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.serviceProvider.application.dto.ServiceProviderResponseDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
+import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -88,10 +96,76 @@ public class AccountPresenter {
         );
     }
 
+    public OwnerProfileOptionsResponseDTO toOwnerProfileOptionsResponseDTO(
+            Account account,
+            List<Place> places,
+            List<Event> events,
+            List<CommunitySummaryDTO> communities,
+            Optional<ServiceProviderResponseDTO> serviceProvider
+    ) {
+        OwnerProfileOptionDTO person = null;
+        if (account.getPerson() != null) {
+            person = new OwnerProfileOptionDTO(
+                    account.getPerson().getAliasName(),
+                    account.getPerson().getName(),
+                                        securePhotoUrlOrNull(account.getPerson().getPhotoUrl()),
+                    "PERSON"
+            );
+        }
+
+        var placeOptions = places.stream()
+                .map(place -> new OwnerProfileOptionDTO(
+                        place.getAliasName(),
+                        place.getName(),
+                        securePhotoUrlOrNull(place.getPhotoUrl()),
+                        "PLACE"
+                ))
+                .toList();
+
+        var eventOptions = events.stream()
+                .map(event -> new OwnerProfileOptionDTO(
+                        event.getAliasName(),
+                        event.getName(),
+                        securePhotoUrlOrNull(event.getPhotoUrl()),
+                        "EVENT"
+                ))
+                .toList();
+
+        var communityOptions = communities.stream()
+                .map(community -> new OwnerProfileOptionDTO(
+                        community.aliasName(),
+                        community.name(),
+                        securePhotoUrlOrNull(community.photoUrl()),
+                        "COMMUNITY"
+                ))
+                .toList();
+
+        var serviceProviderOptions = serviceProvider
+                .map(profile -> List.of(new OwnerProfileOptionDTO(
+                        profile.aliasName(),
+                        profile.name(),
+                        securePhotoUrlOrNull(profile.photoUrl()),
+                        "SERVICE_PROVIDER"
+                )))
+                .orElseGet(List::of);
+
+        return new OwnerProfileOptionsResponseDTO(
+                person,
+                placeOptions,
+                eventOptions,
+                communityOptions,
+                serviceProviderOptions
+        );
+    }
+
     private String generateSecurePhotoUrl(String photoPath) {
         return storageGateway.generateTemporaryAccessUrl(
                 photoPath,
                 Duration.ofMinutes(5)
         );
     }
+
+        private String securePhotoUrlOrNull(String photoPath) {
+                return photoPath == null ? null : generateSecurePhotoUrl(photoPath);
+        }
 }

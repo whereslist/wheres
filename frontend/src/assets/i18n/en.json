@@ -4,6 +4,7 @@
     "people": "People",
     "places": "Places",
     "events": "Events",
+    "activities": "Activities",
     "services": "Services",
     "profile": "Profile",
     "settings": "Settings",
@@ -341,6 +342,14 @@
       "explore": "Discover events in the neighborhood",
       "useSearch": "Use the search above to find events"
     },
+    "activities": {
+      "placeholder": "Search activities...",
+      "searching": "Searching activities...",
+      "found": "activities found",
+      "noResults": "No activities found for",
+      "explore": "Discover activities in the neighborhood",
+      "useSearch": "Use the search above to find activities"
+    },
     "persons": {
       "placeholder": "Search people...",
       "searching": "Searching people...",
@@ -386,6 +395,7 @@
       "all": "All",
       "places": "Places",
       "events": "Events",
+      "activities": "Activities",
       "people": "People",
       "products": "Market",
       "services": "Services",
@@ -450,6 +460,7 @@
       "type": {
         "place": "Place",
         "event": "Event",
+        "activity": "Activity",
         "person": "Person",
         "product": "Item",
         "service": "Service",
@@ -1579,6 +1590,7 @@
       "AGENDA_ITEM": "added to agenda",
       "NEIGHBORHOOD_ALERT": "issued an alert",
       "POST": "posted",
+      "COMMUNITY_POST": "shared a community post",
       "ACTIVITY": "hosts an activity"
     },
     "view": {
@@ -1590,6 +1602,7 @@
       "AGENDA_ITEM": "View details",
       "NEIGHBORHOOD_ALERT": "View alert",
       "POST": "View post",
+      "COMMUNITY_POST": "View community post",
       "ACTIVITY": "View activity"
     },
     "section": {
@@ -1788,6 +1801,7 @@
       "sectionCategory": "Category",
       "sectionExperience": "Experience & Languages",
       "sectionAvailability": "Availability",
+      "startingPrice": "Starting price",
       "addPhoto": "Add photo",
       "photoSuccess": "Photo added.",
       "photoRemoved": "Photo removed.",
@@ -1799,6 +1813,7 @@
       "description": "Short description",
       "about": "About you",
       "tags": "Specialties",
+      "startingPrice": "A partir de",
       "location": "Location",
       "locationPlaceholder": "Type how this location should be shown to the neighborhood",
       "selectValidLocation": "Enter how the location should be shown and select a point on the map.",

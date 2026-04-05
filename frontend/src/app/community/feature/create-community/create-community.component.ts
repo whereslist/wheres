@@ -113,6 +113,7 @@ export class CreateCommunityComponent {
           type: 'chip-list',
           label: this.translate.instant('community.form.tags'),
           appearance: 'fill',
+          maxItems: 5,
           placeholder: this.translate.instant('community.form.tagsPlaceholder'),
         }
       ]

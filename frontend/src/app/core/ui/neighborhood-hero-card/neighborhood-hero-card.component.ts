@@ -31,7 +31,7 @@ export class NeighborhoodHeroCardComponent {
     get typeIcon(): string {
         switch (this.item.type) {
             case 'PRODUCT': return 'inventory_2';
-            case 'SERVICE': return ' explore_outlined ';
+            case 'SERVICE': return ' room_service ';
             case 'EVENT': return 'event';
             case 'PLACE': return 'place';
             case 'AGENDA_ITEM': return 'calendar_today';
@@ -105,9 +105,9 @@ export class NeighborhoodHeroCardComponent {
     navigate(): void {
         switch (this.item.type) {
             case 'PRODUCT':
-                this.router.navigate(['/p', this.item.slug]); break;
+                this.router.navigate(['/items', this.item.slug]); break;
             case 'SERVICE':
-                this.router.navigate(['/s', this.item.slug]); break;
+                this.router.navigate(['/services', this.item.slug]); break;
             case 'PLACE':
                 this.router.navigate(['/', this.item.slug]); break;
             case 'EVENT':
@@ -116,7 +116,7 @@ export class NeighborhoodHeroCardComponent {
             case 'NEIGHBORHOOD_ALERT':
                 this.router.navigate(['/alert', this.item.slug]); break;
             case 'ACTIVITY':
-                this.router.navigate(['/act', this.item.slug]); break;
+                this.router.navigate(['/activities', this.item.slug]); break;
         }
     }
 }

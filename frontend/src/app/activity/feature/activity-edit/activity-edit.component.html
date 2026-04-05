@@ -1,4 +1,4 @@
-<div class="edit-container">
+<div class="edit-page">
     @if (isLoading()) {
     <div class="loading">
         <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
@@ -35,23 +35,34 @@
     </app-edit-section>
 
     <!-- Basic info -->
-    <app-edit-section [sectionTitle]="'Basic Info'" sectionIcon="info"
-        [formConfig]="basicInfoFormConfig" [initialData]="basicInfoData" [saveData]="saveBasicInfo">
+    <app-edit-section [sectionTitle]="'Basic Info'" sectionIcon="info" [formConfig]="basicInfoFormConfig"
+        [initialData]="basicInfoData" [saveData]="saveBasicInfo">
     </app-edit-section>
 
+    <!-- Location -->
+    <app-edit-address-section searchMode="unified" [existingAddress]="activity()?.address"
+        [existingPlaceName]="activity()?.placeName" [existingAddressFormatted]="currentLocationLabel"
+        [saveAddress]="saveAddress">
+    </app-edit-address-section>
+
     <!-- Pricing -->
-    <app-edit-section [sectionTitle]="'Pricing'" sectionIcon="attach_money"
-        [formConfig]="pricingFormConfig" [initialData]="pricingData" [saveData]="savePricing">
+    <app-edit-section [sectionTitle]="'Pricing'" sectionIcon="attach_money" [formConfig]="pricingFormConfig"
+        [initialData]="pricingData" [saveData]="savePricing">
     </app-edit-section>
 
     <!-- Details -->
-    <app-edit-section [sectionTitle]="'Details'" sectionIcon="tune"
-        [formConfig]="detailsFormConfig" [initialData]="detailsData" [saveData]="saveDetails">
+    <app-edit-section [sectionTitle]="'Details'" sectionIcon="tune" [formConfig]="detailsFormConfig"
+        [initialData]="detailsData" [saveData]="saveDetails">
+    </app-edit-section>
+
+    <!-- Tags -->
+    <app-edit-section [sectionTitle]="'activity.form.tags' | translate" sectionIcon="sell" [formConfig]="tagsFormConfig"
+        [initialData]="tagsData" [saveData]="saveTags">
     </app-edit-section>
 
     <!-- Status -->
-    <app-edit-section [sectionTitle]="'Status'" sectionIcon="toggle_on"
-        [formConfig]="statusFormConfig" [initialData]="statusData" [saveData]="saveStatus">
+    <app-edit-section [sectionTitle]="'Status'" sectionIcon="toggle_on" [formConfig]="statusFormConfig"
+        [initialData]="statusData" [saveData]="saveStatus">
     </app-edit-section>
 
     <!-- Delete -->

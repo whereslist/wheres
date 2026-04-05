@@ -18,7 +18,7 @@
     <div class="results-grid">
       @for (result of searchResponse.featured ? searchResponse.results.slice(1) : searchResponse.results; track
       result.aliasName || result.slug) {
-      <app-search-card [result]="result" [showPreview]="true" (cardClick)="onCardClick($event)"
+      <app-search-card [result]="result" [showPreview]="true" [showEntityBadge]="true" (cardClick)="onCardClick($event)"
         (previewClick)="onPreviewClick($event)">
       </app-search-card>
       }

@@ -93,6 +93,9 @@ export interface FormFieldModel {
   /** The maximum number of characters allowed in the input field. */
   maxlength?: number;
 
+  /** For list-like controls (e.g. chip-list), limits how many items can be added. */
+  maxItems?: number;
+
   /** The Material Form Field appearance style. Defaults to 'outline' if not specified. */
   appearance?: 'outline' | 'fill';
 

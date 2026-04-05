@@ -5,7 +5,6 @@ import com.wheres.api.address.domain.entity.Address;
 import com.wheres.api.feed.application.resolver.AliasPhotoResolver;
 import com.wheres.api.review.infrastructure.presenter.ReviewPresenter;
 import com.wheres.api.service.application.dto.ServiceResponseDTO;
-import com.wheres.api.shared.feature.application.dto.AvailabilityRuleDTO;
 import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.service.application.dto.ServiceSummaryDTO;
 import com.wheres.api.service.domain.entity.Service;
@@ -87,7 +86,7 @@ public class ServicePresenter {
                 service.getSessionDurationMinutes(),
                 service.isNegotiable(),
                 service.getAvailabilityNote(),
-                availabilityMapper.toRuleDTOs(service.getAvailabilityRules()),
+                availabilityMapper.toPublicRuleDTOs(service.getAvailabilityRules()),
                 reviewPresenter.toReviewSummaryDTO(service.getReviewSummary())
         );
     }
@@ -119,7 +118,7 @@ public class ServicePresenter {
                 service.getStatus(),
                 service.getAddressFormatted(),
                 service.getAvailabilityNote(),
-                availabilityMapper.toRuleDTOs(service.getAvailabilityRules()),
+                availabilityMapper.toPublicRuleDTOs(service.getAvailabilityRules()),
                 reviewScore,
                 reviewCount
         );

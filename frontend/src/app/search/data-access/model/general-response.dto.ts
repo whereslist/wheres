@@ -1,7 +1,7 @@
 /** Represents the type of entity in search results */
-export type EntityType = 'place' | 'event' | 'person' | 'product' | 'service' | 'announcement' | 'service_provider';
+export type EntityType = 'place' | 'event' | 'activity' | 'person' | 'product' | 'service' | 'announcement' | 'service_provider';
 /** Represents the type as returned from backend (index names) */
-export type BackendEntityType = 'places' | 'events' | 'persons' | 'products' | 'services' | 'announcements' | 'service_providers';
+export type BackendEntityType = 'places' | 'events' | 'activities' | 'persons' | 'products' | 'services' | 'announcements' | 'service_providers';
 
 /** Base search result with common fields and optional entity-specific fields */
 export interface GeneralResponseDto {
@@ -55,6 +55,7 @@ export interface GeneralResponseDto {
   priceUnit?: string;
   serviceStatus?: string;
   serviceMode?: string;
+  availabilityRules?: AvailabilityRuleSummaryDto[];
 
   // Announcement-specific fields (optional, returned by backend for announcements)
   announcementType?: string;
@@ -66,6 +67,12 @@ export interface GeneralResponseDto {
   reviewsCount?: number;
   tags?: string[];
   availabilityNote?: string;
+}
+
+export interface AvailabilityRuleSummaryDto {
+  dayOfWeek: string;
+  startTime: string;
+  endTime: string;
 }
 
 /** Place-specific search result */
@@ -88,6 +95,11 @@ export interface EventSearchResultDto extends GeneralResponseDto {
   address?: string;
   isHappening?: boolean;
   isPast?: boolean;
+}
+
+/** Activity-specific search result */
+export interface ActivitySearchResultDto extends GeneralResponseDto {
+  type: 'activity' | 'activities';
 }
 
 /** Person-specific search result */
@@ -144,4 +156,4 @@ export interface ServiceProviderSearchResultDto extends GeneralResponseDto {
 }
 
 /** Union type for all entity search results */
-export type SearchResultDto = PlaceSearchResultDto | EventSearchResultDto | PersonSearchResultDto | ProductSearchResultDto | ServiceSearchResultDto | AnnouncementSearchResultDto | ServiceProviderSearchResultDto | GeneralResponseDto;
+export type SearchResultDto = PlaceSearchResultDto | EventSearchResultDto | ActivitySearchResultDto | PersonSearchResultDto | ProductSearchResultDto | ServiceSearchResultDto | AnnouncementSearchResultDto | ServiceProviderSearchResultDto | GeneralResponseDto;

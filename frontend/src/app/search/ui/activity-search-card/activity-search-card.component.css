@@ -1,0 +1,94 @@
+.activity-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.activity-quick-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.activity-kind {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #e0f2f1;
+    color: #00695c;
+}
+
+.activity-kind mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+.activity-date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #5f6368;
+}
+
+.activity-date-badge mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+.activity-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #555;
+}
+
+.activity-location mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: #9aa0a6;
+}
+
+.activity-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.activity-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: #00796b;
+}
+
+.activity-expanded {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.expanded-info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #444;
+}
+
+.expanded-info-item mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #00897b;
+}

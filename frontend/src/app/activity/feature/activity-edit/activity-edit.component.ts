@@ -11,11 +11,13 @@ import { ActivityService } from '../../data-access/activity.service';
 import { ActivityResponse, UpdateActivityDto } from '../../data-access/model/activity.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { EditAddressSectionComponent } from '../../../address/feature/edit-address-section/edit-address-section.component';
 
 @Component({
     selector: 'app-activity-edit',
     imports: [
         EditSectionComponent,
+        EditAddressSectionComponent,
         MatProgressSpinnerModule,
         MatButtonModule,
         MatIconModule,
@@ -67,7 +69,7 @@ export class ActivityEditComponent implements OnInit {
                     type: 'text',
                     label: this.translate.instant('activity.form.title'),
                     iconPrefix: 'event_repeat',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     validators: [{ type: 'required' }, { type: 'maxLength', value: 120 }],
                     hintNumber: 120,
                 },
@@ -76,7 +78,7 @@ export class ActivityEditComponent implements OnInit {
                     type: 'textarea',
                     label: this.translate.instant('activity.form.description'),
                     iconPrefix: 'notes',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     rows: 3,
                     validators: [{ type: 'maxLength', value: 1000 }],
                     hintNumber: 1000,
@@ -112,18 +114,17 @@ export class ActivityEditComponent implements OnInit {
                 },
                 {
                     name: 'price',
-                    type: 'text',
+                    type: 'money',
                     label: this.translate.instant('activity.form.price'),
                     iconPrefix: 'attach_money',
-                    appearance: 'fill',
-                    hideWhen: { field: 'free', value: true },
-                },
-                {
-                    name: 'currency',
-                    type: 'text',
-                    label: this.translate.instant('activity.form.currency'),
-                    iconPrefix: 'payments',
-                    appearance: 'fill',
+                    appearance: 'outline',
+                    priceControlName: 'priceAmount',
+                    currencyControlName: 'priceCurrency',
+                    currencies: [
+                        { value: 'BRL', label: 'R$ - BRL' },
+                        { value: 'USD', label: '$ - USD' },
+                        { value: 'EUR', label: '€ - EUR' },
+                    ],
                     hideWhen: { field: 'free', value: true },
                 },
             ]
@@ -132,14 +133,20 @@ export class ActivityEditComponent implements OnInit {
 
     get pricingData() {
         const a = this.activity();
-        return { free: a?.free, price: a?.price, currency: a?.currency };
+        return {
+            free: a?.free,
+            priceAmount: a?.price ?? null,
+            priceCurrency: a?.currency ?? 'BRL'
+        };
     }
 
     savePricing = (data: any): Observable<any> => {
         const dto: UpdateActivityDto = {
             free: !!data.free,
-            price: data.free ? undefined : (parseFloat(data.price) || undefined),
-            currency: data.free ? undefined : (data.currency || 'BRL'),
+            price: data.free ? undefined : (data.priceAmount != null && String(data.priceAmount).trim() !== ''
+                ? Number(data.priceAmount)
+                : undefined),
+            currency: data.free ? undefined : (data.priceCurrency || 'BRL'),
         };
         return this.activityService.update(this.slug, dto).pipe(
             tap(updated => this.activity.set(updated))
@@ -167,14 +174,7 @@ export class ActivityEditComponent implements OnInit {
                     type: 'text',
                     label: this.translate.instant('activity.form.capacity'),
                     iconPrefix: 'group',
-                    appearance: 'fill',
-                },
-                {
-                    name: 'tags',
-                    type: 'text',
-                    label: this.translate.instant('activity.form.tags'),
-                    iconPrefix: 'sell',
-                    appearance: 'fill',
+                    appearance: 'outline',
                 },
             ]
         };
@@ -185,22 +185,62 @@ export class ActivityEditComponent implements OnInit {
         return {
             skillLevel: a?.skillLevel,
             capacity: a?.capacity,
-            tags: a?.tags?.join(', '),
         };
     }
 
     saveDetails = (data: any): Observable<any> => {
-        const tagsRaw = data.tags?.trim();
-        const tags = tagsRaw ? tagsRaw.split(',').map((t: string) => t.trim()).filter((t: string) => t) : undefined;
         const dto: UpdateActivityDto = {
             skillLevel: data.skillLevel || undefined,
             capacity: data.capacity ? parseInt(data.capacity, 10) : undefined,
-            tags,
         };
         return this.activityService.update(this.slug, dto).pipe(
             tap(updated => this.activity.set(updated))
         );
     };
+
+    // ── Section: Tags ───────────────────────────────────────
+
+    get tagsFormConfig(): FormConfigModel {
+        return {
+            fields: [
+                {
+                    name: 'tags',
+                    type: 'chip-list',
+                    label: this.translate.instant('activity.form.tags'),
+                    appearance: 'outline',
+                    maxItems: 5,
+                    placeholder: this.translate.instant('activity.form.tagsPlaceholder'),
+                },
+            ]
+        };
+    }
+
+    get tagsData() {
+        const a = this.activity();
+        return { tags: a?.tags ?? [] };
+    }
+
+    saveTags = (data: any): Observable<any> => {
+        const dto: UpdateActivityDto = {
+            tags: Array.isArray(data.tags) ? data.tags.slice(0, 5) : [],
+        };
+        return this.activityService.update(this.slug, dto).pipe(
+            tap(updated => this.activity.set(updated))
+        );
+    };
+
+    saveAddress = (dto: any): Observable<any> => {
+        const updateDto: UpdateActivityDto = dto.placeAliasName
+            ? { placeAliasName: dto.placeAliasName }
+            : { address: dto.address ?? dto };
+        return this.activityService.update(this.slug, updateDto).pipe(
+            tap(updated => this.activity.set(updated))
+        );
+    };
+
+    get currentLocationLabel(): string | null {
+        return this.activity()?.address?.displayAddress ?? this.activity()?.addressFormatted ?? null;
+    }
 
     // ── Section: Status ──────────────────────────────────────
 

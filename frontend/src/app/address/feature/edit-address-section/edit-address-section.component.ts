@@ -62,11 +62,14 @@ export class EditAddressSectionComponent implements OnInit {
   regions$: Observable<RegionResponseDto[]> = of([]);
   filteredRegions$: Observable<RegionResponseDto[]> = of([]);
   suggestions$: Observable<(LocationResult | GeocodingSuggestionDto)[]> = of([]);
+  supportedCountries: CountryResponseDto[] = [];
+  supportedRegions: RegionResponseDto[] = [];
 
   private searchSubject = new Subject<string>();
   selectedCountry: CountryResponseDto | null = null;
   selectedRegion: RegionResponseDto | null = null;
   selectedResult: LocationResult | GeocodingSuggestionDto | null = null;
+  isDisplayAddressEditing = false;
 
   get countryControl(): FormControl {
     return this.addressForm.get('country') as FormControl;
@@ -132,62 +135,84 @@ export class EditAddressSectionComponent implements OnInit {
 
     this.loadCountriesAndPrefill();
     this.setupSearch();
+
+    if (this.existingAddress?.displayAddress || this.existingAddressFormatted || this.existingAddress?.formattedAddress) {
+      const initialLabel = this.existingAddress?.displayAddress
+        || this.existingAddressFormatted
+        || this.existingAddress?.formattedAddress;
+      this.formattedAddressControl.setValue(initialLabel, { emitEvent: false });
+    }
+
+    if (this.existingAddress?.displayAddress) {
+      this.isDisplayAddressEditing = true;
+    }
+
+    if (this.existingAddress?.latitude != null && this.existingAddress?.longitude != null) {
+      this.addressForm.get('mapPicker')?.setValue({
+        latitude: Number(this.existingAddress.latitude),
+        longitude: Number(this.existingAddress.longitude)
+      }, { emitEvent: false });
+    }
   }
 
   private loadCountriesAndPrefill(): void {
-    this.countries$ = this.countryService.listSupportedForLocation();
-    this.filteredCountries$ = this.addressForm.get('country')!.valueChanges.pipe(
-      startWith(''),
-      switchMap(value => {
-        const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
-        return this.countries$.pipe(
-          map(countries => countries.filter(c =>
+    this.countryService.listSupportedForLocation().subscribe(countries => {
+      this.supportedCountries = countries;
+      this.countries$ = of(countries);
+
+      this.filteredCountries$ = this.addressForm.get('country')!.valueChanges.pipe(
+        startWith(this.addressForm.get('country')!.value || ''),
+        map(value => {
+          const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
+          return this.supportedCountries.filter(c =>
             c.name.toLowerCase().includes(filterValue)
-          ))
-        );
-      })
-    );
-
-    if (this.existingAddress?.country) {
-      this.countryService.listSupportedForLocation().subscribe(countries => {
-        const existingCountryCode = this.existingAddress?.country?.countryCode;
-        const matchingCountry = countries.find(c => c.countryCode === existingCountryCode);
-        if (matchingCountry) {
-          this.selectedCountry = matchingCountry;
-          this.addressForm.get('country')!.setValue(matchingCountry);
-
-          this.regions$ = this.regionService.listByCountry(matchingCountry.countryCode);
-          this.filteredRegions$ = this.addressForm.get('region')!.valueChanges.pipe(
-            startWith(''),
-            switchMap(value => {
-              const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
-              return this.regions$.pipe(
-                map(regions => regions.filter(r =>
-                  r.name.toLowerCase().includes(filterValue)
-                ))
-              );
-            })
           );
+        })
+      );
 
-          if (this.existingAddress?.region) {
-            this.regionService.listByCountry(matchingCountry.countryCode).subscribe(regions => {
-              const existingRegionCode = this.existingAddress?.region?.regionShortCode;
-              const matchingRegion = regions.find(r => r.regionShortCode === existingRegionCode);
-              if (matchingRegion) {
-                this.selectedRegion = matchingRegion;
-                this.addressForm.get('region')!.setValue(matchingRegion);
+      if (!this.existingAddress?.country) {
+        return;
+      }
 
-                if (this.existingPlaceName) {
-                  this.addressForm.get('location')!.setValue(this.existingPlaceName);
-                } else if (this.existingAddressFormatted) {
-                  this.addressForm.get('location')!.setValue(this.existingAddressFormatted);
-                }
-              }
-            });
+      const existingCountryCode = this.existingAddress?.country?.countryCode;
+      const matchingCountry = this.supportedCountries.find(c => c.countryCode === existingCountryCode);
+      if (!matchingCountry) {
+        return;
+      }
+
+      this.selectedCountry = matchingCountry;
+      this.addressForm.get('country')!.setValue(matchingCountry);
+
+      this.regionService.listByCountry(matchingCountry.countryCode).subscribe(regions => {
+        this.supportedRegions = regions;
+        this.regions$ = of(regions);
+
+        this.filteredRegions$ = this.addressForm.get('region')!.valueChanges.pipe(
+          startWith(this.addressForm.get('region')!.value || ''),
+          map(value => {
+            const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
+            return this.supportedRegions.filter(r =>
+              r.name.toLowerCase().includes(filterValue)
+            );
+          })
+        );
+
+        if (this.existingAddress?.region) {
+          const existingRegionCode = this.existingAddress?.region?.regionShortCode;
+          const matchingRegion = this.supportedRegions.find(r => r.regionShortCode === existingRegionCode);
+          if (matchingRegion) {
+            this.selectedRegion = matchingRegion;
+            this.addressForm.get('region')!.setValue(matchingRegion);
           }
         }
+
+        if (this.existingPlaceName) {
+          this.addressForm.get('location')!.setValue(this.existingPlaceName);
+        } else if (this.existingAddressFormatted) {
+          this.addressForm.get('location')!.setValue(this.existingAddressFormatted);
+        }
       });
-    }
+    });
   }
 
   private setupSearch(): void {
@@ -213,18 +238,19 @@ export class EditAddressSectionComponent implements OnInit {
     this.addressForm.get('location')!.setValue('');
     this.addressForm.get('formattedAddressOverride')!.setValue('');
 
-    this.regions$ = this.regionService.listByCountry(country.countryCode);
-    this.filteredRegions$ = this.addressForm.get('region')!.valueChanges.pipe(
-      startWith(''),
-      switchMap(value => {
-        const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
-        return this.regions$.pipe(
-          map(regions => regions.filter(r =>
+    this.regionService.listByCountry(country.countryCode).subscribe(regions => {
+      this.supportedRegions = regions;
+      this.regions$ = of(regions);
+      this.filteredRegions$ = this.addressForm.get('region')!.valueChanges.pipe(
+        startWith(this.addressForm.get('region')!.value || ''),
+        map(value => {
+          const filterValue = typeof value === 'string' ? value.toLowerCase() : '';
+          return this.supportedRegions.filter(r =>
             r.name.toLowerCase().includes(filterValue)
-          ))
-        );
-      })
-    );
+          );
+        })
+      );
+    });
   }
 
   onRegionSelected(region: RegionResponseDto): void {
@@ -242,8 +268,25 @@ export class EditAddressSectionComponent implements OnInit {
   onLocationSelected(result: any): void {
     this.selectedResult = result;
     const label = result.fullAddress || result.displayAddress || result.full_address || '';
-    if (label) {
+    if (label && this.isDisplayAddressEditing) {
       this.addressForm.get('formattedAddressOverride')!.setValue(label, { emitEvent: false });
+    }
+  }
+
+  enableDisplayAddressEditing(): void {
+    this.isDisplayAddressEditing = true;
+
+    if (!this.formattedAddressControl.value) {
+      const baseLabel = this.existingAddress?.displayAddress
+        || this.existingAddressFormatted
+        || this.existingAddress?.formattedAddress
+        || (this.selectedResult as any)?.fullAddress
+        || (this.selectedResult as any)?.full_address
+        || '';
+
+      if (baseLabel) {
+        this.formattedAddressControl.setValue(baseLabel, { emitEvent: false });
+      }
     }
   }
 
@@ -270,17 +313,46 @@ export class EditAddressSectionComponent implements OnInit {
   }
 
   save(): void {
-    if (!this.selectedResult) {
-      this.snackBar.open(
-        this.translate.instant('editAddress.selectLocation'),
-        this.translate.instant('form.close'),
-        { duration: 3000 }
-      );
-      return;
-    }
-
     this.isSaving = true;
     let dto: any;
+    const override = this.formattedAddressControl.value?.trim();
+
+    if (!this.selectedResult) {
+      const existingAddressPayload = this.buildExistingAddressPayload(override);
+      if (!existingAddressPayload) {
+        this.isSaving = false;
+        this.snackBar.open(
+          this.translate.instant('editAddress.selectLocation'),
+          this.translate.instant('form.close'),
+          { duration: 3000 }
+        );
+        return;
+      }
+
+      dto = this.searchMode === 'unified'
+        ? { address: existingAddressPayload }
+        : existingAddressPayload;
+
+      this.saveAddress(dto).subscribe({
+        next: () => {
+          this.isSaving = false;
+          this.snackBar.open(
+            this.translate.instant('editAddress.success'),
+            'Ok',
+            { duration: 3000 }
+          );
+        },
+        error: () => {
+          this.isSaving = false;
+          this.snackBar.open(
+            this.translate.instant('editAddress.error'),
+            this.translate.instant('form.close'),
+            { duration: 3000 }
+          );
+        }
+      });
+      return;
+    }
 
     if (this.isLocationResult(this.selectedResult) && this.selectedResult.isPlace) {
       dto = { placeAliasName: this.selectedResult.placeAliasName };
@@ -300,12 +372,8 @@ export class EditAddressSectionComponent implements OnInit {
         this.selectedRegion?.regionCode
       );
 
-      // Apply manual formatted address override if provided
-      const override = this.formattedAddressControl.value?.trim();
-      if (override) {
-        addressPayload.formattedAddress = override;
-        addressPayload.displayAddress = override;
-      }
+      const resolvedDisplayAddress = this.resolveDisplayAddressForSave(override);
+      (addressPayload as any).displayAddress = resolvedDisplayAddress;
 
       dto = this.searchMode === 'unified'
         ? { address: addressPayload }
@@ -330,5 +398,37 @@ export class EditAddressSectionComponent implements OnInit {
         );
       }
     });
+  }
+
+  private buildExistingAddressPayload(override?: string): any | null {
+    if (!this.existingAddress) {
+      return null;
+    }
+
+    const formattedAddress = this.existingAddress?.formattedAddress
+      || this.existingAddressFormatted;
+
+    if (!formattedAddress || !this.existingAddress?.latitude || !this.existingAddress?.longitude) {
+      return null;
+    }
+
+    return {
+      countryCode: this.existingAddress?.country?.countryCode,
+      regionCode: this.existingAddress?.region?.regionShortCode,
+      latitude: this.existingAddress?.latitude,
+      longitude: this.existingAddress?.longitude,
+      formattedAddress,
+      displayAddress: this.resolveDisplayAddressForSave(override),
+      number: this.existingAddress?.number || undefined,
+    };
+  }
+
+  private resolveDisplayAddressForSave(override?: string): string | null {
+    if (this.isDisplayAddressEditing) {
+      const edited = override?.trim();
+      return edited ? edited : null;
+    }
+
+    return this.existingAddress?.displayAddress ?? null;
   }
 }

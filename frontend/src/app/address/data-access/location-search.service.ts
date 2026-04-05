@@ -122,16 +122,17 @@ export class LocationSearchService {
     displayAddress?: string
   ): NewAddressDto {
     const context = geo.context || {};
-    let streetName = '';
-    if (geo.featureType === 'street') {
-      streetName = geo.name;
-    }
+    const rawStreetName =
+      (geo.featureType === 'street' ? geo.name : undefined)
+      || context.street?.name
+      || undefined;
+    const streetName = rawStreetName?.trim() || undefined;
 
     const resolvedCountryCode = countryCode
       || context.country?.country_code_alpha_3
       || this.inferCountryCodeFromRegionCode(context.region?.region_code);
     const resolvedRegionCode = regionCode || context.region?.region_code;
-    const resolvedDisplayAddress = displayAddress?.trim() || geo.fullAddress;
+    const resolvedDisplayAddress = displayAddress?.trim() || undefined;
 
     if (!resolvedCountryCode) {
       throw new Error('Country code is required in geocoding result');

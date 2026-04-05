@@ -1,0 +1,3 @@
+id,date,profile,neighborhood,pain_score,aha_score,frequency,time_lost_minutes,pilot_yes,demo_yes,pay_intent,main_problem,quote,tools_used,notes
+1,2026-04-02,morador,Vila Madalena,9,8,weekly,45,yes,yes,no,"Informação local espalhada","Para descobrir algo no bairro eu abro 4 apps e ainda não confio.","Instagram;WhatsApp;Google Maps",""
+2,2026-04-02,negocio_local,Pinheiros,8,9,daily,30,yes,yes,yes,"Baixa conversão de canais locais","Eu pagaria para aparecer para quem está a 10 minutos e quer decidir hoje.","Instagram;iFood",""

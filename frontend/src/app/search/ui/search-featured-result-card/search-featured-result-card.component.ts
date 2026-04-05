@@ -44,10 +44,18 @@ export class SearchFeaturedResultCardComponent {
   }
 
   getEntityLabel(): string {
-    const type = this.result?.type;
-    const normalized = type?.endsWith('s') && type !== 'persons'
-      ? type.slice(0, -1)
-      : type;
+    const type = this.result?.type?.toLowerCase();
+    const normalizedMap: Record<string, string> = {
+      places: 'place',
+      events: 'event',
+      activities: 'activity',
+      persons: 'person',
+      products: 'product',
+      services: 'service',
+      announcements: 'announcement',
+      service_providers: 'service_provider'
+    };
+    const normalized = type ? (normalizedMap[type] || type) : '';
     if (!normalized) return '';
     return this.translate.instant('search.card.type.' + normalized);
   }

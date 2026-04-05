@@ -61,6 +61,7 @@ public class SuggestionPresenter {
         return switch (type) {
             case "place" -> buildPlaceHint(r);
             case "event" -> buildEventHint(r);
+            case "activity" -> buildEventHint(r);
             case "person" -> r.followerCount() != null ? r.followerCount() + " seguidores" : null;
             case "service" -> buildPriceHint(r);
             case "product" -> buildProductHint(r);
@@ -118,6 +119,7 @@ public class SuggestionPresenter {
         return switch (type.toLowerCase()) {
             case "places" -> "place";
             case "events" -> "event";
+            case "activities" -> "activity";
             case "persons" -> "person";
             case "products" -> "product";
             case "services" -> "service";

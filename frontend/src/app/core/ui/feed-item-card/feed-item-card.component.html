@@ -27,8 +27,8 @@
   </div>
   }
 
-  <!-- ── Body: POST — text content + optional photo + engagement ── -->
-  @if (item.type === 'POST') {
+  <!-- ── Body: POST / COMMUNITY_POST — text content + optional photo + engagement ── -->
+  @if (item.type === 'POST' || item.type === 'COMMUNITY_POST') {
   <div class="post-text-body">
     <p class="post-text-content">{{ item.title }}</p>
     @if (item.thumbnailUrl) {
@@ -36,7 +36,7 @@
     }
     @if (item.recentEngagement != null && item.recentEngagement > 0) {
     <span class="post-engagement">
-      <mat-icon>chat_bubble_outline</mat-icon>
+      <mat-icon>forum</mat-icon>
       {{ item.recentEngagement }}
     </span>
     }
@@ -57,7 +57,7 @@
   }
 
   <!-- ── Footer (not shown for POST — body already has the content) ── -->
-  @if (item.type !== 'POST') {
+  @if (item.type !== 'POST' && item.type !== 'COMMUNITY_POST') {
   <div class="post-content">
     <p class="post-title">{{ item.title | translate }}</p>
 

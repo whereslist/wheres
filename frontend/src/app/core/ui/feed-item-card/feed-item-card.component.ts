@@ -21,7 +21,7 @@ export class FeedItemCardComponent {
   get typeIcon(): string {
     switch (this.item.type) {
       case 'PRODUCT': return 'inventory_2';
-      case 'SERVICE': return ' explore_outlined ';
+      case 'SERVICE': return ' room_service ';
       case 'EVENT': return 'event';
       case 'AGENDA_ITEM': return 'calendar_today';
       case 'ANNOUNCEMENT': return 'campaign';
@@ -74,14 +74,14 @@ export class FeedItemCardComponent {
   navigate(): void {
     switch (this.item.type) {
       case 'PRODUCT':
-        this.router.navigate(['/p', this.item.slug]); break;
+        this.router.navigate(['/items', this.item.slug]); break;
       case 'SERVICE':
-        this.router.navigate(['/s', this.item.slug]); break;
+        this.router.navigate(['/services', this.item.slug]); break;
       case 'EVENT':
       case 'AGENDA_ITEM':
         this.router.navigate(['/', this.item.slug]); break;
       case 'ANNOUNCEMENT':
-        this.router.navigate(['/a', this.item.slug]); break;
+        this.router.navigate(['/announcements', this.item.slug]); break;
       case 'POST':
         this.router.navigate(['/post', this.item.slug]); break;
       case 'COMMUNITY_POST':

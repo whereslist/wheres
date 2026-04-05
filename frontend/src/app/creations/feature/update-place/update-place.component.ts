@@ -143,7 +143,8 @@ export class UpdatePlaceComponent implements OnInit {
           name: 'tags',
           type: 'chip-list',
           label: this.translate.instant('editPlace.tags'),
-          appearance: 'fill',
+          appearance: 'outline',
+          maxItems: 5,
           placeholder: this.translate.instant('form.chipPlaceholder'),
         },
       ]
@@ -175,6 +176,10 @@ export class UpdatePlaceComponent implements OnInit {
   get hasOpeningHours(): boolean {
     const hours = this.placeOpeningHours;
     return !!(hours && Object.keys(hours).length > 0);
+  }
+
+  get currentLocationLabel(): string | null {
+    return this.place?.address?.displayAddress ?? this.place?.addressFormatted ?? null;
   }
 
   // === Save callbacks ===

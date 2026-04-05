@@ -1,16 +1,18 @@
-<div class="edit-container">
+<div class="edit-page">
   @if (isLoading()) {
   <div class="loading">
     <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
   </div>
   } @else if (product()) {
 
-  <div class="page-header">
-    <button mat-icon-button (click)="onBack()">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <h2>{{ 'product.edit.title' | translate }}</h2>
-  </div>
+  <header class="edit-header">
+    <div class="header-left">
+      <button mat-icon-button (click)="onBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>{{ 'product.edit.title' | translate }}</h1>
+    </div>
+  </header>
 
   <!-- Fotos -->
   <app-edit-section [sectionTitle]="'product.form.photos' | translate" sectionIcon="photo_library">
@@ -47,7 +49,8 @@
 
   <!-- Localização -->
   <app-edit-address-section searchMode="unified" [existingAddress]="product()?.address"
-    [existingPlaceName]="product()?.placeName" [existingAddressFormatted]="currentLocationLabel" [saveAddress]="saveAddress">
+    [existingPlaceName]="product()?.placeName" [existingAddressFormatted]="currentLocationLabel"
+    [saveAddress]="saveAddress">
   </app-edit-address-section>
 
   <!-- Tipo e condição -->

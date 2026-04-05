@@ -1,5 +1,6 @@
 import { OpeningHourResponse } from "../../opening-hour/data-access/model/opening-hour-response";
 import { ReviewSummaryDto } from "../../service/data-access/model/service.model";
+import { ContactInfoDto } from "../../shared/data-access/contact-info.model";
 
 export interface PlaceProfileDTO {
   name: string;
@@ -29,6 +30,7 @@ export interface AddressRegionDTO {
 export interface AddressResponseDTO {
   id: number;
   formattedAddress: string;
+  displayAddress?: string;
   latitude: number;
   longitude: number;
   number?: string;
@@ -55,6 +57,7 @@ export interface PlaceResponse {
   address?: AddressResponseDTO;
   isOpen: boolean;
   filter: PlaceFilterDTO;
+  contactInfo?: ContactInfoDto;
   openingHours: Record<number, OpeningHourResponse[]>;
   isFollowing: boolean;
   isFavorite?: boolean;

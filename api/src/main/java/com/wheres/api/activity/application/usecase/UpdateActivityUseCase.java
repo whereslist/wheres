@@ -107,6 +107,6 @@ public class UpdateActivityUseCase {
                 return ZoneId.of(addr.getStreet().getCity().getTimeZone().getTimeZone());
             }
         } catch (Exception ignored) {}
-        return ZoneId.of("America/Sao_Paulo");
+        return ZoneId.systemDefault();
     }
 }

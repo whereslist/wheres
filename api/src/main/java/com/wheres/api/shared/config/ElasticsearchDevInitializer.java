@@ -3,6 +3,9 @@ package com.wheres.api.shared.config;
 import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.event.domain.repository.EventRepository;
 import com.wheres.api.eventDocument.domain.repository.EventDocumentRepository;
+import com.wheres.api.activity.domain.entity.Activity;
+import com.wheres.api.activity.domain.repository.ActivityRepository;
+import com.wheres.api.activityDocument.domain.repository.ActivityDocumentRepository;
 import com.wheres.api.follow.domain.entity.TargetType;
 import com.wheres.api.follow.domain.repository.FollowRepository;
 import com.wheres.api.person.domain.entity.Person;
@@ -23,9 +26,18 @@ import com.wheres.api.serviceProvider.domain.repository.ServiceProviderRepositor
 import com.wheres.api.post.domain.entity.Post;
 import com.wheres.api.post.domain.repository.PostRepository;
 import com.wheres.api.postDocument.domain.repository.PostDocumentRepository;
+import com.wheres.api.activityDocument.domain.entity.ActivityDocument;
+import com.wheres.api.announcementDocument.domain.entity.AnnouncementDocument;
+import com.wheres.api.eventDocument.domain.entity.EventDocument;
+import com.wheres.api.personDocument.domain.entity.PersonDocument;
+import com.wheres.api.placeDocument.domain.entity.PlaceDocument;
+import com.wheres.api.postDocument.domain.entity.PostDocument;
+import com.wheres.api.productDocument.domain.entity.ProductDocument;
 import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.service.domain.repository.ServiceRepository;
+import com.wheres.api.serviceDocument.domain.entity.ServiceDocument;
 import com.wheres.api.serviceDocument.domain.repository.ServiceDocumentRepository;
+import com.wheres.api.serviceProviderDocument.domain.entity.ServiceProviderDocument;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -35,9 +47,6 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.data.elasticsearch.core.IndexOperations;
-import org.springframework.data.elasticsearch.core.mapping.ElasticsearchPersistentEntity;
-import org.springframework.data.elasticsearch.core.mapping.ElasticsearchPersistentProperty;
-import org.springframework.data.mapping.context.MappingContext;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -49,13 +58,26 @@ public class ElasticsearchDevInitializer {
 
     private static final Logger logger = LoggerFactory.getLogger(ElasticsearchDevInitializer.class);
 
+        private static final List<Class<?>> ROOT_DOCUMENT_ENTITIES = List.of(
+            PersonDocument.class,
+            EventDocument.class,
+            ActivityDocument.class,
+            PlaceDocument.class,
+            ProductDocument.class,
+            ServiceDocument.class,
+            AnnouncementDocument.class,
+            ServiceProviderDocument.class,
+            PostDocument.class
+        );
+
     private final ElasticsearchOperations elasticsearchOperations;
-    private final MappingContext<? extends ElasticsearchPersistentEntity<?>, ElasticsearchPersistentProperty> mappingContext;
     private final PersonRepository personRepository;
     private final PersonDocumentRepository personDocumentRepository;
     private final FollowRepository followRepository;
     private final EventRepository eventRepository;
     private final EventDocumentRepository eventDocumentRepository;
+    private final ActivityRepository activityRepository;
+    private final ActivityDocumentRepository activityDocumentRepository;
     private final PlaceRepository placeRepository;
     private final PlaceDocumentRepository placeDocumentRepository;
     private final ProductRepository productRepository;
@@ -75,6 +97,8 @@ public class ElasticsearchDevInitializer {
                                        FollowRepository followRepository,
                                        EventRepository eventRepository,
                                        EventDocumentRepository eventDocumentRepository,
+                                       ActivityRepository activityRepository,
+                                       ActivityDocumentRepository activityDocumentRepository,
                                        PlaceRepository placeRepository,
                                        PlaceDocumentRepository placeDocumentRepository,
                                        ProductRepository productRepository,
@@ -88,12 +112,13 @@ public class ElasticsearchDevInitializer {
                                        PostRepository postRepository,
                                        PostDocumentRepository postDocumentRepository) {
         this.elasticsearchOperations = elasticsearchOperations;
-        this.mappingContext = elasticsearchOperations.getElasticsearchConverter().getMappingContext();
         this.personRepository = personRepository;
         this.personDocumentRepository = personDocumentRepository;
         this.followRepository = followRepository;
         this.eventRepository = eventRepository;
         this.eventDocumentRepository = eventDocumentRepository;
+        this.activityRepository = activityRepository;
+        this.activityDocumentRepository = activityDocumentRepository;
         this.placeRepository = placeRepository;
         this.placeDocumentRepository = placeDocumentRepository;
         this.productRepository = productRepository;
@@ -124,8 +149,7 @@ public class ElasticsearchDevInitializer {
     private void recreateIndices() {
         logger.warn("Recreating all Elasticsearch indices in dev");
 
-        mappingContext.getPersistentEntities().forEach(entity -> {
-            Class<?> entityType = entity.getType();
+        ROOT_DOCUMENT_ENTITIES.forEach(entityType -> {
             IndexOperations indexOps = elasticsearchOperations.indexOps(entityType);
             String indexName = indexOps.getIndexCoordinates().getIndexName();
             if (indexOps.exists()) {
@@ -162,6 +186,12 @@ public class ElasticsearchDevInitializer {
                 eventDocumentRepository.save(event, followerCount);
             });
             logger.info("{} Event entities were synchronized to Elasticsearch.", eventsFromDb.size());
+        }
+
+        List<Activity> activitiesFromDb = activityRepository.findAll();
+        if (!activitiesFromDb.isEmpty()) {
+            activitiesFromDb.forEach(activityDocumentRepository::save);
+            logger.info("{} Activity entities were synchronized to Elasticsearch.", activitiesFromDb.size());
         }
 
         List<Place> placesFromDb = placeRepository.findAll();

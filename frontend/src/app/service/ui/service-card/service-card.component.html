@@ -1,4 +1,4 @@
-<a class="service-card" [routerLink]="['/s', service.slug]">
+<a class="service-card" [routerLink]="['/services', service.slug]">
   <div class="card-thumb">
     @if (photoUrl) {
     <img [src]="photoUrl" [alt]="service.title" />
@@ -28,7 +28,7 @@
 
     <div class="card-footer">
       <span class="modality-badge" [class.remote]="service.mode === 'REMOTE'" [class.both]="service.mode === 'BOTH'">
-        <mat-icon>{{ service.mode === 'REMOTE' ? 'wifi' : service.mode === 'BOTH' ? 'people' : 'place' }}</mat-icon>
+        <mat-icon>{{ service.mode === 'REMOTE' ? 'home' : service.mode === 'BOTH' ? 'public' : 'place' }}</mat-icon>
         {{ (service.mode === 'REMOTE' ? 'service.modality.remote' : service.mode === 'BOTH' ? 'service.modality.both' :
         'service.modality.inPerson') | translate }}
       </span>

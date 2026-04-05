@@ -58,7 +58,7 @@ export class MyActivitiesComponent implements OnInit {
   }
 
   onCardClick(activity: ActivityResponse): void {
-    this.navigationService.navigate('/act', activity.slug);
+    this.navigationService.navigate('/activities', activity.slug);
   }
 
   onEditClick(activity: ActivityResponse): void {

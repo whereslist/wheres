@@ -28,10 +28,10 @@ const TYPE_COLORS: Record<MapItemType, string> = {
 };
 
 const TYPE_ICONS: Record<MapItemType, string> = {
-  PLACE:    'storefront',
-  EVENT:    'event',
+  PLACE: 'storefront',
+  EVENT: 'event',
   ACTIVITY: 'event_repeat',
-  ALERT:    'warning'
+  ALERT: 'warning'
 };
 
 const PREVIEW_MARKER_URLS: Record<MapItemType, string> = {
@@ -220,7 +220,7 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
         this.router.navigate(['/', item.slug]);
         break;
       case 'ACTIVITY':
-        this.router.navigate(['/act', item.slug]);
+        this.router.navigate(['/activities', item.slug]);
         break;
       case 'ALERT':
         this.router.navigate(['/alert', item.slug]);

@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
-import { GeneralResponseDto, ServiceSearchResultDto } from '../../data-access/model/general-response.dto';
+import { AvailabilityRuleSummaryDto, GeneralResponseDto, ServiceSearchResultDto } from '../../data-access/model/general-response.dto';
 import { SearchCardBaseComponent } from '../search-card-base/search-card-base.component';
 
 @Component({
@@ -54,6 +54,50 @@ export class ServiceSearchCardComponent {
 
   get rating(): number | undefined {
     return (this.result as GeneralResponseDto)?.rating;
+  }
+
+  get availabilityBadge(): string | null {
+    const rules = (this.result as GeneralResponseDto)?.availabilityRules;
+    if (!rules?.length) return null;
+
+    const dayPart = this.formatDays(rules);
+    const timePart = this.formatTimeRange(rules);
+    return [dayPart, timePart].filter(Boolean).join(' · ') || null;
+  }
+
+  private formatDays(rules: AvailabilityRuleSummaryDto[]): string {
+    const dayOrder = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
+    const uniqueDays = [...new Set(rules.map(rule => rule.dayOfWeek))];
+    const sortedDays = uniqueDays.sort((left, right) => dayOrder.indexOf(left) - dayOrder.indexOf(right));
+
+    const weekdays = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'];
+    const weekend = ['SATURDAY', 'SUNDAY'];
+    const hasAllWeekdays = weekdays.every(day => uniqueDays.includes(day));
+    const hasWeekend = weekend.some(day => uniqueDays.includes(day));
+
+    if (hasAllWeekdays && !hasWeekend) {
+      return 'Seg–Sex';
+    }
+
+    if (hasAllWeekdays && hasWeekend) {
+      return 'Seg–Dom';
+    }
+
+    const labels: Record<string, string> = {
+      MONDAY: 'Seg', TUESDAY: 'Ter', WEDNESDAY: 'Qua', THURSDAY: 'Qui',
+      FRIDAY: 'Sex', SATURDAY: 'Sáb', SUNDAY: 'Dom'
+    };
+
+    return sortedDays.map(day => labels[day] ?? day).join(', ');
+  }
+
+  private formatTimeRange(rules: AvailabilityRuleSummaryDto[]): string {
+    const starts = rules.map(rule => rule.startTime).sort();
+    const ends = rules.map(rule => rule.endTime).sort();
+    if (!starts.length || !ends.length) {
+      return '';
+    }
+    return starts[0] + '–' + ends[ends.length - 1];
   }
 
   onCardClick(result: GeneralResponseDto): void {

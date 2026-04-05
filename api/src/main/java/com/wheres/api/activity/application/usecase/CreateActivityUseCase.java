@@ -198,7 +198,7 @@ public class CreateActivityUseCase {
                 return ZoneId.of(addr.getStreet().getCity().getTimeZone().getTimeZone());
             }
         } catch (Exception ignored) {}
-        return ZoneId.of("America/Sao_Paulo");
+        return ZoneId.systemDefault();
     }
 
     private String generateSlug(String title, String suffix) {

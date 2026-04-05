@@ -58,7 +58,8 @@ export class LeftSidebarComponent implements OnInit {
       { type: 'link', appearance: 'pill', icon: 'people', text: this.translate.instant('nav.people'), style: "basic", link: '/persons' },
       { type: 'link', appearance: 'pill', icon: 'location_on', text: this.translate.instant('nav.places'), style: "basic", link: '/places' },
       { type: 'link', appearance: 'pill', icon: 'event', text: this.translate.instant('nav.events'), style: "basic", link: '/events' },
-      { type: 'link', appearance: 'pill', icon: 'explore_outlined', text: this.translate.instant('nav.services'), style: "basic", link: '/services' },
+      { type: 'link', appearance: 'pill', icon: 'local_activity', text: this.translate.instant('nav.activities'), style: "basic", link: '/activities' },
+      { type: 'link', appearance: 'pill', icon: 'room_service', text: this.translate.instant('nav.services'), style: "basic", link: '/services' },
       { type: 'link', appearance: 'pill', icon: 'handshake', text: this.translate.instant('nav.serviceProviders'), style: "basic", link: '/providers' },
       { type: 'link', appearance: 'pill', icon: 'storefront', text: this.translate.instant('nav.products'), style: "basic", link: '/market' },
       {

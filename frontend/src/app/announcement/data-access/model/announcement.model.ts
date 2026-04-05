@@ -8,6 +8,7 @@ export type OwnerAliasType = 'PERSON' | 'PLACE' | 'EVENT' | 'COMMUNITY';
 export interface AddressResponseDto {
     id: number;
     formattedAddress: string | null;
+    displayAddress?: string | null;
     latitude: number | null;
     longitude: number | null;
     number: string | null;

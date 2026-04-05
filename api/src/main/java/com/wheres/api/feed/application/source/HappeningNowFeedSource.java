@@ -83,7 +83,7 @@ public class HappeningNowFeedSource implements SectionedNeighborhoodFeedSource {
                 context.radiusKm(),
                 PageRequest.of(0, limit * 2)).stream()
                 .map(activityMapper::toDomain)
-                .filter(a -> a.isHappeningNow(ZoneId.of("America/Sao_Paulo")))
+            .filter(a -> a.isHappeningNow(resolveActivityTimezone(a)))
                 .toList();
 
         // 3. Batch photo resolve
@@ -145,6 +145,18 @@ public class HappeningNowFeedSource implements SectionedNeighborhoodFeedSource {
                 .evidenceTag("happening_now")
                 .evidenceDetail(detail)
                 .build();
+    }
+
+    private ZoneId resolveActivityTimezone(Activity activity) {
+        try {
+            var addr = activity.getEffectiveAddress();
+            if (addr != null && addr.getStreet() != null
+                    && addr.getStreet().getCity() != null
+                    && addr.getStreet().getCity().getTimeZone() != null) {
+                return ZoneId.of(addr.getStreet().getCity().getTimeZone().getTimeZone());
+            }
+        } catch (Exception ignored) {}
+        return ZoneId.systemDefault();
     }
 
     /**

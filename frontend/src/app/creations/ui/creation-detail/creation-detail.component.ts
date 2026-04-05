@@ -361,15 +361,15 @@ export class CreationDetailComponent implements OnInit {
 
   onCardClick(item: CreationCardData, section: CreationSection): void {
     if (section.type === 'products') {
-      this.navigationService.navigate('/p', item.aliasName);
+      this.navigationService.navigate('/items', item.aliasName);
     } else if (section.type === 'services') {
-      this.navigationService.navigate('/s', item.aliasName);
+      this.navigationService.navigate('/services', item.aliasName);
     } else if (section.type === 'announcements') {
-      this.navigationService.navigate('/a', item.aliasName);
+      this.navigationService.navigate('/announcements', item.aliasName);
     } else if (section.type === 'alerts') {
       this.navigationService.navigate('/alert', item.aliasName);
     } else if (section.type === 'activities') {
-      this.navigationService.navigate('/act', item.aliasName);
+      this.navigationService.navigate('/activities', item.aliasName);
     } else {
       this.navigationService.navigate(item.aliasName);
     }

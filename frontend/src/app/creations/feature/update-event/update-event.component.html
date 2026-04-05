@@ -26,7 +26,7 @@
 
   <!-- Location -->
   <app-edit-address-section searchMode="unified" [existingAddress]="event.address" [existingPlaceName]="event.placeName"
-    [existingAddressFormatted]="event.addressFormatted" [saveAddress]="saveAddress">
+    [existingAddressFormatted]="currentLocationLabel" [saveAddress]="saveAddress">
   </app-edit-address-section>
 
   <!-- Date & Time -->
@@ -35,8 +35,8 @@
   </app-edit-section>
 
   <!-- Tags -->
-  <app-edit-section [sectionTitle]="'editEvent.tags' | translate" sectionIcon="label"
-    [formConfig]="tagsConfig" [initialData]="tagsData" [saveData]="saveTags">
+  <app-edit-section [sectionTitle]="'editEvent.tags' | translate" sectionIcon="label" [formConfig]="tagsConfig"
+    [initialData]="tagsData" [saveData]="saveTags">
   </app-edit-section>
 
   <!-- Additional Details -->

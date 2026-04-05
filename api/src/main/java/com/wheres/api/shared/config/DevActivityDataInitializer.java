@@ -305,8 +305,7 @@ public class DevActivityDataInitializer implements CommandLineRunner {
                 Instant.now()
         );
 
-        // Calculate next occurrence using place timezone (default to America/Sao_Paulo)
-        ZoneId tz = ZoneId.of("America/New_York");
+        ZoneId tz = resolvePlaceTimezone(place);
         Instant next = activity.calculateNextOccurrence(tz);
         activity.setNextOccurrence(next);
 
@@ -328,4 +327,16 @@ public class DevActivityDataInitializer implements CommandLineRunner {
                 .recurrenceType(recurrence)
                 .build();
     }
+
+        private ZoneId resolvePlaceTimezone(Place place) {
+                try {
+                        var addr = place != null ? place.getEffectiveAddress() : null;
+                        if (addr != null && addr.getStreet() != null
+                                        && addr.getStreet().getCity() != null
+                                        && addr.getStreet().getCity().getTimeZone() != null) {
+                                return ZoneId.of(addr.getStreet().getCity().getTimeZone().getTimeZone());
+                        }
+                } catch (Exception ignored) {}
+                return ZoneId.systemDefault();
+        }
 }

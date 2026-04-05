@@ -114,7 +114,7 @@ export class ServiceDetailComponent implements OnInit {
   navigateToReviews(ratingFilter?: number): void {
     const state: Record<string, any> = { entityName: this.service()?.title ?? '' };
     if (ratingFilter != null) state['ratingFilter'] = ratingFilter;
-    this.router.navigate(['/s', this.slug, 'reviews'], { state });
+    this.router.navigate(['/services', this.slug, 'reviews'], { state });
   }
 
   goBack(): void {

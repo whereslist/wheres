@@ -22,11 +22,11 @@ export class SearchResultCardComponent {
   onClick(): void {
     const type = this.result?.type?.toLowerCase();
     if (type === 'product' || type === 'products') {
-      this.navigationService.navigate('/p', this.result!.slug!);
+      this.navigationService.navigate('/items', this.result!.slug!);
     } else if (type === 'service' || type === 'services') {
-      this.navigationService.navigate('/s', this.result!.slug!);
+      this.navigationService.navigate('/services', this.result!.slug!);
     } else if (type === 'announcement' || type === 'announcements') {
-      this.navigationService.navigate('/a', this.result!.slug!);
+      this.navigationService.navigate('/announcements', this.result!.slug!);
     } else {
       this.navigationService.navigate(this.result!.aliasName!);
     }

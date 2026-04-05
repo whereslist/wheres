@@ -2,8 +2,10 @@ package com.wheres.api.activity.application.usecase;
 
 import com.wheres.api.account.domain.gateway.AccountGateway;
 import com.wheres.api.activity.domain.entity.Activity;
+import com.wheres.api.activity.domain.event.ActivityDeletedEvent;
 import com.wheres.api.activity.domain.repository.ActivityRepository;
 import com.wheres.api.shared.exception.RecordNotFoundException;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -13,10 +15,14 @@ public class DeleteActivityUseCase {
 
     private final ActivityRepository activityRepository;
     private final AccountGateway accountGateway;
+    private final ApplicationEventPublisher eventPublisher;
 
-    public DeleteActivityUseCase(ActivityRepository activityRepository, AccountGateway accountGateway) {
+    public DeleteActivityUseCase(ActivityRepository activityRepository,
+                                 AccountGateway accountGateway,
+                                 ApplicationEventPublisher eventPublisher) {
         this.activityRepository = activityRepository;
         this.accountGateway = accountGateway;
+        this.eventPublisher = eventPublisher;
     }
 
     public void execute(String slug) {
@@ -32,5 +38,6 @@ public class DeleteActivityUseCase {
         }
 
         activityRepository.delete(activity);
+        eventPublisher.publishEvent(new ActivityDeletedEvent(activity));
     }
 }

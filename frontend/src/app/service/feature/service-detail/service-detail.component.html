@@ -39,13 +39,13 @@
           }
           <span class="modality-badge" [class.remote]="isModeRemote" [class.both]="!isModeRemote && !isModeInPerson">
             @if (isModeRemote) {
-            <mat-icon>wifi</mat-icon>
+            <mat-icon>home</mat-icon>
             {{ 'service.modality.remote' | translate }}
             } @else if (isModeInPerson) {
             <mat-icon>place</mat-icon>
             {{ 'service.modality.inPerson' | translate }}
             } @else {
-            <mat-icon>swap_horiz</mat-icon>
+            <mat-icon>public</mat-icon>
             {{ 'service.modality.both' | translate }}
             }
           </span>
@@ -81,7 +81,7 @@
         @if (service()!.negotiable) {
         <div class="facts-section">
           <span class="fact-chip negotiable-chip">
-            <mat-icon> explore_outlined </mat-icon>
+            <mat-icon> room_service </mat-icon>
             {{ 'product.negotiableLabel' | translate }}
           </span>
         </div>

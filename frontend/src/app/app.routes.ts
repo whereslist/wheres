@@ -20,8 +20,10 @@ import { ProfileQrPageComponent } from "./profile/ui/profile-qr-page/profile-qr-
 import { FollowingListComponent } from "./follow/feature/following-list/following-list.component";
 import { FavoritesListComponent } from './favorite/feature/favorites-list/favorites-list.component';
 import { locationRequiredGuard } from './core/data-access/location-required.guard';
+import { adminGuard } from './core/data-access/admin.guard';
 import { PlacesSearchComponent } from './search/feature/places-search/places-search.component';
 import { EventsSearchComponent } from './search/feature/events-search/events-search.component';
+import { ActivitiesSearchComponent } from './search/feature/activities-search/activities-search.component';
 import { PersonsSearchComponent } from './search/feature/persons-search/persons-search.component';
 import { PlaceReviewsPageComponent } from './place/feature/place-reviews-page/place-reviews-page.component';
 import { PersonAgendaPageComponent } from './profile/feature/person-agenda-page/person-agenda-page.component';
@@ -46,6 +48,10 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'events', title: 'Events', component: EventsSearchComponent, canActivate: [authGuard, locationRequiredGuard],
+    data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: 'activities', title: 'Activities', component: ActivitiesSearchComponent, canActivate: [authGuard, locationRequiredGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
@@ -138,6 +144,12 @@ export const APP_ROUTES: Routes = [
     data: { isPublic: false, layout: 'settings' }
   },
   {
+    path: 'admin',
+    loadChildren: () => import('./admin/admin.routes').then(r => r.ADMIN_ROUTES),
+    canActivate: [adminGuard],
+    data: { isPublic: false, layout: 'main' }
+  },
+  {
     path: 'feed', title: 'Feed', component: FeedComponent, canActivate: [authGuard],
     data: { isPublic: false, layout: 'main' }
   },
@@ -154,19 +166,19 @@ export const APP_ROUTES: Routes = [
     data: { isGuestOnly: true, layout: 'main' }
   },
   {
-    path: 'p/:slug', title: 'Market', component: ProductDetailComponent, canActivate: [authGuard],
+    path: 'items/:slug', title: 'Market', component: ProductDetailComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 's/:slug', title: 'Service', component: ServiceDetailComponent, canActivate: [authGuard],
+    path: 'services/:slug', title: 'Service', component: ServiceDetailComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 's/:slug/reviews', title: 'Service Reviews', component: ServiceReviewsPageComponent, canActivate: [authGuard],
+    path: 'services/:slug/reviews', title: 'Service Reviews', component: ServiceReviewsPageComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 'a/:slug', title: 'Announcement', component: AnnouncementDetailComponent, canActivate: [authGuard],
+    path: 'announcements/:slug', title: 'Announcement', component: AnnouncementDetailComponent, canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
   },
   {
@@ -174,7 +186,7 @@ export const APP_ROUTES: Routes = [
     data: { isPublic: true, layout: 'main' }
   },
   {
-    path: 'act/:slug', title: 'Activity',
+    path: 'activities/:slug', title: 'Activity',
     loadComponent: () => import('./activity/feature/activity-detail/activity-detail.component').then(m => m.ActivityDetailComponent),
     canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }

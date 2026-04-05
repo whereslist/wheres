@@ -18,7 +18,7 @@
     </div>
     @if (serviceMode != null) {
     <span class="modality-badge" [class.remote]="serviceMode === 'REMOTE'" [class.both]="serviceMode === 'BOTH'">
-      <mat-icon>{{ serviceMode === 'REMOTE' ? 'wifi' : serviceMode === 'BOTH' ? 'sync_alt' : 'place' }}</mat-icon>
+      <mat-icon>{{ serviceMode === 'REMOTE' ? 'home' : serviceMode === 'BOTH' ? 'public' : 'place' }}</mat-icon>
       {{ (serviceMode === 'REMOTE' ? 'service.modality.remote' : serviceMode === 'BOTH' ? 'service.modality.both' :
       'service.modality.inPerson') | translate }}
     </span>
@@ -33,6 +33,12 @@
     <span class="status-badge paused">
       <mat-icon>pause_circle</mat-icon>
       {{ 'service.status.paused' | translate }}
+    </span>
+    }
+    @if (availabilityBadge) {
+    <span class="card-availability">
+      <mat-icon>schedule</mat-icon>
+      <span>{{ availabilityBadge }}</span>
     </span>
     }
   </div>

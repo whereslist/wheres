@@ -11,6 +11,7 @@ import com.wheres.api.place.domain.entity.Place;
 import com.wheres.api.review.application.dto.ReviewDTO;
 import com.wheres.api.review.domain.entity.Review;
 import com.wheres.api.review.infrastructure.presenter.ReviewPresenter;
+import com.wheres.api.shared.feature.application.dto.ContactInfoDTO;
 import com.wheres.api.shared.feature.application.dto.ProfileDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -87,6 +88,10 @@ public class PlacePresenter {
             addressDto,
             place.isOpen(),
             filterDto,
+            new ContactInfoDTO(
+                    place.getContactInfo() != null ? place.getContactInfo().getPhones() : java.util.List.of(),
+                    place.getContactInfo() != null ? place.getContactInfo().getEmails() : java.util.List.of()
+            ),
             place.getOpeningHours(),
             reviewSummaryDto,
             isFollowing,

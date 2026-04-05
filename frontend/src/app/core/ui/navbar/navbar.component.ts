@@ -59,7 +59,7 @@ export class NavbarComponent implements OnInit {
 
   mustShowLocationPicker(): boolean {
     const currentRoute = this.currentRoute;
-    const permittedRoutes = ['/search', '/feed', '/places', '/persons', '/events', '/services', '/market', '/announcements', '/providers'];
+    const permittedRoutes = ['/search', '/feed', '/places', '/persons', '/events', '/activities', '/services', '/market', '/announcements', '/providers'];
 
     return permittedRoutes.some(route => currentRoute.startsWith(route));
   }

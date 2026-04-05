@@ -35,6 +35,7 @@ public class PlaceDocument {
     private boolean residence;
     private boolean publicSpace;
     private List<String> tags = new ArrayList<>();
+    private String dataSource;     // null = user-created, "OVERTURE", "GOOGLE_PLACES", etc.
     @GeoPointField
     private GeoPoint location;
 }

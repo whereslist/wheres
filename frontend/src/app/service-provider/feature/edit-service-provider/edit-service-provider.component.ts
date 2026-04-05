@@ -154,7 +154,7 @@ export class EditServiceProviderComponent implements OnInit {
           type: 'text',
           label: this.translate.instant('serviceProvider.form.displayName'),
           iconPrefix: 'badge',
-          appearance: 'fill',
+          appearance: 'outline',
           validators: [{ type: 'required' }, { type: 'maxLength', value: 100 }],
           hintNumber: 100,
         },
@@ -162,7 +162,7 @@ export class EditServiceProviderComponent implements OnInit {
           name: 'description',
           type: 'textarea',
           label: this.translate.instant('serviceProvider.form.description'),
-          appearance: 'fill',
+          appearance: 'outline',
           rows: 3,
           validators: [{ type: 'maxLength', value: 300 }],
           hintNumber: 300,
@@ -171,22 +171,10 @@ export class EditServiceProviderComponent implements OnInit {
           name: 'about',
           type: 'textarea',
           label: this.translate.instant('serviceProvider.form.about'),
-          appearance: 'fill',
+          appearance: 'outline',
           rows: 5,
           validators: [{ type: 'maxLength', value: 2000 }],
           hintNumber: 2000,
-        },
-        {
-          name: 'startingPrice',
-          type: 'money',
-          label: this.translate.instant('serviceProvider.form.startingPrice'),
-          iconPrefix: 'attach_money',
-          appearance: 'fill',
-          validators: [{ type: 'min', value: 0 }],
-          hintNumber: 2,
-          priceControlName: 'startingPrice',
-          currencyControlName: 'startingPriceCurrency',
-          currencies: this.currencies,
         },
       ]
     };
@@ -201,8 +189,6 @@ export class EditServiceProviderComponent implements OnInit {
       name: p.name,
       description: p.description ?? '',
       about: p.about ?? '',
-      startingPrice: p.startingPrice?.price ?? null,
-      startingPriceCurrency: p.startingPrice?.currency ?? 'BRL',
     };
   }
 
@@ -211,6 +197,40 @@ export class EditServiceProviderComponent implements OnInit {
       name: data.name,
       description: data.description || undefined,
       about: data.about || undefined,
+    }).pipe(tap(updated => this.profile.set(updated)));
+
+  // ── Price ─────────────────────────────────────────────────────────────────
+
+  get priceFormConfig(): FormConfigModel {
+    return {
+      fields: [
+        {
+          name: 'startingPrice',
+          type: 'money',
+          label: this.translate.instant('serviceProvider.form.startingPrice'),
+          iconPrefix: 'attach_money',
+          appearance: 'outline',
+          validators: [{ type: 'min', value: 0 }],
+          hintNumber: 2,
+          priceControlName: 'startingPrice',
+          currencyControlName: 'startingPriceCurrency',
+          currencies: this.currencies,
+        },
+      ]
+    };
+  }
+
+  get priceData() {
+    const p = this.profile();
+    if (!p) return undefined;
+    return {
+      startingPrice: p.startingPrice?.price ?? null,
+      startingPriceCurrency: p.startingPrice?.currency ?? 'BRL',
+    };
+  }
+
+  savePrice = (data: any): Observable<any> =>
+    this.api.update(this.aliasName, {
       startingPrice: (data.startingPrice != null && data.startingPrice !== '' && data.startingPriceCurrency)
         ? { price: Number(data.startingPrice), currency: data.startingPriceCurrency }
         : undefined,
@@ -225,7 +245,8 @@ export class EditServiceProviderComponent implements OnInit {
           name: 'tags',
           type: 'chip-list',
           label: this.translate.instant('serviceProvider.form.tags'),
-          appearance: 'fill',
+          appearance: 'outline',
+          maxItems: 5,
           placeholder: this.translate.instant('form.chipPlaceholder'),
         },
       ]
@@ -253,7 +274,7 @@ export class EditServiceProviderComponent implements OnInit {
           type: 'autocomplete',
           label: this.translate.instant('serviceProvider.form.category'),
           iconPrefix: 'category',
-          appearance: 'fill',
+          appearance: 'outline',
           dataSource: {
             type: 'remote-search',
             search: (query: string) => this.categoryService.search(query),
@@ -286,14 +307,14 @@ export class EditServiceProviderComponent implements OnInit {
           type: 'number',
           label: this.translate.instant('serviceProvider.form.experienceYears'),
           iconPrefix: 'work_history',
-          appearance: 'fill',
+          appearance: 'outline',
           validators: [{ type: 'min', value: 0 }, { type: 'max', value: 60 }],
         },
         {
           name: 'languages',
           type: 'toggle-group',
           label: this.translate.instant('serviceProvider.form.languages'),
-          appearance: 'fill',
+          appearance: 'outline',
           validators: [{ type: 'maxLength', value: 10 }],
         },
       ]
@@ -322,7 +343,7 @@ export class EditServiceProviderComponent implements OnInit {
           type: 'textarea',
           label: this.translate.instant('serviceProvider.form.availabilityNote'),
           iconPrefix: 'event_available',
-          appearance: 'fill',
+          appearance: 'outline',
           rows: 2,
           validators: [{ type: 'maxLength', value: 300 }],
           hintNumber: 300,
@@ -332,7 +353,7 @@ export class EditServiceProviderComponent implements OnInit {
           type: 'textarea',
           label: this.translate.instant('serviceProvider.form.responseTimeNote'),
           iconPrefix: 'schedule_send',
-          appearance: 'fill',
+          appearance: 'outline',
           rows: 2,
           validators: [{ type: 'maxLength', value: 200 }],
           hintNumber: 200,
@@ -366,7 +387,7 @@ export class EditServiceProviderComponent implements OnInit {
           type: 'chip-list',
           label: this.translate.instant('serviceProvider.form.contactPhone'),
           iconPrefix: 'phone',
-          appearance: 'fill',
+          appearance: 'outline',
           placeholder: this.translate.instant('form.chipPlaceholder'),
         },
         {
@@ -374,7 +395,7 @@ export class EditServiceProviderComponent implements OnInit {
           type: 'chip-list',
           label: this.translate.instant('serviceProvider.form.contactEmail'),
           iconPrefix: 'email',
-          appearance: 'fill',
+          appearance: 'outline',
           placeholder: this.translate.instant('form.chipPlaceholder'),
         },
       ]
@@ -395,11 +416,11 @@ export class EditServiceProviderComponent implements OnInit {
   // ── Address ───────────────────────────────────────────────────────────────
 
   saveAddress = (dto: any): Observable<any> =>
-    this.api.update(this.aliasName, { address: dto }).pipe(
+    this.api.update(this.aliasName, { address: dto.address ?? dto }).pipe(
       tap(updated => this.profile.set(updated))
     );
 
   get currentLocationLabel(): string | null {
-    return this.profile()?.address?.formattedAddress ?? null;
+    return this.profile()?.address?.displayAddress ?? this.profile()?.address?.formattedAddress ?? null;
   }
 }

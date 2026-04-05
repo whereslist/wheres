@@ -235,28 +235,28 @@ export class ProductEditComponent implements OnInit {
           name: 'bedrooms',
           type: 'number',
           label: this.translate.instant('product.form.bedrooms'),
-          appearance: 'fill',
+          appearance: 'outline',
           row: 'realEstateDims',
         },
         {
           name: 'bathrooms',
           type: 'number',
           label: this.translate.instant('product.form.bathrooms'),
-          appearance: 'fill',
+          appearance: 'outline',
           row: 'realEstateDims',
         },
         {
           name: 'areaM2',
           type: 'number',
           label: this.translate.instant('product.form.areaM2'),
-          appearance: 'fill',
+          appearance: 'outline',
           row: 'realEstateDims2',
         },
         {
           name: 'parkingSpots',
           type: 'number',
           label: this.translate.instant('product.form.parkingSpots'),
-          appearance: 'fill',
+          appearance: 'outline',
           row: 'realEstateDims2',
         },
         {
@@ -312,13 +312,13 @@ export class ProductEditComponent implements OnInit {
           name: 'vehicleYear',
           type: 'number',
           label: this.translate.instant('product.form.vehicleYear'),
-          appearance: 'fill',
+          appearance: 'outline',
         },
         {
           name: 'mileageKm',
           type: 'number',
           label: this.translate.instant('product.form.mileageKm'),
-          appearance: 'fill',
+          appearance: 'outline',
         },
       ]
     };
@@ -399,7 +399,7 @@ export class ProductEditComponent implements OnInit {
           name: 'title',
           type: 'text',
           label: this.translate.instant('product.form.title'),
-          appearance: 'fill',
+          appearance: 'outline',
           validators: [{ type: 'required' }, { type: 'maxLength', value: 100 }],
           hintNumber: 100,
         },
@@ -407,7 +407,7 @@ export class ProductEditComponent implements OnInit {
           name: 'description',
           type: 'textarea',
           label: this.translate.instant('product.form.description'),
-          appearance: 'fill',
+          appearance: 'outline',
           rows: 3,
           validators: [{ type: 'maxLength', value: 150 }],
           hintNumber: 150,
@@ -416,7 +416,7 @@ export class ProductEditComponent implements OnInit {
           name: 'additionalInfo',
           type: 'textarea',
           label: this.translate.instant('product.form.additionalInfo'),
-          appearance: 'fill',
+          appearance: 'outline',
           rows: 4,
         },
       ]
@@ -450,7 +450,7 @@ export class ProductEditComponent implements OnInit {
           type: 'chip-list',
           label: this.translate.instant('product.form.contactPhone'),
           iconPrefix: 'phone',
-          appearance: 'fill',
+          appearance: 'outline',
           placeholder: this.translate.instant('form.chipPlaceholder'),
         },
         {
@@ -458,7 +458,7 @@ export class ProductEditComponent implements OnInit {
           type: 'chip-list',
           label: this.translate.instant('product.form.contactEmail'),
           iconPrefix: 'email',
-          appearance: 'fill',
+          appearance: 'outline',
           placeholder: this.translate.instant('form.chipPlaceholder'),
         },
       ]
@@ -594,6 +594,6 @@ export class ProductEditComponent implements OnInit {
   };
 
   get currentLocationLabel(): string | null {
-    return this.product()?.addressFormatted ?? null;
+    return this.product()?.address?.displayAddress ?? this.product()?.addressFormatted ?? null;
   }
 }

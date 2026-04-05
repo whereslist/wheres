@@ -53,7 +53,7 @@
     @case (ProfileTooth.Activity) {
     <app-profile-panel-loader [panelType]="ProfileTooth.Activity" [fetchDataFn]="fetchActivitiesFn">
       <ng-template #item let-activity>
-        <div class="activity-tooth-card" [routerLink]="['/a', activity.slug]">
+        <div class="activity-tooth-card" [routerLink]="['/announcements', activity.slug]">
           <div class="activity-tooth-title">{{ activity.title }}</div>
           @if (activity.addressFormatted) {
           <span class="activity-tooth-place">{{ activity.addressFormatted }}</span>
@@ -312,7 +312,7 @@
   <div bodyContent class="profile-posts">
     <div class="posts-feed">
       @for (post of posts(); track post.slug) {
-      <app-post-card [post]="post" [showAuthor]="false"></app-post-card>
+      <app-post-card [post]="post"></app-post-card>
       }
     </div>
     @if (hasMorePosts()) {
