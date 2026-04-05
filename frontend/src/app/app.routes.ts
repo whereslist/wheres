@@ -36,6 +36,7 @@ import { AnnouncementDetailComponent } from './announcement/feature/announcement
 import { AnnouncementsSearchComponent } from './search/feature/announcements-search/announcements-search.component';
 import { PostDetailComponent } from './post/feature/post-detail/post-detail.component';
 import { ProvidersSearchComponent } from './search/feature/providers-search/providers-search.component';
+import { ProfileMePageComponent } from './profile/feature/profile-me-page/profile-me-page.component';
 
 export const APP_ROUTES: Routes = [
   {
@@ -220,6 +221,10 @@ export const APP_ROUTES: Routes = [
     loadComponent: () => import('./community/feature/community-members-page/community-members-page.component').then(m => m.CommunityMembersPageComponent),
     canActivate: [authGuard],
     data: { isPublic: true, layout: 'main' }
+  },
+  {
+    path: ':aliasName/me', title: 'Profile Me', component: ProfileMePageComponent, canActivate: [authGuard],
+    data: { isPublic: true }
   },
   {
     path: ':aliasName', title: 'Profile', component: ProfileOperatorComponent, canActivate: [authGuard],

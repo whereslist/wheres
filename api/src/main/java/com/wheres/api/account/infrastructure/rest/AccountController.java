@@ -6,8 +6,13 @@ import com.wheres.api.account.infrastructure.presenter.AccountPresenter;
 import com.wheres.api.community.application.usecase.ListMyCommunitiesUseCase;
 import com.wheres.api.event.application.usecase.FindEventsByOwnerUseCase;
 import com.wheres.api.place.application.usecase.FindPlacesByOwnerUseCase;
+import com.wheres.api.service.application.usecase.GetMyServicesUseCase;
+import com.wheres.api.product.application.usecase.GetMyProductsUseCase;
+import com.wheres.api.announcement.application.usecase.GetMyAnnouncementsUseCase;
+import com.wheres.api.activity.application.usecase.GetMyActivitiesUseCase;
 import com.wheres.api.serviceProvider.application.usecase.GetMyServiceProviderUseCase;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,6 +32,10 @@ public class AccountController {
     private final FindEventsByOwnerUseCase findEventsByOwnerUseCase;
     private final ListMyCommunitiesUseCase listMyCommunitiesUseCase;
     private final GetMyServiceProviderUseCase getMyServiceProviderUseCase;
+    private final GetMyServicesUseCase getMyServicesUseCase;
+    private final GetMyProductsUseCase getMyProductsUseCase;
+    private final GetMyAnnouncementsUseCase getMyAnnouncementsUseCase;
+    private final GetMyActivitiesUseCase getMyActivitiesUseCase;
 
     public AccountController(
             CreateAccountUseCase createAccountUseCase,
@@ -39,7 +48,11 @@ public class AccountController {
             FindPlacesByOwnerUseCase findPlacesByOwnerUseCase,
             FindEventsByOwnerUseCase findEventsByOwnerUseCase,
             ListMyCommunitiesUseCase listMyCommunitiesUseCase,
-            GetMyServiceProviderUseCase getMyServiceProviderUseCase) {
+            GetMyServiceProviderUseCase getMyServiceProviderUseCase,
+            GetMyServicesUseCase getMyServicesUseCase,
+            GetMyProductsUseCase getMyProductsUseCase,
+            GetMyAnnouncementsUseCase getMyAnnouncementsUseCase,
+            GetMyActivitiesUseCase getMyActivitiesUseCase) {
         this.createAccountUseCase = createAccountUseCase;
         this.getCurrentAccountUseCase = getCurrentAccountUseCase;
         this.updateAccountDetailsUseCase = updateAccountDetailsUseCase;
@@ -51,6 +64,10 @@ public class AccountController {
         this.findEventsByOwnerUseCase = findEventsByOwnerUseCase;
         this.listMyCommunitiesUseCase = listMyCommunitiesUseCase;
         this.getMyServiceProviderUseCase = getMyServiceProviderUseCase;
+        this.getMyServicesUseCase = getMyServicesUseCase;
+        this.getMyProductsUseCase = getMyProductsUseCase;
+        this.getMyAnnouncementsUseCase = getMyAnnouncementsUseCase;
+        this.getMyActivitiesUseCase = getMyActivitiesUseCase;
     }
 
     @PostMapping("/public/accounts")
@@ -81,6 +98,27 @@ public class AccountController {
                 events,
                 communities,
                 serviceProvider
+        );
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/auth/accounts/me/linkable-entities")
+    public ResponseEntity<OwnerLinkableEntitiesResponseDTO> getLinkableEntities(
+            @RequestParam(defaultValue = "200") int size
+    ) {
+        int safeSize = Math.max(1, Math.min(size, 500));
+
+        var services = getMyServicesUseCase.execute(0, safeSize).getContent();
+        var products = getMyProductsUseCase.execute(0, safeSize).getContent();
+        var announcements = getMyAnnouncementsUseCase.execute(0, safeSize).getContent();
+        var activities = getMyActivitiesUseCase.execute(PageRequest.of(0, safeSize)).getContent();
+
+        var response = accountPresenter.toOwnerLinkableEntitiesResponseDTO(
+                services,
+                products,
+                announcements,
+                activities
         );
 
         return ResponseEntity.ok(response);

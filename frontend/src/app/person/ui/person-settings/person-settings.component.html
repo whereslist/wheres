@@ -1,50 +1,51 @@
 <div class="margin-container">
   @if (person) {
 
-    <h4>{{ 'settings.personSettings.publicInfo' | translate }}</h4>
+  <h4>{{ 'settings.personSettings.publicInfo' | translate }}</h4>
 
-    <!--Photo-->
-    <div class="input-group">
-      <app-control-photo
-        [mode]="'avatar'"
-        [name]="person.profile.name"
-        [photoUrl]="person.profile.photoUrl"
-        (photoSelected)="onPhotoSelected($event)"
-      ></app-control-photo>
-    </div>
+  <!--Photo-->
+  <div class="input-group">
+    <app-control-photo [mode]="'avatar'" [name]="person.profile.name" [photoUrl]="person.profile.photoUrl"
+      (photoSelected)="onPhotoSelected($event)"></app-control-photo>
+  </div>
 
-    <h4>{{ 'settings.personSettings.publicName' | translate }}</h4>
-    <p>
-      {{ person.profile.name }}
-      <a [routerLink]="['/settings/my-profile/update-name']"
-         [state]="{data: {name: person.profile.name}}">
-        {{ 'settings.personSettings.changeName' | translate }}
-      </a>
-    </p>
+  <h4>{{ 'settings.personSettings.publicName' | translate }}</h4>
+  <p>
+    {{ person.profile.name }}
+    <a [routerLink]="['/settings/my-profile/update-name']" [state]="{data: {name: person.profile.name}}">
+      {{ 'settings.personSettings.changeName' | translate }}
+    </a>
+  </p>
 
-    <h4>{{ 'settings.personSettings.description' | translate }}</h4>
-    <p>
-      {{ person.profile.description }}
-      <a [routerLink]="['/settings/my-profile/update-description']"
-         [state]="{data:{description: person.profile.description}}">
-        {{ 'settings.personSettings.changeDescription' | translate }}
-      </a>
-    </p>
+  <h4>{{ 'settings.personSettings.description' | translate }}</h4>
+  <p>
+    {{ person.profile.description }}
+    <a [routerLink]="['/settings/my-profile/update-description']"
+      [state]="{data:{description: person.profile.description}}">
+      {{ 'settings.personSettings.changeDescription' | translate }}
+    </a>
+  </p>
 
-    <h4>{{ 'settings.personSettings.alias' | translate }}</h4>
-    <p>
-      &amp;{{ person.aliasName }}
-      <a [routerLink]="['/settings/my-profile/update-alias-name']"
-         [state]="{data:{aliasName: person.aliasName}}">
-        {{ 'settings.personSettings.changeAlias' | translate }}
-      </a>
-    </p>
+  <h4>{{ 'settings.personSettings.alias' | translate }}</h4>
+  <p>
+    &amp;{{ person.aliasName }}
+    <a [routerLink]="['/settings/my-profile/update-alias-name']" [state]="{data:{aliasName: person.aliasName}}">
+      {{ 'settings.personSettings.changeAlias' | translate }}
+    </a>
+  </p>
 
-    <h4>{{ 'settings.personSettings.otherInfo' | translate }}</h4>
+  <h4>{{ 'settings.personSettings.mePageTitle' | translate }}</h4>
+  <p>
+    {{ 'settings.personSettings.mePageDescription' | translate }}
+    <a [routerLink]="['/settings/my-profile/update-me-page']">{{ 'settings.personSettings.mePageEditLink' | translate
+      }}</a>.
+  </p>
 
-    <p>
-      {{ 'settings.personSettings.accountCreatedAt' | translate }}
-      {{ person.createdAt | date: 'dd/MM/yyyy' }}
-    </p>
+  <h4>{{ 'settings.personSettings.otherInfo' | translate }}</h4>
+
+  <p>
+    {{ 'settings.personSettings.accountCreatedAt' | translate }}
+    {{ person.createdAt | date: 'dd/MM/yyyy' }}
+  </p>
   }
 </div>

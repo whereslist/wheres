@@ -1,0 +1,154 @@
+<section class="me-editor-page">
+    <div class="editor-header">
+        <h2>
+            <app-button (action)="goBack()" [appearance]="'default'" [icon]="'arrow_back'"
+                [style]="'icon'"></app-button>
+            {{ 'settings.updateMePage.title' | translate }}
+        </h2>
+        <p>{{ 'settings.updateMePage.description' | translate }}</p>
+        <p>
+            <a [routerLink]="['/', aliasName(), 'me']">{{ 'settings.updateMePage.publicPreview' | translate }}</a>
+        </p>
+    </div>
+
+    @if (isLoading()) {
+    <p class="status-msg">{{ 'common.loading' | translate }}</p>
+    } @else if (page(); as current) {
+    <div class="editor-card">
+        <mat-checkbox [ngModel]="useEntityProfileHeader()" (ngModelChange)="onUseEntityProfileHeaderChange($event)">
+            {{ 'settings.updateMePage.useEntityHeader' | translate }}
+        </mat-checkbox>
+
+        <p class="status-msg">{{ 'settings.updateMePage.useEntityHeaderHint' | translate }}</p>
+
+        @if (!useEntityProfileHeader()) {
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'settings.updateMePage.fieldTitle' | translate }}</mat-label>
+            <input matInput type="text" [(ngModel)]="current.title" maxlength="100" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'settings.updateMePage.fieldSubtitle' | translate }}</mat-label>
+            <input matInput type="text" [(ngModel)]="current.subtitle" maxlength="180" />
+        </mat-form-field>
+        }
+
+        <mat-checkbox [(ngModel)]="current.isPublished">{{ 'settings.updateMePage.publish' | translate }}</mat-checkbox>
+
+        <div class="quick-panel">
+            <h3>{{ 'settings.updateMePage.quickActionsTitle' | translate }}</h3>
+            <p>{{ 'settings.updateMePage.quickActionsDescription' | translate }}</p>
+
+            <div class="quick-group">
+                <strong>{{ 'settings.updateMePage.quickSectionsTitle' | translate }}</strong>
+                <div class="quick-actions">
+                    @for (quickLink of quickSectionLinks; track quickLink.key) {
+                    <button mat-stroked-button type="button" (click)="quickAddSection(quickLink.path)">
+                        {{ ('settings.updateMePage.section.' + quickLink.key) | translate }}
+                    </button>
+                    }
+                </div>
+            </div>
+
+            <div class="quick-group">
+                <strong>{{ 'settings.updateMePage.quickOwnedTitle' | translate }}</strong>
+                @for (group of getOwnedEntityGroups(); track group.entityType) {
+                <div class="owned-type">
+                    <span>{{ group.labelKey | translate }}</span>
+                    <div class="quick-actions">
+                        @for (choice of group.choices; track choice.value) {
+                        <button mat-stroked-button type="button" [disabled]="isOwnedChoiceSelected(choice.value)"
+                            (click)="quickAddChoice(choice)">
+                            {{ choice.name }}
+                        </button>
+                        }
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+
+        <div class="items-header">
+            <strong>{{ 'settings.updateMePage.items' | translate }}</strong>
+            <div class="action-buttons">
+                <button mat-stroked-button type="button" (click)="addExternalItem()">{{
+                    'settings.updateMePage.addExternalItem' | translate
+                    }}</button>
+                <button mat-stroked-button type="button" (click)="addInternalItem()"
+                    [disabled]="getOwnedEntityChoices().length === 0">{{
+                    'settings.updateMePage.addInternalItem' | translate
+                    }}</button>
+            </div>
+        </div>
+
+        @if (getOwnedEntityChoices().length === 0) {
+        <p class="status-msg">{{ 'settings.updateMePage.noOwnedEntities' | translate }}</p>
+        }
+
+        @if (current.items.length === 0) {
+        <p class="status-msg">{{ 'settings.updateMePage.noItems' | translate }}</p>
+        }
+
+        @for (item of current.items; track item.id || $index) {
+        <div class="item-card" [class.error]="hasItemError(item)">
+            <div class="line-2">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>{{ 'settings.updateMePage.label' | translate }}</mat-label>
+                    <input matInput type="text" [(ngModel)]="item.label" maxlength="80" />
+                </mat-form-field>
+
+                @if (item.type === 'EXTERNAL_LINK') {
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>{{ 'settings.updateMePage.urlHttps' | translate }}</mat-label>
+                    <input matInput type="url" [(ngModel)]="item.url" maxlength="1000" placeholder="https://..." />
+                </mat-form-field>
+                }
+            </div>
+
+            @if (item.type === 'INTERNAL_ENTITY') {
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>{{ 'settings.updateMePage.selectEntity' | translate }}</mat-label>
+                <mat-select [ngModel]="getInternalSelectionValue(item)"
+                    (ngModelChange)="onInternalOptionChanged(item, $event)">
+                    @for (group of getOwnedEntityGroups(); track group.entityType) {
+                    <mat-optgroup [label]="group.labelKey | translate">
+                        @for (choice of group.choices; track choice.value) {
+                        <mat-option [value]="choice.value" [disabled]="isOwnedChoiceSelected(choice.value, item)">
+                            <mat-icon class="entity-option-icon">{{ getEntityTypeMaterialIcon(choice.entityType)
+                                }}</mat-icon>
+                            {{ choice.name }} (&{{ choice.aliasName }})
+                        </mat-option>
+                        }
+                    </mat-optgroup>
+                    }
+                </mat-select>
+            </mat-form-field>
+            }
+
+            @if (hasItemError(item)) {
+            <p class="error-msg">{{ 'settings.updateMePage.itemRequired' | translate }}</p>
+            }
+
+            <div class="item-actions">
+                <mat-checkbox [(ngModel)]="item.isActive">{{ 'settings.updateMePage.active' | translate
+                    }}</mat-checkbox>
+
+                <div class="action-buttons">
+                    <button mat-stroked-button type="button" (click)="moveItem($index, -1)">↑</button>
+                    <button mat-stroked-button type="button" (click)="moveItem($index, 1)">↓</button>
+                    <button mat-stroked-button type="button" (click)="removeItem($index)">{{ 'openingHours.remove' |
+                        translate }}</button>
+                </div>
+            </div>
+        </div>
+        }
+
+        <div class="footer-actions">
+            <button mat-flat-button color="primary" type="button" (click)="save()"
+                [disabled]="isSaving() || !canSave()">
+                {{ isSaving() ? ('form.saving' | translate) : ('form.save' | translate) }}
+            </button>
+        </div>
+    </div>
+    }
+</section>

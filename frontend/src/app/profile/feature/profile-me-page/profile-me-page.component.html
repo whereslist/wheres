@@ -1,0 +1,67 @@
+<section class="me-page">
+    <div class="me-card">
+        <div class="brand-head">
+            <app-logo></app-logo>
+        </div>
+
+        @if (isLoading()) {
+        <p class="status-message">{{ 'profile.mePage.loadingPage' | translate }}</p>
+        } @else if (hasError()) {
+        <p class="status-message">{{ 'profile.mePage.unavailable' | translate }}</p>
+        } @else if (page(); as data) {
+        <header class="me-header">
+            <div class="owner-avatar">
+                @if (ownerPhotoUrl()) {
+                <img [src]="ownerPhotoUrl()" [alt]="displayTitle(data)" />
+                } @else {
+                <span>{{ (aliasName().charAt(0) || '&').toUpperCase() }}</span>
+                }
+            </div>
+            <p class="alias-pill">&{{ aliasName() }}</p>
+            <h1>{{ displayTitle(data) }}</h1>
+            @if (displaySubtitle(data); as subtitle) {
+            <p>{{ subtitle }}</p>
+            }
+        </header>
+
+        <div class="links-grid">
+            @if (!hasItems()) {
+            <p class="status-message">{{ 'profile.mePage.empty' | translate }}</p>
+            }
+
+            @for (item of visibleItems(); track item.id || item.label || $index) {
+            @if (isExternalItem(item)) {
+            <a class="link-card" [href]="resolveItemPath(item) || '#'
+                             " target="_blank" rel="noopener noreferrer">
+                <div class="link-content">
+                    <strong>{{ item.label }}</strong>
+                    <span class="link-meta">{{ 'profile.mePage.openLink' | translate }}</span>
+                </div>
+                <span class="link-arrow">↗</span>
+            </a>
+            } @else {
+            <a class="link-card" [routerLink]="resolveInternalPath(item) || '/'">
+                <div class="link-content">
+                    <strong>{{ item.label }}</strong>
+                    <span class="link-meta">{{ 'profile.mePage.viewInWheres' | translate }}</span>
+                </div>
+                <span class="link-arrow">→</span>
+            </a>
+            }
+            }
+        </div>
+
+        <div class="me-footer-actions">
+            <a class="owner-profile-link" [routerLink]="['/', aliasName()]">
+                {{ 'profile.mePage.viewOwnerProfile' | translate }}
+            </a>
+
+            @if (!isLoggedIn()) {
+            <a class="register-cta" [routerLink]="['/register']">
+                {{ 'profile.mePage.createAccountCta' | translate }}
+            </a>
+            }
+        </div>
+        }
+    </div>
+</section>

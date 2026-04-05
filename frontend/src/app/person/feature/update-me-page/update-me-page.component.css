@@ -1,0 +1,151 @@
+.me-editor-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 8px 0 24px;
+}
+
+.editor-header {
+    margin-bottom: 14px;
+}
+
+.editor-header h2 {
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.editor-header p {
+    margin: 0 0 6px;
+}
+
+.editor-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid var(--mat-sys-outline-variant, rgba(0, 0, 0, 0.12));
+    border-radius: 16px;
+    padding: 16px;
+    background: var(--mat-sys-surface, #fff);
+}
+
+.full-width {
+    width: 100%;
+}
+
+.items-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.quick-panel {
+    border: 1px solid var(--mat-sys-outline-variant, rgba(0, 0, 0, 0.12));
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--mat-sys-surface-container-low, #f8f8f8);
+}
+
+.quick-panel h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.quick-panel p {
+    margin: 0;
+    opacity: 0.85;
+}
+
+.quick-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.owned-type {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.owned-type span {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.item-card {
+    border: 1px solid var(--mat-sys-outline-variant, rgba(0, 0, 0, 0.12));
+    border-radius: 12px;
+    padding: 12px;
+    background: var(--mat-sys-surface-container, #fafafa);
+}
+
+.item-card.error {
+    border-color: var(--mat-sys-error, #b3261e);
+}
+
+.line-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.item-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.status-msg,
+.error-msg {
+    margin: 0;
+}
+
+.entity-option-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    vertical-align: middle;
+    opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+    .line-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .items-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .item-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}

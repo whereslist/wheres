@@ -1,11 +1,15 @@
 package com.wheres.api.account.infrastructure.presenter;
 
 import com.wheres.api.account.application.dto.AccountDTO;
+import com.wheres.api.account.application.dto.OwnerLinkableEntitiesResponseDTO;
+import com.wheres.api.account.application.dto.OwnerLinkableEntityOptionDTO;
 import com.wheres.api.account.application.dto.OwnerProfileOptionDTO;
 import com.wheres.api.account.application.dto.OwnerProfileOptionsResponseDTO;
 import com.wheres.api.account.application.dto.UserDTO;
 import com.wheres.api.account.domain.entity.Account;
 import com.wheres.api.account.domain.model.Role;
+import com.wheres.api.activity.domain.entity.Activity;
+import com.wheres.api.announcement.domain.entity.Announcement;
 import com.wheres.api.accountPreference.application.dto.AccountPreferenceDTO;
 import com.wheres.api.accountSecurityDetail.application.dto.AccountSecurityDetailDTO;
 import com.wheres.api.community.application.dto.CommunitySummaryDTO;
@@ -13,6 +17,8 @@ import com.wheres.api.event.domain.entity.Event;
 import com.wheres.api.language.application.dto.LanguageDTO;
 import com.wheres.api.nationality.application.dto.NationalityDTO;
 import com.wheres.api.place.domain.entity.Place;
+import com.wheres.api.product.domain.entity.Product;
+import com.wheres.api.service.domain.entity.Service;
 import com.wheres.api.serviceProvider.application.dto.ServiceProviderResponseDTO;
 import com.wheres.api.upload.domain.gateway.StorageGateway;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -158,6 +164,56 @@ public class AccountPresenter {
         );
     }
 
+    public OwnerLinkableEntitiesResponseDTO toOwnerLinkableEntitiesResponseDTO(
+            List<Service> services,
+            List<Product> products,
+            List<Announcement> announcements,
+            List<Activity> activities
+    ) {
+        var serviceOptions = services.stream()
+                .map(service -> new OwnerLinkableEntityOptionDTO(
+                        service.getSlug(),
+                        service.getTitle(),
+                        firstSecurePhotoUrl(service.getPhotoUrls()),
+                        "SERVICE"
+                ))
+                .toList();
+
+        var productOptions = products.stream()
+                .map(product -> new OwnerLinkableEntityOptionDTO(
+                        product.getSlug(),
+                        product.getTitle(),
+                        firstSecurePhotoUrl(product.getPhotoUrls()),
+                        "PRODUCT"
+                ))
+                .toList();
+
+        var announcementOptions = announcements.stream()
+                .map(announcement -> new OwnerLinkableEntityOptionDTO(
+                        announcement.getSlug(),
+                        announcement.getTitle(),
+                        firstSecurePhotoUrl(announcement.getPhotoUrls()),
+                        "ANNOUNCEMENT"
+                ))
+                .toList();
+
+        var activityOptions = activities.stream()
+                .map(activity -> new OwnerLinkableEntityOptionDTO(
+                        activity.getSlug(),
+                        activity.getTitle(),
+                        firstSecurePhotoUrl(activity.getPhotoUrls()),
+                        "ACTIVITY"
+                ))
+                .toList();
+
+        return new OwnerLinkableEntitiesResponseDTO(
+                serviceOptions,
+                productOptions,
+                announcementOptions,
+                activityOptions
+        );
+    }
+
     private String generateSecurePhotoUrl(String photoPath) {
         return storageGateway.generateTemporaryAccessUrl(
                 photoPath,
@@ -165,7 +221,15 @@ public class AccountPresenter {
         );
     }
 
-        private String securePhotoUrlOrNull(String photoPath) {
-                return photoPath == null ? null : generateSecurePhotoUrl(photoPath);
+    private String securePhotoUrlOrNull(String photoPath) {
+        return photoPath == null ? null : generateSecurePhotoUrl(photoPath);
+    }
+
+    private String firstSecurePhotoUrl(List<String> photoPaths) {
+        if (photoPaths == null || photoPaths.isEmpty()) {
+            return null;
         }
+
+        return securePhotoUrlOrNull(photoPaths.get(0));
+    }
 }

@@ -1,12 +1,12 @@
-import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
-import {MatIconModule} from '@angular/material/icon';
-import {RouterLink} from '@angular/router';
-import {PersonProfileDto} from '../../data-access/model/person-profile.dto';
-import {PersonService} from '../../data-access/person.service';
-import {DatePipe} from '@angular/common';
-import {ControlPhotoComponent} from "../../../form/ui/control-photo/control-photo.component";
-import {MatSnackBar} from "@angular/material/snack-bar";
-import {TranslateModule, TranslateService} from '@ngx-translate/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
+import { PersonProfileDto } from '../../data-access/model/person-profile.dto';
+import { PersonService } from '../../data-access/person.service';
+import { DatePipe } from '@angular/common';
+import { ControlPhotoComponent } from "../../../form/ui/control-photo/control-photo.component";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'person-setting',
@@ -44,20 +44,20 @@ export class PersonSettingsComponent implements OnInit {
       this.personService.uploadPhoto(file).subscribe({
         next: (newPhotoUrl) => {
           this.updatePersonPhoto(newPhotoUrl);
-          this.snackBar.open(this.translate.instant('photo.updateSuccess'), 'Ok', {duration: 3000});
+          this.snackBar.open(this.translate.instant('photo.updateSuccess'), 'Ok', { duration: 3000 });
         },
         error: () => {
-          this.snackBar.open(this.translate.instant('photo.updateError'), 'Ok', {duration: 3000});
+          this.snackBar.open(this.translate.instant('photo.updateError'), 'Ok', { duration: 3000 });
         }
       });
     } else {
       this.personService.removePhoto().subscribe({
         next: () => {
           this.updatePersonPhoto(null);
-          this.snackBar.open(this.translate.instant('photo.removeSuccess'), 'Ok', {duration: 3000});
+          this.snackBar.open(this.translate.instant('photo.removeSuccess'), 'Ok', { duration: 3000 });
         },
         error: () => {
-          this.snackBar.open(this.translate.instant('photo.removeError'), 'Ok', {duration: 3000});
+          this.snackBar.open(this.translate.instant('photo.removeError'), 'Ok', { duration: 3000 });
         }
       });
     }
