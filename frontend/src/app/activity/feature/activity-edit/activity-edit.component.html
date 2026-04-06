@@ -55,6 +55,61 @@
         [initialData]="detailsData" [saveData]="saveDetails">
     </app-edit-section>
 
+    <!-- Perfil público -->
+    <app-edit-section [sectionTitle]="'activity.edit.sectionProfile' | translate" sectionIcon="badge">
+        <p class="profile-hint">{{ 'activity.edit.publishAs' | translate }}</p>
+        <div class="profile-options">
+
+            @if (personAliasName()) {
+            <button class="profile-option" [class.selected]="selectedOwnerAlias() === personAliasName()"
+                (click)="selectOwnerAlias(personAliasName()!)">
+                <mat-icon>person</mat-icon>
+                <span class="option-name">{{ personAliasName() }}</span>
+                <span class="option-type">{{ 'activity.edit.profilePerson' | translate }}</span>
+            </button>
+            }
+
+            @for (place of availablePlaces(); track place.aliasName) {
+            <button class="profile-option" [class.selected]="selectedOwnerAlias() === place.aliasName"
+                (click)="selectOwnerAlias(place.aliasName)">
+                <mat-icon>store</mat-icon>
+                <span class="option-name">{{ place.name }}</span>
+                <span class="option-type">{{ 'activity.edit.profilePlace' | translate }}</span>
+            </button>
+            }
+
+            @for (event of availableEvents(); track event.aliasName) {
+            <button class="profile-option" [class.selected]="selectedOwnerAlias() === event.aliasName"
+                (click)="selectOwnerAlias(event.aliasName)">
+                <mat-icon>event</mat-icon>
+                <span class="option-name">{{ event.name }}</span>
+                <span class="option-type">{{ 'activity.edit.profileEvent' | translate }}</span>
+            </button>
+            }
+
+            @for (community of availableCommunities(); track community.aliasName) {
+            <button class="profile-option" [class.selected]="selectedOwnerAlias() === community.aliasName"
+                (click)="selectOwnerAlias(community.aliasName)">
+                <mat-icon>groups</mat-icon>
+                <span class="option-name">{{ community.name }}</span>
+                <span class="option-type">{{ 'activity.edit.profileCommunity' | translate }}</span>
+            </button>
+            }
+
+        </div>
+        <div class="section-save">
+            <button mat-stroked-button color="primary" (click)="saveOwnerAlias()"
+                [disabled]="!isOwnerAliasDirty() || isSavingOwnerAlias()">
+                @if (isSavingOwnerAlias()) {
+                <mat-icon class="spin">sync</mat-icon>
+                } @else {
+                <mat-icon>save</mat-icon>
+                }
+                {{ 'form.save' | translate }}
+            </button>
+        </div>
+    </app-edit-section>
+
     <!-- Tags -->
     <app-edit-section [sectionTitle]="'activity.form.tags' | translate" sectionIcon="sell" [formConfig]="tagsFormConfig"
         [initialData]="tagsData" [saveData]="saveTags">

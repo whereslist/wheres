@@ -12,12 +12,8 @@ import { EditAddressSectionComponent } from '../../../address/feature/edit-addre
 import { ProductService } from '../../data-access/product.service';
 import { Furnished, ProductCategory, ProductResponse, UpdateProductDto } from '../../data-access/model/product.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
-import { PersonService } from '../../../person/data-access/person.service';
-import { PlaceService } from '../../../place/data-access/place.service';
-import { EventService } from '../../../event/data-access/event.service';
-import { PlaceResponse } from '../../../place/data-access/place-response';
-import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { OwnerProfileOption, OwnerProfileOptionsService } from '../../../account/data-access/owner-profile-options.service';
 
 @Component({
   selector: 'app-product-edit',
@@ -37,9 +33,7 @@ export class ProductEditComponent implements OnInit {
   @ViewChild('photoInput') photoInput!: ElementRef<HTMLInputElement>;
 
   private productService = inject(ProductService);
-  private personService = inject(PersonService);
-  private placeService = inject(PlaceService);
-  private eventService = inject(EventService);
+  private ownerProfileOptionsService = inject(OwnerProfileOptionsService);
   private navigationService = inject(NavigationService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
@@ -53,8 +47,8 @@ export class ProductEditComponent implements OnInit {
 
   // ── Section: Perfil público ───────────────────────────────────────────────
   personAliasName = signal<string | null>(null);
-  availablePlaces = signal<PlaceResponse[]>([]);
-  availableEvents = signal<EventProfileResponse[]>([]);
+  availablePlaces = signal<OwnerProfileOption[]>([]);
+  availableEvents = signal<OwnerProfileOption[]>([]);
   selectedOwnerAlias = signal<string | null>(null);
   isSavingOwnerAlias = signal(false);
 
@@ -76,14 +70,17 @@ export class ProductEditComponent implements OnInit {
   }
 
   private loadOwnerOptions(): void {
-    this.personService.getCurrentPerson().subscribe({
-      next: (person) => this.personAliasName.set(person.aliasName)
-    });
-    this.placeService.getPlacesByPlaceOwner().subscribe({
-      next: (places) => this.availablePlaces.set(places)
-    });
-    this.eventService.getEventsByOwner().subscribe({
-      next: (events) => this.availableEvents.set(events)
+    this.ownerProfileOptionsService.getMyOwnerOptions().subscribe({
+      next: (options) => {
+        this.personAliasName.set(options.person?.aliasName ?? null);
+        this.availablePlaces.set(options.places || []);
+        this.availableEvents.set(options.events || []);
+      },
+      error: () => {
+        this.personAliasName.set(null);
+        this.availablePlaces.set([]);
+        this.availableEvents.set([]);
+      }
     });
   }
 

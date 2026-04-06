@@ -14,12 +14,8 @@ import { ServiceResponse, UpdateServiceDto } from '../../data-access/model/servi
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
 import { WeeklyAvailabilityPickerComponent, AvailabilityRule } from '../../../shared/ui/weekly-availability-picker/weekly-availability-picker.component';
 import { CategoryService } from '../../../category/data-access/category.service';
-import { PersonService } from '../../../person/data-access/person.service';
-import { PlaceService } from '../../../place/data-access/place.service';
-import { PlaceResponse } from '../../../place/data-access/place-response';
-import { ServiceProviderApiService } from '../../../service-provider/data-access/service-provider-api.service';
-import { ServiceProviderProfileResponse } from '../../../service-provider/data-access/model/service-provider.model';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { OwnerProfileOption, OwnerProfileOptionsService } from '../../../account/data-access/owner-profile-options.service';
 
 @Component({
   selector: 'app-service-edit',
@@ -41,9 +37,7 @@ export class ServiceEditComponent implements OnInit {
 
   private serviceApiService = inject(ServiceApiService);
   private categoryService = inject(CategoryService);
-  private personService = inject(PersonService);
-  private placeService = inject(PlaceService);
-  private serviceProviderApi = inject(ServiceProviderApiService);
+  private ownerProfileOptionsService = inject(OwnerProfileOptionsService);
   private navigationService = inject(NavigationService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
@@ -80,8 +74,8 @@ export class ServiceEditComponent implements OnInit {
 
   // ── Section: Perfil público ───────────────────────────────────────────────
   personAliasName = signal<string | null>(null);
-  availablePlaces = signal<PlaceResponse[]>([]);
-  availableServiceProviderProfiles = signal<ServiceProviderProfileResponse[]>([]);
+  availablePlaces = signal<OwnerProfileOption[]>([]);
+  availableServiceProviderProfiles = signal<OwnerProfileOption[]>([]);
   selectedOwnerAlias = signal<string | null>(null);
   isSavingOwnerAlias = signal(false);
 
@@ -105,15 +99,16 @@ export class ServiceEditComponent implements OnInit {
   }
 
   private loadOwnerOptions(): void {
-    this.personService.getCurrentPerson().subscribe({
-      next: (person) => this.personAliasName.set(person.aliasName)
-    });
-    this.placeService.getPlacesByPlaceOwner().subscribe({
-      next: (places) => this.availablePlaces.set(places)
-    });
-    this.serviceProviderApi.getMe().subscribe({
-      next: (profile) => {
-        if (profile) this.availableServiceProviderProfiles.set([profile]);
+    this.ownerProfileOptionsService.getMyOwnerOptions().subscribe({
+      next: (options) => {
+        this.personAliasName.set(options.person?.aliasName ?? null);
+        this.availablePlaces.set(options.places || []);
+        this.availableServiceProviderProfiles.set(options.serviceProviders || []);
+      },
+      error: () => {
+        this.personAliasName.set(null);
+        this.availablePlaces.set([]);
+        this.availableServiceProviderProfiles.set([]);
       }
     });
   }

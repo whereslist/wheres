@@ -1,9 +1,9 @@
-import {HttpClient} from '@angular/common/http';
-import {inject, Injectable} from '@angular/core';
-import {Observable} from 'rxjs';
-import {environment} from 'src/environments/environment';
-import {PersonProfileDto} from "./model/person-profile.dto";
-import {UpdatePersonDetailsRequestDto} from "./model/update-person-details-request.dto";
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
+import { PersonProfileDto } from "./model/person-profile.dto";
+import { UpdatePersonDetailsRequestDto } from "./model/update-person-details-request.dto";
 import { AgendaEntry, CreateAgendaItemDto } from "../../agenda/data-access/model/agenda-entry.model";
 
 @Injectable({
@@ -34,7 +34,7 @@ export class PersonService {
     return this.httpClient.patch<string>(
       `${this.url}/auth/persons/me/photo`,
       formData,
-      {responseType: 'text' as 'json'}
+      { responseType: 'text' as 'json' }
     );
   }
 
@@ -48,6 +48,14 @@ export class PersonService {
     const referenceDate = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     const params = `?referenceDate=${referenceDate}${past ? '&past=true' : ''}`;
     return this.httpClient.get<AgendaEntry[]>(`${this.url}/public/persons/${aliasName}/agenda${params}`);
+  }
+
+  getMyAgenda(past = false): Observable<AgendaEntry[]> {
+    const d = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const referenceDate = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const params = `?referenceDate=${referenceDate}${past ? '&past=true' : ''}`;
+    return this.httpClient.get<AgendaEntry[]>(`${this.url}/auth/persons/me/agenda${params}`);
   }
 
   addAgendaItem(dto: CreateAgendaItemDto): Observable<void> {

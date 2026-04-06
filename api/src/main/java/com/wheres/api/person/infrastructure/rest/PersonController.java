@@ -80,6 +80,21 @@ public class PersonController {
         return ResponseEntity.ok(dtos);
     }
 
+    @GetMapping("/auth/persons/me/agenda")
+    public ResponseEntity<List<AgendaEntryResponseDTO>> getMyAgenda(
+            @RequestParam(name = "past", defaultValue = "false") boolean past,
+            @RequestParam(name = "referenceDate", required = false) LocalDate referenceDate) {
+        if (referenceDate == null) {
+            referenceDate = LocalDate.now(ZoneId.of("America/Sao_Paulo"));
+        }
+
+        var account = getCurrentAccountUseCase.execute();
+        var person = account.getPerson();
+        var result = getPersonAgendaUseCase.execute(person.getAliasName(), past, referenceDate);
+        var dtos = agendaPresenter.toAgendaEntryList(result.confirmedEvents(), result.customItems(), past, true);
+        return ResponseEntity.ok(dtos);
+    }
+
     @PostMapping("/auth/persons/me/agenda")
     public ResponseEntity<Void> addAgendaItem(@RequestBody @Valid CreateAgendaItemRequestDTO dto) {
         addAgendaItemUseCase.execute(dto);

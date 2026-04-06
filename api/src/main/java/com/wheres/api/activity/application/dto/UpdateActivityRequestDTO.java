@@ -12,6 +12,7 @@ import java.util.UUID;
 public record UpdateActivityRequestDTO(
         String title,
         String description,
+        String ownerAliasName,
         String placeAliasName,
         @Valid NewAddressDTO address,
         UUID categoryId,

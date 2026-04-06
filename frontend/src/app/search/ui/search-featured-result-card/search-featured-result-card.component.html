@@ -1,45 +1,51 @@
-<div class="featured-card" (click)="onClick()">
-
-  <!-- Conteúdo — esquerda -->
+<article class="featured-card" (click)="onClick()" role="button" tabindex="0" (keyup.enter)="onClick()"
+  (keyup.space)="onClick()">
   <div class="featured-content">
+    <div class="featured-top-row">
+      <div class="entity-indicator">
+        <span class="entity-dot" [style.background]="getEntityColor()"></span>
+        <span class="entity-label">{{ getEntityLabel() }}</span>
+      </div>
 
-    <!-- Tipo de entidade -->
-    <div class="entity-indicator">
-      <span class="entity-dot" [style.background]="getEntityColor()"></span>
-      <span class="entity-label">{{ getEntityLabel() }}</span>
+      @if (getContextLine()) {
+      <span class="context-line">{{ getContextLine() }}</span>
+      }
     </div>
 
-    <!-- Nome + alias -->
     <h2 class="featured-name">{{ result?.name }}</h2>
+
     @if (hasAliasName()) {
-      <span class="featured-alias">&amp;{{ result?.aliasName }}</span>
+    <span class="featured-alias">&amp;{{ result?.aliasName }}</span>
     }
 
-    <!-- Sinal contextual (aberto agora, data do evento, seguidores...) -->
-    @if (getContextLine()) {
-      <p class="context-line">{{ getContextLine() }}</p>
-    }
-
-    <!-- Descrição resumida -->
     @if (result?.description) {
-      <p class="featured-description">{{ result!.description }}</p>
+    <p class="featured-description">{{ result!.description }}</p>
     }
 
+    @if (getFeaturedFacts().length) {
+    <div class="facts-row">
+      @for (fact of getFeaturedFacts(); track fact) {
+      <span class="fact-chip">{{ fact }}</span>
+      }
+    </div>
+    }
+
+    <div class="featured-foot">
+      <div class="featured-source">
+        <span class="featured-cta-text">{{ getOwnerLine() || result?.name }}</span>
+      </div>
+      <span class="featured-action">{{ 'search.card.viewDetails' | translate }}</span>
+    </div>
   </div>
 
-  <!-- Foto / Avatar — direita -->
-  <div class="featured-image" [style.background]="getPlaceholderGradient()">
+  <div class="featured-media" [style.background]="getPlaceholderGradient()">
     @if (result?.photoUrl) {
-      <img [src]="result!.photoUrl" [alt]="result?.name" class="hero-image">
+    <img [src]="result!.photoUrl" [alt]="result?.name" class="hero-image">
     } @else {
-      <app-avatar
-        [name]="result?.name!"
-        [photoUrl]="result?.photoUrl"
-        [width]="'100%'"
-        [height]="'100%'"
-        [borderRadius]="'0'">
-      </app-avatar>
+    <app-avatar [name]="result?.name!" [photoUrl]="result?.photoUrl" [width]="'100%'" [height]="'100%'"
+      [borderRadius]="'0'">
+    </app-avatar>
     }
   </div>
 
-</div>
+</article>

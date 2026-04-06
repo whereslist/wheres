@@ -24,7 +24,6 @@ public class ProfileLinkPagePresenter {
                 .toList();
 
         return new ProfileLinkPageResponseDTO(
-                page.getId(),
                 page.getAlias() != null ? page.getAlias().getAliasName() : null,
                 page.getTitle(),
                 page.getSubtitle(),
@@ -43,7 +42,6 @@ public class ProfileLinkPagePresenter {
                 .toList();
 
         return new ProfileLinkPageResponseDTO(
-                page.getId(),
                 page.getAlias() != null ? page.getAlias().getAliasName() : null,
                 page.getTitle(),
                 page.getSubtitle(),
@@ -55,7 +53,6 @@ public class ProfileLinkPagePresenter {
 
     private ProfileLinkPageItemResponseDTO toResponseItem(ProfileLinkPageItem item) {
         return new ProfileLinkPageItemResponseDTO(
-                item.getId(),
                 item.getType(),
                 item.getLabel(),
                 item.getUrl(),

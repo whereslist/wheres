@@ -105,7 +105,7 @@
       <button class="profile-option" [class.selected]="selectedOwnerAlias() === place.aliasName"
         (click)="selectOwnerAlias(place.aliasName)">
         <mat-icon>store</mat-icon>
-        <span class="option-name">{{ place.profile.name }}</span>
+        <span class="option-name">{{ place.name }}</span>
         <span class="option-type">{{ 'product.edit.profilePlace' | translate }}</span>
       </button>
       }
@@ -114,7 +114,7 @@
       <button class="profile-option" [class.selected]="selectedOwnerAlias() === event.aliasName"
         (click)="selectOwnerAlias(event.aliasName)">
         <mat-icon>event</mat-icon>
-        <span class="option-name">{{ event.profile.name }}</span>
+        <span class="option-name">{{ event.name }}</span>
         <span class="option-type">{{ 'product.edit.profileEvent' | translate }}</span>
       </button>
       }

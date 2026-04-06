@@ -465,6 +465,8 @@
       "collapse": "Collapse",
       "viewProfile": "View profile",
       "viewFullProfile": "View full profile",
+      "viewDetails": "View details",
+      "by": "By",
       "close": "Close",
       "type": {
         "place": "Place",
@@ -2019,7 +2021,14 @@
       "CANCELLED": "Cancelled"
     },
     "edit": {
-      "title": "Edit Activity"
+      "title": "Edit Activity",
+      "sectionProfile": "Public profile",
+      "publishAs": "Publish as",
+      "profilePerson": "Personal profile",
+      "profilePlace": "Place profile",
+      "profileEvent": "Event profile",
+      "profileCommunity": "Community profile",
+      "profileSaveSuccess": "Public profile updated successfully"
     }
   },
   "map": {

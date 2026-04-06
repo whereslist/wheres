@@ -12,6 +12,7 @@ import { ActivityResponse, UpdateActivityDto } from '../../data-access/model/act
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
 import { EditAddressSectionComponent } from '../../../address/feature/edit-address-section/edit-address-section.component';
+import { OwnerProfileOption, OwnerProfileOptionsService } from '../../../account/data-access/owner-profile-options.service';
 
 @Component({
     selector: 'app-activity-edit',
@@ -35,24 +36,81 @@ export class ActivityEditComponent implements OnInit {
     private snackBar = inject(MatSnackBar);
     private translate = inject(TranslateService);
     private navigationService = inject(NavigationService);
+    private ownerProfileOptionsService = inject(OwnerProfileOptionsService);
 
     activity = signal<ActivityResponse | null>(null);
     isLoading = signal(true);
     isUploadingPhoto = false;
     private slug!: string;
 
+    // ── Section: Perfil público ───────────────────────────────────────────────
+    personAliasName = signal<string | null>(null);
+    availablePlaces = signal<OwnerProfileOption[]>([]);
+    availableEvents = signal<OwnerProfileOption[]>([]);
+    availableCommunities = signal<OwnerProfileOption[]>([]);
+    selectedOwnerAlias = signal<string | null>(null);
+    isSavingOwnerAlias = signal(false);
+
     ngOnInit(): void {
         this.slug = this.route.snapshot.paramMap.get('slug') ?? '';
         this.activityService.getBySlug(this.slug).subscribe({
             next: (a) => {
                 this.activity.set(a);
+                this.selectedOwnerAlias.set(a.ownerAliasName);
                 this.isLoading.set(false);
+                this.loadOwnerOptions();
             },
             error: () => {
                 this.isLoading.set(false);
                 this.router.navigate(['/my-creations']);
             }
         });
+    }
+
+    private loadOwnerOptions(): void {
+        this.ownerProfileOptionsService.getMyOwnerOptions().subscribe({
+            next: (options) => {
+                this.personAliasName.set(options.person?.aliasName ?? null);
+                this.availablePlaces.set(options.places || []);
+                this.availableEvents.set(options.events || []);
+                this.availableCommunities.set(options.communities || []);
+            },
+            error: () => {
+                this.personAliasName.set(null);
+                this.availablePlaces.set([]);
+                this.availableEvents.set([]);
+                this.availableCommunities.set([]);
+            }
+        });
+    }
+
+    selectOwnerAlias(aliasName: string): void {
+        this.selectedOwnerAlias.set(aliasName);
+    }
+
+    saveOwnerAlias(): void {
+        const selected = this.selectedOwnerAlias();
+        const current = this.activity()?.ownerAliasName;
+        if (!selected || selected === current) return;
+        const personAlias = this.personAliasName();
+        const ownerAliasName = selected === personAlias ? '' : selected;
+        this.isSavingOwnerAlias.set(true);
+        this.activityService.update(this.slug, { ownerAliasName }).subscribe({
+            next: (updated) => {
+                this.activity.set(updated);
+                this.selectedOwnerAlias.set(updated.ownerAliasName);
+                this.isSavingOwnerAlias.set(false);
+                this.snackBar.open(this.translate.instant('activity.edit.profileSaveSuccess'), 'Ok', { duration: 3000 });
+            },
+            error: () => {
+                this.isSavingOwnerAlias.set(false);
+                this.snackBar.open(this.translate.instant('activity.form.saveEdit'), 'Ok', { duration: 3000 });
+            }
+        });
+    }
+
+    isOwnerAliasDirty(): boolean {
+        return this.selectedOwnerAlias() !== this.activity()?.ownerAliasName;
     }
 
     goBack(): void {

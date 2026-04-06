@@ -309,7 +309,11 @@ export class ProfilePersonComponent implements OnInit {
     if (!this.personAliasName) return;
 
     this.isLoadingHistory.set(true);
-    this.personService.getAgenda(this.personAliasName, true).subscribe({
+    const agendaRequest$ = (this.profileState.isCurrentUser() && this.profileState.isLoggedIn())
+      ? this.personService.getMyAgenda(true)
+      : this.personService.getAgenda(this.personAliasName, true);
+
+    agendaRequest$.subscribe({
       next: (items) => {
         this.historyItems.set(items);
         this.hasLoadedHistory.set(true);
@@ -327,7 +331,11 @@ export class ProfilePersonComponent implements OnInit {
     if (!this.personAliasName) return;
 
     this.isLoadingAgenda.set(true);
-    this.personService.getAgenda(this.personAliasName).subscribe({
+    const agendaRequest$ = (this.profileState.isCurrentUser() && this.profileState.isLoggedIn())
+      ? this.personService.getMyAgenda(false)
+      : this.personService.getAgenda(this.personAliasName);
+
+    agendaRequest$.subscribe({
       next: (items) => {
         this.agendaItems.set(items);
         this.hasLoadedAgenda.set(true);

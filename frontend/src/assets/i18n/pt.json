@@ -464,6 +464,8 @@
       "collapse": "Recolher",
       "viewProfile": "Ver perfil",
       "viewFullProfile": "Ver perfil completo",
+      "viewDetails": "Ver detalhes",
+      "by": "Por",
       "close": "Fechar",
       "type": {
         "place": "Lugar",
@@ -2021,7 +2023,14 @@
       "CANCELLED": "Cancelada"
     },
     "edit": {
-      "title": "Editar Atividade"
+      "title": "Editar Atividade",
+      "sectionProfile": "Perfil público",
+      "publishAs": "Publicar como",
+      "profilePerson": "Perfil pessoal",
+      "profilePlace": "Perfil de local",
+      "profileEvent": "Perfil de evento",
+      "profileCommunity": "Perfil de comunidade",
+      "profileSaveSuccess": "Perfil público atualizado com sucesso"
     }
   },
   "map": {

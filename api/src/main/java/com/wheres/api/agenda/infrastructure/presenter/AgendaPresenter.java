@@ -32,13 +32,18 @@ public class AgendaPresenter {
 
     public List<AgendaEntryResponseDTO> toAgendaEntryList(
             List<Event> confirmedEvents, List<AgendaItem> customItems, boolean past) {
+        return toAgendaEntryList(confirmedEvents, customItems, past, false);
+    }
+
+    public List<AgendaEntryResponseDTO> toAgendaEntryList(
+            List<Event> confirmedEvents, List<AgendaItem> customItems, boolean past, boolean includeIds) {
         List<AgendaEntryResponseDTO> entries = new ArrayList<>();
 
         for (Event event : confirmedEvents) {
-            entries.add(fromEvent(event));
+            entries.add(fromEvent(event, includeIds));
         }
         for (AgendaItem item : customItems) {
-            entries.add(fromCustomItem(item));
+            entries.add(fromCustomItem(item, includeIds));
         }
 
         Comparator<AgendaEntryResponseDTO> byDate = Comparator
@@ -50,7 +55,7 @@ public class AgendaPresenter {
         return entries;
     }
 
-    private AgendaEntryResponseDTO fromEvent(Event event) {
+    private AgendaEntryResponseDTO fromEvent(Event event, boolean includeIds) {
         String photoUrl = null;
         if (event.getPhotoUrl() != null) {
             photoUrl = storageGateway.generateTemporaryAccessUrl(event.getPhotoUrl(), Duration.ofMinutes(5));
@@ -67,7 +72,7 @@ public class AgendaPresenter {
         LocalTime scheduledStartTime = event.getStartDate() != null ? event.getStartDate().toLocalTime() : null;
 
         return new AgendaEntryResponseDTO(
-                event.getId(),
+            includeIds ? event.getId() : null,
                 "EVENT",
                 event.getName(),
                 event.getAliasName(),
@@ -79,17 +84,17 @@ public class AgendaPresenter {
         );
     }
 
-    private AgendaEntryResponseDTO fromCustomItem(AgendaItem item) {
+    private AgendaEntryResponseDTO fromCustomItem(AgendaItem item, boolean includeIds) {
         if (item.getType() == AgendaItemType.PLACE) {
-            return fromPlace(item);
+            return fromPlace(item, includeIds);
         }
         if (item.getType() == AgendaItemType.EVENT) {
-            return fromEventItem(item);
+            return fromEventItem(item, includeIds);
         }
-        return fromExternal(item);
+        return fromExternal(item, includeIds);
     }
 
-    private AgendaEntryResponseDTO fromEventItem(AgendaItem item) {
+    private AgendaEntryResponseDTO fromEventItem(AgendaItem item, boolean includeIds) {
         Event event = item.getAliasName() != null
                 ? eventRepository.findByAliasName(item.getAliasName()).orElse(null)
                 : null;
@@ -110,7 +115,7 @@ public class AgendaPresenter {
         }
 
         return new AgendaEntryResponseDTO(
-                item.getId(),
+            includeIds ? item.getId() : null,
                 "EVENT",
                 title,
                 item.getAliasName(),
@@ -122,7 +127,7 @@ public class AgendaPresenter {
         );
     }
 
-    private AgendaEntryResponseDTO fromPlace(AgendaItem item) {
+    private AgendaEntryResponseDTO fromPlace(AgendaItem item, boolean includeIds) {
         Place place = placeRepository.findByAliasName(item.getAliasName()).orElse(null);
 
         String title = place != null ? place.getName() : item.getAliasName();
@@ -140,7 +145,7 @@ public class AgendaPresenter {
         }
 
         return new AgendaEntryResponseDTO(
-                item.getId(),
+            includeIds ? item.getId() : null,
                 "PLACE",
                 title,
                 aliasName,
@@ -152,9 +157,9 @@ public class AgendaPresenter {
         );
     }
 
-    private AgendaEntryResponseDTO fromExternal(AgendaItem item) {
+    private AgendaEntryResponseDTO fromExternal(AgendaItem item, boolean includeIds) {
         return new AgendaEntryResponseDTO(
-                item.getId(),
+                includeIds ? item.getId() : null,
                 "FREE",
                 item.getTitle(),
                 null,

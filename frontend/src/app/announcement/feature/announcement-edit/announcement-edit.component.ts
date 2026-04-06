@@ -12,15 +12,9 @@ import { EditAddressSectionComponent } from '../../../address/feature/edit-addre
 import { AnnouncementService } from '../../data-access/announcement.service';
 import { AnnouncementResponse, UpdateAnnouncementDto } from '../../data-access/model/announcement.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
-import { PersonService } from '../../../person/data-access/person.service';
-import { PlaceService } from '../../../place/data-access/place.service';
-import { EventService } from '../../../event/data-access/event.service';
-import { CommunityApiService } from '../../../community/data-access/community-api.service';
-import { PlaceResponse } from '../../../place/data-access/place-response';
-import { EventProfileResponse } from '../../../event/data-access/model/event-profile-response';
-import { CommunitySummary } from '../../../community/data-access/model/community.model';
 import { Title } from '@angular/platform-browser';
 import { NavigationService } from '../../../shared/data-access/navigation.service';
+import { OwnerProfileOption, OwnerProfileOptionsService } from '../../../account/data-access/owner-profile-options.service';
 
 @Component({
     selector: 'app-announcement-edit',
@@ -40,10 +34,7 @@ export class AnnouncementEditComponent implements OnInit {
     @ViewChild('photoInput') photoInput!: ElementRef<HTMLInputElement>;
 
     private announcementService = inject(AnnouncementService);
-    private personService = inject(PersonService);
-    private placeService = inject(PlaceService);
-    private eventService = inject(EventService);
-    private communityApi = inject(CommunityApiService);
+    private ownerProfileOptionsService = inject(OwnerProfileOptionsService);
     private router = inject(Router);
     private route = inject(ActivatedRoute);
     private snackBar = inject(MatSnackBar);
@@ -58,9 +49,9 @@ export class AnnouncementEditComponent implements OnInit {
 
     // ── Section: Public profile ───────────────────────────────────────────────
     personAliasName = signal<string | null>(null);
-    availablePlaces = signal<PlaceResponse[]>([]);
-    availableEvents = signal<EventProfileResponse[]>([]);
-    availableCommunities = signal<CommunitySummary[]>([]);
+    availablePlaces = signal<OwnerProfileOption[]>([]);
+    availableEvents = signal<OwnerProfileOption[]>([]);
+    availableCommunities = signal<OwnerProfileOption[]>([]);
     selectedOwnerAlias = signal<string | null>(null);
     isSavingOwnerAlias = signal(false);
 
@@ -83,17 +74,19 @@ export class AnnouncementEditComponent implements OnInit {
     }
 
     private loadOwnerOptions(): void {
-        this.personService.getCurrentPerson().subscribe({
-            next: (person) => this.personAliasName.set(person.aliasName)
-        });
-        this.placeService.getPlacesByPlaceOwner().subscribe({
-            next: (places) => this.availablePlaces.set(places)
-        });
-        this.eventService.getEventsByOwner().subscribe({
-            next: (events) => this.availableEvents.set(events)
-        });
-        this.communityApi.getMine().subscribe({
-            next: (communities) => this.availableCommunities.set(communities)
+        this.ownerProfileOptionsService.getMyOwnerOptions().subscribe({
+            next: (options) => {
+                this.personAliasName.set(options.person?.aliasName ?? null);
+                this.availablePlaces.set(options.places || []);
+                this.availableEvents.set(options.events || []);
+                this.availableCommunities.set(options.communities || []);
+            },
+            error: () => {
+                this.personAliasName.set(null);
+                this.availablePlaces.set([]);
+                this.availableEvents.set([]);
+                this.availableCommunities.set([]);
+            }
         });
     }
 

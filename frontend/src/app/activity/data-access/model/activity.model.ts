@@ -79,6 +79,7 @@ export interface CreateActivityDto {
 export interface UpdateActivityDto {
   title?: string;
   description?: string;
+  ownerAliasName?: string;
   placeAliasName?: string;
   address?: NewAddressDto;
   categoryId?: string;
