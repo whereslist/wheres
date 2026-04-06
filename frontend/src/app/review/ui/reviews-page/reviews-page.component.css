@@ -64,7 +64,15 @@
   padding: 0 0 16px;
 }
 
-.rating-chip {
+.price-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 0 16px;
+}
+
+.rating-chip,
+.price-chip {
   display: inline-flex;
   align-items: center;
   padding: 5px 14px;
@@ -78,13 +86,20 @@
   transition: background 0.12s, border-color 0.12s, color 0.12s;
 }
 
-.rating-chip:hover {
+.price-chip {
+  justify-content: center;
+  min-width: 48px;
+}
+
+.rating-chip:hover,
+.price-chip:hover {
   background: #fff3e0;
   border-color: #FF9800;
   color: #e65100;
 }
 
-.rating-chip.active {
+.rating-chip.active,
+.price-chip.active {
   background: #FF9800;
   border-color: #FF9800;
   color: #fff;

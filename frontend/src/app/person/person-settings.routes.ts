@@ -10,5 +10,5 @@ export const PERSON_SETTINGS_ROUTES: Routes = [
   { path: 'update-name', title: 'Update name', component: UpdatePublicNameComponent },
   { path: 'update-description', title: 'Update description', component: UpdateDescriptionComponent },
   { path: 'update-alias-name', title: 'Update alias', component: UpdateAliasNameComponent },
-  { path: 'update-me-page', title: 'Update /me page', component: UpdateMePageComponent }
+  { path: 'update-me-page', title: 'Update me page', component: UpdateMePageComponent }
 ]

@@ -70,7 +70,7 @@ export class AlertEditComponent implements OnInit {
   }
 
   get alertColor(): string {
-    return CATEGORY_COLOR[this.alert()?.category ?? ''] ?? '#666';
+    return CATEGORY_COLOR[this.alert()?.category ?? ''] ?? '#555';
   }
 
   get alertTypeIcon(): string {

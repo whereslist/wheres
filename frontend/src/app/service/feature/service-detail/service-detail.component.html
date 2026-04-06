@@ -150,7 +150,8 @@
 
       <div class="reviews-full-body">
         <div class="reviews-snippet-col">
-          <app-rating-snippet [reviewSummary]="service()!.reviewSummary" [onBarClick]="navigateToReviews.bind(this)">
+          <app-rating-snippet [reviewSummary]="service()!.reviewSummary" [onBarClick]="navigateToReviews.bind(this)"
+            [onPriceBarClick]="navigateToReviewsByPriceRange.bind(this)">
           </app-rating-snippet>
         </div>
 

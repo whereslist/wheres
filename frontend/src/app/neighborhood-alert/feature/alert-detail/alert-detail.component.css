@@ -24,8 +24,8 @@
   align-items: center;
   gap: 12px;
   padding: 16px;
-  background: color-mix(in srgb, var(--ac, #666) 10%, transparent);
-  border-bottom: 2px solid color-mix(in srgb, var(--ac, #666) 18%, transparent);
+  background: color-mix(in srgb, var(--ac, #555) 10%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--ac, #555) 18%, transparent);
 }
 
 .back-btn {
@@ -44,14 +44,14 @@
 }
 
 .back-btn:hover {
-  background: color-mix(in srgb, var(--ac, #666) 15%, transparent);
+  background: color-mix(in srgb, var(--ac, #555) 15%, transparent);
 }
 
 .header-icon-wrap {
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  background: var(--ac, #666);
+  background: var(--ac, #555);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -81,7 +81,7 @@
 .header-cat {
   font-size: 13px;
   font-weight: 500;
-  color: var(--ac, #666);
+  color: var(--ac, #555);
 }
 
 .status-badge {
@@ -94,9 +94,20 @@
   flex-shrink: 0;
 }
 
-.status-active   { background: #e8f5e9; color: #2e7d32; }
-.status-expired  { background: #f5f5f5; color: #757575; }
-.status-dismissed { background: #fbe9e7; color: #c62828; }
+.status-active {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-expired {
+  background: #f5f5f5;
+  color: #757575;
+}
+
+.status-dismissed {
+  background: #fbe9e7;
+  color: #c62828;
+}
 
 /* ── Body ── */
 .card-body {
@@ -133,7 +144,7 @@
   font-size: 18px;
   width: 18px;
   height: 18px;
-  color: var(--ac, #666);
+  color: var(--ac, #555);
 }
 
 .timestamps {
@@ -144,11 +155,13 @@
   color: var(--mat-sys-on-surface-variant, #888);
 }
 
-.ts-sep { color: #ccc; }
+.ts-sep {
+  color: #ccc;
+}
 
 /* ── Vote ── */
 .vote-section {
-  background: color-mix(in srgb, var(--ac, #666) 7%, transparent);
+  background: color-mix(in srgb, var(--ac, #555) 7%, transparent);
   border-radius: 18px;
   padding: 18px 16px;
   display: flex;
@@ -202,13 +215,28 @@
   font-weight: 800;
 }
 
-.vote-btn.confirm { background: #2e7d32; color: #fff; }
-.vote-btn.confirm:hover:not(.voted):not(:disabled) { opacity: 0.88; }
+.vote-btn.confirm {
+  background: #2e7d32;
+  color: #fff;
+}
 
-.vote-btn.dismiss { background: #c62828; color: #fff; }
-.vote-btn.dismiss:hover:not(.voted):not(:disabled) { opacity: 0.88; }
+.vote-btn.confirm:hover:not(.voted):not(:disabled) {
+  opacity: 0.88;
+}
 
-.vote-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.vote-btn.dismiss {
+  background: #c62828;
+  color: #fff;
+}
+
+.vote-btn.dismiss:hover:not(.voted):not(:disabled) {
+  opacity: 0.88;
+}
+
+.vote-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
 
 /* Edit button */
 .edit-btn {
@@ -221,13 +249,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--mat-sys-on-surface-variant, #666);
+  color: var(--mat-sys-on-surface-variant, #555);
   flex-shrink: 0;
   transition: background 0.15s;
 }
 
 .edit-btn:hover {
-  background: color-mix(in srgb, var(--ac, #666) 12%, transparent);
+  background: color-mix(in srgb, var(--ac, #555) 12%, transparent);
 }
 
 .edit-btn mat-icon {

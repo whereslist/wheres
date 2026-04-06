@@ -10,7 +10,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--mat-sys-on-surface-variant, #666);
+  color: var(--mat-sys-on-surface-variant, #555);
   padding-left: 2px;
   margin-bottom: 2px;
 }

@@ -49,7 +49,7 @@
 .step-hint {
   margin: 0;
   font-size: 13px;
-  color: var(--mat-sys-on-surface-variant, #666);
+  color: var(--mat-sys-on-surface-variant, #555);
   text-align: center;
 }
 
@@ -82,7 +82,7 @@
   font-size: 28px;
   width: 28px;
   height: 28px;
-  color: var(--cat-color, #666);
+  color: var(--cat-color, #555);
 }
 
 .cat-label {
@@ -215,7 +215,7 @@
   border-radius: 10px;
   border: 1.5px dashed var(--mat-sys-outline-variant, #ccc);
   background: transparent;
-  color: var(--mat-sys-on-surface-variant, #666);
+  color: var(--mat-sys-on-surface-variant, #555);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;

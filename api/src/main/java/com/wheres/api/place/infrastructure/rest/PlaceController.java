@@ -11,6 +11,7 @@ import com.wheres.api.review.application.dto.NewReviewRequestDTO;
 import com.wheres.api.review.application.dto.ReviewDTO;
 import com.wheres.api.review.application.dto.ReviewListingFilter;
 import com.wheres.api.review.infrastructure.presenter.ReviewPresenter;
+import com.wheres.api.shared.enumerator.PriceRange;
 import com.wheres.api.shared.validation.annotation.ValidImageFile;
 import com.wheres.api.upload.application.dto.FileInput;
 import jakarta.validation.Valid;
@@ -185,6 +186,7 @@ public class PlaceController {
             @RequestParam(name = "size", defaultValue = "10") int size,
             @RequestParam(name = "sort", defaultValue = "newest") String sort,
             @RequestParam(name = "rating", required = false) Integer rating,
+            @RequestParam(name = "priceRange", required = false) PriceRange priceRange,
             @RequestParam(name = "q", required = false) String q,
             @RequestParam(name = "dateFrom", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFrom,
             @RequestParam(name = "dateTo", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateTo) {
@@ -192,6 +194,7 @@ public class PlaceController {
         var filter = new ReviewListingFilter();
         filter.setQ(q);
         filter.setRating(rating);
+        filter.setPriceRange(priceRange);
         filter.setDateFrom(dateFrom);
         filter.setDateTo(dateTo);
         var reviewsPage = getPlaceReviewsUseCase.execute(aliasName, rating, pageable, filter);

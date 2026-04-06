@@ -86,7 +86,8 @@
   font-weight: 500;
 }
 
-.status-mapped, .status-indexed {
+.status-mapped,
+.status-indexed {
   background: #e8f5e9;
   color: #2e7d32;
 }
@@ -132,7 +133,7 @@
 }
 
 .phase-description {
-  color: #666;
+  color: #555;
   font-size: 0.85rem;
   line-height: 1.5;
   margin: 0 0 16px;
@@ -221,7 +222,7 @@
 .external-id {
   font-family: monospace;
   font-size: 0.8rem;
-  color: #666;
+  color: #555;
 }
 
 .source-badge {

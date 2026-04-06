@@ -65,6 +65,7 @@ export class UpdateMePageComponent implements OnInit {
     isLoading = signal<boolean>(true);
     isSaving = signal<boolean>(false);
     page = signal<ProfileLinkPageDto | null>(null);
+    savedPublishedState = signal<boolean>(false);
     useEntityProfileHeader = signal<boolean>(true);
     ownerDefaultTitle = signal<string>('');
     ownerDefaultSubtitle = signal<string>('');
@@ -447,7 +448,63 @@ export class UpdateMePageComponent implements OnInit {
         return current.items.every(item => !this.hasItemError(item));
     }
 
+    savePageSettings(): void {
+        this.saveWithMessage('settings.updateMePage.saveSettingsSuccess');
+    }
+
+    saveLinksAndEntities(): void {
+        this.saveWithMessage('settings.updateMePage.saveLinksSuccess');
+    }
+
+    getPublishStatusTextKey(): string {
+        if (this.isPublishStatusPending()) {
+            return this.page()?.isPublished
+                ? 'settings.updateMePage.publishStatusPendingPublish'
+                : 'settings.updateMePage.publishStatusPendingUnpublish';
+        }
+
+        return this.savedPublishedState()
+            ? 'settings.updateMePage.publishStatusPublished'
+            : 'settings.updateMePage.publishStatusUnpublished';
+    }
+
+    getPublishStatusHintKey(): string {
+        if (this.isPublishStatusPending()) {
+            return this.page()?.isPublished
+                ? 'settings.updateMePage.publishStatusPendingPublishHint'
+                : 'settings.updateMePage.publishStatusPendingUnpublishHint';
+        }
+
+        return this.savedPublishedState()
+            ? 'settings.updateMePage.publishStatusPublishedHint'
+            : 'settings.updateMePage.publishStatusUnpublishedHint';
+    }
+
+    getPublishStatusIcon(): string {
+        if (this.isPublishStatusPending()) {
+            return 'schedule';
+        }
+        return this.savedPublishedState() ? 'public' : 'visibility_off';
+    }
+
+    getPublishStatusClass(): 'published' | 'unpublished' | 'pending' {
+        if (this.isPublishStatusPending()) {
+            return 'pending';
+        }
+        return this.savedPublishedState() ? 'published' : 'unpublished';
+    }
+
+    isPublishStatusPending(): boolean {
+        const current = this.page();
+        if (!current) return false;
+        return current.isPublished !== this.savedPublishedState();
+    }
+
     save(): void {
+        this.saveWithMessage('settings.updateMePage.saveSuccess');
+    }
+
+    private saveWithMessage(successMessageKey: string): void {
         const current = this.page();
         if (!current || this.isSaving() || !this.aliasName()) return;
 
@@ -481,8 +538,9 @@ export class UpdateMePageComponent implements OnInit {
         this.profileLinkPageService.upsert(this.aliasName(), payload).subscribe({
             next: (saved) => {
                 this.page.set({ ...saved, items: this.reindex(saved.items || []) });
+                this.savedPublishedState.set(!!saved.isPublished);
                 this.isSaving.set(false);
-                this.snackBar.open(this.translate.instant('settings.updateMePage.saveSuccess'), this.translate.instant('form.ok'), { duration: 2500 });
+                this.snackBar.open(this.translate.instant(successMessageKey), this.translate.instant('form.ok'), { duration: 2500 });
             },
             error: () => {
                 this.isSaving.set(false);
@@ -532,6 +590,7 @@ export class UpdateMePageComponent implements OnInit {
         this.profileLinkPageService.getEditable(aliasName).subscribe({
             next: (page) => {
                 this.page.set({ ...page, items: this.reindex((page.items || []).map(item => this.normalizeItem(item))) });
+                this.savedPublishedState.set(!!page.isPublished);
                 this.useEntityProfileHeader.set(!((page.title || '').trim() || (page.subtitle || '').trim()));
                 this.isLoading.set(false);
             },
@@ -543,6 +602,7 @@ export class UpdateMePageComponent implements OnInit {
                     isPublished: false,
                     items: []
                 });
+                this.savedPublishedState.set(false);
                 this.useEntityProfileHeader.set(true);
                 this.isLoading.set(false);
             }

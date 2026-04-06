@@ -22,8 +22,8 @@ export class PlaceReviewsPageComponent extends ReviewsPageBase {
   private placeService = inject(PlaceService);
   aliasName = '';
 
-  protected override fetchReviews(page: number, size: number, sort: string, rating: number | null) {
-    return this.placeService.getReviewsByAliasName(this.aliasName, page, size, sort, rating);
+  protected override fetchReviews(page: number, size: number, sort: string, rating: number | null, priceRange: string | null) {
+    return this.placeService.getReviewsByAliasName(this.aliasName, page, size, sort, rating, priceRange);
   }
 
   protected override handleParams(params: any): void {

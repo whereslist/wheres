@@ -60,8 +60,9 @@ public class SavePlaceReviewUseCase {
             if (commentary != null) {
                 reviewToUpdate.setCommentary(commentary);
             }
-            // Use the converted PriceEmbeddable
-            reviewToUpdate.setAverageSpent(averageSpentEmbeddable);
+            if (averageSpentDTO != null) {
+                reviewToUpdate.setAverageSpent(averageSpentEmbeddable);
+            }
             if (priceRange != null) {
                 reviewToUpdate.setPriceRange(priceRange);
             }

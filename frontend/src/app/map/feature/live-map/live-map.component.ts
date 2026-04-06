@@ -229,7 +229,7 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
   }
 
   getTypeColor(type: MapItemType): string {
-    return TYPE_COLORS[type] ?? '#666';
+    return TYPE_COLORS[type] ?? '#555';
   }
 
   getTypeIcon(type: MapItemType): string {
@@ -555,7 +555,7 @@ export class LiveMapComponent implements AfterViewInit, OnDestroy {
         slug: item.slug,
         type: item.type,
         title: item.title,
-        color: TYPE_COLORS[item.type] ?? '#666',
+        color: TYPE_COLORS[item.type] ?? '#555',
         isLive: item.evidenceTag === 'open_now' || item.evidenceTag === 'happening_now'
       }
     }));

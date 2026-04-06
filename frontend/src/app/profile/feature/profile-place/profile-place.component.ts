@@ -156,6 +156,12 @@ export class ProfilePlaceComponent implements OnInit {
     });
   }
 
+  navigateToReviewsByPriceRange(priceRange: string): void {
+    this.router.navigate(['/', this.aliasName, 'reviews'], {
+      state: { priceRangeFilter: priceRange, entityName: this.profileState.data()?.displayName ?? this.aliasName }
+    });
+  }
+
   fetchReviewsFn = (page: number, size: number): Observable<PageModel<ReviewResponseDto>> => {
     return this.placeService.getReviewsByAliasName(this.aliasName);
   }

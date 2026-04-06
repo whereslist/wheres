@@ -110,7 +110,7 @@
     gap: 6px;
     padding: 0 16px 12px;
     font-size: 14px;
-    color: #666;
+    color: #555;
 }
 
 .location-row mat-icon {
@@ -138,7 +138,7 @@
     border: none;
     padding: 0;
     font-size: 14px;
-    color: #666;
+    color: #555;
     cursor: pointer;
 }
 
@@ -285,7 +285,7 @@
     border: none;
     background: none;
     font-size: 14px;
-    color: #666;
+    color: #555;
     cursor: pointer;
 }
 

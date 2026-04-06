@@ -17,8 +17,8 @@ export class ServiceReviewsPageComponent extends ReviewsPageBase {
   private serviceApiService = inject(ServiceApiService);
   slug = '';
 
-  protected override fetchReviews(page: number, size: number, sort: string, rating: number | null) {
-    return this.serviceApiService.getReviews(this.slug, page, size, sort, rating);
+  protected override fetchReviews(page: number, size: number, sort: string, rating: number | null, priceRange: string | null) {
+    return this.serviceApiService.getReviews(this.slug, page, size, sort, rating, priceRange);
   }
 
   protected override handleParams(params: any): void {

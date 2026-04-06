@@ -25,6 +25,9 @@ public class ReviewSpecifications {
                     // Use SQL round() to mimic existing behavior
                     p = cb.and(p, cb.equal(cb.function("round", Integer.class, root.get("rating")), filter.getRating()));
                 }
+                if (filter.getPriceRange() != null) {
+                    p = cb.and(p, cb.equal(root.get("priceRange"), filter.getPriceRange()));
+                }
                 if (filter.getDateFrom() != null) {
                     Instant from = filter.getDateFrom().atStartOfDay().toInstant(ZoneOffset.UTC);
                     p = cb.and(p, cb.greaterThanOrEqualTo(root.get("createdAt"), from));

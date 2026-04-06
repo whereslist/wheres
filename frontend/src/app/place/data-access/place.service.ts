@@ -76,9 +76,17 @@ export class PlaceService {
     return this.httpClient.get<ReviewResponseDto | null>(`${this.url}/auth/places/${aliasName}/my-review`);
   }
 
-  getReviewsByAliasName(aliasName: string, page: number = 0, size: number = 10, sort: string = 'newest', rating?: number | null): Observable<PageModel<ReviewResponseDto>> {
+  getReviewsByAliasName(
+    aliasName: string,
+    page: number = 0,
+    size: number = 10,
+    sort: string = 'newest',
+    rating?: number | null,
+    priceRange?: string | null
+  ): Observable<PageModel<ReviewResponseDto>> {
     let url = `${this.url}/public/places/${aliasName}/reviews?page=${page}&size=${size}&sort=${sort}`;
     if (rating != null) url += `&rating=${rating}`;
+    if (priceRange != null) url += `&priceRange=${priceRange}`;
     return this.httpClient.get<PageModel<ReviewResponseDto>>(url);
   }
 

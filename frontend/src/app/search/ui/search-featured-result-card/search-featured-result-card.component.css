@@ -102,7 +102,7 @@
 
 .featured-alias {
   font-size: 14px;
-  color: var(--text-secondary, #666);
+  color: var(--text-secondary, #555);
   font-weight: 400;
   line-height: 1.2;
 }
@@ -178,7 +178,7 @@
 
 .featured-cta-text {
   font-size: 13px;
-  color: var(--text-secondary, #666);
+  color: var(--text-secondary, #555);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

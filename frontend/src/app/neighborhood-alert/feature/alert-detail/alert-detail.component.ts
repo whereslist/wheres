@@ -48,7 +48,7 @@ export class AlertDetailComponent implements OnInit {
   readonly localConfirm = signal(0);
   readonly localDismiss = signal(0);
 
-  readonly color = computed(() => CATEGORY_COLOR[this.alert()?.category ?? ''] ?? '#666');
+  readonly color = computed(() => CATEGORY_COLOR[this.alert()?.category ?? ''] ?? '#555');
   readonly typeIcon = computed(() => TYPE_ICON[this.alert()?.type ?? ''] ?? 'warning');
   readonly confirmCount = computed(() => (this.alert()?.confirmCount ?? 0) + this.localConfirm());
   readonly dismissCount = computed(() => (this.alert()?.dismissCount ?? 0) + this.localDismiss());

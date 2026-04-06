@@ -56,19 +56,6 @@ public class PlacePresenter {
         );
 
         var reviewSummaryDto = reviewPresenter.toReviewSummaryDTO(place.getReviewSummary());
-        // Do not expose detailed averageSpent in the public place profile to avoid large payloads
-        if (reviewSummaryDto != null) {
-            reviewSummaryDto = new com.wheres.api.review.application.dto.ReviewSummaryDTO(
-                reviewSummaryDto.reviewsQuantity(),
-                reviewSummaryDto.score(),
-                reviewSummaryDto.recommendationPercentage(),
-                null,
-                reviewSummaryDto.priceRange(),
-                reviewSummaryDto.priceRangeLabel(),
-                reviewSummaryDto.ratingBreakdown(),
-                reviewSummaryDto.priceRangeBreakdown()
-            );
-        }
 
         // Build address response DTO (uses effective address which may come from parent)
         Address effectiveAddress = place.getEffectiveAddress();

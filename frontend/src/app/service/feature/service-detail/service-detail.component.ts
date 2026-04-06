@@ -117,6 +117,12 @@ export class ServiceDetailComponent implements OnInit {
     this.router.navigate(['/services', this.slug, 'reviews'], { state });
   }
 
+  navigateToReviewsByPriceRange(priceRangeFilter: string): void {
+    const state: Record<string, any> = { entityName: this.service()?.title ?? '' };
+    if (priceRangeFilter) state['priceRangeFilter'] = priceRangeFilter;
+    this.router.navigate(['/services', this.slug, 'reviews'], { state });
+  }
+
   goBack(): void {
     this.navigationService.back();
   }

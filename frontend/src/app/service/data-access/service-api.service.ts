@@ -88,9 +88,17 @@ export class ServiceApiService {
     return this.http.get<ReviewResponseDto | null>(`${this.url}/auth/services/${slug}/my-review`);
   }
 
-  getReviews(slug: string, page: number, size: number, sort: string = 'newest', rating?: number | null): Observable<PageModel<ReviewResponseDto>> {
+  getReviews(
+    slug: string,
+    page: number,
+    size: number,
+    sort: string = 'newest',
+    rating?: number | null,
+    priceRange?: string | null
+  ): Observable<PageModel<ReviewResponseDto>> {
     let url = `${this.url}/public/services/${slug}/reviews?page=${page}&size=${size}&sort=${sort}`;
     if (rating != null) url += `&rating=${rating}`;
+    if (priceRange != null) url += `&priceRange=${priceRange}`;
     return this.http.get<PageModel<ReviewResponseDto>>(url);
   }
 }

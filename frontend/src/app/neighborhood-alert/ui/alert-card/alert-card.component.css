@@ -48,7 +48,7 @@
   font-size: 20px;
   width: 20px;
   height: 20px;
-  color: var(--alert-color, #666);
+  color: var(--alert-color, #555);
 }
 
 /* Body */
@@ -93,8 +93,15 @@
 }
 
 @keyframes pulse-badge {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
 }
 
 /* Description */

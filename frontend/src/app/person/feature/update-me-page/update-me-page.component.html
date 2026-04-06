@@ -15,6 +15,16 @@
     <p class="status-msg">{{ 'common.loading' | translate }}</p>
     } @else if (page(); as current) {
     <div class="editor-card">
+        <div class="publish-status" [class.published]="getPublishStatusClass() === 'published'"
+            [class.unpublished]="getPublishStatusClass() === 'unpublished'"
+            [class.pending]="getPublishStatusClass() === 'pending'">
+            <mat-icon>{{ getPublishStatusIcon() }}</mat-icon>
+            <div class="publish-status-content">
+                <strong>{{ getPublishStatusTextKey() | translate }}</strong>
+                <span>{{ getPublishStatusHintKey() | translate }}</span>
+            </div>
+        </div>
+
         <mat-checkbox [ngModel]="useEntityProfileHeader()" (ngModelChange)="onUseEntityProfileHeaderChange($event)">
             {{ 'settings.updateMePage.useEntityHeader' | translate }}
         </mat-checkbox>
@@ -34,6 +44,13 @@
         }
 
         <mat-checkbox [(ngModel)]="current.isPublished">{{ 'settings.updateMePage.publish' | translate }}</mat-checkbox>
+
+        <div class="section-actions">
+            <button mat-flat-button color="primary" type="button" (click)="savePageSettings()"
+                [disabled]="isSaving() || !canSave()">
+                {{ isSaving() ? ('form.saving' | translate) : ('settings.updateMePage.saveSettings' | translate) }}
+            </button>
+        </div>
 
         <div class="quick-panel">
             <h3>{{ 'settings.updateMePage.quickActionsTitle' | translate }}</h3>
@@ -144,9 +161,10 @@
         }
 
         <div class="footer-actions">
-            <button mat-flat-button color="primary" type="button" (click)="save()"
+            <button mat-flat-button color="primary" type="button" (click)="saveLinksAndEntities()"
                 [disabled]="isSaving() || !canSave()">
-                {{ isSaving() ? ('form.saving' | translate) : ('form.save' | translate) }}
+                {{ isSaving() ? ('form.saving' | translate) : ('settings.updateMePage.saveLinksAndEntities' | translate)
+                }}
             </button>
         </div>
     </div>

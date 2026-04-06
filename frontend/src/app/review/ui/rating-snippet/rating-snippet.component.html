@@ -32,22 +32,30 @@
     </div>
   </div>
 
-  <!-- Row 2: Google Maps-style price breakdown -->
+  <!-- Row 2: Price breakdown -->
   @if (hasPriceBreakdown) {
   <div class="price-section">
-    <span class="price-section-header">
-      {{ 'review.pricePerPerson' | translate }}
-      <span class="price-reporters">· {{ totalPriceReporters }} {{ 'review.priceReporters' | translate }}</span>
-    </span>
-    @for (row of priceBreakdownRows; track row.key) {
-      <div class="price-bar-row">
-        <span class="price-label">{{ row.icon }} {{ row.label }}</span>
-        <div class="price-track">
-          <div class="price-fill" [style.width.%]="row.pct"></div>
-        </div>
-        <span class="price-count">{{ row.count > 0 ? row.count : '' }}</span>
+    <div class="price-row">
+      <div class="price-score-block">
+        <span class="price-score-big">{{ averageSpentLabel ?? '-' }}</span>
+        <span class="price-score-label">{{ 'review.averageSpent' | translate }}</span>
+        <span class="price-score-qty">{{ totalPriceReporters }} {{ 'review.priceReporters' | translate }}</span>
       </div>
-    }
+
+      <div class="price-bars-col">
+        @for (row of priceBreakdownRows; track row.key) {
+        <div class="price-bar-row" [class.clickable]="!!onPriceBarClick"
+          (click)="onPriceBarClick && onPriceBarClick(row.key)">
+          <span class="price-label" [attr.title]="row.label" [attr.aria-label]="row.label">{{ row.icon }}</span>
+          <div class="price-track">
+            <div class="price-fill" [style.width.%]="row.pct" [class.price-fill-zero]="row.count === 0"
+              [class.price-fill-has-value]="row.count > 0"></div>
+          </div>
+          <span class="price-count">{{ row.count }}</span>
+        </div>
+        }
+      </div>
+    </div>
   </div>
   }
 </div>

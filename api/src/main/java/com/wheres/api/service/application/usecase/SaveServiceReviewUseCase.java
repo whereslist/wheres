@@ -54,7 +54,9 @@ public class SaveServiceReviewUseCase {
             if (rating != null) reviewToUpdate.setRating(rating);
             if (recommends != null) reviewToUpdate.setRecommends(recommends);
             if (commentary != null) reviewToUpdate.setCommentary(commentary);
-            reviewToUpdate.setAverageSpent(averageSpentEmbeddable);
+            if (averageSpentDTO != null) {
+                reviewToUpdate.setAverageSpent(averageSpentEmbeddable);
+            }
             if (priceRange != null) reviewToUpdate.setPriceRange(priceRange);
             reviewToUpdate.setUpdatedAt(LocalDate.now());
             service.updateReviewSummary();

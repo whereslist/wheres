@@ -23,6 +23,7 @@ export abstract class ReviewsPageBase implements OnInit {
     hasMore = signal<boolean>(false);
     currentSort = signal<string>('newest');
     currentRatingFilter = signal<number | null>(null);
+    currentPriceRangeFilter = signal<string | null>(null);
     entityName = signal<string>('');
 
     protected readonly PAGE_SIZE = 10;
@@ -33,6 +34,9 @@ export abstract class ReviewsPageBase implements OnInit {
         if (state?.['ratingFilter'] != null) {
             this.currentRatingFilter.set(state['ratingFilter']);
         }
+        if (state?.['priceRangeFilter'] != null) {
+            this.currentPriceRangeFilter.set(state['priceRangeFilter']);
+        }
         if (state?.['entityName']) {
             this.entityName.set(state['entityName']);
         }
@@ -40,12 +44,20 @@ export abstract class ReviewsPageBase implements OnInit {
         // keep query param and state behavior consistent
         this.route.queryParams.subscribe(q => {
             const ratingParam = q['rating'];
+            const priceRangeParam = q['priceRange'];
             if (ratingParam != null && ratingParam !== '') {
                 const parsed = Number(ratingParam);
                 this.currentRatingFilter.set(Number.isNaN(parsed) ? null : parsed);
             } else if (state?.['ratingFilter'] == null) {
                 this.currentRatingFilter.set(null);
             }
+
+            if (priceRangeParam != null && priceRangeParam !== '') {
+                this.currentPriceRangeFilter.set(String(priceRangeParam));
+            } else if (state?.['priceRangeFilter'] == null) {
+                this.currentPriceRangeFilter.set(null);
+            }
+
             this.currentPage.set(0);
             this.reviews.set([]);
             this.loadReviews();
@@ -63,7 +75,20 @@ export abstract class ReviewsPageBase implements OnInit {
         this.currentRatingFilter.set(star);
         this.currentPage.set(0);
         this.reviews.set([]);
-        const queryParams = star != null ? { rating: star } : {};
+        const queryParams: Record<string, any> = {};
+        if (star != null) queryParams['rating'] = star;
+        if (this.currentPriceRangeFilter() != null) queryParams['priceRange'] = this.currentPriceRangeFilter();
+        this.router.navigate([], { relativeTo: this.route, queryParams, replaceUrl: true });
+        this.loadReviews();
+    }
+
+    onPriceRangeFilterChange(priceRange: string | null): void {
+        this.currentPriceRangeFilter.set(priceRange);
+        this.currentPage.set(0);
+        this.reviews.set([]);
+        const queryParams: Record<string, any> = {};
+        if (this.currentRatingFilter() != null) queryParams['rating'] = this.currentRatingFilter();
+        if (priceRange != null) queryParams['priceRange'] = priceRange;
         this.router.navigate([], { relativeTo: this.route, queryParams, replaceUrl: true });
         this.loadReviews();
     }
@@ -76,7 +101,13 @@ export abstract class ReviewsPageBase implements OnInit {
             return;
         }
 
-        this.fetchReviews(this.currentPage(), this.PAGE_SIZE, this.currentSort(), this.currentRatingFilter()).subscribe({
+        this.fetchReviews(
+            this.currentPage(),
+            this.PAGE_SIZE,
+            this.currentSort(),
+            this.currentRatingFilter(),
+            this.currentPriceRangeFilter()
+        ).subscribe({
             next: (page) => {
                 if (this.currentPage() === 0) {
                     this.reviews.set(page.content);
@@ -112,7 +143,13 @@ export abstract class ReviewsPageBase implements OnInit {
     /**
      * Subclasses must implement how to fetch reviews from the API.
      */
-    protected abstract fetchReviews(page: number, size: number, sort: string, rating: number | null): Observable<PageModel<ReviewResponseDto>>;
+    protected abstract fetchReviews(
+        page: number,
+        size: number,
+        sort: string,
+        rating: number | null,
+        priceRange: string | null
+    ): Observable<PageModel<ReviewResponseDto>>;
 
     /**
      * Subclasses must implement how to handle route params (set slug/alias etc).

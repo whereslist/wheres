@@ -32,6 +32,23 @@
     }
   </div>
 
+  <div class="price-filter-bar">
+    <button class="price-chip" [class.active]="currentPriceRangeFilter() === null"
+      (click)="onPriceRangeFilterChange(null)">
+      {{ 'review.allPrices' | translate }}
+    </button>
+    <button class="price-chip" [class.active]="currentPriceRangeFilter() === 'CHEAP'"
+      (click)="onPriceRangeFilterChange('CHEAP')">$</button>
+    <button class="price-chip" [class.active]="currentPriceRangeFilter() === 'ECONOMICAL'"
+      (click)="onPriceRangeFilterChange('ECONOMICAL')">$$</button>
+    <button class="price-chip" [class.active]="currentPriceRangeFilter() === 'MODERATE'"
+      (click)="onPriceRangeFilterChange('MODERATE')">$$$</button>
+    <button class="price-chip" [class.active]="currentPriceRangeFilter() === 'ELEVATED'"
+      (click)="onPriceRangeFilterChange('ELEVATED')">$$$$</button>
+    <button class="price-chip" [class.active]="currentPriceRangeFilter() === 'EXPENSIVE'"
+      (click)="onPriceRangeFilterChange('EXPENSIVE')">$$$$$</button>
+  </div>
+
   <div class="reviews-list">
     @if (isLoading() && reviews().length === 0) {
     <div class="reviews-loading">

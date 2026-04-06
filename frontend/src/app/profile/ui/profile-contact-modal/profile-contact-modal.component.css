@@ -74,7 +74,7 @@
   cursor: pointer;
   transition: background 0.2s;
   text-decoration: none;
-  color: #666;
+  color: #555;
 }
 
 .action-btn mat-icon {

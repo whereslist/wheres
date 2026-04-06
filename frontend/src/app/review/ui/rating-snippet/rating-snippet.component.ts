@@ -12,12 +12,14 @@ import { MatIconModule } from '@angular/material/icon';
 export class RatingSnippetComponent {
 
   @Input() onBarClick?: (star: number) => void;
+  @Input() onPriceBarClick?: (priceRange: string) => void;
   @Input() layout: 'column' | 'row' = 'column';
 
   @Input() reviewSummary: {
     score: number | null;
     reviewsQuantity: number;
     recommendationPercentage?: number | null;
+    averageSpent?: { price: number; currency: string } | null;
     ratingBreakdown?: Record<string, number>;
     priceRange?: string | null;
     priceRangeLabel?: string | null;
@@ -29,27 +31,32 @@ export class RatingSnippetComponent {
   private readonly priceRangeOrder = ['CHEAP', 'ECONOMICAL', 'MODERATE', 'ELEVATED', 'EXPENSIVE'];
   private readonly priceRangeIcons = ['$', '$$', '$$$', '$$$$', '$$$$$'];
 
+  private toSafeNumber(value: unknown): number {
+    const normalized = Number(value ?? 0);
+    return Number.isFinite(normalized) ? normalized : 0;
+  }
+
   get breakdownRows(): { star: number; count: number; pct: number }[] {
     const breakdown = this.reviewSummary?.ratingBreakdown;
     if (!breakdown) return [];
-    const max = Math.max(...Object.values(breakdown), 1);
+    const max = Math.max(...[5, 4, 3, 2, 1].map(star => this.toSafeNumber(breakdown[String(star)])), 1);
     return [5, 4, 3, 2, 1].map(star => ({
       star,
-      count: breakdown[String(star)] ?? 0,
-      pct: ((breakdown[String(star)] ?? 0) / max) * 100
+      count: this.toSafeNumber(breakdown[String(star)]),
+      pct: (this.toSafeNumber(breakdown[String(star)]) / max) * 100
     }));
   }
 
   get priceBreakdownRows(): { key: string; icon: string; label: string; count: number; pct: number }[] {
     const breakdown = this.reviewSummary?.priceRangeBreakdown;
     if (!breakdown) return [];
-    const max = Math.max(...Object.values(breakdown), 1);
+    const max = Math.max(...this.priceRangeOrder.map(key => this.toSafeNumber(breakdown[key])), 1);
     return this.priceRangeOrder.map((key, i) => ({
       key,
       icon: this.priceRangeIcons[i],
       label: this.translate.instant('review.priceRange.' + key.toLowerCase()),
-      count: breakdown[key] ?? 0,
-      pct: ((breakdown[key] ?? 0) / max) * 100
+      count: this.toSafeNumber(breakdown[key]),
+      pct: (this.toSafeNumber(breakdown[key]) / max) * 100
     }));
   }
 
@@ -59,6 +66,20 @@ export class RatingSnippetComponent {
 
   get priceRangeLabel(): string | null {
     return this.reviewSummary?.priceRangeLabel ?? null;
+  }
+
+  get averageSpentLabel(): string | null {
+    const averageSpent = this.reviewSummary?.averageSpent;
+    if (!averageSpent || averageSpent.price == null || averageSpent.currency == null) {
+      return null;
+    }
+
+    return new Intl.NumberFormat(undefined, {
+      style: 'currency',
+      currency: averageSpent.currency,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(averageSpent.price);
   }
 
   get totalPriceReporters(): number {
