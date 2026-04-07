@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Observable, catchError, forkJoin, map, of, throwError } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageConfigModel } from '../../../page/data-access/model/page-config.model';
 import { FormConfigModel } from '../../../form/data-access/model/form-config.model';
@@ -11,10 +11,6 @@ import { CreateActivityDto, ActivitySchedule } from '../../data-access/model/act
 import { LocationSearchService } from '../../../address/data-access/location-search.service';
 import { CountryService } from '../../../country/data-access/country.service';
 import { RegionService } from '../../../region/data-access/region.service';
-import { PersonService } from '../../../person/data-access/person.service';
-import { PlaceService } from '../../../place/data-access/place.service';
-import { EventService } from '../../../event/data-access/event.service';
-import { CommunityApiService } from '../../../community/data-access/community-api.service';
 
 @Component({
     selector: 'app-activity-create',
@@ -30,10 +26,6 @@ export class ActivityCreateComponent {
     private locationSearchService = inject(LocationSearchService);
     private countryService = inject(CountryService);
     private regionService = inject(RegionService);
-    private personService = inject(PersonService);
-    private placeService = inject(PlaceService);
-    private eventService = inject(EventService);
-    private communityApi = inject(CommunityApiService);
     private snackBar = inject(MatSnackBar);
 
     public get pageConfig(): PageConfigModel {
@@ -48,24 +40,11 @@ export class ActivityCreateComponent {
         return {
             fields: [
                 {
-                    name: 'ownerAliasName',
-                    type: 'select',
-                    label: this.translate.instant('activity.form.ownerAlias'),
-                    iconPrefix: 'alternate_email',
-                    appearance: 'fill',
-                    dataSource: {
-                        type: 'remote',
-                        load: () => this.loadOwnerAliasOptions(),
-                    },
-                    trackBy: 'value',
-                    displayBy: 'label',
-                },
-                {
                     name: 'title',
                     type: 'text',
                     label: this.translate.instant('activity.form.title'),
                     iconPrefix: 'event_repeat',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     hideLabel: true,
                     placeholder: this.translate.instant('activity.form.titlePlaceholder'),
                     validators: [{ type: 'required' }, { type: 'maxLength', value: 120 }],
@@ -76,7 +55,7 @@ export class ActivityCreateComponent {
                     type: 'textarea',
                     label: this.translate.instant('activity.form.description'),
                     iconPrefix: 'notes',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     rows: 3,
                     placeholder: this.translate.instant('activity.form.descriptionPlaceholder'),
                     validators: [{ type: 'maxLength', value: 1000 }],
@@ -97,7 +76,7 @@ export class ActivityCreateComponent {
                     type: 'autocomplete',
                     label: this.translate.instant('activity.form.place'),
                     iconPrefix: 'store',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     placeholder: this.translate.instant('activity.form.placePlaceholder'),
                     dataSource: {
                         type: 'remote-search',
@@ -113,7 +92,7 @@ export class ActivityCreateComponent {
                     type: 'autocomplete',
                     label: this.translate.instant('createEvent.country'),
                     iconPrefix: 'flag',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     row: 'location-row',
                     showWhen: { field: 'locationMode', value: 'address' },
                     dataSource: {
@@ -128,7 +107,7 @@ export class ActivityCreateComponent {
                     type: 'autocomplete',
                     label: this.translate.instant('createEvent.state'),
                     iconPrefix: 'map',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     row: 'location-row',
                     showWhen: { field: 'locationMode', value: 'address' },
                     dependsOn: 'country',
@@ -148,7 +127,7 @@ export class ActivityCreateComponent {
                     type: 'text',
                     label: this.translate.instant('createEvent.eventLocation'),
                     iconPrefix: 'place',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     showWhen: { field: 'locationMode', value: 'address' },
                     placeholder: this.translate.instant('createEvent.locationPlaceholder'),
                     validators: [{ type: 'maxLength', value: 150 }],
@@ -176,7 +155,7 @@ export class ActivityCreateComponent {
                     type: 'text',
                     label: this.translate.instant('activity.form.startTime'),
                     iconPrefix: 'schedule',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     placeholder: '19:00',
                     row: 'time-row',
                     validators: [{ type: 'required' }],
@@ -186,7 +165,7 @@ export class ActivityCreateComponent {
                     type: 'text',
                     label: this.translate.instant('activity.form.endTime'),
                     iconPrefix: 'schedule',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     placeholder: '21:00',
                     row: 'time-row',
                 },
@@ -213,7 +192,7 @@ export class ActivityCreateComponent {
                     type: 'text',
                     label: this.translate.instant('activity.form.price'),
                     iconPrefix: 'attach_money',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     row: 'price-row',
                     hideWhen: { field: 'free', value: true },
                 },
@@ -222,7 +201,7 @@ export class ActivityCreateComponent {
                     type: 'text',
                     label: this.translate.instant('activity.form.currency'),
                     iconPrefix: 'payments',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     defaultValue: 'BRL',
                     row: 'price-row',
                     hideWhen: { field: 'free', value: true },
@@ -232,7 +211,7 @@ export class ActivityCreateComponent {
                     type: 'text',
                     label: this.translate.instant('activity.form.capacity'),
                     iconPrefix: 'group',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     placeholder: this.translate.instant('activity.form.capacityPlaceholder'),
                 },
                 {
@@ -240,7 +219,7 @@ export class ActivityCreateComponent {
                     type: 'text',
                     label: this.translate.instant('activity.form.tags'),
                     iconPrefix: 'sell',
-                    appearance: 'fill',
+                    appearance: 'outline',
                     placeholder: this.translate.instant('activity.form.tagsPlaceholder'),
                 },
             ]
@@ -279,7 +258,6 @@ export class ActivityCreateComponent {
         const dto: CreateActivityDto = {
             title: data.title,
             description: data.description || undefined,
-            ownerAliasName: data.ownerAliasName || undefined,
             schedules: [schedule],
             free: !!data.free,
             price: data.free ? undefined : (parseFloat(data.price) || undefined),
@@ -310,48 +288,5 @@ export class ActivityCreateComponent {
         }
 
         return dto;
-    }
-
-    private loadOwnerAliasOptions(): Observable<Array<{ value: string; label: string }>> {
-        return forkJoin({
-            person: this.personService.getCurrentPerson().pipe(catchError(() => of(null))),
-            places: this.placeService.getPlacesByPlaceOwner().pipe(catchError(() => of([]))),
-            events: this.eventService.getEventsByOwner().pipe(catchError(() => of([]))),
-            communities: this.communityApi.getMine().pipe(catchError(() => of([]))),
-        }).pipe(
-            map(({ person, places, events, communities }) => {
-                const options: Array<{ value: string; label: string }> = [];
-
-                if (person?.aliasName) {
-                    options.push({
-                        value: person.aliasName,
-                        label: `&${person.aliasName} · ${this.translate.instant('announcement.edit.profilePerson')}`
-                    });
-                }
-
-                places.forEach((place: any) => {
-                    options.push({
-                        value: place.aliasName,
-                        label: `${place.profile?.name ?? place.aliasName} · ${this.translate.instant('announcement.edit.profilePlace')}`
-                    });
-                });
-
-                events.forEach((event: any) => {
-                    options.push({
-                        value: event.aliasName,
-                        label: `${event.profile?.name ?? event.aliasName} · ${this.translate.instant('announcement.edit.profileEvent')}`
-                    });
-                });
-
-                communities.forEach((community: any) => {
-                    options.push({
-                        value: community.aliasName,
-                        label: `${community.name ?? community.aliasName} · ${this.translate.instant('announcement.edit.profileCommunity')}`
-                    });
-                });
-
-                return options;
-            })
-        );
     }
 }

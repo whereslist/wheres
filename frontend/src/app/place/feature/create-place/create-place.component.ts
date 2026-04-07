@@ -40,7 +40,7 @@ export class CreatePlaceComponent {
           name: 'name',
           type: 'text',
           label: this.translate.instant('createPlace.placeName'),
-          appearance: 'fill',
+          appearance: 'outline',
           iconPrefix: 'home',
           validators: [
             { type: 'required' },
@@ -53,7 +53,7 @@ export class CreatePlaceComponent {
           type: 'textarea',
           label: this.translate.instant('createPlace.description'),
           iconPrefix: 'description',
-          appearance: 'fill',
+          appearance: 'outline',
           rows: 2,
           validators: [
             { type: 'maxLength', value: 150 }
@@ -65,7 +65,7 @@ export class CreatePlaceComponent {
           type: 'autocomplete',
           label: this.translate.instant('createPlace.category'),
           iconPrefix: 'folder',
-          appearance: 'fill',
+          appearance: 'outline',
           dataSource: {
             type: 'remote-search',
             search: (q: string) => this.categoryService.search(q)
@@ -91,7 +91,7 @@ export class CreatePlaceComponent {
           type: 'autocomplete',
           label: this.translate.instant('locationSelector.placeFieldLabel'),
           iconPrefix: 'store',
-          appearance: 'fill',
+          appearance: 'outline',
           placeholder: this.translate.instant('locationSelector.placeFieldPlaceholder'),
           dataSource: {
             type: 'remote-search',
@@ -106,7 +106,7 @@ export class CreatePlaceComponent {
           type: 'autocomplete',
           label: this.translate.instant('createPlace.country'),
           iconPrefix: 'flag',
-          appearance: 'fill',
+          appearance: 'outline',
           row: 'address-row',
           containerClass: 'field-container',
           showWhen: { field: 'locationMode', value: 'address' },
@@ -123,7 +123,7 @@ export class CreatePlaceComponent {
           type: 'autocomplete',
           label: this.translate.instant('createPlace.state'),
           iconPrefix: 'map',
-          appearance: 'fill',
+          appearance: 'outline',
           row: 'address-row',
           showWhen: { field: 'locationMode', value: 'address' },
           dependsOn: 'country',
@@ -145,7 +145,7 @@ export class CreatePlaceComponent {
           type: 'text',
           label: this.translate.instant('createPlace.location'),
           iconPrefix: 'place',
-          appearance: 'fill',
+          appearance: 'outline',
           showWhen: { field: 'locationMode', value: 'address' },
           placeholder: this.translate.instant('createPlace.locationPlaceholder'),
           validators: [{ type: 'maxLength', value: 150 }],

@@ -1,39 +1,32 @@
 <div [formGroup]="formGroup">
   @if (!field.hideLabel) {
-    <mat-label>{{ field.label }}</mat-label>
+  <mat-label>{{ field.label }}</mat-label>
   }
   @if (field.hintTop) {
-    <mat-hint align="start" class="hint">{{ field.hintTop }}</mat-hint>
+  <mat-hint align="start" class="hint">{{ field.hintTop }}</mat-hint>
   }
   <mat-form-field [appearance]="field.appearance || 'outline'" class="full-width">
     <mat-label>{{ field.label }}</mat-label>
     @if (field.textPrefix) {
-      <span matTextPrefix>{{ field.textPrefix }}</span>
+    <span matTextPrefix>{{ field.textPrefix }}</span>
     }
-          <input
-            matInput
-            #input
-            [type]="field.type!"
-            [formControlName]="field.name"
-            [min]="min">    @if (field.hintNumber) {
-      <mat-hint align="end">{{ input.value.length }} / {{ field.hintNumber }}</mat-hint>
+    <input matInput #input [type]="field.type!" [formControlName]="field.name" [min]="min">
+    @if (field.hintNumber) {
+    <mat-hint align="end">{{ input.value.length }} / {{ field.hintNumber }}</mat-hint>
     }
     @if (field.hintText) {
-      <mat-hint align="end">{{ field.hintText }}</mat-hint>
+    <mat-hint [align]="field.hintNumber ? 'start' : 'end'">{{ field.hintText }}</mat-hint>
     }
     @if (field.iconPrefix) {
-      <app-icon [name]="field.iconPrefix" matPrefix></app-icon>
+    <app-icon [name]="field.iconPrefix" matPrefix></app-icon>
     }
     @if (field.iconSuffix) {
-      <app-icon [name]="field.iconSuffix" matSuffix></app-icon>
+    <app-icon [name]="field.iconSuffix" matSuffix></app-icon>
     }
 
   </mat-form-field>
   @if (!field.hideMessageValidation) {
-    <app-form-error
-      [formGroup]="formGroup"
-      [field]="field"
-    >
-    </app-form-error>
+  <app-form-error [formGroup]="formGroup" [field]="field">
+  </app-form-error>
   }
 </div>

@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Observable, catchError, forkJoin, map, of, throwError } from "rxjs";
+import { Observable, of, throwError } from "rxjs";
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageConfigModel } from "../../../page/data-access/model/page-config.model";
 import { FormConfigModel } from "../../../form/data-access/model/form-config.model";
@@ -13,9 +13,6 @@ import { RegionService } from "../../../region/data-access/region.service";
 import { LocationSearchService } from "../../../address/data-access/location-search.service";
 import { TranslateService } from "@ngx-translate/core";
 import { GeocodingService } from "../../../geocoding/data-access/geocoding.service";
-import { PersonService } from "../../../person/data-access/person.service";
-import { PlaceService } from "../../../place/data-access/place.service";
-import { CommunityApiService } from "../../../community/data-access/community-api.service";
 
 export interface EventTypeOption {
   value: EventType;
@@ -36,9 +33,6 @@ export class CreateEventComponent {
   private regionService = inject(RegionService);
   private geocodingService = inject(GeocodingService);
   private locationSearchService = inject(LocationSearchService);
-  private personService = inject(PersonService);
-  private placeService = inject(PlaceService);
-  private communityApi = inject(CommunityApiService);
   private translate = inject(TranslateService);
 
   private getEventTypes(): EventTypeOption[] {
@@ -61,23 +55,10 @@ export class CreateEventComponent {
     return {
       fields: [
         {
-          name: 'ownerAliasName',
-          type: 'select',
-          label: this.translate.instant('announcement.form.ownerAlias'),
-          iconPrefix: 'alternate_email',
-          appearance: 'fill',
-          dataSource: {
-            type: 'remote',
-            load: () => this.loadOwnerAliasOptions()
-          },
-          trackBy: 'value',
-          displayBy: 'label',
-        },
-        {
           name: 'title',
           type: 'text',
           label: this.translate.instant('createEvent.eventTitle'),
-          appearance: 'fill',
+          appearance: 'outline',
           iconPrefix: 'event',
           validators: [
             { type: 'required' },
@@ -90,7 +71,7 @@ export class CreateEventComponent {
           type: 'textarea',
           label: this.translate.instant('createEvent.description'),
           iconPrefix: 'description',
-          appearance: 'fill',
+          appearance: 'outline',
           rows: 2,
           validators: [
             { type: 'maxLength', value: 150 }
@@ -102,7 +83,7 @@ export class CreateEventComponent {
           type: 'select',
           label: this.translate.instant('createEvent.eventType'),
           iconPrefix: 'category',
-          appearance: 'fill',
+          appearance: 'outline',
           dataSource: {
             type: 'static',
             data: this.getEventTypes()
@@ -128,7 +109,7 @@ export class CreateEventComponent {
           type: 'autocomplete',
           label: this.translate.instant('locationSelector.placeFieldLabel'),
           iconPrefix: 'store',
-          appearance: 'fill',
+          appearance: 'outline',
           placeholder: this.translate.instant('locationSelector.placeFieldPlaceholder'),
           dataSource: {
             type: 'remote-search',
@@ -143,7 +124,7 @@ export class CreateEventComponent {
           type: 'autocomplete',
           label: this.translate.instant('createEvent.country'),
           iconPrefix: 'flag',
-          appearance: 'fill',
+          appearance: 'outline',
           row: 'location-row',
           containerClass: 'field-container',
           showWhen: { field: 'locationMode', value: 'address' },
@@ -160,7 +141,7 @@ export class CreateEventComponent {
           type: 'autocomplete',
           label: this.translate.instant('createEvent.state'),
           iconPrefix: 'map',
-          appearance: 'fill',
+          appearance: 'outline',
           row: 'location-row',
           showWhen: { field: 'locationMode', value: 'address' },
           dependsOn: 'country',
@@ -182,7 +163,7 @@ export class CreateEventComponent {
           type: 'text',
           label: this.translate.instant('createEvent.eventLocation'),
           iconPrefix: 'place',
-          appearance: 'fill',
+          appearance: 'outline',
           showWhen: { field: 'locationMode', value: 'address' },
           placeholder: this.translate.instant('createEvent.locationPlaceholder'),
           validators: [{ type: 'maxLength', value: 150 }],
@@ -219,7 +200,7 @@ export class CreateEventComponent {
           type: 'datetime-local',
           label: this.translate.instant('createEvent.startDate'),
           iconPrefix: 'schedule',
-          appearance: 'fill',
+          appearance: 'outline',
           validators: [
             { type: 'required' }
           ]
@@ -229,7 +210,7 @@ export class CreateEventComponent {
           type: 'datetime-local',
           label: this.translate.instant('createEvent.endDate'),
           iconPrefix: 'schedule',
-          appearance: 'fill'
+          appearance: 'outline'
         }
       ]
     };
@@ -287,7 +268,6 @@ export class CreateEventComponent {
         eventType: eventTypeValue,
         capacity: data.capacity ? parseInt(data.capacity, 10) : undefined,
         externalUrl: data.externalUrl,
-        ownerAliasName: data.ownerAliasName || undefined,
         placeAliasName: selectedPlace.placeAliasName
       };
     }
@@ -322,44 +302,8 @@ export class CreateEventComponent {
       eventType: eventTypeValue,
       capacity: data.capacity ? parseInt(data.capacity, 10) : undefined,
       externalUrl: data.externalUrl,
-      ownerAliasName: data.ownerAliasName || undefined,
       address: address
     };
-  }
-
-  private loadOwnerAliasOptions(): Observable<Array<{ value: string; label: string }>> {
-    return forkJoin({
-      person: this.personService.getCurrentPerson().pipe(catchError(() => of(null))),
-      places: this.placeService.getPlacesByPlaceOwner().pipe(catchError(() => of([]))),
-      communities: this.communityApi.getMine().pipe(catchError(() => of([]))),
-    }).pipe(
-      map(({ person, places, communities }) => {
-        const options: Array<{ value: string; label: string }> = [];
-
-        if (person?.aliasName) {
-          options.push({
-            value: person.aliasName,
-            label: `&${person.aliasName} · ${this.translate.instant('announcement.edit.profilePerson')}`
-          });
-        }
-
-        places.forEach((place: any) => {
-          options.push({
-            value: place.aliasName,
-            label: `${place.profile?.name ?? place.aliasName} · ${this.translate.instant('announcement.edit.profilePlace')}`
-          });
-        });
-
-        communities.forEach((community: any) => {
-          options.push({
-            value: community.aliasName,
-            label: `${community.name ?? community.aliasName} · ${this.translate.instant('announcement.edit.profileCommunity')}`
-          });
-        });
-
-        return options;
-      })
-    );
   }
 
   public onSuccess = () => {
